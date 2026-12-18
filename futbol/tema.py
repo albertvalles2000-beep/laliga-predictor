@@ -192,17 +192,17 @@ CSS = """
 body { font-family: var(--body); }
 :is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p) { font-family: var(--lectura) !important; font-size: 1.08em; line-height: 1.6; }
 /* repaso de la letra (13/12/2026): todo lo que se lee de corrido, en Source Serif y a buen tamaño */
-html body :is(.cf-t, .np-lead, .cronica p:not(.verdict):not(.note), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .plan p:not(.note), ul.pl-k li, .cx-c p, .ts-c p, .rc-mi p, .tm-hi p.just, .dd-t p) { font-family: var(--lectura) !important; font-size: 16.5px !important; line-height: 1.62 !important; }
+html body :is(.cf-t, .np-lead, .cronica p:not(.verdict):not(.note), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .plan p:not(.note), ul.pl-k li, .cx-c p, .ts-c p, .rc-mi p, .rc-mi li, .tm-hi p.just, .dd-t p) { font-family: var(--lectura) !important; font-size: 16.5px !important; line-height: 1.62 !important; }
 html body :is(.j5k p, .kr-t, .es-c p) { font-family: var(--lectura) !important; font-size: 15px !important; line-height: 1.55 !important; color: var(--fg); hyphens: auto; }
 html body .cronica :is(li.v0, li.v2), html body .cronica :is(li.v0, li.v2) p { font-size: 15.5px !important; line-height: 1.55 !important; }
 html body .an-h { font-size: 12.5px !important; }
 html body .cronica p.an-p + p.an-p { margin-top: .7em; }
-@media (max-width: 760px) { html body :is(.cf-t, .np-lead, .cronica p:not(.verdict):not(.note), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .plan p:not(.note), ul.pl-k li, .cx-c p, .ts-c p, .rc-mi p, .tm-hi p.just, .dd-t p) { font-size: 16px !important; } }
+@media (max-width: 760px) { html body :is(.cf-t, .np-lead, .cronica p:not(.verdict):not(.note), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .plan p:not(.note), ul.pl-k li, .cx-c p, .ts-c p, .rc-mi p, .rc-mi li, .tm-hi p.just, .dd-t p) { font-size: 16px !important; } }
 /* historias: el texto, en la letra normal y no en la estrecha */
 html body .fe-st-s p:not(.fe-st-n):not(.hs-tx), html body .fe-st-row { font-family: var(--body) !important; font-weight: 400 !important; font-size: 16px !important; line-height: 1.5 !important; }
 html body .fe-st-n { font-size: 14px !important; }
 html body .fe-st-s p.hs-tx { font-family: var(--lectura) !important; font-size: 16px !important; line-height: 1.52 !important; }   /* el texto de cada historia de la jornada, en la letra de leer (13/12/2026) */
-html body :is(.cf-t, .np-lead, .cronica p, .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p, .plan p, ul.pl-k li, .cx-c p, .ts-c p, .rc-mi p, .tm-hi p.just, .kr-t, .es-c p, p.hs-tx) { font-variant-numeric: lining-nums; }   /* Source Serif pone por defecto cifras bajas: «2-1» parecía de otra letra */
+html body :is(.cf-t, .np-lead, .cronica p, .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p, .plan p, ul.pl-k li, .cx-c p, .ts-c p, .rc-mi p, .rc-mi li, .tm-hi p.just, .kr-t, .es-c p, p.hs-tx) { font-variant-numeric: lining-nums; }   /* Source Serif pone por defecto cifras bajas: «2-1» parecía de otra letra */
 /* cifras de ancho fijo en tablas y marcadores (aprobado el 14/12/2026): las columnas quedan rectas */
 html body :is(table td, table th, .tb td, .np-t b, .sc, .lc-sc, .fx-sc, .pts, .num) { font-variant-numeric: tabular-nums; }
 html body :is(p, li, .just) { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }

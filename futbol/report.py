@@ -1344,8 +1344,16 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .rc-mi > summary:hover { background: rgba(15,30,60,.06); }
 .rc-mi > p { margin: 6px 0 2px; padding: 2px 0 2px 10px; border-left: 3px solid var(--ambar); font: 400 13.5px/1.5 var(--body, inherit); color: var(--fg); text-align: justify; text-transform: none; }
 .rc-mi[open] > p { animation: rcmi .25s ease-out backwards; }
+.rc-mx { margin: 6px 0 2px; padding: 2px 0 2px 12px; border-left: 3px solid var(--ambar); text-transform: none; }
+.rc-mx p, .rc-mx li { font: 400 13.5px/1.5 var(--body, inherit); color: var(--fg); text-align: justify; }
+.rc-mx .rc-mt { margin: 0 0 4px; } .rc-mx .rc-mt b { display: block; margin-bottom: 2px; font: 700 10.5px var(--etiqueta, var(--display)); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.rc-mx .rc-mt + .rc-mt { margin-top: 8px; }
+.rc-mx ul.rc-dl { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 4px; }
+.rc-mx ul.rc-dl li { position: relative; padding-left: 14px; } .rc-mx ul.rc-dl li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; background: var(--ambar); }
+.rc-mx .rc-cl { margin: 6px 0 0; font-weight: 600 !important; }
+.rc-mi[open] > .rc-mx { animation: rcmi .25s ease-out backwards; }
 @keyframes rcmi { from { opacity: 0; transform: translateY(-4px); } }
-@media (prefers-reduced-motion: reduce) { .rc-mi[open] > p { animation: none; } .rc-mi > summary::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .rc-mi[open] > p, .rc-mi[open] > .rc-mx { animation: none; } .rc-mi > summary::before { transition: none; } }
 .fx .tm .live { display: block; font: 700 10px var(--display); font-style: normal; text-transform: uppercase; letter-spacing: .04em; color: #8a5a10; }
 @media (max-width: 960px) { .fx .tm .live { display: inline; margin-left: 8px; } }
 .rc-res { text-align: right; align-self: center; } .rc-done .rc-r > b { align-items: center; } .ax-rec .rc-card { max-width: 640px; }
@@ -3346,11 +3354,11 @@ def recomendacion_html(mid: str, home: str, away: str, href: str = "", res: dict
     rows = ""
     for r in recs:
         sel = "<i>+</i>".join(f"<span>{e(_sel_text(l['market'], l['outcome'], home, away))}</span>" for l in r["legs"])
-        why = _porque_rec(r, home, away, res)
+        why = _porque_rec(r, home, away, res, as_html=True)
         rows += (f"<div class='rc-r {'p' if r['tipo'] == 'La recomendada' else 'a'}'><span class='rc-t'>{e(r['tipo'])}</span>"
                  f"<b>{sel}</b><span class='rc-p'>{nivel_p(r['prob'])}</span>"
                  f"<span class='rc-o'>cuota {'' if r.get('real') else 'estimada '}<b>{_c(r['odds'])}</b></span>"
-                 + (f"<details class='rc-mi'><summary>Más info</summary><p>{e(why)}</p></details>" if why else "") + "</div>")
+                 + (f"<details class='rc-mi'><summary>Más info</summary><div class='rc-mx'>{why}</div></details>" if why else "") + "</div>")
     head = (f"<a class='rc-h' href='{href}'>{e(home)} – {e(away)} <span>→</span></a>" if href else "")
     return f"<div class='rc-card'>{head}{rows}</div>"
 
@@ -6234,7 +6242,279 @@ def _porque_leg(m: str, o: str, h: str, a: str, P: dict, R: dict, E: dict) -> st
     return ""
 
 
-def _porque_rec(r: dict, home: str, away: str, res: dict | None = None) -> str:
+_NL = ("ninguno", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve")
+
+
+def _nl(k: int, fem: bool = False) -> str:
+    """Del uno al nueve en letra (regla de la casa); del diez en adelante, en cifra."""
+    k = int(k)
+    if 0 <= k <= 9:
+        w = _NL[k]
+        return ("ninguna" if k == 0 else "una" if k == 1 else w) if fem else ("un" if k == 1 else w)
+    return str(k)
+
+
+def _gl(x: float) -> str:
+    return "gol" if round(float(x), 1) == 1 else "goles"
+
+
+def _pulir_dato(t: str) -> str | None:
+    """Arreglos de lengua en las frases de «Esta temporada»: «uno de», «los ocho» en vez de «ocho de ocho», negación con cero."""
+    t = re.sub(r"\b([Uu])n de\b", r"\1no de", t)
+    t = re.sub(r"\buno de (\w+) veces", r"una de \1 veces", t)
+    t = re.sub(r"\ben (\w+) de (los|sus) \1 ", r"en \2 \1 ", t)
+    t = re.sub(r"(:|y) (\w+) de \2 (veces|fuera)", lambda mm: f"{mm.group(1)} las {mm.group(2)} {mm.group(3)}"
+               if mm.group(3) == "veces" else f"{mm.group(1)} las {mm.group(2)} veces fuera", t)
+    mm = re.match(r"(.+?) ha (.+?) en ninguno de (sus .+)$", t)
+    if mm:
+        return f"{mm.group(1)} no ha {mm.group(2)} en ninguno de {mm.group(3)}"
+    if re.search(r"\bninguno de\b|\bninguna de\b", t):
+        return None                                   # frase de dos partes con un cero: mejor no decirla que decirla mal
+    return t
+
+
+def _datos_leg(m: str, o: str, h: str, a: str, mid: str) -> list[str]:
+    return [y for y in (_pulir_dato(x) for x in _datos_leg0(m, o, h, a, mid)) if y]
+
+
+def _datos_leg0(m: str, o: str, h: str, a: str, mid: str) -> list[str]:
+    """Lo que ha pasado esta temporada detrás de una selección (pedido el 19/12/2026: «dar un poco más de detalle de por
+    qué recomendamos eso, que se vea que realmente hay un análisis detrás, sin que suene súper IA»). Datos de los
+    partidos de Liga ya jugados antes de este: cómo le va a cada uno en casa o fuera, cuántas veces ha pasado lo que se
+    recomienda en sus partidos, sus medias y el cara a cara. Frases cortas, una idea y una o dos cifras por frase."""
+    M = MATCHES_REF.get("m")
+    if M is None:
+        return []
+    x = M[M.match_id == mid]
+    if x.empty:
+        return []
+    fecha, temp_ = x.iloc[0].date, x.iloc[0].season
+    J = M[M.played.astype(bool) & (M.date < fecha)]
+    T = J[J.season == temp_]
+    C, F = T[T.home == h], T[T.away == a]          # el local en casa y el visitante fuera
+    El, el, del_ = (lambda t: nombres.el(t, True)), nombres.el, nombres.del_
+    d1 = lambda v: re.sub(r",0$", "", f"{v:.1f}".replace(".", ","))
+    ln = lambda v: f"{v:g}".replace(".", ",")
+    out: list[str] = []
+    if len(C) < 3 or len(F) < 3:       # con dos partidos no se puede decir nada que se sostenga
+        return out
+
+    def balance(t, X, casa):
+        gf, gc = (X.fthg, X.ftag) if casa else (X.ftag, X.fthg)
+        g, e_, p_ = int((gf > gc).sum()), int((gf == gc).sum()), int((gf < gc).sum())
+        def c(k, sg, pl, fem):
+            if k == 0:
+                return None
+            return f"{_nl(k, fem)} {sg if k == 1 else pl}"
+        trozos = [x for x in (c(g, 'victoria', 'victorias', True), c(e_, 'empate', 'empates', False),
+                              c(p_, 'derrota', 'derrotas', True)) if x]
+        lista = trozos[0] if len(trozos) == 1 else ", ".join(trozos[:-1]) + " y " + trozos[-1]
+        sin = [w for k, w in ((g, "ganar"), (p_, "perder")) if k == 0]
+        cola = f", sin {sin[0]}" if len(sin) == 1 else ""
+        return f"{El(t)} {'en casa' if casa else 'fuera'} lleva {lista}{cola}."
+
+    def forma(t):
+        X = T[(T.home == t) | (T.away == t)].tail(5)
+        if len(X) < 5:
+            return ""
+        gf = np.where(X.home == t, X.fthg, X.ftag); gc = np.where(X.home == t, X.ftag, X.fthg)
+        g, p_ = int((gf > gc).sum()), int((gf < gc).sum())
+        if g >= 4:
+            return f"{El(t)} ha ganado {_nl(g)} de sus cinco últimos partidos de Liga."
+        if p_ == 0:
+            return f"{El(t)} no pierde desde hace cinco jornadas."
+        if g == 0:
+            return f"{El(t)} no gana desde hace cinco jornadas."
+        if p_ >= 3:
+            return f"{El(t)} ha perdido {_nl(p_)} de sus cinco últimos partidos de Liga."
+        return ""
+
+    def cara():
+        X = J[((J.home == h) & (J.away == a)) | ((J.home == a) & (J.away == h))].tail(3)
+        if len(X) < 2:
+            return None
+        sc = [f"{int(r.fthg)}-{int(r.ftag)} en el campo {del_(r.home)}" for r in X.itertuples()][::-1]
+        return X, (f"Los {_nl(len(X))} últimos cara a cara en Liga: " + ", ".join(sc[:-1]) + f" y {sc[-1]}.")
+
+    def tot(X):
+        return X.fthg + X.ftag
+
+    mt = re.match(r"(H1_|H2_)?TOT(\d+\.5)$", m)
+    if mt and not mt.group(1):                       # goles del partido
+        L = float(mt.group(2))
+        mas = o == "más"
+        k1, k2 = int((tot(C) > L).sum()), int((tot(F) > L).sum())
+        if not mas:
+            k1, k2 = len(C) - k1, len(F) - k2
+        verbo = f"más de {ln(L)} goles" if mas else f"menos de {ln(L)} goles"
+        out.append(f"Hubo {verbo} en {_nl(k1)} de los {_nl(len(C))} partidos {del_(h)} en casa y en {_nl(k2)} de los {_nl(len(F))} {del_(a)} fuera.")
+        if mas:
+            out.append(f"{El(h)} marca {d1(C.fthg.mean())} {_gl(C.fthg.mean())} por partido en casa; {el(a)} encaja {d1(F.fthg.mean())} cuando sale.")
+        else:
+            out.append(f"{El(h)} encaja {d1(C.ftag.mean())} {_gl(C.ftag.mean())} por partido en casa y {el(a)} marca {d1(F.ftag.mean())} fuera.")
+        cc = cara()
+        if cc:
+            out.append(cc[1])
+        return out
+    if mt and mt.group(1):                           # goles de una parte
+        L = float(mt.group(2))
+        if mt.group(1) == "H1_":
+            g1, g2 = (C.hthg + C.htag), (F.hthg + F.htag)
+            parte = "en la primera parte"
+        else:
+            g1, g2 = tot(C) - (C.hthg + C.htag), tot(F) - (F.hthg + F.htag)
+            parte = "en la segunda parte"
+        k1, k2 = int((g1 > L).sum()), int((g2 > L).sum())
+        if o != "más":
+            k1, k2 = len(C) - k1, len(F) - k2
+        out.append(f"{'Más' if o == 'más' else 'Menos'} de {ln(L)} goles {parte}: {_nl(k1)} de {_nl(len(C))} veces en casa {del_(h)} "
+                   f"y {_nl(k2)} de {_nl(len(F))} fuera {del_(a)}.")
+        return out
+    if m == "BTTS":
+        k1 = int(((C.fthg > 0) & (C.ftag > 0)).sum()); k2 = int(((F.fthg > 0) & (F.ftag > 0)).sum())
+        if o == "sí":
+            out.append(f"Marcaron los dos en {_nl(k1)} de los {_nl(len(C))} partidos {del_(h)} en casa y en {_nl(k2)} de los {_nl(len(F))} {del_(a)} fuera.")
+            out.append(f"{El(h)} solo se ha quedado sin marcar en casa {_nl(int((C.fthg == 0).sum()), True)} "
+                       f"{'vez' if int((C.fthg == 0).sum()) == 1 else 'veces'}; {el(a)}, fuera, {_nl(int((F.ftag == 0).sum()), True)}.")
+        else:
+            out.append(f"Alguno se quedó a cero en {_nl(len(C) - k1)} de los {_nl(len(C))} partidos {del_(h)} en casa y en "
+                       f"{_nl(len(F) - k2)} de los {_nl(len(F))} {del_(a)} fuera.")
+        cc = cara()
+        if cc:
+            out.append(cc[1])
+        return out
+    ml = re.match(r"([LV])_TOT(\d+\.5)$", m)
+    if ml:
+        L = float(ml.group(2))
+        t, X, casa = (h, C, True) if ml.group(1) == "L" else (a, F, False)
+        rv, Y = (a, F) if casa else (h, C)
+        gf = X.fthg if casa else X.ftag
+        gc_r = Y.fthg if casa else Y.ftag            # lo que encaja el rival: el visitante fuera (goles del local) o el local en casa
+        k = int((gf > L).sum()) if o == "más" else int((gf < L).sum())
+        out.append(f"{El(t)} ha marcado {'más' if o == 'más' else 'menos'} de {ln(L)} goles en {_nl(k)} de sus {_nl(len(X))} partidos "
+                   f"{'en casa' if casa else 'fuera'}, con {d1(gf.mean())} de media.")
+        out.append(f"{El(rv)} encaja {d1(gc_r.mean())} por partido {'fuera' if casa else 'en casa'}.")
+        return out
+    if m in ("CS_L", "CS_V"):
+        t, X, casa = (h, C, True) if m == "CS_L" else (a, F, False)
+        gc = X.ftag if casa else X.fthg
+        k = int((gc == 0).sum())
+        out.append(f"{El(t)} ha dejado la portería a cero en {_nl(k)} de sus {_nl(len(X))} partidos {'en casa' if casa else 'fuera'}.")
+        rv, Y = (a, F) if casa else (h, C)
+        gr = Y.ftag if casa else Y.fthg
+        out.append(f"{El(rv)} se ha quedado sin marcar {_nl(int((gr == 0).sum()), True)} "
+                   f"{'vez' if int((gr == 0).sum()) == 1 else 'veces'} {'fuera' if casa else 'en casa'}.")
+        return out
+    mh = _re_hcp.match(m)
+    if mh:
+        eq = h if mh.group(1) == "L" else a
+        k = int(mh.group(3))
+        prot = None
+        if (mh.group(2), o) in (("+", "sí"), ("-", "no")):
+            prot = eq if mh.group(2) == "+" else (a if eq == h else h)
+        tiene = None if prot else (eq if mh.group(2) == "-" else (a if eq == h else h))
+        if tiene:
+            X, casa = (C, True) if tiene == h else (F, False)
+            dif = (X.fthg - X.ftag) if casa else (X.ftag - X.fthg)
+            n_ = int((dif >= k + 1).sum())
+            out.append(f"{El(tiene)} ha ganado por {_nl(k + 1)} o más goles {_nl(n_, True)} {'vez' if n_ == 1 else 'veces'} "
+                       f"en sus {_nl(len(X))} partidos {'en casa' if casa else 'fuera'}.")
+            out.append(balance(tiene, X, casa))
+        else:
+            X, casa = (C, True) if prot == h else (F, False)
+            dif = (X.ftag - X.fthg) if casa else (X.fthg - X.ftag)
+            n_ = int((dif >= k + 1).sum())
+            out.append(f"{El(prot)} solo ha perdido por {_nl(k + 1)} o más goles {_nl(n_, True)} {'vez' if n_ == 1 else 'veces'} "
+                       f"en sus {_nl(len(X))} partidos {'en casa' if casa else 'fuera'}.")
+            out.append(balance(prot, X, casa))
+        return [f for f in out if f]
+    lado = None
+    if m in ("1X2", "DNB"):
+        lado = {"1": h, "2": a}.get(o)
+    elif m == "DOBLE":
+        lado = {"1X": h, "X2": a}.get(o)
+    elif m.startswith("WTN_"):
+        lado = h if m.endswith("L") else a
+    elif m in mk.BY_KEY and mk.BY_KEY[m].group == "Crear apuesta":
+        lado = h if m.startswith(("1_", "1X_")) else a if m.startswith(("2_", "X2_")) else None
+    if m == "1X2" and o == "X":
+        e1 = int((C.fthg == C.ftag).sum()); e2 = int((F.fthg == F.ftag).sum())
+        out.append(f"{El(h)} ha empatado {_nl(e1)} de sus {_nl(len(C))} partidos en casa y {el(a)}, {_nl(e2)} de sus {_nl(len(F))} fuera.")
+        cc = cara()
+        if cc:
+            out.append(cc[1])
+        return out
+    if lado:
+        rv = a if lado == h else h
+        out.append(balance(lado, C if lado == h else F, lado == h))
+        out.append(balance(rv, F if lado == h else C, lado != h))
+        fo = forma(lado) or forma(rv)
+        if fo:
+            out.append(fo)
+        if m.startswith(("1_Y_MAS", "2_Y_MAS", "1X_Y_MAS", "X2_Y_MAS", "1_Y_MENOS", "2_Y_MENOS", "1X_Y_MENOS", "X2_Y_MENOS")):
+            mm_ = re.search(r"(MAS|MENOS)(\d)(\d)$", m)
+            if mm_:
+                L = float(f"{mm_.group(2)}.{mm_.group(3)}")
+                X = C if lado == h else F
+                kk = int((tot(X) > L).sum()) if mm_.group(1) == "MAS" else int((tot(X) < L).sum())
+                out.append(f"En {_nl(kk)} de esos {_nl(len(X))} partidos {del_(lado)} {'en casa' if lado == h else 'fuera'} hubo "
+                           f"{'más' if mm_.group(1) == 'MAS' else 'menos'} de {ln(L)} goles.")
+        return [f for f in out if f]
+    me = _re_est.match(m)
+    if me:
+        cols = {"C": ("hc", "ac", "córners"), "T": (None, None, "tarjetas"), "TP": ("hst", "ast", "tiros a puerta"),
+                "TI": ("hs", "as_", "tiros"), "FJ": ("hoff", "aoff", "fueras de juego"), "PA": ("hsav", "asav", "paradas")}
+        kh, ka, lbl = cols.get(me.group(1), (None, None, ""))
+        def serie(X, lado_):
+            if me.group(1) == "T":
+                return (X.hy.fillna(0) + X.hr.fillna(0)) if lado_ == "h" else (X.ay.fillna(0) + X.ar.fillna(0))
+            return X[kh] if lado_ == "h" else X[ka]
+        Cv, Fv = C.dropna(subset=[c for c in (kh, ka) if c]), F.dropna(subset=[c for c in (kh, ka) if c])
+        if len(Cv) < 3 or len(Fv) < 3:
+            return out
+        Ls = re.search(r"(\d+\.5)$", m)
+        L = float(Ls.group(1)) if Ls else None
+        if me.group(2) == "TOT" and L is not None:
+            t1, t2 = serie(Cv, "h") + serie(Cv, "a"), serie(Fv, "h") + serie(Fv, "a")
+            out.append(f"En los partidos {del_(h)} en casa salen {d1(t1.mean())} {lbl} de media; en los {del_(a)} fuera, {d1(t2.mean())}.")
+            k1 = int((t1 > L).sum()) if o == "más" else int((t1 < L).sum())
+            k2 = int((t2 > L).sum()) if o == "más" else int((t2 < L).sum())
+            out.append(f"{'Más' if o == 'más' else 'Menos'} de {ln(L)}: {_nl(k1)} de {_nl(len(Cv))} veces en casa {del_(h)} y "
+                       f"{_nl(k2)} de {_nl(len(Fv))} fuera {del_(a)}.")
+        elif me.group(2) in ("L", "V") and L is not None:
+            casa = me.group(2) == "L"
+            t, X, Y = (h, Cv, Fv) if casa else (a, Fv, Cv)
+            pro = serie(X, "h" if casa else "a")
+            contra = serie(Y, "h" if casa else "a")     # lo que concede el rival en su condición
+            k = int((pro > L).sum()) if o == "más" else int((pro < L).sum())
+            verbo = "ve" if me.group(1) == "T" else "saca" if me.group(1) == "C" else "hace"
+            out.append(f"{El(t)} {verbo} {d1(pro.mean())} {lbl} por partido {'en casa' if casa else 'fuera'}; "
+                       f"{'más' if o == 'más' else 'menos'} de {ln(L)} en {_nl(k)} de {_nl(len(X))}.")
+            if me.group(1) != "T":
+                out.append(f"{El(a if casa else h)} concede {d1(contra.mean())} {'fuera' if casa else 'en casa'}.")
+        elif me.group(2) == "1X2":
+            t = {"1": h, "2": a}.get(o)
+            if t:
+                X, casa = (Cv, True) if t == h else (Fv, False)
+                pro, con = (serie(X, "h"), serie(X, "a")) if casa else (serie(X, "a"), serie(X, "h"))
+                k = int((pro > con).sum())
+                out.append(f"{El(t)} ha tenido más {lbl} que su rival en {_nl(k)} de sus {_nl(len(X))} partidos {'en casa' if casa else 'fuera'}.")
+        return out
+    if m.startswith("POS_L"):
+        Cv, Fv = C.dropna(subset=["hposs"]), F.dropna(subset=["hposs"])
+        if len(Cv) >= 3 and len(Fv) >= 3:
+            out.append(f"{El(h)} tiene el balón un {round(Cv.hposs.mean())} % del tiempo en casa; {el(a)}, fuera, un {round(100 - Fv.hposs.mean())} %.")
+        return out
+    if m.startswith("F_TOT"):
+        Cv, Fv = C.dropna(subset=["hf", "af"]), F.dropna(subset=["hf", "af"])
+        if len(Cv) >= 3 and len(Fv) >= 3:
+            out.append(f"En los partidos {del_(h)} en casa se pitan {d1((Cv.hf + Cv.af).mean())} faltas de media; "
+                       f"en los {del_(a)} fuera, {d1((Fv.hf + Fv.af).mean())}.")
+        return out
+    return out
+
+
+def _porque_rec(r: dict, home: str, away: str, res: dict | None = None, as_html: bool = False) -> str:
     """El porqué de una recomendación, para el «Más info» de la ficha del partido y del billete de Apuestas (pedido el
     12/12/2026: «que diga el por qué de cada apuesta, pero que le tengas que apretar a algo tipo "más info"… que no salga
     en la página principal»). Frases cortas con las cifras del modelo, sin fórmulas."""
@@ -6254,7 +6534,7 @@ def _porque_rec(r: dict, home: str, away: str, res: dict | None = None) -> str:
         g = rws[(rws.match_id == mid) & (rws.market == "EXP")]
         for mdl in ("ml", "blend"):      # el blend manda si lo hay
             E.update(dict(zip(g[g.model == mdl].outcome, g[g.model == mdl].value)))
-    frases = []
+    frases, datos = [], []
     for l in r["legs"]:
         try:
             f = _porque_leg(l["market"], l["outcome"], home, away, P, R, E)
@@ -6264,6 +6544,12 @@ def _porque_rec(r: dict, home: str, away: str, res: dict | None = None) -> str:
         for s in re.split(r"(?<=\.) ", f):
             if s and s not in frases:
                 frases.append(s)
+        try:        # lo que ha pasado esta temporada (18/12/2026)
+            for d_ in _datos_leg(l["market"], l["outcome"], home, away, mid):
+                if d_ and d_ not in datos:
+                    datos.append(d_)
+        except Exception as ex:
+            print(f"[aviso] datos de la apuesta ({home}-{away}, {l['market']}): {ex}")
     p = round(100 * float(r["prob"]))
     l0 = r["legs"][0]
     if len(r["legs"]) == 1 and l0["market"] == "DOBLE" and l0["outcome"] in ("1X", "X2"):   # que cuadre con las dos cifras de arriba
@@ -6274,11 +6560,17 @@ def _porque_rec(r: dict, home: str, away: str, res: dict | None = None) -> str:
     dz = ("ninguna", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez")
     k = max(1, min(10, round(p / 10)))
     cada = ("casi " if p - 10 * k <= -2 else "algo más de " if p - 10 * k >= 2 else "") + f"{dz[k]} de cada diez veces"
+    cierre = ""
     if len(r["legs"]) > 1:
-        frases.append(f"Las {('dos', 'tres', 'cuatro')[min(len(r['legs']), 4) - 2]} juntas salen {cada}.")
+        cierre = f"Las {('dos', 'tres', 'cuatro')[min(len(r['legs']), 4) - 2]} juntas salen {cada}."
     elif r["legs"][0]["market"] not in ("DNB", "1X2"):
-        frases.append(f"Con todo, sale {cada}.")
-    return " ".join(frases)
+        cierre = f"Con todo, sale {cada}."
+    if not as_html:
+        return " ".join(frases + ([cierre] if cierre else []))
+    datos = datos[:5]
+    return ((f"<p class='rc-mt'><b>Nuestro cálculo</b>{e(' '.join(frases))}</p>" if frases else "")
+            + (f"<p class='rc-mt'><b>Esta temporada</b></p><ul class='rc-dl'>{''.join(f'<li>{e(d_)}</li>' for d_ in datos)}</ul>" if datos else "")
+            + (f"<p class='rc-cl'>{e(cierre)}</p>" if cierre else ""))
 
 
 def _c(v: float) -> str:
