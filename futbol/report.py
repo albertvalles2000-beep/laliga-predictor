@@ -5965,7 +5965,7 @@ def _porque_apuesta(market: str, outcome: str, h: str, a: str, cm) -> str:
     p1, px, p2 = (float(d.get(("1X2", k), np.nan)) for k in ("1", "X", "2"))
     El = lambda t: nombres.el(t, True)
     Al = lambda t: (lambda x: x[:1].upper() + x[1:])(nombres.al(t))
-    fam = market.split("_")[0] if not market.startswith(("L_TOT", "V_TOT")) else "TOT"
+    fam = market.split("_")[0] if not market.startswith(("L_TOT", "V_TOT", "TOT")) else "TOT"
     if market in ("1X2", "DOBLE", "DNB", "MARGEN") or fam in ("HCP", "GANA", "WTN", "CS"):
         if p1 != p1:
             return ""
@@ -5989,6 +5989,11 @@ def _porque_apuesta(market: str, outcome: str, h: str, a: str, cm) -> str:
     col = "prob_raw" if "prob_raw" in cm.columns else "prob"
     if fam in ("TOT", "BTTS", "H1", "H2", "EXACTOS", "PAR") and {"L_TOT0.5", "V_TOT0.5"} <= set(z.index):
         lh, la = (-np.log(max(float(z.loc[k, col]), 1e-9)) for k in ("L_TOT0.5", "V_TOT0.5"))
+        return f"Se esperan {lh + la:.1f} goles.".replace(".", ",", 1)
+    # Segunda no guarda los goles de cada equipo; la portería a cero del otro dice lo mismo (CS_V «sí» = el local no marca)
+    w = cm[cm.market.isin(["CS_L", "CS_V"]) & (cm.outcome == "sí")].set_index("market")
+    if fam in ("TOT", "BTTS", "H1", "H2", "EXACTOS", "PAR") and {"CS_L", "CS_V"} <= set(w.index):
+        lh, la = (-np.log(max(float(w.loc[k, col]), 1e-9)) for k in ("CS_V", "CS_L"))
         return f"Se esperan {lh + la:.1f} goles.".replace(".", ",", 1)
     return ""
 
