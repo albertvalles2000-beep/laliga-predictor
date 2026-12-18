@@ -174,7 +174,9 @@ JS = r"""<script>
     k = b.dataset.k; sec.querySelectorAll(".cpa-b button").forEach(o => o.setAttribute("aria-pressed", String(o === b))); tip.hidden = true; pinta(); }));
   pinta();
   addEventListener("hashchange", () => { if (location.hash === "#como-acaba") pinta(); });   // al abrirla, las líneas se vuelven a dibujar
-  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (svg.getBoundingClientRect().width) pinta(); }, 200); });
+  let rz; const rd = () => { clearTimeout(rz); rz = setTimeout(() => { const w = Math.round(svg.getBoundingClientRect().width);
+    if (w && Math.max(320, Math.min(1000, w)) !== W) pinta(); }, 120); };   // al verse por primera vez o al girar el móvil
+  if (window.ResizeObserver) new ResizeObserver(rd).observe(svg); else addEventListener("resize", rd);
  };
  init(document); (window.__secIni = window.__secIni || []).push(init);
 })();
