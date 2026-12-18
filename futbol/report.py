@@ -1766,6 +1766,33 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 .estado .es-l .fr { width: 18px; height: 18px; font-size: 10.5px; }
 .estado .es-l .ek-s { font: 400 16px/1 var(--titular, "Anton", sans-serif); color: var(--navy); letter-spacing: .02em; text-align: right; }
 .estado .es-l .ek-s small { display: block; margin-top: 2px; font: 500 10px var(--body); color: #5b6875; letter-spacing: 0; }
+/* tocar 4G, 3E o 1P enseña contra quién fue (opción A de los bocetos, 18/12/2026) */
+.estado .es-pp small { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; white-space: normal; overflow: visible; margin-top: 4px; }
+.estado .es-lt { border: 0; font: 700 12.5px/1 var(--display); padding: 5px 6px; min-height: 28px; min-width: 32px; cursor: pointer; background: rgba(18,38,58,.08);
+  color: inherit; transition: background .15s, transform .15s; }
+.estado .es-lt:hover { transform: scale(1.06); } .estado .es-lt:focus-visible { outline: 2px solid #f0b23e; outline-offset: 1px; }
+.estado .es-lt.G { box-shadow: inset 0 -2px 0 #2f7d4a; } .estado .es-lt.E { box-shadow: inset 0 -2px 0 #8a96a3; } .estado .es-lt.P { box-shadow: inset 0 -2px 0 #c0392b; }
+.estado .es-pp.on .es-lt { background: rgba(255,255,255,.14); }
+.estado .es-ps .es-lt[aria-expanded=true] { background: #f0b23e; color: #12263a; }
+.estado .es-lt0 { font: 700 12.5px/1 var(--display); font-style: normal; padding: 5px 4px; opacity: .55; }
+.estado .es-gl { font-style: normal; font-size: 12px; opacity: .85; }
+.estado .es-pop { grid-column: 1 / -1; background: #12263a; color: #fff; padding: 10px 12px 8px; position: relative; margin-top: 4px; }
+.estado .es-pop::before { content: ""; position: absolute; top: -6px; left: var(--x, 30px); border: 7px solid transparent; border-top: 0; border-bottom-color: #12263a; }
+.estado .es-pop.entra { animation: esPop .22s ease-out backwards; }
+@keyframes esPop { from { opacity: 0; transform: translateY(-4px); } }
+.estado .es-pop h6 { margin: 0 0 6px; font: 700 11px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: #ffd28a; }
+.estado .es-mt { display: grid; grid-template-columns: 20px minmax(0, 1fr) 16px auto 40px; gap: 8px; align-items: center; min-height: 32px; padding: 3px 4px;
+  color: #fff; text-decoration: none; transition: background .15s; }
+.estado .es-mt[hidden] { display: none; }
+.estado .es-mt:hover, .estado .es-mt:focus-visible { background: rgba(255,255,255,.1); }
+.estado .es-mt > span:not(.es-mv) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.estado .es-mv { width: 14px; height: 14px; background: #ffd28a; -webkit-mask: var(--es-ico) center / contain no-repeat; mask: var(--es-ico) center / contain no-repeat; }
+.estado .es-mt[data-v=c] { --es-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 7.5 8 2.5l6 5V14H10v-4H6v4H2z'/%3E%3C/svg%3E"); }
+.estado .es-mt[data-v=f] { --es-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 8.6v-1.3L9.4 4.2V1.6C9.4.9 8.8.4 8 .4s-1.4.5-1.4 1.2v2.6L1 7.3v1.3l5.6-1.6v3.5L5 11.6v1.1l3-.8 3 .8v-1.1l-1.6-1.1V7z'/%3E%3C/svg%3E"); }
+.estado .es-pop.sv .es-mv { visibility: hidden; }
+.estado .es-mt b { font: 400 17px/1 var(--titular, "Anton", sans-serif); letter-spacing: .02em; text-align: right; }
+.estado .es-mt small { font-size: 12px; color: #c9d6e2; text-align: right; }
+@media (prefers-reduced-motion: reduce) { .estado .es-pop.entra { animation: none; } .estado .es-lt:hover { transform: none; } }
 @media (max-width: 760px) {
   .estado .es-g { grid-template-rows: none; row-gap: 22px; }
   .estado .es-t { grid-row: auto; grid-template-rows: none; }
@@ -4429,6 +4456,25 @@ def _ultimos_todas(team: str, before, n: int = 6) -> list[dict]:
     return sorted(rows, key=lambda x: x["date"], reverse=True)[:n]
 
 
+def _liga_partidos(team: str, before) -> list[dict]:
+    """Los partidos de liga de la temporada antes de la fecha (los mismos que cuentan en `_tablas`), del más reciente al
+    más antiguo, con el resultado para el equipo y el marcador como fue."""
+    m = MATCHES_REF.get("m")
+    if m is None:
+        return []
+    kn = pd.Timestamp(before)
+    kn = (kn.tz_convert("Europe/Madrid").tz_localize(None) if kn.tzinfo else kn).normalize()
+    season = m[m.date <= kn].season.max()
+    p = m[m.played & (m.season == season) & (m.date < kn) & ((m.home == team) | (m.away == team))]
+    out = []
+    for r in p.sort_values("date", ascending=False).itertuples():
+        casa = r.home == team
+        gf, ga = (int(r.fthg), int(r.ftag)) if casa else (int(r.ftag), int(r.fthg))
+        out.append({"mid": r.match_id, "date": pd.Timestamp(r.date), "home": casa, "rival": r.away if casa else r.home,
+                    "hg": int(r.fthg), "ag": int(r.ftag), "r": "G" if gf > ga else "E" if gf == ga else "P"})
+    return out
+
+
 def _eq_lk(team: str, inner: str, cls: str = "", ok=True) -> str:
     """El equipo enlazado a su ficha (18/12/2026: «en Cómo llegan, los equipos tienen que ser clicables»). `ok` falso
     (un rival de Copa o de Europa, que no tiene ficha) lo deja como texto."""
@@ -4462,10 +4508,22 @@ def estado_html(home: str, away: str, before) -> str:
             desde = f" · desde {MES[d.month - 1]} {d.year}"
         coach = (f"<p class='es-co'><span>Entrenador</span><a class='en-a' href='#ent-{tslug(team)}'><b>{e(_nombre_ent(en['entrenador']))}</b></a>{e(desde)}</p>"
                  if en.get("entrenador") else "")   # como se le conoce, no el nombre legal, y se puede pulsar
-        rec = lambda x: f"{x['g']}G {x['e']}E {x['p']}P · {x['gf']}-{x['gc']}" if x and x["pj"] else "sin partidos"
-        pos = "".join(f"<div class='es-pp{' on' if k == hl else ''}'><b>{x['pos']}.º</b><span>{lab}</span><small>{rec(x)}</small></div>"
+        # cada G, E y P se puede tocar para ver contra quién fue (opción A de los bocetos, 18/12/2026): una burbuja con
+        # los partidos de ese tramo, con el marcador como fue (el de casa a la izquierda) y enlace a su ficha
+        ML = _liga_partidos(team, before)
+        rec = lambda k, x: ("".join(f"<button type='button' class='es-lt {L}' data-k='{k}{L}' aria-expanded='false'>{x[L.lower()]}{L}</button>"
+                                    if x[L.lower()] else f"<i class='es-lt0'>0{L}</i>" for L in "GEP")
+                            + f"<i class='es-gl'>· {x['gf']}-{x['gc']}</i>") if x and x["pj"] else "sin partidos"
+        pos = "".join(f"<div class='es-pp{' on' if k == hl else ''}'><b>{x['pos']}.º</b><span>{lab}</span><small>{rec(k, x)}</small></div>"
                       for k, lab, x, hl in (("g", "General", g, ""), ("c", "En casa", c, "c" if venue == "home" else ""),
                                             ("f", "Fuera", f, "f" if venue == "away" else "")) if x)
+        if ML:
+            filas = "".join(
+                f"<a class='es-mt' data-v='{'c' if y['home'] else 'f'}' data-r='{y['r']}' href='#{slug(y['mid'])}-final'>"
+                f"{crests.img(y['rival'], 20)}<span>{e(nombres.corto(y['rival']))}</span>"
+                f"<span class='es-mv' title='{'En casa' if y['home'] else 'Fuera'}'></span>"   # el dibujo va en el CSS (pesa menos)
+                f"<b>{y['hg']}-{y['ag']}</b><small>{y['date']:%d/%m}</small></a>" for y in ML)
+            pos += f"<div class='es-pop' hidden><h6></h6><div class='es-mts'>{filas}</div></div>"
         emp = f"<p class='es-e'>Empates: <b>{g['e']}</b> de {g['pj']}</p>" if g and g["pj"] else ""
         try:
             from . import todas
@@ -5716,6 +5774,24 @@ DYN_JS = r"""<script>
   let lastY = scrollY; const movil = matchMedia("(max-width: 700px)");
   addEventListener("scroll", () => { const y = scrollY;
     top.classList.toggle("on", y > 700 && (!movil.matches || y < lastY - 2)); if (Math.abs(y - lastY) > 2) lastY = y; }, {passive: true});
+  document.addEventListener("click", ev => {   // «Cómo llegan»: tocar 4G, 3E o 1P enseña esos partidos (opción A, 18/12/2026)
+    const bt = ev.target.closest(".es-lt"); if (!bt || bt.tagName !== "BUTTON") return;
+    const ps = bt.closest(".es-ps"), pop = ps && ps.querySelector(".es-pop"); if (!pop) return;
+    const was = bt.getAttribute("aria-expanded") === "true";
+    ps.querySelectorAll("button.es-lt").forEach(x => x.setAttribute("aria-expanded", "false"));
+    if (was) { pop.hidden = true; return; }
+    bt.setAttribute("aria-expanded", "true");
+    const t = bt.dataset.k[0], L = bt.dataset.k[1];
+    let n = 0;
+    pop.querySelectorAll(".es-mt").forEach(a => { const ok = a.dataset.r === L && (t === "g" || a.dataset.v === t); a.hidden = !ok; n += ok; });
+    pop.querySelector("h6").textContent = ({G: n === 1 ? "La victoria" : "Las victorias", E: n === 1 ? "El empate" : "Los empates", P: n === 1 ? "La derrota" : "Las derrotas"})[L]
+      + ({g: " en la liga", c: " en casa", f: " fuera de casa"})[t];
+    pop.classList.toggle("sv", t !== "g");
+    pop.hidden = false;
+    const r0 = ps.getBoundingClientRect(), r1 = bt.getBoundingClientRect();
+    pop.style.setProperty("--x", Math.max(10, r1.left - r0.left + r1.width / 2 - 7) + "px");
+    pop.classList.remove("entra"); void pop.offsetWidth; pop.classList.add("entra");
+  });
   document.addEventListener("click", ev => {   // bajas plegadas debajo del Partido de la jornada (10/12/2026)
     const b = ev.target.closest(".st-pl-b"); if (!b) return;
     const d = document.getElementById(b.getAttribute("aria-controls")); if (!d) return;
@@ -6018,7 +6094,10 @@ def pick_of_day(prev: list) -> str:
     up = [x for x in prev if x[2] == x[2]]
     if not up:
         return ""
-    if config.SEGUNDA:
+    # Segunda lleva «La apuesta de la jornada» como Primera (18/12/2026: «primera, segunda y femenino tiene que ser
+    # igual»); el fijo del 1 X 2 queda solo para cuando no hay ninguna recomendada
+    b = best_bet([x[5] for x in up if len(x) > 5 and x[5]])
+    if config.SEGUNDA and not b:
         x = max(up, key=lambda x: max(x[2], x[3], x[4]))
         k = int(np.argmax([x[2], x[3], x[4]]))
         sid_ = slug(x[5]) if len(x) > 5 and x[5] else ""
@@ -6030,7 +6109,6 @@ def pick_of_day(prev: list) -> str:
                 f"<span class='pl'>Fijo de la jornada</span><span class='pv'><b>{'1X2'[k]} · {e(signo[0].upper() + signo[1:])}</b>{e(x[0])} – {e(x[1])}"
                 f"<small class='pw'>{e(porque)}</small></span>"
                 f"<span class='pgo'>Ver el partido →</span></a>")
-    b = best_bet([x[5] for x in up])
     if not b:
         return ""
     return (f"<a class='potd' href='#{b['sid']}'><span class='pz-cr'>{crests.img(b['home'], 48)}{crests.img(b['away'], 48)}</span>"
@@ -6393,12 +6471,11 @@ def portada_json(md: int) -> None:
         pick = None
         up = [x for x in J.get("prev", []) if x[2] == x[2]]
         if up and J.get("up"):
-            if config.SEGUNDA:
+            pick = best_bet([x[5] for x in up if len(x) > 5 and x[5]])   # Segunda, igual que Primera (18/12/2026)
+            if config.SEGUNDA and not pick:
                 x = max(up, key=lambda x: max(x[2], x[3], x[4]))
                 k = int(np.argmax([x[2], x[3], x[4]]))
                 pick = {"label": f"Fijo: {'1X2'[k]}", "home": x[0], "away": x[1], "prob": float(max(x[2], x[3], x[4])), "value": None}
-            else:
-                pick = best_bet([x[5] for x in up])
         season = m[m.played].season.max()
         pl = m[m.played & (m.season == season)]
         st = {}
