@@ -417,7 +417,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .brand { display: flex; align-items: center; font: 700 17px var(--brand); text-transform: uppercase; letter-spacing: .01em; color: #fff; text-decoration: none; white-space: nowrap; }
 .brand span { color: var(--sky); margin-left: 5px; }
-.brand-i { width: 26px; height: 20px; margin-right: 9px; color: var(--sky); flex: none; }
+.brand-i { width: 25px; height: 22px; margin-right: 9px; color: var(--sky); flex: none; }
 .tabs { display: flex; overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
 .tabs a { display: flex; align-items: center; padding: 0 13px; font: 500 14px var(--display); text-transform: uppercase; color: var(--navy-ink);

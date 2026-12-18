@@ -36,7 +36,7 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
 - No hay «Once de la jornada»: lo quitó el 6/12/2026 porque no le gusta. No se vuelve a proponer.
 - Nombre (17/12/2026): la web se llama **«Al Segundo Palo»** (elegido entre muchas propuestas con dominio libre; ya tienen el
   dominio). En todo lo público sustituye a «El Laboratorio»: va en Bebas Neue y mayúsculas (la 2 de doce letras; la Chakra Petch no le gustó) con «Palo» en ámbar y la
-  jugada dibujada a tiza delante (boceto C, «Dibujado a tiza», elegido entre «El centro al segundo palo» y «Escudo de club»), `tema.NOMBRE` y
+  jugada dibujada a tiza delante (desde el 18/12, el logo T1 «Pizarra a tiza, un poco más lejos», ver abajo), `tema.NOMBRE` y
   `tema.marca_svg()`. Por dentro (código, skills, documentos) se sigue diciendo «el Laboratorio».
 - Portada (6/12/2026, por la noche): el nombre (entonces «El Laboratorio») va en Chakra Petch (la eligió entre tres; también en la
   barra de todas las páginas); no hay banda «Hoy» (repetía la barra de resultados y la cuenta atrás; no se vuelve a
@@ -250,6 +250,9 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   `#f0b23e` y celeste `#4fc3f7`), el gol relleno y el resto en aro, con el botón «Los dos / A / B» encima del campo para
   resaltar uno; la bola crece al pasar el ratón y todos los tiros enseñan su tarjeta. En el motor se adopta la **causa
   «marcador» calculada** (motor2-1: de cada fallo de posesión o tiros se calcula si lo explica cómo fue el marcador) y el
-  punto «Tiros desde fuera del área» **se da la vuelta**: ahora es «Tiros desde dentro del área» (lectura v17). Logo: le
-  gusta la idea de **la línea de gol vista desde arriba** (boceto 8), pero más cuidada; segunda tanda de bocetos en
-  https://claude.ai/artifact/CNqaPGGCiCEsRKTQWo8dba, pendiente de que elija.
+  punto «Tiros desde fuera del área» **se da la vuelta**: ahora es «Tiros desde dentro del área» (lectura v17). **Logo nuevo**
+  (elegido tras cuatro tandas de bocetos: portería y palos → «la línea de gol» → «el centro con rosca» → «pizarra a
+  tiza»): el **T1, «Pizarra a tiza, un poco más lejos»**: la portería vista desde arriba, la X de quien centra, la
+  flecha ámbar a rayas que se abre hacia fuera y se cierra al segundo palo («de fuera a dentro») y el balón esperando,
+  todo con trazo de tiza (`tema.marca_svg()`); la flecha corre al abrir la página y al pasar el ratón por el nombre. Le
+  gustó la versión vintage de pizarra; el escudo, el sello, el balón de cuero y las rayas de los 70 no los eligió.

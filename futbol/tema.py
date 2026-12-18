@@ -29,19 +29,20 @@ NOMBRE = "Al Segundo Palo"
 
 
 def marca_svg(cls: str = "brand-i", tiza: bool = False) -> str:
-    """El dibujo de la marca. `tiza`: trazo fino con el temblor de la tiza, para verlo en grande (la entrada de la Portada);
-    sin él, trazo grueso y limpio, para la barra y los iconos pequeños."""
-    g, fl, defs = (4.5, ' filter="url(#asp-tiza)"', '<defs><filter id="asp-tiza"><feTurbulence type="fractalNoise" baseFrequency=".9" '
-                   'numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter></defs>') if tiza else (8, "", "")
-    return (f'<svg class="{cls}" viewBox="0 0 130 100" aria-hidden="true">{defs}<g fill="none" stroke-linecap="round" stroke-linejoin="round"{fl}>'
-            f'<path d="M34 8H96V32H34Z" stroke="currentColor" stroke-width="{g}"/>'
-            + (f'<path d="M54 8V1M76 8V1" stroke="currentColor" stroke-width="{g}"/>' if tiza else "")
-            + f'<path d="M14 92C18 56 42 38 84 26" stroke="#f0b23e" stroke-width="{g + 1}"/>'
-            f'<path d="M72 16L88 26L76 38" stroke="#f0b23e" stroke-width="{g + 1}"/>'
-            f'<circle cx="62" cy="70" r="{8 if tiza else 9}" stroke="currentColor" stroke-width="{g - 1 if tiza else 7}"/>'
-            f'<path d="M98 52l14 14M112 52l-14 14" stroke="currentColor" stroke-width="{g - 1 if tiza else 7}"/>'
-            + ('<circle cx="94" cy="36" r="6" stroke="#f0b23e" stroke-width="3.5"/>' if tiza else "")
-            + '</g></svg>')
+    """El dibujo de la marca (18/12/2026, boceto T1 «Pizarra a tiza, un poco más lejos»): la portería vista desde arriba,
+    la X de quien centra y la flecha ámbar a rayas que se abre hacia fuera y se cierra al segundo palo, donde espera el
+    balón. Siempre con el temblor de la tiza; `tiza` (la entrada de la Portada, en grande) lo pinta con trazo más fino."""
+    g = 4.5 if tiza else 6
+    return (f'<svg class="{cls}" viewBox="1 7 96 86" aria-hidden="true"><defs><filter id="asp-tiza" x="-10%" y="-10%" width="120%" height="120%">'
+            '<feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs>'
+            '<g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#asp-tiza)">'
+            f'<path d="M6 30H94" stroke="currentColor" stroke-width="2.5" opacity=".5"/>'
+            f'<path d="M34 30V12H74V30" stroke="currentColor" stroke-width="{g + .5}"/>'
+            f'<circle cx="74" cy="38" r="6" stroke="currentColor" stroke-width="{g - .5}"/>'
+            f'<path d="M5 66l9 10M14 66l-9 10" stroke="currentColor" stroke-width="{g}"/>'
+            f'<path class="asp-tr" d="M14 76C36 96 68 88 69 50" stroke="#f0b23e" stroke-width="{g}" stroke-dasharray="7 6"/>'
+            f'<path d="M63.8 56.1L69 50L72.9 57" stroke="#f0b23e" stroke-width="{g}"/>'
+            '</g></svg>')
 
 
 CSS_PIZARRA = """
@@ -260,7 +261,7 @@ a.pl:hover, a.pl:focus-visible, a.en-a:hover, a.en-a:focus-visible, .tm-meta a:h
 :root { --titular: "Anton", "Roboto Condensed", "Arial Narrow", sans-serif; }
 /* el nombre en la barra (17/12/2026): «AL SEGUNDO PALO» en Bebas Neue, «Palo» en ámbar y la jugada a tiza delante */
 .brand { font: 400 25px/1 "Bebas Neue", "Anton", "Roboto Condensed", sans-serif !important; text-transform: uppercase !important; letter-spacing: .02em !important; color: #fff !important; }
-.brand span { color: #f0b23e !important; margin-left: 6px; } .brand-i { color: #e9eef3 !important; width: 30px !important; height: 23px !important; margin-right: 10px !important; }
+.brand span { color: #f0b23e !important; margin-left: 6px; } .brand-i { color: #e9eef3 !important; width: 29px !important; height: 26px !important; margin-right: 10px !important; }
 /* contraste: lo que el medidor encontró justo sobre claro (enlaces, etiquetas ámbar, cifras blancas sobre barras pálidas) */
 :root { --accent: #235a9f; }
 .chip.warn, .tag.sig, .dl-r.r-medio { color: #8a5a00 !important; } .dl-r.r-bajo { color: #1f6b40 !important; } .dl-r.r-alto { color: #a93226 !important; }
@@ -293,7 +294,7 @@ a.tm-c:hover, a.ld:hover, a.ur:hover, .tb:hover { transform: translateY(-3px); b
 html.ab-min .appbar { transform: translateY(calc(-1 * var(--abt-h, 54px))); box-shadow: 0 10px 22px -16px rgba(8,18,30,.7); }
 .ab-mini { display: none !important; align-items: center; flex: none; margin-right: 18px; padding-right: 18px; border-right: 1px solid rgba(255,255,255,.14);
   text-decoration: none; }
-.brand.ab-mini { font-size: 21px !important; } .ab-mini .brand-i { width: 24px !important; height: 18px !important; margin-right: 8px !important; }
+.brand.ab-mini { font-size: 21px !important; } .ab-mini .brand-i { width: 23px !important; height: 21px !important; margin-right: 8px !important; }
 html.ab-min .ab-mini { display: flex !important; animation: ab-mini .25s ease; }
 @keyframes ab-mini { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
 .appbar .lg-switch a, .appbar .lg-switch span { position: relative; font: 700 12.5px var(--display) !important; letter-spacing: .14em !important; color: #b3c1d0 !important;
@@ -406,6 +407,10 @@ JS_BARRA = """<script>(() => {      // barra que se comprime al bajar y barra de
 # manden otra vez los estilos normales (el salto al pasar el ratón, por ejemplo).
 CSS_MOV = """
 @media (prefers-reduced-motion: no-preference) {
+  /* la marca: el centro corre de la X al segundo palo al abrir la página y al pasar el ratón por el nombre (18/12/2026) */
+  .asp-tr { animation: asp-corre 1.8s cubic-bezier(.3,.6,.4,1) .3s 1 backwards; }
+  .brand:hover .asp-tr, .pf-t:hover .asp-tr { animation: asp-corre 1s linear infinite; }
+  @keyframes asp-corre { from { stroke-dashoffset: 52; } to { stroke-dashoffset: 0; } }
   /* listas, rejillas y tablas: los elementos entran uno detrás de otro */
   .mv-s:not(.mv-on) > .mv-i { opacity: 0; }
   .mv-on > .mv-i { animation: mv-up .5s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--i, 0) * 45ms); }
