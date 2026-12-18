@@ -49,7 +49,8 @@
     "ini": null,
     "fin": null
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Almería": {
   "qid": "Q2671442",
@@ -81,7 +82,8 @@
     "ini": "2018-04-25",
     "fin": "2021-06-30"
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Andorra": {
   "qid": "Q137211507",
@@ -98,7 +100,8 @@
     "ini": "2026-01-01",
     "fin": null
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Athletic Club": {
   "qid": "Q61709977",
@@ -126,7 +129,8 @@
     "ini": "2020-12-13",
     "fin": "2021-06-30"
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Atlético de Madrid": {
   "qid": "Q258115",
@@ -148,7 +152,8 @@
     "ini": "2011-01-19",
     "fin": "2011-06-01"
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Barcelona": {
   "qid": "Q577384",
@@ -185,7 +190,8 @@
     "ini": null,
     "fin": null
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Burgos": {
   "qid": "Q3824000",
@@ -212,7 +218,8 @@
     "ini": "2020-01-01",
     "fin": "2022-01-01"
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Celta B": {
   "qid": "Q12382798",
@@ -229,7 +236,8 @@
     "ini": "2024-01-01",
     "fin": null
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Celta de Vigo": {
   "qid": "Q20534503",
@@ -246,7 +254,8 @@
     "ini": "2024-03-12",
     "fin": null
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Córdoba": {
   "qid": "Q3779635",
@@ -273,7 +282,8 @@
     "ini": null,
     "fin": null
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Deportivo": {
   "qid": "Q602465",
@@ -295,7 +305,8 @@
     "ini": "2023-10-11",
     "fin": null
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Espanyol": {
   "qid": "Q106834887",
@@ -317,7 +328,8 @@
     "ini": "2024-07-01",
     "fin": "2026-05-27"
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Getafe": {
   "qid": "Q3323802",
@@ -339,7 +351,8 @@
     "ini": "2021-05-27",
     "fin": "2022-06-03"
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Girona": {
   "qid": "Q939408",
@@ -356,7 +369,8 @@
     "ini": "2026-07-01",
     "fin": null
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Granada": {
   "qid": "Q1704254",
@@ -393,7 +407,8 @@
     "ini": "2012-12-12",
     "fin": "2013-05-19"
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Levante": {
   "qid": "Q112860643",
@@ -403,14 +418,15 @@
   "paises": [
    "Portugal"
   ],
-  "img": "Luís Castro 2022.png",
+  "img": "Wiki luis castro presentación ciutat.webp",
   "clubes": [
    {
     "club": "Levante Unión Deportiva",
     "ini": "2025-12-20",
     "fin": null
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Mallorca": {
   "qid": "Q440855",
@@ -442,7 +458,8 @@
     "ini": "2023-04-03",
     "fin": "2023-11-05"
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Osasuna": {
   "qid": "Q13422032",
@@ -474,7 +491,8 @@
     "ini": null,
     "fin": null
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Racing": {
   "qid": "Q58839682",
@@ -501,7 +519,8 @@
     "ini": "2018-11-18",
     "fin": "2019-12-21"
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Rayo Vallecano": {
   "qid": "Q10556689",
@@ -543,7 +562,8 @@
     "ini": null,
     "fin": null
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Real Betis": {
   "qid": "Q296036",
@@ -570,7 +590,8 @@
     "ini": null,
     "fin": null
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Real Madrid": {
   "qid": "Q79983",
@@ -652,7 +673,8 @@
     "ini": null,
     "fin": null
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Real Oviedo": {
   "qid": "Q11576",
@@ -669,7 +691,8 @@
     "ini": "2026-11-09",
     "fin": null
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Real Sociedad": {
   "qid": "Q80310717",
@@ -696,7 +719,8 @@
     "ini": "2019-12-30",
     "fin": "2022-10-10"
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Sabadell": {
   "qid": "Q113841602",
@@ -718,7 +742,8 @@
     "ini": null,
     "fin": null
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Sevilla": {
   "qid": "Q2531438",
@@ -750,7 +775,8 @@
     "ini": "2018-12-10",
     "fin": "2019-01-29"
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Tenerife": {
   "qid": "Q250859",
@@ -772,7 +798,8 @@
     "ini": "2022-10-18",
     "fin": "2023-09-21"
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Valencia": {
   "qid": "Q194311",
@@ -819,7 +846,8 @@
     "ini": null,
     "fin": null
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Valladolid": {
   "qid": "Q3259945",
@@ -851,7 +879,8 @@
     "ini": "2021-02-14",
     "fin": "2021-11-21"
    }
-  ]
+  ],
+  "por_nombre": false
  },
  "Villarreal": {
   "qid": "Q2499750",
@@ -873,6 +902,148 @@
     "ini": "2024-02-14",
     "fin": "2026-06-01"
    }
-  ]
+  ],
+  "por_nombre": false
+ },
+ "Albacete": {
+  "qid": "Q310354",
+  "nombre": "Joseba Etxeberria",
+  "nac": "1977-09-05",
+  "lugar": "Elgóibar",
+  "paises": [
+   "España"
+  ],
+  "img": "Joseba etxeberria.jpg",
+  "clubes": [
+   {
+    "club": "Sociedad Deportiva Eibar",
+    "ini": "2023-07-01",
+    "fin": "2025-02-16"
+   },
+   {
+    "club": "Club Deportivo Mirandés",
+    "ini": "2022-02-14",
+    "fin": "2023-06-30"
+   },
+   {
+    "club": "Bilbao Athletic",
+    "ini": "2019-01-01",
+    "fin": "2021-01-01"
+   }
+  ],
+  "por_nombre": true
+ },
+ "Castellón": {
+  "qid": "Q277533",
+  "nombre": "Pablo Hernández Domínguez",
+  "nac": "1985-04-11",
+  "lugar": "Castellón de la Plana",
+  "paises": [
+   "España"
+  ],
+  "img": "Pablo Hernández baló.jpg",
+  "clubes": [],
+  "por_nombre": true
+ },
+ "Málaga": {
+  "qid": "Q2519433",
+  "nombre": "Paco López",
+  "nac": "1967-09-19",
+  "lugar": "Silla",
+  "paises": [
+   "España"
+  ],
+  "img": "Francisco López Fernández (cropped).jpg",
+  "clubes": [
+   {
+    "club": "Cádiz Club de Fútbol",
+    "ini": "2024-07-01",
+    "fin": "2024-12-08"
+   },
+   {
+    "club": "Granada Club de Fútbol",
+    "ini": "2022-11-09",
+    "fin": "2023-11-26"
+   },
+   {
+    "club": "Levante Unión Deportiva",
+    "ini": "2018-03-05",
+    "fin": "2021-10-03"
+   },
+   {
+    "club": "Valencia Club de Fútbol Mestalla",
+    "ini": null,
+    "fin": null
+   }
+  ],
+  "por_nombre": true
+ },
+ "Sporting Gijón": {
+  "qid": "Q32981622",
+  "nombre": "Nicolás Larcamón",
+  "nac": "1984-08-11",
+  "lugar": "Buenos Aires",
+  "paises": [
+   "Argentina"
+  ],
+  "img": "Nicolás Larcamón 2022.png",
+  "clubes": [
+   {
+    "club": "Club de Futbol Cruz Azul",
+    "ini": "2025-06-16",
+    "fin": "2026-04-22"
+   },
+   {
+    "club": "Club Necaxa",
+    "ini": "2024-11-26",
+    "fin": null
+   },
+   {
+    "club": "Cruzeiro Esporte Clube",
+    "ini": "2024-01-01",
+    "fin": "2024-04-08"
+   },
+   {
+    "club": "Club León",
+    "ini": "2023-01-01",
+    "fin": "2023-12-31"
+   },
+   {
+    "club": "Puebla Fútbol Club",
+    "ini": "2021-01-01",
+    "fin": "2022-11-09"
+   }
+  ],
+  "por_nombre": true
+ },
+ "Ceuta": {
+  "qid": "Q1849017",
+  "nombre": "Sergio Lobera",
+  "nac": "1976-01-16",
+  "lugar": "Zaragoza",
+  "paises": [
+   "España"
+  ],
+  "img": "Sergio Lobera with Odisha FC.jpg",
+  "clubes": [
+   {
+    "club": "Delhi Dynamos Football Club",
+    "ini": "2023-01-01",
+    "fin": "2025-01-01"
+   }
+  ],
+  "por_nombre": true
+ },
+ "Real Sociedad B": {
+  "qid": "Q941843",
+  "nombre": "Ion Ansotegi",
+  "nac": "1982-07-13",
+  "lugar": "Berriatúa",
+  "paises": [
+   "España"
+  ],
+  "img": "Ion-Ansotegi.jpg",
+  "clubes": [],
+  "por_nombre": true
  }
 }

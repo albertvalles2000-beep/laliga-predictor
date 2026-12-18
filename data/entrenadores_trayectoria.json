@@ -1,0 +1,19 @@
+{
+ "_nota": "Trayectorias de entrenador que Wikidata no tiene o tiene a medias. Cada etapa sale de la prensa (tres medios que coinciden) o de la web oficial del club; solo se apunta el año o el mes que dan las fuentes. La etapa de ahora la pone el panel con la fecha de llegada de entrenadores_correcciones.json. Mandan sobre Wikidata (18/12/2026).",
+ "Paco López": {
+  "clubes": [
+   {"club": "Leganés", "ini": "2025-07", "fin": "2025-12"},
+   {"club": "Cádiz", "ini": "2024", "fin": "2024-12"},
+   {"club": "Granada", "ini": "2022-11", "fin": "2023-11"},
+   {"club": "Levante", "ini": "2018-03", "fin": "2021"},
+   {"club": "Atlético Levante", "ini": "2017", "fin": "2018-03"},
+   {"club": "Valencia Mestalla", "ini": "2012", "fin": null},
+   {"club": "Villarreal C", "ini": "2004", "fin": "2005"}
+  ],
+  "fuentes": [
+   "https://www.malagahoy.es/malaga_cf/paco-lopez-nuevo-entrenador-malaga_0_2008741512.html",
+   "https://www.mundodeportivo.com/futbol/malaga/20261215/1004263409/paco-lopez-nuevo-entrenador-malaga-cf.html",
+   "https://www.diariosur.es/malagacf/malaga-avanza-fichaje-paco-lopez-sustituto-funes-futbol-20261215151031-nt.html"
+  ]
+ }
+}

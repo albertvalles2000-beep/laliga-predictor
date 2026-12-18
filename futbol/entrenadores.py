@@ -303,6 +303,7 @@ def de(team: str) -> dict | None:
 
 # ---------------------------------------------------------------------------- ficha del entrenador
 BIO = config.ROOT / "data" / "entrenadores_bio.json"
+TRAY = config.ROOT / "data" / "entrenadores_trayectoria.json"
 
 
 def bios(refrescar: bool = False) -> dict:
@@ -317,15 +318,13 @@ def bios(refrescar: bool = False) -> dict:
     if guardado and not refrescar and time.time() - BIO.stat().st_mtime < 7 * 86400:
         return guardado
     eq = {t: v for t, v in cargar().items() if v.get("qid") and v.get("entrenador")}
-    if not eq:
-        return guardado
-    vals = " ".join(sorted({"wd:" + v["qid"] for v in eq.values()}))
+    quien = {}
+    vals = " ".join(sorted({"wd:" + v["qid"] for v in eq.values()})) or "wd:Q0"
     r = _q(f'''SELECT ?club ?c ?cLabel ?ini WHERE {{ VALUES ?club {{ {vals} }}
       ?club p:P286 ?st . ?st ps:P286 ?c . OPTIONAL {{ ?st pq:P580 ?ini }}
       SERVICE wikibase:label {{ bd:serviceParam wikibase:language "es,en". }} }}''')
     if r is None:
         return guardado
-    quien = {}
     for t, v in eq.items():
         nom = set(_norm(v["entrenador"]))
         cand = [(len(nom & set(_norm(_v(b, "cLabel") or ""))), _v(b, "ini") or "", _id(_v(b, "c")))
@@ -333,6 +332,15 @@ def bios(refrescar: bool = False) -> dict:
         cand = [c for c in cand if c[0] >= min(2, len(nom))]
         if cand:
             quien[t] = max(cand)[2]
+    # 18/12/2026 (Paco López, Málaga, sin trayectoria): si el club no está en Wikidata o aún no tiene al entrenador
+    # nuevo, se busca a la persona por su nombre. `qid_persona` en las correcciones manda; si no, solo vale cuando hay
+    # una única persona con ese nombre que sea entrenador de fútbol (ocupación o algún banquillo en P286).
+    todos = cargar()
+    for t, v in todos.items():
+        if v.get("qid_persona"):
+            quien[t] = v["qid_persona"]
+    nom_ = _por_nombre({t: v["entrenador"] for t, v in todos.items() if v.get("entrenador") and t not in quien})
+    quien.update(nom_)
     if not quien:
         return guardado
     vals = " ".join(sorted({"wd:" + q for q in quien.values()}))
@@ -358,9 +366,25 @@ def bios(refrescar: bool = False) -> dict:
     for d in por.values():
         if isinstance(d["clubes"], dict):
             d["clubes"] = sorted(d["clubes"].values(), key=lambda c: c["ini"] or "0000", reverse=True)
-    out = {t: por[q] for t, q in quien.items() if q in por}
+    out = {t: {**por[q], "por_nombre": t in nom_} for t, q in quien.items() if q in por}
     BIO.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     return out
+
+
+def _por_nombre(nombres: dict) -> dict:
+    """equipo → qid del entrenador buscado por su nombre exacto (etiqueta o alias en español o inglés)."""
+    if not nombres:
+        return {}
+    lit = lambda n, l: '"' + n.replace('\\', '').replace('"', '') + '"@' + l
+    vals = " ".join(lit(n, l) for n in sorted(set(nombres.values())) for l in ("es", "en"))
+    r = _q(f'''SELECT DISTINCT ?n ?c WHERE {{ VALUES ?n {{ {vals} }} ?c rdfs:label|skos:altLabel ?n . ?c wdt:P31 wd:Q5 .
+      {{ ?c wdt:P106 wd:Q628099 }} UNION {{ ?c p:P286 [] }} UNION {{ [] wdt:P286 ?c }} }}''')
+    if not r:
+        return {}
+    por = {}
+    for b in r:
+        por.setdefault(_v(b, "n"), set()).add(_id(_v(b, "c")))
+    return {t: next(iter(por[n])) for t, n in nombres.items() if len(por.get(n, ())) == 1}
 
 
 def ficha(team: str) -> dict | None:
@@ -371,4 +395,15 @@ def ficha(team: str) -> dict | None:
     b = bios().get(team) or {}
     if b and not (set(_norm(b.get("nombre") or "")) & set(_norm(c["entrenador"]))):
         b = {}   # la prensa ha cambiado el banquillo y Wikidata aún no: sin biografía antes que una equivocada
+    # trayectoria sacada de la prensa o del club cuando Wikidata no la tiene o la tiene a medias (Paco López, 18/12/2026)
+    try:
+        tr = json.loads(TRAY.read_text(encoding="utf-8")).get(c["entrenador"])
+    except Exception:
+        tr = None
+    if b.get("por_nombre"):
+        # encontrado por su nombre: de Wikidata valen los datos personales, no el recorrido, que suele estar a medias
+        # (Lobera solo con el Delhi Dynamos, Paco López solo con el Mestalla)
+        b = {**b, "clubes": []}
+    if tr and tr.get("clubes"):
+        b = {**b, "nombre": b.get("nombre") or c["entrenador"], "clubes": tr["clubes"], "fuentes_tray": tr.get("fuentes", [])}
     return {**c, "bio": b}
