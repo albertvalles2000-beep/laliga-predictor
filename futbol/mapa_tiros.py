@@ -165,8 +165,8 @@ JS = r"""<script>
   const CU_N = ['con la derecha', 'con la izquierda', 'de cabeza', ''], SI_N = ['en jugada', 'al contraataque', 'tras un córner', 'a balón parado', 'de penalti'];
   const enArea = r => r[2] >= 84.3 && r[3] >= 20.4 && r[3] <= 79.6;
   const campo = () => { const a = (100 - 84.3) * 1.2, p = (100 - 94.8) * 1.2, s = (100 - 88.6) * 1.2;
-    let fr = ''; for (let y = 0; y < 60; y += 12) fr += `<rect class="mtc-fr" x="0" y="${y}" width="100" height="6"/>`;
-    return fr + `<rect class="lin" x=".5" y=".5" width="99" height="59"/><rect class="lin" x="20.4" y=".5" width="59.2" height="${a}"/><rect class="lin" x="36.8" y=".5" width="26.4" height="${p}"/><circle class="lin" cx="50" cy="${s}" r=".5"/><path class="lin" d="M41 ${a} A9 9 0 0 0 59 ${a}"/><path class="lin" d="M38 60 A12 12 0 0 1 62 60"/><rect x="44.6" y="-1.2" width="10.8" height="1.6" fill="#fff"/>`; };
+    return `<rect class="lin" x=".5" y=".5" width="99" height="59"/><rect class="lin" x="20.4" y=".5" width="59.2" height="${a}"/><rect class="lin" x="36.8" y=".5" width="26.4" height="${p}"/><circle class="lin" cx="50" cy="${s}" r=".5"/><path class="lin" d="M41 ${a} A9 9 0 0 0 59 ${a}"/><path class="lin" d="M38 60 A12 12 0 0 1 62 60"/><rect x="44.6" y="-1.2" width="10.8" height="1.6" fill="#fff"/>`; };
+  const franjas = () => { let fr = ''; for (let y = 0; y < 60; y += 12) fr += `<rect class="mtc-fr" x="0" y="${y}" width="100" height="6"/>`; return fr; };   // debajo de las zonas
   const filtro = () => ({res: new Set(['g', 'p', 'f', 'b']), cu: new Set(['d', 'i', 'c']), si: new Set(['j', 'k', 'c', 'b', 'p']), tr: new Set([0, 1, 2, 3, 4, 5])});
   const clave = (G, v) => Object.keys(G).find(k => G[k].includes(v));
   const pasa = (r, F) => { if (!F.res.has(clave(RG, r[4]))) return false; const c = clave(CG, r[5]);
@@ -194,7 +194,7 @@ JS = r"""<script>
     const col = (k, sin) => `<div data-w="${k}"><h4><i style="background:var(--m${k === 'a' ? 'A' : 'B'})"></i><span></span></h4><div class="mtc-sel"><select aria-label="Equipo">${optsEq(S[k].t, sin)}</select><select aria-label="Jugador">${optsJug(S[k].t, S[k].j)}</select></div></div>`;
     caja.innerHTML = `<div class="mtc-top"><span class="mtc-seg" role="group" aria-label="Qué ver"><button type="button" data-m="p" aria-pressed="true">Uno encima del otro</button><button type="button" data-m="z" aria-pressed="false">Zonas frente a la media</button></span></div>
       <div class="mtc-who">${col('a', false)}${col('b', true)}</div>
-      <div class="mtc-g"><div><div class="mtc-seg mtc-foco" role="group" aria-label="Resaltar" hidden></div><svg class="mtc-p" viewBox="0 -2 100 62" role="img" aria-label="Mapa de tiros"><g class="mtc-z"></g><g>${campo()}</g><g class="mtc-d"></g></svg><div class="mtc-k"></div><p class="note mtc-n"></p></div>
+      <div class="mtc-g"><div><div class="mtc-seg mtc-foco" role="group" aria-label="Resaltar" hidden></div><svg class="mtc-p" viewBox="0 -2 100 62" role="img" aria-label="Mapa de tiros"><g>${franjas()}</g><g class="mtc-z"></g><g>${campo()}</g><g class="mtc-d"></g></svg><div class="mtc-k"></div><p class="note mtc-n"></p></div>
       <div class="mtc-side"><div class="mtc-c"></div>${chips()}</div></div>`;
     const $ = s => caja.querySelector(s);
     const nombre = s => s.t < 0 ? '' : s.j >= 0 ? J[s.j] : EQ[s.t];
