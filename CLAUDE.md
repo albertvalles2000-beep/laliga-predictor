@@ -295,10 +295,9 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   selectores de pestañas = fila sin caja, la elegida en azul marino con raya ámbar; «Nuestra recomendación» del partido
   jugado como el billete (apuesta en Anton, raya ámbar); iconos dibujados (balón, amarilla, roja), nunca emoji; el icono de
   apercibido o baja va pegado al nombre; líder de goleadores de la Portada en bloque azul; botones de la Quiniela rectos.
-  Respuestas del mismo día: **V/E/D en todas las rachas** que se ven (por dentro el código sigue con G/E/P); en las
-  **columnas estrechas** (menos de unas 36 letras por línea, crónicas de la Portada, cifras de la temporada, prensa, historias,
-  «Así fue cada jornada», «Cómo puede ir», «Según el marcador», «El contexto») el texto va **alineado a la izquierda**, no
-  justificado (clase `.izq` del script de `tema.py`); y **Liga F como Primera**: «Partido de la jornada» en el bloque «Estadio»
+  Respuestas del mismo día: **V/E/D en todas las rachas** que se ven (por dentro el código sigue con G/E/P); los **textos siguen justificados** (se
+  entendió mal una pregunta sobre columnas estrechas y se deshizo: el usuario no pidió alinearlos a la izquierda; la racha ya
+  va en espejo, con el último partido junto al escudo); y **Liga F como Primera**: «Partido de la jornada» en el bloque «Estadio»
   (sin fotos de sus campos: el color de los clubes, oscurecido), «Cómo fue», los onces en el campo (ESPN da el sistema),
   cabecera de equipo con el color del club, textos en femenino (`FEMENINO_TODO`) y «Sin hora» en la fila. ESPN no da
   entrenadores ni árbitra en Liga F: no se pueden poner. Las clasificaciones se quedan como están.

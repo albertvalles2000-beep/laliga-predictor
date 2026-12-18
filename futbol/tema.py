@@ -293,7 +293,6 @@ a.tm-c:hover, a.ld:hover, a.ur:hover, .tb:hover { transform: translateY(-3px); b
 :focus-visible { outline: 3px solid #2f6fbf; outline-offset: 2px; }
 /* redacción justificada (9/12/2026): lo marca el script en los párrafos y viñetas de texto largo alineados a la izquierda */
 .just { text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
-html body .izq { text-align: left !important; hyphens: manual !important; -webkit-hyphens: manual !important; text-wrap: pretty; }   /* columnas estrechas: a la izquierda */
 .just a.pl, .just a.en-a, .just .nw { hyphens: manual; -webkit-hyphens: manual; }   /* los nombres no se parten («Rap-hinha») */
 /* bloques que entran al bajar */
 @media (prefers-reduced-motion: no-preference) {
@@ -366,22 +365,11 @@ JS = """<script>(() => {
       if (d < 4 && [...k.children].some(x => x.hidden)) baja(k, d + 1); else k.querySelectorAll(sel).forEach(x => r.push(x)); } };
     baja(document.body, 0); return r; };
   // redacción justificada: párrafos y viñetas con texto largo que van alineados a la izquierda (lo centrado no se toca)
-  const IZQ = '.kr, .tx-cf, .tx-cf-c, .tx-cf-n, .press, .pr2, #t-jornadas, .lx-e, .lx-vg, .axc-st, .ctx, .fh-cx, .hs-tx, .fe-st-s, .izq-b';
   const just = () => window.__vivo('p, li, blockquote, dd').forEach(el => {
-    if (el.closest('nav, button, table, .tabs, .appbar, svg, .nojust')) return;   // .nojust: rótulos de una línea (Entrenador · Estadio)
-    const w = el.clientWidth; if (!w || el.__jw === w) return;   // aún oculto (se mide al abrirlo) o ya medido con este ancho
-    el.__jw = w;
-    const cs = getComputedStyle(el), a = cs.textAlign;
-    if (a === 'center' || a === 'right' || a === 'end') return;
-    // columnas estrechas (18/12/2026, pedido suyo): con menos de unas 36 letras por línea, o en los bloques que nombró
-    // (crónicas de la Portada, cifras de la temporada, prensa, historias, «Así fue cada jornada», «Cómo puede ir»,
-    // «Según el marcador», «El contexto»), a la izquierda: justificar ahí abre huecos
-    const izq = w / (parseFloat(cs.fontSize) * 0.52) < 36 || el.closest(IZQ);
-    if (izq) { el.classList.remove('just'); el.classList.add('izq'); return; }
-    el.classList.remove('izq');
-    if (el.classList.contains('just')) return;
+    if (el.classList.contains('just') || el.closest('nav, button, table, .tabs, .appbar, svg, .nojust')) return;   // .nojust: rótulos de una línea (Entrenador · Estadio)
     const t = (el.textContent || '').trim();
-    if (t.length < 40) return;
+    if (t.length < 40 || el.clientWidth < 170) return;   // en columnas muy estrechas (o aún ocultas) justificar abre huecos; con guiones, desde 170 px va bien
+    const a = getComputedStyle(el).textAlign;
     if (a === 'start' || a === 'left') el.classList.add('just');
   });
   const pasa = () => just(), luego = ms => { clearTimeout(window.__jt); window.__jt = setTimeout(pasa, ms); };
