@@ -1047,7 +1047,7 @@ html body .fxs > .fx .ox.vs, .ox.vs { display: flex; justify-content: center; al
 .llegan .f2 li { font-size: 13.5px; }
 .claves .pb { border: 0; } .claves .pb-tiles { border-top: 0; grid-template-columns: repeat(3, 1fr); } .claves .pb-tiles div { border-bottom: 1px solid var(--line); }
 .claves .pb-tiles div:last-child:nth-child(3n+2) { grid-column: span 2; }
-.claves .pb-foot { display: grid; gap: 4px; } .claves .pb-pick { display: grid; gap: 2px; }
+.claves .pb-foot { display: grid; gap: 4px; }
 .fm-last { margin: 8px 0 0; font-size: 13.5px; }
 footer, footer p, footer .note { max-width: none !important; }
 @media (max-width: 960px) { .fr-grid { grid-template-columns: 1fr; } }
@@ -1095,10 +1095,14 @@ footer, footer p, footer .note { max-width: none !important; }
 .pb-tiles span { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; } .pb-tiles b { font: 700 22px var(--display); color: var(--fg); }
 .pb-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 9px 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
 .pb-foot b { color: var(--fg); }
-.pb-pick { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 14px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--line); border-left: 4px solid var(--good); background: #f3faf6; }
-.pb-pick span { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--good); } .pb-pick b { font-size: 15px; } .pb-pick em { font-style: normal; font: 700 15px var(--display); color: var(--good); }
+.pb-pick { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 12px; padding: 10px 0 10px 14px; border-left: 4px solid #f0b23e; background: none; }
+.pb-pick .pb-pt { min-width: 0; flex: 1 1 220px; }
+.pb-pick .pb-pt span { display: block; font: 700 10.5px 'Roboto Condensed', var(--display), sans-serif; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pb-pick .pb-pt b { display: block; font: 400 22px/1.15 'Anton', var(--titular, sans-serif); letter-spacing: .01em; color: #12263a; }
+.pb-pick .pb-go { min-height: 44px; padding: 0 10px; font: 700 12px 'Roboto Condensed', var(--display), sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #12263a; border-bottom: 2px solid #f0b23e; }
+.pb-pick .pb-go:hover { text-decoration: none; background: #f6f1e6; }
 .pp-panel:empty { display: none; }
-@media (max-width: 960px) { .pb-o b { font-size: 28px; } .pb-pick { grid-template-columns: 1fr; } .fnav { margin-top: -6px; } }
+@media (max-width: 960px) { .pb-o b { font-size: 28px; } .fnav { margin-top: -6px; } }
 .jh .jnav { margin-left: auto; }
 .ad { display: grid; gap: 22px; }
 .ab-list { background: var(--surface); border: 1px solid var(--line); }
@@ -1232,8 +1236,7 @@ body, button, input, select, textarea { font-family: var(--body); }
 .an-h { font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 14px 0 6px; }
 .sub-h h2, .st-sec h2 { font: 700 20px var(--display) !important; text-transform: uppercase; color: var(--navy); letter-spacing: .01em; }
 /* lo más seguro dentro de «Claves»: en vertical, sin cortar el texto */
-.claves .pb-pick { grid-template-columns: 1fr !important; text-align: left; gap: 2px; }
-.claves .pb-pick em { justify-self: start; }
+.claves .pb-pick { text-align: left; }
 /* prepartido: discreto, una línea */
 .pp-panel { padding: 10px 14px !important; }
 .pp-panel .pp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
@@ -2952,8 +2955,9 @@ def prob_block(home, away, h, dr, a, lh, la, g, scores, odds, top, bar: bool = T
     sc = " · ".join(f"<span class='nw'><b>{e(x)}</b>\u00a0{pct(v)}</span>" for x, v in scores)   # el % no se queda solo en el móvil
     pick = ""
     if top is not None and not _sin_mercados():
-        pick = (f"<div class='pb-pick'><span>Lo más seguro del partido</span><b>{e(_sel_text(top.market, top.outcome, home, away))}</b>"
-                f"<em>{nivel_p(top.prob)}</em></div>")
+        # formato A «Raya ámbar» (elegido el 18/12/2026 entre cuatro: el verde claro «parecía anticuado»)
+        pick = (f"<div class='pb-pick'><div class='pb-pt'><span>Lo más seguro del partido</span><b>{e(_sel_text(top.market, top.outcome, home, away))}</b></div>"
+                f"<button type='button' class='go-tab pb-go' data-go='apuestas'>Ver las apuestas <i aria-hidden='true'>→</i></button></div>")
     return f"""<div class="pb">{bar1x2(home, away, (h, dr, a), fav=k) if bar else ''}
 {f'<div class="pb-tiles">{t_html}</div>' if bar else t_html}
 <div class="pb-foot{'' if bar else ' mk'}"><span>Marcadores más probables: {sc}</span><span>{e(odds)}</span></div>{pick}</div>"""

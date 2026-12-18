@@ -284,3 +284,6 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   cada apuesta**, además de «Nuestro cálculo», **«Esta temporada»**: casa y fuera de los dos, cuántas veces salió eso, medias y
   los tres últimos cara a cara (`report._datos_leg`, pedido el 18/12: «que se vea que realmente hay un análisis detrás, sin que
   suene súper IA»).
+- «Lo más seguro del partido» (18/12/2026, elegido entre cuatro bocetos porque el verde claro «parecía anticuado»): formato
+  **A «Raya ámbar»**: blanco con raya ámbar a la izquierda, la apuesta en Anton y «Ver las apuestas» que lleva a la pestaña.
+  En «En juego hoy», el dato del ex se titula **«Ley del EX»** (EX en mayúsculas).
