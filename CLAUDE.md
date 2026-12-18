@@ -9,6 +9,11 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
 
 ## Cómo quiere trabajar el usuario
 
+- **Cada propuesta, con su boceto** (18/12/2026, noche): «cuando me propongas un cambio, pónmelo con un boceto para ver a
+  qué te refieres». Nada de preguntas solo de texto sobre aspecto: se enseña el antes y el después (o las opciones) en
+  imagen. Las decisiones de detalle (alineados, espaciados, tamaños) las puede tomar Claude con una regla: que la
+  experiencia sea perfecta y se note una web con rigor y currada, nada cutre; pero **se le enseña cómo queda antes** de
+  actualizar lo público.
 - Pensar mejoras de forma continua, tanto visuales como de análisis, y **preguntarle cuáles quiere** antes de
   hacerlas, con opciones de sí o no (pedido el 6/12/2026). No se hace una mejora que no haya aprobado; los arreglos
   de fallos sí se hacen y se cuentan.
