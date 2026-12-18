@@ -287,3 +287,11 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
 - «Lo más seguro del partido» (18/12/2026, elegido entre cuatro bocetos porque el verde claro «parecía anticuado»): formato
   **A «Raya ámbar»**: blanco con raya ámbar a la izquierda, la apuesta en Anton y «Ver las apuestas» que lleva a la pestaña.
   En «En juego hoy», el dato del ex se titula **«Ley del EX»** (EX en mayúsculas).
+- Repaso de coherencia (18/12/2026, pedido suyo: «que todo tenga un mismo formato, que no haya cosas anticuadas»): capa común
+  `tema.CSS_COHER` (en todas las páginas menos la Quiniela). Plegables y «ver más» = botón azul marino con raya y flecha ámbar
+  (como los desplegables); enlaces de paso («Leer la crónica», «Todas las estadísticas», «Crónica del último enfrentamiento»,
+  «Cambiar combinada») = mayúsculas pequeñas en azul marino con raya ámbar; recuadros de color pastel = blanco con raya ámbar
+  a la izquierda; cajas con borde fino = blanco con sombra; zonas de la tabla solo con la raya de color a la izquierda;
+  selectores de pestañas = fila sin caja, la elegida en azul marino con raya ámbar; «Nuestra recomendación» del partido
+  jugado como el billete (apuesta en Anton, raya ámbar); iconos dibujados (balón, amarilla, roja), nunca emoji; el icono de
+  apercibido o baja va pegado al nombre; líder de goleadores de la Portada en bloque azul; botones de la Quiniela rectos.

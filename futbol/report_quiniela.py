@@ -766,9 +766,9 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
 .q-file {{ display: inline-flex; gap: 8px; align-items: center; font: 600 13px var(--body); }}
 /* 14/12/2026: botones y selectores con el estilo de la página, no los del navegador */
 #q-form .gen-ctl button, #q-plan .gen-ctl button, #q-up .gen-ctl button, .q-file {{ font: 700 13.5px var(--body) !important; letter-spacing: .02em; padding: 10px 18px !important;
-  min-height: 42px; border-radius: 999px !important; border: 0 !important; background: #d50f25 !important; color: #fff !important; cursor: pointer;
-  box-shadow: 0 3px 10px rgba(213,15,37,.22); transition: transform .15s, box-shadow .15s, background-color .15s; }}
-#q-form .gen-ctl button:hover, #q-plan .gen-ctl button:hover, #q-up .gen-ctl button:hover, .q-file:hover {{ background: #b00c1f !important; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(213,15,37,.28); }}
+  min-height: 44px; border-radius: 0 !important; border: 0 !important; background: #d50f25 !important; color: #fff !important; cursor: pointer; text-transform: uppercase;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,.22) !important; transition: background-color .15s; }}   /* rectos como el resto de la web, en su rojo (repaso del 18/12/2026) */
+#q-form .gen-ctl button:hover, #q-plan .gen-ctl button:hover, #q-up .gen-ctl button:hover, .q-file:hover {{ background: #b00c1f !important; }}
 .q-file input[type=file] {{ position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }}
 .q-file:focus-within {{ outline: 2px solid #12263a; outline-offset: 2px; }}
 .q-pleno {{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font: 500 15px var(--body) !important; margin: 14px 0 10px; }}

@@ -438,7 +438,7 @@ def build() -> str:
                                         f"un gol cada {lid['mpg']} min" if lid.get("mpg") else "",
                                         (f"{lid['assists']} {'asistencia' if lid['assists'] == 1 else 'asistencias'}" if lid.get("assists") else "")) if p_)
         href = lambda s_: e(_url(lg, 'j-' + s_['pid'] if s_.get('pid') else 'v-estadisticas'))
-        top = (f"<a class='gl' style='--c:{_fondo_oscuro(crests.color(lid['team']), LG[lg][1])}' href='{href(lid)}' target='_top'>{crests.img(lid['team'], 150, 'wm')}"
+        top = (f"<a class='gl' style='--c:#12263a' href='{href(lid)}' target='_top'>{crests.img(lid['team'], 150, 'wm')}"
                f"<span class='gl-n'>{lid['goals']}<small>goles</small></span>"
                f"<span class='gl-p'><span class='gl-k'>Máximo goleador</span><b>{e(lid['player'])}</b>"
                f"<span class='gl-t'>{crests.img(lid['team'], 22)}{e(nombres.corto(lid['team']))}</span><small>{e(det)}</small></span></a>")

@@ -845,8 +845,8 @@ VISOR_JS = r"""
       <td>${r.am}${r.ro ? ` · ${r.ro} R` : ""}</td></tr>`).join("");
     const ult = J.ul.map(u => `<tr><td class="l">${fd(u.f)}</td><td class="l tm-r">${u.cs ? "vs" : "en"} ${cr(u.c, 18)}${esc(u.r)}</td>
       <td>${u.fi ? `<a href="#${u.fi}">${esc(u.res)}</a>` : `<a href="#a/${encodeURIComponent(u.m)}">${esc(u.res)}</a>`}</td>
-      <td>${u.min}'${u.tit ? "" : ' <span class="w-l">(suplente)</span><span class="w-s">sup.</span>'}</td><td>${u.gol ? "⚽".repeat(Math.min(u.gol, 4)) : ""}${u.asi ? ` ${u.asi} asist.` : ""}</td>
-      <td>${u.am ? "🟨" : ""}${u.ro ? "🟥" : ""}</td></tr>`).join("");
+      <td>${u.min}'${u.tit ? "" : ' <span class="w-l">(suplente)</span><span class="w-s">sup.</span>'}</td><td>${u.gol ? '<i class="lu-g" title="Gol"></i>'.repeat(Math.min(u.gol, 4)) : ""}${u.asi ? ` ${u.asi} asist.` : ""}</td>
+      <td>${u.am ? '<i class="lu-ta" title="Amarilla"></i>' : ""}${u.ro ? '<i class="lu-tr" title="Roja"></i>' : ""}</td></tr>`).join("");
     const B = J.b || {};
     // la edad con el calendario, no con días entre 365,25: el día del cumpleaños ya cuenta el año nuevo
     const edad = B.fn ? (() => { const [y, m, d] = B.fn.split("-").map(Number), h = new Date();
@@ -896,13 +896,13 @@ VISOR_JS = r"""
     const maxMin = Math.max(1, ...J.tr.map(r => r.min));
     const temporadas = J.tr.map(r => `<li class="jp-s"><span class="jp-st">${esc(r.t)}</span>${tl(r.e, r.s, r.c, 20)}<span class="jp-lg">${esc(LIGA[r.l] || r.l)}</span>
       <span class="jp-bar" title="${mil(r.min)} minutos"><i style="width:${Math.max(2, 100 * r.min / maxMin).toFixed(0)}%"></i></span>
-      <span class="jp-nums"><span><b>${r.pj}</b> PJ</span><span><b>${mil(r.min)}</b> min</span>${GK ? `${r.nosv ? "" : `<span><b>${sv(r)}</b> ${r.sv === 1 ? "parada" : "paradas"}</span>`}<span><b>${r.gc}</b> ${r.gc === 1 ? "encajado" : "encajados"}</span><span><b>${r.cs}</b> a cero</span>` : `<span><b>${r.gol}</b> ${r.gol === 1 ? "gol" : "goles"}</span><span><b>${r.asi}</b> asist.</span>`}<span><b>${r.am}</b> 🟨${r.ro ? ` <b>${r.ro}</b> 🟥` : ""}</span></span></li>`).join("");
+      <span class="jp-nums"><span><b>${r.pj}</b> PJ</span><span><b>${mil(r.min)}</b> min</span>${GK ? `${r.nosv ? "" : `<span><b>${sv(r)}</b> ${r.sv === 1 ? "parada" : "paradas"}</span>`}<span><b>${r.gc}</b> ${r.gc === 1 ? "encajado" : "encajados"}</span><span><b>${r.cs}</b> a cero</span>` : `<span><b>${r.gol}</b> ${r.gol === 1 ? "gol" : "goles"}</span><span><b>${r.asi}</b> asist.</span>`}<span><b>${r.am}</b> <i class="lu-ta" title="Amarillas"></i>${r.ro ? ` <b>${r.ro}</b> <i class="lu-tr" title="Rojas"></i>` : ""}</span></span></li>`).join("");
     const partidos = J.ul.map(u => { const [gf, gc] = String(u.res).split("-").map(Number); const g = gf > gc ? "g" : gf < gc ? "p" : "e";
       return `<a class="jp-m jp-m-${g}" href="#${u.fi || "a/" + encodeURIComponent(u.m)}"><span class="jp-mf">${fd(u.f)} · ${u.cs ? "en casa" : "fuera"}</span>
       <span class="jp-mr">${cr(u.c, 30)}<b>${esc(u.r)}</b></span><span class="jp-ms">${esc(u.res)}</span>
       <span class="jp-bar" title="${u.min} minutos"><i style="width:${Math.min(100, 100 * u.min / 90).toFixed(0)}%"></i></span>
       <span class="jp-mm">${u.min}' ${u.tit ? "de titular" : "saliendo del banquillo"}</span>
-      <span class="jp-mi">${u.nt != null ? `<i class="jp-mn ${u.nt >= 7 ? "hi" : u.nt < 6 ? "lo" : "md"}" title="Su nota">${u.nt.toFixed(1).replace(".", ",")}</i>` : ""}${GK && u.sv != null ? `<em>${pn(u.sv, "parada", "paradas")}${u.gc === 0 && u.min >= 85 ? " · a cero" : ""}</em>` : ""}${u.gol ? "⚽".repeat(Math.min(u.gol, 4)) : ""}${u.asi ? ` <em>${u.asi} asist.</em>` : ""}${u.am ? " 🟨" : ""}${u.ro ? " 🟥" : ""}</span></a>`; }).join("");
+      <span class="jp-mi">${u.nt != null ? `<i class="jp-mn ${u.nt >= 7 ? "hi" : u.nt < 6 ? "lo" : "md"}" title="Su nota">${u.nt.toFixed(1).replace(".", ",")}</i>` : ""}${GK && u.sv != null ? `<em>${pn(u.sv, "parada", "paradas")}${u.gc === 0 && u.min >= 85 ? " · a cero" : ""}</em>` : ""}${u.gol ? '<i class="lu-g" title="Gol"></i>'.repeat(Math.min(u.gol, 4)) : ""}${u.asi ? ` <em>${u.asi} asist.</em>` : ""}${u.am ? ' <i class="lu-ta" title="Amarilla"></i>' : ""}${u.ro ? ' <i class="lu-tr" title="Roja"></i>' : ""}</span></a>`; }).join("");
     // «De dónde viene», formato «Recorrido» (boceto B, 10/12/2026): del club de ahora hacia atrás, con los años en grande, partidos y
     // goles con barra; las cesiones, metidas hacia dentro. Sin escudo, una placa con las siglas del club.
     const mxPj = Math.max(1, ...RC.map(x => x.pj || 0));

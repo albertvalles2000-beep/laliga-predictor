@@ -1054,7 +1054,7 @@ footer, footer p, footer .note { max-width: none !important; }
 .np { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 16px 20px 12px; margin-top: 18px !important; }
 .np-kick { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
 .np h3 { margin: 4px 0 6px; font: 700 clamp(24px, 3vw, 32px)/1.05 var(--display); color: var(--navy); text-transform: none; letter-spacing: -.01em; }
-.np-lead { margin: 0 0 14px; font: 400 16px/1.5 Georgia, "Times New Roman", serif; color: #2a3540; max-width: 68ch; }
+.np-lead { margin: 0 0 14px; font: 400 16px/1.5 var(--lectura); color: #2a3540; max-width: 68ch; }
 .np-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); border-top: 1px solid var(--navy); border-bottom: 1px solid var(--navy); }
 .np-box div { padding: 10px 12px; display: grid; gap: 1px; } .np-box div + div { border-left: 1px solid var(--line); }
 .np-box b { font: 700 34px/1 var(--display); color: var(--navy); } .np-box b small { font-size: 18px; color: var(--muted); }
@@ -1164,7 +1164,7 @@ a.en-a { color: inherit; text-decoration: none; }
 .tl .mn { font: 700 14px var(--display); color: var(--navy); } .tl b { font-weight: 500; }
 .xis { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .xi { margin: 0; padding-left: 20px; font-size: 13.5px; display: grid; gap: 3px; }
 @media (max-width: 760px) { .fx-extra { grid-template-columns: 1fr; } .fx-extra > div + div { border-left: 0; border-top: 1px solid rgba(255,255,255,.15); } }
-.lead2 { margin: 0; font: 400 15.5px/1.55 Georgia, "Times New Roman", serif; color: #2a3540; max-width: 72ch; }
+.lead2 { margin: 0; font: 400 15.5px/1.55 var(--lectura); color: #2a3540; max-width: 72ch; }
 .big4 { background: var(--surface); }
 .big4 b.pos, td.pos { color: var(--good); } .big4 b.neg, td.neg { color: var(--bad); }
 .dot { display: inline-block; width: 10px; height: 10px; margin-right: 7px; vertical-align: 0; }
@@ -1214,8 +1214,8 @@ a.en-a { color: inherit; text-decoration: none; }
 .surp { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--bad); padding: 14px 18px; }
 .surp h3 { margin: 0 0 8px; font: 700 18px var(--display); text-transform: uppercase; color: var(--bad); letter-spacing: .02em; }
 .surp ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.surp li { font: 400 16.5px/1.4 Georgia, "Times New Roman", serif; color: var(--fg); padding-left: 16px; position: relative; }
-.surp li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; background: var(--bad); }
+.surp li { font: 400 16.5px/1.5 var(--lectura); color: var(--fg); padding-left: 16px; position: relative; }
+.surp li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; background: var(--ambar, #f0b23e); }
 .pb-o.real { background: var(--navy); } .pb-o.real b, .pb-o.real small, .pb-o.real span { color: #fff; }
 .pb-o i { font: 700 10.5px var(--display); font-style: normal; text-transform: uppercase; letter-spacing: .05em; color: var(--sky); margin-top: 4px; }
 @media (max-width: 760px) { .facts2 .f2 { grid-template-columns: 1fr; } }
@@ -2520,7 +2520,7 @@ def news_html(r) -> str:
         parts.append(f"<div class='mk-group'><h4>{e(team)}</h4><ul class='news'>{lis}</ul></div>")
     if not parts:
         return ""
-    return f"<details><summary>Noticias de la semana</summary>{''.join(parts)}</details>"
+    return f"<details class='pl-dd'><summary>Noticias de la semana</summary>{''.join(parts)}</details>"
 
 
 def slug(match_id: str) -> str:
@@ -2820,7 +2820,7 @@ def gen_html(data: list, gid: str, multi: bool = False, mid: str = "varios", hom
   <p class="note">Elige el riesgo o escribe una cuota y verás la combinada {what} más probable que la paga.</p>
   <div class="gen-ctl">
     <button type="button" data-act="down" aria-label="Menos riesgo">− Menos riesgo</button>
-    <label>Cuota <input type="number" inputmode="decimal" min="1.3" max="12" step="0.1" value="2.5" aria-label="Cuota objetivo"></label>
+    <label>Cuota <input type="text" inputmode="decimal" pattern="[0-9]+([,.][0-9]+)?" value="2,5" aria-label="Cuota objetivo"></label>
     <button type="button" data-act="up" aria-label="Más riesgo">+ Más riesgo</button>
     <button type="button" data-act="alt">Otra opción</button>
   </div>
@@ -3559,18 +3559,20 @@ def estados_css(matches: pd.DataFrame) -> str:
                 ape.add(k)
     ape -= san | les
     san -= les
-    sel = lambda S: ",".join(f"a:is(.pl,.pj)[href='#j/{k}']::after" for k in sorted(S))
+    # en la plantilla el icono va pegado al nombre (no al final de la caja); y nunca con la zona de toque de 44 px del móvil,
+    # que también usa ::after y lo dejaba flotando encima de la línea (repaso del 18/12/2026)
+    sel = lambda S: ",".join(f"a.pl[href='#j/{k}']::after,a.pj[href='#j/{k}'] .pj-t>b::after" for k in sorted(S))
     css = ""
     if les:
-        css += (sel(les) + "{content:'+';content:'+' / 'Lesionado';display:inline-grid;place-items:center;width:13px;height:13px;margin-left:5px;"
+        css += (sel(les) + "{content:'+';content:'+' / 'Lesionado';position:static!important;inset:auto!important;display:inline-grid;place-items:center;width:13px;height:13px;margin-left:5px;"
                 "border-radius:50%;background:#c0392b;color:#fff;font:700 11px/1 var(--display);vertical-align:1px;text-decoration:none}")
     for S, c, alt in ((san, "#c0392b", "Sancionado"), (ape, "#f2c200", "A una amarilla de la sanción")):
         if S:
-            css += (sel(S) + f"{{content:'';content:'' / '{alt}';display:inline-block;width:8px;height:11px;margin-left:5px;border-radius:1px;"
+            css += (sel(S) + f"{{content:'';content:'' / '{alt}';position:static!important;inset:auto!important;display:inline-block;width:8px;height:11px;margin-left:5px;border-radius:1px;"
                     f"background:{c};vertical-align:-1px}}")
     if not css:
         return ""
-    return ("<style>" + css + ":is(.bjc,.bjap,.apc,.fe-st-s) a:is(.pl,.pj)::after{display:none!important}</style>")
+    return ("<style>" + css + ":is(.bjc,.bjap,.apc,.fe-st-s) a.pl::after,:is(.bjc,.bjap,.apc,.fe-st-s) a.pj .pj-t>b::after{display:none!important}</style>")
 
 
 def apercibidos_liga_html(matches: pd.DataFrame) -> str:
@@ -3670,7 +3672,7 @@ def old_match_html(mid: str) -> str:
         if t == "Substitution":
             continue
         who = (k.get("participants") or [{}])[0].get("athlete", {}).get("displayName", "")
-        ic = "⚽" if "Goal" in t or "Penalty" in t else ("🟥" if "Red" in t else "🟨")
+        ic = "<i class='lu-g' title='Gol'></i>" if "Goal" in t or "Penalty" in t else ("<i class='lu-tr' title='Roja'></i>" if "Red" in t else "<i class='lu-ta' title='Amarilla'></i>")
         extra = " (p.)" if "Penalty" in t else (" (p.p.)" if "Own" in t else "")
         h = side.get((k.get("team") or {}).get("displayName")) == "home"
         ev.append(f"<li class='{'h' if h else 'a'}'><span class='mn'>{e((k.get('clock') or {}).get('displayValue', ''))}</span><span class='ic'>{ic}</span><b>{jl(who, r.home if h else r.away)}{extra}</b></li>")
@@ -3694,7 +3696,7 @@ def old_match_html(mid: str) -> str:
         st = [p["athlete"]["displayName"] for p in ro["roster"] if p.get("starter")]
         xi += f"<div><h4 class='an-h'>{e(ro['team']['displayName'])}{(' · ' + e(ro.get('formation'))) if ro.get('formation') else ''}</h4><ol class='xi'>" + "".join(f"<li>{jl(x, r.home if side.get(ro['team']['displayName']) == 'home' else r.away)}</li>" for x in st) + "</ol></div>"
     eid = _espn_event(mid)
-    n_goals = sum(1 for x in ev if "⚽" in x)
+    n_goals = sum(1 for x in ev if "lu-g" in x)
     if n_goals < int(r.fthg) + int(r.ftag):
         pass   # sin aviso técnico de goles sin autor (12/12/2026)
     return f"""<section class="detail" id="cr-{slug(mid)[2:]}" style="{cc_style(r.home, r.away)}" hidden>
@@ -7277,7 +7279,7 @@ def match_views(res) -> tuple[str, str]:
   <div class="ftab" data-ft="mercados" hidden>
     {f'<div class="panel"><h3>Estadísticas previstas</h3>{ranges_html(ps_)}</div>' if ranges_html(ps_) else ''}
     <div class="panel"><h3>Lo más probable en cada mercado</h3>{condensed_html(ps_)}
-    <details><summary>Ver todos los mercados ({len(cm[cm.market != '_PARAM'])})</summary>{all_markets_html(cm)}</details></div>
+    <details class='pl-dd'><summary>Ver todos los mercados ({len(cm[cm.market != '_PARAM'])})</summary>{all_markets_html(cm)}</details></div>
   </div>"""}
   <a class="back" href="#inicio">← Todos los partidos</a>
 </section>""", r.home, r.away))
@@ -8835,7 +8837,7 @@ JS = r"""
     let i = near(2.5), j = 0;
     const show = () => {
       const st = data[i], opts = st.o.filter(o => clean(o, ex));
-      input.value = st.t.toFixed(2).replace(/0$/, "");
+      input.value = st.t.toFixed(2).replace(/0$/, "").replace(".", ",");   // cifras con coma (repaso del 18/12/2026)
       mark.style.left = (100 * i / Math.max(1, data.length - 1)) + "%";
       btn("down").disabled = i === 0; btn("up").disabled = i === data.length - 1;
       btn("alt").disabled = opts.length < 2;

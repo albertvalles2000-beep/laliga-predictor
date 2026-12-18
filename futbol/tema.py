@@ -174,7 +174,7 @@ a.potd .pgo { grid-column: 3; grid-row: 1 / span 2; color: #12263a !important; b
 /* enlaces de paso («← Todos los partidos», «Todas las estadísticas →», «Leer la previa completa →», «Ver el acta completa →»…):
    azul marino con la flecha en ámbar, sin subrayado y con sombra al pasar el ratón; nada del azul de antes */
 a.back, .ldr a.ldr-more, .go-tab, p.ar-mas > a, a.q-lnk { color: var(--navy) !important; text-decoration: none !important; }
-details:not(.tx-fold):not(.axc) > summary { color: var(--navy) !important; text-decoration: none !important; }   /* «▶ Noticias de la semana»; los plegados con botón propio, no */
+details:not(.tx-fold):not(.axc):not(.ap-more):not(.j5-old):not(.nwm):not(.tx-muro-mas):not(.pl-dd) > summary { color: var(--navy) !important; text-decoration: none !important; }   /* «▶ Noticias de la semana»; los plegados con botón propio, no */
 a.back, .ldr a.ldr-more, .go-tab, p.ar-mas > a, a.q-lnk { border-radius: 3px; transition: background-color .15s, box-shadow .15s; }
 a.back:hover, a.back:focus-visible, .go-tab:hover, p.ar-mas > a:hover, p.ar-mas > a:focus-visible, a.q-lnk:hover, a.q-lnk:focus-visible {
   background: rgba(18,38,58,.08); box-shadow: 0 0 0 5px rgba(18,38,58,.08); }
@@ -856,6 +856,107 @@ JS_RACHA = """<script>(() => {
 # un botón azul marino con la letra estrecha, raya ámbar abajo y flecha ámbar; al pulsar, en vez de la lista del navegador,
 # una rejilla con los escudos si son equipos o una lista si no (jornadas, temporadas, jugadores). En el móvil sale desde abajo.
 # El <select> se queda (manda su valor y su evento «change»), así que nada de lo que ya funcionaba cambia.
+CSS_COHER = """
+/* ===== Repaso de coherencia (18/12/2026, «que todo tenga un mismo formato»): lo anticuado, a los formatos aprobados ===== */
+/* 1 · plegables y «ver más»: un solo botón, azul marino con raya ámbar y flecha ámbar (como los desplegables nuevos) */
+:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary, button.st-more, .estado button.es-vm {
+  display: inline-flex !important; align-items: center; justify-content: flex-start; gap: 10px; width: auto !important; min-height: 44px; box-sizing: border-box;
+  margin-top: 10px; padding: 0 16px !important; border: 0 !important; border-radius: 0 !important; background: #12263a !important; color: #fff !important;
+  box-shadow: inset 0 -3px 0 #f0b23e !important; font: 400 14.5px/1.15 "Anton", var(--display, sans-serif) !important; text-transform: uppercase !important;
+  letter-spacing: .03em !important; list-style: none; cursor: pointer; transition: background-color .15s; }
+:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary::-webkit-details-marker { display: none; }
+:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary::marker { content: ""; }
+:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary::after, .estado button.es-vm::after {
+  content: "" !important; width: 7px; height: 7px; flex: none; border-right: 2px solid #f0b23e; border-bottom: 2px solid #f0b23e;
+  transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd)[open] > summary::after, .estado button.es-vm[aria-expanded=true]::after { transform: translateY(2px) rotate(-135deg); }
+:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary:hover, button.st-more:hover, .estado button.es-vm:hover { background: #1d3d5c !important; }
+:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary *, details.nwm > summary:hover * { color: inherit !important; }
+details.nwm > summary { margin-inline: auto; } details.nwm { text-align: center; } details.nwm > ul { text-align: left; }
+details:is(.ap-more, .j5-old, .nwm, .tx-muro-mas, .pl-dd):not(.tx-fold):not(.axc) > summary { color: #fff !important; }
+details.nwm .nwm-c { background: #f0b23e !important; color: #12263a !important; font: 700 12px var(--display) !important; }
+details.pl-dd > summary + * { margin-top: 12px; }
+/* la previa plegada del partido jugado: «Ver entera» como los demás */
+.lx-prev .lx-ver { background: #12263a !important; color: #fff !important; box-shadow: inset 0 -3px 0 #f0b23e !important; border-radius: 0 !important;
+  font: 400 13.5px/1.15 "Anton", var(--display, sans-serif) !important; letter-spacing: .03em; padding: 9px 14px !important; }
+.lx-prev > summary:hover .lx-ver { background: #1d3d5c !important; } .lx-prev[open] .lx-ver::after { font-family: "Anton", var(--display, sans-serif); }
+/* enlaces de texto que llevan a otra parte: mayúsculas pequeñas en azul marino con raya ámbar (como «Leer la previa completa») */
+.kr-go, a.ldr-more, a.h2x-cr, a.cpa-go, .cb-ctl button.cb-swap {
+  color: #12263a !important; background: none !important; font: 700 12px var(--display, sans-serif) !important; text-transform: uppercase !important;
+  letter-spacing: .07em !important; text-decoration: none !important; }
+.kr-go { justify-self: start; margin: 0 14px 14px; padding: 0 0 3px !important; box-shadow: inset 0 -2px 0 #f0b23e; }
+a.ldr-more { box-shadow: none; } a.ldr-more:hover { background: #f3f6fa !important; }
+a.h2x-cr, a.cpa-go, .cb-ctl button.cb-swap { display: inline-flex !important; border: 0 !important; cursor: pointer; align-items: center; min-height: 32px; padding: 0 0 2px !important; margin-left: 0 !important;
+  box-shadow: inset 0 -2px 0 #f0b23e !important; border-radius: 0 !important; }
+a.h2x-cr:hover, a.cpa-go:hover, .cb-ctl button.cb-swap:hover { background: rgba(18,38,58,.07) !important; transform: none !important; }
+/* 2 · recuadros de colores pastel: blanco con raya ámbar a la izquierda (como «Lo más seguro del partido») */
+.ax-fallar, p.verdict, .verdict.v2, .verdict.v0 { background: #fff !important; border: 0 !important; border-left: 4px solid #f0b23e !important; border-radius: 0 !important;
+  box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 10px 24px -20px rgba(18,38,58,.45); }
+.ax-fallar { padding: 12px 16px !important; }
+.box.gl .gl-1, .box.gl.mal .gl-1 { background: #fff !important; box-shadow: inset 4px 0 0 #f0b23e; }
+.box.gl.mal .gl-1 { box-shadow: inset 4px 0 0 #e0574a; }
+.tx-duo .g, .tx-duo .p { background: #fff !important; box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 10px 24px -20px rgba(18,38,58,.45), inset 4px 0 0 #1e7a3c; }
+.tx-duo .p { box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 10px 24px -20px rgba(18,38,58,.45), inset 4px 0 0 #c62828; }
+.tx-duo li { background: #f3f6fa !important; }
+/* las zonas, solo con la raya de color a la izquierda, como en las clasificaciones */
+.tx-lad-r.z1, .tx-lad-r.z2, .tx-lad-r.z4 { background: none !important; }
+.tx-lad-r.z1 { box-shadow: inset 4px 0 0 #1e7a3c; } .tx-lad-r.z2 { box-shadow: inset 4px 0 0 #1f5fae; } .tx-lad-r.z4 { box-shadow: inset 4px 0 0 #c62828; }
+.tx-lad-k i.z1 { background: #1e7a3c !important; } .tx-lad-k i.z2 { background: #1f5fae !important; } .tx-lad-k i.z4 { background: #c62828 !important; }
+/* 3 · cajas con borde fino: bloques blancos sin borde, con sombra suave */
+.ld, .pj, .cp, .rc-card { border: 0 !important; box-shadow: 0 1px 2px rgba(18,38,58,.1), 0 8px 20px -16px rgba(18,38,58,.5); }
+.ld { box-shadow: inset 0 3px 0 #12263a, 0 1px 2px rgba(18,38,58,.1), 0 8px 20px -16px rgba(18,38,58,.5); }
+.cp { box-shadow: inset 0 3px 0 #12263a, 0 1px 2px rgba(18,38,58,.1), 0 8px 20px -16px rgba(18,38,58,.5); }
+.cp.cp-si { box-shadow: inset 0 3px 0 #1e7a3c, 0 1px 2px rgba(18,38,58,.1), 0 8px 20px -16px rgba(18,38,58,.5); }
+.cp.cp-no { box-shadow: inset 0 3px 0 #c62828, 0 1px 2px rgba(18,38,58,.1), 0 8px 20px -16px rgba(18,38,58,.5); }
+/* 4 · «Nuestra recomendación» del partido jugado: como el billete, la apuesta en grande y la raya ámbar */
+.ax-rec .rc-card, .rc-card.rc-done { box-shadow: none !important; background: none !important; display: grid; gap: 10px; }
+.rc-done .rc-r, .rc-done .rc-r.a { background: #fff; border: 0 !important; border-left: 4px solid #f0b23e !important; padding: 12px 14px !important;
+  box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 10px 24px -20px rgba(18,38,58,.45); }
+.rc-done .rc-r > b { font: 400 19px/1.25 "Anton", var(--display, sans-serif) !important; color: #12263a; letter-spacing: .01em; }
+.rc-done .rc-r > b i { color: #f0b23e !important; }
+.rc-done .rc-r > b > span + span { margin-top: 2px; }
+.rc-done .rc-res .chip { font: 700 11.5px var(--display, sans-serif) !important; letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px !important; border-radius: 0 !important; border: 0 !important; }
+.rc-done .rc-res .chip.ok { background: #1e7a3c !important; color: #fff !important; } .rc-done .rc-res .chip.warn { background: #c62828 !important; color: #fff !important; }
+.rc-done .rc-res .chip:not(.ok):not(.warn) { background: #eef2f6 !important; color: #12263a !important; }
+/* 6 · selectores de pestañas: una fila sin caja, cada opción en gris claro y la elegida en azul marino con raya ámbar */
+:is(.cl-tabs, .seg-tabs, .st-q, .cpa-b) { display: flex !important; flex-wrap: nowrap !important; gap: 4px !important; border: 0 !important; width: auto !important;
+  max-width: 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+:is(.cl-tabs, .seg-tabs, .st-q, .cpa-b)::-webkit-scrollbar { display: none; }
+:is(.cl-tabs, .seg-tabs, .st-q, .cpa-b) button { flex: none; border: 0 !important; margin: 0 !important; border-radius: 0 !important; background: #eef2f6 !important;
+  color: #12263a !important; box-shadow: none !important; min-height: 40px; padding: 0 14px !important; white-space: nowrap;
+  font: 700 12.5px var(--display, sans-serif) !important; text-transform: uppercase; letter-spacing: .05em !important; transition: background-color .15s; }
+:is(.cl-tabs, .seg-tabs, .st-q, .cpa-b) button:hover { background: #e1e8f0 !important; }
+:is(.cl-tabs, .seg-tabs, .st-q, .cpa-b) button[aria-pressed="true"] { background: #12263a !important; color: #fff !important; box-shadow: inset 0 -3px 0 #f0b23e !important; }
+/* botones de la combinada: rectos, en gris claro, sin borde */
+.gen-ctl button, .cb-ctl button:not(.cb-swap) { border: 0 !important; border-radius: 0 !important; background: #eef2f6 !important; color: #12263a !important;
+  min-height: 40px; font: 700 12.5px var(--display, sans-serif) !important; text-transform: uppercase; letter-spacing: .04em; }
+.gen-ctl button:hover:not(:disabled), .cb-ctl button:not(.cb-swap):hover { background: #e1e8f0 !important; }
+.gen, .cb-ctl { border-top: 0 !important; }
+/* 7 · etiquetas: rectas, en Roboto Condensed; el riesgo de tarjeta en azul marino, el alto en ámbar */
+.dl-r.r-bajo, .dl-r.r-medio, .dl-r.r-alto { background: #eef2f6 !important; color: #12263a !important; }
+.dl-r.r-alto { background: #f0b23e !important; color: #12263a !important; }
+.dl-card { border: 0 !important; border-left: 4px solid #f0b23e !important; background: #fff; box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 10px 24px -20px rgba(18,38,58,.45); }
+/* Portada: la etiqueta «Resultados» de la barra, en ámbar (la paleta de la web), no en celeste */
+.tk-k { background: #f0b23e !important; color: #12263a !important; }
+/* iconos dibujados (no emoji): la amarilla, la roja y el balón, en cualquier sitio */
+i.lu-ta, i.lu-tr { display: inline-block; flex: none; width: 8px; height: 11px; border-radius: 1.5px; background: #f5c400; box-shadow: 0 0 0 .5px rgba(0,0,0,.4); vertical-align: -1px; }
+i.lu-tr { background: #d7261e; }
+i.lu-g { display: inline-block; flex: none; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle, #12263a 0 2.2px, #fff 2.6px); box-shadow: inset 0 0 0 1.5px #12263a; vertical-align: -1px; }
+i.lu-g + i.lu-g { margin-left: 2px; }
+/* cabecera «Estadio» en el móvil: «Tu hora…» y la fecha del partido jugado no se montan sobre las rachas ni el marcador */
+@media (max-width: 640px) {
+  .fh-c .fh-tz { max-width: 118px; margin-inline: auto; font-size: 10.5px !important; line-height: 1.3; }
+  .fh-c .hsc { margin-bottom: 6px; } .fh-c small { line-height: 1.25; }
+}
+/* «Sigue a tu equipo»: la × en la misma línea que el desplegable, y en Equipos no se repite el selector mientras la franja lo enseña */
+.tu-sel { flex-wrap: nowrap !important; } .tu-sel .tu-l { flex: none; } .tu-sel select { flex: 1 1 auto; min-width: 0; }
+.tu-sel .tu-x { flex: none; min-width: 44px; min-height: 44px; }
+@media (max-width: 560px) { .tu-sel { gap: 8px !important; padding: 6px 4px 6px 12px !important; } .tu-sel .tu-l { max-width: 64px; font-size: 11px !important; line-height: 1.15 !important; } }
+body:has(#tu-eq:not([hidden]) .tu-sel:not([hidden])) .tu-eqv { display: none !important; }
+/* 5 · la letra de lectura en las listas de texto del partido jugado */
+.surp li { font-family: var(--lectura) !important; }
+"""
+
 CSS_DD = """
 body select:not([multiple]) { -webkit-appearance: none !important; appearance: none !important; border: 0 !important; border-radius: 0 !important;
   background: #12263a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f0b23e' stroke-width='2.2'/%3E%3C/svg%3E") no-repeat right 12px center / 12px 8px !important;
@@ -958,7 +1059,7 @@ def aplicar(html: str, oficial: bool = False) -> str:
     if os.environ.get("TEMA_CRUDO"):      # para probar el tema sobre la página sin tratar
         return html
     # sin idioma declarado el navegador no parte palabras y el justificado deja huecos enormes en columnas estrechas (14/12/2026)
-    extra = "<script>document.documentElement.lang='es'</script>" + FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_PIZARRA}{CSS}{CSS_MOV}{CSS_NAV}{CSS_RACHA}{'' if oficial else CSS_DD}</style>"
+    extra = "<script>document.documentElement.lang='es'</script>" + FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_PIZARRA}{CSS}{CSS_MOV}{CSS_NAV}{CSS_RACHA}{'' if oficial else CSS_DD}{'' if oficial else CSS_COHER}</style>"
     if "</head>" in html:
         html = html.replace("</head>", extra + "</head>", 1)
     elif "</style>" in html:      # las páginas no llevan <head>: justo detrás de la hoja de estilos principal

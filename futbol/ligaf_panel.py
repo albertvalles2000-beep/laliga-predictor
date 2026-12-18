@@ -946,7 +946,7 @@ JUG_JS = r"""<script>
     const eq = EQ[j.t] || ["", j.t, ""];
     const filas = P.slice().reverse().map(x => {
       const r = x[5] > x[6] ? "G" : x[5] === x[6] ? "E" : "P";
-      const ex = [x[9] ? "⚽".repeat(Math.min(x[9], 4)) : "", x[10] ? `${x[10]} asist.` : "", x[11] ? "<i class='lu-ta' title='Amarilla'></i>" : "", x[12] ? "<i class='lu-tr' title='Roja'></i>" : "",
+      const ex = [x[9] ? "<i class='lu-g' title='Gol'></i>".repeat(Math.min(x[9], 4)) : "", x[10] ? `${x[10]} asist.` : "", x[11] ? "<i class='lu-ta' title='Amarilla'></i>" : "", x[12] ? "<i class='lu-tr' title='Roja'></i>" : "",
                   por && x[13] >= 0 ? `${x[13]} paradas` : ""].filter(Boolean).join(" ");
       return `<a class="lfj-m" href="#${x[0]}"><small>J${x[2]} · ${x[1]}</small><span class="lfj-r">${cr(x[3], 22)}<b>${x[4] ? "" : "en "}${esc((EQ[x[3]] || [0, x[3]])[1])}</b></span>`
         + `<span class="lfj-s r${r}">${x[5]}-${x[6]}</span><span class="lfj-n">${x[8] ? "Titular" : "Suplente"} · ${x[7]}'</span><span class="lfj-x">${ex}</span></a>`;

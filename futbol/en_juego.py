@@ -561,7 +561,7 @@ def html_(r, matches: pd.DataFrame, jl=None) -> str:
             txt = txt.replace(e(lk[2]), _arb.arb_a(lk[2]), 1)
         nn = str(x["n"])
         if nn == "ex":      # «Ley del EX», con EX en mayúsculas (pedido el 18/12/2026)
-            cifra = "<b class='ejh-x'><small>Ley del</small>EX</b>"
+            cifra = "<b class='ejh-x'>Ley del EX</b>"
         else:
             cifra = f"<b{' class=ejh-s' if len(nn) > 2 else ''}>{e(nn)}</b>"
         lis.append(f"<li style='--i:{i}'><span class='ejh-n'>{crests.img(x['team'], 22)}{cifra}</span><p>{txt}</p></li>")
@@ -573,8 +573,7 @@ CSS = """
 .ejh-l li { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px 12px; background: var(--surface-2, #f1f4f8); border-left: 3px solid #f0b23e; }
 .ejh-n { display: flex; align-items: center; gap: 6px; } .ejh-n b { font: 400 30px/1 var(--titular, "Anton"), sans-serif; color: #12263a; }
 .ejh-n b.ejh-s { font-size: 21px; letter-spacing: .01em; }
-.ejh-n b.ejh-x { display: flex; flex-direction: column; align-items: flex-start; font-size: 28px; }
-.ejh-x small { font: 700 9px/1.1 'Roboto Condensed', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #4a5a6b; margin-bottom: 1px; }
+.ejh-n b.ejh-x { display: block; font-size: 20px; line-height: .98; text-transform: uppercase; }   /* «LEY DEL EX», todo en grande (18/12/2026) */
 .ejh-l p { margin: 0; font: 400 15px/1.45 var(--body); text-align: justify; color: var(--fg); }
 @media (prefers-reduced-motion: no-preference) { .ejh-l li { animation: mv-up .45s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--i, 0) * 70ms); } }
 """

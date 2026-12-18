@@ -112,12 +112,11 @@ Ordenación del Juego (<a href="https://www.ordenacionjuego.es" target="_blank" 
 
 
 CSS = """<style>
-.lgx-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 2px; margin-top: 8px; }
+.lgx-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 8px; }   /* sin «·» entre enlaces: al partirse la línea la segunda empezaba por «·» (18/12/2026) */
 .lgx-18 { display: inline-grid; place-items: center; height: 22px; padding: 0 6px; margin-right: 8px; border: 2px solid #c8102e; border-radius: 50px !important;
   font: 700 11px/1 var(--display, sans-serif); color: #c8102e; }
 .lgx-l, .lgx-gl { background: none; border: 0; padding: 4px 8px; font: 700 12px var(--display, sans-serif); text-transform: uppercase; letter-spacing: .05em;
   color: var(--navy, #14304a); cursor: pointer; border-radius: 3px; }
-.lgx-l + .lgx-l::before { content: "·"; margin: 0 8px 0 -8px; color: var(--muted, #6b7a89); }
 .lgx-l:hover, .lgx-gl:hover { background: rgba(20,48,74,.08); }
 .lgx-ov, .lgx-gate { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px));
   background: rgba(10,22,36,.62); }
