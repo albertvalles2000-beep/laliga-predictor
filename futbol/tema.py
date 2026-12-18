@@ -237,10 +237,10 @@ html body .nwm-b b { font-size: 15px !important; font-weight: 600 !important; }
 #clasificacion { scroll-margin-top: calc(max(var(--ab-h, 0px), 52px) + 14px); }
 /* nada se subraya al pasar el ratón (10/12/2026): lo que se puede pulsar se sombrea */
 a:hover, a:focus-visible, a:hover *, .go-tab:hover, svg a:hover text { text-decoration: none !important; }
-a.pl, a.en-a, a.fh-n, .tm-meta a { border-radius: 3px; transition: background-color .15s, box-shadow .15s; }
-a.pl:hover, a.pl:focus-visible, a.en-a:hover, a.en-a:focus-visible, .tm-meta a:hover {
+a.pl, a.en-a, a.fh-n, a.eq-lk, .tm-meta a { border-radius: 3px; transition: background-color .15s, box-shadow .15s; }
+a.pl:hover, a.pl:focus-visible, a.en-a:hover, a.en-a:focus-visible, a.eq-lk:hover, a.eq-lk:focus-visible, .tm-meta a:hover {
   color: inherit !important; background: rgba(18,38,58,.09); box-shadow: 0 0 0 3px rgba(18,38,58,.09); border-bottom-color: transparent !important; }
-.fh a.en-a:hover, .fh a.en-a:focus-visible, .fh a.fh-n:hover, .fh a.fh-n:focus-visible, .tm-h a.en-a:hover, .tm-h a.en-a:focus-visible {
+.fh a.en-a:hover, .fh a.en-a:focus-visible, .fh a.fh-n:hover, .fh a.fh-n:focus-visible, .tm-h a.en-a:hover, .tm-h a.en-a:focus-visible, .estado .es-t > h4 a.eq-lk:hover, .estado .es-t > h4 a.eq-lk:focus-visible {
   background: rgba(255,255,255,.2); box-shadow: 0 0 0 3px rgba(255,255,255,.2); color: #fff !important; }
 .go-tab { border-radius: 3px; transition: background-color .15s, box-shadow .15s; } .go-tab:hover { background: rgba(18,38,58,.08); box-shadow: 0 0 0 5px rgba(18,38,58,.08); }
 /* cortes de línea: el minuto del goleador con su nombre, el porcentaje con su marcador */

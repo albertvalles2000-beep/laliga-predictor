@@ -999,7 +999,7 @@ html body .fxs > .fx .ox.vs, .ox.vs { display: flex; justify-content: center; al
 .fid-p u { text-decoration: none; color: #12263a; box-shadow: inset 0 -2px 0 #f0b23e; }
 @media (max-width: 860px) { .fut-g { grid-template-columns: 1fr; } }
 .fl-h { display: flex; justify-content: space-between; align-items: center; margin: 2px 0 8px; font: 400 19px var(--titular, var(--display)); color: #12263a; text-transform: uppercase; }
-.fl-h span { display: flex; align-items: center; gap: 8px; }
+.fl-h > span, .fl-h > a { display: flex; align-items: center; gap: 8px; } .fl-h > a { color: inherit; text-decoration: none; }
 .fl-r { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line, #eef1f5); }
 .fl-r > small { font: 600 10.5px var(--etiqueta, var(--display)); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: center; max-width: 150px; }
 .fl-r > span { font: 600 15px var(--display); color: #12263a; font-variant-numeric: tabular-nums; } .fl-r > span.l { text-align: left; } .fl-r > span.r { text-align: right; }
@@ -1192,7 +1192,7 @@ a.en-a { color: inherit; text-decoration: none; }
   .proj th:nth-child(1) { width: 22px; } .proj th:nth-child(2) { width: auto; } .proj th:nth-child(4) { width: 12.5%; } .proj th:nth-child(n+5) { width: 16%; }
   .proj td { font-size: 13px; } .proj td.n { width: 20px; } .proj td.pc { width: auto; font-size: 12.5px; } .proj td.tn { gap: 5px; } .proj td.tn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; } .proj td.tn { min-width: 0; overflow: hidden; } }
 .facts2 .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.facts2 h4 { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; font: 700 15px var(--display); text-transform: uppercase; color: var(--navy); }
+.facts2 h4 { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; font: 700 15px var(--display); text-transform: uppercase; color: var(--navy); } .facts2 h4 a { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; }
 .facts2 ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .facts2 li { font-size: 14px; padding-left: 12px; border-left: 3px solid var(--accent); line-height: 1.35; }
 .press ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -1672,6 +1672,7 @@ CSS += """
 .ek-c { font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .es-l li.otra .ek-c { color: #8a5a00; }
 .ek-r { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 100%; }
 .ek-s { font: 700 14px var(--display); white-space: nowrap; } .ek-s small { font-weight: 500; color: var(--muted); }
 .ek-d { font-size: 12px; color: var(--muted); text-align: right; }
 .bj2 { margin-top: 12px; } .bj2-g { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -3094,8 +3095,8 @@ def fut_body(r, matches: pd.DataFrame) -> str:
                 filas.append(("Máximo goleador", gl(gh), gl(ga), None, None))
             rows = "".join(f"<div class='fl-r'><span class='l{' gana' if a_ is not None and a_ > b_ else ''}'>{x}</span><small>{e(lab)}</small>"
                            f"<span class='r{' gana' if b_ is not None and b_ > a_ else ''}'>{y}</span></div>" for lab, x, y, a_, b_ in filas)
-            out.append(f"<div class='panel fut-ll'><h3>Cómo llegan</h3><div class='fl-h'><span>{crests.img(H, 30)}{e(nombres.corto(H))}</span>"
-                       f"<span>{e(nombres.corto(A))}{crests.img(A, 30)}</span></div>{rows}</div>")
+            out.append(f"<div class='panel fut-ll'><h3>Cómo llegan</h3><div class='fl-h'>{_eq_lk(H, crests.img(H, 30) + e(nombres.corto(H)))}"
+                       f"{_eq_lk(A, e(nombres.corto(A)) + crests.img(A, 30))}</div>{rows}</div>")
     pl = matches[matches.played & (matches.date < r.date)]
     der = []
     try:
@@ -4428,6 +4429,15 @@ def _ultimos_todas(team: str, before, n: int = 6) -> list[dict]:
     return sorted(rows, key=lambda x: x["date"], reverse=True)[:n]
 
 
+def _eq_lk(team: str, inner: str, cls: str = "", ok=True) -> str:
+    """El equipo enlazado a su ficha (18/12/2026: «en Cómo llegan, los equipos tienen que ser clicables»). `ok` falso
+    (un rival de Copa o de Europa, que no tiene ficha) lo deja como texto."""
+    from .equipos import tslug
+    c = f" {cls}" if cls else ""
+    return (f"<a class='eq-lk{c}' href='#{tslug(team)}'>{inner}</a>" if ok else f"<span class='{cls}'>{inner}</span>" if cls
+            else f"<span>{inner}</span>")
+
+
 def estado_html(home: str, away: str, before) -> str:
     """Cómo llegan los dos equipos, para decidir un signo: entrenador, puesto general / en casa / fuera, rasgos y los
     últimos partidos en todas las competiciones con casa o avión."""
@@ -4474,11 +4484,11 @@ def estado_html(home: str, away: str, before) -> str:
             pen = f" <small>({x['pf']}-{x['pa']} pen.)</small>" if x["pf"] is not None and x["pa"] is not None else ""
             li.append(f"<li class='{'' if x['comp'] == 'Liga' else 'otra'}'><span class='fr fr-{res}'>{res}</span>"
                       f"<span class='ek-v' title='{'En casa' if x['home'] else 'Fuera'}'>{ICO_CASA if x['home'] else ICO_AVION}</span>"
-                      f"<span class='ek-c'>{e(x['comp'])}</span><span class='ek-r'>{crests.img(x['rival'], 16)}{e(nombres.corto(x['rival']))}</span>"
+                      f"<span class='ek-c'>{e(x['comp'])}</span>{_eq_lk(x['rival'], crests.img(x['rival'], 16) + e(nombres.corto(x['rival'])), 'ek-r', _pos(T, 'general', x['rival']))}"
                       f"<span class='ek-s'>{x['gf']}-{x['ga']}{pen}</span><span class='ek-d'>{x['date']:%d/%m}</span></li>")
         ult = (f"<h5>Últimos partidos <small>· todas las competiciones</small></h5><ul class='es-l'>{''.join(li)}</ul>"
                if li else "")
-        return (f"<div class='es-t'><h4><a href='#{tslug(team)}'>{crests.img(team, 24)}{e(team)}</a>"
+        return (f"<div class='es-t'><h4><a class='eq-lk' href='#{tslug(team)}'>{crests.img(team, 24)}{e(team)}</a>"
                 f"<span class='es-tag'>{ICO_CASA + ' juega en casa' if venue == 'home' else ICO_AVION + ' juega fuera'}</span></h4>"
                 f"<div class='es-ps'>{pos}</div>{emp}{fr_html}{ult}</div>")
     return f"<div class='panel estado'><h3>Cómo llegan</h3><div class='es-g'>{col(home, 'home')}{col(away, 'away')}</div></div>"
@@ -5230,7 +5240,7 @@ def llegan_html(home: str, away: str, before, n: int = 3, bare: bool = False) ->
     H, A = team_facts(home, before, "home")[:n], team_facts(away, before, "away")[:n]
     if not H and not A:
         return ""
-    col = lambda t, L: (f"<div><h4>{crests.img(t, 20)}{e(nombres.corto(t))}</h4><ul>" + "".join(f"<li>{_fact(x, t)}</li>" for x in L) + "</ul></div>")
+    col = lambda t, L: (f"<div><h4>{_eq_lk(t, crests.img(t, 20) + e(nombres.corto(t)))}</h4><ul>" + "".join(f"<li>{_fact(x, t)}</li>" for x in L) + "</ul></div>")
     if bare:
         return f"<div class='facts2 llegan'><div class='f2'>{col(home, H)}{col(away, A)}</div></div>"
     return f"<div class='panel facts2 llegan'><h3>Cómo llegan</h3><div class='f2'>{col(home, H)}{col(away, A)}</div></div>"

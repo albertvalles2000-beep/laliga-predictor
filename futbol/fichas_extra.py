@@ -2214,7 +2214,7 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
             pts = sum({"G": 3, "E": 1, "P": 0}[f["k"]] for f in F)
             sq = "".join(f"<i class='{f['k']}{' ult' if j == len(F) - 1 else ''}' style='--i:{j}' title='{pal[f['k']]}: {e(f['txt'])}'></i>"
                          for j, f in enumerate(F))
-            return f"<div class='lc-fo'>{crests.img(t, 24)}<div class='lc-fo-s'>{sq}</div><b data-n='{pts}'>{pts}</b><small>de {3 * len(F)}</small></div>"
+            return f"<div class='lc-fo'>{lk_t(t, 24)}<div class='lc-fo-s'>{sq}</div><b data-n='{pts}'>{pts}</b><small>de {3 * len(F)}</small></div>"
         P["Cómo juega cada uno"] = ("<h5>Cómo llegan</h5>" + (fila(home, fh) if fh else "") + (fila(away, fa) if fa else "")
                                     + "<p class='lc-nt'>Sus cinco últimos partidos; el último, junto al escudo.</p>")
     # los onces: las bajas
