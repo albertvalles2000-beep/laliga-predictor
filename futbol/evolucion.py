@@ -85,8 +85,7 @@ def page_html(matches: pd.DataFrame, sim: pd.DataFrame, barras: str) -> str:
     btns = "".join(f"<button type='button' data-k='{k}' aria-pressed='{'true' if i == 0 else 'false'}'>{e(b)}</button>"
                    for i, (k, b, _f) in enumerate(met))
     return (f"<section class='detail cpa' id='como-acaba' hidden><a class='back' href='#v-temporada'>← La temporada</a>"
-            f"<header class='cpa-h'><small>{'Segunda' if config.SEGUNDA else 'Primera'} · {e(str(matches.season.max()))}</small>"
-            f"<h2>Cómo puede acabar la liga</h2></header>{barras}"
+            f"{barras}"
             f"<section class='cpa-ev'><div class='sub-h'><h2>Cómo ha cambiado, jornada a jornada</h2></div>"
             f"<p class='lead2'>Lo que se veía antes de cada jornada, con lo jugado hasta entonces. Salen los equipos que en algún "
             f"momento han pasado del 3 %; al pasar el ratón o tocar el gráfico se ven las cifras de esa jornada.</p>"
@@ -126,14 +125,16 @@ JS = r"""<script>
  const init = root => {
   const box = root.querySelector && root.querySelector("#cpa-data"); if (!box || box.dataset.ok) return; box.dataset.ok = 1;
   const D = JSON.parse(box.textContent), sec = box.closest(".cpa-ev"), svg = sec.querySelector(".cpa-svg"), tip = sec.querySelector(".cpa-tip");
-  const NS = "http://www.w3.org/2000/svg", W = 760, H = 340, L = 38, R = 112, T = 12, B = 30;
+  const NS = "http://www.w3.org/2000/svg", L = 40, T = 12, B = 30;
+  let W = 1000, H = 330, R = 130;   // en el móvil el gráfico se dibuja a su ancho real para que la letra no encoja
   const el = (n, a) => { const x = document.createElementNS(NS, n); for (const k in a) x.setAttribute(k, a[k]); return x; };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   const pc = v => v == null ? "–" : v >= .995 ? "+99 %" : v < .005 ? "0 %" : Math.round(100 * v) + " %";
   let k = D.m[0][0], ks = [];
   const x = i => L + (W - L - R) * (D.j.length > 1 ? i / (D.j.length - 1) : 0), y = v => T + (H - T - B) * (1 - v);
   function pinta() {
-    const ki = D.m.findIndex(m => m[0] === k);
+    const ki = D.m.findIndex(m => m[0] === k), an = Math.round(svg.getBoundingClientRect().width);
+    if (an) { W = Math.max(320, Math.min(1000, an)); H = W < 640 ? 280 : 330; R = W < 640 ? 104 : 130; }
     ks = Object.keys(D.t).filter(t => Math.max(...D.t[t][k].map(v => v || 0)) >= .03)
       .sort((a, b) => (D.t[b][k].at(-1) || 0) - (D.t[a][k].at(-1) || 0)).slice(0, 9);
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.textContent = "";
@@ -173,6 +174,7 @@ JS = r"""<script>
     k = b.dataset.k; sec.querySelectorAll(".cpa-b button").forEach(o => o.setAttribute("aria-pressed", String(o === b))); tip.hidden = true; pinta(); }));
   pinta();
   addEventListener("hashchange", () => { if (location.hash === "#como-acaba") pinta(); });   // al abrirla, las líneas se vuelven a dibujar
+  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (svg.getBoundingClientRect().width) pinta(); }, 200); });
  };
  init(document); (window.__secIni = window.__secIni || []).push(init);
 })();

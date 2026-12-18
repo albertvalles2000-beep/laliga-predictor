@@ -106,7 +106,7 @@ def _campo(matches: pd.DataFrame, home: str, away: str, before, desde: str) -> l
         else:
             frase = (f"{N.el(home, True)} no gana en casa {N.al(away)} en Liga desde {ult.year} ({veces})." if ult is not None else
                      f"{N.el(home, True)} no ha ganado nunca en casa {N.al(away)} en Liga desde {desde}: {veces}.")
-        out.append((12 + k, k, frase))
+        out.append((12 + k, k, frase, quien))
     return out
 
 
@@ -147,7 +147,7 @@ def datos(r, matches: pd.DataFrame) -> list[dict]:
         if len(antes):
             continue
         cand += [dict(peso=w, n=n, txt=f, tipo="racha", team=t) for w, n, f in _racha_frases(t, S.get(t, []), desde)]
-    cand += [dict(peso=w, n=n, txt=f, tipo="campo", team=r.away) for w, n, f in _campo(matches, r.home, r.away, r.date, desde)]
+    cand += [dict(peso=w, n=n, txt=f, tipo="campo", team=q) for w, n, f, q in _campo(matches, r.home, r.away, r.date, desde)]
     try:
         cand += [dict(peso=w, n=n, txt=f, tipo="gol", team=t, jug=p) for w, n, f, p, t in _goles(r, r.date)
                  if not len(fut[((fut.home == t) | (fut.away == t)) & (pd.to_datetime(fut.date) < pd.to_datetime(r.date))])]

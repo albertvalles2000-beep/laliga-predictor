@@ -125,6 +125,19 @@ def result_row(ev: dict, d: dict) -> dict | None:
         row[f"{p}f"] = _stat(b, "foulsCommitted")
         row[f"{p}y"] = _stat(b, "yellowCards")
         row[f"{p}r"] = _stat(b, "redCards")
+    # A veces ESPN deja las tarjetas del equipo a cero aunque el partido las tuvo (8 partidos desde 2015, dos de
+    # 2026-27; 18/12/2026): se cuentan también las de la narración y vale la cifra mayor.
+    lado = {(by[s_].get("team") or {}).get("displayName"): s_ for s_ in ("home", "away")}
+    nar = {("home", "Yellow Card"): 0, ("away", "Yellow Card"): 0, ("home", "Red Card"): 0, ("away", "Red Card"): 0}
+    for k in d.get("keyEvents") or []:
+        t, s_ = (k.get("type") or {}).get("text"), lado.get((k.get("team") or {}).get("displayName"))
+        if (s_, t) in nar:
+            nar[(s_, t)] += 1
+    for side, p in (("home", "h"), ("away", "a")):
+        for c, t in (("y", "Yellow Card"), ("r", "Red Card")):
+            v = row[f"{p}{c}"]
+            if nar[(side, t)] and (np.isnan(v) or v < nar[(side, t)]):
+                row[f"{p}{c}"] = float(nar[(side, t)])
     return row
 
 

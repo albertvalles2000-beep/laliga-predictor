@@ -257,8 +257,8 @@ a.pl:hover, a.pl:focus-visible, a.en-a:hover, a.en-a:focus-visible, .tm-meta a:h
   a.back::after { inset: -11px -8px; } .lab-sh::after { inset: -7px -3px; } .jnav button::after { inset: -6px -3px; }
   button.tx-pin::after { inset: -12px; border-radius: 50%; }
   /* a 44 px (x4, 18/12/2026): los nombres que se pulsan crecen hacia arriba y abajo sin moverse, y los botones de verdad miden 44 */
-  :is(a.pl, a.tx-a, a.tx-cra, a.lu-a, a.jp-tl, a.fh-n, .tn > a, a.vst-a) { position: relative; }
-  :is(a.pl, a.tx-a, a.tx-cra, a.lu-a, a.jp-tl, a.fh-n, .tn > a, a.vst-a)::after { content: ""; position: absolute; inset: -12px -3px; }
+  :is(a.pl, a.en-a, a.tx-a, a.tx-cra, a.lu-a, a.jp-tl, a.fh-n, .tn > a, a.vst-a, a.h2x-cr) { position: relative; }
+  :is(a.pl, a.en-a, a.tx-a, a.tx-cra, a.lu-a, a.jp-tl, a.fh-n, .tn > a, a.vst-a, a.h2x-cr)::after { content: ""; position: absolute; inset: -12px -3px; }
   a.lu-a::after, a.tx-cra::after { inset: -8px; }
   .jnav button, .jnav select, .jnow, select.tu-s, select.st-col, select.st-team, .tx-cp-sel select, .tx-cp-sel, button.st-more, .tx-play,
   .fe-pk-b input, .fe-chips button, .lgx-l, a.lab-b1, button.lab-sh { min-height: 44px; }
@@ -327,6 +327,8 @@ html.lb-pt.lb-on .appbar { transform: none; box-shadow: 0 10px 22px -16px rgba(8
   .appbar .lg-switch a::after, .appbar .lg-switch .lg-on::after { left: 8px; right: 8px; bottom: 4px; }
   html.lb-pt .ab-top .ab-in { flex-wrap: nowrap !important; align-items: center; min-height: 50px !important; }
   html.lb-pt .appbar .lg-switch { flex-basis: auto !important; margin: 0 -16px 0 auto !important; padding-right: 16px; }
+  html.lb-pt .appbar .lg-switch:has(+ .sb-b) { flex: 0 1 auto !important; min-width: 0; margin-right: 0 !important; padding-right: 0; }   /* con la lupa al lado, las ligas se desplazan sin taparla */
+  html.lb-pt .appbar .lg-switch + .sb-b { margin-left: 2px; }
   html.lb-pt .appbar .lg-switch a, html.lb-pt .appbar .lg-switch span { padding: 0 10px !important; font-size: 11.5px !important; min-height: 50px; }
   html.lb-pt .appbar .lg-switch a::after { bottom: 10px; left: 10px; right: 10px; }
   html.lb-pt .appbar .lg-switch .lg-on { display: none !important; }

@@ -1394,17 +1394,17 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .apm-s li b { font-weight: 600; text-align: left; } .apm-s li span:empty { display: none; }   /* sin justificar: en el móvil abría huecos */
 .apm-s li em { font: 700 12.5px var(--display); color: var(--navy); background: var(--surface-2, #f1f4f8); padding: 2px 7px; }
 .apm-s li em i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.mvp { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 14px; padding: 12px 14px; background: var(--surface);
+.mjp { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 14px; padding: 12px 14px; background: var(--surface);
   border-left: 4px solid #f0b23e; box-shadow: 0 1px 0 rgba(18,38,58,.06), 0 10px 22px -18px rgba(18,38,58,.5); max-width: 520px; }
-.mvp-an { width: 62px; height: 62px; border-radius: 50% !important; background: conic-gradient(#f0b23e 0 var(--p), #e3e8ee 0); display: grid; place-items: center; }
-.mvp-an span { width: 48px; height: 48px; border-radius: 50% !important; background: #fff; display: grid; place-items: center; font: 400 21px/1 var(--titular, "Anton"), sans-serif; color: #12263a; }
-.mvp-tx { display: grid; gap: 2px; min-width: 0; } .mvp-tx small { font: 700 11px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.mvp-tx b { font: 700 17px/1.2 var(--body); color: #12263a; } .mvp-tx b a.pl { color: inherit; }
-.mvp-tx em { display: inline-flex; align-items: center; gap: 6px; font: 500 12.5px var(--display); font-style: normal; color: var(--muted); }
-.mvp-cf { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; } .mvp-cf span { background: #eef2f6; padding: 3px 7px; font: 600 12.5px var(--body); color: #12263a; }
-@media (prefers-reduced-motion: no-preference) { .mvp-an { animation: mvp-an 1s cubic-bezier(.2,.7,.2,1) backwards; } }
+.mjp-an { width: 62px; height: 62px; border-radius: 50% !important; background: conic-gradient(#f0b23e 0 var(--p), #e3e8ee 0); display: grid; place-items: center; }
+.mjp-an span { width: 48px; height: 48px; border-radius: 50% !important; background: #fff; display: grid; place-items: center; font: 400 21px/1 var(--titular, "Anton"), sans-serif; color: #12263a; }
+.mjp-tx { display: grid; gap: 2px; min-width: 0; } .mjp-tx small { font: 700 11px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.mjp-tx b { font: 700 17px/1.2 var(--body); color: #12263a; } .mjp-tx b a.pl { color: inherit; }
+.mjp-tx em { display: inline-flex; align-items: center; gap: 6px; font: 500 12.5px var(--display); font-style: normal; color: var(--muted); }
+.mjp-cf { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; } .mjp-cf span { background: #eef2f6; padding: 3px 7px; font: 600 12.5px var(--body); color: #12263a; }
+@media (prefers-reduced-motion: no-preference) { .mjp-an { animation: mjp-an 1s cubic-bezier(.2,.7,.2,1) backwards; } }
 @property --p { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
-@keyframes mvp-an { from { --p: 0%; } }
+@keyframes mjp-an { from { --p: 0%; } }
 h3.apm-ft { margin: 0 0 8px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); }
 .apm-f { margin-bottom: 0; }
 @keyframes apm-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
@@ -1616,7 +1616,7 @@ body { overflow-x: clip; }
   .vst-n, .vst-w .vst-n { justify-self: stretch; justify-content: flex-start; margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
   .vst-n div, .vst-n div:first-child, .vst-n div:last-child { padding: 0 0 0 10px; border-left: 2px solid rgba(140,196,245,.35); }
   .vst-n b { font-size: 22px; } .vst-n span { font-size: 11.5px; max-width: none; } .vst-pitch { width: 420px; right: -160px; } }
-@media (max-width: 420px) { .vst-t { font-size: 28px; } .vst .jnav select { max-width: 120px; } }
+@media (max-width: 420px) { .vst-t { font-size: 28px; } .vst .jnav select { max-width: 116px; } .vst-in, .vst-w .vst-in { column-gap: 12px; } }   /* con los botones de 44 px la fila no cabía en 390 */
 @media (prefers-reduced-motion: reduce) { .vst-dot { animation: none; } }
 """
 CSS += VCSS
@@ -1639,7 +1639,7 @@ CSS += """
 .h2x-t.h { justify-content: flex-end; text-align: right; } .h2x-t.w { color: var(--fg); font-weight: 700; }
 .h2x-sc { text-align: center; font: 700 16px var(--display); color: var(--navy); background: var(--surface); border: 1px solid var(--line); padding: 3px 0; }
 .h2x-sc i { font-style: normal; padding: 0 3px; color: var(--muted); }
-.h2x-cr { display: inline-block; margin-top: 10px; font: 700 13px var(--display); color: var(--navy); text-decoration: none; } .h2x-cr:hover { text-decoration: underline; }
+.h2x-cr { display: inline-block; margin-top: 10px; font: 700 13px var(--display); color: var(--navy); text-decoration: none; } .h2x-cr { padding: 2px 6px; margin-left: -6px; border-radius: 3px; transition: background-color .15s; } .h2x-cr:hover { background: #fdf0d3; }
 @media (max-width: 600px) { .h2x-l li { grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr); row-gap: 3px; } .h2x-d { grid-column: 1 / -1; text-align: center; font-size: 11px; } .h2x-s b { font-size: 24px; } }
 .fm-u { font: 600 10.5px var(--display); font-style: normal; color: var(--muted); margin-left: 4px; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
 .ico { width: 14px; height: 14px; vertical-align: -2px; }
@@ -7134,11 +7134,11 @@ def mejor_html(r) -> str:
         return ""
     n = f"{m['nota']:.1f}".replace(".", ",")
     chips = "".join(f"<span>{e(c)}</span>" for c in m["cifras"])
-    return (f"<div class='mvp' style='--p:{m['nota'] * 10:.0f}%' title='Nota de Al Segundo Palo con goles, asistencias, tiros a puerta, "
-            f"pases clave, paradas y el resultado'><div class='mvp-an'><span>{n}</span></div>"
-            f"<div class='mvp-tx'><small>El mejor del partido</small><b>{jl(m['player'], m['team'])}</b>"
+    return (f"<div class='mjp' style='--p:{m['nota'] * 10:.0f}%' title='Nota de Al Segundo Palo con goles, asistencias, tiros a puerta, "
+            f"pases clave, paradas y el resultado'><div class='mjp-an'><span>{n}</span></div>"
+            f"<div class='mjp-tx'><small>El mejor del partido</small><b>{jl(m['player'], m['team'])}</b>"
             f"<em>{crests.img(m['team'], 16)}{e(nombres.corto(m['team']))}</em>"
-            f"{f'<div class=mvp-cf>{chips}</div>' if chips else ''}</div></div>")
+            f"{f'<div class=mjp-cf>{chips}</div>' if chips else ''}</div></div>")
 
 
 def _cap(n, titulo: str, body: str, cls: str = "") -> str:
