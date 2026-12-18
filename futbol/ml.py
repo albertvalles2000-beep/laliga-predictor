@@ -65,7 +65,7 @@ GROUPS = {
 # Jugadores/estilo (selección en 2022-24, confirmado en 2024-26): faltas -5,3% con el once; tarjetas del
 # visitante -0,7% con los duelos por banda; tiros a puerta -1,2%; córners -0,4/-0,7%; +2,5 -0,5%.
 # En 1X2 ninguno mejora fuera de muestra.
-# Laboratorio dic-2026 (experiments/feature_lab.py; elegir en 2023-26 y confirmar en 2021-23 + 2026-27):
+# Laboratorio dic-2026 (prueba apuntada en la sección 6 del manual; elegir en 2023-26 y confirmar en 2021-23 + 2026-27):
 # cruce de estilos, árbitro x tipo de partido, once frente al habitual (tiros/faltas/tarjetas), cansancio
 # combinado y dominio esperado. Solo se confirmó el cruce de estilos para fueras de juego del local.
 TARGET_GROUPS = {

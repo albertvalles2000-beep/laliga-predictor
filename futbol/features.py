@@ -315,7 +315,7 @@ def feature_columns(df: pd.DataFrame, exclude: set[str] | None = None) -> list[s
 
 def style_crosses(f: pd.DataFrame) -> pd.DataFrame:
     """Cruce de estilos: lo que genera un equipo x lo que concede el rival (relativo a la media).
-    Validado (experiments/feature_lab.py): solo mejora fuera de muestra los fueras de juego del local
+    Validado (laboratorio de dic-2026, sección 6 del manual): solo mejora fuera de muestra los fueras de juego del local
     (-1% de error en 6 de 6 temporadas); en córners, tiros y tarjetas no se confirmó y no se usa."""
     need = [f"{a}_{k}_{s}" for a in "ha" for k in ("sty", "con") for s in ("wonCorners", "offsides")]
     if not all(c in f for c in need):
