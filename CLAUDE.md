@@ -303,7 +303,10 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   Respuestas del mismo día: **V/E/D en todas las rachas** que se ven (por dentro el código sigue con G/E/P); los **textos siguen justificados** (se
   entendió mal una pregunta sobre columnas estrechas y se deshizo: el usuario no pidió alinearlos a la izquierda; la racha ya
   va en espejo, con el último partido junto al escudo). Visto el boceto del justificado frente a la izquierda en las
-  tarjetas estrechas, **prefiere justificado en todo**: no se vuelve a proponer alinear a la izquierda; y **Liga F como Primera**: «Partido de la jornada» en el bloque «Estadio»
+  tarjetas estrechas, **prefiere justificado en todo**: no se vuelve a proponer alinear a la izquierda. Para darle aire de periódico eligió
+  la **C**: en los textos cortos en tarjeta («Así fue cada jornada», «Así fue la jornada» y las crónicas de la Portada)
+  los **equipos y los marcadores van en negrita** (`jornada_resumen.resalta`, clase `b.k`); no eligió el arranque en
+  mayúsculas ni la letra capitular; y **Liga F como Primera**: «Partido de la jornada» en el bloque «Estadio»
   (sin fotos de sus campos: el color de los clubes, oscurecido), «Cómo fue», los onces en el campo (ESPN da el sistema),
   cabecera de equipo con el color del club, textos en femenino (`FEMENINO_TODO`) y «Sin hora» en la fila. ESPN no da
   entrenadores ni árbitra en Liga F: no se pueden poner. Las clasificaciones se quedan como están.

@@ -100,6 +100,37 @@ def equipos_en(txt: str, equipos) -> list[str]:
     return [t for t, _ in sorted(pos.items(), key=lambda x: x[1])]
 
 
+# cómo se nombra a un club en los textos además de su nombre y su corto («la Real», «el Dépor»)
+_EN_TEXTO = {"Real Sociedad": [r"(?<=\b[Ll]a )Real(?! Madrid)(?! Sociedad)"], "Deportivo de La Coruña": [r"Dépor", r"Deportivo"],
+             "Atlético de Madrid": [r"Atleti"], "Athletic Club": [r"Athletic"], "Celta de Vigo": [r"Celta"],
+             "Real Betis": [r"Betis"], "Rayo Vallecano": [r"Rayo"]}
+
+
+def resalta(html_: str, equipos) -> str:
+    """Equipos y marcadores en negrita dentro de un texto corto de tarjeta (18/12/2026, boceto C: «como un periódico»).
+    `html_` ya viene escapado (y quizá con los jugadores enlazados): solo se toca el texto fuera de etiquetas y de enlaces.
+    Los equipos se buscan por su nombre, su corto y cómo se les llama en los textos; el artículo («el», «la») no va en negrita."""
+    pats = []
+    for t in equipos or []:
+        for v in {t, nombres.corto(t)}:
+            if v:
+                pats.append(rf"(?<!\w){re.escape(v)}(?!\w)")
+        pats += _EN_TEXTO.get(t, [])
+    pats.sort(key=len, reverse=True)
+    rx = re.compile("|".join(pats + [r"(?<![\d,.'])\d{1,2}-\d{1,2}(?![\d'])"]))
+    out, dentro = [], 0
+    for trozo in re.split(r"(<[^>]+>)", html_):
+        if trozo.startswith("<"):
+            if re.match(r"<a[\s>]", trozo):
+                dentro += 1
+            elif trozo.startswith("</a"):
+                dentro = max(0, dentro - 1)
+            out.append(trozo)
+        else:
+            out.append(trozo if dentro or not trozo else rx.sub(lambda m: f"<b class='k'>{m.group(0)}</b>", trozo))
+    return "".join(out)
+
+
 def dato_html(txt: str, marcador: bool = True) -> str:
     """La cifra que se enseña en grande en la tarjeta: el primer marcador de la frase o, si no hay (o no vale: `marcador`
     falso), su primera cifra con unidad."""
@@ -187,7 +218,7 @@ def tarjetas_html(lineas, equipos, img, esc, md: int | None = None, enlaza=None,
                 dato += linea(p[0], p[1]) or ""
         else:   # con la jornada sabida, un marcador que no es el final de un partido de los equipos que nombra no va en grande
             cr, dato = "".join(img(t) for t in nom[:3]), dato_html(l, marcador=md is None or _es_final(l, nom, equipos, md))
-        out += f"<div class='j5k'><span class='j5k-t'><span class='j5k-c'>{cr}</span><em>{i}</em></span>{dato}<p>{enlaza(l) if enlaza else esc(l)}</p></div>"
+        out += f"<div class='j5k'><span class='j5k-t'><span class='j5k-c'>{cr}</span><em>{i}</em></span>{dato}<p>{resalta(enlaza(l) if enlaza else esc(l), equipos)}</p></div>"
     return out
 
 

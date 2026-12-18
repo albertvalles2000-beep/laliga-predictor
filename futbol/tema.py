@@ -857,6 +857,8 @@ JS_RACHA = """<script>(() => {
 # una rejilla con los escudos si son equipos o una lista si no (jornadas, temporadas, jugadores). En el móvil sale desde abajo.
 # El <select> se queda (manda su valor y su evento «change»), así que nada de lo que ya funcionaba cambia.
 CSS_COHER = """
+/* textos cortos en tarjeta (18/12/2026, boceto C): equipos y marcadores en negrita, como en un periódico */
+html body :is(.j5k p, .kr-t) b.k { font-weight: 700; color: #12263a; hyphens: manual; -webkit-hyphens: manual; }
 /* ===== Repaso de coherencia (18/12/2026, «que todo tenga un mismo formato»): lo anticuado, a los formatos aprobados ===== */
 /* 1 · plegables y «ver más»: un solo botón, azul marino con raya ámbar y flecha ámbar (como los desplegables nuevos) */
 :is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary, button.st-more, .estado button.es-vm {

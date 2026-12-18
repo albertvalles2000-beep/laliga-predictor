@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 
 from . import config, crests, nombres
+from .jornada_resumen import resalta as _jr_res
 from . import tema as _tema
 
 OUT = config.ROOT / "reports" / "portada" / "panel.html"
@@ -1093,7 +1094,7 @@ def build() -> str:
                 f"<div class='kr-top' style='--h:{ch};--a:{ca}'><span class='kr-e{' w' if w == 0 else ''}'>{crests.img(x['home'], 46)}<b>{e(nombres.corto(x['home']))}</b></span>"
                 f"<span class='kr-sc'>{g[0]}<i>-</i>{g[1]}</span>"
                 f"<span class='kr-e{' w' if w == 2 else ''}'>{crests.img(x['away'], 46)}<b>{e(nombres.corto(x['away']))}</b></span>{gl}</div>"
-                f"<div class='kr-b'><div class='kr-ds'>{ds}</div><p class='kr-t'>{e(x['_ent'])}</p><span class='kr-go'>Leer la crónica →</span></div></a>")
+                f"<div class='kr-b'><div class='kr-ds'>{ds}</div><p class='kr-t'>{_jr_res(e(x['_ent']), [x.get('home'), x.get('away')])}</p><span class='kr-go'>Leer la crónica →</span></div></a>")
     cron_lg = {}
     for lg in ("1", "2"):
         xs = []
