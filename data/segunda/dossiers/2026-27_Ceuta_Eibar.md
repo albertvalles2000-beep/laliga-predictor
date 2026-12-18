@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Ceuta": {"dias_descanso": 7.09375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 511.9116665415119}, "Eibar": {"dias_descanso": 6.09375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 826.9994625841168}} · viaje visitante 847.0880961136023 km
 ## Clima
-- {'temperatura': 16.9, 'lluvia_mm': 0.2, 'viento_kmh': 29.3}
+- {'temperatura': 17.4, 'lluvia_mm': 0.0, 'viento_kmh': 21.5}
 
 ## Estilo (media liga entre paréntesis)
 - Ceuta: posesión 49 % (49 %) · pases 386 · precisión 80 % · centros sin dato · juego directo sin dato · entradas 15,9 · despejes 18,4 · faltas 15,0 · concede: tiros 13,3, córners 3,7, centros sin dato
@@ -53,6 +53,7 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Ceuta: Jordi Escobar (https://www.infobae.com/espana/agencias/2026/11/28/el-delantero-jordi-escobar-operado-con-exito-de-la-rotura-ligamento-de-la-rodilla/), Carlos Hernández (https://elfarodeceuta.es/deportes/carlos-hernandez-baja-delicada-partido-eibar/), Kuki Zalazar (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf)
+  · prensa 2026-12-17T14:28 AS: Anuar: “Necesitamos al Ceuta en esta categoría” — https://as.com/futbol/segunda/anuar-necesitamos-al-ceuta-en-esta-categoria-f202612-n/
   · prensa 2026-12-15T11:22 AS: Kuki y Carlos se despiden del 2026 — https://as.com/futbol/segunda/kuki-y-carlos-se-despiden-del-2026-f202612-n/
 - Bajas registradas de Eibar: Anaitz Arbilla (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf)
   · prensa 2026-12-15T11:22 AS: Kuki y Carlos se despiden del 2026 — https://as.com/futbol/segunda/kuki-y-carlos-se-despiden-del-2026-f202612-n/
@@ -97,11 +98,11 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - 2025-10-03 Ceuta 1-0 Eibar | 2026-04-05 Eibar 3-0 Ceuta | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
-- Ceuta 2026-12-17 [] Firmado el Acuerdo de Gestión de 2027 para la sanidad de Ceuta
-- Ceuta 2026-12-17 [] La Guardia Civil admite a la jueza Tardón que la llegada de inmigrantes a Ceuta se había disparado ya cinco días antes de la invasión
-- Ceuta 2026-12-16 [] La paradoja económica de Ceuta: ¿Puede su economía sostener a toda su población?
-- Ceuta 2026-12-16 [] Inauguración de la exposición Mediterráneos en el Museo de Ceuta
-- Ceuta 2026-12-16 [] Exigencias para cruzar la frontera entre Ceuta y Marruecos: de los 1.000 euros al seguro médico
+- Ceuta 2026-12-18 [] Ceuta entra en aviso amarillo este sábado por rachas de viento de 70 km/h y fuerte oleaje
+- Ceuta 2026-12-17 [] La familia del Caballa se reúne por 40 años de deporte y éxitos: "El orgullo de Ceuta en el agua"
+- Ceuta 2026-12-17 [] Los XXXIII Premios de Juventud reconocen el talento artístico de los jóvenes de Ceuta
+- Ceuta 2026-12-17 [] Albert García, el nombre que anota el Ceuta como posible refuerzo
+- Ceuta 2026-12-17 [] El menú de Navidad de Mercadona llega a Ceuta: platos preparados, precios y fechas para la cena de Nochebuena
 - Eibar 2026-12-16 [] El Eibar renueva a Aranbarri en su peor momento
 - Eibar 2026-12-16 [] Gorostiza y Mendilibar, el liderazgo que ató el Eibar a la élite
 - Eibar 2026-12-13 [] Eibar y Sporting firman unas tablas con sabor a derrota

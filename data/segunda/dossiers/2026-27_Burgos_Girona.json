@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 539.2933920402269,
  "clima": {
-  "temperatura": 5.0,
-  "lluvia_mm": 0.0,
-  "viento_kmh": 32.4
+  "temperatura": 5.3,
+  "lluvia_mm": 0.5999999999999992,
+  "viento_kmh": 18.2
  },
  "estilo": {
   "Burgos": {
@@ -1089,6 +1089,11 @@
   ],
   "Girona": [
    {
+    "fecha": "2026-12-17",
+    "titular": "El Girona, ante el peligro de perder algo más que una eliminatoria",
+    "señales": []
+   },
+   {
     "fecha": "2026-12-16",
     "titular": "Quique Álvarez: \"Hemos hecho un partido muy malo\"",
     "señales": []
@@ -1111,11 +1116,6 @@
    {
     "fecha": "2026-12-14",
     "titular": "El Girona se ahoga en su Liga",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "RAC1 denuncia una agresión a un periodista en el Granada-Girona al grito de \"Puigdemont a prisión\"",
     "señales": []
    }
   ]

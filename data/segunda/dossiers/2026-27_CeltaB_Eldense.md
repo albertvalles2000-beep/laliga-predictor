@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Celta B": {"dias_descanso": 8.979166666666666, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 1683.5381545079883}, "Eldense": {"dias_descanso": 7.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 0.0}} · viaje visitante 790.6719758249753 km
 ## Clima
-- {'temperatura': 13.5, 'lluvia_mm': 0.6000000000000001, 'viento_kmh': 9.2}
+- {'temperatura': 14.1, 'lluvia_mm': 1.7, 'viento_kmh': 15.1}
 
 ## Estilo (media liga entre paréntesis)
 - Celta B: posesión 49 % (49 %) · pases 429 · precisión 84 % · centros sin dato · juego directo sin dato · entradas 15,0 · despejes 25,1 · faltas 14,5 · concede: tiros 14,7, córners 6,4, centros sin dato

@@ -637,9 +637,10 @@ def jornadas_q_html() -> str:
                         f"<i class='qlab'>Pronóstico</i><b>{e(cp)}</b><small>{pp * 100:.0f} %</small></span>")
             tag_ = "a" if r.get("href") else "div"
             hr_ = f" href='{e(r['href'])}' target='_top' title='Ver la ficha del partido'" if r.get("href") else ""
+            # sin escudos (18/12/2026: «Escudos en la Quiniela: quitar»)
             rows += (f"<{tag_} class='qrow{' pleno' if pl else ''}{' mine' if mia else ''}{' lk' if hr_ else ''}'{hr_}><span class='qn'>{'P15' if pl else r['n']}</span>"
-                     f"<span class='qt h'><b>{e(_nq(r['local']))}</b>{crests.img(r['local'], 22)}</span>{score}"
-                     f"<span class='qt a'>{crests.img(r['visitante'], 22)}<b>{e(_nq(r['visitante']))}</b></span>{pron}{boxes}{mine}</{tag_}>")
+                     f"<span class='qt h'><b>{e(_nq(r['local']))}</b></span>{score}"
+                     f"<span class='qt a'><b>{e(_nq(r['visitante']))}</b></span>{pron}{boxes}{mine}</{tag_}>")
         state = "Jornada terminada" if jug == 15 else (f"{jug} de 15 partidos jugados" if jug else "Por jugar")
         head = (f"<div class='tk-h'><span class='tk-logo'>{Q_SEAL}</span><span>{e(_day_label(pd.Timestamp(j['fecha'])))}</span>"
                 f"<span class='tk-st'>{e(state)}</span></div>")

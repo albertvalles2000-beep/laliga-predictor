@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Albacete": {"dias_descanso": 3.7916666666666665, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 896.9264262841866}, "Mallorca": {"dias_descanso": 6.8125, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 1341.4746593325635}} · viaje visitante 393.0791476164291 km
 ## Clima
-- {'temperatura': 10.7, 'lluvia_mm': 0.0, 'viento_kmh': 31.4}
+- {'temperatura': 11.1, 'lluvia_mm': 0.0, 'viento_kmh': 32.3}
 
 ## Estilo (media liga entre paréntesis)
 - Albacete: posesión 46 % (49 %) · pases 358 · precisión 75 % · centros sin dato · juego directo sin dato · entradas 17,9 · despejes 27,1 · faltas 12,8 · concede: tiros 12,3, córners 5,3, centros sin dato
@@ -97,7 +97,6 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - Albacete 2026-12-11 [] 3-3: Almería y Albacete empatan en goles y errores
 - Albacete 2026-12-11 [] Almería y Albacete empatan en goles y errores
 - Albacete 2026-12-11 [] Un gran Albacete deja al Almería sin liderato
-- Albacete 2026-12-10 [] Munir, de internacional con dos países a buscar la luz en el Albacete
 - Mallorca 2026-12-11 ['sanción'] Cuatro partidos de sanción a Soumahoro por su agresión a Bomba: "Es una falta de respeto a los compañeros y al escudo"
 - Mallorca 2026-12-16 [] Sequía en Mallorca
 - Mallorca 2026-12-13 [] El Mallorca sufre, pero gana con uno menos al Burgos

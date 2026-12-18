@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Almería": {"dias_descanso": 8.020833333333334, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 408.12209924788397}, "Valladolid": {"dias_descanso": 6.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 626.3840860984176}} · viaje visitante 569.9648723987646 km
 ## Clima
-- {'temperatura': 16.3, 'lluvia_mm': 0.0, 'viento_kmh': 20.2}
+- {'temperatura': 16.8, 'lluvia_mm': 0.0, 'viento_kmh': 13.2}
 
 ## Estilo (media liga entre paréntesis)
 - Almería: posesión 53 % (49 %) · pases 496 · precisión 85 % · centros sin dato · juego directo sin dato · entradas 15,6 · despejes 29,0 · faltas 15,2 · concede: tiros 13,9, córners 6,3, centros sin dato
@@ -99,15 +99,15 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 
 ## Noticias de la semana
 - Almería 2026-12-16 ['entrenador'] Unicaja Costa de Almería destituye a Israel Rodríguez tras quedarse sin Copa del Rey
-- Almería 2026-12-16 [] El Almería organiza una recogida solidaria de juguetes en el partido ante el Valladolid
-- Almería 2026-12-16 [] Víctor jr.: "El Almería es un gran equipo, pero el Valladolid también"
-- Almería 2026-12-16 [] Almería y Roquetas atraerán a más de 3.000 deportistas con la gran fiesta navideña del voleibol
-- Almería 2026-12-15 [] El Almería brinda por un próspero 2027 en su tradicional comida de Navidad: “Nos hemos convertido en una familia”
+- Almería 2026-12-17 [] Fran Escribá, sobre el Almería: "Veo un equipo igual de fuerte que siempre"
+- Almería 2026-12-17 [] Tres días de atletismo y convivencia para la Escuela de Almería en Sierra Nevada
+- Almería 2026-12-17 [] Almería acogerá los SandGames 27, los primeros Juegos Internacionales de Deportes de Arena
+- Almería 2026-12-17 [] Escribá: “Nos sentimos bien y vamos a Almería con la única idea de ganar”
+- Valladolid 2026-12-17 [] Fran Escribá segura que el Valladolid estará luchando por el ascenso a final de temporada
 - Valladolid 2026-12-15 [] El Saint-Raphael Var francés se lleva al pichichi del Recoletas Valladolid
 - Valladolid 2026-12-14 [] Aprobados y suspensos del Real Valladolid: golazos en la niebla
 - Valladolid 2026-12-13 [] Dos golazos de Arnu dan un sufrido triunfo al Valladolid
 - Valladolid 2026-12-13 [] El Tenerife pone a prueba la depresión del Real Valladolid
-- Valladolid 2026-12-10 [] La dura realidad del Valladolid: "Quizá, estamos en un año de transición"
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.

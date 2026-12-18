@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 2181.2048403715085,
  "clima": {
-  "temperatura": 17.4,
+  "temperatura": 17.5,
   "lluvia_mm": 0.0,
-  "viento_kmh": 11.0
+  "viento_kmh": 13.0
  },
  "estilo": {
   "Sabadell": {
@@ -1046,6 +1046,11 @@
  "noticias": {
   "Sabadell": [
    {
+    "fecha": "2026-12-18",
+    "titular": "Edgar, una pieza de confianza para el Sabadell",
+    "señales": []
+   },
+   {
     "fecha": "2026-12-14",
     "titular": "Un Sabadell de vuelo sostenido",
     "señales": []
@@ -1069,11 +1074,6 @@
     "fecha": "2026-12-11",
     "titular": "La renovación de Urri con el Sabadell se enfría y aparecen pretendientes",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-11",
-    "titular": "El Sabadell vuelve a perder a Urri",
-    "señales": []
    }
   ],
   "Las Palmas": [
@@ -1083,6 +1083,16 @@
     "señales": [
      "lesión"
     ]
+   },
+   {
+    "fecha": "2026-12-17",
+    "titular": "Las Palmas, finalmente, busca reforzar la portería en enero",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-17",
+    "titular": "Ramírez le pone picante al derbi y le deja un recado a su entrenador: \"Míster, hay que arreglar esto\"",
+    "señales": []
    },
    {
     "fecha": "2026-12-15",
@@ -1097,16 +1107,6 @@
    {
     "fecha": "2026-12-15",
     "titular": "Ramírez presentará mañana un beneficio de cinco millones de euros en las cuentas de la UD Las Palmas",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-14",
-    "titular": "Contratiempos para Las Palmas antes de cerrar el año",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "Pepe Mel se comerá el turrón... en su casa",
     "señales": []
    }
   ]
@@ -1156,6 +1156,12 @@
   "prensa": {
    "Sabadell": [
     {
+     "fecha": "2026-12-18T08:07",
+     "medio": "Mundo Deportivo",
+     "titular": "Edgar, una pieza de confianza para el Sabadell",
+     "enlace": "https://www.mundodeportivo.com/futbol/sabadell/20261218/1004264505/edgar-pieza-confianza-sabadell.html"
+    },
+    {
      "fecha": "2026-12-16T09:57",
      "medio": "Mundo Deportivo",
      "titular": "Priego deja su futuro en el aire: \"Me he sentido muy cómodo aquí, pero nunca se sabe\"",
@@ -1163,6 +1169,12 @@
     }
    ],
    "Las Palmas": [
+    {
+     "fecha": "2026-12-17T16:24",
+     "medio": "Marca",
+     "titular": "Las Palmas, finalmente, busca reforzar la portería en enero",
+     "enlace": "https://www.marca.com/futbol/las-palmas/2026/12/17/palmas-finalmente-busca-reforzar-porteria-enero.html"
+    },
     {
      "fecha": "2026-12-16T21:58",
      "medio": "Canarias7",

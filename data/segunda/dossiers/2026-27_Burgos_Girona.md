@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Burgos": {"dias_descanso": 6.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 615.8112555174405}, "Girona": {"dias_descanso": 2.9791666666666665, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 766.4039650041685}} · viaje visitante 539.2933920402269 km
 ## Clima
-- {'temperatura': 5.0, 'lluvia_mm': 0.0, 'viento_kmh': 32.4}
+- {'temperatura': 5.3, 'lluvia_mm': 0.5999999999999992, 'viento_kmh': 18.2}
 
 ## Estilo (media liga entre paréntesis)
 - Burgos: posesión 46 % (49 %) · pases 376 · precisión 78 % · centros sin dato · juego directo sin dato · entradas 19,1 · despejes 21,1 · faltas 14,9 · concede: tiros 13,4, córners 4,5, centros sin dato
@@ -100,11 +100,11 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - Burgos 2026-12-14 [] Aprobados y suspensos: el Burgos sigue perdido fuera de El Plantío
 - Burgos 2026-12-13 [] El Mallorca sufre, pero gana con uno menos al Burgos
 - Burgos 2026-12-13 [] El RCD Mallorca le pone cabeza y se lleva el partido frente al Burgos
+- Girona 2026-12-17 [] El Girona, ante el peligro de perder algo más que una eliminatoria
 - Girona 2026-12-16 [] Quique Álvarez: "Hemos hecho un partido muy malo"
 - Girona 2026-12-16 [] Ander Cantero: “Afrontamos con sensaciones positivas el partido ante el Girona”
 - Girona 2026-12-16 [] 0-3: El Girona se despide de la Copa frente al Alavés
 - Girona 2026-12-14 [] Aitor Araque, un goleador que llama a la puerta del Girona
-- Girona 2026-12-14 [] El Girona se ahoga en su Liga
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.

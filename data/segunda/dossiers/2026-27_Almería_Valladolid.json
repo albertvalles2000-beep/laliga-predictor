@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 569.9648723987646,
  "clima": {
-  "temperatura": 16.3,
+  "temperatura": 16.8,
   "lluvia_mm": 0.0,
-  "viento_kmh": 20.2
+  "viento_kmh": 13.2
  },
  "estilo": {
   "Almería": {
@@ -1041,32 +1041,37 @@
     ]
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "El Almería organiza una recogida solidaria de juguetes en el partido ante el Valladolid",
+    "fecha": "2026-12-17",
+    "titular": "Fran Escribá, sobre el Almería: \"Veo un equipo igual de fuerte que siempre\"",
     "señales": []
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "Víctor jr.: \"El Almería es un gran equipo, pero el Valladolid también\"",
+    "fecha": "2026-12-17",
+    "titular": "Tres días de atletismo y convivencia para la Escuela de Almería en Sierra Nevada",
     "señales": []
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "Almería y Roquetas atraerán a más de 3.000 deportistas con la gran fiesta navideña del voleibol",
+    "fecha": "2026-12-17",
+    "titular": "Almería acogerá los SandGames 27, los primeros Juegos Internacionales de Deportes de Arena",
     "señales": []
    },
    {
-    "fecha": "2026-12-15",
-    "titular": "El Almería brinda por un próspero 2027 en su tradicional comida de Navidad: “Nos hemos convertido en una familia”",
+    "fecha": "2026-12-17",
+    "titular": "Escribá: “Nos sentimos bien y vamos a Almería con la única idea de ganar”",
     "señales": []
    },
    {
-    "fecha": "2026-12-15",
-    "titular": "El Almería lanza el ‘Carné Rojiblanco’ para los aficionados que aún no son abonados",
+    "fecha": "2026-12-17",
+    "titular": "Pablo Natan, el último fichaje de Unicaja Costa de Almería: \"El objetivo es conseguir los playoffs\"",
     "señales": []
    }
   ],
   "Valladolid": [
+   {
+    "fecha": "2026-12-17",
+    "titular": "Fran Escribá segura que el Valladolid estará luchando por el ascenso a final de temporada",
+    "señales": []
+   },
    {
     "fecha": "2026-12-15",
     "titular": "El Saint-Raphael Var francés se lleva al pichichi del Recoletas Valladolid",
@@ -1085,16 +1090,6 @@
    {
     "fecha": "2026-12-13",
     "titular": "El Tenerife pone a prueba la depresión del Real Valladolid",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-10",
-    "titular": "La dura realidad del Valladolid: \"Quizá, estamos en un año de transición\"",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-10",
-    "titular": "El Valladolid desmiente que busque entrenador: \"No hemos contactado con ninguno\"",
     "señales": []
    }
   ]

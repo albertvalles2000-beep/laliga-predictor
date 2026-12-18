@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 389.7653498230697,
  "clima": {
-  "temperatura": 10.1,
-  "lluvia_mm": 3.3000000000000007,
-  "viento_kmh": 23.5
+  "temperatura": 10.5,
+  "lluvia_mm": 1.5000000000000004,
+  "viento_kmh": 23.7
  },
  "estilo": {
   "Sporting Gijón": {
@@ -1127,6 +1127,26 @@
  "noticias": {
   "Sporting Gijón": [
    {
+    "fecha": "2026-12-17",
+    "titular": "¿Qué rivales le pueden tocar al Sporting en el sorteo de octavos de Copa?",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-17",
+    "titular": "Un brindis por este Sporting",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-17",
+    "titular": "Final del partido: Cádiz CF - Sporting de Gijón",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-17",
+    "titular": "2-4: El Sporting resuelve en la prórroga ante un Cádiz con diez",
+    "señales": []
+   },
+   {
     "fecha": "2026-12-16",
     "titular": "El Sporting no se reserva en la Copa del Rey ante el Cádiz",
     "señales": []
@@ -1135,29 +1155,14 @@
     "fecha": "2026-12-16",
     "titular": "Ilusiones y reencuentros coperos en el Sporting",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-15",
-    "titular": "Un '9' del Sporting de Gijón sobre las tablas: Antonio Casas se sale del guion",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-15",
-    "titular": "Larcamón, sobre su futuro en el Sporting: «Dios proveerá, pero confío en que este recorrido va a terminar muy bien»",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-15",
-    "titular": "José Riestra, presidente ejecutivo del Sporting: «La confianza es plena en Larcamón»",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-15",
-    "titular": "El derbi en el que todos ganan: el Real Oviedo y el Sporting de Gijón se unen en una campaña de donación de sangre",
-    "señales": []
    }
   ],
   "Leganés": [
+   {
+    "fecha": "2026-12-17",
+    "titular": "El Leganés saca unos 530 abonos invernales con ligera subida de precios",
+    "señales": []
+   },
    {
     "fecha": "2026-12-15",
     "titular": "El Leganés no se despega de su sombra",
@@ -1181,11 +1186,6 @@
    {
     "fecha": "2026-12-12",
     "titular": "El Ceuta pesca un punto postrero ante un frágil Leganés",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-10",
-    "titular": "El Leganés calca sus números de la pasada temporada",
     "señales": []
    }
   ]
@@ -1254,6 +1254,12 @@
   },
   "prensa": {
    "Sporting Gijón": [
+    {
+     "fecha": "2026-12-17T22:26",
+     "medio": "AS",
+     "titular": "Larcamón: “Ya estamos de vuelta; para nosotros ya empezó el 2027″",
+     "enlace": "https://as.com/futbol/copa_del_rey/larcamon-ya-estamos-de-vuelta-para-nosotros-ya-empezo-el-2027-f202612-n/"
+    },
     {
      "fecha": "2026-12-16T19:11",
      "medio": "AS",

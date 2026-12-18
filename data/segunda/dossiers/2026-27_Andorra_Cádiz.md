@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Andorra": {"dias_descanso": 2.9791666666666665, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 488.87254619631176}, "Cádiz": {"dias_descanso": 2.9791666666666665, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 683.54639066488}} · viaje visitante 943.2003322424363 km
 ## Clima
-- {'temperatura': 3.7, 'lluvia_mm': 0.0, 'viento_kmh': 3.3}
+- {'temperatura': 3.1, 'lluvia_mm': 0.0, 'viento_kmh': 4.8}
 
 ## Estilo (media liga entre paréntesis)
 - Andorra: posesión 51 % (49 %) · pases 413 · precisión 83 % · centros sin dato · juego directo sin dato · entradas 13,3 · despejes 24,6 · faltas 15,3 · concede: tiros 12,0, córners 5,7, centros sin dato
@@ -54,6 +54,7 @@
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Andorra: Jesús Owono (https://www.libertaddigital.com/deportes/futbol/2026-11-13/el-comite-de-disciplina-castiga-a-owono-con-12-partidos-por-su-entrada-a-jesus-de-miguel-7491447/), Théo Le Normand (https://fondosegunda.com/el-andorra-y-manso-se-instalan-en-la-cuerda-floja/)
 - Bajas registradas de Cádiz: García Pascual (https://www.diariodecadiz.es/cadizcf/sancion-jugador-cadiz-cf-otros-tres-paso_0_2008727770.html)
+  · prensa 2026-12-17T22:26 AS: Larcamón: “Ya estamos de vuelta; para nosotros ya empezó el 2027″ — https://as.com/futbol/copa_del_rey/larcamon-ya-estamos-de-vuelta-para-nosotros-ya-empezo-el-2027-f202612-n/
   · prensa 2026-12-16T19:11 AS: Larcamón dirigió en Cádiz el último entrenamiento previo al duelo copero — https://as.com/futbol/larcamon-dirigio-en-cadiz-el-ultimo-entrenamiento-previo-al-duelo-copero-f202612-n/
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
@@ -96,16 +97,16 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - 2025-11-02 Andorra 0-0 Cádiz | 2026-04-12 Cádiz 0-1 Andorra | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
+- Andorra 2026-12-18 ['sanción'] Owono volverá a jugar con el Andorra tras cumplir su sanción
+- Andorra 2026-12-17 [] El Andorra perdona ante el Tenerife y se despide de la Copa en los penaltis
 - Andorra 2026-12-17 [] El Andorra quiere alargar su buena racha y colarse en octavos
 - Andorra 2026-12-16 [] Andorra, el segundo destino más alejado
 - Andorra 2026-12-14 [] El Andorra remonta y sobrevive al asedio del Eldense
-- Andorra 2026-12-14 [] Los López del Andorra encuentran petróleo en Elda
-- Andorra 2026-12-14 [] El Andorra de Piqué busca la cuarta seguida ante el Eldense de Messi
 - Cádiz 2026-12-13 ['crisis'] Crisis total en el Cádiz CF: el daño del club al equipo y a la afición
 - Cádiz 2026-12-13 ['sanción'] Sanción a un jugador del Cádiz CF y otros tres están a un paso
-- Cádiz 2026-12-17 [] Las posiciones del Cádiz CF con exceso de efectivos
-- Cádiz 2026-12-17 [] Copa del Rey: posible alineación del Cádiz CF en el partido contra el Sporting
-- Cádiz 2026-12-16 [] Ilusiones y reencuentros coperos en el Sporting
+- Cádiz 2026-12-17 [] Situación delicada para el entrenador del Cádiz CF
+- Cádiz 2026-12-17 [] Copa el Rey: aprobados y suspensos del Cádiz CF en el partido contra el Sporting
+- Cádiz 2026-12-17 [] 2-4: El Sporting resuelve en la prórroga ante un Cádiz con diez
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.

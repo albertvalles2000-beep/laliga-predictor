@@ -219,3 +219,29 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   jornadas **sin día ni hora** salen ordenadas con «Hora por confirmar» y «vs», y su ficha, aunque no tenga previa,
   enseña lo que ya hay: «Cómo llegan» (puesto, puntos, goles, casa y fuera, máximo goleador), el cara a cara, la ida y
   las bajas largas con fecha de vuelta (`fut_body`). Sin enlazar crónicas viejas desde ahí (engordaban la página).
+- Salida al mercado (18/12/2026, respuestas a las 51 ideas de la noche del 17; informe en la página de ideas):
+  - Datos: el dominio es **alsegundopalo.com**; el aviso legal va a nombre de **una empresa** (los datos los pone Victor
+    en el servidor, nunca por el chat); **fuera los escudos de la Quiniela**.
+  - **Sí** (se hacen): una página propia por partido, equipo, jugador y jornada (URL, título, miga, mapa del sitio y
+    datos para Google); páginas ligeras (fichas al abrirlas, escudos, fotos y letras aparte); imagen para redes de cada
+    partido; letras desde nuestro dominio; visitas sin cookies; accesibilidad (títulos en orden, salto al contenido);
+    «Dónde verlo y a qué hora» en la hora de quien lo mira; ficha del árbitro pulsable; «Cómo puede acabar la liga» en
+    su página con la evolución; «En juego hoy» (rachas y marcas que se pueden batir); el mejor del partido en la ficha
+    jugada; probabilidad en directo (antes boceto: no es «Quién apretaba»); marcador en directo sin recompilar;
+    boletín de jueves y lunes; calendario de tu equipo; buscador de las tres ligas en la Portada; «La porra del Segundo
+    Palo» sin dinero; historias exportadas como imágenes y vídeo; compartir con la hoja del móvil y «como historia»;
+    billete en la pestaña Apuestas de la ficha; Quiniela de una línea en el móvil y a lo ancho en el ordenador;
+    cabecera del móvil más corta y zonas de toque de 44 px; en el motor, la causa «marcador» calculada, qué puntos de
+    la previa aportan frente a una lectura ingenua, los ascendidos con sus partidos de la otra liga y Segunda con los
+    tiros de PitchAPI (las cuatro por la skill experimento-motor); juegoseguro.es en lugar de jugarbien.es; que un
+    abogado repase el aviso legal.
+  - **No** (no se vuelven a proponer): alineaciones probables con %, «Quién puntúa» (fantasy), «Quiniela de valor»,
+    «Lo que cambió con el once», web instalable con avisos, canal de Telegram, nota a medios locales, tarjeta para
+    webs de terceros, «Hora por confirmar» una vez por día y «Cómo llegan» sin repetir, margen «por potencia» (N1),
+    guardar la cuota real al publicar, umbral estadístico de «Para probar», aviso de cuota que se mueve, «Lo que dice
+    el mercado», calibración pública, vender probabilidades, registrar la marca en la OEPM.
+  - **Más adelante** (no ahora; se pueden volver a plantear cuando haya público): mejor cuota del mercado, patrocinio,
+    afiliación de DAZN, suscripción «Palco», anuncios y afiliación de casas de apuestas.
+  - Lo de Interno **nunca** sale en la web pública: en el servidor (`LAB_WEB=1`) se compila la versión pública sin lo
+    que va entre `<!--INT-->` y `<!--/INT-->`, y lo interno va aparte en `/interno/` con usuario y contraseña (Caddy,
+    `docs/servidor.md`). Mientras vivamos en artifacts sigue el panel único con la pestaña Interno.

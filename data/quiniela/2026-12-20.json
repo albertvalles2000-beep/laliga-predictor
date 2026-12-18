@@ -2,7 +2,7 @@
  "spec": {
   "fecha": "2026-12-20",
   "jornada": null,
-  "fuente": null,
+  "fuente": "https://www.combinacionganadora.com/quiniela/resultados/2026-12-20/",
   "partidos": [
    {
     "local": "Sevilla",
@@ -69,7 +69,7 @@
  "tablero": {
   "jornada": null,
   "fecha": "2026-12-20",
-  "fuente": null,
+  "fuente": "https://www.combinacionganadora.com/quiniela/resultados/2026-12-20/",
   "dobles": 4,
   "triples": 0,
   "apuestas": 16,

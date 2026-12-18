@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Tenerife": {"dias_descanso": 2.8854166666666665, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 5558.896304438627}, "Real Oviedo": {"dias_descanso": 7.90625, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 0.0}} · viaje visitante 1899.2915522653898 km
 ## Clima
-- {'temperatura': 21.3, 'lluvia_mm': 0.0, 'viento_kmh': 20.6}
+- {'temperatura': 21.2, 'lluvia_mm': 0.0, 'viento_kmh': 20.4}
 
 ## Estilo (media liga entre paréntesis)
 - Tenerife: posesión 43 % (49 %) · pases 339 · precisión 79 % · centros sin dato · juego directo sin dato · entradas 15,2 · despejes 23,5 · faltas 13,5 · concede: tiros 13,3, córners 4,1, centros sin dato
@@ -54,6 +54,7 @@
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Tenerife: Marc Mateu (https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/), José León (https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/)
 - Bajas registradas de Real Oviedo: Chris Ramos (https://www.elgoldigital.com/futbol/oviedo/chris-ramos-rotura-cruzado-oviedo/), David Jiménez (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf), Carlos Domínguez (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf)
+  · prensa 2026-12-17T09:41 AS: Un mercado para Raúl — https://as.com/futbol/segunda/un-mercado-para-raul-f202612-n/
   · prensa 2026-12-17T08:17 El Comercio: El Real Oviedo y su comité de empresa acercan posturas para la firma del convenio colectivo — https://www.elcomercio.es/real-oviedo/real-oviedo-comite-empresa-acercan-posturas-firma-20261217091704-nt.html
   · prensa 2026-12-16T16:22 Marca: Raúl mira a la cantera para cerrar el año con el Oviedo — https://www.marca.com/futbol/oviedo/2026/12/16/raul-mira-cantera-cerrar-ano-oviedo.html
   · prensa 2026-12-16T16:20 El Comercio: El Real Oviedo recurre al Vetusta para reforzar su defensa antes de viajar a Tenerife — https://www.elcomercio.es/real-oviedo/real-oviedo-recurre-vetusta-reforzar-defensa-viajar-20261216172046-nt.html
@@ -99,16 +100,16 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - 2023-03-10 Real Oviedo 0-0 Tenerife | 2023-08-14 Tenerife 1-0 Real Oviedo | 2024-04-28 Real Oviedo 0-1 Tenerife | 2024-11-17 Real Oviedo 3-1 Tenerife | 2025-05-25 Tenerife 0-1 Real Oviedo | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
+- Tenerife 2026-12-18 [] Mourinho cumple en Ávila y el Tenerife dedica su pase a octavos a Jesús de Miguel
+- Tenerife 2026-12-17 [] El Andorra perdona ante el Tenerife y se despide de la Copa en los penaltis
 - Tenerife 2026-12-13 [] Mucho Arnu para un Tenerife inofensivo
 - Tenerife 2026-12-13 [] El Tenerife pone a prueba la depresión del Real Valladolid
 - Tenerife 2026-12-12 [] El Tenerife amenaza Zorrilla
-- Tenerife 2026-12-12 [] El último gol de Alexanco se lo llevó el Tenerife
-- Tenerife 2026-12-11 [] Escribá: “Queremos ganar al Tenerife y que la gente se vaya contenta”
+- Real Oviedo 2026-12-18 [] Raúl no quiere repetir la historia: el Oviedo tiene los mismos puntos que el que se quedó a un paso de Primera
+- Real Oviedo 2026-12-17 [] Aarón Escandell, portero del Real Oviedo: «Mis paradas son mi trabajo»
+- Real Oviedo 2026-12-17 [] Escandell descubre el método de Raúl: “Conforme entrenamos es como jugamos”
+- Real Oviedo 2026-12-17 [] Escandell y su fatalidad con el Oviedo: "No dejo la portería a cero desde septiembre"
 - Real Oviedo 2026-12-17 [] El Real Oviedo y su comité de empresa acercan posturas para la firma del convenio colectivo
-- Real Oviedo 2026-12-16 [] Los puntos del Real Oviedo abren la puerta a la esperanza
-- Real Oviedo 2026-12-16 [] Raúl mira a la cantera para cerrar el año con el Oviedo
-- Real Oviedo 2026-12-16 [] El Real Oviedo recurre al Vetusta para reforzar su defensa antes de viajar a Tenerife
-- Real Oviedo 2026-12-16 [] El Vetusta, ayuda para completar la zaga del Real Oviedo
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.

@@ -85,7 +85,7 @@ y noticias no se cargan aquí: se abren en la web de cada medio o en YouTube al 
         ("lgx-juego", "Juego responsable", """
 <p><b>Solo mayores de 18 años.</b> Apostar y jugar a la quiniela está prohibido a menores.</p>
 <p>Juega solo lo que puedas permitirte perder y no intentes recuperar lo perdido. Si el juego deja de ser un entretenimiento, en
-<a href="https://www.jugarbien.es" target="_blank" rel="noopener">jugarbien.es</a> hay información y ayuda. Puedes prohibirte el acceso al
+<a href="https://www.juegoseguro.es" target="_blank" rel="noopener">juegoseguro.es</a> hay información y ayuda. Puedes prohibirte el acceso al
 juego en línea inscribiéndote en el Registro General de Interdicciones de Acceso al Juego (RGIAJ), en la web de la Dirección General de
 Ordenación del Juego (<a href="https://www.ordenacionjuego.es" target="_blank" rel="noopener">ordenacionjuego.es</a>).</p>
 <p>Al Segundo Palo no cobra de ninguna casa de apuestas ni enlaza a ninguna.</p>"""),
@@ -102,7 +102,7 @@ Ordenación del Juego (<a href="https://www.ordenacionjuego.es" target="_blank" 
 <span class="lgx-g18">+18</span><b id="lgx-gh">Al Segundo Palo</b>
 <p>Aquí se habla de apuestas deportivas y de la quiniela. Es solo para mayores de 18 años.</p>
 <div class="lgx-gb"><button type="button" class="lgx-ok">Tengo 18 años o más</button><button type="button" class="lgx-no">Soy menor</button></div>
-<p class="lgx-gm" hidden>Esta web no es para ti. Si el juego te preocupa a ti o a alguien cercano, en <a href="https://www.jugarbien.es" target="_blank" rel="noopener">jugarbien.es</a> hay ayuda.</p>
+<p class="lgx-gm" hidden>Esta web no es para ti. Si el juego te preocupa a ti o a alguien cercano, en <a href="https://www.juegoseguro.es" target="_blank" rel="noopener">juegoseguro.es</a> hay ayuda.</p>
 <small>Al entrar aceptas las <button type="button" class="lgx-gl" data-lgx="lgx-uso">condiciones de uso</button>. No usamos cookies.</small></div></div>
 {CSS}{JS}"""
     if not PUERTA_18:   # sin puerta: fuera su bloque y la frase de las cookies que la nombra

@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Sporting Gijón": {"dias_descanso": 2.9791666666666665, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 1080.4848261884797}, "Leganés": {"dias_descanso": 8.1875, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 0.0}} · viaje visitante 389.7653498230697 km
 ## Clima
-- {'temperatura': 10.1, 'lluvia_mm': 3.3000000000000007, 'viento_kmh': 23.5}
+- {'temperatura': 10.5, 'lluvia_mm': 1.5000000000000004, 'viento_kmh': 23.7}
 
 ## Estilo (media liga entre paréntesis)
 - Sporting Gijón: posesión 48 % (49 %) · pases 429 · precisión 83 % · centros sin dato · juego directo sin dato · entradas 14,9 · despejes 20,4 · faltas 14,1 · concede: tiros 12,3, córners 4,6, centros sin dato
@@ -53,6 +53,7 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Sporting Gijón: Àlex Corredera (https://www.marca.com/futbol/sporting/2026/12/09/nicolas-larcamon-activa-primeros-refuerzos.html), Andrés Ferrari (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf)
+  · prensa 2026-12-17T22:26 AS: Larcamón: “Ya estamos de vuelta; para nosotros ya empezó el 2027″ — https://as.com/futbol/copa_del_rey/larcamon-ya-estamos-de-vuelta-para-nosotros-ya-empezo-el-2027-f202612-n/
   · prensa 2026-12-16T19:11 AS: Larcamón dirigió en Cádiz el último entrenamiento previo al duelo copero — https://as.com/futbol/larcamon-dirigio-en-cadiz-el-ultimo-entrenamiento-previo-al-duelo-copero-f202612-n/
 - Bajas registradas de Leganés: Rubén Peña (https://www.cdleganes.com/rp-luis-carrion-previa-leganes-ceuta-j18), Miguel Atienza (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf), Álvaro Morata (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf)
   · prensa 2026-12-16T18:46 AS: Sancris super-star — https://as.com/futbol/sancris-super-star-f202612-n/
@@ -97,16 +98,16 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - 2023-02-04 Leganés 1-0 Sporting Gijón | 2023-12-16 Sporting Gijón 1-1 Leganés | 2024-05-18 Leganés 2-1 Sporting Gijón | 2025-12-20 Leganés 0-1 Sporting Gijón | 2026-03-02 Sporting Gijón 0-0 Leganés | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
+- Sporting Gijón 2026-12-17 [] ¿Qué rivales le pueden tocar al Sporting en el sorteo de octavos de Copa?
+- Sporting Gijón 2026-12-17 [] Un brindis por este Sporting
+- Sporting Gijón 2026-12-17 [] Final del partido: Cádiz CF - Sporting de Gijón
+- Sporting Gijón 2026-12-17 [] 2-4: El Sporting resuelve en la prórroga ante un Cádiz con diez
 - Sporting Gijón 2026-12-16 [] El Sporting no se reserva en la Copa del Rey ante el Cádiz
-- Sporting Gijón 2026-12-16 [] Ilusiones y reencuentros coperos en el Sporting
-- Sporting Gijón 2026-12-15 [] Un '9' del Sporting de Gijón sobre las tablas: Antonio Casas se sale del guion
-- Sporting Gijón 2026-12-15 [] Larcamón, sobre su futuro en el Sporting: «Dios proveerá, pero confío en que este recorrido va a terminar muy bien»
-- Sporting Gijón 2026-12-15 [] José Riestra, presidente ejecutivo del Sporting: «La confianza es plena en Larcamón»
+- Leganés 2026-12-17 [] El Leganés saca unos 530 abonos invernales con ligera subida de precios
 - Leganés 2026-12-15 [] El Leganés no se despega de su sombra
 - Leganés 2026-12-14 [] El Leganés pierde a Morata hasta 2027
 - Leganés 2026-12-13 [] La polémica marca el final del Leganés - Ceuta
 - Leganés 2026-12-12 [] La polémica mano que el VAR pasó por alto en Butarque
-- Leganés 2026-12-12 [] El Ceuta pesca un punto postrero ante un frágil Leganés
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.

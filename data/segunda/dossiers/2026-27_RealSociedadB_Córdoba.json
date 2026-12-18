@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 647.3348487425366,
  "clima": {
-  "temperatura": 12.4,
-  "lluvia_mm": 0.0,
-  "viento_kmh": 22.3
+  "temperatura": 12.1,
+  "lluvia_mm": 0.1000000000000009,
+  "viento_kmh": 7.6
  },
  "estilo": {
   "Real Sociedad B": {
@@ -1224,6 +1224,12 @@
   "prensa": {
    "Real Sociedad B": [],
    "Córdoba": [
+    {
+     "fecha": "2026-12-17T18:23",
+     "medio": "AS",
+     "titular": "Eder García: “Desde mi gol en Leganés, el equipo empezó a volar”",
+     "enlace": "https://as.com/futbol/segunda/eder-garcia-desde-mi-gol-en-leganes-el-equipo-empezo-a-volar-f202612-n/"
+    },
     {
      "fecha": "2026-12-15T18:03",
      "medio": "AS",

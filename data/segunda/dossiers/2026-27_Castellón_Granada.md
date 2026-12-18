@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Castellón": {"dias_descanso": 4.083333333333333, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 470.12986696721345}, "Granada": {"dias_descanso": 3.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 0.0}} · viaje visitante 438.51484957986213 km
 ## Clima
-- {'temperatura': 10.2, 'lluvia_mm': 0.0, 'viento_kmh': 3.9}
+- {'temperatura': 11.9, 'lluvia_mm': 0.0, 'viento_kmh': 6.1}
 
 ## Estilo (media liga entre paréntesis)
 - Castellón: posesión 56 % (49 %) · pases 496 · precisión 84 % · centros sin dato · juego directo sin dato · entradas 18,1 · despejes 15,8 · faltas 13,5 · concede: tiros 8,7, córners 3,5, centros sin dato
@@ -54,6 +54,9 @@
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Castellón: Iñigo Córdoba (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J13_-_Aplazados_2.pdf)
 - Bajas registradas de Granada: Gerard Gumbau (https://www.ideal.es/granadacf/gumbau-quinta-amarilla-faltara-castellon-20261213224511-nt.html)
+  · prensa 2026-12-17T23:15 Ideal: Varios señalados como Gimber o Chinaza en el suspenso generalizado del Granada CF en la Copa — https://www.ideal.es/granadacf/varios-senalados-gimber-chinaza-suspenso-generalizado-granada-20261218001557-nt.html
+  · prensa 2026-12-17T16:18 Ideal: Owen vuelve a una lista sin Rodelas para el Granada - Athletic — https://www.ideal.es/granadacf/owen-vuelve-lista-rodelas-granada-athletic-20261217171857-nt.html
+  · prensa 2026-12-17T15:32 Granada Hoy: Mourinho convoca al ex del Granada CF Oscar Naasei — https://www.granadahoy.com/granadacf/mourinho-convoca-ex-granada-oscar-naasei_0_2008763158.html
   · prensa 2026-12-16T11:31 Ideal: El Granada CF suma a Casadesús al grupo antes de la Copa ante el Athletic — https://www.ideal.es/granadacf/granada-suma-casadesus-grupo-copa-ante-athletic-20261216123130-nt.html
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
@@ -95,16 +98,16 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - 2024-10-22 Castellón 2-3 Granada | 2025-05-25 Granada 2-1 Castellón | 2026-01-11 Granada 0-0 Castellón | 2026-04-06 Castellón 3-2 Granada | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
+- Castellón 2026-12-17 [] Comunicado del Castellón por el saludo nazi de un aficionado
 - Castellón 2026-12-16 [] El Castellón supera una temprana expulsión para alcanzar los octavos de final
 - Castellón 2026-12-15 [] Joseba Etxeberria: “No vamos a esperar al Castellón, vamos a ir a por el partido”
 - Castellón 2026-12-15 [] El Castellón que desafió a la historia
 - Castellón 2026-12-14 [] El Castellón firma el mejor arranque de la historia de Segunda
-- Castellón 2026-12-14 [] El líder Castellón también acaba con la maldición de Córdoba
+- Granada 2026-12-17 ['regreso'] Owen vuelve a una lista sin Rodelas para el Granada - Athletic
 - Granada 2026-12-15 ['lesión'] Yeray se pierde el duelo copero ante el Granada por una lesión muscular
 - Granada 2026-12-15 ['lesión'] Gambín surge como opción en el Granada CF ante la lesión de Rodelas para la Copa
-- Granada 2026-12-17 [] Granada-Athletic | Todo un camino por hacer: previa y análisis
-- Granada 2026-12-17 [] El Granada CF busca revancha con Lizoain listo para volver a ser el héroe de la Copa
-- Granada 2026-12-17 [] El Athletic ensaya los penaltis antes de Granada
+- Granada 2026-12-18 [] Pacheta explica el porqué del renovado once titular del Granada frente al Athletic
+- Granada 2026-12-17 [] El 1x1 del Athletic frente al Granada
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.

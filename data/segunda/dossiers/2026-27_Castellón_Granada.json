@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 438.51484957986213,
  "clima": {
-  "temperatura": 10.2,
+  "temperatura": 11.9,
   "lluvia_mm": 0.0,
-  "viento_kmh": 3.9
+  "viento_kmh": 6.1
  },
  "estilo": {
   "Castellón": {
@@ -1030,6 +1030,11 @@
  "noticias": {
   "Castellón": [
    {
+    "fecha": "2026-12-17",
+    "titular": "Comunicado del Castellón por el saludo nazi de un aficionado",
+    "señales": []
+   },
+   {
     "fecha": "2026-12-16",
     "titular": "El Castellón supera una temprana expulsión para alcanzar los octavos de final",
     "señales": []
@@ -1053,14 +1058,16 @@
     "fecha": "2026-12-14",
     "titular": "El líder Castellón también acaba con la maldición de Córdoba",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-14",
-    "titular": "El Castellón sella un nuevo récord",
-    "señales": []
    }
   ],
   "Granada": [
+   {
+    "fecha": "2026-12-17",
+    "titular": "Owen vuelve a una lista sin Rodelas para el Granada - Athletic",
+    "señales": [
+     "regreso"
+    ]
+   },
    {
     "fecha": "2026-12-15",
     "titular": "Yeray se pierde el duelo copero ante el Granada por una lesión muscular",
@@ -1076,23 +1083,18 @@
     ]
    },
    {
-    "fecha": "2026-12-17",
-    "titular": "Granada-Athletic | Todo un camino por hacer: previa y análisis",
+    "fecha": "2026-12-18",
+    "titular": "Pacheta explica el porqué del renovado once titular del Granada frente al Athletic",
     "señales": []
    },
    {
     "fecha": "2026-12-17",
-    "titular": "El Granada CF busca revancha con Lizoain listo para volver a ser el héroe de la Copa",
+    "titular": "El 1x1 del Athletic frente al Granada",
     "señales": []
    },
    {
     "fecha": "2026-12-17",
-    "titular": "El Athletic ensaya los penaltis antes de Granada",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-17",
-    "titular": "Primer Granada - Athletic desde la tragedia: «Antonio murió feliz en Los Cármenes porque estaba donde quería»",
+    "titular": "Una doble punta falta de pólvora revela los problemas en ataque del Granada CF",
     "señales": []
    }
   ]
@@ -1132,6 +1134,24 @@
   "prensa": {
    "Castellón": [],
    "Granada": [
+    {
+     "fecha": "2026-12-17T23:15",
+     "medio": "Ideal",
+     "titular": "Varios señalados como Gimber o Chinaza en el suspenso generalizado del Granada CF en la Copa",
+     "enlace": "https://www.ideal.es/granadacf/varios-senalados-gimber-chinaza-suspenso-generalizado-granada-20261218001557-nt.html"
+    },
+    {
+     "fecha": "2026-12-17T16:18",
+     "medio": "Ideal",
+     "titular": "Owen vuelve a una lista sin Rodelas para el Granada - Athletic",
+     "enlace": "https://www.ideal.es/granadacf/owen-vuelve-lista-rodelas-granada-athletic-20261217171857-nt.html"
+    },
+    {
+     "fecha": "2026-12-17T15:32",
+     "medio": "Granada Hoy",
+     "titular": "Mourinho convoca al ex del Granada CF Oscar Naasei",
+     "enlace": "https://www.granadahoy.com/granadacf/mourinho-convoca-ex-granada-oscar-naasei_0_2008763158.html"
+    },
     {
      "fecha": "2026-12-16T11:31",
      "medio": "Ideal",

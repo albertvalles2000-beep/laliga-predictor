@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Real Sociedad B": {"dias_descanso": 7.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 312.9878065034014}, "Córdoba": {"dias_descanso": 6.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 0.0}} · viaje visitante 647.3348487425366 km
 ## Clima
-- {'temperatura': 12.4, 'lluvia_mm': 0.0, 'viento_kmh': 22.3}
+- {'temperatura': 12.1, 'lluvia_mm': 0.1000000000000009, 'viento_kmh': 7.6}
 
 ## Estilo (media liga entre paréntesis)
 - Real Sociedad B: posesión 47 % (49 %) · pases 382 · precisión 79 % · centros sin dato · juego directo sin dato · entradas 13,6 · despejes 24,3 · faltas 16,0 · concede: tiros 13,6, córners 4,8, centros sin dato
@@ -54,6 +54,7 @@
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Real Sociedad B: ninguna
 - Bajas registradas de Córdoba: Adilson Mendes (https://cordopolis.eldiario.es/deportes/ccf/cadiz-cf-cordoba-cf-posibles-alineaciones-altas-bajas_1_13702387.html), Juan Gutiérrez (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf), Álex Martín (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf)
+  · prensa 2026-12-17T18:23 AS: Eder García: “Desde mi gol en Leganés, el equipo empezó a volar” — https://as.com/futbol/segunda/eder-garcia-desde-mi-gol-en-leganes-el-equipo-empezo-a-volar-f202612-n/
   · prensa 2026-12-15T18:03 AS: La recuperación del factor Arcángel en 2026 — https://as.com/futbol/segunda/la-recuperacion-del-factor-arcangel-en-2026-f202612-n/
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)

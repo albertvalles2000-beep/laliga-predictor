@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 1899.2915522653898,
  "clima": {
-  "temperatura": 21.3,
+  "temperatura": 21.2,
   "lluvia_mm": 0.0,
-  "viento_kmh": 20.6
+  "viento_kmh": 20.4
  },
  "estilo": {
   "Tenerife": {
@@ -1077,6 +1077,16 @@
  "noticias": {
   "Tenerife": [
    {
+    "fecha": "2026-12-18",
+    "titular": "Mourinho cumple en Ávila y el Tenerife dedica su pase a octavos a Jesús de Miguel",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-17",
+    "titular": "El Andorra perdona ante el Tenerife y se despide de la Copa en los penaltis",
+    "señales": []
+   },
+   {
     "fecha": "2026-12-13",
     "titular": "Mucho Arnu para un Tenerife inofensivo",
     "señales": []
@@ -1095,14 +1105,29 @@
     "fecha": "2026-12-12",
     "titular": "El último gol de Alexanco se lo llevó el Tenerife",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-11",
-    "titular": "Escribá: “Queremos ganar al Tenerife y que la gente se vaya contenta”",
-    "señales": []
    }
   ],
   "Real Oviedo": [
+   {
+    "fecha": "2026-12-18",
+    "titular": "Raúl no quiere repetir la historia: el Oviedo tiene los mismos puntos que el que se quedó a un paso de Primera",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-17",
+    "titular": "Aarón Escandell, portero del Real Oviedo: «Mis paradas son mi trabajo»",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-17",
+    "titular": "Escandell descubre el método de Raúl: “Conforme entrenamos es como jugamos”",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-17",
+    "titular": "Escandell y su fatalidad con el Oviedo: \"No dejo la portería a cero desde septiembre\"",
+    "señales": []
+   },
    {
     "fecha": "2026-12-17",
     "titular": "El Real Oviedo y su comité de empresa acercan posturas para la firma del convenio colectivo",
@@ -1111,26 +1136,6 @@
    {
     "fecha": "2026-12-16",
     "titular": "Los puntos del Real Oviedo abren la puerta a la esperanza",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-16",
-    "titular": "Raúl mira a la cantera para cerrar el año con el Oviedo",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-16",
-    "titular": "El Real Oviedo recurre al Vetusta para reforzar su defensa antes de viajar a Tenerife",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-16",
-    "titular": "El Vetusta, ayuda para completar la zaga del Real Oviedo",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-16",
-    "titular": "El Oviedo, con la defensa en cuadro para despedir el año en Tenerife",
     "señales": []
    }
   ]
@@ -1200,6 +1205,12 @@
   "prensa": {
    "Tenerife": [],
    "Real Oviedo": [
+    {
+     "fecha": "2026-12-17T09:41",
+     "medio": "AS",
+     "titular": "Un mercado para Raúl",
+     "enlace": "https://as.com/futbol/segunda/un-mercado-para-raul-f202612-n/"
+    },
     {
      "fecha": "2026-12-17T08:17",
      "medio": "El Comercio",

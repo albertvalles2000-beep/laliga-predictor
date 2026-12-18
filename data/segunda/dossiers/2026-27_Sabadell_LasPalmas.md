@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Sabadell": {"dias_descanso": 6.90625, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 879.2405099286975}, "Las Palmas": {"dias_descanso": 6.708333333333333, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 1471.0137144958587}} · viaje visitante 2181.2048403715085 km
 ## Clima
-- {'temperatura': 17.4, 'lluvia_mm': 0.0, 'viento_kmh': 11.0}
+- {'temperatura': 17.5, 'lluvia_mm': 0.0, 'viento_kmh': 13.0}
 
 ## Estilo (media liga entre paréntesis)
 - Sabadell: posesión 49 % (49 %) · pases 377 · precisión 76 % · centros sin dato · juego directo sin dato · entradas 15,0 · despejes 29,5 · faltas 15,5 · concede: tiros 10,0, córners 3,8, centros sin dato
@@ -53,8 +53,10 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Sabadell: Nicholas Gioacchini (https://www.infobae.com/espana/agencias/2026/12/04/el-sabadell-y-el-eibar-quieren-pasar-pagina-de-la-mala-imagen-copera/)
+  · prensa 2026-12-18T08:07 Mundo Deportivo: Edgar, una pieza de confianza para el Sabadell — https://www.mundodeportivo.com/futbol/sabadell/20261218/1004264505/edgar-pieza-confianza-sabadell.html
   · prensa 2026-12-16T09:57 Mundo Deportivo: Priego deja su futuro en el aire: "Me he sentido muy cómodo aquí, pero nunca se sabe" — https://www.mundodeportivo.com/futbol/sabadell/20261216/1004263720/priego-deja-futuro-aire-me-he-sentido-comodo-nunca.html
 - Bajas registradas de Las Palmas: Jeremía Recoba (https://www.mundodeportivo.com/futbol/ud-las-palmas/20261205/1004259424/seis-partidos-sancion-jugador-palmas-recoba.html), Jesé (https://www.infobae.com/espana/agencias/2026/12/12/jese-sera-baja-por-sancion-en-sabadell-pero-se-asegura-jugar-el-derbi-ante-el-tenerife/)
+  · prensa 2026-12-17T16:24 Marca: Las Palmas, finalmente, busca reforzar la portería en enero — https://www.marca.com/futbol/las-palmas/2026/12/17/palmas-finalmente-busca-reforzar-porteria-enero.html
   · prensa 2026-12-16T21:58 Canarias7: Ramírez: «No existe fractura social, hemos vendido el 50% de las entradas para el derbi y mínimo habrá 20.000 personas en las gradas» — https://www.canarias7.es/deportes/ud-las-palmas/ramirez-existe-fractura-social-vendido-entradas-derbi-20261216204740-nt.html
   · prensa 2026-12-15T21:16 Canarias7: Rafa Cruz vuelve entre collejas y felicitaciones con el desafío de ser en la UD el mismo de Catar — https://www.canarias7.es/deportes/ud-las-palmas/rafa-cruz-vuelve-collejas-felicitaciones-desafio-catar-20261215221550-nt.html
   · prensa 2026-12-15T19:54 AS: El derbi canario peligra para Caro — https://as.com/futbol/segunda/el-derbi-canario-peligra-para-caro-f202612-n/
@@ -100,16 +102,16 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
+- Sabadell 2026-12-18 [] Edgar, una pieza de confianza para el Sabadell
 - Sabadell 2026-12-14 [] Un Sabadell de vuelo sostenido
 - Sabadell 2026-12-12 [] 2-2: El Sabadell reacciona y salva un empate ante el Cádiz
 - Sabadell 2026-12-12 [] "El Sabadell te exige estar muy concentrado, sus números no hacen justicia a sus ocasiones"
 - Sabadell 2026-12-12 [] El Sabadell busca en Cádiz el impulso que necesita
-- Sabadell 2026-12-11 [] La renovación de Urri con el Sabadell se enfría y aparecen pretendientes
 - Las Palmas 2026-12-15 ['lesión'] Una rotura fibrilar en el isquiotibial izquierdo podría dejar a Caro sin el derbi
+- Las Palmas 2026-12-17 [] Las Palmas, finalmente, busca reforzar la portería en enero
+- Las Palmas 2026-12-17 [] Ramírez le pone picante al derbi y le deja un recado a su entrenador: "Míster, hay que arreglar esto"
 - Las Palmas 2026-12-15 [] El Estadio de Gran Canaria pone la primera piedra de su nueva era
 - Las Palmas 2026-12-15 [] Rafa Cruz regresa a Las Palmas con la Bota de Bronce y el objetivo de convencer a Albert Sánchez
-- Las Palmas 2026-12-15 [] Ramírez presentará mañana un beneficio de cinco millones de euros en las cuentas de la UD Las Palmas
-- Las Palmas 2026-12-14 [] Contratiempos para Las Palmas antes de cerrar el año
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.

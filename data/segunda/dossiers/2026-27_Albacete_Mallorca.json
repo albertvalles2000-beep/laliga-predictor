@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 393.0791476164291,
  "clima": {
-  "temperatura": 10.7,
+  "temperatura": 11.1,
   "lluvia_mm": 0.0,
-  "viento_kmh": 31.4
+  "viento_kmh": 32.3
  },
  "estilo": {
   "Albacete": {
@@ -985,16 +985,6 @@
    {
     "fecha": "2026-12-11",
     "titular": "Un gran Albacete deja al Almería sin liderato",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-10",
-    "titular": "Munir, de internacional con dos países a buscar la luz en el Albacete",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-10",
-    "titular": "José Corpas, un hijo pródigo del Almería que lidera al Albacete",
     "señales": []
    }
   ],

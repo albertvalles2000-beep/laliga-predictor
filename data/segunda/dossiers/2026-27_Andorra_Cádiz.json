@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 943.2003322424363,
  "clima": {
-  "temperatura": 3.7,
+  "temperatura": 3.1,
   "lluvia_mm": 0.0,
-  "viento_kmh": 3.3
+  "viento_kmh": 4.8
  },
  "estilo": {
   "Andorra": {
@@ -1041,6 +1041,18 @@
  "noticias": {
   "Andorra": [
    {
+    "fecha": "2026-12-18",
+    "titular": "Owono volverá a jugar con el Andorra tras cumplir su sanción",
+    "señales": [
+     "sanción"
+    ]
+   },
+   {
+    "fecha": "2026-12-17",
+    "titular": "El Andorra perdona ante el Tenerife y se despide de la Copa en los penaltis",
+    "señales": []
+   },
+   {
     "fecha": "2026-12-17",
     "titular": "El Andorra quiere alargar su buena racha y colarse en octavos",
     "señales": []
@@ -1058,16 +1070,6 @@
    {
     "fecha": "2026-12-14",
     "titular": "Los López del Andorra encuentran petróleo en Elda",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-14",
-    "titular": "El Andorra de Piqué busca la cuarta seguida ante el Eldense de Messi",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "La afición escogerá la tercera equipación del Andorra para la temporada que viene",
     "señales": []
    }
   ],
@@ -1088,22 +1090,22 @@
    },
    {
     "fecha": "2026-12-17",
-    "titular": "Las posiciones del Cádiz CF con exceso de efectivos",
+    "titular": "Situación delicada para el entrenador del Cádiz CF",
     "señales": []
    },
    {
     "fecha": "2026-12-17",
-    "titular": "Copa del Rey: posible alineación del Cádiz CF en el partido contra el Sporting",
+    "titular": "Copa el Rey: aprobados y suspensos del Cádiz CF en el partido contra el Sporting",
     "señales": []
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "Ilusiones y reencuentros coperos en el Sporting",
+    "fecha": "2026-12-17",
+    "titular": "2-4: El Sporting resuelve en la prórroga ante un Cádiz con diez",
     "señales": []
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "Copa del Rey: la historia juega a favor del Cádiz CF frente al Sporting",
+    "fecha": "2026-12-17",
+    "titular": "Un error infantil rompe el sueño copero del Cádiz CF (2-4)",
     "señales": []
    }
   ]
@@ -1153,6 +1155,12 @@
   "prensa": {
    "Andorra": [],
    "Cádiz": [
+    {
+     "fecha": "2026-12-17T22:26",
+     "medio": "AS",
+     "titular": "Larcamón: “Ya estamos de vuelta; para nosotros ya empezó el 2027″",
+     "enlace": "https://as.com/futbol/copa_del_rey/larcamon-ya-estamos-de-vuelta-para-nosotros-ya-empezo-el-2027-f202612-n/"
+    },
     {
      "fecha": "2026-12-16T19:11",
      "medio": "AS",

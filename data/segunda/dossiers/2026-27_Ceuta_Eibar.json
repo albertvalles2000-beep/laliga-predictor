@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 847.0880961136023,
  "clima": {
-  "temperatura": 16.9,
-  "lluvia_mm": 0.2,
-  "viento_kmh": 29.3
+  "temperatura": 17.4,
+  "lluvia_mm": 0.0,
+  "viento_kmh": 21.5
  },
  "estilo": {
   "Ceuta": {
@@ -1128,33 +1128,33 @@
  "noticias": {
   "Ceuta": [
    {
-    "fecha": "2026-12-17",
-    "titular": "Firmado el Acuerdo de Gestión de 2027 para la sanidad de Ceuta",
+    "fecha": "2026-12-18",
+    "titular": "Ceuta entra en aviso amarillo este sábado por rachas de viento de 70 km/h y fuerte oleaje",
     "señales": []
    },
    {
     "fecha": "2026-12-17",
-    "titular": "La Guardia Civil admite a la jueza Tardón que la llegada de inmigrantes a Ceuta se había disparado ya cinco días antes de la invasión",
+    "titular": "La familia del Caballa se reúne por 40 años de deporte y éxitos: \"El orgullo de Ceuta en el agua\"",
     "señales": []
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "La paradoja económica de Ceuta: ¿Puede su economía sostener a toda su población?",
+    "fecha": "2026-12-17",
+    "titular": "Los XXXIII Premios de Juventud reconocen el talento artístico de los jóvenes de Ceuta",
     "señales": []
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "Inauguración de la exposición Mediterráneos en el Museo de Ceuta",
+    "fecha": "2026-12-17",
+    "titular": "Albert García, el nombre que anota el Ceuta como posible refuerzo",
     "señales": []
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "Exigencias para cruzar la frontera entre Ceuta y Marruecos: de los 1.000 euros al seguro médico",
+    "fecha": "2026-12-17",
+    "titular": "El menú de Navidad de Mercadona llega a Ceuta: platos preparados, precios y fechas para la cena de Nochebuena",
     "señales": []
    },
    {
-    "fecha": "2026-12-15",
-    "titular": "El tejido empresarial de Ceuta recibe un doble reconocimiento nacional en Pamplona y Madrid",
+    "fecha": "2026-12-17",
+    "titular": "Una cara conocida volverá a Ceuta: Chus Trujillo con su Xerez DFC",
     "señales": []
    }
   ],
@@ -1245,6 +1245,12 @@
   },
   "prensa": {
    "Ceuta": [
+    {
+     "fecha": "2026-12-17T14:28",
+     "medio": "AS",
+     "titular": "Anuar: “Necesitamos al Ceuta en esta categoría”",
+     "enlace": "https://as.com/futbol/segunda/anuar-necesitamos-al-ceuta-en-esta-categoria-f202612-n/"
+    },
     {
      "fecha": "2026-12-15T11:22",
      "medio": "AS",
