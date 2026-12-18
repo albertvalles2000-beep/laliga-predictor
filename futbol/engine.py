@@ -564,11 +564,17 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
             "range": (lo, hi)}
 
 
-def simulate_season(n_sims: int = 10000, seed: int = 0) -> pd.DataFrame:
+def simulate_season(n_sims: int = 10000, seed: int = 0, antes_de=None) -> pd.DataFrame:
     """Monte Carlo de lo que queda de temporada con Dixon-Coles: probabilidad de
-    campeón, Champions (top 4), Europa (top 6/7) y descenso."""
+    campeón, Champions (top 4), Europa (top 6/7) y descenso.
+
+    Con `antes_de` (una fecha) se hace como se habría hecho entonces: solo cuenta lo jugado antes de esa fecha y el
+    modelo se ajusta con eso (la evolución de «Cómo puede acabar la liga», c6 del 18/12/2026)."""
     matches = db.load_matches()
     season = matches.season.max()
+    if antes_de is not None:
+        _ad = pd.Timestamp(antes_de)
+        matches = matches.assign(played=matches.played.astype(bool) & (pd.to_datetime(matches.date) < _ad))
     s = matches[matches.season == season]
     teams = sorted(set(s.home) | set(s.away))
     ref = s[~s.played].date.min() if (~s.played).any() else s.date.max()

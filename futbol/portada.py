@@ -1145,7 +1145,7 @@ def build() -> str:
   const ok = () => r.classList.add("pf-ok"); setTimeout(ok, 1500);
   try {{ Promise.all([document.fonts.load('400 100px "Bebas Neue"'), document.fonts.load('400 30px "Anton"')]).then(ok, ok); }} catch (e) {{ ok(); }}
 }})();</script>
-{appbar_html("h")}
+{appbar_html("h", buscar=True)}
 {full}
 {ticker}
 <div class="stage" id="pt-sigue">{PITCH_SVG}<div class="stage-in">
@@ -1159,7 +1159,7 @@ def build() -> str:
   <section class="tiles">{''.join(tiles)}</section>
   </div>
 </div></div>
-<div class="wrap pt">
+<div class="wrap pt" id="contenido" role="main" tabindex="-1">
   <section><h2 class="pt-h">Cómo funciona</h2><div class="how">
     <div><div class="ill"><span class="n">1</span><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"><rect x="20" y="12" width="260" height="96"/><line x1="150" y1="12" x2="150" y2="108"/><circle cx="150" cy="60" r="18"/><rect x="20" y="36" width="34" height="48"/><rect x="246" y="36" width="34" height="48"/></g><g fill="none" stroke="#f0b23e" stroke-width="3" stroke-linecap="round"><path d="M80 86 C110 70 120 40 170 38" stroke-dasharray="7 6"/><path d="M164 31 L172 38 L163 44"/></g><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M200 72 l10 10 M210 72 l-10 10"/><path d="M226 46 l10 10 M236 46 l-10 10"/></g><g fill="#fff"><circle cx="80" cy="86" r="6"/><circle cx="104" cy="52" r="6"/></g></svg></div><div class="tx"><h3>Antes del partido</h3><p>Cómo llega cada equipo, quién falta y por dónde se puede decidir.</p></div></div>
     <div><div class="ill"><span class="n">2</span><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="rotate(-6 150 60)"><rect x="80" y="26" width="140" height="70" fill="#fff"/><rect x="80" y="26" width="140" height="18" fill="#f0b23e"/><line x1="182" y1="44" x2="182" y2="96" stroke="#12263a" stroke-width="2" stroke-dasharray="4 4"/><rect x="92" y="54" width="70" height="8" fill="#12263a"/><rect x="92" y="70" width="48" height="6" fill="#9aa8b6"/><rect x="190" y="58" width="22" height="22" fill="#12263a"/></g></svg></div><div class="tx"><h3>Dos apuestas por partido</h3><p>Una sencilla y otra con más cuota, cada una con su motivo.</p></div></div>
@@ -1189,9 +1189,60 @@ def build() -> str:
     from . import report as _rp
     page = _rp.es_texto(page, flechas=False)   # «53 %» como en Primera y Segunda (un solo formato en todo el panel)
     page = fotos.solo_usadas(page)   # solo el crédito de las fotos que enseña la Portada
-    OUT.write_text(tema.aplicar(crests.with_crests(es_decimals(page))), encoding="utf-8")
+    page = crests.with_crests(es_decimals(page))
+    try:   # buscador de las tres ligas (v4, 18/12/2026): al final, para que no le toquen las comas de los decimales
+        idx_js, cr_css = busca_tres()
+        import re as _re2
+        falta = "".join(r for r in _re2.findall(r"\.crx-[\w-]+\{[^}]*\}", cr_css) if r.split("{")[0] + "{" not in page)
+        page = page.replace("</style>", falta + "</style>", 1) + idx_js
+    except Exception as ex:
+        print(f"[aviso] buscador de la Portada: {ex}")
+    OUT.write_text(tema.aplicar(page), encoding="utf-8")
     fotos.copy_to(OUT.parent)
     return str(OUT)
+
+
+def busca_tres() -> tuple[str, str]:
+    """El buscador de la Portada (v4, aprobado el 18/12/2026): equipos, partidos, jugadores y entrenadores de Primera,
+    Segunda y Liga F a la vez. Sale de los índices que ya lleva el panel de cada liga (window.LAB_BUSCA) y cada
+    resultado abre la ficha en el panel de su liga. Los escudos que la Portada no enseña se copian de ese panel."""
+    import json as _json
+    import re as _re
+    from .report import BUSCA_JS
+    R = config.ROOT / "reports"
+    idx, css, ya = [], [], set()
+    for liga, path, k in (("Primera", R / "panel.html", "1"), ("Segunda", R / "segunda" / "panel.html", "2"),
+                          ("Liga F", R / "ligaf" / "panel.html", "f")):
+        url = config.PANEL_URLS.get(k, "")
+        if not url or not path.exists():
+            continue
+        s = path.read_text(encoding="utf-8")
+        m = _re.search(r"window\.LAB_BUSCA = (\[.*?\]);(?:window|</script>)", s, _re.S)
+        if not m:
+            continue
+        reglas = dict(_re.findall(r"\.crx-([\w-]+)\{background-image:url\(([^)]+)\)\}", s))
+        for x in _json.loads(m.group(1)):
+            d = str(x[2])
+            t = "e" if x[1] == "Equipo" else d[:2] if d[:2] in ("p-", "f-") else "j" if d.startswith("j/") else "n"
+            t = {"p-": "p", "f-": "p"}.get(t, t)
+            dest = ("j-" + d[2:]) if d.startswith("j/") else d
+            cid = x[3] if len(x) > 3 else ""
+            if cid and cid in reglas and cid not in ya:
+                ya.add(cid); css.append(f".crx-{cid}{{background-image:url({reglas[cid]})}}")
+            idx.append([x[0], f"{x[1]} · {liga}", f"{url}#{dest}", cid, (x[4] if len(x) > 4 else "") or x[0],
+                        x[5] if len(x) > 5 else {}, t])
+    if not idx:
+        return "", ""
+    js = BUSCA_JS
+    for a, b in (('const tipo = x => x[1] === "Equipo" ? "e" : x[2].slice(0, 2) === "p-" ? "p" : x[2].slice(0, 2) === "j/" ? "j" : "n";',
+                  'const tipo = x => x[6];'),
+                 ('<a href="#${x[2]}">', '<a href="${esc(x[2])}" target="_top">'),
+                 ('No hay ningún equipo, partido, jugador ni entrenador con ese nombre.',
+                  'No hay ningún equipo, partido, jugador ni entrenador con ese nombre en Primera, Segunda ni Liga F.')):
+        assert a in js, a
+        js = js.replace(a, b)
+    data = _json.dumps(idx, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return f"<script>window.LAB_BUSCA = {data};</script>{js}", "".join(css)
 
 
 # el escudo abre la ficha del equipo en el panel de su liga

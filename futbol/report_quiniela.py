@@ -891,6 +891,21 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
   .qbx .qlab {{ margin-right: 6px; }} .qbx .bx {{ flex: 1; height: 24px; border: 0; background: #f6eeef; color: #a01818; font-size: 13px; }}
   .qbx .bx.on {{ background: var(--lae); color: #fff; }} .qbx.pl .bx {{ height: 22px; font-size: 11px; }}
   .me {{ grid-column: 2 / -1; justify-self: center; display: flex; gap: 8px; align-items: center; }} .me b {{ width: 60px; }} .qrow.qcols {{ display: none; }} }}
+/* x2 (18/12/2026): a lo ancho en el ordenador y una línea por partido en el móvil, con los signos a la derecha */
+@media (min-width: 701px) {{ .ticket {{ max-width: none; }}
+  .qrow {{ grid-template-columns: 48px minmax(0, 1fr) 96px minmax(0, 1fr) 90px 264px; }}
+  .qrow.mine {{ grid-template-columns: 48px minmax(0, 1fr) 96px minmax(0, 1fr) 90px 264px 56px; }} .bx {{ height: 36px; font-size: 16px; }} }}
+@media (max-width: 600px) {{
+  .qrow, .qrow.mine {{ grid-template-columns: 18px minmax(0, 1fr) 30px minmax(0, 1fr) 36px 96px; gap: 0 5px; padding: 7px 8px 7px 6px; }}
+  .qrow .qlab {{ display: none; }}
+  .qn {{ font-size: 13px; }} .qt b {{ font-size: 13px; line-height: 1.15; }} .qt .cr {{ display: none; }}
+  .qsc {{ font-size: 14px; }} .qsc i {{ padding: 0 1px; }}
+  .pr {{ grid-column: auto; display: grid; gap: 0; justify-items: center; }} .pr b {{ font-size: 14px; }} .pr small {{ font-size: 10px; }}
+  .pr.e {{ display: grid; visibility: hidden; }}
+  .qbx {{ grid-column: auto; max-width: none; width: 100%; justify-self: stretch; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }}
+  .qbx .bx {{ height: 30px; font-size: 13px; }}
+  .qrow.pleno .qbx, .qbx.pl {{ grid-column: 2 / -1; display: grid; grid-template-columns: repeat(4, 1fr) 6px repeat(4, 1fr); max-width: 260px; justify-self: end; margin-top: 6px; }}
+  .me {{ grid-column: 2 / -1; justify-self: end; margin-top: 4px; }} .me.e {{ display: none; }} }}
 @media (max-width: 600px) {{
   .qform thead {{ display: none; }}
   .qform tr {{ display: grid; grid-template-columns: 26px 1fr 1fr 1fr 34px; gap: 6px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }}
@@ -908,7 +923,7 @@ td.l a, .qtab a, .qtab2 a, .qform a {{ color: inherit; text-decoration: none; bo
 td.l a:hover, .qtab a:hover, .qtab2 a:hover, .qform a:hover {{ background: rgba(213,15,37,.07); box-shadow: 0 0 0 3px rgba(213,15,37,.07); }}
 </style>
 {appbar_html("q")}
-<div class="wrap"><div id="inicio"><div class="view">
+<div class="wrap" id="contenido" role="main" tabindex="-1"><div id="inicio"><div class="view">
 {vstage("Quiniela · 14 partidos y el Pleno al 15", "La <b>quiniela</b>", cls="vst-q")}
 {body}
 {site_footer("Fuentes: combinacionganadora.com (partidos y resultados oficiales de la quiniela) y los análisis de Primera y Segunda de Al Segundo Palo. "

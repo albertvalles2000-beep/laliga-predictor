@@ -532,6 +532,11 @@ def linea_html(r, inc: dict, jl=None) -> str:
 
 
 # ---------------------------------------------------------------------------- 25 · el contexto en iconos (tira azul)
+def _arb_a(n):
+    from .arbitro import arb_a
+    return arb_a(n)
+
+
 IC = {
     "sol": "<svg class='fe-ic' viewBox='0 0 30 30' aria-hidden='true'><circle cx='15' cy='15' r='5.5'/><path d='M15 3v3M15 24v3M3 15h3M24 15h3M6.5 6.5l2 2M21.5 21.5l2 2M6.5 23.5l2-2M21.5 8.5l2-2'/></svg>",
     "cama": "<svg class='fe-ic' viewBox='0 0 30 30' aria-hidden='true'><path d='M3 23V8M3 17h24v6M27 17v-3a4 4 0 0 0-4-4h-9v7'/><circle cx='8.5' cy='13' r='2.5'/></svg>",
@@ -1097,7 +1102,7 @@ def historias_html(r, hour: str = "", x: dict | None = None) -> str:
         t_, ll, w = c["clima"]
         cx += (f"<div class='hs-cx'>{IC['sol']}<div class='hs-cx-d'><small>El tiempo</small><b>{e(t_)}, {e(ll)}"
                + (f", viento de {w:.0f} km/h" if w is not None else "") + "</b></div></div>")
-    cx += (f"<div class='hs-cx'>{IC['pito']}<div class='hs-cx-d'><small>Árbitro</small><b>{e(c['arbitro']) if c['arbitro'] else 'Por designar'}</b></div></div>")
+    cx += (f"<div class='hs-cx'>{IC['pito']}<div class='hs-cx-d'><small>Árbitro</small><b>{_arb_a(c['arbitro']) if c['arbitro'] else 'Por designar'}</b></div></div>")
     S.append(("El contexto", "Antes de empezar", f"<div class='hs-cxs'>{cx}</div>", "", ""))
     # 8 · la apuesta
     recs, seg = x.get("recs") or [], x.get("seg") or []
@@ -2274,7 +2279,7 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
     if "viaje" in c:
         cx += (f"<h5>Viaje {e(N.del_(away))}</h5><div class='lc-vj'>{crests.img(away, 24)}<svg viewBox='0 0 160 40' preserveAspectRatio='none' aria-hidden='true'>"
                f"<path d='M4 32 Q 80 -6 156 32'/></svg>{crests.img(home, 24)}</div><div class='lc-big'><b>{_mil(c['viaje'])}</b><span>km</span></div>")
-    cx += f"<h5>Árbitro</h5><p class='lc-arb'>{e(c['arbitro']) if c['arbitro'] else 'Por designar'}</p>"
+    cx += f"<h5>Árbitro</h5><p class='lc-arb'>{_arb_a(c['arbitro']) if c['arbitro'] else 'Por designar'}</p>"
     P["El contexto"] = cx
     # abajo, siempre: la recomendada (o lo más seguro)
     recs, seg = x.get("recs") or [], x.get("seg") or []

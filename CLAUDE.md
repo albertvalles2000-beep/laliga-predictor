@@ -256,3 +256,16 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   flecha ámbar a rayas que se abre hacia fuera y se cierra al segundo palo («de fuera a dentro») y el balón esperando,
   todo con trazo de tiza (`tema.marca_svg()`); la flecha corre al abrir la página y al pasar el ratón por el nombre. Le
   gustó la versión vintage de pizarra; el escudo, el sello, el balón de cuero y las rayas de los 70 no los eligió.
+- Ideas del 18/12 ya en los paneles (hechas el 18/12 por la tarde): **cabecera del móvil** más corta y zonas de toque de
+  **44 px** (`tema.py`); **Quiniela** en una línea por partido en el móvil y a lo ancho en el ordenador; el **billete** de
+  Apuestas también en la pestaña Apuestas de la ficha (`billete_html`); **«El mejor del partido»** (anillo con la nota, solo
+  con 6,5 o más, `mejor_html`) en «Cómo fue»; **ficha del árbitro** `#ar-<apellidos>` (`futbol/arbitro.py`: tarjetas,
+  rojas, faltas, penaltis en Primera, victorias locales frente a la liga y sus partidos; el nombre se pulsa en la
+  cabecera, la columna, las historias y el contexto); **«Tu hora»** junto a la de España en la cabecera de la ficha cuando
+  quien mira no está en la hora de Madrid (el **canal de TV** queda pendiente: ni ESPN ni la web de LaLiga lo dan sin una
+  clave privada); **«En juego hoy»** en el Resumen de la ficha (`futbol/en_juego.py`: rachas que igualan o baten su marca
+  en la base desde 2000, campos donde alguien no gana desde hace años y goleadores a un gol de 10, 15, 20…, solo en el
+  próximo partido de cada equipo); **«Cómo puede acabar la liga»** en su página `#como-acaba` con la evolución jornada a
+  jornada (`futbol/evolucion.py`, lo que se veía antes de cada jornada; las pasadas se guardan en `evolucion.json`);
+  **buscador de las tres ligas** en la Portada (lupa en la barra; sale de los índices de cada panel) y **accesibilidad**
+  («Saltar al contenido» y la zona principal marcada en las cinco páginas).

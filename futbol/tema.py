@@ -256,6 +256,18 @@ a.pl:hover, a.pl:focus-visible, a.en-a:hover, a.en-a:focus-visible, .tm-meta a:h
   button.tu-x::after { inset: -10px -9px; } .go-tab::after { inset: -13px -4px; } .stand td.tn a::after { inset: -12px -2px; }
   a.back::after { inset: -11px -8px; } .lab-sh::after { inset: -7px -3px; } .jnav button::after { inset: -6px -3px; }
   button.tx-pin::after { inset: -12px; border-radius: 50%; }
+  /* a 44 px (x4, 18/12/2026): los nombres que se pulsan crecen hacia arriba y abajo sin moverse, y los botones de verdad miden 44 */
+  :is(a.pl, a.tx-a, a.tx-cra, a.lu-a, a.jp-tl, a.fh-n, .tn > a, a.vst-a) { position: relative; }
+  :is(a.pl, a.tx-a, a.tx-cra, a.lu-a, a.jp-tl, a.fh-n, .tn > a, a.vst-a)::after { content: ""; position: absolute; inset: -12px -3px; }
+  a.lu-a::after, a.tx-cra::after { inset: -8px; }
+  .jnav button, .jnav select, .jnow, select.tu-s, select.st-col, select.st-team, .tx-cp-sel select, .tx-cp-sel, button.st-more, .tx-play,
+  .fe-pk-b input, .fe-chips button, .lgx-l, a.lab-b1, button.lab-sh { min-height: 44px; }
+  .jnav button { min-width: 44px; } .jnav button::after { display: none; }
+  .appbar .lg-switch a, .appbar .lg-switch span { min-height: 44px; padding-block: 0 !important; }
+  a.ldr-more, .st-nav a, a.apm-go, .j5-old > summary, .ap-more > summary, .tx-fold > summary {
+    min-height: 44px; display: flex; align-items: center; box-sizing: border-box; }
+  a.rc-t, .rc-mi > summary, summary.axc-h { min-height: 44px; box-sizing: border-box; }
+  button.tu-x { min-width: 44px; min-height: 44px; } button.tu-x::after { display: none; }
 }
 
 :root { --titular: "Anton", "Roboto Condensed", "Arial Narrow", sans-serif; }
@@ -318,7 +330,25 @@ html.lb-pt.lb-on .appbar { transform: none; box-shadow: 0 10px 22px -16px rgba(8
   html.lb-pt .appbar .lg-switch a, html.lb-pt .appbar .lg-switch span { padding: 0 10px !important; font-size: 11.5px !important; min-height: 50px; }
   html.lb-pt .appbar .lg-switch a::after { bottom: 10px; left: 10px; right: 10px; }
   html.lb-pt .appbar .lg-switch .lg-on { display: none !important; }
-  .brand-pt { font-size: 16px !important; min-height: 0 !important; } .brand-pt .brand-i { display: none; } }
+  .brand-pt { font-size: 16px !important; min-height: 0 !important; } .brand-pt .brand-i { display: none; }
+  /* cabecera más corta en el móvil (x4, 18/12/2026): la lupa sube a la fila de la marca y la franja de abajo solo
+     aparece, fija, al bajar (con la marca pequeña); antes era una fila azul vacía de 50 px */
+  html:not(.lb-pt) .ab-sub { position: fixed !important; left: 0; right: 0; top: env(safe-area-inset-top, 0px); z-index: 31;
+    background: transparent; border-top: 0; pointer-events: none; transition: background-color .2s, box-shadow .2s; }
+  html:not(.lb-pt) .ab-sub .ab-in { min-height: 44px; justify-content: flex-end; }
+  html:not(.lb-pt) .ab-sub .sb-b, html:not(.lb-pt) .ab-sub a { pointer-events: auto; }
+  html:not(.lb-pt) .ab-sub .sb-b { min-width: 44px; min-height: 44px; margin: 0; justify-content: center; border: 0; }
+  html.ab-min:not(.lb-pt) .ab-sub { background: #1b3550; box-shadow: 0 8px 18px -14px rgba(8,18,30,.8); pointer-events: auto; }
+  html.ab-min:not(.lb-pt) .ab-sub .ab-in { justify-content: space-between; }
+  html.ab-min:not(.lb-pt) .sb-p { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 44px); z-index: 31; }
+  .ab-top .brand { margin-right: 52px; }
+  /* la cabecera de cada pestaña: las tres cifras en una fila */
+  .vst-in { padding-block: 14px 14px !important; row-gap: 6px !important; }
+  .vst-w .vst-n, .vst-n { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; margin-top: 6px !important; row-gap: 0 !important; }
+  .vst-n > div { display: grid !important; align-content: start; gap: 3px !important; padding: 0 8px !important; border-left: 1px solid rgba(240,178,62,.25) !important; }
+  .vst-n > div:first-child { padding-left: 0 !important; border-left: 0 !important; }
+  .vst-n b { font-size: 21px !important; } .vst-n span { font-size: 11.5px !important; line-height: 1.25 !important; max-width: none !important; }
+  .tu { margin-bottom: 10px; } }
 @media (prefers-reduced-motion: reduce) { .appbar, .ab-mini { transition: none; animation: none; } }
 """
 
@@ -371,7 +401,7 @@ JS_BARRA = """<script>(() => {      // barra que se comprime al bajar y barra de
     const tH = top ? top.offsetHeight : 0; let v;
     root.style.setProperty("--abt-h", tH + "px");
     if (portada) v = root.classList.contains("lb-on") ? bar.offsetHeight : 0;
-    else if (mq.matches) v = Math.max(0, bar.offsetHeight - tH);
+    else if (mq.matches) v = root.classList.contains("ab-min") && sub ? sub.offsetHeight : 0;   // en el móvil la franja va fija y solo al bajar
     else v = root.classList.contains("ab-min") ? bar.offsetHeight - tH : bar.offsetHeight;
     root.style.setProperty("--ab-h", v + "px");
   };

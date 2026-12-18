@@ -1178,7 +1178,7 @@ def build() -> str:
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }}
 .fh-n {{ color: inherit; text-decoration: none; }}</style>
 {appbar}
-<div class="wrap">
+<div class="wrap" id="contenido" role="main" tabindex="-1">
 <div id="inicio">
 {franja}
 <div class="view" data-view="jornada">
