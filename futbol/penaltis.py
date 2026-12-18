@@ -20,6 +20,14 @@ RES = {"gol": ("Gol", "g"), "puerta": ("Parado", "x"), "fuera": ("Fuera", "x"), 
        "bloqueado": ("Parado", "x")}
 
 
+_NLP = ('cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve')
+
+
+def _nl(k):
+    k = int(k)
+    return _NLP[k] if 0 <= k <= 9 else str(k)
+
+
 def _tabla() -> pd.DataFrame:
     if "t" not in _CACHE:
         try:
@@ -95,8 +103,9 @@ def equipo_html(team: str, season: str, jl) -> tuple[str, str] | None:
                      f"<b class='pn-c'>{_de(o['g'], o['tot'])}</b></li>")
     if len(este):
         g = int((este.resultado == "gol").sum())
-        pie = (f"Esta temporada ha tirado {len(este)} {'penalti' if len(este) == 1 else 'penaltis'} en Liga"
-               f" y ha marcado {g}.")
+        n_ = len(este)
+        pie = (f"Esta temporada ha tirado {'un' if n_ == 1 else _nl(n_)} {'penalti' if n_ == 1 else 'penaltis'} en Liga"
+               f" y {'no ha marcado ninguno' if g == 0 else 'lo ha marcado' if n_ == 1 else 'ha marcado ' + _nl(g)}.")
     else:
         pie = "Esta temporada aún no ha tirado ningún penalti en Liga."
     return ("Los penaltis", f"<ul class='pn-l'>{''.join(filas)}</ul><p class='note'>{e(pie)} El balón relleno es gol; "

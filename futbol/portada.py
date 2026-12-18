@@ -1729,6 +1729,7 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 .tv summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--navy, #12263a); color: #fff; cursor: pointer; font: 400 20px var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .02em; }
 .tv summary::-webkit-details-marker { display: none; } .tv summary::after { content: "▾"; margin-left: auto; color: #f0b23e; transition: transform .25s; } .tv[open] summary::after { transform: rotate(180deg); }
 .tv .tv-z, .tv[open] .tv-a { display: none; } .tv[open] .tv-z { display: inline; }
+.tv summary .tv-a, .tv summary .tv-z { color: #fff; }   /* otra regla las teñía de azul marino sobre azul marino */
 .tv-c { padding: 2px 9px; font: 700 12px var(--body); text-transform: none; letter-spacing: 0; color: #12263a; background: #f0b23e; }
 .tv-in { padding: 6px 0 4px; background: #fff; box-shadow: 0 2px 10px rgba(18,38,58,.08); }
 .tvd h3 { margin: 14px 18px 6px; font: 700 12px var(--etiqueta, var(--body)); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
