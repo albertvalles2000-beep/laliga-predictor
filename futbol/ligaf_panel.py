@@ -341,41 +341,47 @@ def _cuando(x, hora: bool = True) -> str:
 
 
 def hero_html(M, x, tab: dict) -> str:
-    """«Partido de la jornada» con los colores de los dos clubes (sin foto: no hay fotos de sus campos), los dos escudos, el
-    1 X 2 en casillas (o el marcador) y debajo cómo llega cada uno y el último cara a cara."""
+    """«Partido de la jornada» en el bloque «Estadio» de Primera (18/12/2026, «Liga F como Primera»): los equipos apilados
+    con su escudo y su nombre, el 1 X 2 en Anton sobre la barra (o el marcador) y, como no hay fotos de sus campos, el
+    color de los dos clubes de fondo. Debajo, la franja de Primera: cómo llega cada uno y el último enfrentamiento."""
     h, a = x.home, x.away
     when = _cuando(x)
     def eq(t):
-        s = tab.get(t)
-        return (f"<div>{_img(t, 64)}<b>{e(_corto(t))}</b>"
-                + (f"<small>{s[0]}.ª · {s[1]} puntos</small>" if s else "") + "</div>")
+        return f"<div class='ph-t'>{_img(t, 76)}<b>{e(_oficial(t))}</b></div>"
     if x.played:
-        mid = f"<em class='lh-sc'>{int(x.fthg)}<i>-</i>{int(x.ftag)}</em>"
-        px = ""
-        lab = "Partido de la jornada · Final"
+        mid = f"<div class='hsc'>{int(x.fthg)}<i>-</i>{int(x.ftag)}</div>"
+        when, strip = "Final · " + when, ""
     else:
-        mid = "<em>contra</em>"
+        mid, strip = "<div class='hvs'>contra</div>", ""
         p = _p3(M, x)
-        px = ""
         if p:
-            q = LF.pct3(*p[:3]); fav = int(np.argmax(p[:3]))
-            px = "<div class='lh-p3'>" + "".join(f"<span class='{'fav' if i == fav else ''}'><b>{q[i]} %</b>{e(n)}</span>"
-                                               for i, n in enumerate((_corto(h), "Empate", _corto(a)))) + "</div>"
-        lab = "Partido de la jornada"
+            q = LF.pct3(*p[:3])
+            bar = "".join(f"<i class='{k}' style='flex:{v:.3f}'></i>" for k, v in zip(("h", "d", "a"), p[:3]))
+            txt = "".join(f"<span class='{k}'><b>{q[i]} %</b><small>{e(t)}</small></span>"
+                          for i, (k, t) in enumerate(zip(("h", "d", "a"), (_corto(h), "Empate", _corto(a)))))
+            strip = f"<div class='ph-pr'><div class='ph-bar'>{bar}</div><div class='ph-pl'>{txt}</div></div>"
+    # oscurecido: con el dorado del Madrid o el naranja del Valencia el blanco no se leería
+    bg = (f"background:linear-gradient(118deg,color-mix(in srgb,{_color(h)} 55%,#0e1a26) 0%,#0e1a26 46%,#0e1a26 72%,"
+          f"color-mix(in srgb,{_color(a)} 55%,#0e1a26) 128%)")
+    hero = (f"<a class='ph-hero lnk noside lf-ph' href='#{_sid(x.match_id)}' aria-label='Ver la ficha de {e(h)} - {e(a)}'>"
+            f"<div class='ph-img' style=\"{bg}\"><div class='ph-ov'><div class='ph-lab'><span>Partido de la jornada</span><span>{e(when)}</span></div>"
+            f"{eq(h)}<div class='ph-mid'>{mid}</div>{eq(a)}{strip}</div></div></a>")
+    # franja de debajo, como la de Primera (no hay bajas registradas en Liga F: va cómo llega cada una)
+    def llega(t, side):
+        return (f"<div><span class='st-pl-u'>{_chips(M, t, x.date, side)}</span>"
+                f"<span class='st-pl-tx'><small>Cómo llega</small><b>{e(_corto(t))}</b></span></div>")
     prev = M[M.played & (M.date < x.date) & (((M.home == h) & (M.away == a)) | ((M.home == a) & (M.away == h)))].tail(1)
     if len(prev):
         y = prev.iloc[0]
-        cara = (f"<a href='#{_sid(y.match_id)}' class='lh-cc'>" if y.season == SEASON else "<span class='lh-cc'>")
-        cara += (f"{_img(y.home, 20)}<span class='sc2'>{int(y.fthg)}-{int(y.ftag)}</span>{_img(y.away, 20)}"
-                 f"<span><small>Último cara a cara</small>{e(_corto(y.home))} – {e(_corto(y.away))}, {MESES[y.date.month - 1]} de {y.date.year}</span>")
-        cara += "</a>" if y.season == SEASON else "</span>"
+        inner = (f"<span class='st-pl-u'>{_img(y.home, 24)}<span class='st-pl-s'>{int(y.fthg)}<i>-</i>{int(y.ftag)}</span>{_img(y.away, 24)}</span>"
+                 f"<span class='st-pl-tx'><small>Último enfrentamiento</small><b>{MESES[y.date.month - 1].capitalize()} de {y.date.year}"
+                 f"{' →' if y.season == SEASON else ''}</b></span>")
+        cara = f"<a href='#{_sid(y.match_id)}'>{inner}</a>" if y.season == SEASON else f"<div>{inner}</div>"
     else:
-        cara = "<span class='lh-cc'><span><small>Último cara a cara</small>Primera vez en Liga F</span></span>"
-    tira = (f"<div class='lh-strip'><div>{_chips(M, h, x.date)}<span><small>Cómo llega</small>{e(_corto(h))}</span></div>"
-            f"<div>{cara}</div><div>{_chips(M, a, x.date, 'a')}<span><small>Cómo llega</small>{e(_corto(a))}</span></div></div>")
-    return (f"<a class='lh' href='#{_sid(x.match_id)}' style='--ch:{_color(h)};--ca:{_color(a)}' aria-label='Ver la ficha de {e(h)} - {e(a)}'>"
-            f"<span class='lh-lab'><span>{lab}</span><span>{e(when)}</span></span>"
-            f"<div class='lh-tt'>{eq(h)}{mid}{eq(a)}</div>{px}<span class='lh-go'>Ver el partido <i class='fl'>→</i></span></a>{tira}")
+        cara = "<div><span class='st-pl-tx'><small>Último enfrentamiento</small><b>Primera vez en Liga F</b></span></div>"
+    pie = (f"<div class='st-pl lf-pl'><div class='st-pl-r' style='grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)'>"
+           f"{llega(h, 'h')}{cara}{llega(a, 'a')}</div></div>")
+    return hero + pie
 
 
 def _destacado(M, g: pd.DataFrame, tab: dict):
@@ -430,6 +436,9 @@ def jornada_view(R, M, Rs, md_def: int) -> str:
                 days += R.fx_row(_sid(x.match_id), "Por confirmar" if x.pc else x.time, x.home, x.away, list(p[:3]) if p else None,
                                  x.date, None, ko=None if x.pc else x.ko)
         days += "</div>" if last else ""
+        # «Hora por confirmar» más corta (18/12/2026): el día ya lo dice la cabecera de la jornada
+        days = days.replace('<span class="tm pc"><small>Hora</small>por confirmar</span>',
+                            '<span class="tm pc" title="Hora por confirmar">Sin hora</span>')
         potd = R.potd_html(PK.get(md), img=_img, nombre=_corto)
         blocks.append(f"<div class='jd' data-jd='{md}'{'' if md == md_def else ' hidden'}>{hero_html(M, h, tab) if h is not None else ''}{potd}{days}</div>")
     opts = "".join(f"<option value='{m}'{' selected' if m == md_def else ''}>Jornada {m}</option>" for m in mds)
@@ -600,6 +609,25 @@ def _onces(x, r: dict) -> str:
     return f"<div class='lf-xis'>{a}{b}</div>" if a or b else ""
 
 
+def _campo(R, x, r: dict, inc: dict) -> str:
+    """Los dos onces dibujados en el campo (en el móvil, en vertical) con sus goles, tarjetas y cambios, como en Primera."""
+    xi = {sd: [(j["pid"], j.get("pos") or "") for j in r.get("jug") or [] if j["s"] == s and j["tit"]] for sd, s in (("home", "h"), ("away", "a"))}
+    if len(xi["home"]) != 11 or len(xi["away"]) != 11:
+        return ""
+    names = {j["pid"]: j["j"] for j in r.get("jug") or []}
+    fo = r.get("formacion") or {}
+    fm = {"home": fo.get("h"), "away": fo.get("a")}
+    uid = "lf" + str(x.match_id)[-6:]
+    try:
+        cap = " · ".join(f"{e(_corto(t))}{(' ' + e(f)) if f else ''}" for t, f in ((x.home, fm["home"]), (x.away, fm["away"])))
+        return (f"<div class='lu-h'>{R.lineup_stadium_svg(x.home, x.away, xi, names, fm, uid, inc)}</div>"
+                f"<div class='lu-v'>{R.pitch_svg(R._Names(names), xi, x.home, x.away, fm, tag='m' + uid, inc=inc)}</div>"
+                f"<p class='lu-cap'>{cap}</p>")
+    except Exception as ex:
+        print(f"[aviso] once en el campo {x.home}-{x.away}: {ex}")
+        return ""
+
+
 def _forma(M, t, before) -> str:
     g = M[M.played & ((M.home == t) | (M.away == t)) & (M.date < before)].tail(5).iloc[::-1]
     li = ""
@@ -676,7 +704,7 @@ def ficha(R, M, x, Rs: dict, vids: dict) -> str:
     if x.played:
         v = video_html(x, vids.get(x.match_id))
         if v:
-            out.append(R._cap("", "El resumen", f"<div class='lf-vid'>{v}</div>", "ax-hero"))
+            out.append(R._cap("", "Cómo fue", f"<div class='lf-vid'>{v}</div>", "ax-hero"))
         if r:
             inc = _inc(x, r)
             try:
@@ -690,7 +718,7 @@ def ficha(R, M, x, Rs: dict, vids: dict) -> str:
             c = _cifras_partido(R, x)
             if c:
                 out.append(R._cap(n, "El partido en cifras", c)); n += 1
-            on = _onces(x, r)
+            on = _campo(R, x, r, inc) or _onces(x, r)   # 18/12/2026: los onces en el campo, como en Primera
             if on:
                 out.append(R._cap(n, "Los onces", on + R.lu_cambios(x.home, x.away, inc))); n += 1
     lleg = _sin_ceros((R.llegan_html(x.home, x.away, x.date, n=4, bare=True) or "").replace("Su máximo goleador:", "Su máxima goleadora:"))
@@ -754,7 +782,7 @@ def team_page(R, M, t, tab, ps: pd.DataFrame) -> str:
         if est:
             break
     meta = f"<p class='tm-meta nojust'>Estadio: <b>{e(est)}</b></p>" if est else ""
-    head = (f"<header class='tm-h' style='--c:{_color(t)}'>{_img(t, 72)}<div class='tm-hi'><h2>{nombres.doble(t)}</h2>{meta}"
+    head = (f"<header class='tm-h lf-tmh' style='--c:{_color(t)}'>{_img(t, 72)}<div class='tm-hi'><h2>{nombres.doble(t)}</h2>{meta}"
             "<p>" + nombres.sin_cero(f"{s[0]}.ª · {s[1]} puntos · {pl_(g_, 'victoria', 'victorias')}, {pl_(e_, 'empate', 'empates')}, {pl_(p_, 'derrota', 'derrotas')} · goles {gf}-{gc}") + "</p>"
             f"{_chips(M, t, hoy, 'a')}</div>{nx_html}</header>")
     out = [head]
@@ -965,6 +993,13 @@ JUG_JS = r"""<script>
 # --------------------------------------------------------------------------------------------------- CSS propio
 CSS_LF = """
 /* Liga F (17/12/2026): «Partido de la jornada» con los colores de los dos clubes, sin foto */
+/* «Partido de la jornada» en el bloque «Estadio» de Primera (18/12/2026): enlace entero, sin subrayado */
+/* cabecera de equipo con el color del club (no hay fotos de sus campos), como la de Primera con foto (18/12/2026) */
+header.tm-h.lf-tmh { background: linear-gradient(110deg, color-mix(in srgb, var(--c) 55%, #0e1a26) 0%, #12263a 48%, #0e1a26 100%) !important; }
+header.tm-h.lf-tmh .fm { flex-wrap: nowrap; margin-top: 6px; }
+a.ph-hero.lf-ph { color: #fff; text-decoration: none; } a.ph-hero.lf-ph:hover { text-decoration: none; }
+a.ph-hero.lf-ph .ph-mid .hvs { font: 400 26px var(--titular, var(--display)); color: var(--ambar, #f0b23e); text-transform: lowercase; }
+.st-pl.lf-pl .fm { flex-wrap: nowrap; }
 a.lh { position: relative; display: block; color: #fff !important; text-decoration: none; padding: 18px 20px 16px; overflow: hidden; isolation: isolate;
   border-bottom: 4px solid var(--ambar, #f0b23e); background: linear-gradient(105deg, var(--ch) 0 30%, transparent 30.2%), linear-gradient(105deg, transparent 69.8%, var(--ca) 70%),
   radial-gradient(120% 160% at 50% 0, #1d4468, #12263a 70%); box-shadow: 0 14px 30px -22px rgba(18,38,58,.55); }
@@ -1057,7 +1092,17 @@ FEMENINO_EST = [(">Jugadores<", ">Jugadoras<"), (">Porteros<", ">Porteras<"), ("
                 ("Los más certeros", "Las más certeras"), ("jugadores con 15 tiros o más", "jugadoras con 15 tiros o más"),
                 ("Porterías a cero, en partidos que jugó enteros", "Porterías a cero, en partidos que jugó enteros"),
                 ("Datos de las actas de cada partido de la temporada.", "Datos de las actas de ESPN de cada partido de la temporada."),
-                ("Cómo han ido sumando goles los seis primeros", "Cómo han ido sumando goles las seis primeras")]
+                ("Cómo han ido sumando goles los seis primeros", "Cómo han ido sumando goles las seis primeras"),
+                # 18/12/2026 («Liga F como Primera»): lo que aún salía en masculino
+                ("la tabla con todos los porteros", "la tabla con todas las porteras"),
+                ("Jugadores habituales a los que una amarilla más les cuesta", "Jugadoras habituales a las que una amarilla más les cuesta"),
+                (">Goleadores<", ">Goleadoras<"), ("${fx.k ? 'portero' : 'jugador'}", "${fx.k ? 'portera' : 'jugadora'}"),
+                ("Busca un ${fx.k", "Busca una ${fx.k"), ('aria-label="Jugador con el que com', 'aria-label="Jugadora con la que com')]
+FEMENINO_TODO = [("Jugadores habituales a los que una amarilla más les cuesta", "Jugadoras habituales a las que una amarilla más les cuesta"),
+                 ("${fx.k ? 'portero' : 'jugador'}", "${fx.k ? 'portera' : 'jugadora'}"), ("Busca un ${fx.k", "Busca una ${fx.k"),
+                 ('aria-label="Jugador con el que com', 'aria-label="Jugadora con la que com'), ("'Ningún portero'", "'Ninguna portera'"),
+                 ("la tabla con todos los porteros", "la tabla con todas las porteras"), (">Goleadores<", ">Goleadoras<"),
+                 ("POR: 'Portero'", "POR: 'Portera'"), ("DEL: 'Delantero'", "DEL: 'Delantera'")]
 LIGAF_TEMP = [("Campeón ", "Campeona "), ("Top 4 ", "Champions "), ("de ser campeón", "de ser campeona"),
               ("quedar entre los cuatro primeros", "quedar entre los tres primeros (las plazas de la Champions)")]
 
@@ -1236,6 +1281,7 @@ def build() -> str:
 {busca}{R.JORNADAS_JS}<script>window.LAB_URL = {_web.lab_url_js("f")};</script>
 {JUG_JS}{js_nav}{busca_js}{TX.JS}{FX.JS}{NAV.JS}{pildora}{NAV.JS_PILDORA}"""
         page = R.es_texto(R.es_decimals(page), flechas=False)
+        page = _cambia(page, FEMENINO_TODO)   # 18/12/2026: textos comunes con Primera que aquí van en femenino
         page = crests.with_crests(page)
     from . import fotos
     page = fotos.solo_usadas(page)

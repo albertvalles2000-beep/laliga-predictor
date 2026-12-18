@@ -967,6 +967,12 @@ i.lu-g + i.lu-g { margin-left: 2px; }
 body:has(#tu-eq:not([hidden]) .tu-sel:not([hidden])) .tu-eqv { display: none !important; }
 /* 5 · la letra de lectura en las listas de texto del partido jugado */
 .surp li { font-family: var(--lectura) !important; }
+/* cabecera del partido: la racha nunca encima del nombre (pasaba sin la línea del puesto, en la jornada 1) */
+html body .fh-tx > a.fh-n { display: block; } html body .fh-tx > .fm { margin-top: 10px; }
+/* «Cómo llegan» y «Cómo llegaban»: la raya de cada dato en ámbar, como el resto de viñetas (no la azul de antes) */
+html body .facts2 li { border-left-color: var(--ambar, #f0b23e) !important; }
+/* la fecha del Partido de la jornada salta de línea en el móvil: sin el «·» delante (18/12/2026) */
+@media (max-width: 640px) { html body .ph-lab span + span::before { content: none !important; } }
 """
 
 CSS_DD = """

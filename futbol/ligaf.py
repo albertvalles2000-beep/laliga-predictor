@@ -129,9 +129,11 @@ def _resumen(d: dict, ev: dict) -> dict | None:
             if x["pp"]:
                 x["s"] = "a" if x["s"] == "h" else "h"
         ok = (sum(x["s"] == "h" for x in goles), sum(x["s"] == "a" for x in goles)) == marc
-    jug, tarj, cambios = [], [], []
+    jug, tarj, cambios, formacion = [], [], [], {}
     for r in d.get("rosters") or []:
         s = "h" if r.get("homeAway") == "home" else "a"
+        if r.get("formation"):
+            formacion[s] = str(r["formation"])   # el sistema, para dibujar el once en el campo (18/12/2026)
         for p in r.get("roster") or []:
             a = p.get("athlete") or {}
             st = {q["name"]: q.get("value") for q in p.get("stats") or []}
@@ -168,7 +170,7 @@ def _resumen(d: dict, ev: dict) -> dict | None:
     col = {lado[str(c["team"]["id"])]: [c["team"].get("color"), c["team"].get("alternateColor")] for c in comp.get("competitors") or []}
     ven = (d.get("gameInfo") or {}).get("venue") or {}
     tarj.sort(key=lambda x: x["min"]); cambios.sort(key=lambda x: x["min"])
-    return {"goles": goles, "ok": ok, "tarj": tarj, "cambios": cambios, "jug": jug, "est": est, "col": col,
+    return {"goles": goles, "ok": ok, "tarj": tarj, "cambios": cambios, "jug": jug, "est": est, "col": col, "formacion": formacion,
             "estadio": ven.get("fullName", ""), "ciudad": (ven.get("address") or {}).get("city", "")}
 
 
@@ -188,7 +190,7 @@ def fetch_resumenes(df: pd.DataFrame, verbose: bool = True) -> int:
     nuevos = fallos = 0
     for ev in q.itertuples():
         k = str(ev.id)
-        if k in R:
+        if k in R and "formacion" in R[k]:   # los de antes del 18/12/2026 se piden una vez más, por el sistema de cada equipo
             continue
         try:
             d = _get(f"{API}/summary?event={k}")
