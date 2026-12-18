@@ -1738,6 +1738,12 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 @media (max-width: 600px) { .cl-t .cl-fo, .cl-t .cl-fo-h { display: none; } }
 @media (max-width: 600px) { .cl-t th:nth-child(7), .cl-t td:nth-child(7), .cl-t th:nth-child(8), .cl-t td:nth-child(8) { display: none; }
   .cl-t td, .cl-t th { padding: 6px 5px; } }
+/* móvil: la tabla cabe entera con los puntos a la vista (la rejilla del bloque crecía con la tabla y se salía) */
+.ftab[data-ft="clasif"] .panel { grid-template-columns: minmax(0, 1fr); } .ftab[data-ft="clasif"] .clasif { min-width: 0; }
+@media (max-width: 420px) { .cl-t td, .cl-t th { padding: 6px 3px; } .cl-t th.cl-so button { padding: 6px 1px; }
+  .cl-t td.l .mvp { margin-left: 3px; } .cl-t a.cl-tm { gap: 5px; } }
+@media (max-width: 380px) { .cl-t td.l .mvp { padding: 1px 3px; font-size: 10px; } .cl-t td.l .mvp.eq { display: none; }
+  .cl-t td, .cl-t th { padding: 6px 2px; } }
 @media (max-width: 760px) { .estado .es-g, .bj2-g { grid-template-columns: 1fr; } .es-l li { grid-template-columns: 22px 18px 62px minmax(0, 1fr) auto; } .ek-d { display: none; } }
 /* «Cómo llegan» en formato Pizarra (opción A de los bocetos, 10/12/2026, «que esté todo bien encuadrado»): cabecera azul
    por equipo, los tres puestos en casillas iguales con la que toca en azul, empates y Copa en la misma línea y la lista
