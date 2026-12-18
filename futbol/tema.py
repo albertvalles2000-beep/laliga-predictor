@@ -765,13 +765,21 @@ _ATTR = re.compile(r"""style=(['"])(.*?)\1""", re.S)
 # ----------------------------------------------------------------------------- la racha en «globo» (18/12/2026, aprobado)
 # Cada cuadrito lleva su letra (V, E o D, para no depender del color) y los datos del partido; al pulsarlo se abre un
 # globo con los cinco: rival, en casa o fuera, marcador, fecha y la ficha del partido.
-def fm_i(k: str, ult: bool, n: int, rival: str, gf: int, ga: int, casa: bool, fecha: str, href: str = "") -> str:
-    """Un cuadrito de la racha. `k` es G/E/P (como en el resto del código); `n`, 0 para el último partido."""
+def cid_de(html_escudo: str) -> str:
+    """La clase del escudo (crx-…) que pinta `crests.img`, para que el globo de la racha enseñe el del rival."""
+    import re as _re
+    m = _re.search(r"crx-([0-9a-f]{8})", html_escudo or "")
+    return m.group(1) if m else ""
+
+
+def fm_i(k: str, ult: bool, n: int, rival: str, gf: int, ga: int, casa: bool, fecha: str, href: str = "", cr: str = "") -> str:
+    """Un cuadrito de la racha. `k` es G/E/P (como en el resto del código); `n`, 0 para el último partido; `cr`, la clase
+    del escudo del rival (19/12/2026, pedido: «poner el escudo del rival» en el globo)."""
     import html as _h
     verbo = {"G": "Ganó", "E": "Empató", "P": "Perdió"}[k]
     lab = f"{'Último partido: ' if ult else ''}{verbo} {gf}-{ga} {'contra' if casa else 'en el campo de'} {rival} ({fecha})"
     return (f"<i class='f{k}{' ult' if ult else ''}' data-l='{ {'G': 'V', 'E': 'E', 'P': 'D'}[k]}' data-n='{n}' data-r='{_h.escape(rival, True)}'"
-            f" data-s='{gf}-{ga}' data-c='{'c' if casa else 'f'}' data-d='{fecha}'{f' data-p={chr(39)}{href}{chr(39)}' if href else ''}"
+            f" data-s='{gf}-{ga}' data-c='{'c' if casa else 'f'}' data-d='{fecha}'{f' data-p={chr(39)}{href}{chr(39)}' if href else ''}{f" data-k='{cr}'" if cr else ''}"
             f" role='img' aria-label='{_h.escape(lab, True)}'></i>")
 
 
@@ -795,7 +803,9 @@ CSS_RACHA = """
 .rcg-pop a:hover { background: rgba(255,255,255,.08); box-shadow: none; }
 .rcg-pop .rcg-k { width: 20px; height: 20px; display: grid; place-items: center; font: 700 11px 'Roboto Condensed', sans-serif; border-radius: 2px; }
 .rcg-pop .rcg-k.fG { background: #2e7d4f; } .rcg-pop .rcg-k.fE { background: #7c8894; } .rcg-pop .rcg-k.fP { background: #c0392b; }
-.rcg-pop .rcg-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rcg-pop .rcg-t { min-width: 0; display: flex; align-items: center; gap: 8px; }
+.rcg-pop .rcg-tn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rcg-pop .rcg-e { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; }
 .rcg-pop .rcg-t small { display: block; font-size: 11px; color: #c9d6e2; }
 .rcg-pop .rcg-s { font: 400 18px/1 'Anton', var(--titular, sans-serif); letter-spacing: .02em; }
 .rcg-pop .rcg-d { font-size: 11.5px; color: #c9d6e2; text-align: right; }
@@ -815,7 +825,7 @@ JS_RACHA = """<script>(() => {
     if (!is.length) return;
     const fila = i => {
       const d = i.dataset, dentro = `<span class="rcg-k f${d.l === "V" ? "G" : d.l === "E" ? "E" : "P"}">${esc(d.l)}</span>` +
-        `<span class="rcg-t">${esc(d.r)}<small>${d.c === "c" ? "En casa" : "Fuera"}${+d.n === 0 ? '<span class="rcg-u">Último</span>' : ""}</small></span>` +
+        `<span class="rcg-t">${d.k ? `<span class="rcg-e"><i class="crx crx-${esc(d.k)}" style="--s:20px" aria-hidden="true"></i></span>` : ""}<span class="rcg-tn">${esc(d.r)}<small>${d.c === "c" ? "En casa" : "Fuera"}${+d.n === 0 ? '<span class="rcg-u">Último</span>' : ""}</small></span></span>` +
         `<span class="rcg-s">${esc(d.s)}</span><span class="rcg-d">${esc(d.d)}</span>`;
       return d.p ? `<a href="#${esc(d.p)}">${dentro}</a>` : `<div class="rcg-r">${dentro}</div>`;
     };

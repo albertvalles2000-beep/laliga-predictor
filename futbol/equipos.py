@@ -225,7 +225,8 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
         k = "G" if gf > ga else ("E" if gf == ga else "P")
         seq.append(k)
         riv = r.away if casa else r.home
-        tits.append((N.corto(riv), int(gf), int(ga), casa, f"{pd.Timestamp(r.date):%d/%m}", R.slug(r.match_id)))
+        from .tema import cid_de as _cd
+        tits.append((N.corto(riv), int(gf), int(ga), casa, f"{pd.Timestamp(r.date):%d/%m}", R.slug(r.match_id), _cd(crests.img(riv, 20))))
         g_ += k == "G"; e_ += k == "E"; p_ += k == "P"
     st = {**S, "pj": len(pl), "g": g_, "e": e_, "p": p_} if S else {}
     form5 = sum(3 if k == "G" else 1 if k == "E" else 0 for k in seq[-5:]) if seq else None

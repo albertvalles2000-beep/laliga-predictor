@@ -313,7 +313,9 @@ def _chips(M, t, before, side="h", n=5) -> str:
     for i, x in enumerate(g.itertuples()):
         gf, ga, k = _res(x, t)
         casa = x.home == t     # 18/12/2026: letra V/E/D y globo con los cinco partidos, como en Primera
-        out.append(fm_i(k, i == len(g) - 1, len(g) - 1 - i, _corto(x.away if casa else x.home), gf, ga, casa, f"{x.date:%d/%m}", _sid(x.match_id)))
+        from .tema import cid_de as _cd
+        out.append(fm_i(k, i == len(g) - 1, len(g) - 1 - i, _corto(x.away if casa else x.home), gf, ga, casa, f"{x.date:%d/%m}", _sid(x.match_id),
+                        _cd(_img(x.away if casa else x.home, 20))))
     return "<span class='fm'>" + "".join(out[::-1] if side == "a" else out) + "</span>"
 
 

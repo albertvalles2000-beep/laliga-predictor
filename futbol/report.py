@@ -16,6 +16,8 @@ from . import fichas_extra as _fx   # bloques nuevos de las fichas (bocetos apro
 from . import markets as mk
 from . import temporada_extra as _tx
 from . import web as _web   # modo web (LAB_WEB=1): enlaces, interno aparte y almacén propio
+from . import crests as _crx
+from .tema import cid_de as _tema_cid   # escudo del rival en el globo (19/12/2026)
 from .tema import fm_i as _tema_fm   # cuadrito de la racha con su globo (18/12/2026)
 
 DAYS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
@@ -2839,7 +2841,8 @@ def form_of(team: str, before, side: str = "h") -> str:
         res = "G" if gf > ga else ("E" if gf == ga else "P")
         casa = x.home == team    # 18/12/2026: letra V/E/D y globo con los cinco partidos (tema.fm_i)
         out.append(_tema_fm(res, i == len(g) - 1, len(g) - 1 - i, nombres.corto(x.away if casa else x.home), int(gf), int(ga), casa,
-                            f"{x.date:%d/%m}", slug(x.match_id) if x.season == m.season.max() else ""))
+                            f"{x.date:%d/%m}", slug(x.match_id) if x.season == m.season.max() else "",
+                            _tema_cid(_crx.img(x.away if casa else x.home, 20))))
     return '<span class="fm">' + "".join(out[::-1] if side == "a" else out) + "</span>"
 
 
@@ -5385,7 +5388,8 @@ def _form_chips(team: str, before, side: str = "a") -> tuple[str, dict]:
         x = "G" if gf > ga else ("E" if gf == ga else "P")
         # 18/12/2026: letra V/E/D y, al pulsar, el globo con los cinco partidos (tema.fm_i)
         out.append(_tema_fm(x, i == len(g) - 1, len(g) - 1 - i, nombres.corto(r.away if casa else r.home), gf, ga, casa,
-                            f"{r.date:%d/%m}", slug(r.match_id) if r.season == m.season.max() else ""))
+                            f"{r.date:%d/%m}", slug(r.match_id) if r.season == m.season.max() else "",
+                            _tema_cid(_crx.img(r.away if casa else r.home, 20))))
     chips = "".join(out[::-1] if side == "h" else out)   # el más reciente, junto al escudo
     return chips, season_stats(team, kn)
 
