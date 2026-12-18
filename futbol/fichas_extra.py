@@ -2326,26 +2326,39 @@ def mini_marcas(r, inc: dict | None) -> list:
     return sorted(marcas, key=lambda z: z[1])
 
 
-def mini_linea_de(marcas: list, home: str, away: str, clase: str = "lcl") -> str:
+def mini_linea_de(marcas: list, home: str, away: str, clase: str = "lcl", ch: float = 2.8) -> str:
     """Pinta la línea pequeña con las marcas de `mini_marcas`: goles del local encima, del visitante debajo y el minuto
-    junto a cada uno (dos seguidos del mismo lado comparten rótulo)."""
+    junto a cada uno. Los rótulos se colocan con su ancho calculado (`ch`: % de la raya por letra) y los que se pisarían
+    van juntos en uno («56' · 64'»), para que no se monten (18/12/2026)."""
     if not marcas:
         return ""
-    items, ult = [], {}
+    mn_c = lambda m: re.sub(r"^(\d+)'\+(\d+)'?$", r"\1+\2'", m)       # «90'+3'» → «90+3'»
+    ancho = lambda g: (sum(len(m) for m, _ in g["p"]) + 3 * (len(g["p"]) - 1)) * ch
+
+    def caja(g):
+        w, c = ancho(g), (g["a"] + g["b"]) / 2
+        if c + w / 2 > 100:
+            return 100 - w, 100, "mr"
+        if c - w / 2 < 0:
+            return 0, w, "ml"
+        return c - w / 2, c + w / 2, "mc"
+
+    filas = {"home": [], "away": []}
     for lado, pos, k, mn, tit in marcas:
-        it = {"lado": lado, "pos": pos, "k": k, "mn": [mn], "tit": tit}
-        j = ult.get(lado)
-        if j is not None and pos - items[j]["pos"] < 9:     # dos sucesos seguidos del mismo lado: un solo rótulo
-            items[j]["mn"].append(mn)
-            it["mn"] = []
-        ult[lado] = len(items) if it["mn"] else ult.get(lado)
-        items.append(it)
-    h = ""
-    for it in items:
-        al = " ai" if it["pos"] < 7 else " ad" if it["pos"] > 90 else ""
-        em = f"<em>{e(' · '.join(it['mn']))}</em>" if it["mn"] else ""
-        h += (f"<span class='lcl-k {it['k']} {'up' if it['lado'] == 'home' else 'dn'}{al}' style='left:{it['pos']:.1f}%' "
-              f"title='{e(it['tit'])}'><i></i>{em}</span>")
+        f = filas[lado]
+        f.append({"a": pos, "b": pos, "p": [(mn_c(mn), k)]})
+        while len(f) > 1 and caja(f[-2])[1] + 2 > caja(f[-1])[0]:     # se pisarían: un solo rótulo
+            g = f.pop()
+            f[-1]["b"] = g["b"]
+            f[-1]["p"] += g["p"]
+    h = "".join(f"<span class='lcl-k {k} {'up' if lado == 'home' else 'dn'}' style='left:{pos:.1f}%' title='{e(tit)}'><i></i></span>"
+                for lado, pos, k, mn, tit in marcas)
+    for lado, f in filas.items():
+        for g in f:
+            x0, x1, al = caja(g)
+            st = "right:0" if al == "mr" else "left:0" if al == "ml" else f"left:{(g['a'] + g['b']) / 2:.1f}%"
+            txt = " · ".join(f"<span class='mro'>{e(m)}</span>" if k == "r" else e(m) for m, k in g["p"])
+            h += f"<em class='lcl-m {'up' if lado == 'home' else 'dn'} {al}' style='{st}'>{txt}</em>"
     return (f"<div class='{clase}' role='img' aria-label='La línea del partido: los goles del {e(N.corto(home))} arriba y los del "
             f"{e(N.corto(away))} abajo'><div class='lcl-t'><b></b>{h}</div>"
             f"<div class='lcl-x'><span>0'</span><span>Desc.</span><span>90'</span></div></div>")
@@ -2355,7 +2368,7 @@ def mini_linea(r, inc: dict | None) -> str:
     """La línea del partido en pequeño para la columna de la crónica (aprobada el 14/12/2026, «Sucesos en la columna»):
     una raya de 0' a 90' con el descanso, los goles del local encima y los del visitante debajo con su minuto, y las rojas.
     Sin nombres: los goleadores ya van justo encima, en la cabecera."""
-    return mini_linea_de(mini_marcas(r, inc), r.home, r.away)
+    return mini_linea_de(mini_marcas(r, inc), r.home, r.away, ch=1.9)
 
 
 def columna_jugado_html(r, x: dict | None = None) -> str:
@@ -2566,11 +2579,9 @@ COL_CSS = """
 .lcl-k { position: absolute; top: 0; width: 0; height: 46px; }
 .lcl-k i { position: absolute; left: -4px; top: 19px; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #12263a; }
 .lcl-k.r i { left: -3px; top: 18.5px; width: 6px; height: 9px; border-radius: 1px; background: #e0413a; box-shadow: none; }
-.lcl-k em { position: absolute; left: 0; transform: translateX(-50%); font: 600 10.5px/1 var(--cond, var(--display)); font-style: normal;
-  color: #f0b23e; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.lcl-k.up em { top: 3px; } .lcl-k.dn em { bottom: 3px; }
-.lcl-k.r em { color: #ffb3ae; }
-.lcl-k.ai em { left: -4px; transform: none; } .lcl-k.ad em { left: auto; right: -4px; transform: none; }
+.lcl-m { position: absolute; font: 600 10.5px/1 var(--cond, var(--display)); font-style: normal; color: #f0b23e; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lcl-m.mc { transform: translateX(-50%); } .lcl-m.up { top: 3px; } .lcl-m.dn { bottom: 3px; }
+.lcl-m .mro { color: #ffb3ae; }
 .lcl-x { display: flex; justify-content: space-between; margin-top: 3px; font: 500 9.5px var(--cond, var(--display)); letter-spacing: .05em; text-transform: uppercase; color: rgba(255,255,255,.55); }
 .lc-gls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; font-size: 12px; line-height: 1.35; }
 .lc-gls > div { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1px; }

@@ -147,7 +147,13 @@ def partido_de(txt: str, equipos, md: int | None = None) -> tuple | None:
         # partido entre dos equipos que nombra la frase, va su resultado real (Oviedo 2-2 Celta B), no el «2-0»
         if md is None:
             return None
-        c = [x for x in _jugados(equipos) if x[2] in nom and x[3] in nom and x[0] == x[0] and x[0] is not None and int(x[0]) == int(md)]
+        de_md = [x for x in _jugados(equipos) if x[0] == x[0] and x[0] is not None and int(x[0]) == int(md)]
+        c = [x for x in de_md if x[2] in nom and x[3] in nom]
+        if len(c) == 1:
+            return c[0][2], c[0][3], c[0][4], c[0][5]
+        # la frase nombra a uno solo («El Barça ganó 0-6 en La Rosaleda», 18/12/2026): si la jornada tiene un único
+        # partido suyo con ese marcador exacto, es ese (antes salía el 0-6 con los escudos del Barça y del Madrid)
+        c = [x for x in de_md if (x[2] in nom or x[3] in nom) and {(x[4], x[5]), (x[5], x[4])} & {(a, b)}]
         return (c[0][2], c[0][3], c[0][4], c[0][5]) if len(c) == 1 else None
     x = max(c, key=lambda x: ((x[4], x[5]) == (a, b), str(x[1])))   # mejor el que cuadra en el orden escrito; si no, el último
     return x[2], x[3], x[4], x[5]

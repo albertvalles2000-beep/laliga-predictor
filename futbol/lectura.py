@@ -426,9 +426,15 @@ def _f(v, d=1):
     return f"{v:.{d}f}".replace(".", ",") if v == v else "–"
 
 
+def _ft(v) -> str:
+    """Para el texto: «6», no «6,0» (regla de los textos, 12/12/2026)."""
+    t = _f(v)
+    return t[:-2] if t.endswith(",0") else t
+
+
 def _unos(v) -> str:
     """«unos 8», no «unos 8,0»: con «unos» no van decimales; por debajo de 4 la cifra exacta (2,4) dice más."""
-    return f"unos {round(v)}" if v == v and v >= 4 else _f(v)
+    return f"unos {round(v)}" if v == v and v >= 4 else _ft(v)
 
 
 # Un cruce («X debería … más de lo normal») solo si es más probable que sí que que no, con margen: P(lo real supera lo
@@ -496,8 +502,8 @@ def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | Non
                                 # sin «local»/«visitante»: el panel los cambia por el nombre del club y salía
                                 # «lo habitual para el Real Betis es 5,5» cuando el Betis saca 5,3 (12/12/2026)
                                 "texto": f"{N.el(nx, True)} debería {vb}. Se le esperan {_unos(v)} {nom}, y la media de los equipos "
-                                         f"{'de casa' if ld == 'home' else 'que juegan fuera'} es {_f(mu)}. "
-                                         f"{suele.format(x=_f(X.get(f)))} y {N.el(ny)} concede {_f(Y.get(c))}.",
+                                         f"{'de casa' if ld == 'home' else 'que juegan fuera'} es {_ft(mu)}. "
+                                         f"{suele.format(x=_ft(X.get(f)))} y {N.el(ny)} concede {_ft(Y.get(c))}.",
                                 "resumen": f"{via} {N.del_(nx)}", "res_n": via, "res_t": nx,
                                 "vigilar": f"{nom.capitalize()} {N.del_(nx)}", "check": (nx, f, "poisson", v)})
 

@@ -1683,7 +1683,7 @@ CSS += """
 .bjap { margin: 9px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px; font-size: 13.5px; line-height: 1.35; }
 .bjap i { flex: none; width: 9px; height: 12px; border-radius: 2px; background: #f5c400; box-shadow: 0 0 0 1px #c9a100 inset; transform: translateY(1px); }
 .bjap small { font: 700 11px var(--cond, var(--display)); letter-spacing: .06em; text-transform: uppercase; color: #8a6a00; }
-.bjap span { min-width: 0; } .bjap b { font-weight: 600; }
+.bjap span { min-width: 0; text-align: left; } .bjap b { font-weight: 600; }
 .bjt li b { font-weight: 600; } .bjt li b .pl { font: inherit; } .bjt li span { font-size: 12.5px; color: var(--muted); } .bjt-0 { margin: 0; font-size: 13px; color: var(--muted); }
 .bj-a { display: grid; gap: 12px; }
 .bj-f { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 16px; }
@@ -4394,10 +4394,11 @@ def estado_frases(team: str, T: dict, venue: str) -> list[str]:
     elif g["pj"] >= 8 and g["e"] / g["pj"] <= 0.1:
         out.append((1.6, f"No ha empatado en {g['pj']} partidos" if g["e"] == 0 else f"Solo ha empatado {'una vez' if g['e'] == 1 else str(g['e']) + ' veces'} en {g['pj']} partidos"))
     gpp = (g["gf"] + g["gc"]) / g["pj"]
+    gtx = f"{gpp:.1f}".replace(".", ",").removesuffix(",0")   # «2», no «2,0»
     if gpp >= 3.1:
-        out.append((1.4, f"Sus partidos dan {gpp:.1f} goles de media".replace(".", ",")))
+        out.append((1.4, f"Sus partidos dan {gtx} goles de media"))
     elif gpp <= 2.0:
-        out.append((1.4, f"Sus partidos dan solo {gpp:.1f} goles de media".replace(".", ",")))
+        out.append((1.4, f"Sus partidos dan solo {gtx} goles de media"))
     return [t for _, t in sorted(out, key=lambda x: -x[0])[:4]]
 
 
