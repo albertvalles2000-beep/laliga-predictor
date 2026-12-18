@@ -96,7 +96,7 @@ CSS = """
 .mtc select:focus-visible, .mtc button:focus-visible { outline: 2px solid #f0b23e; outline-offset: 2px; }
 .mtc .mtc-g { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 .mtc svg.mtc-p { display: block; width: 100%; height: auto; background: #2f7d45; }   /* césped con franjas (18/12/2026, opción A) */
-.mtc svg.mtc-p .fr { fill: #2a7340; }
+.mtc svg.mtc-p .mtc-fr { fill: #2a7340; }   /* clase propia: .fr ya existe en el panel con width y height */
 .mtc svg.mtc-p .lin { fill: none; stroke: rgba(255,255,255,.75); stroke-width: .35; }
 .mtc svg.mtc-p .mtc-d circle { transform-box: fill-box; transform-origin: center; cursor: pointer;
   transition: transform .16s cubic-bezier(.2,.8,.2,1.4), opacity .2s; }
@@ -109,7 +109,8 @@ CSS = """
 .mtc svg.mtc-p rect.z { stroke: rgba(255,255,255,.5); stroke-width: .3; }
 .mtc svg.mtc-p text { font: 600 2.6px var(--display, sans-serif); fill: #fff; text-anchor: middle; pointer-events: none; }
 .mtc svg.mtc-p text.w { fill: #12263a; }
-.mtc .mtc-foco { margin: 0 0 8px; }
+.mtc .mtc-foco { margin: 0 0 8px; flex-wrap: wrap; }
+.mtc .mtc-foco button { white-space: nowrap; }
 .mtc .mtc-foco button i { width: 10px; height: 10px; display: inline-block; margin-right: 6px; vertical-align: -1px; }
 .mtc .mtc-k { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font: 500 12.5px var(--display, sans-serif); color: var(--muted, #5b6b7a); }
 .mtc .mtc-k i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
@@ -141,7 +142,7 @@ CSS = """
 .mtc .mtc-ch button i { width: 10px; height: 10px; display: inline-block; border-radius: 50%; }
 .mtc .note { text-align: justify; }
 @media (max-width: 900px) { .mtc .mtc-g { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 560px) { .mtc .mtc-who { grid-template-columns: minmax(0, 1fr); } .mtc .mtc-st { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .mtc .mtc-foco button { padding: 8px 9px; font-size: 11.5px; } .mtc .mtc-who { grid-template-columns: minmax(0, 1fr); } .mtc .mtc-st { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: no-preference) {
   .mtc svg.mtc-p circle.in { animation: mtc-in .45s cubic-bezier(.2,.8,.2,1.3) backwards; animation-delay: calc(var(--i, 0) * 3ms); transform-box: fill-box; transform-origin: center; }
   @keyframes mtc-in { from { opacity: 0; transform: scale(.2); } }
@@ -164,14 +165,14 @@ JS = r"""<script>
   const CU_N = ['con la derecha', 'con la izquierda', 'de cabeza', ''], SI_N = ['en jugada', 'al contraataque', 'tras un córner', 'a balón parado', 'de penalti'];
   const enArea = r => r[2] >= 84.3 && r[3] >= 20.4 && r[3] <= 79.6;
   const campo = () => { const a = (100 - 84.3) * 1.2, p = (100 - 94.8) * 1.2, s = (100 - 88.6) * 1.2;
-    let fr = ''; for (let y = 0; y < 60; y += 12) fr += `<rect class="fr" x="0" y="${y}" width="100" height="6"/>`;
+    let fr = ''; for (let y = 0; y < 60; y += 12) fr += `<rect class="mtc-fr" x="0" y="${y}" width="100" height="6"/>`;
     return fr + `<rect class="lin" x=".5" y=".5" width="99" height="59"/><rect class="lin" x="20.4" y=".5" width="59.2" height="${a}"/><rect class="lin" x="36.8" y=".5" width="26.4" height="${p}"/><circle class="lin" cx="50" cy="${s}" r=".5"/><path class="lin" d="M41 ${a} A9 9 0 0 0 59 ${a}"/><path class="lin" d="M38 60 A12 12 0 0 1 62 60"/><rect x="44.6" y="-1.2" width="10.8" height="1.6" fill="#fff"/>`; };
   const filtro = () => ({res: new Set(['g', 'p', 'f', 'b']), cu: new Set(['d', 'i', 'c']), si: new Set(['j', 'k', 'c', 'b', 'p']), tr: new Set([0, 1, 2, 3, 4, 5])});
   const clave = (G, v) => Object.keys(G).find(k => G[k].includes(v));
   const pasa = (r, F) => { if (!F.res.has(clave(RG, r[4]))) return false; const c = clave(CG, r[5]);
     if (c ? !F.cu.has(c) : F.cu.size < 3) return false; return F.si.has(clave(SG, r[6])) && F.tr.has(tramo(r[7])); };
   const chips = () => { const g = (k, lab, op) => `<div class="mtc-ch" data-k="${k}"><small>${lab}</small>${op.map(([v, t, sw]) => `<button type="button" data-v="${v}" aria-pressed="true">${sw ? `<i style="${sw}"></i>` : ''}${t}</button>`).join('')}</div>`;
-    return `<div class="mtc-f">${g('res', 'Resultado', [['g', 'Gol', 'background:#f0b23e'], ['p', 'A puerta', 'background:#fff;box-shadow:0 0 0 1px #12263a'], ['f', 'Fuera o al palo', 'background:#9aa9b8'], ['b', 'Bloqueado', 'background:#5a6673']])}
+    return `<div class="mtc-f">${g('res', 'Resultado', [['g', 'Gol', 'background:#f0b23e'], ['p', 'A puerta', 'background:#fff;box-shadow:0 0 0 1px #12263a'], ['f', 'Fuera o al palo', 'background:#9fbfa8'], ['b', 'Bloqueado', 'background:#23402e']])}
       ${g('cu', 'Con qué', [['d', 'Derecha'], ['i', 'Izquierda'], ['c', 'Cabeza']])}${g('si', 'Jugada', [['j', 'En jugada'], ['k', 'Contra'], ['c', 'Córner'], ['b', 'Balón parado'], ['p', 'Penalti']])}
       ${g('tr', 'Minuto', TR.map((t, i) => [i, t]))}</div>`; };
 
@@ -280,7 +281,7 @@ JS = r"""<script>
       const RN = ['Gol', 'Tiro a puerta', 'Tiro fuera', 'Tiro al palo', 'Tiro bloqueado'];
       tip.innerHTML = `<small>${RN[r[4]] || 'Tiro'} · minuto ${r[7]}${r[9] ? ' · jornada ' + r[9] : ''}</small><b>${esc(J[r[1]] || EQ[r[0]])}</b>` + (r[8] >= 0 ? `<span>Contra ${esc(D.el[r[8]])}</span>` : '')
         + (como ? `<span>${esc(como)}</span>` : '') + (r[10] >= 0 ? `<span>Pase de ${esc(J[r[10]])}</span>` : '');
-      tip.hidden = false; c.classList.add('on'); on = c; c.parentNode.appendChild(c);   // encima de las demás al crecer
+      tip.hidden = false; c.classList.remove('in'); c.classList.add('on'); on = c; c.parentNode.appendChild(c);   // encima de las demás al crecer
       const b = c.getBoundingClientRect(), w = tip.offsetWidth, hh = tip.offsetHeight;
       tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, b.left + b.width / 2 - w / 2)) + 'px';
       tip.style.top = (b.top - hh - 10 >= 8 ? b.top - hh - 10 : b.bottom + 10) + 'px'; };

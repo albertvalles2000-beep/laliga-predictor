@@ -245,3 +245,11 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   - Lo de Interno **nunca** sale en la web pública: en el servidor (`LAB_WEB=1`) se compila la versión pública sin lo
     que va entre `<!--INT-->` y `<!--/INT-->`, y lo interno va aparte en `/interno/` con usuario y contraseña (Caddy,
     `docs/servidor.md`). Mientras vivamos en artifacts sigue el panel único con la pestaña Interno.
+- Decisiones del 18/12/2026 (por la mañana): «El dato» de la Portada enseña **como mucho un dato por equipo** cada día. El
+  **mapa de tiros** va sobre **césped con franjas, sin grada** (A), y al comparar dos (2C) cada uno lleva su color (ámbar
+  `#f0b23e` y celeste `#4fc3f7`), el gol relleno y el resto en aro, con el botón «Los dos / A / B» encima del campo para
+  resaltar uno; la bola crece al pasar el ratón y todos los tiros enseñan su tarjeta. En el motor se adopta la **causa
+  «marcador» calculada** (motor2-1: de cada fallo de posesión o tiros se calcula si lo explica cómo fue el marcador) y el
+  punto «Tiros desde fuera del área» **se da la vuelta**: ahora es «Tiros desde dentro del área» (lectura v17). Logo: le
+  gusta la idea de **la línea de gol vista desde arriba** (boceto 8), pero más cuidada; segunda tanda de bocetos en
+  https://claude.ai/artifact/CNqaPGGCiCEsRKTQWo8dba, pendiente de que elija.
