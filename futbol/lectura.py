@@ -456,12 +456,25 @@ def _escenario_pub(k: str, nx: str, ny: str, gana: float, saca: float, f_gan: fl
         t = (f"Incluso por detrás, {el_y} seguiría con ventaja: saca algo {d(saca)} de cada diez veces." if v == 0 else
              f"Aunque marque {el}, el favorito sigue siendo {el_y}, que saca algo {d(saca)} de cada diez veces.")
     cuanto = lambda x: "algo" if x < 0.15 else "bastante" if x < 0.3 else "mucho"
+    # varias formas de decir lo mismo, elegidas por el partido y el lado, para que «guardar la ropa» no salga en
+    # todas las fichas (18/12/2026, pedido por el usuario)
+    hx = sum(map(ord, nx + "|" + ny + k))
     if f_gan < 0.8:
-        t += (f" {El} suele recular con el marcador a favor y llega {cuanto(1 - f_gan)} menos." if v == 0 else
-              f" Por delante, {el} tiende a guardar la ropa.")
+        c, m = cuanto(1 - f_gan), (
+            f" {El} suele recular con el marcador a favor y llega {cuanto(1 - f_gan)} menos.",
+            f" Por delante, {el} tiende a guardar la ropa.",
+            f" {El} da un paso atrás en cuanto marca y le cuesta más pisar el área.",
+            f" {El} defiende el resultado en cuanto se pone por delante.",
+            f" Cuando gana, {el} prefiere esperar y deja de buscar el segundo.",
+            f" {El} no suele ir a por más cuando tiene el partido de cara.")
+        t += m[hx % len(m)]
     if f_per > 1.12:
-        t += (f" {El_y}, en cambio, se va arriba cuando pierde y llega {cuanto(f_per - 1)} más." if v == 0 else
-              f" Y {el_y} no se esconde cuando va por detrás: es cuando más llega.")
+        m = (f" {El_y}, en cambio, se va arriba cuando pierde y llega {cuanto(f_per - 1)} más.",
+             f" Y {el_y} no se esconde cuando va por detrás: es cuando más llega.",
+             f" {El_y} se suelta cuando va perdiendo y se vuelca arriba.",
+             f" Por detrás, {el_y} adelanta líneas y aprieta de verdad.",
+             f" {El_y} saca su mejor versión cuando le toca remar.")
+        t += m[(hx // 7) % len(m)]
     return t
 
 
