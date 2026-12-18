@@ -943,7 +943,7 @@ def _forma(team: str, before, m: pd.DataFrame, n: int = 5) -> list[dict]:
 def _forma_html(team: str, F: list[dict], st: dict, c: str) -> str:
     pal = {"G": "Gana", "E": "Empata", "P": "Pierde"}
     tiles = "".join(f"<span class='hs-ft {f['k']}{' ult' if i == len(F) - 1 else ''}' style='--i:{i}' title='{pal[f['k']]}: {e(f['txt'])}'>"
-                    f"<b>{f['gf']}-{f['ga']}</b>{crests.img(f['riv'], 18)}<small>{'Casa' if f['casa'] else 'Fuera'}</small></span>"
+                    f"<b>{f['gf'] if f['casa'] else f['ga']}-{f['ga'] if f['casa'] else f['gf']}</b>{crests.img(f['riv'], 18)}<small>{'Casa' if f['casa'] else 'Fuera'}</small></span>"
                     for i, f in enumerate(F))
     pts, acc = 0, []
     for f in F:

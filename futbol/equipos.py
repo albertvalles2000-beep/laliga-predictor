@@ -193,10 +193,11 @@ def comp_html(team: str, m: pd.DataFrame, st: dict) -> str:
         for x in c["partidos"][-5:][::-1]:
             g = todas.ganador(pd.Series(x)) if c["comp"] not in ("Champions", "Europa League", "Conference") or "league" not in str(x.get("ronda", "")).lower() else None
             k = ("G" if x["gf"] > x["ga"] else "P" if x["gf"] < x["ga"] else ("G" if g == "yo" else "P" if g == "rival" else "E"))
-            pen = f" ({int(x['pf'])}-{int(x['pa'])} pen.)" if x.get("pf") == x.get("pf") and x.get("pf") is not None and x["gf"] == x["ga"] else ""
+            sc = (lambda a, b: f"{int(a)}-{int(b)}" if x["home"] else f"{int(b)}-{int(a)}")   # el de casa a la izquierda
+            pen = f" ({sc(x['pf'], x['pa'])} pen.)" if x.get("pf") == x.get("pf") and x.get("pf") is not None and x["gf"] == x["ga"] else ""
             rd = todas.ronda_es(x.get("ronda", ""))
             ps_ += (f"<li class='cp-{k}'><span class='cp-v'>{R.ICO_CASA if x['home'] else R.ICO_AVION}</span>"
-                    f"<span class='cp-r'>{crests.img(x['rival'], 16)}{e(x['rival'])}</span><b>{x['gf']}-{x['ga']}{pen}</b>"
+                    f"<span class='cp-r'>{crests.img(x['rival'], 16)}{e(x['rival'])}</span><b>{sc(x['gf'], x['ga'])}{pen}</b>"
                     f"<small>{e(rd.capitalize()) if rd and rd != 'fase liga' else pd.Timestamp(x['date']).strftime('%d/%m')}</small></li>")
         cards.append((nombre.get(c["comp"], c["comp"]), c["estado"], c["detalle"], c["ok"], f"<ul class='cp-l'>{ps_}</ul>" if ps_ else ""))
     if not cards:

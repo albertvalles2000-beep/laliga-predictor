@@ -4481,11 +4481,13 @@ def estado_html(home: str, away: str, before) -> str:
         for x in L:
             res = "G" if x["gf"] > x["ga"] or (x["gf"] == x["ga"] and x["pf"] is not None and x["pf"] > (x["pa"] or 0)) else (
                 "P" if x["gf"] < x["ga"] or (x["pf"] is not None and x["pf"] < (x["pa"] or 0)) else "E")
-            pen = f" <small>({x['pf']}-{x['pa']} pen.)</small>" if x["pf"] is not None and x["pa"] is not None else ""
+            # el marcador como fue: los goles del de casa a la izquierda (18/12/2026, pedido por el usuario)
+            sc = (lambda a, b: f"{a}-{b}" if x["home"] else f"{b}-{a}")
+            pen = f" <small>({sc(x['pf'], x['pa'])} pen.)</small>" if x["pf"] is not None and x["pa"] is not None else ""
             li.append(f"<li class='{'' if x['comp'] == 'Liga' else 'otra'}'><span class='fr fr-{res}'>{res}</span>"
                       f"<span class='ek-v' title='{'En casa' if x['home'] else 'Fuera'}'>{ICO_CASA if x['home'] else ICO_AVION}</span>"
                       f"<span class='ek-c'>{e(x['comp'])}</span>{_eq_lk(x['rival'], crests.img(x['rival'], 16) + e(nombres.corto(x['rival'])), 'ek-r', _pos(T, 'general', x['rival']))}"
-                      f"<span class='ek-s'>{x['gf']}-{x['ga']}{pen}</span><span class='ek-d'>{x['date']:%d/%m}</span></li>")
+                      f"<span class='ek-s'>{sc(x['gf'], x['ga'])}{pen}</span><span class='ek-d'>{x['date']:%d/%m}</span></li>")
         ult = (f"<h5>Últimos partidos <small>· todas las competiciones</small></h5><ul class='es-l'>{''.join(li)}</ul>"
                if li else "")
         return (f"<div class='es-t'><h4><a class='eq-lk' href='#{tslug(team)}'>{crests.img(team, 24)}{e(team)}</a>"
