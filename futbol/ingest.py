@@ -443,6 +443,29 @@ def build_matches(refresh_current: bool = True, today: date | None = None) -> pd
 CONTEXT_MAX_AGE_H = 6
 
 
+def corrige_tarjetas(df: pd.DataFrame) -> pd.DataFrame:
+    """Tarjetas guardadas a cero que el acta de los jugadores desmiente (18/12/2026: 33 casillas en Primera y 35 en Segunda
+    desde 2015, dos partidos de 2026-27). Las fuentes de la tabla de partidos traen algún 0 que no es; como la tabla se
+    rehace en cada refresco, la corrección va aquí: si el equipo tiene 0 (o nada) y sus jugadores suman tarjetas, valen
+    las de los jugadores."""
+    ps = db.load_table("player_stats")
+    if ps is None or ps.empty:
+        return df
+    g = ps.groupby(["match_id", "side"])[["yellowCards", "redCards"]].sum()
+    for col, st, sd in (("hy", "yellowCards", "home"), ("ay", "yellowCards", "away"), ("hr", "redCards", "home"), ("ar", "redCards", "away")):
+        if col not in df:
+            continue
+        try:
+            v = g[st].xs(sd, level="side")
+        except KeyError:
+            continue
+        nuevo = df.match_id.map(v)
+        cur = pd.to_numeric(df[col], errors="coerce")
+        m = df.played.astype(bool) & (cur.isna() | (cur == 0)) & (nuevo > 0)
+        df.loc[m, col] = nuevo[m].astype(float)
+    return df
+
+
 def ingest(refresh: bool = True, with_context: bool = True, quick: bool = False) -> pd.DataFrame:
     """quick=True (prepartido): reutiliza el contexto pesado si tiene menos de 6 h."""
     import time as _t
@@ -465,6 +488,11 @@ def ingest(refresh: bool = True, with_context: bool = True, quick: bool = False)
             players.collect(config.FIRST_PLAYER_SEASON, verbose=False, matches=df)   # jugadores y estilo (solo baja lo nuevo)
             cur = df[df.season == df.season.max()]
             news.refresh(sorted(set(cur.home) | set(cur.away)))
+            try:   # canal de TV de la prensa (c4): dos medios de acuerdo
+                from . import tv
+                tv.actualiza(df)
+            except Exception as ex:
+                print(f"[aviso] canal de TV no disponible: {ex}")
         except Exception as ex:   # el contexto es un complemento: si falla, se sigue sin él
             print(f"[aviso] contexto no disponible: {ex}")
     from .bajas import referees_override
@@ -478,6 +506,10 @@ def ingest(refresh: bool = True, with_context: bool = True, quick: bool = False)
         df = players.enrich_matches(df)
     except Exception as ex:
         print(f"[aviso] estadística extra de ESPN no disponible: {ex}")
+    try:
+        df = corrige_tarjetas(df)
+    except Exception as ex:
+        print(f"[aviso] corrección de tarjetas no aplicada: {ex}")
     db.save_matches(df)
     try:   # foto de las cuotas actuales de los partidos pendientes
         up = df[~df.played & df.bet_h.notna()][["match_id", "bet_h", "bet_d", "bet_a", "bet_o25", "bet_u25",

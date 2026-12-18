@@ -1,0 +1,40 @@
+{
+ "art": {
+  "https://www.diariodesevilla.es/sevillafc/horario-ver-sevilla-fc-racing-santander-laliga-jornada-17_0_2008760615.html": {
+   "src": "Diario de Sevilla",
+   "fecha": "2026-12-17T11:31",
+   "titulo": "Horario y dónde ver el Sevilla FC-Racing de Santander de la jornada 17 de LaLiga",
+   "canales": [
+    "DAZN"
+   ],
+   "error": null
+  },
+  "https://www.marca.com/futbol/primera-division/2026/12/13/real-madrid-osasuna-horario-donde-ver-hoy-tv-partido-jornada-16-laliga-ea-sports.html": {
+   "src": "Marca",
+   "fecha": "2026-12-13T10:30",
+   "titulo": "Real Madrid - Osasuna: horario y dónde ver hoy en TV el partido de la jornada 16 de LaLiga EA Sports",
+   "canales": [
+    "DAZN"
+   ],
+   "frases": [
+    "El partido entre Real Madrid y Osasuna de la jornada 16 de LaLiga EA Sports se podrá ver por televisión en directo a través del canal DAZN."
+   ],
+   "error": null
+  },
+  "https://www.malagahoy.es/malaga_cf/horarios-tv-jornada-19-primera_0_2008752566.html": {
+   "src": "Málaga Hoy",
+   "fecha": "2026-12-16T11:11",
+   "titulo": "Horarios y TV de la jornada 19 de Primera División: Valencia-Málaga CF",
+   "canales": [
+    "DAZN"
+   ],
+   "frases": [
+    "Los de Paco López visitarán Mestalla en una cita que será ofrecida por DAZN.",
+    "Fecha y hora del Valencia-Málaga CF La cita de Mestalla será el 9 de enero, sábado, de 2027 a las 18:30 horas Cómo y dónde ver por TV el Valencia-Málaga CF El encuentro será emitido en directo por DAZN Retransmisión online Se podrá seguir el minuto a minuto de las acciones más destacadas del encuent",
+    "Y así es imposible\", recogieron las cámaras de Teledeporte."
+   ],
+   "error": null
+  }
+ },
+ "partidos": {}
+}

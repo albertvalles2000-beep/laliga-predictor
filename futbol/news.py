@@ -311,14 +311,24 @@ def articulo(url: str, max_chars: int = 7000) -> dict:
             d = json.loads(blob)
         except ValueError:
             continue
-        for o in (d if isinstance(d, list) else [d]):
-            if isinstance(o, dict) and isinstance(o.get("articleBody"), str) and len(o["articleBody"]) > len(texto):
-                texto = limpio(o["articleBody"])
+        pila = d if isinstance(d, list) else [d]
+        while pila:                      # también dentro de «@graph» (Diario de Sevilla y otros del grupo Joly)
+            o = pila.pop()
+            if isinstance(o, list):
+                pila += o
+            elif isinstance(o, dict):
+                if isinstance(o.get("articleBody"), str) and len(o["articleBody"]) > len(texto):
+                    texto = limpio(o["articleBody"])
+                pila += [v for v in o.values() if isinstance(v, (list, dict))]
     if len(texto) < 400:
-        cuerpo = (re.search(r"<article[^>]*>(.*?)</article>", x, re.S) or [None, x])[1]
-        cuerpo = re.sub(r"<(script|style|figure|aside|nav|footer|form)[^>]*>.*?</\1>", " ", cuerpo, flags=re.S)
-        ps = [limpio(p_) for p_ in re.findall(r"<p[^>]*>(.*?)</p>", cuerpo, re.S)]
-        texto = "\n".join(p_ for p_ in ps if len(p_) > 60)
+        for cuerpo in ((re.search(r"<article[^>]*>(.*?)</article>", x, re.S) or [None, x])[1], x):   # si el <article> se queda corto, la página
+            cuerpo = re.sub(r"<(script|style|figure|aside|nav|footer|form)[^>]*>.*?</\1>", " ", cuerpo, flags=re.S)
+            ps = [limpio(p_) for p_ in re.findall(r"<p[^>]*>(.*?)</p>", cuerpo, re.S)]
+            t_ = "\n".join(p_ for p_ in ps if len(p_) > 60)
+            if len(t_) > len(texto):
+                texto = t_
+            if len(texto) >= 400:
+                break
     if len(texto) < 200:
         return {"error": "no se pudo sacar el texto (página de directo, vídeo o muro de pago)", "url": url, "titulo": tit}
     return {"titulo": tit, "texto": texto[:max_chars], "url": url}

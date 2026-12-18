@@ -262,8 +262,8 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   con 6,5 o más, `mejor_html`) en «Cómo fue»; **ficha del árbitro** `#ar-<apellidos>` (`futbol/arbitro.py`: tarjetas,
   rojas, faltas, penaltis en Primera, victorias locales frente a la liga y sus partidos; el nombre se pulsa en la
   cabecera, la columna, las historias y el contexto); **«Tu hora»** junto a la de España en la cabecera de la ficha cuando
-  quien mira no está en la hora de Madrid (el **canal de TV** queda pendiente: ni ESPN ni la web de LaLiga lo dan sin una
-  clave privada); **«En juego hoy»** en el Resumen de la ficha (`futbol/en_juego.py`: rachas que igualan o baten su marca
+  quien mira no está en la hora de Madrid y debajo **«En TV»** con el canal (18/12, pedido suyo: sale de las guías «dónde ver» de la prensa, días antes si las
+  hay; solo si **dos medios** dan el mismo canal; cuenta quien tiene el partido, no los diales; `futbol/tv.py`, en cada refresco); **«En juego hoy»** en el Resumen de la ficha (`futbol/en_juego.py`: rachas que igualan o baten su marca
   en la base desde 2000, campos donde alguien no gana desde hace años y goleadores a un gol de 10, 15, 20…, solo en el
   próximo partido de cada equipo); **«Cómo puede acabar la liga»** en su página `#como-acaba` con la evolución jornada a
   jornada (`futbol/evolucion.py`, lo que se veía antes de cada jornada; las pasadas se guardan en `evolucion.json`);

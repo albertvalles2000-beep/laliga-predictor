@@ -936,6 +936,8 @@ a.lu-a:hover > g, a.lu-a:focus-visible > g { transform: scale(1.16); } a.lu-a:ho
 .fh-fin { font: 700 12px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--navy); background: #fff; padding: 2px 9px; }
 .fh-tz { display: block; margin-top: 3px; font: 600 11.5px var(--body) !important; color: #dfe7ee; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
 .fh-tz b { color: #fff; font-weight: 700; }
+.fh-tv { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; font: 600 11.5px var(--body) !important; color: #dfe7ee; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+.fh-tv svg { width: 13px; height: 13px; flex: none; } .fh-tv b { color: #f0b23e; font-weight: 700; letter-spacing: .02em; }
 .fh-cd { font: 700 12px var(--display) !important; letter-spacing: .12em; text-transform: uppercase; color: var(--ambar, #f0b23e); margin-top: 4px; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
 .fh-bot { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px 20px; align-items: end; }
 .fh-bot.solo { grid-template-columns: minmax(0, 1fr); } .fh-bot.solo .fh-cx { justify-self: center; min-width: min(100%, 360px); }
@@ -5327,6 +5329,15 @@ def ficha_header(r, dia: str, *, hora: str = "", ko=None, score=None, estado: st
         cd = f"<span class='fh-cd' data-ko='{iso}' hidden></span>" if iso else ""
         # «Dónde verlo y a qué hora» (c4, 18/12/2026): la hora de quien lo mira, si no está en la de España
         cd += f"<span class='fh-tz' data-ko='{iso}' hidden></span>" if iso else ""
+        try:   # el canal, de la prensa: solo si lo dan dos medios distintos (futbol/tv.py)
+            from . import tv as _tv
+            _cs = _tv.canales(r.match_id)
+        except Exception:
+            _cs = []
+        if _cs:
+            cd += ("<span class='fh-tv'><svg viewBox='0 0 20 20' aria-hidden='true'><rect x='2' y='4' width='16' height='11' rx='2' fill='none' "
+                   "stroke='currentColor' stroke-width='1.8'/><path d='M7 18h6' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'/></svg>"
+                   f"En TV <b>{e(' · '.join(_cs))}</b></span>")
         cen = (f"<div class='fh-c'><small>{e(dia)}</small><strong class='mvs'>{e(hora or 'VS')}</strong>{cd}"
                f"{'' if hora else '<small>Hora por confirmar</small>'}</div>")
     tiles = ""
