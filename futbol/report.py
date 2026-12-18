@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from . import b365, config, db, engine, evaluate, jugadores, nombres, recap
+from . import penaltis as _pn   # lanzadores de penaltis (W4, 18/12/2026)
 from . import en_juego as _ej   # «En juego hoy» (c8, 18/12/2026)
 from . import arbitro as _arb   # ficha del árbitro (c5, 18/12/2026)
 from . import fichas_extra as _fx   # bloques nuevos de las fichas (bocetos aprobados el 10/12/2026)
@@ -1009,7 +1010,8 @@ html body .fxs > .fx .ox.vs, .ox.vs { display: flex; justify-content: center; al
 .fl-fm .fm { display: inline-flex; } .fl-fm > span.r { display: flex; justify-content: flex-end; }
 .fut-ida p { margin: 0; }
 /* incidencias en el once (14/12/2026): tarjetas, cambio con el minuto y goles */
-.lu-ta { fill: #f5c400; stroke: rgba(0,0,0,.55); stroke-width: .8; } .lu-tr { fill: #d7261e; stroke: rgba(0,0,0,.55); stroke-width: .8; }
+.lu-ta { fill: #f5c400; stroke: rgba(0,0,0,.55); stroke-width: .8; }
+.lu-nt rect { stroke: rgba(255,255,255,.85); stroke-width: .8; } .lu-nt text { fill: #fff; font: 700 7.5px 'Libre Franklin', system-ui, sans-serif; } .lu-nt.hi rect { fill: #1b7f45; } .lu-nt.md rect { fill: #33415c; } .lu-nt.lo rect { fill: #b3261e; }   /* W7: la nota de cada jugador (18/12/2026) */ .lu-tr { fill: #d7261e; stroke: rgba(0,0,0,.55); stroke-width: .8; }
 .lu-sb circle { fill: #fff; stroke: rgba(0,0,0,.5); stroke-width: .8; } .lu-sb path { fill: none; stroke: #d7261e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .lu-mn { font: 700 10.5px var(--display); fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.6); stroke-width: 2.5px; }
 .pitch .lu-mn { font-size: 9.5px; }
@@ -1025,6 +1027,7 @@ html body .fxs > .fx .ox.vs, .ox.vs { display: flex; justify-content: center; al
 .lu-cb li em { font-style: normal; font-size: 10px; } .lu-cb .in em { color: #1e7a3c; } .lu-cb .out em { color: #d7261e; } .lu-cb .out { color: var(--muted); }
 .lu-cb i.lu-ta, .lu-cb i.lu-tr { flex: none; display: inline-block; width: 8px; height: 11px; border-radius: 1.5px; background: #f5c400; box-shadow: 0 0 0 .5px rgba(0,0,0,.4); }
 .lu-cb i.lu-tr { background: #d7261e; }
+.lu-cb i.lu-nb { flex: none; font: 700 10.5px var(--display); font-style: normal; color: #fff; padding: 1px 5px; border-radius: 8px; background: #33415c; } .lu-cb i.lu-nb.hi { background: #1b7f45; } .lu-cb i.lu-nb.lo { background: #b3261e; }
 .lu-cb i.lu-g { flex: none; display: inline-block; width: 11px; height: 11px; border-radius: 50% !important; background: radial-gradient(circle, #12263a 0 2.2px, #fff 2.6px) !important; box-shadow: inset 0 0 0 1.5px #12263a; }
 @media (max-width: 640px) { .lu-cb-c { grid-template-columns: 1fr; } .lu-cb { margin-inline: 4px; } }
 .lu-cap { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); text-align: center; }
@@ -1918,6 +1921,15 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 .box.gl li b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .box.gl li em { font: 700 15px var(--display); font-style: normal; color: var(--navy); }
 /* Estadísticas · Equipos: «por partido» debajo del nombre de la columna */
 th small.st-pp { display: block; margin-top: 1px; font: 500 9.5px/1.1 var(--display); letter-spacing: .02em; text-transform: none; opacity: .78; white-space: nowrap; }
+/* Jornada · apercibidos de toda la liga (18/12/2026) */
+.apc .apc-t { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 8px 12px; border-bottom: 1px solid #edf0f3; }
+.apc a.apc-e { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; justify-self: start; border-radius: 3px; transition: background-color .15s; }
+.apc a.apc-e:hover { background: #eef2f6; } .apc a.apc-e b { font: 700 14px var(--display); color: var(--navy); }
+.apc .apc-t > small { font-size: 12px; color: var(--muted); }
+.apc .apc-js { display: flex; flex-wrap: wrap; gap: 5px; }
+.apc .apc-j { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px 3px 6px; background: #fff7e3; font-size: 13px; }
+.apc .apc-j::before { content: ""; width: 8px; height: 11px; background: #f2c200; border-radius: 1px; flex: none; }
+.apc .apc-n { margin: 0; padding: 8px 12px 10px; font-size: 12.5px; color: var(--muted); text-align: justify; }
 /* Jornada · Pichichi y Asistencias: el líder en grande */
 .ld1 .ld-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px 14px; color: #fff; text-decoration: none;
   background: linear-gradient(135deg, #12263a, #1f3e5c); transition: filter .15s; }
@@ -3498,7 +3510,82 @@ def leaders_html(matches: pd.DataFrame) -> str:
         items.append(f"<div class='rc {'up' if up else 'dn'}'><h5>{lab}{sub}</h5>{filas}</div>")
     if items:
         out += f"<div class='box ldr rcs'><h4>Rachas<span>partidos seguidos</span></h4>{''.join(items)}</div>"
+    out += apercibidos_liga_html(matches) + estados_css(matches)
     return out
+
+
+def estados_css(matches: pd.DataFrame) -> str:
+    """W16 de la investigación de webs (aprobado el 18/12/2026): un icono junto al nombre de cada jugador en todas las
+    listas del panel (Pichichi, tablas de Estadísticas, comparador, fichas): cruz roja si está lesionado, tarjeta roja si está sancionado y
+    amarilla si está a una amarilla de la sanción. Va en CSS (una regla por jugador sobre su enlace #j/…), sin recorrer la
+    página. Las dudas no salen: solo apuntamos bajas confirmadas."""
+    from . import bajas as BJ, sanciones
+    try:
+        st = sanciones.status(matches)
+    except Exception:
+        return ""
+    hoy = pd.Timestamp.now().normalize()
+    pid = lambda n, t: (re.search(r"href='#j/([^']+)'", jl(n, t)) or [None, None])[1]
+    les, san, ape = set(), set(), set()
+    for b in BJ.load():
+        if not BJ.sigue(b, hoy):
+            continue
+        k = pid(b.get("jugador"), b.get("equipo"))
+        if k:
+            (san if re.search(r"sanci|roja|amarilla", str(b.get("motivo", "")).lower()) else les).add(k)
+    for t, d in st.items():
+        for w in d.get("sancionados", []):
+            k = pid(w["jugador"], t)
+            if k:
+                san.add(k)
+        for w in d.get("apercibidos", []):
+            k = pid(w["jugador"], t)
+            if k:
+                ape.add(k)
+    ape -= san | les
+    san -= les
+    sel = lambda S: ",".join(f"a:is(.pl,.pj)[href='#j/{k}']::after" for k in sorted(S))
+    css = ""
+    if les:
+        css += (sel(les) + "{content:'+';content:'+' / 'Lesionado';display:inline-grid;place-items:center;width:13px;height:13px;margin-left:5px;"
+                "border-radius:50%;background:#c0392b;color:#fff;font:700 11px/1 var(--display);vertical-align:1px;text-decoration:none}")
+    for S, c, alt in ((san, "#c0392b", "Sancionado"), (ape, "#f2c200", "A una amarilla de la sanción")):
+        if S:
+            css += (sel(S) + f"{{content:'';content:'' / '{alt}';display:inline-block;width:8px;height:11px;margin-left:5px;border-radius:1px;"
+                    f"background:{c};vertical-align:-1px}}")
+    if not css:
+        return ""
+    return ("<style>" + css + ":is(.bjc,.bjap,.apc,.fe-st-s) a:is(.pl,.pj)::after{display:none!important}</style>")
+
+
+def apercibidos_liga_html(matches: pd.DataFrame) -> str:
+    """W9 de la investigación de webs (aprobado el 18/12/2026, «Apercibidos de toda la liga»): equipo por equipo, los
+    habituales a una amarilla de la sanción y contra quién juegan el próximo partido. Sale del mismo recuento que «A una
+    amarilla» de cada ficha (contrastado con las actas)."""
+    from . import crests, sanciones
+    from .equipos import tslug
+    try:
+        st = sanciones.status(matches)
+    except Exception:
+        return ""
+    pend = matches[~matches.played.astype(bool)].sort_values("date")
+    filas = []
+    for t in sorted(st, key=lambda x: nombres.corto(x)):
+        L = [w for w in st[t].get("apercibidos", []) if w.get("titularidades", 0) >= 0.3]
+        if not L:
+            continue
+        q = pend[(pend.home == t) | (pend.away == t)]
+        riv = ""
+        if len(q):
+            z = q.iloc[0]
+            o = z.away if z.home == t else z.home
+            riv = f"<small>Próximo: {'en casa' if z.home == t else 'fuera'} contra {e(nombres.el(o))}</small>"
+        js = "".join(f"<span class='apc-j'>{jl(w['jugador'], t)}</span>" for w in L[:6])
+        filas.append(f"<div class='apc-t'><a class='apc-e' href='#{tslug(t)}'>{crests.img(t, 24)}<b>{e(nombres.corto(t))}</b></a>{riv}<div class='apc-js'>{js}</div></div>")
+    if not filas:
+        return ""
+    return (f"<div class='box ldr apc'><h4>A una amarilla<span>apercibidos</span></h4>{''.join(filas)}"
+            "<p class='apc-n'>Jugadores habituales a los que una amarilla más les cuesta un partido de sanción.</p></div>")
 
 
 CRON_NEEDED: set = set()
@@ -5691,6 +5778,31 @@ def played_xi(mid: str):
     return xi, names, fm
 
 
+_NOTAS_MID: dict = {}
+
+
+def _notas_full(mid: str) -> dict:
+    """`notas_partido` de un partido jugado por su id, guardado para no repetir el cálculo (el once, la columna, la línea y
+    las fichas de jugador lo piden)."""
+    if mid not in _NOTAS_MID:
+        try:
+            m = db.query("SELECT * FROM matches WHERE match_id=?", (mid,))
+            _NOTAS_MID[mid] = notas_partido(next(m.itertuples())) if len(m) else {}
+        except Exception:
+            _NOTAS_MID[mid] = {}
+    return _NOTAS_MID[mid]
+
+
+def _notas_mid(mid: str) -> dict:
+    """{jugador: nota} de un partido jugado."""
+    return {k: v["nota"] for k, v in _notas_full(mid).items()}
+
+
+def notas_pid(mid: str) -> dict:
+    """{id del jugador (texto): nota} de un partido jugado (W7: la nota media en la ficha del jugador)."""
+    return {str(v["pid"]): v["nota"] for v in _notas_full(mid).values() if v.get("pid") == v.get("pid")}
+
+
 def incidencias(mid: str) -> dict:
     """Cambios, tarjetas y goles de un partido jugado, del resumen de ESPN que ya guardamos (pedido por el usuario el
     14/12/2026: en el once, quién vio tarjeta y quién fue cambiado, y debajo los cambios). Por nombre del jugador.
@@ -5698,6 +5810,7 @@ def incidencias(mid: str) -> dict:
      "sale": {nombre: minuto}}; vacío si no hay resumen."""
     import json as _json
     out = {"sub": [], "tj": {}, "gol": {}, "sale": {}, "ev": []}   # ev: todo en orden, con el lado (la línea del partido)
+    out["nota"] = _notas_mid(mid)      # W7 (aprobado el 18/12/2026): la nota de cada jugador, en el once jugado
     try:
         ev = db.query("SELECT event_id FROM espn_events WHERE match_id=?", (mid,))
         if ev.empty:
@@ -5771,6 +5884,12 @@ def lu_marcas(name: str, x: float, y: float, inc: dict | None, k: float = 1.0) -
         cx, cy = x - 13 * k - i * 11 * k, y + 9 * k
         g.append(f"<g class='lu-gl{' pp' if tipo == 'pp' else ''}'><circle cx='{cx:.1f}' cy='{cy:.1f}' r='{5.6 * k:.1f}'/>"
                  f"<path d='M{cx:.1f},{cy - 2.6 * k:.1f} l{2.5 * k:.1f},{1.8 * k:.1f} l{-1 * k:.1f},{2.9 * k:.1f} h{-3 * k:.1f} l{-1 * k:.1f},{-2.9 * k:.1f} z'/></g>")
+    nt = (inc.get("nota") or {}).get(name)
+    if nt is not None:      # W7: la nota, en una pastilla abajo a la derecha (verde de 7 arriba, roja por debajo de 6)
+        cx, cy = x + 15 * k, y + 8 * k
+        cl = "hi" if nt >= 7 else ("lo" if nt < 6 else "md")
+        g.append(f"<g class='lu-nt {cl}'><rect x='{cx - 8.5 * k:.1f}' y='{cy - 5 * k:.1f}' width='{17 * k:.1f}' height='{10 * k:.1f}' rx='{5 * k:.1f}'/>"
+                 f"<text x='{cx:.1f}' y='{cy + 2.7 * k:.1f}' text-anchor='middle' style='font-size:{7.5 * k:.1f}px'>{f'{nt:.1f}'.replace('.', ',')}</text></g>")
     return "".join(g)
 
 
@@ -5786,6 +5905,9 @@ def lu_titulo(name: str, inc: dict | None) -> str:
     if inc["sale"].get(name):
         entra = next((s[2] for s in inc["sub"] if s[3] == name), "")
         x.append(f"cambiado en el {inc['sale'][name]}" + (f" por {entra}" if entra else ""))
+    nt = (inc.get("nota") or {}).get(name)
+    if nt is not None:
+        x.insert(0, f"nota {f'{nt:.1f}'.replace('.', ',')}")
     return (" · " + ", ".join(x)) if x else ""
 
 
@@ -5798,13 +5920,16 @@ def lu_cambios(home: str, away: str, inc: dict | None) -> str:
         return "".join(f"<i class='lu-t{'r' if t == 'R' else 'a'}' title='{'Amarilla' if t == 'A' else 'Roja'} ({e(mn)})'></i>" for t, mn in inc["tj"].get(n) or [])
     def gol(n):
         return "".join("<i class='lu-g' title='Gol'></i>" for _ in inc["gol"].get(n) or [])
+    def nota(n):      # W7: la nota del que entró
+        v = (inc.get("nota") or {}).get(n)
+        return ("" if v is None else f"<i class='lu-nb {'hi' if v >= 7 else ('lo' if v < 6 else 'md')}' title='Nota'>{f'{v:.1f}'.replace('.', ',')}</i>")
     col = []
     for sd, eq in (("home", home), ("away", away)):
         fs = sorted((s for s in inc["sub"] if s[1] == sd), key=lambda s: _min_n(s[0]))
         if not fs:
             col.append("<div></div>")
             continue
-        filas = "".join(f"<li><b>{e(mn.replace(chr(39), ''))}'</b><span class='in'><em aria-label='Entra'>▲</em>{jl(en)}{gol(en)}{tarj(en)}</span>"
+        filas = "".join(f"<li><b>{e(mn.replace(chr(39), ''))}'</b><span class='in'><em aria-label='Entra'>▲</em>{jl(en)}{gol(en)}{tarj(en)}{nota(en)}</span>"
                         f"<span class='out'><em aria-label='Sale'>▼</em>{jl(sa)}</span></li>" for mn, _, en, sa in fs)
         col.append(f"<div><h4>{crests.img(eq, 16)}{e(nombres.corto(eq))}</h4><ul>{filas}</ul></div>")
     return f"<div class='lu-cb'><h4 class='lu-cb-t'>Los cambios</h4><div class='lu-cb-c'>{''.join(col)}</div></div>"
@@ -6834,6 +6959,7 @@ def match_views(res) -> tuple[str, str]:
     <div class="fr-grid"><div class="fr-l">{_lu}<div class="panel claves"><h3>Claves en números</h3>{prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None), bar=False)}{_quini}{bj_html}</div></div><div class="fr-r">{plan_html(doc, an, r.home, r.away)}{press_html(r.home, r.away, 3)}{form_html(MATCHES_REF.get("m"), r, solo_h2h=True) if MATCHES_REF.get("m") is not None else ''}</div></div>
     {estado_html(r.home, r.away, r.date)}
     {_ej.html_(r, MATCHES_REF["m"], jl) if MATCHES_REF.get("m") is not None else ""}
+    {_pn.partido_html(r, r.season, jl)}
     <div class="panel pp-panel"><div class="pp"><span class="pp-state{' ok' if confirmed else ''}"><span>{e(pp_state)}{pp_auto}</span></span></div></div>
   </div>
   <div class="ftab" data-ft="analisis" hidden>
@@ -7306,10 +7432,11 @@ def _previa_secciones(md: str) -> dict:
 _PS_CACHE: dict = {}
 
 
-def mejor_partido(r) -> dict | None:
-    """El mejor del partido (c9, aprobado el 18/12/2026): el jugador que más aportó según una nota sencilla y abierta
-    (6 de partida; goles, asistencias, tiros a puerta, pases clave —solo con narración, en Primera—, paradas y portería a
-    cero suman; los goles encajados y las tarjetas restan; un poco más si su equipo gana). Entre 4 y 10."""
+def notas_partido(r) -> dict:
+    """La nota de cada jugador que jugó (c9 y W7, aprobados el 18/12/2026): {jugador: {"team", "nota", "cifras", "cl"}}.
+    Una nota sencilla y abierta: 6 de partida; goles, asistencias, tiros a puerta, pases clave —solo con narración, en
+    Primera—, paradas y portería a cero suman; los goles encajados y las tarjetas restan; un poco más si su equipo gana.
+    Entre 4 y 10; con menos de 30 minutos y sin gol ni asistencia, 6,4 como mucho."""
     if "ps" not in _PS_CACHE:
         try:
             _PS_CACHE["ps"] = db.load_table("player_stats")
@@ -7321,12 +7448,10 @@ def mejor_partido(r) -> dict | None:
             _PS_CACHE["ps"], _PS_CACHE["kp"], _PS_CACHE["kpm"] = pd.DataFrame(), {}, set()
     ps = _PS_CACHE["ps"]
     if ps.empty or r.fthg != r.fthg:
-        return None
+        return {}
     x = ps[(ps.match_id == r.match_id) & (ps.minutes.fillna(0) > 0)]
-    if x.empty:
-        return None
     gh, ga = int(r.fthg), int(r.ftag)
-    best = None
+    out = {}
     for p in x.itertuples():
         f = lambda v: 0 if v != v or v is None else float(v)
         g, a, sot, sv = f(p.totalGoals), f(p.goalAssists), f(p.shotsOnTarget), f(p.saves)
@@ -7346,17 +7471,25 @@ def mejor_partido(r) -> dict | None:
         if f(p.minutes) < 30 and not (g or a):
             nota = min(nota, 6.4)
         nota = max(4.0, min(10.0, nota))
-        cl = (nota, g, a, sot, f(p.minutes))
-        if best is None or cl > best[0]:
-            cifras = []
-            if g: cifras.append(f"{int(g)} {'gol' if g == 1 else 'goles'}")
-            if a: cifras.append(f"{int(a)} {'asistencia' if a == 1 else 'asistencias'}")
-            if gk and sv: cifras.append(f"{int(sv)} {'parada' if sv == 1 else 'paradas'}")
-            if gk and cero: cifras.append("portería a cero")
-            if f(p.totalShots) and not gk: cifras.append(f"{int(f(p.totalShots))} {'tiro' if f(p.totalShots) == 1 else 'tiros'}")
-            if kp: cifras.append(f"{int(kp)} {'pase clave' if kp == 1 else 'pases clave'}")
-            best = (cl, {"player": p.player, "team": p.team, "nota": round(nota, 1), "cifras": cifras[:4]})
-    return best[1] if best else None
+        cifras = []
+        if g: cifras.append(f"{int(g)} {'gol' if g == 1 else 'goles'}")
+        if a: cifras.append(f"{int(a)} {'asistencia' if a == 1 else 'asistencias'}")
+        if gk and sv: cifras.append(f"{int(sv)} {'parada' if sv == 1 else 'paradas'}")
+        if gk and cero: cifras.append("portería a cero")
+        if f(p.totalShots) and not gk: cifras.append(f"{int(f(p.totalShots))} {'tiro' if f(p.totalShots) == 1 else 'tiros'}")
+        if kp: cifras.append(f"{int(kp)} {'pase clave' if kp == 1 else 'pases clave'}")
+        out[p.player] = {"team": p.team, "nota": round(nota, 1), "cifras": cifras[:4], "cl": (nota, g, a, sot, f(p.minutes)),
+                         "pid": p.player_id}
+    return out
+
+
+def mejor_partido(r) -> dict | None:
+    """El mejor del partido (c9, aprobado el 18/12/2026): el de mejor nota (`notas_partido`)."""
+    N_ = notas_partido(r)
+    if not N_:
+        return None
+    k = max(N_, key=lambda n: N_[n]["cl"])
+    return {"player": k, "team": N_[k]["team"], "nota": N_[k]["nota"], "cifras": N_[k]["cifras"]}
 
 
 def mejor_html(r) -> str:
@@ -8727,7 +8860,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Chakra+Petch:wght@700&display=swap">
 {_flag_font}
-<style>{CSS}{_arb.CSS}{_ej.CSS}{_evo_css()}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_mt_css}{_fx.CSS}{_fx.COL_CSS}{_fx.DEST_CSS}
+<style>{CSS}{_arb.CSS}{_ej.CSS}{_pn.CSS}{_evo_css()}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_mt_css}{_fx.CSS}{_fx.COL_CSS}{_fx.DEST_CSS}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }}</style>
 {appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + '<!--INT--><a href="#v-interno" data-view="interno" class="tab-int">Interno</a><!--/INT-->', buscar=True)}

@@ -260,7 +260,8 @@ def _como_ligaf(M: pd.DataFrame, ps: pd.DataFrame, goles: pd.DataFrame, sids: di
     cambios = [(crests, "img", _img), (crests, "color", _color), (crests, "kit", lambda t: (_color(t), "#ffffff", "liso")),
                (nombres, "corto", _corto), (nombres, "oficial", _oficial), (nombres, "el", _el), (nombres, "del_", _del),
                (nombres, "al", _al), (config, "ZONAS_TABLA", (3, 0, 2)), (config, "SEGUNDA", False), (db, "query", query),
-               (db, "load_table", load_table), (TX, "_sids", lambda: dict(sids)), (R, "jl", _jl), (TX, "_goles", _goles_tx(TX._goles))]
+               (db, "load_table", load_table), (TX, "_sids", lambda: dict(sids)), (R, "jl", _jl), (TX, "_goles", _goles_tx(TX._goles)),
+               (TX, "trofeos_html", lambda *a, **k: "")]   # el Zamora y el Zarra son de las ligas de hombres
     viejo = [(m, k, getattr(m, k)) for m, k, _ in cambios]
     _ORIG["img"] = crests.img
     ref = R.MATCHES_REF.get("m")

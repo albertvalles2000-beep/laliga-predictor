@@ -394,6 +394,13 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
                           f"<p class='note'>Por minutos jugados en Liga esta temporada.</p>")); n += 1
     for tit, body in FX.equipo_tras_plantilla(team, ps):
         out.append(R._cap(n, tit, body)); n += 1
+    try:      # los lanzadores de penaltis (W4, aprobado el 18/12/2026)
+        from . import penaltis as _pn
+        pn_ = _pn.equipo_html(team, season, R.jl)
+        if pn_:
+            out.append(R._cap(n, *pn_)); n += 1
+    except Exception as ex:
+        print(f"[aviso] penaltis de {team}: {ex}")
     # 4 · en casa y fuera
     def split(side):
         x = pl[(pl.home == team)] if side == "home" else pl[(pl.away == team)]
@@ -858,6 +865,11 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
 .jp-k1 { display: grid; gap: 2px; padding: 14px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; background: var(--surface); }
 .jp-k1 b { font: 400 clamp(28px, 3.4vw, 42px)/1 "Anton", var(--display); color: var(--fg); } .jp-k1 span { font: 700 11.5px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .jp-k1 small { font-size: 11.5px; color: var(--muted); }
+.jp-nt { display: inline-flex; align-items: center; gap: 8px; margin: 10px 0 0; padding: 5px 12px 5px 5px; border-radius: 999px; background: rgba(255,255,255,.12); }
+.jp-nt b { display: grid; place-items: center; min-width: 44px; height: 34px; padding: 0 6px; border-radius: 17px; font: 400 21px/1 "Anton", var(--display); color: #fff; background: #33415c; }
+.jp-nt.hi b { background: #1b7f45; } .jp-nt.lo b { background: #b3261e; }
+.jp-nt span { color: #f1e6d0; font: 700 11px/1.15 var(--display); letter-spacing: .06em; text-transform: uppercase; } .jp-nt small { font-weight: 400; letter-spacing: 0; text-transform: none; opacity: .8; }
+.jp-mn { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 8px; font: 700 12px var(--display); font-style: normal; color: #fff; background: #33415c; } .jp-mn.hi { background: #1b7f45; } .jp-mn.lo { background: #b3261e; }   /* W7 */
 .jp-ms-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; }
 .jp-m { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--draw); border-radius: 10px; background: var(--surface-2); color: var(--fg); text-decoration: none;
   transition: transform .16s ease, border-color .16s ease; } .jp-m:hover { transform: translateY(-3px); border-color: var(--accent); }

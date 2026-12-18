@@ -637,6 +637,14 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
         D[c] = pd.to_numeric(D[c], errors="coerce").fillna(0)
     fichas = fichas or set()
     from .report import slug as _slug
+    from . import report as _R0      # W7 (aprobado el 18/12/2026): la nota de cada partido de esta temporada en esta liga
+    NT: dict = {}
+    for mid_ in actuales.match_id.unique():
+        try:
+            for pid_, v_ in _R0.notas_pid(mid_).items():
+                NT[(mid_, pid_)] = v_
+        except Exception:
+            pass
     from .biografias import cargar as _bios, coherencia as _coh
     bios = _bios()
     from . import crests as _cr
@@ -671,6 +679,7 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
                         "res": (f"{int(gf)}-{int(gc)}" if gf == gf else ""), **({"fi": fi} if fi else {"m": r.match_id}),
                         "min": int(r.minutes), "tit": int(r.starter == 1), "gol": int(r.totalGoals), "asi": int(r.goalAssists),
                         "am": int(r.yellowCards), "ro": int(r.redCards),
+                        **({"nt": NT[(r.match_id, str(pid))]} if (r.match_id, str(pid)) in NT else {}),
                         **({"sv": None if r.match_id in sin_sv else int(r.sv_), "gc": int(r.gc_)} if es_portero else {})})
         # su equipo es el del último partido en la liga del panel: en Segunda, un chico del Sanse que debuta con la Real Sociedad
         # sigue siendo del Sanse (Daniel Díaz), y en Primera, de la Real Sociedad
@@ -681,6 +690,9 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
                     "ek": _N.corto(ultimo.team), "c": _cid(ultimo.team), "l": ultimo.liga, "s": sl(ultimo.team),
                     "k": _cr.color(ultimo.team), "tm": int(pj_eq.get(ultimo.team, 0)),
                     "p": puesto(g[g.starter == 1].pos), "tr": tray, "ul": ult}
+        nts = [NT[(m_, str(pid))] for m_ in g[(g.liga == liga_actual) & (g.season == season)].match_id if (m_, str(pid)) in NT]
+        if len(nts) >= 3:      # la nota media de la temporada, con tres partidos o más
+            out[pid]["nm"], out[pid]["nn"] = round(sum(nts) / len(nts), 2), len(nts)
         b = bios.get(pid)
         # la fecha de nacimiento tiene que cuadrar con lo que ha jugado (biografias.coherencia): si no, ni ESPN ni Wikidata valen
         coh = _coh(b, tuple(int(v) for v in base.loc[pid])) if b and pid in base.index else "ok"
@@ -890,7 +902,7 @@ VISOR_JS = r"""
       <span class="jp-mr">${cr(u.c, 30)}<b>${esc(u.r)}</b></span><span class="jp-ms">${esc(u.res)}</span>
       <span class="jp-bar" title="${u.min} minutos"><i style="width:${Math.min(100, 100 * u.min / 90).toFixed(0)}%"></i></span>
       <span class="jp-mm">${u.min}' ${u.tit ? "de titular" : "saliendo del banquillo"}</span>
-      <span class="jp-mi">${GK && u.sv != null ? `<em>${pn(u.sv, "parada", "paradas")}${u.gc === 0 && u.min >= 85 ? " · a cero" : ""}</em>` : ""}${u.gol ? "⚽".repeat(Math.min(u.gol, 4)) : ""}${u.asi ? ` <em>${u.asi} asist.</em>` : ""}${u.am ? " 🟨" : ""}${u.ro ? " 🟥" : ""}</span></a>`; }).join("");
+      <span class="jp-mi">${u.nt != null ? `<i class="jp-mn ${u.nt >= 7 ? "hi" : u.nt < 6 ? "lo" : "md"}" title="Su nota">${u.nt.toFixed(1).replace(".", ",")}</i>` : ""}${GK && u.sv != null ? `<em>${pn(u.sv, "parada", "paradas")}${u.gc === 0 && u.min >= 85 ? " · a cero" : ""}</em>` : ""}${u.gol ? "⚽".repeat(Math.min(u.gol, 4)) : ""}${u.asi ? ` <em>${u.asi} asist.</em>` : ""}${u.am ? " 🟨" : ""}${u.ro ? " 🟥" : ""}</span></a>`; }).join("");
     // «De dónde viene», formato «Recorrido» (boceto B, 10/12/2026): del club de ahora hacia atrás, con los años en grande, partidos y
     // goles con barra; las cesiones, metidas hacia dentro. Sin escudo, una placa con las siglas del club.
     const mxPj = Math.max(1, ...RC.map(x => x.pj || 0));
@@ -914,7 +926,7 @@ VISOR_JS = r"""
       <header class="jp-h" style="--c:${esc(J.k || "#f0b23e")}">
         ${J.s ? `<a class="jp-ph" href="#${J.s}" title="Ver ${esc(J.eh || J.e)}" aria-label="Ver ${esc(J.eh || J.e)}">` : `<div class="jp-ph">`}${J.f ? `<img src="${J.f}" width="150" height="150" alt="" title="Foto: ${esc(J.fc || "Wikimedia Commons")}">` : cr(J.c, 110)}${J.s ? "</a>" : "</div>"}
         <div class="jp-id"><p class="jp-eq">${tl(J.eo || J.e, J.s, J.c, 22)}<span>${esc(J.l)}</span></p><h2 class="jp-n">${esc(J.n)}</h2>
-          <p class="jp-ch">${chips.map(c => `<span>${esc(c)}</span>`).join("")}</p></div>${anillo}</header>
+          <p class="jp-ch">${chips.map(c => `<span>${esc(c)}</span>`).join("")}</p>${J.nm != null ? `<p class="jp-nt ${J.nm >= 7 ? "hi" : J.nm < 6 ? "lo" : "md"}" title="La media de sus notas en esta Liga"><b>${J.nm.toFixed(1).replace(".", ",")}</b><span>Nota media<br><small>en ${J.nn} partidos</small></span></p>` : ""}</div>${anillo}</header>
       <div class="jp-kp">${kpi(s.pj === 1 ? "Partido" : "Partidos", s.pj, s.ti + " de titular")}${kpi(s.min === 1 ? "Minuto" : "Minutos", mil(s.min), "")}${GK
         ? kpi(s.sv === 1 && !s.nosv ? "Parada" : "Paradas", sv(s), s.nosv ? "" : p90(s.sv, s.min)) + kpi(s.gc === 1 ? "Gol encajado" : "Goles encajados", s.gc, p90(s.gc, s.min)) + kpi("Tiros parados", !s.nosv && (s.sv + s.gc) ? Math.round(100 * s.sv / (s.sv + s.gc)) + "&#8239;%" : "–", !s.nosv && (s.sv + s.gc) ? `de ${s.sv + s.gc} a puerta` : "") + kpi(s.cs === 1 ? "Portería a cero" : "Porterías a cero", s.cs, "")
         : kpi(s.gol === 1 ? "Gol" : "Goles", s.gol, p90(s.gol, s.min)) + kpi(s.asi === 1 ? "Asistencia" : "Asistencias", s.asi, p90(s.asi, s.min)) + kpi(s.tir === 1 ? "Tiro" : "Tiros", s.tir, p90(s.tir, s.min)) + kpi(s.am + (s.ro || 0) === 1 ? "Tarjeta" : "Tarjetas", s.am + (s.ro ? " · " + s.ro + " R" : ""), "")}</div>

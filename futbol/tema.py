@@ -842,20 +842,120 @@ JS_RACHA = """<script>(() => {
 })();</script>"""
 
 
+# Desplegables (18/12/2026, aprobado: «desplegable si que me mola»): los <select> del navegador pasan a la pizarra. Cerrados,
+# un botón azul marino con la letra estrecha, raya ámbar abajo y flecha ámbar; al pulsar, en vez de la lista del navegador,
+# una rejilla con los escudos si son equipos o una lista si no (jornadas, temporadas, jugadores). En el móvil sale desde abajo.
+# El <select> se queda (manda su valor y su evento «change»), así que nada de lo que ya funcionaba cambia.
+CSS_DD = """
+body select:not([multiple]) { -webkit-appearance: none !important; appearance: none !important; border: 0 !important; border-radius: 0 !important;
+  background: #12263a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f0b23e' stroke-width='2.2'/%3E%3C/svg%3E") no-repeat right 12px center / 12px 8px !important;
+  color: #fff !important; box-shadow: inset 0 -3px 0 #f0b23e !important; font: 400 15px/1.15 'Anton', var(--display, sans-serif) !important; text-transform: uppercase;
+  letter-spacing: .02em; padding: 10px 34px 10px 12px !important; min-height: 44px; cursor: pointer; max-width: 100%; transition: background-color .15s; }
+body select:not([multiple]):hover { background-color: #1d3d5c !important; }
+body select:not([multiple]):focus-visible { outline: 2px solid #f0b23e; outline-offset: 2px; }
+body select option { font: 500 14px var(--display, sans-serif); text-transform: none; color: #14212e; background: #fff; }
+.dd-pn { position: absolute; z-index: 1200; background: #fff; color: #14212e; box-shadow: 0 18px 40px rgba(12,27,49,.32); padding: 12px; animation: dd-baja .2s ease-out backwards; }
+@keyframes dd-baja { from { opacity: 0; transform: translateY(-6px); } }
+.dd-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.dd-h span { font: 700 11px var(--display, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: #5a6673; }
+.dd-h button { border: 0; background: #eef2f7; width: 36px; height: 36px; cursor: pointer; font: 400 22px/1 sans-serif; color: #12263a; }
+.dd-b { max-height: min(60vh, 460px); overflow-y: auto; overscroll-behavior: contain; }
+.dd-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 6px; }
+.dd-g button { border: 0; background: #f3f6fa; padding: 8px 4px; min-height: 74px; cursor: pointer; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 5px; font: 600 12px/1.15 var(--display, sans-serif); color: #14212e; text-align: center; transition: transform .15s, box-shadow .15s; }
+.dd-g button.w { grid-column: 1 / -1; min-height: 44px; flex-direction: row; font-weight: 700; }
+.dd-l { display: grid; gap: 3px; }
+.dd-l button { border: 0; background: #f3f6fa; min-height: 44px; padding: 8px 12px; cursor: pointer; text-align: left; font: 600 14px var(--display, sans-serif);
+  color: #14212e; transition: background-color .15s, box-shadow .15s; }
+.dd-pn button:not(:disabled):hover { background: #e6edf5; box-shadow: 0 4px 12px rgba(19,41,75,.15); }
+.dd-g button:not(:disabled):hover { transform: scale(1.05); }
+.dd-pn button.on { background: #fdf0d5 !important; box-shadow: inset 0 0 0 2px #f0b23e !important; }
+.dd-pn button:disabled { opacity: .3; cursor: default; }
+.dd-pn button:focus-visible { outline: 2px solid #f0b23e; outline-offset: 1px; }
+@media (max-width: 560px) {
+  .dd-pn { position: fixed; left: 0 !important; right: 0; top: auto !important; bottom: 0; width: auto !important; padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+    animation-name: dd-sube; box-shadow: 0 -12px 40px rgba(12,27,49,.4); }
+  @keyframes dd-sube { from { transform: translateY(40px); opacity: 0; } }
+  .dd-g { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .dd-pn { animation: none; } }
+"""
+
+JS_DD = """<script>(() => {
+  // desplegables de la pizarra (18/12/2026): el <select> sigue mandando; esto solo cambia cómo se elige
+  let pn = null, sel = null, CR = null;
+  const slug = s => "t-" + String(s || "").normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "").toLowerCase();
+  const escudos = () => { if (!CR) { CR = {}; document.querySelectorAll("i.crx[data-t], svg.cr[data-t]").forEach(x => { if (!CR[x.dataset.t]) CR[x.dataset.t] = x; }); } return CR; };
+  const escudo = o => { const c = escudos(); const v = o.value; return c[/^t-/.test(v) ? v : slug(v)] || c[slug(o.textContent)] || null; };
+  const cierra = (foco) => { if (pn) { pn.remove(); pn = null; if (foco && sel) sel.focus({preventScroll: true}); sel = null; } };
+  function abre(s) {
+    if (pn && sel === s) { cierra(true); return; }
+    cierra(); sel = s;
+    const ops = [...s.options].filter(o => !o.hidden);
+    const llenas = ops.filter(o => o.value !== "");
+    const conEsc = llenas.filter(o => escudo(o)).length;
+    const rejilla = llenas.length > 1 && conEsc >= llenas.length * .6;
+    pn = document.createElement("div"); pn.className = "dd-pn"; pn.setAttribute("role", "dialog");
+    const tit = s.getAttribute("aria-label") || "Elige";
+    pn.setAttribute("aria-label", tit);
+    const h = document.createElement("div"); h.className = "dd-h";
+    h.innerHTML = "<span></span><button type='button' aria-label='Cerrar'>×</button>"; h.firstChild.textContent = tit;
+    const b = document.createElement("div"); b.className = "dd-b " + (rejilla ? "dd-g" : "dd-l");
+    ops.forEach(o => {
+      const x = document.createElement("button"); x.type = "button"; x.dataset.i = o.index;
+      if (o.disabled) x.disabled = true;
+      if (o.index === s.selectedIndex) x.classList.add("on");
+      const e = rejilla && o.value !== "" ? escudo(o) : null;
+      if (e) { const k = e.cloneNode(true); k.style.setProperty("--s", "30px"); if (k.tagName.toLowerCase() === "svg") { k.setAttribute("width", 30); k.setAttribute("height", 30); } x.appendChild(k); }
+      if (rejilla && o.value === "") x.classList.add("w");
+      x.appendChild(document.createTextNode(o.textContent.trim()));
+      b.appendChild(x);
+    });
+    pn.append(h, b); document.body.appendChild(pn);
+    const r = s.getBoundingClientRect(), W = Math.min(Math.max(r.width, rejilla ? 340 : 240), innerWidth - 16);
+    pn.style.width = W + "px";
+    pn.style.left = Math.max(8, Math.min(r.left, innerWidth - W - 8)) + scrollX + "px";
+    pn.style.top = r.bottom + 8 + scrollY + "px";
+    const on = b.querySelector(".on") || b.querySelector("button:not(:disabled)");
+    if (on) { on.scrollIntoView({block: "nearest"}); on.focus({preventScroll: true}); }
+  }
+  const quiere = e => { const s = e.target.closest && e.target.closest("select:not([multiple])"); return s && !s.disabled ? s : null; };
+  const toca = e => { const s = quiere(e); if (s) { e.preventDefault(); abre(s); } };
+  document.addEventListener("mousedown", e => { if (e.button === 0) toca(e); }, true);
+  document.addEventListener("touchstart", toca, {capture: true, passive: false});
+  document.addEventListener("keydown", e => {
+    if (pn && e.key === "Escape") { cierra(true); return; }
+    const s = quiere(e);
+    if (s && (e.key === "Enter" || e.key === " " || (e.altKey && e.key === "ArrowDown"))) { e.preventDefault(); abre(s); }
+  }, true);
+  document.addEventListener("click", e => {
+    if (!pn) return;
+    if (e.target.closest(".dd-h button")) { cierra(true); return; }
+    const x = e.target.closest(".dd-pn button[data-i]");
+    if (x && !x.disabled) {
+      const s = sel; s.selectedIndex = +x.dataset.i; cierra(true);
+      s.dispatchEvent(new Event("input", {bubbles: true})); s.dispatchEvent(new Event("change", {bubbles: true})); return;
+    }
+    if (!e.target.closest(".dd-pn") && !quiere(e)) cierra();
+  });
+  addEventListener("resize", () => cierra());
+})();</script>"""
+
+
 def aplicar(html: str, oficial: bool = False) -> str:
     """`oficial`: la página conserva sus propios colores (la Quiniela, rojo sobre blanco); solo recibe la barra, la letra
     de los titulares, la redacción justificada y la entrada de los bloques."""
     if os.environ.get("TEMA_CRUDO"):      # para probar el tema sobre la página sin tratar
         return html
     # sin idioma declarado el navegador no parte palabras y el justificado deja huecos enormes en columnas estrechas (14/12/2026)
-    extra = "<script>document.documentElement.lang='es'</script>" + FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_PIZARRA}{CSS}{CSS_MOV}{CSS_NAV}{CSS_RACHA}</style>"
+    extra = "<script>document.documentElement.lang='es'</script>" + FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_PIZARRA}{CSS}{CSS_MOV}{CSS_NAV}{CSS_RACHA}{'' if oficial else CSS_DD}</style>"
     if "</head>" in html:
         html = html.replace("</head>", extra + "</head>", 1)
     elif "</style>" in html:      # las páginas no llevan <head>: justo detrás de la hoja de estilos principal
         html = html.replace("</style>", "</style>" + extra, 1)
     else:
         html = extra + html
-    js = JS + JS_BARRA + JS_MOV + JS_NAV + JS_RACHA
+    js = JS + JS_BARRA + JS_MOV + JS_NAV + JS_RACHA + ('' if oficial else JS_DD)
     return html.replace("</body>", js + "</body>", 1) if "</body>" in html else html + js
 
 

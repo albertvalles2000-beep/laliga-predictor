@@ -103,6 +103,9 @@ def _fondo_oscuro(c: str, alt: str) -> str:
         return alt
 
 
+_TV: dict = {}
+
+
 def build() -> str:
     from .report import CSS, _day_label, league_switch, stadium_svg, slug, RELDATE_JS, appbar_html, site_footer, es_decimals
     from .report_quiniela import _q_jornadas, jornada_actual
@@ -469,6 +472,37 @@ def build() -> str:
                 out_ += f"<div class='lgb' data-lg='{lg}' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{caja}</div>"
         return out_
     up_html, done_html = por_liga(up_lg, card_up, "strip"), por_liga(done_lg, card_done, "rgrid")
+
+    # ---------- «Fútbol en la tele» (W5, aprobado el 18/12/2026): la semana de las tres ligas con hora y canal ----------
+    def _canales_tv(lg, mid):
+        """El canal de la prensa, solo si dos medios coinciden (futbol/tv.py); la Liga F aún no tiene fuente."""
+        if lg == "f" or not mid:
+            return []
+        ruta = config.ROOT / "data" / ("segunda/" if lg == "2" else "") / "tv.json"
+        if ruta not in _TV:
+            _TV[ruta] = (_load(ruta) or {}).get("partidos", {})
+        return list((_TV[ruta].get(mid) or {}).get("canales") or [])
+    tele_html = ""
+    semana = [x for x in up if x["ko"] <= now + pd.Timedelta(days=7)]
+    if semana:
+        dias = {}
+        for x in semana:
+            dias.setdefault(x["ko"].strftime("%Y-%m-%d"), []).append(x)
+        bloques = []
+        for i, (d_, xs) in enumerate(sorted(dias.items())):
+            filas = []
+            for x in sorted(xs, key=lambda z: (z["ko"], z["lg"])):
+                k = x["ko"]
+                hora = f"<time datetime='{k.isoformat()}' class='tvh'>{k:%H:%M}</time>" if (k.hour or k.minute) else "<span class='tvh tvp'>Por confirmar</span>"
+                cs = _canales_tv(x["lg"], x.get("mid"))
+                can = ("".join(f"<b class='tvc'>{e(c)}</b>" for c in cs) if cs else "<span class='tvc tvp'>Canal por confirmar</span>")
+                filas.append(f"<a class='tvr' href='{e(x['href'])}' target='_top'>{hora}{tag(x['lg'])}"
+                             f"<span class='tvm'>{img(x['home'], 24, x['lg'])}<span>{e(_nc(x['home'], x['lg']))}</span><em>vs</em>"
+                             f"<span>{e(_nc(x['away'], x['lg']))}</span>{img(x['away'], 24, x['lg'])}</span><span class='tvcs'>{can}</span></a>")
+            bloques.append(f"<div class='tvd' style='--i:{i}'><h3>{e(_day_label(xs[0]['ko']))}</h3>{''.join(filas)}</div>")
+        tele_html = ("<details class='tv'><summary><span class='tv-a'>Ver la semana en la tele</span><span class='tv-z'>Ocultar</span>"
+                     f"<span class='tv-c'>{len(semana)} partidos</span></summary><div class='tv-in'>{''.join(bloques)}"
+                     "<p class='note'>Hora de España. El canal sale cuando dos medios lo dan igual; la Liga F, de momento, sin canal.</p></div></details>")
 
     # ---------- cuenta atrás hasta el próximo partido de la liga elegida (el navegador elige cuál y la mueve) ----------
     def cd_item(x):
@@ -1195,6 +1229,7 @@ def build() -> str:
   </div>
   {cd_html}
   {f'<section><h2 class="pt-h">Próximos partidos</h2>{up_html}</section>' if up_html else ''}
+  {f'<section id="tele"><h2 class="pt-h">Fútbol en la tele</h2>{tele_html}</section>' if tele_html else ''}
   {f'<section><h2 class="pt-h">Últimos resultados</h2>{done_html}</section>' if done_html else ''}
   {f'<section><h2 class="pt-h">Así fue la jornada</h2><div class="j5s">{cinco_html}</div></section>' if cinco_html else ''}
   {f'<section><h2 class="pt-h">Las crónicas</h2>{cron_html}</section>' if cron_html else ''}
@@ -1691,6 +1726,19 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 .cd-t span[hidden] { display: none; }
 .cd-t b { font: 700 32px/1 var(--display); font-variant-numeric: tabular-nums; } .cd-t small { font: 600 10.5px var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--sky); }
 @media (max-width: 640px) { .cd { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; } .cd-m { font-size: 21px; } .cd-t span { flex: 1; min-width: 0; } .cd-t b { font-size: 27px; } }
+.tv summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--navy, #12263a); color: #fff; cursor: pointer; font: 400 20px var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .02em; }
+.tv summary::-webkit-details-marker { display: none; } .tv summary::after { content: "▾"; margin-left: auto; color: #f0b23e; transition: transform .25s; } .tv[open] summary::after { transform: rotate(180deg); }
+.tv .tv-z, .tv[open] .tv-a { display: none; } .tv[open] .tv-z { display: inline; }
+.tv-c { padding: 2px 9px; font: 700 12px var(--body); text-transform: none; letter-spacing: 0; color: #12263a; background: #f0b23e; }
+.tv-in { padding: 6px 0 4px; background: #fff; box-shadow: 0 2px 10px rgba(18,38,58,.08); }
+.tvd h3 { margin: 14px 18px 6px; font: 700 12px var(--etiqueta, var(--body)); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tvr { display: grid; grid-template-columns: 62px 74px minmax(0, 1fr) minmax(120px, auto); align-items: center; gap: 12px; padding: 9px 18px; border-top: 1px solid var(--line, #eef1f5); color: inherit; text-decoration: none; }
+.tvr:hover { background: #f5f7fa; } .tvh { font: 400 21px/1 var(--titular, "Anton", sans-serif); color: #12263a; font-variant-numeric: tabular-nums; } .tvh.tvp { font: 600 11px var(--body); color: var(--muted); }
+.tvm { display: flex; align-items: center; gap: 8px; min-width: 0; font: 600 14.5px var(--body); } .tvm span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .tvm em { font-style: normal; font-size: 12px; color: var(--muted); }
+.tvcs { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; } .tvc { padding: 3px 9px; font: 700 12px var(--body); color: #fff; background: #12263a; border-bottom: 2px solid #f0b23e; } .tvc.tvp { color: var(--muted); background: none; border: 0; font-weight: 500; }
+.tv .note { margin: 10px 18px 6px; }
+@media (max-width: 640px) { .tvr { grid-template-columns: 52px minmax(0, 1fr); gap: 4px 10px; padding: 9px 12px; } .tvr .lgt { grid-column: 2; justify-self: start; } .tvm { grid-column: 2; } .tvcs { grid-column: 2; justify-content: flex-start; } .tvh { grid-row: 1 / span 3; } }
+@media (prefers-reduced-motion: no-preference) { .tv[open] .tvd { animation: mv-up .45s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--i, 0) * 80ms); } }
 .lgsel { position: sticky; top: var(--ab, 0px); z-index: 15; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
   padding: 10px 0; margin: 4px 0 -6px; background: var(--bg); }
 /* «Estás viendo» en tres pestañas grandes (opción B de los bocetos, 9/12/2026); al quedarse fijas arriba se encogen */

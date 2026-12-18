@@ -975,11 +975,51 @@ def _icono_baja(txt: str) -> tuple[str, str]:
     return "out", "–"
 
 
+def _tit_portada(home, away, sh, sa, p) -> str:
+    """Titular de la portada de las historias, con «|» antes de lo que va en ámbar."""
+    n = 22 if config.LIGA == "2" else 20
+    a_, b_ = (sh or {}).get("pos"), (sa or {}).get("pos")
+    if a_ and b_:
+        if min(a_, b_) > n - 5:
+            return "Duelo en el|sótano"
+        if max(a_, b_) <= 4:
+            return "Duelo en lo|más alto"
+    if p and p[0] == p[0]:
+        k = max(range(3), key=lambda i: p[i])
+        if p[k] >= .6 and k != 1:
+            return f"{N.corto(home if k == 0 else away)},|gran favorito"
+        if max(p) - min(p) < .12:
+            return "Partido|abierto"
+    return f"{N.corto(home)} vs|{N.corto(away)}"
+
+
+def _sub_portada(sh, sa) -> str:
+    a_, b_ = (sh or {}).get("pos"), (sa or {}).get("pos")
+    if not (a_ and b_):
+        return ""
+    d = abs(int(sh.get("pts", 0)) - int(sa.get("pts", 0)))
+    cola = f", empatados a {sh['pts']} puntos" if d == 0 else (f", a un punto" if d == 1 else f", a {d} puntos")
+    return f"<p class='hs-sub'>El {a_}.º recibe al {b_}.º{cola}.</p>"
+
+
+def _tit_forma(home, away, fh, fa) -> str:
+    v = lambda F: sum(1 for f in F if f["k"] == "G")
+    if len(fh) == 5 and len(fa) == 5 and v(fh) == 0 and v(fa) == 0:
+        return "Cinco sin|ganar"
+    for t, F in ((home, fh), (away, fa)):
+        if len(F) == 5 and v(F) >= 4:
+            return f"{N.corto(t)}|llega lanzado"
+    for t, F in ((home, fh), (away, fa)):
+        if len(F) == 5 and all(f["k"] == "P" for f in F[-3:]):
+            return f"{N.corto(t)},|en caída"
+    return "Cómo|llegan"
+
+
 def historias_html(r, hour: str = "", x: dict | None = None) -> str:
     """Botón «Ver la previa en historias» y las pantallas, ocultas hasta que se pulsa el botón. Formato A de los bocetos
     del 13/12/2026: portada con la foto del estadio, cómo llegan, quién marca, cara a cara, lo que esperamos, bajas,
     contexto y la apuesta. `x` trae lo que calcula report.py (probabilidades, cifras previstas, bajas y apuestas)."""
-    from . import fotos
+    from . import fotos, tema
     from . import report as R
     x = x or {}
     m = R.MATCHES_REF.get("m")
@@ -1007,12 +1047,12 @@ def historias_html(r, hour: str = "", x: dict | None = None) -> str:
                                                     for i, lab in enumerate((N.corto(home), "Empate", N.corto(away)))) + "</div></div>")
     fn = fotos.variante(home, 1)[0] if fotos.load().get(home) else ""
     est = f"--ft:url(fotos/{fn});{fotos.estilo(fn, 0.55, 0.55)}" if fn else ""
-    S.append((md + cuando, "", f"<div class='hs-cv'><div>{lk_t(home, 88)}<b>{e(N.corto(home))}</b>{tag(sh)}</div><em>vs</em>"
+    S.append((md + cuando, _tit_portada(home, away, sh, sa, p), _sub_portada(sh, sa) + f"<div class='hs-cv'><div>{lk_t(home, 88)}<b>{e(N.corto(home))}</b>{tag(sh)}</div><em>vs</em>"
                              f"<div>{lk_t(away, 88)}<b>{e(N.corto(away))}</b>{tag(sa)}</div></div>{p3}", "hs-cov" + (" ft" if fn else ""), est))
     # 2 · cómo llegan: los cinco últimos con la línea de puntos
     fh, fa = _forma(home, r.date, m), _forma(away, r.date, m)
     if fh or fa:
-        S.append(("Cómo llegan", "Los últimos cinco",
+        S.append(("Cómo llegan", _tit_forma(home, away, fh, fa),
                   (_forma_html(home, fh, sh, ch) if fh else "") + (_forma_html(away, fa, sa, ca) if fa else "")
                   + "<p class='fe-st-n'>La línea suma los puntos partido a partido; la raya de arriba es el máximo.</p>", "", ""))
     # 3 · quién marca
@@ -1022,7 +1062,8 @@ def historias_html(r, hour: str = "", x: dict | None = None) -> str:
         rows = "".join(f"<div class='hs-sc' style='--i:{i}'><span class='hs-sc-n'>{crests.img(t, 22)}<a class='fe-st-a' href='#j/{e(pid)}'>{e(n_)}</a></span>"
                        f"<span class='hs-sc-b'><i style='width:{100 * g_ / mx:.0f}%;background:{ch if t == home else ca}'></i></span><em>{g_}</em></div>"
                        for i, (g_, n_, pid, t) in enumerate(gol))
-        S.append(("Sus goleadores", "Quién marca", rows + "<p class='fe-st-n'>Goles de liga esta temporada.</p>", "", ""))
+        g0 = gol[0]
+        S.append(("Sus goleadores", f"{g0[1]}|{g0[0]} {'gol' if g0[0] == 1 else 'goles'}" if len(gol) < 2 or gol[1][0] < g0[0] else "Quién|marca", rows + "<p class='fe-st-n'>Goles de liga esta temporada.</p>", "", ""))
     # 4 · cara a cara
     hh = _h2h(home, away, m, r.match_id)
     if len(hh):
@@ -1037,7 +1078,8 @@ def historias_html(r, hour: str = "", x: dict | None = None) -> str:
             rows += (f"<div class='hs-hh{' ult' if i == len(hh) - 1 else ''}' style='--i:{i};border-color:{c}'><small>{d.day}/{d.month}/{d.year % 100:02d}</small>"
                      f"<span>{crests.img(z.home, 20)}<b>{int(z.fthg)}-{int(z.ftag)}</b>{crests.img(z.away, 20)}</span><em>{e(N.corto(z.home))} – {e(N.corto(z.away))}</em></div>")
         n_ = len(hh)
-        S.append(("Cara a cara", "El último duelo" if n_ == 1 else f"Los últimos {_NUM.get(n_, str(n_)).lower()} duelos",
+        S.append(("Cara a cara" + ("" if n_ == 1 else f" · los últimos {_NUM.get(n_, str(n_)).lower()}"),
+                  f"Ventaja|{N.del_(home)}" if wh > wa else (f"Ventaja|{N.del_(away)}" if wa > wh else "Cara a cara|igualado"),
                   f"<div class='hs-hs'><div><b>{wh}</b>{e(N.corto(home))}</div><div><b>{dr}</b>{'Empate' if dr == 1 else 'Empates'}</div>"
                   f"<div><b>{wa}</b>{e(N.corto(away))}</div></div><div class='hs-hhs'>{rows}</div>"
                   f"<p class='fe-st-n'>Partidos de liga entre los dos; el último, resaltado.</p>", "", ""))
@@ -1063,7 +1105,7 @@ def historias_html(r, hour: str = "", x: dict | None = None) -> str:
             gauge = (f"<div class='hs-ga'><svg viewBox='0 0 200 110' aria-hidden='true'><path d='M20 100 A80 80 0 0 1 180 100' class='g0' pathLength='100'/>"
                      f"<path d='M20 100 A80 80 0 0 1 180 100' class='g1' pathLength='100' style='--v:{100 * o25:.0f}'/></svg>"
                      f"<div><b>{round(100 * o25)}%</b><small>de que haya más de 2,5 goles</small></div></div>")
-        S.append(("Lo que esperamos", tit, f"<div class='hs-mr-h'>{crests.img(home, 30)}<span></span>{crests.img(away, 30)}</div>{mir}{gauge}"
+        S.append(("Lo que esperamos", "|".join(tit.rsplit(" ", 1)), f"<div class='hs-mr-h'>{crests.img(home, 30)}<span></span>{crests.img(away, 30)}</div>{mir}{gauge}"
                   "<p class='fe-st-n'>Lo previsto para cada equipo en este partido.</p>", "", ""))
     # 6 · bajas
     bj = x.get("bj") or []
@@ -1084,7 +1126,7 @@ def historias_html(r, hour: str = "", x: dict | None = None) -> str:
                 rows += f"<p class='fe-st-n'>Y {len(L) - 6} más.</p>"
             blq += (f"<div class='hs-bj'><div class='hs-bj-h'>{crests.img(t, 26)}<b>{e(N.corto(t))}</b><em>{len(L)}</em></div>"
                     + (rows or "<div class='hs-bj-0'>Sin bajas confirmadas</div>") + "</div>")
-        S.append(("Las bajas", "Quién no está", blq, "", ""))
+        S.append(("Las bajas", "Quién no|está", blq, "", ""))
     # 7 · el contexto
     c = _contexto(r)
     cx = ""
@@ -1103,7 +1145,7 @@ def historias_html(r, hour: str = "", x: dict | None = None) -> str:
         cx += (f"<div class='hs-cx'>{IC['sol']}<div class='hs-cx-d'><small>El tiempo</small><b>{e(t_)}, {e(ll)}"
                + (f", viento de {w:.0f} km/h" if w is not None else "") + "</b></div></div>")
     cx += (f"<div class='hs-cx'>{IC['pito']}<div class='hs-cx-d'><small>Árbitro</small><b>{_arb_a(c['arbitro']) if c['arbitro'] else 'Por designar'}</b></div></div>")
-    S.append(("El contexto", "Antes de empezar", f"<div class='hs-cxs'>{cx}</div>", "", ""))
+    S.append(("El contexto", "Antes de|empezar", f"<div class='hs-cxs'>{cx}</div>", "", ""))
     # 8 · la apuesta
     recs, seg = x.get("recs") or [], x.get("seg") or []
     sid = x.get("sid", "")
@@ -1123,10 +1165,27 @@ def historias_html(r, hour: str = "", x: dict | None = None) -> str:
             tk += "<div class='hs-tk-s'><span>Lo más seguro</span>" + "".join(f"<i>{e(s)}</i>" for s in seg[:2]) + "</div>"
         tk += "</div>"
         go = f"<button type='button' class='hs-go' data-sid='{e(sid)}' data-ft='apuestas'>Ver las apuestas →</button>" if sid else ""
-        S.append(("Nuestra apuesta", "La recomendada" if rec else "Lo más seguro", tk + go, "", ""))
+        S.append(("Nuestra apuesta", "La|recomendada" if rec else "Lo más|seguro",
+                  tk + go + "<p class='hs-leg'>+18 · Juega con responsabilidad · juegoseguro.es</p>", "", ""))
     uid = f"fe-st{_uid()}"
-    cards = "".join(f"<div class='fe-st-s {cl}' style=\"{st}\" aria-hidden='true'><h5>{e(a)}</h5>{f'<h3>{e(b)}</h3>' if b else ''}{h}</div>"
-                    for a, b, h, cl, st in S)
+    # 18/12/2026, «Estadio XL» (elegido entre Estadio XL y Cartel XL: «previa con estadio xl mola»): la foto del estadio
+    # del local de fondo en todas las pantallas, cada una con otra foto u otro encuadre, el titular grande con su final
+    # en ámbar y la marca abajo, como irán en Instagram.
+    fs = [f for f in dict.fromkeys(fotos.variante(home, n)[0] for n in (1, 2, 3)) if f] if fotos.load().get(home) else []
+    def fondo(i):
+        if not fs:
+            return ""
+        f = fs[i % len(fs)]
+        sz, ps = fotos.pos(f, (0.55, 0.42, 0.34)[(i // len(fs)) % 3])
+        return f"--ft:url(fotos/{f});--bsm:{sz};--bpm:{ps};"
+    def tit(b):
+        if not b:
+            return ""
+        a_, _, c_ = b.partition("|")
+        return f"<h3>{e(a_)}" + (f" <em>{e(c_)}</em>" if c_ else "") + "</h3>"
+    mk = f"<div class='hs-mk'>{tema.marca_svg('hs-mk-i')}<b>AL SEGUNDO <em>PALO</em></b></div>"
+    cards = "".join(f"<div class='fe-st-s xl{' ft' if fs else ''} {cl}' style=\"{fondo(i)}\" aria-hidden='true'><h5>{e(a)}</h5>{tit(b)}{h}{mk}</div>"
+                    for i, (a, b, h, cl, st) in enumerate(S))
     return (f"<button type='button' class='fe-st-btn' data-fe-st='{uid}' aria-haspopup='dialog'>"
             "<svg viewBox='0 0 24 24' aria-hidden='true'><rect x='5' y='2.5' width='14' height='19' rx='2.5'/><path d='M10 9.2v5.6l4.6-2.8z'/></svg>"
             f"Ver la previa en historias</button>"
@@ -1776,6 +1835,26 @@ a.hjb-nx { position: relative; z-index: 4; transition: background-color .15s; } 
   .fe-st-s.hjb .hjb-tg { opacity: 1; transform: translateX(-50%); }
   .fe-st-s.hjb :is(.hjb-hist i, .hjb-pk .n > i, .hjb-hb .b i, .hjb-vt rect) { transform: none; }
 }
+/* 18/12/2026 · «Estadio XL»: la foto del estadio de fondo en cada pantalla, titular grande con su final en ámbar y la marca */
+.fe-st-ph > .fe-st-s.xl.ft { background-image: linear-gradient(180deg, rgba(8,20,34,.62) 0%, rgba(8,20,34,.18) 20%, rgba(8,20,34,.62) 40%, #0a1928 58%, #0a1928 100%), var(--ft);
+  background-size: auto, var(--bsm, cover); background-position: 0 0, var(--bpm, center); background-repeat: no-repeat; background-color: #0a1928; }
+.fe-st-s.xl h5 { color: #ffd28a; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+.fe-st-s.xl h3 { font: 400 50px/.92 'Anton', var(--titular, var(--display)); text-transform: uppercase; letter-spacing: .005em; margin: 4px 0 10px;
+  text-shadow: 0 4px 24px rgba(0,0,0,.45); overflow-wrap: anywhere; }
+.fe-st-s.xl h3 em { font-style: normal; color: #f0b23e; }
+.fe-st-s.xl > h3 + * { margin-top: auto; }
+.fe-st-s.xl > h3 + .hs-sub + * { margin-top: auto; }
+.fe-st-s.xl > h3 + .hs-sub { margin-top: 0; }
+.fe-st-s.xl p.fe-st-n { margin-top: 10px; }
+.fe-st-s.xl .hs-sub { margin: 0 0 12px; font: 500 15px/1.35 var(--display); color: #e3e9ef; text-shadow: 0 1px 8px rgba(0,0,0,.6); max-width: 300px; }
+.fe-st-s.xl.hs-cov { justify-content: flex-start; }
+.fe-st-s.xl.hs-cov h5 { position: static; font-size: 11px; color: #ffd28a; }
+.fe-st-s.xl.hs-cov .hs-cv { margin-bottom: 14px; }
+.fe-st-s.xl .hs-leg { margin: 10px 0 0; font: 600 10.5px var(--display); letter-spacing: .06em; color: rgba(255,255,255,.72); text-align: left; }
+.hs-mk { display: flex; align-items: center; gap: 8px; margin-top: 14px; color: #fff; flex: none; }
+.hs-mk-i { width: 30px; height: 27px; } .hs-mk b { font: 400 17px/1 'Bebas Neue', 'Anton', sans-serif; letter-spacing: .06em; } .hs-mk em { font-style: normal; color: #f0b23e; }
+@media (max-width: 560px) { .fe-st-s.xl h3 { font-size: 44px; } }
+@media (max-height: 700px) { .fe-st-s.xl h3 { font-size: 38px; } }
 /* 32 · cómo marca (plegado) */
 details.fe-cmj > summary { list-style: none; cursor: pointer; border-bottom: 0; padding-bottom: 0; }
 details.fe-cmj > summary::-webkit-details-marker { display: none; }

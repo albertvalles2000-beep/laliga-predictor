@@ -269,3 +269,10 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   jornada (`futbol/evolucion.py`, lo que se veía antes de cada jornada; las pasadas se guardan en `evolucion.json`);
   **buscador de las tres ligas** en la Portada (lupa en la barra; sale de los índices de cada panel) y **accesibilidad**
   («Saltar al contenido» y la zona principal marcada en las cinco páginas).
+- Respuestas del 18/12/2026 (tarde): previa en historias en formato **«Estadio XL»** (foto del estadio de fondo en cada pantalla,
+  titular grande con su final en ámbar y la marca abajo; el «Cartel XL» no); **desplegables nuevos** en todo el panel (botón
+  azul marino y, al abrir, rejilla de escudos o lista); «Todos los mercados»: ninguno de los seis bocetos (A a F) le gusta.
+  De la investigación de webs parecidas: **sí** a W4 (lanzadores de penaltis), W5 («Fútbol en la tele», la semana con hora y
+  canal), W6 (Zamora y Zarra), W7 (nota de todos los jugadores del partido y media en su ficha), W9 (apercibidos de toda la
+  liga) y W16 (iconos de duda, lesión, apercibido o sanción junto al nombre); **no** (no se vuelven a proponer) a W1, W2, W3,
+  W8 (cinco marcadores más probables), W10 (ranking de fuerza conjunto), W11 a W15 y W17 (etiquetas de qué trae cada jornada).

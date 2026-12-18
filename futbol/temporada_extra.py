@@ -19,10 +19,11 @@ import colorsys
 import functools
 import html
 import json
+import math
 
 import pandas as pd
 
-from . import config, db, nombres
+from . import config, crests, db, nombres
 
 e = html.escape
 NAVY = "#12263a"
@@ -528,6 +529,53 @@ def muro_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
             f"Porterías a cero, en partidos que jugó enteros. Debajo, la tabla con todos los porteros.</p></div>")
 
 
+# ----------------------------------------------------------------------------- W6 · el Zamora y el Zarra (18/12/2026, aprobado)
+@_seguro()
+def trofeos_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
+    """La carrera del Zamora (el portero con menos goles encajados por partido, contando los partidos en que jugó 60
+    minutos o más y con un mínimo de partidos, como el trofeo: 28 de 38, aquí la misma parte de lo jugado) y la del Zarra
+    (el máximo goleador español), con el líder en grande como el Pichichi."""
+    from . import banderas as BD
+    season, p, eqs = _temporada(matches)
+    ps = _ps(p) if ps is None else ps
+    if ps.empty:
+        return ""
+    J = int(max(((p.home == t) | (p.away == t)).sum() for t in eqs)) if len(eqs) else 0
+    minimo = max(1, math.ceil(J * 28 / 38))
+
+    def caja(titulo, unidad, filas, pie):
+        if not filas:
+            return ""
+        (pid0, n0, t0, v0, s0), resto = filas[0], filas[1:]
+        lider = (f"<a class='ld-top' href='#j/{e(_pid(pid0))}' aria-label='{e(n0)}, {v0} {unidad}'><span class='ld-cr'>{crests.img(t0, 50)}</span>"
+                 f"<span class='ld-nm'><b>{e(n0)}</b><small>{e(nombres.corto(t0))} · {e(s0)}</small></span><span class='ld-v'>{v0}<small>{unidad}</small></span></a>")
+        li = "".join(f"<li><span class='n'>{i}</span>{crests.img(t, 16)}<a class='pl' href='#j/{e(_pid(pid))}'>{e(n)}</a><em>{v}</em></li>"
+                     for i, (pid, n, t, v, _) in enumerate(resto, 2))
+        return f"<div class='box ldr ld1'><h4>{titulo}<span>{unidad}</span></h4>{lider}<ol>{li}</ol><p class='tx-nota'>{pie}</p></div>"
+
+    K = ps[ps.pos.astype(str).str.upper().isin(["G", "GK", "POR"]) & (ps.minutes.fillna(0) >= 60)]
+    zam = []
+    if not K.empty:
+        A = K.groupby("pid").agg(player=("player", "last"), team=("team", "last"), pj=("match_id", "nunique"), gc=("goalsConceded", "sum"))
+        A = A[A.pj >= minimo].copy()
+        A["c"] = A.gc / A.pj
+        A = A.sort_values(["c", "pj"], ascending=[True, False]).head(5)
+        zam = [(pid, x.player, x.team, _coma(x.c, 2), f"{int(x.gc)} en {_pl(int(x.pj), 'partido', 'partidos')}") for pid, x in A.iterrows()]
+    G = ps.groupby("pid").agg(player=("player", "last"), team=("team", "last"), pid_=("player_id", "last"), v=("totalGoals", "sum"),
+                              mn=("minutes", "sum"))
+    G = G[(G.v > 0) & G.pid_.map(lambda x: BD.pais(_pid(x)) == "España" if x == x and x is not None else False)]
+    G = G.sort_values(["v", "mn", "player"], ascending=[False, True, True]).head(5)
+    zar = [(pid, x.player, x.team, int(x.v), f"{_mil(int(x.mn))} minutos") for pid, x in G.iterrows()]
+    if not zam and not zar:
+        return ""
+    pie_z = (f"Goles encajados por partido en los que jugó 60 minutos o más. Entran los que llevan {_pl(minimo, 'partido', 'partidos')} o más, "
+             "la misma parte de lo jugado que pide el trofeo (28 de 38).")
+    return (f"<section class='panel st-sec' id='est-trofeos'><h2>El Zamora y el Zarra</h2>"
+            f"<p class='note'>Los otros dos trofeos de la temporada: el portero menos goleado y el máximo goleador español.</p>"
+            f"<div class='tx-trof'>{caja('Zamora', 'por partido', zam, pie_z)}"
+            f"{caja('Zarra', 'goles', zar, 'Goles de liga de los jugadores españoles.')}</div></section>")
+
+
 # ----------------------------------------------------------------------------- 49 · los rematadores (plegado)
 @_seguro()
 def rematadores_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
@@ -619,6 +667,10 @@ def estadisticas(html_: str, matches: pd.DataFrame) -> str:
         print(f"[aviso] estadísticas nuevas: {ex}")
         return html_
     car, rem, muro, comp = carrera_html(matches, ps), rematadores_html(matches, ps), muro_html(matches, ps), comparador_html(matches)
+    tro = trofeos_html(matches, ps)
+    car += tro
+    if tro:
+        html_ = html_.replace("<a href='#est-jugadores'>Jugadores</a>", "<a href='#est-jugadores'>Jugadores</a><a href='#est-trofeos'>Trofeos</a>", 1)
     j0 = '<section class="panel st-sec" id="est-jugadores">'
     k0 = '<section class="panel st-sec" id="est-porteros"><h2>Porteros</h2>'
     q0 = '<section class="panel st-sec" id="est-equipos">'
@@ -1431,6 +1483,10 @@ a.tx-rr:hover .tx-rb { box-shadow: 0 8px 18px -10px rgba(18,38,58,.8); }
 .tx-rb .cr { filter: drop-shadow(0 0 2px rgba(0,0,0,.45)); }
 
 /* 48 · el muro */
+.tx-trof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.tx-trof .ldr { margin: 0; } .tx-trof .ldr h4 span { margin-left: 8px; }
+.tx-trof .tx-nota { margin: 0; padding: 8px 12px 10px; font-size: 12.5px; color: var(--muted); text-align: justify; border-top: 1px solid #edf0f3; }
+@media (max-width: 760px) { .tx-trof { grid-template-columns: 1fr; } }
 .tx-muro { display: grid; gap: 10px; margin-bottom: 14px; }
 .tx-muro .top { background: #12263a; color: #fff; padding: 16px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 14px; align-items: center; }
 .tx-muro .top small { display: block; font: 700 11px var(--display); letter-spacing: .08em; text-transform: uppercase; color: #ffd28a; }
