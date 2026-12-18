@@ -45,6 +45,7 @@ STATS = {
     "hposs": lambda d: d.hposs if "hposs" in d else np.nan,
 }
 CONTINUOUS = {"hposs"}   # media y desviación típica (normal), no binomial negativa
+ARBITRO_HUECO_MAX = 0.02   # por encima, el modelo ya aprendió partidos sin árbitro (Segunda) y se le deja el hueco
 
 
 # Bloques de variables de contexto y en qué modelos entran. Validado fuera de muestra
@@ -111,6 +112,12 @@ class MLModels:
         # columnas de cada modelo: base + bloques de contexto que ese mercado ha demostrado aprovechar
         self.cols_by = {name: [c for c in self.cols if _group_of(c) is None or _group_of(c) in grp]
                         for name, grp in TARGET_GROUPS.items()}
+        # Árbitro sin designar (experimento del 18/12/2026, sección 6 del manual): si en el entreno casi nunca falta el
+        # árbitro (Primera), el modelo no sabe qué hacer con el hueco y las faltas previstas se van (error +14 % y +20 %
+        # en 2022-24 y 2024-26). Hasta la designación se le da el árbitro medio de los dos últimos años.
+        rc = [c for c in self.cols if c.startswith("ref_")]
+        self.ref_hueco = float(train["ref_n"].fillna(0).eq(0).mean()) if "ref_n" in train else 1.0
+        self.ref_medio = (train[train.date >= ref_date - pd.Timedelta(days=730)][rc].mean().to_dict() if rc else {})
         t = targets(train)
         age = (ref_date - train.date).dt.days.to_numpy(float)
         w = 0.5 ** (age / RECENCY_HALF_LIFE_DAYS)
@@ -136,6 +143,7 @@ class MLModels:
 
     def predict(self, df: pd.DataFrame) -> pd.DataFrame:
         """Devuelve filas largas: match_id, market, outcome, value."""
+        df = self._arbitro_medio(df)
         Xc = lambda name: df[self.cols_by[name]].to_numpy(float)
         ids = df.match_id.to_numpy()
         out = []
@@ -154,6 +162,21 @@ class MLModels:
                 out.append(pd.DataFrame({"match_id": ids, "market": "DISP", "outcome": name,
                                          "value": self.alpha[name]}))
         return pd.concat(out, ignore_index=True)
+
+    def _arbitro_medio(self, df: pd.DataFrame) -> pd.DataFrame:
+        """Partidos sin árbitro conocido → el árbitro medio, solo si el entreno casi no tenía huecos (menos de un 2 %)."""
+        medio = getattr(self, "ref_medio", None)
+        if not medio or getattr(self, "ref_hueco", 1.0) >= ARBITRO_HUECO_MAX or "ref_n" not in df:
+            return df
+        sin = df["ref_n"].fillna(0).eq(0)
+        if not sin.any():
+            return df
+        df = df.copy()
+        for c, v in medio.items():
+            if c in df and v == v:
+                df[c] = df[c].astype(float)
+                df.loc[sin, c] = v
+        return df
 
     def importances(self, df: pd.DataFrame, n_repeats=3) -> pd.Series:
         """Importancia por permutación del modelo 1X2 (qué variables pesan más)."""

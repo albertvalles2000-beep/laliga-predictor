@@ -7,5 +7,68 @@
   "hora": "21:00",
   "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_lunes.pdf?cb=0c45dfa2",
   "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-del-lunes-14-de-diciembre-en-primera"
+ },
+ "2026-27_RealMadrid_Osasuna": {
+  "arbitro": "Quintero González",
+  "rfef": "Alejandro Quintero",
+  "var": "Alejandro Muñiz",
+  "fecha": "2026-12-13",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_domingo.pdf?cb=bdf59f70",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-13-de-diciembre-en-0"
+ },
+ "2026-27_Levante_Alavés": {
+  "arbitro": "Busquets Ferrer",
+  "rfef": "Mateo Busquets",
+  "var": "Juan Luis Pulido",
+  "fecha": "2026-12-12",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_sabado_0.pdf?cb=b1f987a3",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-12-de-diciembre-en"
+ },
+ "2026-27_Villarreal_RayoVallecano": {
+  "arbitro": "Alberola Rojas",
+  "rfef": "Javier Alberola",
+  "var": "Jorge Figueroa",
+  "fecha": "2026-12-12",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_sabado_0.pdf?cb=b1f987a3",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-12-de-diciembre-en"
+ },
+ "2026-27_Málaga_Barcelona": {
+  "arbitro": "Sesma Espinosa",
+  "rfef": "Miguel Sesma",
+  "var": "Valentín Pizarro",
+  "fecha": "2026-12-12",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_sabado_0.pdf?cb=b1f987a3",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-12-de-diciembre-en"
+ },
+ "2026-27_RealBetis_Racing": {
+  "arbitro": "Ortiz Arias",
+  "rfef": "Miguel Ángel Ortiz",
+  "var": "Carlos Del Cerro",
+  "fecha": "2026-12-12",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_sabado_0.pdf?cb=b1f987a3",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-12-de-diciembre-en"
+ },
+ "2026-27_Elche_Sevilla": {
+  "arbitro": "González Esteban",
+  "rfef": "Jon Ander González",
+  "var": "Javier Iglesias",
+  "fecha": "2026-12-11",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_viernes_0.pdf?cb=14caf99e",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-del-viernes-11-de-diciembre-en"
+ },
+ "2026-27_RayoVallecano_AthleticClub": {
+  "arbitro": "Sánchez Martínez",
+  "rfef": "José María Sánchez",
+  "var": "Luis Mario Milla",
+  "fecha": "2026-12-09",
+  "hora": "20:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_8_aplazado.pdf?cb=5f3453ed",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-aplazado-del-miercoles-9-de-diciembre"
  }
 }

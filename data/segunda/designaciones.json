@@ -7,5 +7,1013 @@
   "hora": "20:30",
   "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_18_lunes.pdf?cb=27c765e5",
   "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-del-lunes-14-de-diciembre-en-segunda"
+ },
+ "2026-27_Granada_Girona": {
+  "arbitro": "Daniel Palencia Caballero",
+  "rfef": "Daniel Palencia",
+  "var": "Juan Luis Pulido",
+  "fecha": "2026-12-13",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_18_domingo.pdf?cb=33aaca83",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-13-de-diciembre-en"
+ },
+ "2026-27_Valladolid_Tenerife": {
+  "arbitro": "Rafael Sánchez López",
+  "rfef": "Rafael Sánchez",
+  "var": "Carlos Del Cerro",
+  "fecha": "2026-12-13",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_18_domingo.pdf?cb=33aaca83",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-13-de-diciembre-en"
+ },
+ "2026-27_Leganés_Ceuta": {
+  "arbitro": "Alejandro Tomé",
+  "rfef": "Alejandro Tomé",
+  "var": "José Antonio López",
+  "fecha": "2026-12-12",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_18_sabado.pdf?cb=4f367e1c",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-12-de-diciembre-en-0"
+ },
+ "2026-27_Cádiz_Sabadell": {
+  "arbitro": "Eder Mallo Fernández",
+  "rfef": "Eder Mallo",
+  "var": "Alejandro Muñiz",
+  "fecha": "2026-12-12",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_18_sabado.pdf?cb=4f367e1c",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-12-de-diciembre-en-0"
+ },
+ "2026-27_RealOviedo_RealSociedadB": {
+  "arbitro": "Salvador Lax Franco",
+  "rfef": "Salvador Lax",
+  "var": "Javier Iglesias",
+  "fecha": "2026-12-12",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_18_sabado.pdf?cb=4f367e1c",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-12-de-diciembre-en-0"
+ },
+ "2026-27_Almería_Albacete": {
+  "arbitro": "Saúl Ais Reig",
+  "rfef": "Saúl Ais",
+  "var": "Álvaro Moreno",
+  "fecha": "2026-12-11",
+  "hora": "20:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_18_viernes.pdf?cb=fccb56ab",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-del-viernes-11-de-diciembre-en-0"
+ },
+ "2026-27_Granada_Tenerife": {
+  "arbitro": "Gorka Etayo Herrera",
+  "rfef": "Gorka Etayo",
+  "var": "Rubén Ávalos",
+  "fecha": "2026-12-09",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_13_aplazados.pdf?cb=b5fddf0c",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-aplazados-del-miercoles-9-de"
+ },
+ "2026-27_Andorra_Mallorca": {
+  "arbitro": "Salvador Lax Franco",
+  "rfef": "Salvador Lax",
+  "var": "José Antonio López",
+  "fecha": "2026-12-09",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_13_aplazados.pdf?cb=b5fddf0c",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-aplazados-del-miercoles-9-de"
+ },
+ "2026-27_Burgos_Cádiz": {
+  "arbitro": "Daniel Palencia Caballero",
+  "rfef": "Daniel Palencia",
+  "var": "Álvaro Moreno",
+  "fecha": "2026-12-07",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_17_lunes.pdf?cb=e0366b7e",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-lunes-7-de-diciembre-en-segunda"
+ },
+ "2026-27_Córdoba_LasPalmas": {
+  "arbitro": "Gonzalo Romero Freixas",
+  "rfef": "Gonzalo Romero",
+  "var": "Rubén Ávalos",
+  "fecha": "2026-12-07",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_17_lunes.pdf?cb=e0366b7e",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-lunes-7-de-diciembre-en-segunda"
+ },
+ "2026-27_CeltaB_Mallorca": {
+  "arbitro": "Dámaso Arcediano Monescillo",
+  "rfef": "Dámaso Arcediano",
+  "var": "Iván Caparrós",
+  "fecha": "2026-12-06",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_17_domingo.pdf?cb=cdf59b07",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-6-de-diciembre-en-0"
+ },
+ "2026-27_Castellón_Almería": {
+  "arbitro": "Rafael Sánchez López",
+  "rfef": "Rafael Sánchez",
+  "var": "Javier Iglesias",
+  "fecha": "2026-12-06",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_17_domingo.pdf?cb=cdf59b07",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-6-de-diciembre-en-0"
+ },
+ "2026-27_SportingGijón_Granada": {
+  "arbitro": "Eder Mallo Fernández",
+  "rfef": "Eder Mallo",
+  "var": "Rubén Ávalos",
+  "fecha": "2026-12-06",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_17_domingo.pdf?cb=cdf59b07",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-6-de-diciembre-en-0"
+ },
+ "2026-27_Girona_Valladolid": {
+  "arbitro": "Gorka Etayo Herrera",
+  "rfef": "Gorka Etayo",
+  "var": "Carlos Del Cerro",
+  "fecha": "2026-12-06",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_17_domingo.pdf?cb=cdf59b07",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-6-de-diciembre-en-0"
+ },
+ "2026-27_RealSociedadB_Leganés": {
+  "arbitro": "Alejandro Ojaos Valera",
+  "rfef": "Alejandro Ojaos",
+  "var": "Alejandro Muñiz",
+  "fecha": "2026-12-05",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_17_sabado_0.pdf?cb=862c67a4",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-5-de-diciembre-en-0"
+ },
+ "2026-27_Sabadell_Eibar": {
+  "arbitro": "Iosu Galech Apezteguía",
+  "rfef": "Iosu Galech",
+  "var": "Luis Mario Milla",
+  "fecha": "2026-12-05",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_17_sabado_0.pdf?cb=862c67a4",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-5-de-diciembre-en-0"
+ },
+ "2026-27_Tenerife_Eldense": {
+  "arbitro": "Salvador Lax Franco",
+  "rfef": "Salvador Lax",
+  "var": "Valentín Pizarro",
+  "fecha": "2026-12-05",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_17_sabado_0.pdf?cb=862c67a4",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-5-de-diciembre-en-0"
+ },
+ "2026-27_RealOviedo_CeltaB": {
+  "arbitro": "Alejandro Ojaos Valera",
+  "rfef": "Alejandro Ojaos",
+  "var": "Valentín Pizarro",
+  "fecha": "2026-11-30",
+  "hora": "20:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_16_lunes.pdf?cb=c99a130e",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-del-lunes-30-de-noviembre-en-segunda"
+ },
+ "2026-27_Granada_Ceuta": {
+  "arbitro": "Dámaso Arcediano Monescillo",
+  "rfef": "Dámaso Arcediano",
+  "var": "Guillermo Cuadra",
+  "fecha": "2026-11-29",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_16_domingo.pdf?cb=daba6450",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-29-de-noviembre-en-0"
+ },
+ "2026-27_Mallorca_Castellón": {
+  "arbitro": "Alejandro Morilla Turrión",
+  "rfef": "Alejandro Morilla",
+  "var": "Carlos Del Cerro",
+  "fecha": "2026-11-29",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_16_domingo.pdf?cb=daba6450",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-29-de-noviembre-en-0"
+ },
+ "2026-27_Cádiz_Córdoba": {
+  "arbitro": "Gorka Etayo Herrera",
+  "rfef": "Gorka Etayo",
+  "var": "Luis Mario Milla",
+  "fecha": "2026-11-29",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_16_domingo.pdf?cb=daba6450",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-29-de-noviembre-en-0"
+ },
+ "2026-27_Almería_SportingGijón": {
+  "arbitro": "Salvador Lax Franco",
+  "rfef": "Salvador Lax",
+  "var": "David Gálvez",
+  "fecha": "2026-11-29",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_16_domingo.pdf?cb=daba6450",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-29-de-noviembre-en-0"
+ },
+ "2026-27_LasPalmas_Andorra": {
+  "arbitro": "Iosu Galech Apezteguía",
+  "rfef": "Iosu Galech",
+  "var": "Álvaro Moreno",
+  "fecha": "2026-11-28",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_16_sabado.pdf?cb=10f1d9f9",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-28-de-noviembre-en-0"
+ },
+ "2026-27_Albacete_Tenerife": {
+  "arbitro": "Pablo Morales Moreno",
+  "rfef": "Pablo Morales",
+  "var": "Rubén Ávalos",
+  "fecha": "2026-11-28",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_16_sabado.pdf?cb=10f1d9f9",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-28-de-noviembre-en-0"
+ },
+ "2026-27_Eldense_Girona": {
+  "arbitro": "Daniel Miranda Bolaño",
+  "rfef": "Daniel Miranda",
+  "var": "Javier Iglesias",
+  "fecha": "2026-11-28",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_16_sabado.pdf?cb=10f1d9f9",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-28-de-noviembre-en-0"
+ },
+ "2026-27_Eibar_Burgos": {
+  "arbitro": "Andrés Fuentes Molina",
+  "rfef": "Andrés Fuentes",
+  "var": "Juan Luis Pulido",
+  "fecha": "2026-11-28",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_16_sabado.pdf?cb=10f1d9f9",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-28-de-noviembre-en-0"
+ },
+ "2026-27_Valladolid_RealSociedadB": {
+  "arbitro": "Manuel Ángel Pérez Hernández",
+  "rfef": "Manuel Ángel Pérez",
+  "var": "Luis Mario Milla",
+  "fecha": "2026-11-28",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_16_sabado.pdf?cb=10f1d9f9",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-28-de-noviembre-en-0"
+ },
+ "2026-27_Leganés_Sabadell": {
+  "arbitro": "José Antonio Sánchez Villalobos",
+  "rfef": "José Antonio Villalobos",
+  "var": "Jorge Figueroa",
+  "fecha": "2026-11-27",
+  "hora": "20:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_16_viernes.pdf?cb=30c7b5f2",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-del-viernes-27-de-noviembre-en-0"
+ },
+ "2026-27_Ceuta_Almería": {
+  "arbitro": "Eder Mallo Fernández",
+  "rfef": "Eder Mallo",
+  "var": "Rubén Ávalos",
+  "fecha": "2026-11-23",
+  "hora": "20:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_15_lunes.pdf?cb=011cab41",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-del-lunes-23-de-noviembre-en-segunda"
+ },
+ "2026-27_Córdoba_RealOviedo": {
+  "arbitro": "Daniel Palencia Caballero",
+  "rfef": "Daniel Palencia",
+  "var": "Iván Caparrós",
+  "fecha": "2026-11-22",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_15_domingo.pdf?cb=caf82740",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-22-de-noviembre-en-0"
+ },
+ "2026-27_SportingGijón_LasPalmas": {
+  "arbitro": "Dámaso Arcediano Monescillo",
+  "rfef": "Dámaso Arcediano",
+  "var": "David Gálvez",
+  "fecha": "2026-11-22",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_15_domingo.pdf?cb=caf82740",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-22-de-noviembre-en-0"
+ },
+ "2026-27_Girona_Eibar": {
+  "arbitro": "Alejandro Morilla Turrión",
+  "rfef": "Alejandro Morilla",
+  "var": "José Antonio López",
+  "fecha": "2026-11-22",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_15_domingo.pdf?cb=caf82740",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-22-de-noviembre-en-0"
+ },
+ "2026-27_CeltaB_Valladolid": {
+  "arbitro": "José Antonio Sánchez Villalobos",
+  "rfef": "José Antonio Villalobos",
+  "var": "Álvaro Moreno",
+  "fecha": "2026-11-22",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_15_domingo.pdf?cb=caf82740",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-22-de-noviembre-en-0"
+ },
+ "2026-27_Burgos_Albacete": {
+  "arbitro": "Manuel Ramírez",
+  "rfef": "Manuel Ramírez",
+  "var": "Jorge Figueroa",
+  "fecha": "2026-11-22",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_15_domingo.pdf?cb=caf82740",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-22-de-noviembre-en-0"
+ },
+ "2026-27_Sabadell_Granada": {
+  "arbitro": "Rafael Sánchez López",
+  "rfef": "Rafael Sánchez",
+  "var": "David Gálvez",
+  "fecha": "2026-11-21",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_15_sabado.pdf?cb=6042f0bb",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-21-de-noviembre-en-0"
+ },
+ "2026-27_RealSociedadB_Cádiz": {
+  "arbitro": "Saúl Ais Reig",
+  "rfef": "Saúl Ais",
+  "var": "Guillermo Cuadra",
+  "fecha": "2026-11-21",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_15_sabado.pdf?cb=6042f0bb",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-21-de-noviembre-en-0"
+ },
+ "2026-27_Castellón_Eldense": {
+  "arbitro": "Pablo Morales Moreno",
+  "rfef": "Pablo Morales",
+  "var": "Álvaro Moreno",
+  "fecha": "2026-11-21",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_15_sabado.pdf?cb=6042f0bb",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-21-de-noviembre-en-0"
+ },
+ "2026-27_Andorra_Leganés": {
+  "arbitro": "José Luis Guzmán Mansilla",
+  "rfef": "José Luis Guzmán",
+  "var": "Iván Caparrós",
+  "fecha": "2026-11-20",
+  "hora": "20:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_15_viernes_0.pdf?cb=6664af53",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-del-viernes-20-de-noviembre-en"
+ },
+ "2026-27_Albacete_CeltaB": {
+  "arbitro": "Eder Mallo Fernández",
+  "rfef": "Eder Mallo",
+  "var": "Álvaro Moreno",
+  "fecha": "2026-11-16",
+  "hora": "20:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_14_lunes_0.pdf?cb=ad4e9048",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-del-lunes-16-de-noviembre-en-segunda"
+ },
+ "2026-27_Tenerife_Ceuta": {
+  "arbitro": "Iosu Galech Apezteguía",
+  "rfef": "Iosu Galech",
+  "var": "Alejandro Muñiz",
+  "fecha": "2026-11-15",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_14_domingo.pdf?cb=eaf1d92e",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-15-de-noviembre-en"
+ },
+ "2026-27_Granada_LasPalmas": {
+  "arbitro": "Daniel Miranda Bolaño",
+  "rfef": "Daniel Miranda",
+  "var": "Jorge Figueroa",
+  "fecha": "2026-11-15",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_14_domingo.pdf?cb=eaf1d92e",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-15-de-noviembre-en"
+ },
+ "2026-27_Eibar_Cádiz": {
+  "arbitro": "Manuel Ángel Pérez Hernández",
+  "rfef": "Manuel Ángel Pérez",
+  "var": "Guillermo Cuadra",
+  "fecha": "2026-11-15",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_14_domingo.pdf?cb=eaf1d92e",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-15-de-noviembre-en"
+ },
+ "2026-27_Eldense_Sabadell": {
+  "arbitro": "Alejandro Ojaos Valera",
+  "rfef": "Alejandro Ojaos",
+  "var": "Álvaro Moreno",
+  "fecha": "2026-11-15",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_14_domingo.pdf?cb=eaf1d92e",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-15-de-noviembre-en"
+ },
+ "2026-27_Valladolid_Castellón": {
+  "arbitro": "Salvador Lax Franco",
+  "rfef": "Salvador Lax",
+  "var": "Luis Mario Milla",
+  "fecha": "2026-11-14",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_14_sabado.pdf?cb=23b7b5b3",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-14-de-noviembre-en"
+ },
+ "2026-27_RealSociedadB_SportingGijón": {
+  "arbitro": "Millán Bárcenas",
+  "rfef": "Millán Bárcenas",
+  "var": "Rubén Ávalos",
+  "fecha": "2026-11-14",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_14_sabado.pdf?cb=23b7b5b3",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-14-de-noviembre-en"
+ },
+ "2026-27_Mallorca_Córdoba": {
+  "arbitro": "Rafael Sánchez López",
+  "rfef": "Rafael Sánchez",
+  "var": "David Gálvez",
+  "fecha": "2026-11-14",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_14_sabado.pdf?cb=23b7b5b3",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-14-de-noviembre-en"
+ },
+ "2026-27_Almería_Andorra": {
+  "arbitro": "Andrés Fuentes Molina",
+  "rfef": "Andrés Fuentes",
+  "var": "Iván Caparrós",
+  "fecha": "2026-11-14",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_14_sabado.pdf?cb=23b7b5b3",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-14-de-noviembre-en"
+ },
+ "2026-27_RealOviedo_Girona": {
+  "arbitro": "Saúl Ais Reig",
+  "rfef": "Saúl Ais",
+  "var": "Raúl Martín González",
+  "fecha": "2026-11-14",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_14_sabado.pdf?cb=23b7b5b3",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-14-de-noviembre-en"
+ },
+ "2026-27_Leganés_Burgos": {
+  "arbitro": "Gonzalo Romero Freixas",
+  "rfef": "Gonzalo Romero",
+  "var": "José Antonio López",
+  "fecha": "2026-11-13",
+  "hora": "20:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_14_viernes.pdf?cb=ce5df5bc",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-del-viernes-13-de-noviembre-en"
+ },
+ "2026-27_Sabadell_RealSociedadB": {
+  "arbitro": "Dámaso Arcediano Monescillo",
+  "rfef": "Dámaso Arcediano",
+  "var": "Valentín Pizarro",
+  "fecha": "2026-11-09",
+  "hora": "20:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_13_lunes_0.pdf?cb=511adabf",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-lunes-9-de-noviembre-en-segunda"
+ },
+ "2026-27_LasPalmas_Eldense": {
+  "arbitro": "Eder Mallo Fernández",
+  "rfef": "Eder Mallo",
+  "var": "David Gálvez",
+  "fecha": "2026-11-09",
+  "hora": "20:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_13_lunes_0.pdf?cb=511adabf",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-lunes-9-de-noviembre-en-segunda"
+ },
+ "2026-27_Girona_Almería": {
+  "arbitro": "Gorka Etayo Herrera",
+  "rfef": "Gorka Etayo",
+  "var": "Guillermo Cuadra",
+  "fecha": "2026-11-08",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_13_domingo_0.pdf?cb=4528bd40",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-8-de-noviembre-en-0"
+ },
+ "2026-27_SportingGijón_Valladolid": {
+  "arbitro": "Daniel Palencia Caballero",
+  "rfef": "Daniel Palencia",
+  "var": "Raúl Martín González",
+  "fecha": "2026-11-08",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_13_domingo_0.pdf?cb=4528bd40",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-8-de-noviembre-en-0"
+ },
+ "2026-27_Burgos_CeltaB": {
+  "arbitro": "Pablo Morales Moreno",
+  "rfef": "Pablo Morales",
+  "var": "Iván Caparrós",
+  "fecha": "2026-11-07",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_13_sabado.pdf?cb=ccbeaee6",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-7-de-noviembre-en-0"
+ },
+ "2026-27_Cádiz_RealOviedo": {
+  "arbitro": "Joan Masip",
+  "rfef": "Joan Masip",
+  "var": "David Gálvez",
+  "fecha": "2026-11-07",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_13_sabado.pdf?cb=ccbeaee6",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-7-de-noviembre-en-0"
+ },
+ "2026-27_Córdoba_Ceuta": {
+  "arbitro": "Alejandro Morilla Turrión",
+  "rfef": "Alejandro Morilla",
+  "var": "Luis Mario Milla",
+  "fecha": "2026-11-07",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_13_sabado.pdf?cb=ccbeaee6",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-7-de-noviembre-en-0"
+ },
+ "2026-27_Tenerife_Andorra": {
+  "arbitro": "Manuel Ángel Pérez Hernández",
+  "rfef": "Manuel Ángel Pérez",
+  "var": "Rubén Ávalos",
+  "fecha": "2026-11-02",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_12_lunes_1.pdf?cb=938af8da",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-lunes-2-de-noviembre-en-segunda"
+ },
+ "2026-27_RealOviedo_LasPalmas": {
+  "arbitro": "Alejandro Morilla Turrión",
+  "rfef": "Alejandro Morilla",
+  "var": "Guillermo Cuadra",
+  "fecha": "2026-11-02",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_12_lunes_1.pdf?cb=938af8da",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-lunes-2-de-noviembre-en-segunda"
+ },
+ "2026-27_Valladolid_Leganés": {
+  "arbitro": "Dámaso Arcediano Monescillo",
+  "rfef": "Dámaso Arcediano",
+  "var": "Juan Luis Pulido",
+  "fecha": "2026-11-02",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_12_lunes_1.pdf?cb=938af8da",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-lunes-2-de-noviembre-en-segunda"
+ },
+ "2026-27_Mallorca_Cádiz": {
+  "arbitro": "Gonzalo Romero Freixas",
+  "rfef": "Gonzalo Romero",
+  "var": "Carlos Del Cerro",
+  "fecha": "2026-11-02",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_12_lunes_1.pdf?cb=938af8da",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-lunes-2-de-noviembre-en-segunda"
+ },
+ "2026-27_Eldense_Granada": {
+  "arbitro": "Iosu Galech Apezteguía",
+  "rfef": "Iosu Galech",
+  "var": "Rubén Ávalos",
+  "fecha": "2026-11-01",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_12_domingo.pdf?cb=d209fad9",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-1-de-noviembre-en-0"
+ },
+ "2026-27_Ceuta_SportingGijón": {
+  "arbitro": "Alejandro Ojaos Valera",
+  "rfef": "Alejandro Ojaos",
+  "var": "Iván Caparrós",
+  "fecha": "2026-11-01",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_12_domingo.pdf?cb=d209fad9",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-1-de-noviembre-en-0"
+ },
+ "2026-27_Burgos_Castellón": {
+  "arbitro": "Rafael Sánchez López",
+  "rfef": "Rafael Sánchez",
+  "var": "Valentín Pizarro",
+  "fecha": "2026-11-01",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_12_domingo.pdf?cb=d209fad9",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-1-de-noviembre-en-0"
+ },
+ "2026-27_RealSociedadB_Girona": {
+  "arbitro": "José Antonio Sánchez Villalobos",
+  "rfef": "José Antonio Villalobos",
+  "var": "Alejandro Muñiz",
+  "fecha": "2026-10-31",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_12_sabado.pdf?cb=0b6de3dc",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-31-de-octubre-en-segunda"
+ },
+ "2026-27_Eibar_Almería": {
+  "arbitro": "Daniel Miranda Bolaño",
+  "rfef": "Daniel Miranda",
+  "var": "Rubén Ávalos",
+  "fecha": "2026-10-31",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_12_sabado.pdf?cb=0b6de3dc",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-31-de-octubre-en-segunda"
+ },
+ "2026-27_CeltaB_Córdoba": {
+  "arbitro": "Saúl Ais Reig",
+  "rfef": "Saúl Ais",
+  "var": "Daniel Jesús Trujillo",
+  "fecha": "2026-10-31",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_12_sabado.pdf?cb=0b6de3dc",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-31-de-octubre-en-segunda"
+ },
+ "2026-27_Albacete_Sabadell": {
+  "arbitro": "Andrés Fuentes Molina",
+  "rfef": "Andrés Fuentes",
+  "var": "Luis Mario Milla",
+  "fecha": "2026-10-31",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_12_sabado.pdf?cb=0b6de3dc",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-31-de-octubre-en-segunda"
+ },
+ "2026-27_Andorra_Burgos": {
+  "arbitro": "Daniel Miranda Bolaño",
+  "rfef": "Daniel Miranda",
+  "var": "Daniel Jesús Trujillo",
+  "fecha": "2026-10-26",
+  "hora": "20:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_11_lunes.pdf?cb=e505368f",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-del-lunes-26-de-octubre-en-segunda"
+ },
+ "2026-27_Sabadell_Tenerife": {
+  "arbitro": "Saúl Ais Reig",
+  "rfef": "Saúl Ais",
+  "var": "David Gálvez",
+  "fecha": "2026-10-25",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_11_domingo.pdf?cb=d78c280f",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-25-de-octubre-de"
+ },
+ "2026-27_Albacete_Eldense": {
+  "arbitro": "Daniel Palencia Caballero",
+  "rfef": "Daniel Palencia",
+  "var": "Rubén Ávalos",
+  "fecha": "2026-10-25",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_11_domingo.pdf?cb=d78c280f",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-25-de-octubre-de"
+ },
+ "2026-27_Cádiz_Ceuta": {
+  "arbitro": "Andrés Fuentes Molina",
+  "rfef": "Andrés Fuentes",
+  "var": "Daniel Jesús Trujillo",
+  "fecha": "2026-10-25",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_11_domingo.pdf?cb=d78c280f",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-25-de-octubre-de"
+ },
+ "2026-27_Castellón_SportingGijón": {
+  "arbitro": "Gorka Etayo Herrera",
+  "rfef": "Gorka Etayo",
+  "var": "Juan Luis Pulido",
+  "fecha": "2026-10-25",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_11_domingo.pdf?cb=d78c280f",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-25-de-octubre-de"
+ },
+ "2026-27_Leganés_Mallorca": {
+  "arbitro": "Álvaro Juncal",
+  "rfef": "Álvaro Juncal",
+  "var": "Alejandro Muñiz",
+  "fecha": "2026-10-24",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_11_sabado.pdf?cb=0437d515",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-24-de-octubre-de-octubre"
+ },
+ "2026-27_Girona_CeltaB": {
+  "arbitro": "José Luis Guzmán Mansilla",
+  "rfef": "José Luis Guzmán",
+  "var": "Iván Caparrós",
+  "fecha": "2026-10-24",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_11_sabado.pdf?cb=0437d515",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-24-de-octubre-de-octubre"
+ },
+ "2026-27_LasPalmas_RealSociedadB": {
+  "arbitro": "Pablo Morales Moreno",
+  "rfef": "Pablo Morales",
+  "var": "David Gálvez",
+  "fecha": "2026-10-24",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_11_sabado.pdf?cb=0437d515",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-24-de-octubre-de-octubre"
+ },
+ "2026-27_Almería_RealOviedo": {
+  "arbitro": "Germán Cid Camacho",
+  "rfef": "Germán Cid",
+  "var": "Guillermo Cuadra",
+  "fecha": "2026-10-24",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_11_sabado.pdf?cb=0437d515",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-24-de-octubre-de-octubre"
+ },
+ "2026-27_Granada_Valladolid": {
+  "arbitro": "Javier Iglesias Villanueva",
+  "rfef": "Francisco Javier Expósito",
+  "var": "Raúl Martín González",
+  "fecha": "2026-10-23",
+  "hora": "20:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_11_viernes.pdf?cb=ffc5cbfb",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-del-viernes-23-de-octubre-en-segunda"
+ },
+ "2026-27_CeltaB_Tenerife": {
+  "arbitro": "Gonzalo Romero Freixas",
+  "rfef": "Gonzalo Romero",
+  "var": "Rubén Ávalos",
+  "fecha": "2026-10-19",
+  "hora": "20:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_10_lunes.pdf?cb=03813c74",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-del-19-de-octubre-en-segunda-division"
+ },
+ "2026-27_Ceuta_RealOviedo": {
+  "arbitro": "José Luis Guzmán Mansilla",
+  "rfef": "José Luis Guzmán",
+  "var": "Javier Iglesias",
+  "fecha": "2026-10-18",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_10_domingo.pdf?cb=1562a3c5",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-18-de-octubre-en"
+ },
+ "2026-27_Granada_Cádiz": {
+  "arbitro": "Rafael Sánchez López",
+  "rfef": "Rafael Sánchez",
+  "var": "Jorge Figueroa",
+  "fecha": "2026-10-18",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_10_domingo.pdf?cb=1562a3c5",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-18-de-octubre-en"
+ },
+ "2026-27_Girona_Andorra": {
+  "arbitro": "Dámaso Arcediano Monescillo",
+  "rfef": "Dámaso Arcediano",
+  "var": "José Antonio López",
+  "fecha": "2026-10-18",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_10_domingo.pdf?cb=1562a3c5",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-18-de-octubre-en"
+ },
+ "2026-27_Valladolid_Eldense": {
+  "arbitro": "José Antonio Sánchez Villalobos",
+  "rfef": "José Antonio Villalobos",
+  "var": "Luis Mario Milla",
+  "fecha": "2026-10-18",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_10_domingo.pdf?cb=1562a3c5",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-18-de-octubre-en"
+ },
+ "2026-27_Burgos_Sabadell": {
+  "arbitro": "Manuel Ángel Pérez Hernández",
+  "rfef": "Manuel Ángel Pérez",
+  "var": "Juan Luis Pulido",
+  "fecha": "2026-10-18",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_10_domingo.pdf?cb=1562a3c5",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-18-de-octubre-en"
+ },
+ "2026-27_RealSociedadB_Almería": {
+  "arbitro": "Alejandro Ojaos Valera",
+  "rfef": "Alejandro Ojaos",
+  "var": "Valentín Pizarro",
+  "fecha": "2026-10-17",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_10_sabado.pdf?cb=d7a9e7e9",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-17-de-octubre-en-segunda"
+ },
+ "2026-27_Eibar_Mallorca": {
+  "arbitro": "Iosu Galech Apezteguía",
+  "rfef": "Iosu Galech",
+  "var": "Juan Luis Pulido",
+  "fecha": "2026-10-17",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_10_sabado.pdf?cb=d7a9e7e9",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-17-de-octubre-en-segunda"
+ },
+ "2026-27_SportingGijón_Albacete": {
+  "arbitro": "Alejandro Morilla Turrión",
+  "rfef": "Alejandro Morilla",
+  "var": "Guillermo Cuadra",
+  "fecha": "2026-10-17",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_10_sabado.pdf?cb=d7a9e7e9",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-17-de-octubre-en-segunda"
+ },
+ "2026-27_LasPalmas_Castellón": {
+  "arbitro": "Germán Cid Camacho",
+  "rfef": "Germán Cid",
+  "var": "Luis Mario Milla",
+  "fecha": "2026-10-17",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_10_sabado.pdf?cb=d7a9e7e9",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-17-de-octubre-en-segunda"
+ },
+ "2026-27_Leganés_Córdoba": {
+  "arbitro": "Eder Mallo Fernández",
+  "rfef": "Eder Mallo",
+  "var": "José Antonio López",
+  "fecha": "2026-10-16",
+  "hora": "20:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_10_viernes.pdf?cb=7375aee4",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-del-viernes-16-de-octubre-en-segunda"
+ },
+ "2026-27_Valladolid_Albacete": {
+  "arbitro": "Daniel Miranda Bolaño",
+  "rfef": "Daniel Miranda",
+  "var": "Iván Caparrós",
+  "fecha": "2026-10-12",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_9_lunes.pdf?cb=e90361c7",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-lunes-12-de-octubre-de-segunda"
+ },
+ "2026-27_Burgos_Granada": {
+  "arbitro": "Salvador Lax Franco",
+  "rfef": "Salvador Lax",
+  "var": "David Gálvez",
+  "fecha": "2026-10-12",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_9_lunes.pdf?cb=e90361c7",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-lunes-12-de-octubre-de-segunda"
+ },
+ "2026-27_RealOviedo_Eibar": {
+  "arbitro": "Pablo Morales Moreno",
+  "rfef": "Pablo Morales",
+  "var": "Luis Mario Milla",
+  "fecha": "2026-10-12",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_9_lunes.pdf?cb=e90361c7",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-lunes-12-de-octubre-de-segunda"
+ },
+ "2026-27_Tenerife_Girona": {
+  "arbitro": "Daniel Palencia Caballero",
+  "rfef": "Daniel Palencia",
+  "var": "Carlos Del Cerro",
+  "fecha": "2026-10-12",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_9_lunes.pdf?cb=e90361c7",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-lunes-12-de-octubre-de-segunda"
+ },
+ "2026-27_Andorra_Castellón": {
+  "arbitro": "Abraham Domínguez Cervantes",
+  "rfef": "Abraham Domínguez",
+  "var": "David Gálvez",
+  "fecha": "2026-10-11",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_9_domingo.pdf?cb=57e2e2ba",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-11-de-octubre-en"
+ },
+ "2026-27_Mallorca_LasPalmas": {
+  "arbitro": "Gorka Etayo Herrera",
+  "rfef": "Gorka Etayo",
+  "var": "Iván Caparrós",
+  "fecha": "2026-10-11",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_9_domingo.pdf?cb=57e2e2ba",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-11-de-octubre-en"
+ },
+ "2026-27_Cádiz_SportingGijón": {
+  "arbitro": "Saúl Ais Reig",
+  "rfef": "Saúl Ais",
+  "var": "Rubén Ávalos",
+  "fecha": "2026-10-11",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_9_domingo.pdf?cb=57e2e2ba",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-11-de-octubre-en"
+ },
+ "2026-27_Ceuta_Sabadell": {
+  "arbitro": "Ángel Caro",
+  "rfef": "Ángel Caro",
+  "var": "Álvaro Moreno",
+  "fecha": "2026-10-10",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_9_sabado.pdf?cb=526194f0",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-10-de-octubre-en-segunda"
+ },
+ "2026-27_Eldense_Córdoba": {
+  "arbitro": "Daniel Clemente",
+  "rfef": "Daniel Clemente",
+  "var": "Carlos Del Cerro",
+  "fecha": "2026-10-10",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_9_sabado.pdf?cb=526194f0",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-10-de-octubre-en-segunda"
+ },
+ "2026-27_Córdoba_Tenerife": {
+  "arbitro": "Alejandro Ojaos Valera",
+  "rfef": "Alejandro Ojaos",
+  "var": "Rubén Ávalos",
+  "fecha": "2026-10-05",
+  "hora": "20:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_8_lunes_0.pdf?cb=2399a970",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-del-lunes-5-de-octubre-en-segunda"
+ },
+ "2026-27_SportingGijón_CeltaB": {
+  "arbitro": "Germán Cid Camacho",
+  "rfef": "Germán Cid",
+  "var": "José Antonio López",
+  "fecha": "2026-10-04",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_8_domingo_0.pdf?cb=5c1eeeab",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-4-de-octubre-en-segunda"
+ },
+ "2026-27_Castellón_Ceuta": {
+  "arbitro": "Sergio Escriche",
+  "rfef": "Sergio Escriche",
+  "var": "Raúl Martín González",
+  "fecha": "2026-10-04",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_8_domingo_0.pdf?cb=5c1eeeab",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-4-de-octubre-en-segunda"
+ },
+ "2026-27_Girona_Mallorca": {
+  "arbitro": "Eder Mallo Fernández",
+  "rfef": "Eder Mallo",
+  "var": "Jorge Figueroa",
+  "fecha": "2026-10-04",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_8_domingo_0.pdf?cb=5c1eeeab",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-4-de-octubre-en-segunda"
+ },
+ "2026-27_Sabadell_Andorra": {
+  "arbitro": "José Luis Guzmán Mansilla",
+  "rfef": "José Luis Guzmán",
+  "var": "David Gálvez",
+  "fecha": "2026-10-04",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_8_domingo_0.pdf?cb=5c1eeeab",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-4-de-octubre-en-segunda"
+ },
+ "2026-27_Almería_Burgos": {
+  "arbitro": "Iosu Galech Apezteguía",
+  "rfef": "Iosu Galech",
+  "var": "Iván Caparrós",
+  "fecha": "2026-10-03",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_8_sabado.pdf?cb=599457c8",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-3-de-octubre-en-segunda"
+ },
+ "2026-27_Eldense_RealOviedo": {
+  "arbitro": "Rafael Sánchez López",
+  "rfef": "Rafael Sánchez",
+  "var": "Alejandro Muñiz",
+  "fecha": "2026-10-02",
+  "hora": "20:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_8_viernes.pdf?cb=8f123924",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-del-viernes-2-de-octubre-en-segunda"
+ },
+ "2026-27_LasPalmas_CeltaB": {
+  "arbitro": "Juan Manuel Gordillo",
+  "rfef": "Juan Manuel Gordillo",
+  "var": "Iván Caparrós",
+  "fecha": "2026-12-12",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_18_sabado.pdf?cb=4f367e1c",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-12-de-diciembre-en-0"
+ },
+ "2026-27_Andorra_RealOviedo": {
+  "arbitro": "Juan Manuel Gordillo",
+  "rfef": "Juan Manuel Gordillo",
+  "var": "Iván Caparrós",
+  "fecha": "2026-12-05",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_17_sabado_0.pdf?cb=862c67a4",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-5-de-diciembre-en-0"
+ },
+ "2026-27_Tenerife_Mallorca": {
+  "arbitro": "Juan Manuel Gordillo",
+  "rfef": "Juan Manuel Gordillo",
+  "var": "Javier Iglesias",
+  "fecha": "2026-11-21",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_15_sabado.pdf?cb=6042f0bb",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-21-de-noviembre-en-0"
+ },
+ "2026-27_Leganés_Albacete": {
+  "arbitro": "Juan Manuel Gordillo",
+  "rfef": "Juan Manuel Gordillo",
+  "var": "Daniel Jesús Trujillo",
+  "fecha": "2026-11-07",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_13_sabado.pdf?cb=ccbeaee6",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-7-de-noviembre-en-0"
+ },
+ "2026-27_Córdoba_Eibar": {
+  "arbitro": "Juan Manuel Gordillo",
+  "rfef": "Juan Manuel Gordillo",
+  "var": "Carlos Del Cerro",
+  "fecha": "2026-10-24",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_11_sabado.pdf?cb=0437d515",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-24-de-octubre-de-octubre"
+ },
+ "2026-27_CeltaB_RealSociedadB": {
+  "arbitro": "Juan Manuel Gordillo",
+  "rfef": "Juan Manuel Gordillo",
+  "var": "David Gálvez",
+  "fecha": "2026-10-10",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_9_sabado.pdf?cb=526194f0",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-10-de-octubre-en-segunda"
+ },
+ "2026-27_Sabadell_Córdoba": {
+  "arbitro": "Juan Manuel Gordillo",
+  "rfef": "Juan Manuel Gordillo",
+  "var": "Iván Caparrós",
+  "fecha": "2026-09-07",
+  "hora": "20:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_4_lunes.pdf?cb=cb849202",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-lunes-7-de-septiembre-de"
+ },
+ "2026-27_Eibar_Valladolid": {
+  "arbitro": "Juan Manuel Gordillo",
+  "rfef": "Juan Manuel Gordillo",
+  "var": "Jorge Figueroa",
+  "fecha": "2026-08-23",
+  "hora": "17:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_2_domingo.pdf?cb=5dba1039",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-23-de-agosto-de-segunda"
  }
 }

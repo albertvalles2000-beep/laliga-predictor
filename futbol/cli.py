@@ -192,6 +192,11 @@ def cmd_prepartido(args):
         except Exception as e:  # noqa: BLE001  (si la RFEF no responde, el prepartido sigue igual)
             print(f"Designaciones de la RFEF no disponibles ({e.__class__.__name__}); se sigue sin ellas.")
         apifootball.actualizar(partido=args.partido, horas=args.horas)
+    try:                # bajas que la prensa ya da en tres medios (aprobado el 14/12/2026): se proponen, no se apuntan solas
+        from . import detector_bajas
+        print(detector_bajas.informe(dias=max(1.0, args.horas / 24 + 0.5)))
+    except Exception as e:  # noqa: BLE001
+        print(f"Detector de bajas no disponible ({e.__class__.__name__}).")
     res = engine.predict_upcoming(days_ahead=10, lo=args.cuota_min, hi=args.cuota_max,
                                   lineup_hours=6.0 if args.partido else args.horas)
     if res is None:
@@ -226,6 +231,12 @@ def cmd_prepartido(args):
     print(f"Panel: {report.build_report(res=res, lo=args.cuota_min, hi=args.cuota_max)} ({time.time() - t0:.0f}s en total)")
     if not args.no_guardar:
         persist(f"Prepartido {args.partido or ''} {pd.Timestamp.now():%d/%m %H:%M}".strip())
+
+
+def cmd_detector_bajas(args):
+    """Titulares de prensa que dan a un jugador como baja, agrupados y contados con la regla de fuentes."""
+    from . import detector_bajas
+    print(detector_bajas.informe(dias=args.dias))
 
 
 def cmd_prepartidos(args):
@@ -1245,6 +1256,8 @@ def main(argv=None):
     s.add_argument("--motivo", help="qué tiene, en pocas palabras, tal como lo dice la fuente («Lesión muscular en el muslo»); se enseña en el panel")
     s.add_argument("--hasta", metavar="AAAA-MM-DD", help="fecha de vuelta que da la fuente: la baja sigue hasta ese día aunque el equipo juegue")
     s.set_defaults(f=cmd_bajas)
+    s = sub.add_parser("detector-bajas", help="bajas que da la prensa (tres medios o el club) para los próximos días")
+    s.add_argument("--dias", type=float, default=4); s.set_defaults(f=cmd_detector_bajas)
     s = sub.add_parser("designaciones", help="apunta los árbitros de las designaciones oficiales del CTA (RFEF)")
     s.set_defaults(f=cmd_designaciones)
     s = sub.add_parser("arbitro"); s.add_argument("equipo"); s.add_argument("arbitro")

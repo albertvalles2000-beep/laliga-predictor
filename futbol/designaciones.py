@@ -99,6 +99,12 @@ def leer_pdf(url: str) -> list[dict]:
     return [p for p in out if p["arbitro"]]
 
 
+_NOMBRES_PILA = {"juan", "jose", "manuel", "luis", "carlos", "antonio", "francisco", "javier", "miguel", "angel", "alejandro",
+                 "david", "daniel", "pablo", "jesus", "pedro", "alberto", "sergio", "ivan", "adrian", "mario", "jorge", "raul",
+                 "ruben", "victor", "oscar", "eduardo", "fernando", "ricardo", "alvaro", "guillermo", "ignacio", "maria",
+                 "andres", "jaime", "rafael", "isidro", "cesar", "hector", "gonzalo", "diego", "marcos", "enrique"}
+
+
 def nombre_nuestro(rfef: str, conocidos: list[str], recientes: set | None = None) -> str | None:
     """«Luis Bestard» → «Bestard Servera»: el árbitro del histórico (apellidos, como BDFutbol) cuyos apellidos salen en
     el nombre de la RFEF. Si empatan varios («Carlos Muñiz»: Muñiz Muñoz y Muñiz Ruiz), el que pita esta temporada. Si
@@ -110,8 +116,11 @@ def nombre_nuestro(rfef: str, conocidos: list[str], recientes: set | None = None
         ct = _n(c).split()
         # Primera guarda apellidos («Bestard Servera»): el primero tiene que salir tras el nombre de pila. Segunda
         # guarda el nombre entero («Alejandro Ojaos Valera»): lo que da la RFEF tras el nombre tiene que estar dentro.
+        comun = set(ct) & set(tk)
+        if not comun - _NOMBRES_PILA:     # solo coinciden nombres de pila («Juan Manuel Gordillo» no es «Manuel Ruiz»)
+            continue
         if ct and (ct[0] in tk[1:] or (resto and resto <= set(ct) and tk[0] in ct)):
-            puntos[c] = len(set(ct) & set(tk))
+            puntos[c] = len(comun)
     if not puntos:
         return rfef                                   # árbitro nuevo: el nombre tal como lo da la RFEF
     top = max(puntos.values())
@@ -157,4 +166,68 @@ def actualizar(verbose: bool = False) -> list[dict]:
                 hechos.append({"partido": f"{h} - {a}", "arbitro": nom, "rfef": p["arbitro"], "fuente": pdf})
     if hechos:
         REGISTRO.write_text(json.dumps(reg, ensure_ascii=False, indent=1), encoding="utf-8")
+    return hechos
+
+
+def rellenar(paginas: int = 25, verbose: bool = False) -> list[dict]:
+    """Árbitro de los partidos YA jugados de la temporada que no lo tienen (en Segunda ESPN no lo da en más de la mitad):
+    recorre la lista de designaciones del CTA hacia atrás, página a página, y apunta el de cada partido con su PDF. Es una
+    consulta por lotes de una sola vez; después basta `actualizar` antes de cada jornada."""
+    m = db.load_matches()
+    equipos = sorted(set(m.home) | set(m.away))
+    jug = m[m.played]
+    tem = jug.season.max()
+    falta = jug[(jug.season == tem) & jug.referee.isna()]
+    if falta.empty:
+        return []
+    desde = falta.date.min()
+    conocidos = m.referee.dropna().astype(str).tolist()
+    recientes = set(jug[jug.season == tem].referee.dropna().astype(str))
+    try:
+        reg = json.loads(REGISTRO.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        reg = {}
+    hechos, vistas = [], set()
+    import pandas as pd
+    for pg in range(paginas):
+        r = _get(LISTA + (f"?page={pg}" if pg else ""))
+        if r is None:
+            break
+        lista = []
+        for href, txt in re.findall(r'href="(/es/noticias/designaciones-[^"]+)"[^>]*>(.*?)</a>', r.text, re.S):
+            t = html.unescape(re.sub(r"<[^>]+>|\s+", " ", txt)).strip()
+            if t and href not in vistas and _n(LIGA) in _n(t):
+                vistas.add(href)
+                lista.append(RAIZ + href)
+        fechas = []
+        for noticia in lista:
+            for pdf in _pdfs(noticia):
+                for p in leer_pdf(pdf):
+                    fechas.append(p["fecha"])
+                    h, a = _equipo(p["local"], equipos), _equipo(p["visitante"], equipos)
+                    if not h or not a:
+                        continue
+                    f = pd.Timestamp(p["fecha"])
+                    c = falta[(falta.home == h) & (falta.away == a) & ((falta.date - f).abs() <= pd.Timedelta(days=1))]
+                    if c.empty or c.iloc[0].match_id in reg:
+                        continue
+                    mid = c.iloc[0].match_id
+                    nom = nombre_nuestro(p["arbitro"], conocidos, recientes)
+                    if not nom:
+                        if verbose:
+                            print(f"  {h} - {a}: «{p['arbitro']}» puede ser más de un árbitro; se deja")
+                        continue
+                    bajas.set_referee(mid, nom)
+                    reg[mid] = {"arbitro": nom, "rfef": p["arbitro"], "var": p["var"], "fecha": p["fecha"], "hora": p["hora"],
+                                "fuente": pdf, "noticia": noticia}
+                    hechos.append({"match_id": mid, "partido": f"{h} - {a}", "arbitro": nom})
+        if verbose:
+            print(f"  página {pg}: {len(lista)} noticias, {len(hechos)} árbitros apuntados")
+        if fechas and min(fechas) < str(desde.date()):
+            break
+    if hechos:
+        REGISTRO.write_text(json.dumps(reg, ensure_ascii=False, indent=1), encoding="utf-8")
+        with db.connect() as con:            # para que valga ya, sin esperar al próximo refresco (que lo hace igual)
+            con.executemany("UPDATE matches SET referee = ? WHERE match_id = ? AND referee IS NULL",
+                            [(x["arbitro"], x["match_id"]) for x in hechos])
     return hechos

@@ -163,10 +163,10 @@ def _es_final(txt: str, nom, equipos, md) -> bool:
                for x in _jugados(equipos) if x[0] == x[0] and x[0] is not None and int(x[0]) == int(md))
 
 
-def tarjetas_html(lineas, equipos, img, esc, md: int | None = None, enlaza=None) -> str:
+def tarjetas_html(lineas, equipos, img, esc, md: int | None = None, enlaza=None, linea=None) -> str:
     """Las líneas del resumen, una tarjeta por línea: escudos de los equipos que nombra, la cifra en grande y la frase.
     `img(equipo)` pinta el escudo y `esc` escapa el texto (cada página tiene los suyos); `enlaza`, si se da, pinta la
-    frase con los nombres de los jugadores enlazados a su ficha. Si la cifra es un marcador, sus dos escudos van en el
+    frase con los nombres de los jugadores enlazados a su ficha, y `linea`, la línea de goles bajo el marcador. Si la cifra es un marcador, sus dos escudos van en el
     orden del partido (local y visitante) y un tercer equipo que nombre la frase va aparte y más pequeño (11/12/2026:
     «Valencia, Getafe y Levante · 0-3» se leía como si el Valencia hubiera perdido 0-3)."""
     out = ""
@@ -177,6 +177,8 @@ def tarjetas_html(lineas, equipos, img, esc, md: int | None = None, enlaza=None)
             otros = [t for t in nom if t not in p[:2]][:1]
             cr = (img(p[0]) + img(p[1]) + (f"<span class='j5k-x' title='También sale: {esc(otros[0])}'>{img(otros[0])}</span>" if otros else ""))
             dato = f"<b class='j5k-d'>{p[2]}<i>-</i>{p[3]}</b>"
+            if linea:     # `linea(local, visitante)`: la línea pequeña con el minuto de cada gol, debajo del marcador
+                dato += linea(p[0], p[1]) or ""
         else:   # con la jornada sabida, un marcador que no es el final de un partido de los equipos que nombra no va en grande
             cr, dato = "".join(img(t) for t in nom[:3]), dato_html(l, marcador=md is None or _es_final(l, nom, equipos, md))
         out += f"<div class='j5k'><span class='j5k-t'><span class='j5k-c'>{cr}</span><em>{i}</em></span>{dato}<p>{enlaza(l) if enlaza else esc(l)}</p></div>"

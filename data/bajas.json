@@ -511,5 +511,20 @@
     ],
     "motivo": "Lesión en el sóleo de la pierna izquierda; fuera lo que queda de 2026",
     "hasta": "2026-12-31"
+  },
+  {
+    "equipo": "Alavés",
+    "jugador": "Hugo Novoa",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-18",
+    "fuente": "https://www.elcorreo.com/alaves/novoa-sufre-rotura-ligamento-lateral-rodilla-20261217163300-nt.html",
+    "fuentes": [
+      "https://www.elcorreo.com/alaves/novoa-sufre-rotura-ligamento-lateral-rodilla-20261217163300-nt.html",
+      "https://as.com/futbol/hugo-novoa-tiene-roto-el-ligamento-colateral-medial-f202612-n/",
+      "https://www.marca.com/futbol/alaves/2026/12/17/novoa-sufre-rotura-ligamento-colateral-medial.html"
+    ],
+    "motivo": "Rotura del ligamento colateral medial de la rodilla izquierda",
+    "hasta": "2027-01-27"
   }
 ]

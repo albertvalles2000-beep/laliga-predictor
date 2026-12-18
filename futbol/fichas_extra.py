@@ -2301,6 +2301,63 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
             f"<nav class='lc-ch' aria-label='Partes del análisis'>{chips}</nav><div class='lc-v'>{pans}</div>{tk}</div></aside>")
 
 
+def mini_marcas(r, inc: dict | None) -> list:
+    """Los goles y las rojas de un partido para la línea pequeña: [lado ('home'/'away'), posición 0-100, 'g'/'r', minuto,
+    título]. Vacía si los goles de la narración no cuadran con el marcador."""
+    ev = (inc or {}).get("ev") or []
+    goles = [x for x in ev if x.get("tipo") in ("g", "pp")]
+    fh, fa = _v(r, "fthg"), _v(r, "ftag")
+    if fh is None or fa is None or len(goles) != int(fh) + int(fa):
+        return []
+    marcas = []
+    for x in ev:
+        t = x.get("tipo")
+        if t == "A" and x.get("doble"):
+            t = "R"
+        if t not in ("g", "pp", "R"):
+            continue
+        pos = _pos_min(x.get("min"))
+        lado = x.get("para") if t in ("g", "pp") else x.get("lado")
+        if pos is None or lado not in ("home", "away"):
+            continue
+        mn = re.sub(r"\s+", "", str(x.get("min") or ""))
+        tit = ("Gol" if t == "g" else "Gol en propia puerta" if t == "pp" else "Roja") + f" · {mn}"
+        marcas.append([lado, round(pos, 1), "g" if t in ("g", "pp") else "r", mn, tit])
+    return sorted(marcas, key=lambda z: z[1])
+
+
+def mini_linea_de(marcas: list, home: str, away: str, clase: str = "lcl") -> str:
+    """Pinta la línea pequeña con las marcas de `mini_marcas`: goles del local encima, del visitante debajo y el minuto
+    junto a cada uno (dos seguidos del mismo lado comparten rótulo)."""
+    if not marcas:
+        return ""
+    items, ult = [], {}
+    for lado, pos, k, mn, tit in marcas:
+        it = {"lado": lado, "pos": pos, "k": k, "mn": [mn], "tit": tit}
+        j = ult.get(lado)
+        if j is not None and pos - items[j]["pos"] < 9:     # dos sucesos seguidos del mismo lado: un solo rótulo
+            items[j]["mn"].append(mn)
+            it["mn"] = []
+        ult[lado] = len(items) if it["mn"] else ult.get(lado)
+        items.append(it)
+    h = ""
+    for it in items:
+        al = " ai" if it["pos"] < 7 else " ad" if it["pos"] > 90 else ""
+        em = f"<em>{e(' · '.join(it['mn']))}</em>" if it["mn"] else ""
+        h += (f"<span class='lcl-k {it['k']} {'up' if it['lado'] == 'home' else 'dn'}{al}' style='left:{it['pos']:.1f}%' "
+              f"title='{e(it['tit'])}'><i></i>{em}</span>")
+    return (f"<div class='{clase}' role='img' aria-label='La línea del partido: los goles del {e(N.corto(home))} arriba y los del "
+            f"{e(N.corto(away))} abajo'><div class='lcl-t'><b></b>{h}</div>"
+            f"<div class='lcl-x'><span>0'</span><span>Desc.</span><span>90'</span></div></div>")
+
+
+def mini_linea(r, inc: dict | None) -> str:
+    """La línea del partido en pequeño para la columna de la crónica (aprobada el 14/12/2026, «Sucesos en la columna»):
+    una raya de 0' a 90' con el descanso, los goles del local encima y los del visitante debajo con su minuto, y las rojas.
+    Sin nombres: los goleadores ya van justo encima, en la cabecera."""
+    return mini_linea_de(mini_marcas(r, inc), r.home, r.away)
+
+
 def columna_jugado_html(r, x: dict | None = None) -> str:
     """La columna fija de «Crónica y análisis» de un partido jugado (13/12/2026, aprobada con un «vale»): el estadio con
     el marcador y los goleadores arriba, y debajo lo que va con cada bloque: las cifras reales, lo previsto frente a lo
@@ -2324,7 +2381,7 @@ def columna_jugado_html(r, x: dict | None = None) -> str:
     head = (f"<div class='lc-hd{' ft' if fn else ''}'{est}><div class='lc-k'><span>{e(md)}</span><span>{e(cuando)} · Final</span></div>"
             f"<div class='lc-m'><div>{lk_t(home, 52)}<b>{e(N.corto(home))}</b></div><strong class='lc-sc'>{fh}<i>–</i>{fa}</strong>"
             f"<div>{lk_t(away, 52)}<b>{e(N.corto(away))}</b></div></div>"
-            + (f"<div class='lc-gls'>{gol}</div>" if gol else "") + "</div>")
+            + (f"<div class='lc-gls'>{gol}</div>" if gol else "") + mini_linea(r, x.get("inc")) + "</div>")
     P = {}
     # la crónica: el partido en cifras (lo real)
     poss = x.get("poss")
@@ -2502,6 +2559,19 @@ COL_CSS = """
 .lc-tk-q b { font: 400 24px Anton, sans-serif; background: #12263a; color: #f0b23e; padding: 2px 11px; border-radius: 6px; transform: rotate(-3deg); }
 .lc-sc { font: 400 46px/1 Anton, sans-serif; color: #fff; letter-spacing: .02em; padding: 0 6px; }
 .lc-sc i { font-style: normal; color: #f0b23e; margin: 0 6px; }
+.lcl { margin: 12px 2px 0; }
+.lcl-t { position: relative; height: 46px; }
+.lcl-t > b { position: absolute; left: 0; right: 0; top: 22px; height: 2px; border-radius: 2px; background: rgba(255,255,255,.45); }
+.lcl-t > b::after { content: ""; position: absolute; left: 50%; top: -4px; width: 1px; height: 10px; background: rgba(255,255,255,.6); }
+.lcl-k { position: absolute; top: 0; width: 0; height: 46px; }
+.lcl-k i { position: absolute; left: -4px; top: 19px; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #12263a; }
+.lcl-k.r i { left: -3px; top: 18.5px; width: 6px; height: 9px; border-radius: 1px; background: #e0413a; box-shadow: none; }
+.lcl-k em { position: absolute; left: 0; transform: translateX(-50%); font: 600 10.5px/1 var(--cond, var(--display)); font-style: normal;
+  color: #f0b23e; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lcl-k.up em { top: 3px; } .lcl-k.dn em { bottom: 3px; }
+.lcl-k.r em { color: #ffb3ae; }
+.lcl-k.ai em { left: -4px; transform: none; } .lcl-k.ad em { left: auto; right: -4px; transform: none; }
+.lcl-x { display: flex; justify-content: space-between; margin-top: 3px; font: 500 9.5px var(--cond, var(--display)); letter-spacing: .05em; text-transform: uppercase; color: rgba(255,255,255,.55); }
 .lc-gls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; font-size: 12px; line-height: 1.35; }
 .lc-gls > div { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1px; }
 .lc-gls a, .lc-gls .pl { color: #fff !important; text-decoration: none; font-weight: 600; }

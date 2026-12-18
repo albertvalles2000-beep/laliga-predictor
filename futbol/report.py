@@ -1680,6 +1680,10 @@ CSS += """
 .bjt ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .bjt li { position: relative; padding-left: 14px; display: grid; gap: 1px; font-size: 14px; line-height: 1.3; }
 .bjt li::before { content: ""; position: absolute; left: 0; top: .5em; width: 6px; height: 6px; border-radius: 50%; background: var(--bad); }
+.bjap { margin: 9px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px; font-size: 13.5px; line-height: 1.35; }
+.bjap i { flex: none; width: 9px; height: 12px; border-radius: 2px; background: #f5c400; box-shadow: 0 0 0 1px #c9a100 inset; transform: translateY(1px); }
+.bjap small { font: 700 11px var(--cond, var(--display)); letter-spacing: .06em; text-transform: uppercase; color: #8a6a00; }
+.bjap span { min-width: 0; } .bjap b { font-weight: 600; }
 .bjt li b { font-weight: 600; } .bjt li b .pl { font: inherit; } .bjt li span { font-size: 12.5px; color: var(--muted); } .bjt-0 { margin: 0; font-size: 13px; color: var(--muted); }
 .bj-a { display: grid; gap: 12px; }
 .bj-f { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 16px; }
@@ -4552,9 +4556,38 @@ def bajas_con_registro(bj: list, home: str, away: str, fecha) -> list:
         return bj
 
 
-def bajas_equipos(bj: list, equipos: list, vacio: bool = True) -> str:
-    """Las bajas de cada equipo: escudo y nombre del equipo y, debajo, una viñeta por jugador con lo que tiene."""
+_APERC: dict = {}
+
+
+def apercibidos(m: pd.DataFrame, mid: str, home: str, away: str) -> dict:
+    """{equipo: [jugadores a una amarilla de la sanción]} si este es el próximo partido de liga del equipo (aprobado el
+    14/12/2026, «Apercibidos en la previa»). Solo habituales (titulares en tres de cada diez de sus últimos partidos o más),
+    del que más juega al que menos; sale del recuento de sanciones ya contrastado con las actas."""
+    from . import sanciones
+    try:
+        if id(m) not in _APERC:
+            _APERC.clear()
+            _APERC[id(m)] = sanciones.status(m)
+        st = _APERC[id(m)]
+        pend = m[~m.played.astype(bool)].sort_values("date")
+    except Exception:
+        return {}
+    out = {}
+    for t in (home, away):
+        q = pend[(pend.home == t) | (pend.away == t)]
+        if q.empty or q.iloc[0].match_id != mid:
+            continue
+        L = [w["jugador"] for w in st.get(t, {}).get("apercibidos", []) if w.get("titularidades", 0) >= 0.3]
+        if L:
+            out[t] = L[:6]
+    return out
+
+
+def bajas_equipos(bj: list, equipos: list, vacio: bool = True, aperc: dict | None = None) -> str:
+    """Las bajas de cada equipo: escudo y nombre del equipo y, debajo, una viñeta por jugador con lo que tiene.
+    Con `aperc`, al pie de cada equipo la línea «A una amarilla» con los apercibidos."""
     from . import crests
+    aperc = aperc or {}
     out = ""
     for t in equipos:
         L, vistos = [], set()
@@ -4562,7 +4595,7 @@ def bajas_equipos(bj: list, equipos: list, vacio: bool = True) -> str:
             if b.get("equipo") == t and b["jugador"] not in vistos:
                 vistos.add(b["jugador"])
                 L.append(b)
-        if not L and not vacio:
+        if not L and not vacio and not aperc.get(t):
             continue
         body = ""
         for i, b in enumerate(L):     # 14/12/2026 («lo de bajas es muy cutre»): una tarjeta por jugador con el icono de lo que
@@ -4580,16 +4613,22 @@ def bajas_equipos(bj: list, equipos: list, vacio: bool = True) -> str:
             body += (f"<li class='bjc {tipo}' style='--i:{i}'><i class='bji' aria-hidden='true'></i>"
                      f"<span class='bjc-t'><b>{jl(b['jugador'], t)}</b><span>{e(mo)}</span></span>{vt}</li>")
         n = f"<em class='bjn'>{len(L)}</em>" if L else ""
+        ap = ""
+        if aperc.get(t):
+            ap = ("<p class='bjap'><i aria-hidden='true'></i><small>A una amarilla</small><span>"
+                  + ", ".join(f"<b>{jl(j, t)}</b>" for j in aperc[t]) + "</span></p>")
+        sin = "<p class=bjt-0>Sin bajas confirmadas</p>" if (vacio or not ap) else ""
         out += (f"<div class='bjt'><h5>{crests.img(t, 22)}<span>{e(nombres.corto(t))}</span>{n}</h5>"
-                f"{f'<ul>{body}</ul>' if body else '<p class=bjt-0>Sin bajas confirmadas</p>'}</div>")
+                f"{f'<ul>{body}</ul>' if body else sin}{ap}</div>")
     return out
 
 
-def bajas_cols(bj: list, home: str, away: str) -> str:
-    """Bajas confirmadas en dos columnas, una por equipo."""
-    if not bj:
+def bajas_cols(bj: list, home: str, away: str, aperc: dict | None = None) -> str:
+    """Bajas confirmadas en dos columnas, una por equipo, y los apercibidos al pie de cada una."""
+    if not bj and not aperc:
         return ""
-    return f"<div class='bj2'><h4 class='an-h'>Bajas</h4><div class='bj2-g'>{bajas_equipos(bj, [home, away])}</div></div>"
+    return (f"<div class='bj2'><h4 class='an-h'>Bajas</h4>"
+            f"<div class='bj2-g'>{bajas_equipos(bj, [home, away], aperc=aperc)}</div></div>")
 
 
 def clasif_tab(home: str, away: str) -> str:
@@ -6379,8 +6418,18 @@ def portada_json(md: int) -> None:
         for j_, g_ in pl.groupby("matchday"):
             jstats[str(int(j_))] = [int(len(g_)), int((g_.fthg + g_.ftag).sum()), int((g_.fthg > g_.ftag).sum()),
                                     int((g_.fthg == g_.ftag).sum()), int((g_.fthg < g_.ftag).sum())]
+        # los goles y las rojas de cada partido de las dos últimas jornadas jugadas, para la línea pequeña de «Así fue la
+        # jornada» de la Portada (aprobada el 14/12/2026)
+        gmin = {}
+        try:
+            for r_ in pl[pl.matchday.isin(sorted(pl.matchday.dropna().unique())[-2:])].itertuples():
+                mk_ = _fx.mini_marcas(r_, incidencias(r_.match_id))
+                if mk_:
+                    gmin[f"{r_.home}|{r_.away}"] = mk_
+        except Exception as ex_:
+            print(f"[portada] sin la línea de goles: {ex_}")
         out = {"md": int(md), "featured": clean(fm) if fm else None, "rows": rows, "prev": prev_done, "pick": pick, "apuestas": apuestas,
-               "jstats": jstats,
+               "jstats": jstats, "gmin": gmin,
                # los últimos partidos jugados (la portada los saca de la base por fecha, sean de la jornada que sean)
                "jugados": {mid_: jugado(mid_) for mid_ in pl.sort_values("date").tail(16).match_id},
                "table": table, "scorers": scorers, "assisters": assisters, "updated": pd.Timestamp.now(tz="Europe/Madrid").isoformat()}
@@ -6578,7 +6627,7 @@ def match_views(res) -> tuple[str, str]:
             fm_xi = {}
         au = res.get("autopsy")
         au = au[au.match_id == r.match_id] if au is not None and not au.empty else None
-        bj_html = (f"<p class='note'>Alineaciones: {e(lu_status)}.</p>" if lu_status else "") + bajas_cols(bj, r.home, r.away)
+        bj_html = (f"<p class='note'>Alineaciones: {e(lu_status)}.</p>" if lu_status else "") + bajas_cols(bj, r.home, r.away, apercibidos(MATCHES_REF.get("m"), r.match_id, r.home, r.away))
         picks_html = "".join(safe_card(x, r.home, r.away, r.match_id) for x in sp.itertuples())
         ph = players_html(res.get("players"), r.match_id, r.home, r.away)
         rws = res.get("rows")
@@ -7495,6 +7544,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
                 _pos = ((float(_tbm.loc["home", "possessionPct"]), float(_tbm.loc["away", "possessionPct"]))
                         if _tbm is not None and {"home", "away"} <= set(_tbm.index) else None)
                 _colj = _fx.columna_jugado_html(r, {"goles": _goles_cabecera(r.match_id, r.home, r.away, sc_), "E": E,
+                                                    "inc": incidencias(r.match_id),
                                                     "p": tuple(d["pred_1x2"]) if d else None, "poss": _pos,
                                                     "mm": d.get("marcador_mas_probable") if d else None})
             except Exception as ex:

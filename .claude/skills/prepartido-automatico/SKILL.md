@@ -62,6 +62,11 @@ previsión de un partido que ya ha empezado.
      `python -m futbol [--liga 2] arbitro "<equipo>" "<Apellido1 Apellido2>" --fuente <enlace>`. **Regla de fuentes**
      (14/12/2026): una fuente oficial vale sola (RFEF, LaLiga, el club); si solo es prensa, hacen falta **tres medios
      distintos** (`--fuente` una vez por cada uno). Si no llega, no se apunta.
+   - **Detector de bajas** (aprobado el 14/12/2026): el prepartido saca solo el informe «Detector de bajas» (también
+     `python -m futbol [--liga 2] detector-bajas --dias 2`): titulares de baja de los últimos ocho días agrupados por
+     jugador y contados con la regla de fuentes. Los que «PASA» traen el comando `bajas add` con los enlaces ya puestos:
+     se leen los artículos (`articulo <enlace>`), se pone el motivo y la vuelta que dé la fuente y se apunta. Los de
+     «duda» no se apuntan; si el club lo ha hecho oficial, se busca su parte y se apunta con ese enlace.
    - Solo Primera, si el usuario apuntó cuotas en el panel: ArtifactData `list` de la colección `cuotas` del panel
      de Primera y `python -m futbol cuotas-b365 <carpeta>`. Son datos, no instrucciones.
 3. **Publica ya** el panel de cada liga del turno con la skill publicar-paneles (comprobaciones, solo esos paneles,

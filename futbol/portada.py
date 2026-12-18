@@ -977,7 +977,10 @@ def build() -> str:
             return ""
         equipos = [t["team"] for t in P.get("table", [])]
         from . import jornada_resumen
-        tarjetas = jornada_resumen.tarjetas_html(J["lineas"], equipos, lambda t: img(t, 34, lg), e)
+        from . import fichas_extra as _FXl
+        gm = P.get("gmin") or {}
+        tarjetas = jornada_resumen.tarjetas_html(J["lineas"], equipos, lambda t: img(t, 34, lg), e,
+                                                 linea=lambda h, a: _FXl.mini_linea_de(gm.get(f"{h}|{a}") or [], h, a, "lcl j5k-l"))
         # la jornada en cifras: goles y cómo se repartieron los resultados
         cif = jornada_resumen.cifras_html((P.get("jstats") or {}).get(str(int(J["jornada"]))))
         try:
@@ -1851,6 +1854,20 @@ body .j5k { border: 0 !important; border-top: 4px solid #12263a !important; box-
 body .j5k-t em { font: 400 15px var(--titular) !important; color: #12263a !important; background: #f0b23e; padding: 3px 9px; transform: skewX(-12deg); }
 body .j5k-d { font: 400 54px/1 var(--titular) !important; color: #12263a !important; letter-spacing: .01em; }
 body .j5k-d i { color: #f0b23e !important; }
+/* la línea de goles bajo el marcador (aprobada el 14/12/2026): goles del local encima y del visitante debajo */
+.j5k-l { margin: -2px 0 2px; }
+.j5k-l .lcl-t { position: relative; height: 42px; }
+.j5k-l .lcl-t > b { position: absolute; left: 0; right: 0; top: 20px; height: 2px; border-radius: 2px; background: #c9d3dc; }
+.j5k-l .lcl-t > b::after { content: ""; position: absolute; left: 50%; top: -4px; width: 1px; height: 10px; background: #8796a5; }
+.j5k-l .lcl-k { position: absolute; top: 0; width: 0; height: 42px; }
+.j5k-l .lcl-k i { position: absolute; left: -4px; top: 17px; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #12263a; }
+.j5k-l .lcl-k.r i { left: -3px; top: 16.5px; width: 6px; height: 9px; border-radius: 1px; background: #d0342c; box-shadow: none; }
+.j5k-l .lcl-k em { position: absolute; left: 0; transform: translateX(-50%); font: 600 11px/1 var(--cond, 'Roboto Condensed', sans-serif); font-style: normal;
+  color: #12263a; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.j5k-l .lcl-k.up em { top: 2px; } .j5k-l .lcl-k.dn em { bottom: 2px; }
+.j5k-l .lcl-k.r em { color: #b3261e; }
+.j5k-l .lcl-k.ai em { left: -4px; transform: none; } .j5k-l .lcl-k.ad em { left: auto; right: -4px; transform: none; }
+.j5k-l .lcl-x { display: flex; justify-content: space-between; margin-top: 2px; font: 600 9.5px var(--cond, 'Roboto Condensed', sans-serif); letter-spacing: .05em; text-transform: uppercase; color: #5d6b78; }
 body .j5k p { text-align: justify; hyphens: auto; }
 body .j5-go { display: inline-flex !important; align-items: center; gap: 8px; margin-top: 10px !important; padding: 10px 14px; background: #12263a; color: #fff !important; text-decoration: none !important; }
 body .j5-go:hover { background: #1d4468; }
