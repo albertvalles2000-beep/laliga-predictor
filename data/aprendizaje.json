@@ -258,6 +258,13 @@
    "estado": "descartado",
    "nota": "cabeza −2,5/−1,1 %, balón parado −1,2/−2,1 %, contragolpe −0,4/+0,5 %",
    "probado": "2026-12-18"
+  },
+  "lectura|causa-marcador-calculada": {
+   "primera_vez": "2026-12-18",
+   "semanas": 0,
+   "estado": "adoptado",
+   "nota": "error a posteriori −3 a −20 % en 18 celdas; Primera tiros, córners y posesión; Segunda córners y posesión (f_gan de tiros 0,98/1,03)",
+   "probado": "2026-12-18"
   }
  },
  "semanas": [

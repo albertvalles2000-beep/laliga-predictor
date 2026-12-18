@@ -77,9 +77,17 @@ def patrones() -> tuple[list[dict], dict]:
             n, real, prev = len(g), float(g.ok.mean()), float(g.p.mean())
             z = _z(real, prev, n)
             if n >= N_PATRON and abs(z) >= Z_PATRON:
+                # 18/12/2026 (causa «marcador» calculada, futbol/marcador.py): los fallos que explica el marcador no son
+                # nuestros; si sin ellos ya no falta acierto, el patrón se apunta pero no pasa a «para probar».
+                nm_ = int((g.marcador == "marcador").sum()) if "marcador" in g else 0
+                z_sin = _z(min(1.0, real + nm_ / n), prev, n)
+                cuenta = not (z < 0 and z_sin > -Z_PATRON)
+                extra = f"; {nm_} de los {int((g.ok == 0).sum())} fallos los explica el marcador" if nm_ else ""
                 out.append({"clave": f"lectura|{liga}|{tipo}", "tipo": "lectura", "texto":
-                            f"{liga} · {tipo}: se cumple un {100 * real:.0f} % y prometíamos un {100 * prev:.0f} % ({n} casos)",
-                            "z": round(z, 1), "n": n, "sentido": "menos de lo prometido" if z < 0 else "más de lo prometido"})
+                            f"{liga} · {tipo}: se cumple un {100 * real:.0f} % y prometíamos un {100 * prev:.0f} % ({n} casos{extra})"
+                            + ("" if cuenta else ". Sin los fallos del marcador cumple lo prometido: no se prueba"),
+                            "z": round(z, 1), "n": n, "cuenta": cuenta,
+                            "sentido": "menos de lo prometido" if z < 0 else "más de lo prometido"})
         for liga, g0 in L.groupby("liga"):
             filas = []
             for _, r in g0.iterrows():
@@ -140,7 +148,7 @@ def actualizar(hoy: str | None = None) -> dict:
         if e.get("ultima_vez") != hoy:
             e["semanas"] += 1
         e.update(ultima_vez=hoy, texto=p["texto"], z=p["z"], n=p["n"], tipo=p["tipo"])
-        if e["estado"] == "nuevo" and e["semanas"] >= 2 and p["tipo"] != "equipo":
+        if e["estado"] == "nuevo" and e["semanas"] >= 2 and p["tipo"] != "equipo" and p.get("cuenta", True):
             e["estado"] = "para probar"
         if p["tipo"] == "equipo":
             e["estado"] = "vigilar"

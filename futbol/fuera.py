@@ -174,7 +174,9 @@ def por_explicar(dias: int = 7) -> list[dict]:
     p1 = _nuestro_1x2(liga, mids)
     with sqlite3.connect(DBS[liga]) as con:
         ph = ",".join("?" * len(mids))
-        L = pd.read_sql(f"SELECT match_id, tipo, punto, real, ok, p FROM lectura_eval WHERE version = ? AND ok = 0 AND p >= ? "
+        cols = [x[1] for x in con.execute("PRAGMA table_info(lectura_eval)").fetchall()]
+        mc = ", marcador" if "marcador" in cols else ""
+        L = pd.read_sql(f"SELECT match_id, tipo, punto, real, ok, p{mc} FROM lectura_eval WHERE version = ? AND ok = 0 AND p >= ? "
                         f"AND match_id IN ({ph})", con, params=[LECTURA_VERSION, P_PUNTO, *mids])
     try:
         from . import analyst
@@ -196,7 +198,11 @@ def por_explicar(dias: int = 7) -> list[dict]:
                 puntos.append({"clave": "resultado", "texto": f"Resultado: el favorito era {quien} y salió {res} ({int(r.fthg)}-{int(r.ftag)})",
                                "p": float(p[k])})
         for x in L[L.match_id == r.match_id].sort_values("p", ascending=False).itertuples():
-            puntos.append({"clave": f"lectura|{x.punto}", "texto": f"Lectura: {x.punto} (real {x.real})", "p": float(x.p)})
+            # 18/12/2026: causa «marcador» calculada (futbol/marcador.py); «marcador» es una pista, no la causa apuntada
+            mk_ = getattr(x, "marcador", None)
+            nota_ = {"marcador": " · calculado: lo explica el marcador", "no es el marcador": " · calculado: no es el marcador"}.get(mk_, "")
+            puntos.append({"clave": f"lectura|{x.punto}", "texto": f"Lectura: {x.punto} (real {x.real}){nota_}", "p": float(x.p),
+                           "marcador_calculado": mk_})
         if len(au):
             for x in au[au.match_id == r.match_id].itertuples():
                 puntos.append({"clave": f"tesis|{x.n}", "texto": f"Tesis {x.n}: {x.tesis} (real {x.real})", "p": float(x.confianza)})

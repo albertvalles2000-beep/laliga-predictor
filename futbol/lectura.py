@@ -520,10 +520,12 @@ def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | Non
             f"la presión {N.del_(nx)} sobre la salida {N.del_(ny)}")
         # 4. bloque bajo contra posesión sin profundidad
         f = np.sqrt(P(Y, "posesion") * (1 - P(Y, "pct_area")) * (1 - P(X, "posesion")))
-        add(f, "ataque", f"{N.el(ny, True)} tendrá el balón ({_f(Y['posesion'], 0)} % de media), pero le cuesta pisar el área: solo el "
-                         f"{_f(100 * Y['pct_area'], 0)} % de sus tiros salen de dentro. Contra un rival que se repliega como {N.el(nx)}, "
-                         f"le costará sacar ocasiones claras.",
-            f"Tiros {N.del_(ny)} desde fuera del área", (ny, "pct_area", "<="),
+        # 18/12/2026, del revés (decisión del usuario): el punto era «tirará tanto o más de lejos que su media» y se cumplía un
+        # 42-50 % en las dos ligas (motor2-2, manual sección 6). Ahora se vigila lo contrario: que pise el área como mínimo como suele.
+        add(f, "ataque", f"{N.el(ny, True)} tendrá el balón ({_f(Y['posesion'], 0)} % de media) y tira mucho de lejos: solo el "
+                         f"{_f(100 * Y['pct_area'], 0)} % de sus tiros salen de dentro del área. Contra un rival que se repliega como "
+                         f"{N.el(nx)}, pasará mucho rato cerca del área y puede pisarla más de lo que dice su media.",
+            f"Tiros {N.del_(ny)} desde dentro del área", (ny, "pct_area", ">="),
             f"la paciencia {N.del_(ny)} ante un rival replegado")
         # 6. banda contra banda (perspectiva del atacante en los dos lados)
         for lado, nombre in (("izq", "izquierda"), ("der", "derecha")):
@@ -938,10 +940,12 @@ def evaluate(match_id: str, L: dict | None = None, T: pd.DataFrame | None = None
     from scipy.stats import norm
     if g["posesion_a"] == g["posesion_a"] and R[na].posesion == R[na].posesion and R[na].posesion > 0:
         puntos.append({"punto": f"Posesión de {na} ~{_f(g['posesion_a'], 0)} % (±{POS_MARGEN})", "real": f"{_f(R[na].posesion, 0)} %",
-                       "ok": abs(R[na].posesion - g["posesion_a"]) <= POS_MARGEN, "p": float(2 * norm.cdf(POS_MARGEN / POS_SD) - 1)})
+                       "ok": abs(R[na].posesion - g["posesion_a"]) <= POS_MARGEN, "p": float(2 * norm.cdf(POS_MARGEN / POS_SD) - 1),
+                       "_m": ({"col": "posesion", "side": "home", "mu": g["posesion_a"], "margen": POS_MARGEN}, R[na].posesion)})
     for nm, esp in ((na, g["tiros_a"]), (nb, g["tiros_b"])):
         puntos.append({"punto": f"Tiros de {nm} ~{_f(esp)}", "real": str(R[nm].tiros), "ok": poisson_ok(R[nm].tiros, esp, col="tiros"),
-                       "p": cobertura(esp, "tiros")[2]})
+                       "p": cobertura(esp, "tiros")[2],
+                       "_m": ({"col": "tiros", "side": "home" if nm == na else "away", "mu": esp}, R[nm].tiros)})
     quien = na if g["tiros_a"] >= g["tiros_b"] else nb
     otro = nb if quien == na else na
     ea, eb = (g["tiros_a"], g["tiros_b"]) if quien == na else (g["tiros_b"], g["tiros_a"])
@@ -949,7 +953,8 @@ def evaluate(match_id: str, L: dict | None = None, T: pd.DataFrame | None = None
     # Probado el 6/12/2026 contar el empate como fallo (A > B con P(A > B)): en Primera 2026-27 la diferencia entre
     # previsto y real pasa de 2,6 a 6,8 puntos y en Segunda 2026-27 de 1,9 a 3,2; no se adopta (manual, sección 6).
     puntos.append({"punto": f"{quien} tira tanto o más que {otro}", "real": f"{R[quien].tiros}-{R[otro].tiros}",
-                   "ok": R[quien].tiros >= R[otro].tiros, "p": p_mas(ea, eb)})
+                   "ok": R[quien].tiros >= R[otro].tiros, "p": p_mas(ea, eb),
+                   "_m": ({"col": "quien", "side": "home" if quien == na else "away", "mu": ea, "mu_b": eb}, None)})
     for c in L["cruces"]:
         if not c.get("check"):
             continue
@@ -974,7 +979,8 @@ def evaluate(match_id: str, L: dict | None = None, T: pd.DataFrame | None = None
             if ref is None or ref != ref or v != v:
                 continue
             ok = poisson_ok(v, ref, col=col)
-            puntos.append({"punto": f"{c['vigilar']} ~{_f(ref)}", "real": _f(v, 0), "ok": bool(ok), "p": cobertura(ref, col)[2]})
+            puntos.append({"punto": f"{c['vigilar']} ~{_f(ref)}", "real": _f(v, 0), "ok": bool(ok), "p": cobertura(ref, col)[2],
+                           "_m": ({"col": col, "side": "home" if team == na else "away", "mu": ref}, v)})
             continue
         ref = _team_avg(T, team, date, col)
         if ref != ref or v != v:
@@ -983,6 +989,28 @@ def evaluate(match_id: str, L: dict | None = None, T: pd.DataFrame | None = None
         puntos.append({"punto": c["vigilar"], "real": f"{_f(v if not col.startswith('pct_') else 100 * v, 0 if col.startswith('pct_') else 1)}"
                        f" (su media {_f(ref if not col.startswith('pct_') else 100 * ref, 0 if col.startswith('pct_') else 1)})", "ok": bool(ok),
                        "p": 0.5})
+    # 18/12/2026: en cada fallo, si lo explica el marcador (futbol/marcador.py; manual, sección 6, motor2-1)
+    ctx = None
+    if any(not p["ok"] and "_m" in p for p in puntos):
+        try:
+            from . import marcador as MC
+            rr = m.loc[match_id]
+            gl = db.query("SELECT minuto, side FROM pbp_goals WHERE match_id = ?", (match_id,))
+            ctx = MC.contexto(gl, rr.fthg, rr.ftag, MC.lambdas_cuotas(rr))
+        except Exception:
+            ctx = None
+    for p in puntos:
+        mm = p.pop("_m", None)
+        if p["ok"]:
+            continue
+        if mm is None or ctx is None:
+            p["marcador"] = "sin cálculo"
+            continue
+        from . import marcador as MC
+        try:
+            p["marcador"] = MC.causa(mm[0], mm[1], ctx)
+        except Exception:
+            p["marcador"] = "sin cálculo"
     nota = float(np.mean([p["ok"] for p in puntos])) if puntos else np.nan
     esperada = float(np.mean([p.get("p", 0.6) for p in puntos])) if puntos else np.nan
     return {"match_id": match_id, "nota": nota, "esperada": esperada, "puntos": puntos}
@@ -1037,7 +1065,7 @@ def valor_lectura(seasons: list[str], shrink: dict | None = None) -> pd.DataFram
 
 
 # ============================================================================ nota de la temporada
-LECTURA_VERSION = 16  # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas (16: «desde fuera del área» deja de contar como tiros de cada equipo, 18/12/2026; 15: POS_SD 8,1 en Primera, 11/12/2026; 11: faltas bien leídas, K_PRESION 50 y presión acercada a la media, 8/12/2026; 13: tiros con la fuerza de las cuotas, BETA_CUOTAS_TIROS; 14: márgenes del 80 % en vez del 60 % y posesión ±11, 10/12/2026)
+LECTURA_VERSION = 17  # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas (17: el cruce «desde fuera del área» pasa a «desde dentro del área», del revés, 18/12/2026; 16: «desde fuera del área» deja de contar como tiros de cada equipo, 18/12/2026; 15: POS_SD 8,1 en Primera, 11/12/2026; 11: faltas bien leídas, K_PRESION 50 y presión acercada a la media, 8/12/2026; 13: tiros con la fuerza de las cuotas, BETA_CUOTAS_TIROS; 14: márgenes del 80 % en vez del 60 % y posesión ±11, 10/12/2026)
 
 
 def _es_cruce(p: dict, L: dict) -> bool:
@@ -1080,7 +1108,7 @@ def season_scores(season: str, verbose: bool = False) -> pd.DataFrame:
         for p in ev["puntos"]:
             rows.append({"match_id": mid, "season": season, "matchday": r.matchday, "home": r.home, "away": r.away,
                          "tipo": _tipo(p, L), "punto": p["punto"], "real": p["real"], "ok": float(p["ok"]),
-                         "p": float(p.get("p", np.nan)), "version": LECTURA_VERSION})
+                         "p": float(p.get("p", np.nan)), "marcador": p.get("marcador"), "version": LECTURA_VERSION})
     if rows:
         new = pd.DataFrame(rows)
         with db.connect() as con:
@@ -1092,6 +1120,8 @@ def season_scores(season: str, verbose: bool = False) -> pd.DataFrame:
                 cols = [x[1] for x in con.execute("PRAGMA table_info(lectura_eval)").fetchall()]
                 if cols and "p" not in cols:
                     con.execute("ALTER TABLE lectura_eval ADD COLUMN p REAL")
+                if cols and "marcador" not in cols:   # 18/12/2026: causa «marcador» calculada de cada fallo
+                    con.execute("ALTER TABLE lectura_eval ADD COLUMN marcador TEXT")
             except Exception:
                 pass
             new.to_sql("lectura_eval", con, if_exists="append", index=False)

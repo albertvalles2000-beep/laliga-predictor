@@ -1104,7 +1104,7 @@ def build() -> str:
     dd_xs = [(lg, d) for lg, d in dd_xs if d.get("t") and d.get("k") and d.get("txt")][:40]
     dato = ""
     if dd_xs:
-        sl_ = "".join(f"<div class='dd-s{' on' if i == 0 else ''}' aria-hidden='{'false' if i == 0 else 'true'}'>{img(d['t'], 64, lg)}<div class='dd-t'>"
+        sl_ = "".join(f"<div class='dd-s{' on' if i == 0 else ''}' data-eq='{e(lg + '|' + d['t'])}' aria-hidden='{'false' if i == 0 else 'true'}'>{img(d['t'], 64, lg)}<div class='dd-t'>"
                       f"<span class='dd-lg' style='--c:{'#f0b23e' if lg == '1' else '#3fc1c9'}'>{LG[lg][0]}</span><b>{e(d['k'])}</b>"
                       f"<p><strong>{e(_nc(d['t'], lg))}</strong> · {e(d['txt'])}</p></div></div>" for i, (lg, d) in enumerate(dd_xs))
         rayas = "".join(f"<button type='button' aria-label='Dato {i + 1}' aria-pressed='{'true' if i == 0 else 'false'}' data-i='{i}'></button>"
@@ -1222,7 +1222,14 @@ PT_JS = """
   const todos = [...box.querySelectorAll(".dd-s")], ry = [...box.querySelectorAll(".dd-ry button")];
   const hoy = new Date(), dia = Math.floor(Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) / 864e5);
   const N = Math.min(ry.length || 1, todos.length), ini = (dia * N) % todos.length;
-  const sl = Array.from({length: N}, (_, i) => todos[(ini + i) % todos.length]);
+  // 18/12/2026: un dato por equipo y día («no puede ser que haya 3 datos sobre el mismo equipo»)
+  const sl = [], eqs = new Set();
+  for (let i = 0; i < todos.length && sl.length < N; i++) {
+    const x = todos[(ini + i) % todos.length], q = x.dataset.eq || "";
+    if (q && eqs.has(q)) continue;
+    eqs.add(q); sl.push(x);
+  }
+  ry.slice(sl.length).forEach(b => b.remove()); ry.length = sl.length;
   todos.forEach(x => { if (!sl.includes(x)) x.remove(); x.classList.remove("on"); x.setAttribute("aria-hidden", "true"); });
   sl.forEach(x => x.parentNode.appendChild(x));
   sl[0].classList.add("on"); sl[0].setAttribute("aria-hidden", "false");
