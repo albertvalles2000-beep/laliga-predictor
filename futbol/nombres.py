@@ -134,3 +134,14 @@ EXTRANJEROS = {
 
 def extranjero(t: str) -> str:
     return EXTRANJEROS.get(t, t)
+
+
+def sin_cero(s: str) -> str:
+    """Cifras de una frase como se dicen (regla de los textos, 12/12/2026): «6», no «6,0»; «1 tiro», no «1,0 tiros»; y
+    «ningún empate», no «0 empates». Solo para frases: las tablas siguen con su decimal para que las columnas cuadren."""
+    import re as _re
+    s = _re.sub(r"(?<![\d,.])(\d+),0(?!\d)", r"\1", s)
+    s = _re.sub(r"(?<![\d,.])1 (tiro|remate|córner|gol|partido)s\b", r"1 \1", s)
+    for n, cero in (("victorias", "ninguna victoria"), ("derrotas", "ninguna derrota"), ("empates", "ningún empate")):
+        s = _re.sub(rf"(?<![\d,.])0 {n}\b", cero, s)
+    return s

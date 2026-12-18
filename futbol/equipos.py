@@ -116,7 +116,7 @@ def _resumen(team: str, st: dict, P: dict, tab: pd.DataFrame, form5: int | None)
                 pos_, n = rk
                 q = pos_ if bueno else n - pos_ + 1     # 1 = lo mejor (bueno) / lo peor (malo)
                 if q <= max(3, n // 5) and (best is None or q < best[0]):
-                    best = (q, col, txt.format(v=_fmt(col, val(col))))
+                    best = (q, col, N.sin_cero(txt.format(v=_fmt(col, val(col)))))
             return best
         b = mejor(buenas, True)
         b2 = mejor({k: v for k, v in buenas.items() if not b or k != b[1]}, True) if b else None
@@ -268,8 +268,8 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
     fbg = f";{_fotos.estilo(fn, 6.5, 2.0)}--ft:url(fotos/{fn})" if fn else ""
     head = (f"<header class='tm-h{' ft' if fn else ''}' style='--c:{crests.color(team)}{fbg}'>{crests.img(team, 72)}<div class='tm-hi'><h2>{N.doble(team)}</h2>"
             + (f"<p class='tm-meta nojust'>{meta}</p>" if meta else "")
-            + f"<p>{(str(st['pos']) + '.º · ' + str(st['pts']) + ' puntos · ') if st else ''}{pl_(st.get('g', 0), 'victoria', 'victorias')}, "
-            f"{pl_(st.get('e', 0), 'empate', 'empates')}, {pl_(st.get('p', 0), 'derrota', 'derrotas')} · goles {gf}-{gc}</p>"
+            + "<p>" + N.sin_cero(f"{(str(st['pos']) + '.º · ' + str(st['pts']) + ' puntos · ') if st else ''}{pl_(st.get('g', 0), 'victoria', 'victorias')}, "
+            f"{pl_(st.get('e', 0), 'empate', 'empates')}, {pl_(st.get('p', 0), 'derrota', 'derrotas')} · goles {gf}-{gc}") + "</p>"
             f"<span class='fm'>{chips}</span></div>{nx_html}</header>")
     out = [head]
     # › cómo va en cada competición: liga, copa y europa
@@ -347,8 +347,8 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
         for k, lab in (("gan", "Ganando"), ("emp", "Empatando"), ("per", "Perdiendo")):
             t90, c90 = P.get(f"t90_{k}"), P.get(f"tc90_{k}")
             if t90 == t90 and t90 is not None:
-                est += (f"<div class='es-c'><h4>{lab}</h4><b class='es-p'>{_f(t90)}</b><p>tiros cada 90 minutos · le tiran {_f(c90)}"
-                        f" · el equivalente a {P.get(f'min_{k}', 0) / 90:.0f} partidos así</p></div>")
+                est += (f"<div class='es-c'><h4>{lab}</h4><b class='es-p'>{_f(t90)}</b><p>" + N.sin_cero(f"tiros cada 90 minutos · le tiran {_f(c90)}"
+                        f" · el equivalente a {P.get(f'min_{k}', 0) / 90:.0f} partidos así") + "</p></div>")
         if est:
             out.append(R._cap(n, "Según el marcador", f"<div class='es-grid'>{est}</div>")); n += 1
     from . import fichas_extra as FX   # cuándo marca y encaja, mapa de tiros y de dónde son (bocetos del 10/12/2026)

@@ -730,7 +730,7 @@ def team_page(R, M, t, tab, ps: pd.DataFrame) -> str:
             break
     meta = f"<p class='tm-meta nojust'>Estadio: <b>{e(est)}</b></p>" if est else ""
     head = (f"<header class='tm-h' style='--c:{_color(t)}'>{_img(t, 72)}<div class='tm-hi'><h2>{nombres.doble(t)}</h2>{meta}"
-            f"<p>{s[0]}.ª · {s[1]} puntos · {pl_(g_, 'victoria', 'victorias')}, {pl_(e_, 'empate', 'empates')}, {pl_(p_, 'derrota', 'derrotas')} · goles {gf}-{gc}</p>"
+            "<p>" + nombres.sin_cero(f"{s[0]}.ª · {s[1]} puntos · {pl_(g_, 'victoria', 'victorias')}, {pl_(e_, 'empate', 'empates')}, {pl_(p_, 'derrota', 'derrotas')} · goles {gf}-{gc}") + "</p>"
             f"{_chips(M, t, hoy, 'a')}</div>{nx_html}</header>")
     out = [head]
     # sus partidos: la tira de la temporada

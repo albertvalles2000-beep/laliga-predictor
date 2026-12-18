@@ -432,6 +432,39 @@ def _ft(v) -> str:
     return t[:-2] if t.endswith(",0") else t
 
 
+_LETRA = {1: "una", 2: "dos", 3: "tres", 4: "cuatro", 5: "cinco", 6: "seis", 7: "siete", 8: "ocho", 9: "nueve", 10: "diez"}
+
+
+def _escenario_pub(k: str, nx: str, ny: str, gana: float, saca: float, f_gan: float, f_per: float) -> str:
+    """«Si marca primero…» como lo diría un periodista, para la página (18/12/2026, «frases que suenan a máquina»). El texto
+    del dossier («empata o remonta en el 32 % de los casos…») sigue igual porque `hechos` lo lee; aquí van menos cifras,
+    del uno al diez en letra, y un giro distinto según el lado (`k`) y el partido, para que no se repita en toda la página."""
+    d = lambda v: _LETRA.get(max(1, min(10, round(10 * v))), str(round(10 * v)))
+    el, El, del_, al = N.el(nx), N.el(nx, True), N.del_(nx), N.al(nx)
+    el_y, El_y = N.el(ny), N.el(ny, True)
+    v = (sum(map(ord, min(nx, ny) + max(nx, ny))) + (k == "a")) % 2      # 0 o 1: los dos lados del partido, distintos
+    if gana >= 0.75:
+        t = (f"Con el 1-0, {el} casi nunca lo suelta: gana {d(gana)} de cada diez partidos que empieza ganando." if v == 0 else
+             f"Si {el} se adelanta, el partido queda muy de cara: lo acaba ganando {d(gana)} de cada diez veces.")
+    elif gana >= 0.55:
+        t = (f"Con ventaja, {el} tendría mucho ganado, aunque {el_y} saca algo en {d(saca)} de cada diez partidos así." if v == 0 else
+             f"Un gol {del_} pondría el partido de su lado, pero no lo cerraría: {el_y} rasca un punto o más {d(saca)} de cada diez veces.")
+    elif gana >= 0.45:
+        t = (f"Ni con el 1-0 estaría hecho: {el_y} empata o gana casi la mitad de las veces." if v == 0 else
+             f"Adelantarse no le basta {al}: la mitad de las veces {el_y} acaba sacando algo.")
+    else:
+        t = (f"Incluso por detrás, {el_y} seguiría con ventaja: saca algo {d(saca)} de cada diez veces." if v == 0 else
+             f"Aunque marque {el}, el favorito sigue siendo {el_y}, que saca algo {d(saca)} de cada diez veces.")
+    cuanto = lambda x: "algo" if x < 0.15 else "bastante" if x < 0.3 else "mucho"
+    if f_gan < 0.8:
+        t += (f" {El} suele recular con el marcador a favor y llega {cuanto(1 - f_gan)} menos." if v == 0 else
+              f" Por delante, {el} tiende a guardar la ropa.")
+    if f_per > 1.12:
+        t += (f" {El_y}, en cambio, se va arriba cuando pierde y llega {cuanto(f_per - 1)} más." if v == 0 else
+              f" Y {el_y} no se esconde cuando va por detrás: es cuando más llega.")
+    return t
+
+
 def _unos(v) -> str:
     """«unos 8», no «unos 8,0»: con «unos» no van decimales; por debajo de 4 la cifra exacta (2,4) dice más."""
     return f"unos {round(v)}" if v == v and v >= 4 else _ft(v)
@@ -477,6 +510,24 @@ def _presion(p, ref: pd.DataFrame):
     return float(m + PESO_PRESION * (p - m))
 
 
+def _cruce_pub(nx, ny, vb, nom, v, mu, ld, saca, concede, media_c) -> str:
+    """El cruce «X debería forzar más córners de lo normal» contado para la página, con dos cifras como mucho."""
+    def n(x):
+        if not (x == x and x >= 0):
+            return ""
+        return (_LETRA.get(round(x), str(round(x))) if round(x) <= 10 else str(round(x))) if x >= 4 else _ft(x)
+    pre = "unos " if v == v and v >= 4 else ""
+    t = (f"{N.el(nx, True)} debería {vb}: se le esperan {pre}{n(v)} {nom}, cuando lo habitual "
+         f"{'en casa' if ld == 'home' else 'fuera de casa'} ronda {'los ' if mu >= 4 else ''}{n(mu)}.")
+    try:
+        flojo = float(concede) > 1.1 * float(media_c)
+    except (TypeError, ValueError):
+        flojo = False
+    if flojo:
+        t += f" {N.el(ny, True)} concede bastante por ahí."
+    return t
+
+
 def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | None = None, mod: dict | None = None) -> list[dict]:
     """Dónde se decide: canales en los que un equipo debería producir muy por encima de la media de la liga
     (su fuerza × la debilidad del rival) y choques de estilo. Ordenados por fuerza."""
@@ -504,6 +555,9 @@ def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | Non
                                 "texto": f"{N.el(nx, True)} debería {vb}. Se le esperan {_unos(v)} {nom}, y la media de los equipos "
                                          f"{'de casa' if ld == 'home' else 'que juegan fuera'} es {_ft(mu)}. "
                                          f"{suele.format(x=_ft(X.get(f)))} y {N.el(ny)} concede {_ft(Y.get(c))}.",
+                                # para la página: dos cifras como mucho, en letra, y sin la media de la liga al decimal
+                                # (18/12/2026, «frases que suenan a máquina»); «texto» sigue igual para el dossier
+                                "pub": _cruce_pub(nx, ny, vb, nom, v, mu, ld, X.get(f), Y.get(c), lm.get(c)),
                                 "resumen": f"{via} {N.del_(nx)}", "res_n": via, "res_t": nx,
                                 "vigilar": f"{nom.capitalize()} {N.del_(nx)}", "check": (nx, f, "poisson", v)})
 
@@ -590,7 +644,8 @@ def guion(A: dict, B: dict, na: str, nb: str, lam: tuple | None, lm: dict | None
                     txt += f" Por delante, {N.el(nx)} suele echarse atrás y genera un {pct_(1 - fx['gan'])} menos de peligro."
                 if fy["per"] > 1.12:
                     txt += f" {N.el(ny, True)} aprieta cuando pierde y genera un {pct_(fy['per'] - 1)} más de peligro."
-                esc.append({"k": f"Marca primero {N.el(nx)}", "p": S[f"primero_{k}"], "texto": txt, "cond": c, "lado": k})
+                esc.append({"k": f"Marca primero {N.el(nx)}", "p": S[f"primero_{k}"], "texto": txt, "cond": c, "lado": k,
+                            "pub": _escenario_pub(k, nx, ny, gana, emp + rem, fx["gan"], fy["per"])})
             a30, s2 = S["primer_gol_antes_30"], S["primer_gol_2a_parte"]
             # «primer gol suele llegar pronto» y «primer gol puede tardar» los lee hechos._guion: no se cambian
             txt0 = (f"Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el {pct_(a30)} de los casos."

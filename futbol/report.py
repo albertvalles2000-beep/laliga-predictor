@@ -2233,7 +2233,8 @@ def _punto_vis(s: str, na: str, nb: str) -> str:
         s = s.replace(f"Tiros de {t} ~", f"Tiros {nombres.del_(t)}: se esperaban ")
         if s == f"{t} tira tanto o más que {o}":
             s = f"{nombres.el(t, True)} tira tanto o más que {nombres.el(o)}"
-    return s
+    s = re.sub(r" ~(?=\d)", ": en torno a ", s)     # «Faltas … en campo rival ~7,0» → «…: en torno a 7»
+    return nombres.sin_cero(s)
 
 
 def _sel_vis(s) -> str:
@@ -4268,8 +4269,9 @@ def team_facts(team: str, before, venue: str = "") -> list[str]:
         if len(vs) >= 3:
             w = sum(t[0] > t[1] for t in vs); d_ = sum(t[0] == t[1] for t in vs); l_ = sum(t[0] < t[1] for t in vs)
             pl = lambda n, a, b: f"{n} {a if n == 1 else b}"
-            facts.append((1.5, f"{'En casa' if venue == 'home' else 'Fuera'} esta temporada: {pl(w, 'victoria', 'victorias')}, "
-                               f"{pl(d_, 'empate', 'empates')} y {pl(l_, 'derrota', 'derrotas')}"))
+            partes = [pl(n_, a_, b_) for n_, a_, b_ in ((w, "victoria", "victorias"), (d_, "empate", "empates"), (l_, "derrota", "derrotas")) if n_]
+            facts.append((1.5, f"{'En casa' if venue == 'home' else 'Fuera'} esta temporada: "    # sin «0 empates» (18/12/2026)
+                               + (", ".join(partes[:-1]) + " y " + partes[-1] if len(partes) > 1 else partes[0])))
     last5 = seq[-5:]
     gf5, ga5 = sum(t[0] for t in last5), sum(t[1] for t in last5)
     facts.append((1, f"Últimos 5 partidos: {int(gf5)} goles a favor y {int(ga5)} en contra"))
@@ -5983,10 +5985,14 @@ def _porque_rec(r: dict, home: str, away: str, res: dict | None = None) -> str:
         k = "1" if l0["outcome"] == "1X" else "2"
         if ("1X2", k) in P and ("1X2", "X") in P:
             p = round(100 * P[("1X2", k)]) + round(100 * P[("1X2", "X")])
+    # «casi seis de cada diez veces» y no «58 veces de cada 100» (18/12/2026, «frases que suenan a máquina»)
+    dz = ("ninguna", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez")
+    k = max(1, min(10, round(p / 10)))
+    cada = ("casi " if p - 10 * k <= -2 else "algo más de " if p - 10 * k >= 2 else "") + f"{dz[k]} de cada diez veces"
     if len(r["legs"]) > 1:
-        frases.append(f"Las {('dos', 'tres', 'cuatro')[min(len(r['legs']), 4) - 2]} juntas salen {p} veces de cada 100.")
+        frases.append(f"Las {('dos', 'tres', 'cuatro')[min(len(r['legs']), 4) - 2]} juntas salen {cada}.")
     elif r["legs"][0]["market"] not in ("DNB", "1X2"):
-        frases.append(f"En total, sale {p} veces de cada 100.")
+        frases.append(f"Con todo, sale {cada}.")
     return " ".join(frases)
 
 
@@ -7049,7 +7055,7 @@ def lectura_html(match_id: str, played: bool = False, partes: bool = False):
         if sx == sx and all(E_.get(k) == E_.get(k) for k in ("t90_gan", "t90_emp", "t90_per")):
             est += (f"<div class='lx-st'><b>{e(nm)}</b><span>tiros cada 90 minutos: ganando <em>{fmt('x', E_['t90_gan'])}</em> · empatando "
                     f"<em>{fmt('x', E_['t90_emp'])}</em> · perdiendo <em>{fmt('x', E_['t90_per'])}</em></span></div>")
-    cx = "".join(f"<li><span class='lx-tag'>{e(LE.MOMENTOS[c['momento']])}</span>{e(c['texto'])}</li>" for c in L["cruces"])
+    cx = "".join(f"<li><span class='lx-tag'>{e(LE.MOMENTOS[c['momento']])}</span>{e(c.get('pub') or c['texto'])}</li>" for c in L["cruces"])
     g = L["guion"]
     def cond_bar(x):
         c = x.get("cond")
@@ -7061,7 +7067,7 @@ def lectura_html(match_id: str, played: bool = False, partes: bool = False):
         return ("<span class='lx-cb'>" + "".join(f"<i class='{k}' style='width:{100 * v:.1f}%' title='{e(t)}: {100 * v:.0f} %'>"
                                                   f"{f'{100 * v:.0f}%' if v >= .12 else ''}</i>" for t, v, k in segs) + "</span>")
     esc = "".join(f"<div class='lx-e'><span class='lx-ep'><i style='width:{100 * x['p']:.0f}%'></i></span><b>{e(x['k'])} · {100 * x['p']:.0f} %</b>"
-                  f"<small>{e(x['texto'])}</small>{cond_bar(x)}</div>" for x in g["escenarios"])
+                  f"<small>{e(x.get('pub') or x['texto'])}</small>{cond_bar(x)}</div>" for x in g["escenarios"])
     _t1 = lambda v: f"{v:.1f}".replace(".", ",")
     arr = (f"<p class='lx-a'>Posesión esperada {e(nombres.del_(na))}: <b>{g['posesion_a']:.0f} %</b> · tiros esperados: "
            f"<b>{_t1(g['tiros_a'])}</b> {e(nombres.del_(na))} y <b>{_t1(g['tiros_b'])}</b> {e(nombres.del_(nb))}</p>") if g["posesion_a"] == g["posesion_a"] else ""
@@ -7095,11 +7101,11 @@ def lectura_html(match_id: str, played: bool = False, partes: bool = False):
                           "<p class='lx-ley'><span class='lx-k'><i class='good'></i>Mejor que la media de la liga</span><span class='lx-k'><i class='mid'></i>En la media</span><span class='lx-k'><i class='bad'></i>Peor</span></p>"   # leyenda (14/12/2026)
                           f"{''.join(blocks)}</div>" + (f"<div class='axc-st'><h4 class='an-h'>Según el marcador</h4>{est}</div>" if est else ""))
     P["cruces_cards"] = "".join(
-        f"<div class='cx-c'><span class='lx-tag'>{e(LE.MOMENTOS[c['momento']])}</span><p>{e(c['texto'])}</p>"
+        f"<div class='cx-c'><span class='lx-tag'>{e(LE.MOMENTOS[c['momento']])}</span><p>{e(c.get('pub') or c['texto'])}</p>"
         f"<span class='cx-f' title='Fuerza del choque'><i style='width:{100 * min(1, c.get('fuerza', 0)):.0f}%'></i></span>"
         + (f"<small>Atento a: <b>{e(c['vigilar'])}</b></small>" if c.get("vigilar") else "") + "</div>" for c in L["cruces"])
     P["escenarios_cards"] = "".join(
-        f"<div class='es-c'><b class='es-p'>{100 * x['p']:.0f} %</b><h4>{e(x['k'])}</h4>{cond_bar(x)}<p>{e(x['texto'])}</p></div>"
+        f"<div class='es-c'><b class='es-p'>{100 * x['p']:.0f} %</b><h4>{e(x['k'])}</h4>{cond_bar(x)}<p>{e(x.get('pub') or x['texto'])}</p></div>"
         for x in g["escenarios"])
     P["vigilar"] = vig
     if partes:
@@ -7481,7 +7487,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
             # cuando faltaba la probabilidad del marcador final
             _mm, _pm = d.get("marcador_mas_probable"), d.get("prob_marcador_real")
             _fin = f"{int(r.fthg)}-{int(r.ftag)}" if r.played else ""
-            _pmt = pct(_pm, 1).replace(".", ",") if _pm is not None and _pm == _pm else ""
+            _pmt = nombres.sin_cero(pct(_pm, 1).replace(".", ",")) if _pm is not None and _pm == _pm else ""
             _marc = ("" if not _mm else f" El {_fin} final era el marcador que más esperábamos ({_pmt})." if _fin == _mm and _pmt
                      else f" El marcador más probable era el {e(_mm)}" + (f"; al {_fin} final le dábamos un {_pmt}." if _fin and _pmt else "."))
             body.append(f"<p class='an-p'>Antes del partido dábamos un {pct(p1[0])} {e(nombres.al(r.home))}, un {pct(p1[1])} al empate "
