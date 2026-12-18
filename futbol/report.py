@@ -4650,8 +4650,9 @@ def estado_html(home: str, away: str, before) -> str:
         # cada G, E y P se puede tocar para ver contra quién fue (opción A de los bocetos, 18/12/2026): una burbuja con
         # los partidos de ese tramo, con el marcador como fue (el de casa a la izquierda) y enlace a su ficha
         ML = _liga_partidos(team, before)
-        rec = lambda k, x: ("".join(f"<button type='button' class='es-lt {L}' data-k='{k}{L}' aria-expanded='false'>{x[L.lower()]}{L}</button>"
-                                    if x[L.lower()] else f"<i class='es-lt0'>0{L}</i>" for L in "GEP")
+        VED = {"G": "V", "E": "E", "P": "D"}   # en la web, V/E/D en todo (18/12/2026); por dentro sigue G/E/P
+        rec = lambda k, x: ("".join(f"<button type='button' class='es-lt {L}' data-k='{k}{L}' aria-expanded='false'>{x[L.lower()]}{VED[L]}</button>"
+                                    if x[L.lower()] else f"<i class='es-lt0'>0{VED[L]}</i>" for L in "GEP")
                             + f"<i class='es-gl'>· {x['gf']}-{x['gc']}</i>") if x and x["pj"] else "sin partidos"
         pos = "".join(f"<div class='es-pp{' on' if k == hl else ''}'><b>{x['pos']}.º</b><span>{lab}</span><small>{rec(k, x)}</small></div>"
                       for k, lab, x, hl in (("g", "General", g, ""), ("c", "En casa", c, "c" if venue == "home" else ""),
@@ -4681,7 +4682,7 @@ def estado_html(home: str, away: str, before) -> str:
             # el marcador como fue: los goles del de casa a la izquierda (18/12/2026, pedido por el usuario)
             sc = (lambda a, b: f"{a}-{b}" if x["home"] else f"{b}-{a}")
             pen = f" <small>({sc(x['pf'], x['pa'])} pen.)</small>" if x["pf"] is not None and x["pa"] is not None else ""
-            li.append(f"<li class='{'' if x['comp'] == 'Liga' else 'otra'}{' es-mas' if i_ >= 6 else ''}'{' hidden' if i_ >= 6 else ''}><span class='fr fr-{res}'>{res}</span>"
+            li.append(f"<li class='{'' if x['comp'] == 'Liga' else 'otra'}{' es-mas' if i_ >= 6 else ''}'{' hidden' if i_ >= 6 else ''}><span class='fr fr-{res}'>{ {'G': 'V', 'E': 'E', 'P': 'D'}[res]}</span>"
                       f"<span class='ek-v' title='{'En casa' if x['home'] else 'Fuera'}'>{ICO_CASA if x['home'] else ICO_AVION}</span>"
                       f"<span class='ek-c'>{e(x['comp'])}</span>{_eq_lk(x['rival'], crests.img(x['rival'], 16) + e(nombres.corto(x['rival'])), 'ek-r', _pos(T, 'general', x['rival']))}"
                       f"<span class='ek-s'>{sc(x['gf'], x['ga'])}{pen}</span><span class='ek-d'>{x['date']:%d/%m}</span></li>")

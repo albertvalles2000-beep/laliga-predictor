@@ -607,7 +607,7 @@ def _forma(M, t, before) -> str:
         gf, ga, k = _res(x, t)
         enl = f"href='#{_sid(x.match_id)}'" if x.season == SEASON else ""
         tag = "a" if enl else "span"
-        li += (f"<li><{tag} {enl} class='lf-fr'><i class='f{k}' aria-label='{ {'G': 'Ganó', 'E': 'Empató', 'P': 'Perdió'}[k]}'>{k}</i>"
+        li += (f"<li><{tag} {enl} class='lf-fr'><i class='f{k}' aria-label='{ {'G': 'Ganó', 'E': 'Empató', 'P': 'Perdió'}[k]}'>{ {'G': 'V', 'E': 'E', 'P': 'D'}[k]}</i>"
                f"<span class='d'>{x.date:%d/%m}</span><span class='l'>{e(_corto(x.home))} <b>{int(x.fthg)}-{int(x.ftag)}</b> {e(_corto(x.away))}</span></{tag}></li>")
     return f"<div><h4>{_img(t, 20)}{e(_corto(t))}</h4><ul class='lf-r'>{li}</ul></div>" if li else ""
 
