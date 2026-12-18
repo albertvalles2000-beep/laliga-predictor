@@ -218,18 +218,33 @@ def build() -> str:
                              probs=tuple(p) if (p and not sc) else None) + "</a>")
 
     # ---------- apuesta de la jornada ----------
-    pk = P1.get("pick")
-    pick = ""
-    if pk:
-        ko = next((_ts(r["ko"]) for r in P1.get("rows", []) if r.get("mid") == pk.get("mid")), None)
-        cuando = (_day_label(ko) + (f" · {ko:%H:%M}" if ko.hour or ko.minute else "")) if ko is not None else ""
+    # una por liga, con el mismo bloque, y se ve la de la liga elegida en el selector (18/12/2026: «los 3 bloques tienen
+    # que ser igual»); Liga F la deja su panel en data/ligaf/portada.json
+    PF = _load(LF.DIR / "portada.json") or {}
+    from .ligaf_panel import _corto as _lf_corto
+
+    def pick_html(pk, lg, rows):
+        if not pk:
+            return ""
+        ko = _ts(pk["ko"]) if pk.get("ko") else next((_ts(r["ko"]) for r in rows if r.get("mid") == pk.get("mid")), None)
+        if ko is None:
+            cuando = ""
+        elif pk.get("pc"):
+            cuando = f"{_day_label(ko)} · hora por confirmar"
+        else:
+            cuando = _day_label(ko) + (f" · {ko:%H:%M}" if ko.hour or ko.minute else "")
+        nm = _lf_corto if lg == "f" else (lambda t: t)
+        # el escudo sin su enlace a la ficha del equipo: todo el bloque lleva al partido
+        esc = (lambda t: img(t, 40, "f")) if lg == "f" else (lambda t: crests.img(t, 40))
         why = pk.get("porque") or ""
-        pick = (f"<a class='ptpick' href='{e(_url('1', pk.get('sid', '')))}' target='_top'><span class='k'>La apuesta de la jornada</span>"
-                f"<span class='pk-teams'>{crests.img(pk['home'], 40)}<i>vs</i>{crests.img(pk['away'], 40)}"
-                f"<span class='pk-m'>{e(pk['home'])} – {e(pk['away'])}<small>{e(cuando)}</small></span></span>"
+        return (f"<a class='ptpick' data-lg='{lg}' href='{e(_url(lg, pk.get('sid', '')))}' target='_top'><span class='k'>La apuesta de la jornada</span>"
+                f"<span class='pk-teams'>{esc(pk['home'])}<i>vs</i>{esc(pk['away'])}"
+                f"<span class='pk-m'>{e(nm(pk['home']))} – {e(nm(pk['away']))}<small>{e(cuando)}</small></span></span>"
                 f"<b class='pk-l'>{e(pk['label'])}</b>" + (f"<span class='pk-why'>{e(why)}</span>" if why else "")
                 + "<span class='pk-f'>" + (f"<span class='pk-n'>{e(pk['nivel'])}</span>" if pk.get("nivel") else "<span></span>")
                 + "<span class='pk-btn'>Ver el partido</span></span></a>")
+
+    pick = "".join(pick_html(P.get("pick"), lg, P.get("rows", [])) for lg, P in (("1", P1), ("2", P2), ("f", PF)))
 
     # ---------- quiniela: la jornada en miniatura ----------
     quin = ""
@@ -1690,6 +1705,8 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 .lgsel.pegado button { padding: 8px 16px 6px; } .lgsel.pegado button b { font-size: 21px; } .lgsel.pegado button span { display: none; }
 body[data-lg="1"] .pt [data-lg]:not([data-lg="1"]):not(button), body[data-lg="2"] .pt [data-lg]:not([data-lg="2"]):not(button),
 body[data-lg="f"] .pt [data-lg]:not([data-lg="f"]):not(button) { display: none; }
+body:not([data-lg]) .pt-hr [data-lg]:not([data-lg="1"]), body[data-lg="1"] .pt-hr [data-lg]:not([data-lg="1"]),
+body[data-lg="2"] .pt-hr [data-lg]:not([data-lg="2"]), body[data-lg="f"] .pt-hr [data-lg]:not([data-lg="f"]) { display: none; }
 body[data-lg] .tbs, body[data-lg] .gss, body[data-lg] .j5s { grid-template-columns: minmax(0, 1fr); }
 body[data-lg] .pt .lgb > h3, body[data-lg] .pt .tb > h3, body[data-lg] .pt .gsb > h3 { display: none; }
 .pt [data-lg]:not(button) { animation: lgin .28s ease; } @keyframes lgin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

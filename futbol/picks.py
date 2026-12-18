@@ -245,7 +245,9 @@ def recomendada(c: pd.DataFrame) -> pd.DataFrame:
     if c is None or c.empty:
         return pd.DataFrame(columns=list(c.columns) if c is not None else [])
     s = c[(c.odds >= REC_ODDS[0]) & (c.odds <= REC_ODDS[1])]
-    s = s[[a in mk.BY_KEY and mk.BY_KEY[a].tier == "main" and mk.bettable(a, b) for a, b in zip(s.market, s.outcome)]]
+    # con una lista vacía, pandas elegía columnas en lugar de filas (y fallaba al ordenar): máscara de booleanos siempre
+    s = s[np.array([a in mk.BY_KEY and mk.BY_KEY[a].tier == "main" and mk.bettable(a, b) for a, b in zip(s.market, s.outcome)],
+                   dtype=bool)]
     return s.sort_values("prob", ascending=False).groupby("match_id").head(1).reset_index(drop=True)
 
 

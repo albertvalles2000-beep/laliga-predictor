@@ -384,10 +384,31 @@ def _destacado(M, g: pd.DataFrame, tab: dict):
     return xs[0]
 
 
+APUESTA: dict = {}      # la apuesta de la jornada actual, para la Portada (data/ligaf/portada.json)
+
+
+def _guarda_portada(pick: dict | None) -> None:
+    """Lo que la Portada toma de Liga F y no sale de partidos.json: de momento, la apuesta de la jornada."""
+    import json
+    f = LF.DIR / "portada.json"
+    txt = json.dumps({"pick": pick}, ensure_ascii=False, indent=1)
+    try:
+        if f.read_text(encoding="utf-8") == txt:
+            return
+    except OSError:
+        pass
+    f.write_text(txt, encoding="utf-8")
+
+
 def jornada_view(R, M, Rs, md_def: int) -> str:
+    from . import ligaf_apuesta as LA
     cur = M[M.season == SEASON]
     tab = _tabla(M)
     now = pd.Timestamp.now(tz=TZ).tz_localize(None)
+    # «La apuesta de la jornada» como en Primera y Segunda (18/12/2026), apuntada antes de cada partido
+    PK = LA.por_jornada(M, now)
+    LA.apuntar(PK, now)
+    APUESTA["md"] = PK.get(md_def) or next((PK[m] for m in sorted(PK) if m >= md_def), None)
     blocks = []
     mds = sorted(int(j) for j in cur.matchday.dropna().unique())
     for md in mds:
@@ -406,7 +427,8 @@ def jornada_view(R, M, Rs, md_def: int) -> str:
                 days += R.fx_row(_sid(x.match_id), "Por confirmar" if x.pc else x.time, x.home, x.away, list(p[:3]) if p else None,
                                  x.date, None, ko=None if x.pc else x.ko)
         days += "</div>" if last else ""
-        blocks.append(f"<div class='jd' data-jd='{md}'{'' if md == md_def else ' hidden'}>{hero_html(M, h, tab) if h is not None else ''}{days}</div>")
+        potd = R.potd_html(PK.get(md), img=_img, nombre=_corto)
+        blocks.append(f"<div class='jd' data-jd='{md}'{'' if md == md_def else ' hidden'}>{hero_html(M, h, tab) if h is not None else ''}{potd}{days}</div>")
     opts = "".join(f"<option value='{m}'{' selected' if m == md_def else ''}>Jornada {m}</option>" for m in mds)
     nav = (f"<div class='jnav-w'><button type='button' class='jnow' data-j='{md_def}' hidden>↺ Ir a la actual</button>"
            f"<div class='jnav' role='group' aria-label='Elegir jornada'><button type='button' data-d='-1' aria-label='Jornada anterior'>‹</button>"
@@ -1093,6 +1115,7 @@ def build() -> str:
     with _como_ligaf(M, ps, goles, sids) as R:
         # Jornada
         nav, blocks = jornada_view(R, M, Rs, md_def)
+        _guarda_portada(APUESTA.get("md"))
         LC = R.liga_cifras(M)
         c_j = []
         if LC.get("lider"):

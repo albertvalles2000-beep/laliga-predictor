@@ -1837,7 +1837,7 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 .fxs > .fx .tm { align-self: stretch; display: grid; place-content: center; justify-items: center; background: #f1f4f7;
   font: 400 17px/1 var(--titular, "Anton", sans-serif); color: var(--navy); letter-spacing: .02em; }
 .fxs > .fx .nm { gap: 5px; }
-.fxs > .fx .nm b { font: 400 16px/1.2 var(--titular, "Anton", sans-serif); color: var(--navy); text-transform: uppercase; letter-spacing: .02em; padding-top: 0; }
+.fxs > .fx .nm b { font: 400 16px/1.35 var(--titular, "Anton", sans-serif); color: var(--navy); text-transform: uppercase; letter-spacing: .02em; padding-top: 0; }
 .fxs > .fx .tq > .cr { width: 28px; height: 28px; transition: transform .15s; }
 @media (hover: hover) { .fxs > .fx:hover .tq > .cr { transform: scale(1.08); } }
 .fxs > .fx .fm { align-items: center; gap: 3px; }
@@ -5990,6 +5990,8 @@ def _porque_apuesta(market: str, outcome: str, h: str, a: str, cm) -> str:
                 return f"{Al(otro)} le vale perder por {('un gol', 'dos goles', 'tres goles')[min(n, 3) - 1]}."
         if market == "DOBLE" and ((outcome == "1X" and otro == h) or (outcome == "X2" and otro == a)):
             return f"{Al(otro)} le vale el empate."
+        if market == "DOBLE" and outcome == "12" and px == px:     # gana si no hay empate: el motivo es el empate
+            return f"El empate solo tiene un {100 * px:.0f}\u00a0% de opciones."
         return f"{El(fav)} parte con un {100 * pf:.0f}\u00a0% de opciones."
     z = cm[cm.market.isin(["L_TOT0.5", "V_TOT0.5"]) & (cm.outcome == "menos")].set_index("market")
     col = "prob_raw" if "prob_raw" in cm.columns else "prob"
@@ -6165,11 +6167,20 @@ def pick_of_day(prev: list) -> str:
                 f"<span class='pl'>Fijo de la jornada</span><span class='pv'><b>{'1X2'[k]} · {e(signo[0].upper() + signo[1:])}</b>{e(x[0])} – {e(x[1])}"
                 f"<small class='pw'>{e(porque)}</small></span>"
                 f"<span class='pgo'>Ver el partido →</span></a>")
+    return potd_html(b)
+
+
+def potd_html(b: dict | None, img=None, nombre=None) -> str:
+    """El bloque azul de «La apuesta de la jornada», el mismo en Primera, Segunda y Liga F (18/12/2026: «los 3 bloques
+    tienen que ser igual»); Liga F pasa sus escudos y sus nombres cortos."""
+    from . import crests
     if not b:
         return ""
-    return (f"<a class='potd' href='#{b['sid']}'><span class='pz-cr'>{crests.img(b['home'], 48)}{crests.img(b['away'], 48)}</span>"
+    img = img or crests.img
+    nombre = nombre or (lambda t: t)
+    return (f"<a class='potd' href='#{b['sid']}'><span class='pz-cr'>{img(b['home'], 48)}{img(b['away'], 48)}</span>"
             f"<span class='pl'>La apuesta de la jornada</span>"
-            f"<span class='pv'><b>{e(b['label'])}</b>{e(b['home'])} – {e(b['away'])}"
+            f"<span class='pv'><b>{e(b['label'])}</b>{e(nombre(b['home']))} – {e(nombre(b['away']))}"
             + (f"<small class='pw'>{e(b['porque'])}</small>" if b.get("porque") else "") + "</span>"
             f"<span class='pgo'>Ver el partido →</span></a>")
 
