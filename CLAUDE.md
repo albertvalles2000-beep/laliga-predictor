@@ -9,6 +9,10 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
 
 ## Cómo quiere trabajar el usuario
 
+- **Reparto del trabajo** (18/12/2026, noche): la sesión principal hace los planes y toma las decisiones; la escritura
+  de código se delega en el subagente **implementer** (`.claude/agents/implementer.md`, Sonnet) con el plan ya
+  decidido, y la lectura o búsqueda de archivos en **Explore** (`.claude/agents/explore.md`, Haiku, solo lectura).
+
 - **Cada propuesta, con su boceto** (18/12/2026, noche): «cuando me propongas un cambio, pónmelo con un boceto para ver a
   qué te refieres». Nada de preguntas solo de texto sobre aspecto: se enseña el antes y el después (o las opciones) en
   imagen. Las decisiones de detalle (alineados, espaciados, tamaños) las puede tomar Claude con una regla: que la
