@@ -1,19 +1,391 @@
 {
- "_nota": "Trayectorias de entrenador que Wikidata no tiene o tiene a medias. Cada etapa sale de la prensa (tres medios que coinciden) o de la web oficial del club; solo se apunta el año o el mes que dan las fuentes. La etapa de ahora la pone el panel con la fecha de llegada de entrenadores_correcciones.json. Mandan sobre Wikidata (18/12/2026).",
+ "_nota": "Trayectorias de entrenador que Wikidata no tiene o tiene a medias. Cada etapa sale de la prensa (tres medios que coinciden) o de la web oficial del club; solo se apunta el año o el mes que dan las fuentes. La etapa de ahora la pone el panel con la fecha de llegada de entrenadores_correcciones.json. Mandan sobre Wikidata (18/12/2026). Las once del 18/12/2026 (Segunda y el Elche) las reunió un agente de búsqueda con la misma regla; las etapas sin año o con menos de tres medios se quedaron fuera.",
  "Paco López": {
   "clubes": [
-   {"club": "Leganés", "ini": "2025-07", "fin": "2025-12"},
-   {"club": "Cádiz", "ini": "2024", "fin": "2024-12"},
-   {"club": "Granada", "ini": "2022-11", "fin": "2023-11"},
-   {"club": "Levante", "ini": "2018-03", "fin": "2021"},
-   {"club": "Atlético Levante", "ini": "2017", "fin": "2018-03"},
-   {"club": "Valencia Mestalla", "ini": "2012", "fin": null},
-   {"club": "Villarreal C", "ini": "2004", "fin": "2005"}
+   {
+    "club": "Leganés",
+    "ini": "2025-07",
+    "fin": "2025-12"
+   },
+   {
+    "club": "Cádiz",
+    "ini": "2024",
+    "fin": "2024-12"
+   },
+   {
+    "club": "Granada",
+    "ini": "2022-11",
+    "fin": "2023-11"
+   },
+   {
+    "club": "Levante",
+    "ini": "2018-03",
+    "fin": "2021"
+   },
+   {
+    "club": "Atlético Levante",
+    "ini": "2017",
+    "fin": "2018-03"
+   },
+   {
+    "club": "Valencia Mestalla",
+    "ini": "2012",
+    "fin": null
+   },
+   {
+    "club": "Villarreal C",
+    "ini": "2004",
+    "fin": "2005"
+   }
   ],
   "fuentes": [
    "https://www.malagahoy.es/malaga_cf/paco-lopez-nuevo-entrenador-malaga_0_2008741512.html",
    "https://www.mundodeportivo.com/futbol/malaga/20261215/1004263409/paco-lopez-nuevo-entrenador-malaga-cf.html",
    "https://www.diariosur.es/malagacf/malaga-avanza-fichaje-paco-lopez-sustituto-funes-futbol-20261215151031-nt.html"
+  ]
+ },
+ "Pepe Contreras": {
+  "clubes": [
+   {
+    "club": "Elche Femenino",
+    "ini": "2022",
+    "fin": "2023"
+   }
+  ],
+  "fuentes": [
+   "https://rfef.es/es/competiciones/copa-de-sm-la-reina/acta/4235161"
+  ]
+ },
+ "Borja Jiménez": {
+  "clubes": [
+   {
+    "club": "Al-Ahli",
+    "ini": "2026-07",
+    "fin": "2026-10"
+   },
+   {
+    "club": "Sporting de Gijón",
+    "ini": "2025-10",
+    "fin": "2026-05"
+   },
+   {
+    "club": "Leganés",
+    "ini": "2023-06",
+    "fin": "2025-05"
+   },
+   {
+    "club": "Deportivo",
+    "ini": "2021-05",
+    "fin": "2022-10"
+   },
+   {
+    "club": "Cartagena",
+    "ini": "2019-12",
+    "fin": "2020-12"
+   },
+   {
+    "club": "Asteras Tripolis",
+    "ini": "2019-07",
+    "fin": "2019-12"
+   },
+   {
+    "club": "Mirandés",
+    "ini": "2018-06",
+    "fin": "2019-07"
+   },
+   {
+    "club": "Rápido de Bouzas",
+    "ini": "2017",
+    "fin": null
+   },
+   {
+    "club": "Izarra",
+    "ini": "2016",
+    "fin": null
+   },
+   {
+    "club": "Real Valladolid Promesas",
+    "ini": "2015-10",
+    "fin": "2016-05"
+   },
+   {
+    "club": "Real Ávila",
+    "ini": "2013-10",
+    "fin": "2014-11"
+   }
+  ],
+  "fuentes": [
+   "https://www.cdleganes.com/en/news/borja-jimenez-nuevo-entrenador-del-cd-leganes",
+   "https://www.cdleganes.com/en/news/cd-leganes-and-borja-jimenez-part-ways",
+   "https://www.elgoldigital.com/futbol/sporting-gijon/borja-jimenez-sporting-gijon-no-continua-acuerdo-separacion-playoff-contrato-2027/",
+   "https://qna.org.qa/en/News-Area/News/2026-7/3/qatari-football-al-ahli-appoint-jimenez-as-new-coach",
+   "https://www.ysscores.com/en/news/14077811/al-ahli-announce-mutual-termination-of-borja-jiménezs-contract",
+   "https://www.elgoldigital.com/futbol/cadiz-cf/cadiz-celades-destituido-borja-jimenez-entrenador/"
+  ]
+ },
+ "Jokin Aranbarri": {
+  "clubes": [
+   {
+    "club": "Bilbao Athletic",
+    "ini": "2024-06",
+    "fin": "2026-05"
+   },
+   {
+    "club": "CD Vitoria",
+    "ini": "2021",
+    "fin": "2024"
+   }
+  ],
+  "fuentes": [
+   "https://www.sdeibar.com/noticias/jokin-aranbarri-nuevo-entrenador-de-la-sd-eibar",
+   "https://www.sdeibar.com/noticias/jokin-aranbarri-nuevo-entrenador-del-cd-vitoria",
+   "https://kirolakeitb.eus/en/football/teams/athletic-club/2026/05/28/jokin-aranbarri-will-not-continue-training-bilbao-athletic/"
+  ]
+ },
+ "Javi Calleja": {
+  "clubes": [
+   {
+    "club": "Al-Riyadh",
+    "ini": "2025-07",
+    "fin": "2025-11"
+   },
+   {
+    "club": "Real Oviedo",
+    "ini": "2024-07",
+    "fin": "2025-03"
+   },
+   {
+    "club": "Levante",
+    "ini": "2022-10",
+    "fin": "2024-02"
+   },
+   {
+    "club": "Alavés",
+    "ini": "2021-04",
+    "fin": "2021-12"
+   },
+   {
+    "club": "Villarreal",
+    "ini": "2019-01",
+    "fin": "2020-07"
+   },
+   {
+    "club": "Villarreal",
+    "ini": "2017-09",
+    "fin": "2018-12"
+   },
+   {
+    "club": "Villarreal B",
+    "ini": "2017",
+    "fin": "2017-09"
+   }
+  ],
+  "fuentes": [
+   "https://www.laliga.com/noticias/el-real-oviedo-destituye-a-javier-calleja",
+   "https://www.laliga.com/noticias/el-levante-ud-anuncia-la-destitucion-de-javier-calleja",
+   "https://www.spl.com.sa/en/news/753771/al-riyadh-appoint-spaniard-javier-calleja",
+   "https://www.deia.eus/deportes/2021/12/28/jose-luis-mendilibar-nuevo-entrenador-1768940.html",
+   "https://www.skysports.com/football/news/11844/11053251/villarreal-turn-to-javi-calleja-after-axing-fran-escriba",
+   "https://killerasturias.com/noticias/un-expediente-con-nota-alta-esta-es-la-trayectoria-de-javi-calleja"
+  ]
+ },
+ "Albert Sánchez": {
+  "clubes": [
+   {
+    "club": "Dunkerque",
+    "ini": "2025-07",
+    "fin": "2026-10"
+   },
+   {
+    "club": "Barça Atlètic",
+    "ini": "2024-07",
+    "fin": "2025"
+   }
+  ],
+  "fuentes": [
+   "https://www.fcbarcelona.es/es/noticias/4067484/albert-sanchez-nuevo-entrenador-del-barca-atletic",
+   "https://sports.orange.fr/football/mercato/article/dunkerque-albert-sanchez-arrive-sur-le-banc-officiel-CNT000002jNYi1.html",
+   "https://www.maxifoot.fr/dunkerque/albert-sanchez-sur-le-banc-off-foot-438030.htm",
+   "https://rtvc.es/albert-sanchez-nuevo-entrenador-ud-las-palmas-29-octubre-2026/"
+  ]
+ },
+ "Luis Carrión": {
+  "clubes": [
+   {
+    "club": "Real Oviedo",
+    "ini": "2025-10",
+    "fin": "2025-12"
+   },
+   {
+    "club": "Las Palmas",
+    "ini": "2024-06",
+    "fin": "2024-10"
+   },
+   {
+    "club": "Real Oviedo",
+    "ini": "2023-09",
+    "fin": "2024-06"
+   },
+   {
+    "club": "Cartagena",
+    "ini": "2021-01",
+    "fin": "2023-06"
+   },
+   {
+    "club": "Córdoba",
+    "ini": "2016-11",
+    "fin": null
+   }
+  ],
+  "fuentes": [
+   "https://www.laliga.com/noticias/luis-carrion-es-el-nuevo-tecnico-del-fc-cartagena",
+   "https://www.laliga.com/noticias/luis-carrion-nuevo-tecnico-del-cordoba-1",
+   "https://espndeportes.espn.com/futbol/espana/nota/_/id/16082999/laliga-real-oviedo-despido-tecnico-luis-carrion-goleada-sevilla",
+   "https://rtvc.es/ud-las-palmas-despide-luis-carrion/",
+   "https://www.elgoldigital.com/futbol/leganes/luis-carrion-nuevo-entrenador-leganes-sustituto-albes/"
+  ]
+ },
+ "Pablo Hernández": {
+  "clubes": [
+   {
+    "club": "Castellón B",
+    "ini": "2024",
+    "fin": "2025-09"
+   }
+  ],
+  "fuentes": [
+   "https://officialpress.es/el-cd-castellon-destituye-a-johan-plat-y-confia-en-pablo-hernandez-como-tecnico-interino/",
+   "https://www.elgoldigital.com/futbol/cd-castellon/pablo-hernandez-nuevo-entrenador-del-cd-castellon-estilo-de-juego-y-proyecto-en-castalia/",
+   "https://officialpress.es/pablo-hernandez-renueva-hasta-2029/"
+  ]
+ },
+ "Sergio Lobera": {
+  "clubes": [
+   {
+    "club": "Mohun Bagan",
+    "ini": "2025-11",
+    "fin": "2026"
+   },
+   {
+    "club": "Odisha",
+    "ini": "2023-05",
+    "fin": "2025-11"
+   },
+   {
+    "club": "Mumbai City",
+    "ini": "2020-10",
+    "fin": "2021-10"
+   },
+   {
+    "club": "Goa",
+    "ini": "2017-06",
+    "fin": "2020-01"
+   },
+   {
+    "club": "Moghreb Tetuán",
+    "ini": "2014-12",
+    "fin": null
+   },
+   {
+    "club": "Las Palmas",
+    "ini": "2012",
+    "fin": "2014-05"
+   },
+   {
+    "club": "Ceuta",
+    "ini": "2011",
+    "fin": "2012"
+   }
+  ],
+  "fuentes": [
+   "https://www.elgoldigital.com/futbol/ceuta/sergio-lobera-nuevo-entrenador-ceuta/",
+   "https://elfarodeceuta.es/sergio-lobera-afronta-un-qgran-retoq-con-la-ad-ceuta/",
+   "https://www.indiansuperleague.com/news/odisha-fc-appoint-former-hero-isl-winner-sergio-lobera-as-new-head-coach",
+   "https://www.mumbaicityfc.com/news/sergio-lobera-joins-mumbai-city-as-new-head-coach",
+   "https://global.espn.com/football/story/_/id/37581096/fc-goa-sack-coach-sergio-lobera",
+   "https://khelnow.com/football/indian-football-mohun-bagan-rope-in-sergio-lobera-202511",
+   "https://www.laliga.com/noticias/lobera-mejor-entrenador-de-la-liga-adelante-de-marzo"
+  ]
+ },
+ "Joseba Etxeberria": {
+  "clubes": [
+   {
+    "club": "Real Murcia",
+    "ini": "2025-07",
+    "fin": "2025-10"
+   },
+   {
+    "club": "Eibar",
+    "ini": "2023-06",
+    "fin": "2025-02"
+   },
+   {
+    "club": "Mirandés",
+    "ini": "2022",
+    "fin": "2023"
+   },
+   {
+    "club": "Bilbao Athletic",
+    "ini": "2019",
+    "fin": "2021-05"
+   },
+   {
+    "club": "Tenerife",
+    "ini": "2018-02",
+    "fin": "2018-09"
+   }
+  ],
+  "fuentes": [
+   "https://www.laliga.com/noticias/joseba-etxeberria-deja-de-ser-entrenador-de-la-sd-eibar",
+   "https://www.vavel.com/es/futbol/2025/10/28/1239420-joseba-etxeberria-destituido-como-tecnico-del-real-murcia.html",
+   "https://www.athletic-club.eus/en/news/2021/05/26/joseba-etxeberria-steps-down-as-bilbao-athletic-manager/",
+   "https://diariodeavisos.elespanol.com/2018/02/del-tenerife-marti-al-etxeberria/",
+   "https://www.football-espana.net/2018/09/17/laliga123-tenerife-sack-joseba-etxeberria",
+   "https://www.elgoldigital.com/futbol/albacete/albacete-etxeberria-sustituye-alberto-gonzalez-segunda-2026/"
+  ]
+ },
+ "Nicolás Larcamón": {
+  "clubes": [
+   {
+    "club": "Cruz Azul",
+    "ini": "2025-06",
+    "fin": "2026"
+   },
+   {
+    "club": "Necaxa",
+    "ini": "2024-11",
+    "fin": "2025-06"
+   },
+   {
+    "club": "Cruzeiro",
+    "ini": "2023-12",
+    "fin": "2024-04"
+   },
+   {
+    "club": "León",
+    "ini": "2022-11",
+    "fin": "2023-12"
+   }
+  ],
+  "fuentes": [
+   "https://www.nmas.com.mx/deportes/futbol/noticias-cruz-azul-oficial-nicolas-larcamon-nuevo-entrenador-liga-mx-apertura-2025",
+   "https://www.elimparcial.com/deporte/2024/11/27/vuelve-a-la-liga-mx-necaxa-anuncia-a-nicolas-larcamon-como-su-nuevo-dt/",
+   "https://www.mediotiempo.com/futbol/nicolas-larcamon-es-nuevo-entrenador-del-cruzeiro",
+   "https://www.infobae.com/mexico/deportes/2026/05/26/nicolas-larcamon-ex-entrenador-de-cruz-azul-dirigira-al-sporting-de-gijon-en-espana/"
+  ]
+ },
+ "Jon Ansotegi": {
+  "clubes": [
+   {
+    "club": "Real Sociedad",
+    "ini": "2025-12",
+    "fin": "2025-12"
+   }
+  ],
+  "fuentes": [
+   "https://www.realsociedad.eus/en/news/details/jon-ansotegi-appointed-head-coach-of-sanse",
+   "https://www.realsociedad.eus/en/news/details/sergio-francisco-will-no-longer-lead-the-first-team",
+   "https://www.deia.eus/futbol/2025/12/14/real-sociedad-destituye-sergio-francisco-sustituto-10469819.html"
   ]
  }
 }

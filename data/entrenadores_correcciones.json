@@ -1,43 +1,93 @@
 {
-  "Elche": {
-    "entrenador": "Pepe Contreras",
-    "desde": "2026-12-06",
-    "estado": "corregido",
-    "interino": true,
-    "antes": "Martín Anselmi",
-    "motivo": "El club cesó a Martín Anselmi el 6/12/2026; Pepe Contreras dirige al equipo como interino.",
-    "fuente": "https://as.com/futbol/primera/asi-es-pepe-contreras-el-tecnico-interino-del-elche-f202612-n/",
-    "fuente2": "https://www.marca.com/futbol/elche/2026/12/06/elche-prescinde-tecnico-martin-anselmi.html",
-    "visto": "2026-12-07"
-  },
-  "Eldense": {
-    "entrenador": "Javi Calleja",
-    "desde": null,
-    "estado": "corregido",
-    "antes": "José Luis Oltra",
-    "motivo": "La prensa local lo cita como entrenador del Eldense (rueda de prensa del 27/11/2026).",
-    "fuente": "https://alicanteplaza.es/alicanteplaza/deportesalicante/calleja-echa-en-falta-pegada-en-su-cd-eldense",
-    "visto": "2026-11-27"
-  },
-  "Málaga": {
-    "entrenador": "Paco López",
-    "desde": "2026-12-16",
-    "estado": "corregido",
-    "interino": false,
-    "antes": "Francis Bravo",
-    "motivo": "El Málaga anuncia a Paco López como entrenador hasta 2028 tras la destitución de Juanfran Funes; dirige al equipo desde el 16/12/2026. Francis Bravo (filial) fue interino desde el 9/12. Lo dan Málaga Hoy, Mundo Deportivo, Diario Sur, Diario de Cádiz e Ideal.",
-    "fuente": "https://www.mundodeportivo.com/futbol/malaga/20261215/1004263409/paco-lopez-nuevo-entrenador-malaga-cf.html",
-    "fuente2": "https://www.malagahoy.es/malaga_cf/paco-lopez-nuevo-entrenador-malaga_0_2008741512.html",
-    "fuente3": "https://www.diariosur.es/malagacf/malaga-avanza-fichaje-paco-lopez-sustituto-funes-futbol-20261215151031-nt.html",
-    "visto": "2026-12-15"
-  },
-  "Real Sociedad B": {
-    "entrenador": "Jon Ansotegi",
-    "desde": "2025-05-29",
-    "estado": "corregido",
-    "motivo": "No salía entrenador. La Real Sociedad anunció el 29/05/2025 que Jon Ansotegi dirigiría al Sanse; sigue esta temporada (rueda de prensa del 5/12/2026).",
-    "fuente": "https://www.realsociedad.eus/es/noticias/detalle/jon-ansotegi-dirigira-al-sanse",
-    "fuente2": "https://www.elgoldigital.com/futbol/realsociedad-b/real-sociedad-b-leganes-previa-jornada-17-ansotegi-morata/",
-    "visto": "2026-12-11"
-  }
+ "Elche": {
+  "entrenador": "Pepe Contreras",
+  "desde": "2026-12-06",
+  "estado": "corregido",
+  "interino": true,
+  "antes": "Martín Anselmi",
+  "motivo": "El club cesó a Martín Anselmi el 6/12/2026; Pepe Contreras dirige al equipo como interino.",
+  "fuente": "https://as.com/futbol/primera/asi-es-pepe-contreras-el-tecnico-interino-del-elche-f202612-n/",
+  "fuente2": "https://www.marca.com/futbol/elche/2026/12/06/elche-prescinde-tecnico-martin-anselmi.html",
+  "visto": "2026-12-07"
+ },
+ "Eldense": {
+  "entrenador": "Javi Calleja",
+  "desde": "2026-09-17",
+  "estado": "corregido",
+  "antes": "José Luis Oltra",
+  "motivo": "La prensa local lo cita como entrenador del Eldense (rueda de prensa del 27/11/2026).",
+  "fuente": "https://alicanteplaza.es/alicanteplaza/deportesalicante/calleja-echa-en-falta-pegada-en-su-cd-eldense",
+  "visto": "2026-11-27"
+ },
+ "Málaga": {
+  "entrenador": "Paco López",
+  "desde": "2026-12-16",
+  "estado": "corregido",
+  "interino": false,
+  "antes": "Francis Bravo",
+  "motivo": "El Málaga anuncia a Paco López como entrenador hasta 2028 tras la destitución de Juanfran Funes; dirige al equipo desde el 16/12/2026. Francis Bravo (filial) fue interino desde el 9/12. Lo dan Málaga Hoy, Mundo Deportivo, Diario Sur, Diario de Cádiz e Ideal.",
+  "fuente": "https://www.mundodeportivo.com/futbol/malaga/20261215/1004263409/paco-lopez-nuevo-entrenador-malaga-cf.html",
+  "fuente2": "https://www.malagahoy.es/malaga_cf/paco-lopez-nuevo-entrenador-malaga_0_2008741512.html",
+  "fuente3": "https://www.diariosur.es/malagacf/malaga-avanza-fichaje-paco-lopez-sustituto-funes-futbol-20261215151031-nt.html",
+  "visto": "2026-12-15"
+ },
+ "Real Sociedad B": {
+  "entrenador": "Jon Ansotegi",
+  "desde": "2025-05-29",
+  "estado": "corregido",
+  "motivo": "No salía entrenador. La Real Sociedad anunció el 29/05/2025 que Jon Ansotegi dirigiría al Sanse; sigue esta temporada (rueda de prensa del 5/12/2026).",
+  "fuente": "https://www.realsociedad.eus/es/noticias/detalle/jon-ansotegi-dirigira-al-sanse",
+  "fuente2": "https://www.elgoldigital.com/futbol/realsociedad-b/real-sociedad-b-leganes-previa-jornada-17-ansotegi-morata/",
+  "visto": "2026-12-11"
+ },
+ "Leganés": {
+  "entrenador": "Luis Carrión",
+  "desde": "2026-10-18",
+  "antes": "Rubén Albés",
+  "motivo": "Luis Carrión (no Álvaro) llegó al Leganés el 18/10/2026 en lugar de Rubén Albés.",
+  "fuente": "https://www.elgoldigital.com/futbol/leganes/luis-carrion-nuevo-entrenador-leganes-sustituto-albes/",
+  "fuente2": "https://www.abola.pt/noticias/em-espanha-ha-um-treinador-que-nao-ganha-um-jogo-ha-mais-de-dois-anos-2026110918043715469",
+  "estado": "corregido",
+  "visto": "2026-12-18"
+ },
+ "Eibar": {
+  "entrenador": "Jokin Aranbarri",
+  "antes": "Beñat San José",
+  "motivo": "El club presentó a Jokin Aranbarri como entrenador para 2026-27 (junio de 2026).",
+  "fuente": "https://www.sdeibar.com/noticias/jokin-aranbarri-nuevo-entrenador-de-la-sd-eibar",
+  "estado": "corregido",
+  "visto": "2026-12-18"
+ },
+ "Cádiz": {
+  "entrenador": "Borja Jiménez",
+  "desde": "2026-10-22",
+  "estado": "corregido",
+  "motivo": "Fecha de llegada (18/12/2026).",
+  "fuente": "https://www.elgoldigital.com/futbol/cadiz-cf/cadiz-celades-destituido-borja-jimenez-entrenador/",
+  "visto": "2026-12-18"
+ },
+ "Las Palmas": {
+  "entrenador": "Albert Sánchez",
+  "desde": "2026-10-29",
+  "estado": "corregido",
+  "motivo": "Fecha de llegada (18/12/2026).",
+  "fuente": "https://rtvc.es/albert-sanchez-nuevo-entrenador-ud-las-palmas-29-octubre-2026/",
+  "visto": "2026-12-18"
+ },
+ "Ceuta": {
+  "entrenador": "Sergio Lobera",
+  "desde": "2026-11-08",
+  "estado": "corregido",
+  "motivo": "Fecha de llegada (18/12/2026).",
+  "fuente": "https://www.elgoldigital.com/futbol/ceuta/sergio-lobera-nuevo-entrenador-ceuta/",
+  "visto": "2026-12-18"
+ },
+ "Castellón": {
+  "entrenador": "Pablo Hernández",
+  "desde": "2025-09-16",
+  "estado": "corregido",
+  "motivo": "Fecha de llegada (18/12/2026).",
+  "fuente": "https://officialpress.es/el-cd-castellon-destituye-a-johan-plat-y-confia-en-pablo-hernandez-como-tecnico-interino/",
+  "visto": "2026-12-18"
+ }
 }

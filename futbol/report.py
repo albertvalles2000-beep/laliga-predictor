@@ -1791,6 +1791,11 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 .estado .es-ps .es-lt[aria-expanded=true] { background: #f0b23e; color: #12263a; }
 .estado .es-lt0 { font: 700 12.5px/1 var(--display); font-style: normal; padding: 5px 4px; opacity: .55; }
 .estado .es-gl { font-style: normal; font-size: 12px; opacity: .85; }
+.estado .es-ps { align-content: start; align-items: start; }
+@media (max-width: 760px) {
+  .estado .es-pp small { gap: 3px; } .estado .es-lt { min-width: 25px; padding: 5px 3px; min-height: 30px; font-size: 12px; }
+  .estado .es-gl { flex-basis: 100%; font-size: 11px; }
+}
 .estado .es-pop { grid-column: 1 / -1; background: #12263a; color: #fff; padding: 10px 12px 8px; position: relative; margin-top: 4px; }
 .estado .es-pop::before { content: ""; position: absolute; top: -6px; left: var(--x, 30px); border: 7px solid transparent; border-top: 0; border-bottom-color: #12263a; }
 .estado .es-pop.entra { animation: esPop .22s ease-out backwards; }
