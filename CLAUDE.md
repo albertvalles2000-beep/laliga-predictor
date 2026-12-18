@@ -302,7 +302,8 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   apercibido o baja va pegado al nombre; líder de goleadores de la Portada en bloque azul; botones de la Quiniela rectos.
   Respuestas del mismo día: **V/E/D en todas las rachas** que se ven (por dentro el código sigue con G/E/P); los **textos siguen justificados** (se
   entendió mal una pregunta sobre columnas estrechas y se deshizo: el usuario no pidió alinearlos a la izquierda; la racha ya
-  va en espejo, con el último partido junto al escudo); y **Liga F como Primera**: «Partido de la jornada» en el bloque «Estadio»
+  va en espejo, con el último partido junto al escudo). Visto el boceto del justificado frente a la izquierda en las
+  tarjetas estrechas, **prefiere justificado en todo**: no se vuelve a proponer alinear a la izquierda; y **Liga F como Primera**: «Partido de la jornada» en el bloque «Estadio»
   (sin fotos de sus campos: el color de los clubes, oscurecido), «Cómo fue», los onces en el campo (ESPN da el sistema),
   cabecera de equipo con el color del club, textos en femenino (`FEMENINO_TODO`) y «Sin hora» en la fila. ESPN no da
   entrenadores ni árbitra en Liga F: no se pueden poner. Las clasificaciones se quedan como están.
