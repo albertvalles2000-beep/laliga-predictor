@@ -1725,6 +1725,8 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 .cl-t tr.z2 td:first-child { box-shadow: inset 3px 0 0 #1f5fae; } .cl-t tr.z3 td:first-child { box-shadow: inset 3px 0 0 #c62828; }
 .ftab[data-ft="clasif"] > .panel, .ftab > .estado { min-width: 0; }
 /* la tabla de la ficha se ordena por cualquier columna al pulsar su cabecera (18/12/2026) */
+.ftab[data-ft="clasif"] { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 760px) { .cl-t th.cl-so button { padding: 6px 2px; } .cl-t th.cl-so:not(.on) button::after { content: none; } }
 .cl-t th.cl-so { padding: 0; }
 .cl-t th.cl-so button { all: unset; box-sizing: border-box; display: block; width: 100%; min-height: 34px; padding: 6px 6px; cursor: pointer; text-align: center; font: inherit; color: inherit; }
 .cl-t th.cl-so button:hover, .cl-t th.cl-so button:focus-visible { background: rgba(240,178,62,.25); }

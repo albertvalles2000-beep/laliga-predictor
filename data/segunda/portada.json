@@ -687,11 +687,18 @@
   }
  ],
  "pick": {
-  "label": "Fijo: 1",
-  "home": "Castellón",
-  "away": "Granada",
-  "prob": 0.6207604248394831,
-  "value": null
+  "mid": "2026-27_RealSociedadB_Córdoba",
+  "home": "Real Sociedad B",
+  "away": "Córdoba",
+  "label": "Más de 2,5 goles",
+  "prob": 0.6288886774205315,
+  "fair": 1.590106541751761,
+  "odds": 1.5187670068761134,
+  "real": false,
+  "value": false,
+  "sid": "p-2026-27-realsociedadb-cordoba",
+  "porque": "",
+  "nivel": ""
  },
  "apuestas": {
   "vivo": {
@@ -2155,7 +2162,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-18T13:24:06.163861+01:00",
+ "updated": "2026-12-18T14:12:58.685916+01:00",
  "datos": [
   {
    "t": "Castellón",

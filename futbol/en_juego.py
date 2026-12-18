@@ -350,7 +350,7 @@ def _personas(r, t: str, o: str, b, fuera: set, primero: bool) -> list[dict]:
         lk = ("ent", t, nom)
         for c in (f.get("bio") or {}).get("clubes") or []:
             if c.get("fin") and _club_es(c.get("club") or "", o):
-                out.append(dict(peso=20, n=str(c["fin"])[:4], txt=f"{nom} se mide {N.al(o)}, al que entrenó hasta {_cuando(c['fin'])}.",
+                out.append(dict(peso=20, n="ex", txt=f"{nom} se mide {N.al(o)}, al que entrenó hasta {_cuando(c['fin'])}.",
                                 tipo="ent", team=t, lk=lk))
                 break
         if primero and f.get("desde"):
@@ -394,7 +394,7 @@ def _personas(r, t: str, o: str, b, fuera: set, primero: bool) -> list[dict]:
                     cuando = f"de {c['d']} a {c['h']}"
             if not cuando:
                 cuando = (f"en la temporada {temps[0]}" if len(temps) == 1 else f"de la {temps[0]} a la {temps[-1]}")
-            out.append(dict(peso=12, n=str(temps[-1])[:4], txt=f"{p} se mide {N.al(o)}, donde jugó {cuando}.", tipo="exjug", team=t, jug=p))
+            out.append(dict(peso=12, n="ex", txt=f"{p} se mide {N.al(o)}, donde jugó {cuando}.", tipo="exjug", team=t, jug=p))
             break
     except Exception:
         pass
@@ -559,7 +559,8 @@ def html_(r, matches: pd.DataFrame, jl=None) -> str:
         elif lk and lk[0] == "arb":
             from . import arbitro as _arb
             txt = txt.replace(e(lk[2]), _arb.arb_a(lk[2]), 1)
-        lis.append(f"<li style='--i:{i}'><span class='ejh-n'>{crests.img(x['team'], 22)}<b>{x['n']}</b></span><p>{txt}</p></li>")
+        nn = str(x["n"])
+        lis.append(f"<li style='--i:{i}'><span class='ejh-n'>{crests.img(x['team'], 22)}<b{' class=ejh-s' if len(nn) > 2 else ''}>{e(nn)}</b></span><p>{txt}</p></li>")
     return f"<div class='panel ejh'><h3>En juego hoy</h3><ul class='ejh-l'>{''.join(lis)}</ul></div>"
 
 
@@ -567,6 +568,7 @@ CSS = """
 .ejh-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .ejh-l li { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px 12px; background: var(--surface-2, #f1f4f8); border-left: 3px solid #f0b23e; }
 .ejh-n { display: flex; align-items: center; gap: 6px; } .ejh-n b { font: 400 30px/1 var(--titular, "Anton"), sans-serif; color: #12263a; }
+.ejh-n b.ejh-s { font-size: 21px; letter-spacing: .01em; }
 .ejh-l p { margin: 0; font: 400 15px/1.45 var(--body); text-align: justify; color: var(--fg); }
 @media (prefers-reduced-motion: no-preference) { .ejh-l li { animation: mv-up .45s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--i, 0) * 70ms); } }
 """
