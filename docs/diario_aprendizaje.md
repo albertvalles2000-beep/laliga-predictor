@@ -12,11 +12,11 @@ experimento-motor y, si mejora fuera de muestra, entra en el motor (y en la secc
 
 ## Por qué fallamos (causas apuntadas tras leer crónicas)
 
-163 fallos explicados (163 en las últimas cuatro semanas); 33 % se podían haber visto con lo que se sabía antes del partido.
+167 fallos explicados (167 en las últimas cuatro semanas); 32 % se podían haber visto con lo que se sabía antes del partido.
 
 | Causa | Total | Últimas 4 semanas | ¿Previsible? |
 |---|---|---|---|
-| El marcador cambió el guion | 49 | 49 | no |
+| El marcador cambió el guion | 53 | 53 | no |
 | Azar normal | 48 | 48 | no |
 | Nuestra lectura de los datos falló | 24 | 24 | sí |
 | Hecho que cambia el partido | 17 | 17 | no |
@@ -37,6 +37,10 @@ Fallos de **lectura** (lo nuestro; candidatos a probar con experimento-motor):
 - 2026-12-06 Castellón - Almería: El Almería solo remató tres veces, con el 0-0 hasta el 67'. La defensa del Castellón, que concede muy poco, pesó más que el ataque del Almería.
 
 Últimas causas apuntadas:
+- 2026-12-14 Eldense - Andorra · marcador: Con el Andorra por delante y replegado, el Eldense se quedó con el balón (67 %) en el asedio final.
+- 2026-12-14 Eldense - Andorra · marcador: El Eldense se adelantó, se vio por detrás tras la remontada y volcó el partido sobre el área del Andorra, donde su portero paró mucho: 26 tiros persiguiendo el empate.
+- 2026-12-14 Eldense - Andorra · marcador: El Andorra remontó con dos goles de jugada individual y, por delante, se encerró ante el asedio del Eldense: tiró poco y le bastó.
+- 2026-12-14 Eldense - Andorra · marcador: El Andorra se puso 1-2 en el 47' y jugó 45 minutos replegado ante un Eldense volcado (67 % de balón, 24 tiros a 6); en la primera parte el Eldense ya fue muy superior y el gol de Hugo López fue el primer tiro a puerta del Andorra.
 - 2026-12-13 Real Madrid - Osasuna · planteamiento: Osasuna salió con cinco defensas (Herrando de tercer central, 5-3-2) y se encerró en su área: 23 despejes. El Madrid sacó nueve córners antes del descanso (10 en total); de sus cinco remates a balón parado, cuatro fueron tras córner y desde fuera del área, tres con pase de Güler (Valverde en el 39', 43' y 55', Bellingham en el 10'), y solo el cabezazo de Rüdiger (29') salió desde dentro. Ninguno fue a puerta. La dirección (más de lo normal) era la esperada; el volumen se quedó corto.
 - 2026-12-13 Córdoba - Castellón · marcador: El Castellón ganó 1-2 desde el penalti del 52' y el Córdoba se volcó: Percan tuvo dos veces el empate (parada de Matthys y pierna de Sienra), Carracedo otra y Enol un mano a mano al final. Acabó con 16 remates, su media reciente (16,5); ya en la primera parte había rematado a menudo.
 - 2026-12-13 Córdoba - Castellón · planteamiento: El Córdoba presionó arriba desde el inicio y obligó a Matthys a jugar en largo; el Castellón perdió a Orozco por lesión en el 24' (entró Suero, de menos toque según Ania) y acertó solo el 73 % de sus pases (216 de 297) frente a su 87 % reciente. Desde el 1-2 del 52' jugó con el marcador a favor. Posesión final del Córdoba: 56,4 %.
@@ -45,10 +49,6 @@ Fallos de **lectura** (lo nuestro; candidatos a probar con experimento-motor):
 - 2026-12-13 Deportivo - Athletic Club · planteamiento: El Dépor atacó a la contra por el suelo con Nsongo y Aubameyang: cuatro centros (19,8 de media) y dos córners en todo el partido, y sus cuatro remates fueron con el pie.
 - 2026-12-13 Deportivo - Athletic Club · marcador: El Athletic fue perdiendo del 19' al 85' y en ese tramo remató 18 de sus 25 tiros, ante un Dépor encerrado: 45 centros, ocho córners y nueve tiros bloqueados.
 - 2026-12-13 Deportivo - Athletic Club · planteamiento: Hidalgo repitió el once de Santander y defendió con cinco atrás desde el saque, cediendo la iniciativa al Athletic; el 1-0 del 19' lo acentuó. Posesión del 29 %, con 284 pases por 653 del Athletic.
-- 2026-12-13 Deportivo - Athletic Club · marcador: Nsongo marcó en el 19' y el Dépor, con cinco atrás, solo remató dos veces en los 66 minutos que fue por delante (hasta el 85'). Acabó con cuatro tiros, uno a puerta, el del gol.
-- 2026-12-13 Valladolid - Tenerife · azar: Cinco córners entre los dos (tres del Valladolid y dos del Tenerife), con unos nueve esperados. El Valladolid dominó una hora sin sacar apenas córners y el Tenerife, volcado con uno más desde el 58', solo sacó dos; sin más datos.
-- 2026-12-13 Valladolid - Tenerife · lectura: El Tenerife remató ocho veces (tres bloqueadas) y su único tiro entre palos fue el penalti de Gomis en el 59'. En la primera parte apenas llegó dos veces y, con uno más desde el 58', no encontró huecos ante la defensa replegada del Valladolid, que concedía más de 14 remates por partido. Sin marcador ni expulsión que lo explique: con superioridad debía tirar más a puerta.
-- 2026-12-13 Valladolid - Tenerife · hecho: El Valladolid llegó al descanso 2-0 tras dominar la primera parte y se quedó con diez desde el 58' por la roja directa a Clerc; con uno menos se replegó y el Tenerife tuvo el balón el resto del partido. Acabó con 12 remates, uno menos del umbral.
 
 ## Lo que dicen fuera (pronósticos apuntados antes del partido)
 
@@ -71,14 +71,14 @@ sirve: lo que para antes de publicar y lo que llega a publicarse, frente a las p
 
 ### Primera
 
-Revisiones pasadas: 42 (partidos: 18). 2074 afirmaciones comprobadas (49 por revisión), 34 falsas y 6 sin fuente paradas antes de publicar.
-Crónicas: 23 revisiones, 930 afirmaciones comprobadas y 7 paradas antes de publicar.
+Revisiones pasadas: 73 (partidos: 28). 3254 afirmaciones comprobadas (45 por revisión), 49 falsas y 22 sin fuente paradas antes de publicar.
+Crónicas: 25 revisiones, 984 afirmaciones comprobadas y 7 paradas antes de publicar.
 
 Errores de hecho que llegaron a publicarse (bajas dadas a quien estaba en la lista oficial, más los apuntados a mano):
-- Con revisión: 3 errores publicados en 2 de 17 previas.
+- Con revisión: 3 errores publicados en 2 de 18 previas.
 - Selladas sin revisión por falta de tiempo: ninguna jugada todavía.
 - Antes del revisor (referencia): 4 errores publicados en 2 de 9 previas.
-- Por jugar: 1 revisadas y 0 sin revisar.
+- Por jugar: 10 revisadas y 0 sin revisar.
 
 Detalle:
 - 2026-12-09 Rayo Vallecano - Athletic Club [revisada]: Gorka Guruzeta (Athletic Club) está CONVOCADO (banquillo): es suplente, no baja: «Guruzeta no está, con una rotura del ligamento cruzado.»
@@ -90,8 +90,8 @@ Detalle:
 - 2026-11-29 Celta de Vigo - Villarreal [anterior]: Ayoze Pérez (Villarreal) está CONVOCADO (banquillo): es suplente, no baja: «El Villarreal, con muchas bajas (Moleiro, Ayoze, Pau Navarro, Sergi Cardona), forma en 4-4-2 con Buchanan y Macià por la der
 
 Lo último que paró el revisor:
-- 2026-27_Sevilla_Málaga · falso (calendario): El jueves visita al Coria en la Copa con varios canteranos en el once
-- 2026-27_Sevilla_Málaga · sin_fuente (entrenador): Con el entrenador en el aire
+- 2026-27_Valencia_Espanyol · sin_fuente (baja): Van Oevelen es duda
+- 2026-27_Valencia_Espanyol · sin_fuente (baja): Urko González es duda
 - 2026-27_Villarreal_RayoVallecano · falso (once): Óscar Valentín y Pedro Díaz entran en el once
 - 2026-27_Villarreal_RealSociedad · falso (baja): Rupérez y Folgado son duda
 - 2026-27_Villarreal_RealSociedad · falso (baja): Renato Veiga es duda tras una hiperextensión de rodilla sin lesión grave
@@ -101,14 +101,14 @@ Lo último que paró el revisor:
 
 ### Segunda
 
-Revisiones pasadas: 48 (partidos: 23). 1896 afirmaciones comprobadas (40 por revisión), 47 falsas y 5 sin fuente paradas antes de publicar.
-Crónicas: 30 revisiones, 1053 afirmaciones comprobadas y 6 paradas antes de publicar.
+Revisiones pasadas: 80 (partidos: 34). 3079 afirmaciones comprobadas (38 por revisión), 70 falsas y 33 sin fuente paradas antes de publicar.
+Crónicas: 31 revisiones, 1080 afirmaciones comprobadas y 6 paradas antes de publicar.
 
 Errores de hecho que llegaron a publicarse (bajas dadas a quien estaba en la lista oficial, más los apuntados a mano):
-- Con revisión: 3 errores publicados en 2 de 22 previas.
+- Con revisión: 3 errores publicados en 2 de 23 previas.
 - Selladas sin revisión por falta de tiempo: ninguna jugada todavía.
 - Antes del revisor (referencia): 2 errores publicados en 1 de 2 previas.
-- Por jugar: 1 revisadas y 0 sin revisar.
+- Por jugar: 11 revisadas y 0 sin revisar.
 
 Detalle:
 - 2026-12-05 Andorra - Real Oviedo [revisada]: Youness Lachhab (Real Oviedo) está CONVOCADO (banquillo): es suplente, no baja: «No tendrá a Lachhab, sancionado por la quinta amarilla, y Samu Rodríguez está apercibido.»
@@ -118,14 +118,14 @@ Detalle:
 - 2026-12-05 Sabadell - Eibar [anterior]: La previa, sellada el 2/12 y no vuelta a sellar, decía que el Sabadell no recuperaba lesionados: Urri y Quadri volvieron (Quadri titular, Urri entró en el 62'). (baja)
 
 Lo último que paró el revisor:
-- 2026-27_SportingGijón_Granada · falso (calendario): El Granada también juega la Copa el miércoles, en Almería
-- 2026-27_SportingGijón_Granada · falso (estadistica): Si marca primero el Sporting, gana seis de cada diez veces
-- 2026-27_SportingGijón_Granada · falso (estadistica): El primer gol suele llegar antes de la media hora
-- 2026-27_SportingGijón_Granada · falso (estadistica): Un Sporting con muchos tiros pero pocos a puerta repetiría lo de Almería
-- 2026-27_SportingGijón_Granada · falso (calendario): La Copa del miércoles: los dos juegan entre semana
-- 2026-27_SportingGijón_Granada · falso (calendario): Tesis 5: Juan Otero tirará al menos dos veces, aunque el Sporting juega la Copa el miércoles
-- 2026-27_Tenerife_Eldense · falso (resultado): El Tenerife viene de encajar cuatro goles en Albacete
-- 2026-27_Tenerife_Eldense · falso (racha): …después de cuatro partidos sin perder
+- 2026-27_Tenerife_RealOviedo · sin_fuente (declaracion): Cervera lo dijo claro al acabar: su equipo tiene que hacer algo más con el balón
+- 2026-27_Tenerife_RealOviedo · sin_fuente (sancion): Carlos Domínguez está pendiente de lo que decida el Comité el miércoles 16
+- 2026-27_Tenerife_RealOviedo · falso (baja): Chris Ramos es duda
+- 2026-27_Tenerife_RealOviedo · sin_fuente (baja): Pedrola, Aisar y Dani Calvo son duda
+- 2026-27_Tenerife_RealOviedo · sin_fuente (declaracion): Raúl ha dicho que la semana decidirá quién juega en Tenerife
+- 2026-27_Tenerife_RealOviedo · falso (baja): Costas se retiró tocado, aunque Raúl no cree que sea grave
+- 2026-27_Tenerife_RealOviedo · falso (clasificacion): Los dos llegan en mitad de la tabla, lejos de arriba y de abajo
+- 2026-27_Tenerife_RealOviedo · falso (once): Sin Carlos Domínguez, sancionado, el Oviedo pierde a un fijo de su once en las últimas semanas
 
 ## Para probar (se repite dos semanas o más)
 - Segunda · fallos por lectura (nuestra lectura de los datos falló): 14 en las últimas 4 semanas. Ejemplo: Valladolid - Tenerife, El Tenerife remató ocho veces (tres bloqueadas) y su único tiro entre palos fue el penalti de Gomis en el 59'. En la primera parte apenas llegó dos veces y, con uno más desde el 58', no encontró huecos ante la defensa replegada del Valladolid, que concedía más de 14 remates por partido. Sin marcador ni expulsión que lo explique: con superioridad debía tirar más a puerta. · desde 2026-12-07 (3 semanas) · `causa|Segunda|lectura`
@@ -167,6 +167,8 @@ Lo último que paró el revisor:
 - modelo|calibrador-fj-segunda · desde 2026-12-11 (0 semanas) · Calibrador de fueras de juego de Segunda sin las filas predichas con los ceros de ESPN: 0,5800 de log-loss frente a 0,5752 el de hoy (aplastado, pendiente 0,3) y 0,5793 sin calibrar, en 2026-27 · `modelo|calibrador-fj-segunda`
 - modelo|dispersion-fuera-de-muestra · desde 2026-12-11 (0 semanas) · α de los recuentos fuera de muestra: en crudo mejora fueras de juego, paradas y córners del local (+0,3 a +1,2 % de log-verosimilitud), pero con el calibrador de cada mercado queda entre −0,15 y +0,08 %: la calibración ya lo recoge · `modelo|dispersion-fuera-de-muestra`
 - lectura|tiros-rival-tres-centrales · desde 2026-12-14 (0 semanas) · Tiros × f ante un rival que suele jugar con tres o cinco atrás: f 1,025-1,07 (se remata más, no menos); error cuadrático Primera +0,05/−0,32 %, Segunda −0,42/−0,14 % (prueba 2024-26 / 2022-24). Umbral −0,5 % en las cuatro celdas · `lectura|tiros-rival-tres-centrales`
+- lectura|ascendidos-otra-liga · desde 2026-12-18 (0 semanas) · Primera −3,3/−0,2 % tiros, −5,5/+0,2 % córners; Segunda córners +0,9 % · `lectura|ascendidos-otra-liga`
+- lectura|segunda-pitchapi-canales · desde 2026-12-18 (0 semanas) · cabeza −2,5/−1,1 %, balón parado −1,2/−2,1 %, contragolpe −0,4/+0,5 % · `lectura|segunda-pitchapi-canales`
 
 ## Ya no aparecen
 - Segunda · partidos del Córdoba: la lectura se cumple un 85 % (prometía 66 %, 60 puntos) · desde 2026-12-01 (2 semanas) · `equipo|Segunda|Córdoba`

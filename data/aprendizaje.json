@@ -244,6 +244,20 @@
    "estado": "descartado",
    "nota": "Tiros × f ante un rival que suele jugar con tres o cinco atrás: f 1,025-1,07 (se remata más, no menos); error cuadrático Primera +0,05/−0,32 %, Segunda −0,42/−0,14 % (prueba 2024-26 / 2022-24). Umbral −0,5 % en las cuatro celdas",
    "probado": "2026-12-14"
+  },
+  "lectura|ascendidos-otra-liga": {
+   "primera_vez": "2026-12-18",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Primera −3,3/−0,2 % tiros, −5,5/+0,2 % córners; Segunda córners +0,9 %",
+   "probado": "2026-12-18"
+  },
+  "lectura|segunda-pitchapi-canales": {
+   "primera_vez": "2026-12-18",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "cabeza −2,5/−1,1 %, balón parado −1,2/−2,1 %, contragolpe −0,4/+0,5 %",
+   "probado": "2026-12-18"
   }
  },
  "semanas": [

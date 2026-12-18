@@ -1000,7 +1000,7 @@ def backtest(seasons: list[str], verbose: bool = True) -> pd.DataFrame:
         if not ev:
             continue
         for p in ev["puntos"]:
-            tipo = ("posesión" if p["punto"].startswith("Posesión") else "tiros" if p["punto"].startswith("Tiros de")
+            tipo = ("posesión" if p["punto"].startswith("Posesión") else "tiros" if (p["punto"].startswith("Tiros de") and not _es_cruce(p, L))
                     else "quién tira más" if ("o más que" in p["punto"] or "tira más" in p["punto"])
                     else "cruce: " + next((c["momento"] for c in L["cruces"] if p["punto"].startswith(c["vigilar"])), "?"))
             rows.append({"match_id": mid, "tipo": tipo, "ok": p["ok"], "p": p.get("p", np.nan)})
@@ -1037,13 +1037,19 @@ def valor_lectura(seasons: list[str], shrink: dict | None = None) -> pd.DataFram
 
 
 # ============================================================================ nota de la temporada
-LECTURA_VERSION = 15  # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas (15: POS_SD 8,1 en Primera, 11/12/2026; 11: faltas bien leídas, K_PRESION 50 y presión acercada a la media, 8/12/2026; 13: tiros con la fuerza de las cuotas, BETA_CUOTAS_TIROS; 14: márgenes del 80 % en vez del 60 % y posesión ±11, 10/12/2026)
+LECTURA_VERSION = 16  # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas (16: «desde fuera del área» deja de contar como tiros de cada equipo, 18/12/2026; 15: POS_SD 8,1 en Primera, 11/12/2026; 11: faltas bien leídas, K_PRESION 50 y presión acercada a la media, 8/12/2026; 13: tiros con la fuerza de las cuotas, BETA_CUOTAS_TIROS; 14: márgenes del 80 % en vez del 60 % y posesión ±11, 10/12/2026)
+
+
+def _es_cruce(p: dict, L: dict) -> bool:
+    """El punto sale de un cruce. «Tiros del X desde fuera del área» también empieza por «Tiros de» y se contaba
+    con los tiros de cada equipo (arreglado el 18/12/2026)."""
+    return any(p["punto"].startswith(c["vigilar"]) for c in (L or {}).get("cruces", []))
 
 
 def _tipo(p: dict, L: dict) -> str:
     if p["punto"].startswith("Posesión"):
         return "posesión"
-    if p["punto"].startswith("Tiros de"):
+    if p["punto"].startswith("Tiros de") and not _es_cruce(p, L):
         return "tiros de cada equipo"
     if "o más que" in p["punto"] or "tira más" in p["punto"]:
         return "quién tira más"
