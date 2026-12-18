@@ -1724,6 +1724,15 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 .cl-ley .z1 { background: #1e7a3c; } .cl-ley .z2 { background: #1f5fae; } .cl-ley .z3 { background: #c62828; } .cl-t tr.z1 td:first-child { box-shadow: inset 3px 0 0 #1e7a3c; }
 .cl-t tr.z2 td:first-child { box-shadow: inset 3px 0 0 #1f5fae; } .cl-t tr.z3 td:first-child { box-shadow: inset 3px 0 0 #c62828; }
 .ftab[data-ft="clasif"] > .panel, .ftab > .estado { min-width: 0; }
+/* la tabla de la ficha se ordena por cualquier columna al pulsar su cabecera (18/12/2026) */
+.cl-t th.cl-so { padding: 0; }
+.cl-t th.cl-so button { all: unset; box-sizing: border-box; display: block; width: 100%; min-height: 34px; padding: 6px 6px; cursor: pointer; text-align: center; font: inherit; color: inherit; }
+.cl-t th.cl-so button:hover, .cl-t th.cl-so button:focus-visible { background: rgba(240,178,62,.25); }
+.cl-t th.cl-so button::after { content: "↕"; margin-left: 2px; font-size: .8em; opacity: .45; }
+.cl-t th.cl-so.on button { background: #f0b23e; color: #12263a; }
+.cl-t th.cl-so[aria-sort=descending] button::after { content: "▼"; opacity: 1; } .cl-t th.cl-so[aria-sort=ascending] button::after { content: "▲"; opacity: 1; }
+.cl-t.cl-anim tbody tr { animation: esPop .3s ease-out backwards; animation-delay: calc(min(var(--i, 0), 22) * 18ms); }
+@media (prefers-reduced-motion: reduce) { .cl-t.cl-anim tbody tr { animation: none; } }
 @media (max-width: 600px) { .cl-t .cl-fo, .cl-t .cl-fo-h { display: none; } }
 @media (max-width: 600px) { .cl-t th:nth-child(7), .cl-t td:nth-child(7), .cl-t th:nth-child(8), .cl-t td:nth-child(8) { display: none; }
   .cl-t td, .cl-t th { padding: 6px 5px; } }
@@ -4759,11 +4768,24 @@ def clasif_data_js() -> str:
     const zona = i => k !== "general" ? "" : i < Z[0] ? "z1" : i < Z[0] + Z[1] ? "z2" : i >= n - Z[2] ? "z3" : "";
     const ley = box.parentElement.querySelector(".cl-ley");
     if (ley) ley.innerHTML = k === "general" ? `<span class="lz z1"></span>${{N[0]}} <span class="lz z2"></span>${{N[1]}} <span class="lz z3"></span>${{N[2]}}` : "";
-    box.innerHTML = `<div class="tbl-wrap"><table class="cl-t"><thead><tr><th>#</th><th class="l">Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th><th>Pts</th>${{k === "general" ? '<th class="cl-fo-h">Forma</th>' : ""}}</tr></thead><tbody>` +
-      D[k].map((r, i) => `<tr class="${{zona(i)}}${{r[0] === h || r[0] === a ? " me" : ""}}"><td>${{i + 1}}</td><td class="l">${{X[r[0]] ? `<a class="cl-tm" href="#${{X[r[0]][1]}}">${{X[r[0]][0]}}<span>${{esc(C[r[0]] || r[0])}}</span></a>${{k === "general" ? X[r[0]][2] : ""}}` : esc(C[r[0]] || r[0])}}</td><td>${{r[1]}}</td><td>${{r[2]}}</td><td>${{r[3]}}</td><td>${{r[4]}}</td><td>${{r[5]}}</td><td>${{r[6]}}</td><td>${{r[5] - r[6] > 0 ? "+" : ""}}${{r[5] - r[6]}}</td><td><b>${{r[7]}}</b></td>${{k === "general" ? `<td class="cl-fo">${{X[r[0]] ? X[r[0]][3] : ""}}</td>` : ""}}</tr>`).join("") +
+    // ordenar por cualquier columna (18/12/2026, pedido suyo): de más a menos, al revés y vuelta al orden de la tabla
+    const so = box._so || null, val = (r, c) => c === 8 ? r[5] - r[6] : r[c];
+    const filas = D[k].map((r, i) => [r, i]);
+    if (so) filas.sort((x, y) => so.d * (val(y[0], so.c) - val(x[0], so.c)) || x[1] - y[1]);
+    const th = (c, t) => `<th class="cl-so${{so && so.c === c ? " on" : ""}}" aria-sort="${{so && so.c === c ? (so.d > 0 ? "descending" : "ascending") : "none"}}"><button type="button" data-c="${{c}}">${{t}}</button></th>`;
+    box.innerHTML = `<div class="tbl-wrap"><table class="cl-t${{so ? " cl-ord" : ""}}"><thead><tr><th>#</th><th class="l">Equipo</th>${{th(1, "PJ")}}${{th(2, "G")}}${{th(3, "E")}}${{th(4, "P")}}${{th(5, "GF")}}${{th(6, "GC")}}${{th(8, "DG")}}${{th(7, "Pts")}}${{k === "general" ? '<th class="cl-fo-h">Forma</th>' : ""}}</tr></thead><tbody>` +
+      filas.map(([r, i], j) => `<tr class="${{zona(i)}}${{r[0] === h || r[0] === a ? " me" : ""}}" style="--i:${{j}}"><td>${{so ? j + 1 : i + 1}}</td><td class="l">${{X[r[0]] ? `<a class="cl-tm" href="#${{X[r[0]][1]}}">${{X[r[0]][0]}}<span>${{esc(C[r[0]] || r[0])}}</span></a>${{k === "general" ? X[r[0]][2] : ""}}` : esc(C[r[0]] || r[0])}}</td><td>${{r[1]}}</td><td>${{r[2]}}</td><td>${{r[3]}}</td><td>${{r[4]}}</td><td>${{r[5]}}</td><td>${{r[6]}}</td><td>${{r[5] - r[6] > 0 ? "+" : ""}}${{r[5] - r[6]}}</td><td><b>${{r[7]}}</b></td>${{k === "general" ? `<td class="cl-fo">${{X[r[0]] ? X[r[0]][3] : ""}}</td>` : ""}}</tr>`).join("") +
       `</tbody></table></div>`;
+    box._k = k;
   }}
   window.LabClasif = box => {{ box.dataset.done = "1"; draw(box, "general");
+    box.addEventListener("click", ev => {{
+      const b = ev.target.closest(".cl-so button"); if (!b) return;
+      const c = +b.dataset.c, so = box._so;
+      box._so = !so || so.c !== c ? {{c, d: 1}} : so.d > 0 ? {{c, d: -1}} : null;
+      draw(box, box._k || "general");
+      box.querySelector("table").classList.add("cl-anim");
+    }});
     box.parentElement.querySelectorAll(".cl-tabs button").forEach(b => b.addEventListener("click", () => {{
       box.parentElement.querySelectorAll(".cl-tabs button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); draw(box, b.dataset.k); }})); }};
 }})();
