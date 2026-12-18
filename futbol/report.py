@@ -5991,7 +5991,10 @@ def _porque_apuesta(market: str, outcome: str, h: str, a: str, cm) -> str:
         if market == "DOBLE" and ((outcome == "1X" and otro == h) or (outcome == "X2" and otro == a)):
             return f"{Al(otro)} le vale el empate."
         if market == "DOBLE" and outcome == "12" and px == px:     # gana si no hay empate: el motivo es el empate
-            return f"El empate solo tiene un {100 * px:.0f}\u00a0% de opciones."
+            if px < 0.25:
+                return f"El empate solo tiene un {100 * px:.0f}\u00a0% de opciones."
+            # con un empate del 37 % el «solo» engañaba: se dan las opciones de los dos
+            return f"{El(fav)} parte con un {100 * pf:.0f}\u00a0% y {nombres.el(otro, False)}, con un {100 * min(p1, p2):.0f}\u00a0%."
         return f"{El(fav)} parte con un {100 * pf:.0f}\u00a0% de opciones."
     z = cm[cm.market.isin(["L_TOT0.5", "V_TOT0.5"]) & (cm.outcome == "menos")].set_index("market")
     col = "prob_raw" if "prob_raw" in cm.columns else "prob"

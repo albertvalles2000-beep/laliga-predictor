@@ -1,0 +1,20 @@
+{
+ "pick": {
+  "mid": "401882428",
+  "home": "Athletic Club",
+  "away": "Deportivo",
+  "label": "Empate apuesta no válida: Athletic",
+  "market": "DNB",
+  "outcome": "1",
+  "prob": 0.6341785478720378,
+  "fair": 1.5768429937522521,
+  "odds": 1.5266031463919558,
+  "real": false,
+  "value": false,
+  "sid": "f-401882428",
+  "ko": "2027-01-10T21:00:00",
+  "pc": true,
+  "porque": "El Athletic parte con un 48 % de opciones.",
+  "nivel": ""
+ }
+}

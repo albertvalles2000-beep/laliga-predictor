@@ -78,7 +78,9 @@ def _porque(market: str, outcome: str, h: str, a: str, c: pd.DataFrame) -> str:
         if market == "DOBLE" and ((outcome == "1X" and otro == h) or (outcome == "X2" and otro == a)):
             return f"{Al(otro)} le vale el empate."
         if market == "DOBLE" and outcome == "12":     # gana si no hay empate: el motivo es el empate
-            return f"El empate solo tiene un {100 * P[('1X2', 'X')]:.0f}\u00a0% de opciones."
+            if P[("1X2", "X")] < 0.25:
+                return f"El empate solo tiene un {100 * P[('1X2', 'X')]:.0f}\u00a0% de opciones."
+            return f"{_el(fav, True)} parte con un {100 * pf:.0f}\u00a0% y {_el(otro, False)}, con un {100 * (1 - pf - P[('1X2', 'X')]):.0f}\u00a0%."
         return f"{_el(fav, True)} parte con un {100 * pf:.0f}\u00a0% de opciones."
     lh, la = (-math.log(max(P[(k, "menos")], 1e-9)) for k in ("L_TOT0.5", "V_TOT0.5"))
     return f"Se esperan {lh + la:.1f} goles.".replace(".", ",", 1)
