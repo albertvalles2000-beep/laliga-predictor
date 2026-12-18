@@ -66,6 +66,18 @@
    "canales": [],
    "frases": [],
    "error": null
+  },
+  "https://www.diariosur.es/malagacf/horario-ver-rayo-vallecano-malaga-20261218191409-nt.html": {
+   "src": "Diario Sur",
+   "fecha": "2026-12-18T18:15",
+   "titulo": "Horario y dónde ver el Rayo Vallecano-Málaga",
+   "canales": [
+    "DAZN"
+   ],
+   "frases": [
+    "La meta del conjunto malaguista es la de lograr un buen resultado que lo permita reengancharse a la lucha por la permanencia, que para lo mal que está yendo la temporada, el desfase con la salvación ahora mismo es de ocho puntos, una distancia considerable pero asumible.Este Rayo Vallecano-Málaga   "
+   ],
+   "error": null
   }
  },
  "partidos": {
@@ -85,7 +97,7 @@
      ]
     ]
    },
-   "visto": "2026-12-18T16:40"
+   "visto": "2026-12-18T20:38"
   }
  }
 }
