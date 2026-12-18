@@ -276,3 +276,11 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   canal), W6 (Zamora y Zarra), W7 (nota de todos los jugadores del partido y media en su ficha), W9 (apercibidos de toda la
   liga) y W16 (iconos de duda, lesión, apercibido o sanción junto al nombre); **no** (no se vuelven a proponer) a W1, W2, W3,
   W8 (cinco marcadores más probables), W10 (ranking de fuerza conjunto), W11 a W15 y W17 (etiquetas de qué trae cada jornada).
+- Hecho el 18/12 (noche) con lo aprobado: **W4** «Los penaltis» en la ficha de equipo y «Quién tira los penaltis» en la
+  ficha de un partido sin jugar (`futbol/penaltis.py`); **W5** «Fútbol en la tele» en la Portada, la semana por días con
+  hora y canal (`portada.tele_html`, canales de `data/[segunda/]tv.json`; Liga F sin canal); **W7** nota de cada jugador
+  (`report.notas_partido`, de 4 a 10 partiendo de 6) en el once jugado, en «Los cambios» y en la ficha de jugador (media con
+  tres partidos o más); **escudo del rival en el globo de la racha** (pedido suyo, `tema.fm_i(cr=…)`); y en **«Más info» de
+  cada apuesta**, además de «Nuestro cálculo», **«Esta temporada»**: casa y fuera de los dos, cuántas veces salió eso, medias y
+  los tres últimos cara a cara (`report._datos_leg`, pedido el 18/12: «que se vea que realmente hay un análisis detrás, sin que
+  suene súper IA»).
