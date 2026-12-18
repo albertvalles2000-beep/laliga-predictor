@@ -125,13 +125,23 @@ def _goles(r, before) -> list[tuple[int, int, str]]:
     b = b.tz_localize(None) if b.tzinfo else b
     ps = ps[pd.to_datetime(ps.date) < b]
     out = []
+    tot = ps.groupby("player").totalGoals.sum()   # todos los de la liga, para decir qué puesto ocupa (18/12/2026, pedido suyo)
+
+    def puesto(n: int) -> str:
+        pos = int((tot > n).sum()) + 1
+        emp = int((tot == n).sum()) - 1
+        con = "" if emp <= 0 else f", empatado con {('otro', 'otros dos', 'otros tres', 'otros cuatro')[emp - 1]}" if emp <= 4 else f", empatado con {emp} más"
+        if pos == 1:
+            return " y es el máximo goleador" if emp <= 0 else f" y va primero entre los goleadores{con}"
+        return f" y es el {pos}.º máximo goleador{con}"
+
     for t in (r.home, r.away):
         fuera = {x["jugador"] for x in _bj.active_for(t, b)}
         g = ps[ps.team == t].groupby("player").totalGoals.sum()
         for p, n in g.items():
             n = int(n)
             if n + 1 in REDONDAS and p not in fuera:
-                out.append((10 + n, n + 1, f"{p} lleva {_n(n)} goles en esta Liga: con uno más llega a {n + 1}.", p, t))
+                out.append((10 + n, n + 1, f"{p} lleva {_n(n)} goles en esta Liga{puesto(n)}: con uno más llega a {n + 1}.", p, t))
     return out
 
 

@@ -1761,7 +1761,13 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 .estado .es-t > h5 { grid-row: 5; align-self: end; margin: 12px 0 6px; font: 400 15px/1 var(--titular, "Anton", sans-serif); letter-spacing: .03em;
   display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .estado .es-t > h5 small { font: 500 11.5px var(--body); color: #5b6875; }
-.estado .es-l { grid-row: 6; align-self: start; }
+.estado .es-lw { grid-row: 6; align-self: start; }
+.estado .es-l li[hidden] { display: none; }
+.estado .es-l li.es-mas.entra { animation: esPop .25s ease-out backwards; }
+.estado .es-vm { display: block; width: 100%; min-height: 40px; margin-top: 6px; border: 0; background: #f1f4f7; color: var(--navy); cursor: pointer;
+  font: 700 12.5px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; box-shadow: inset 0 -2px 0 #f0b23e; transition: background .15s; }
+.estado .es-vm:hover, .estado .es-vm:focus-visible { background: #e3e9ef; }
+.estado .es-vm::after { content: " ▾"; } .estado .es-vm[aria-expanded=true]::after { content: " ▴"; }
 .estado .es-l li { grid-template-columns: 20px 16px 50px minmax(0, 1fr) 48px 40px; min-height: 34px; padding: 4px 4px; font-size: 13.5px; }
 .estado .es-l .fr { width: 18px; height: 18px; font-size: 10.5px; }
 .estado .es-l .ek-s { font: 400 16px/1 var(--titular, "Anton", sans-serif); color: var(--navy); letter-spacing: .02em; text-align: right; }
@@ -1792,7 +1798,7 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 .estado .es-pop.sv .es-mv { visibility: hidden; }
 .estado .es-mt b { font: 400 17px/1 var(--titular, "Anton", sans-serif); letter-spacing: .02em; text-align: right; }
 .estado .es-mt small { font-size: 12px; color: #c9d6e2; text-align: right; }
-@media (prefers-reduced-motion: reduce) { .estado .es-pop.entra { animation: none; } .estado .es-lt:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .estado .es-pop.entra, .estado .es-l li.es-mas.entra { animation: none; } .estado .es-lt:hover { transform: none; } }
 @media (max-width: 760px) {
   .estado .es-g { grid-template-rows: none; row-gap: 22px; }
   .estado .es-t { grid-row: auto; grid-template-rows: none; }
@@ -4534,19 +4540,21 @@ def estado_html(home: str, away: str, before) -> str:
         emp += f"<ul class='es-cp'>{cps}</ul>" if cps else ""
         fr = estado_frases(team, T, venue)
         fr_html = f"<ul class='es-f'>{''.join(f'<li>{e(x)}</li>' for x in fr)}</ul>" if fr else ""
-        L = _ultimos_todas(team, before)
+        L = _ultimos_todas(team, before, n=60)   # los seis últimos a la vista y el resto con «Ver más» (18/12/2026, pedido suyo)
         li = []
-        for x in L:
+        for i_, x in enumerate(L):
             res = "G" if x["gf"] > x["ga"] or (x["gf"] == x["ga"] and x["pf"] is not None and x["pf"] > (x["pa"] or 0)) else (
                 "P" if x["gf"] < x["ga"] or (x["pf"] is not None and x["pf"] < (x["pa"] or 0)) else "E")
             # el marcador como fue: los goles del de casa a la izquierda (18/12/2026, pedido por el usuario)
             sc = (lambda a, b: f"{a}-{b}" if x["home"] else f"{b}-{a}")
             pen = f" <small>({sc(x['pf'], x['pa'])} pen.)</small>" if x["pf"] is not None and x["pa"] is not None else ""
-            li.append(f"<li class='{'' if x['comp'] == 'Liga' else 'otra'}'><span class='fr fr-{res}'>{res}</span>"
+            li.append(f"<li class='{'' if x['comp'] == 'Liga' else 'otra'}{' es-mas' if i_ >= 6 else ''}'{' hidden' if i_ >= 6 else ''}><span class='fr fr-{res}'>{res}</span>"
                       f"<span class='ek-v' title='{'En casa' if x['home'] else 'Fuera'}'>{ICO_CASA if x['home'] else ICO_AVION}</span>"
                       f"<span class='ek-c'>{e(x['comp'])}</span>{_eq_lk(x['rival'], crests.img(x['rival'], 16) + e(nombres.corto(x['rival'])), 'ek-r', _pos(T, 'general', x['rival']))}"
                       f"<span class='ek-s'>{sc(x['gf'], x['ga'])}{pen}</span><span class='ek-d'>{x['date']:%d/%m}</span></li>")
-        ult = (f"<h5>Últimos partidos <small>· todas las competiciones</small></h5><ul class='es-l'>{''.join(li)}</ul>"
+        mas = (f"<button type='button' class='es-vm' aria-expanded='false' data-n='{len(li) - 6}'>Ver {len(li) - 6} más</button>"
+               if len(li) > 6 else "")
+        ult = (f"<h5>Últimos partidos <small>· todas las competiciones</small></h5><div class='es-lw'><ul class='es-l'>{''.join(li)}</ul>{mas}</div>"
                if li else "")
         return (f"<div class='es-t'><h4><a class='eq-lk' href='#{tslug(team)}'>{crests.img(team, 24)}{e(team)}</a>"
                 f"<span class='es-tag'>{ICO_CASA + ' juega en casa' if venue == 'home' else ICO_AVION + ' juega fuera'}</span></h4>"
@@ -5774,6 +5782,14 @@ DYN_JS = r"""<script>
   let lastY = scrollY; const movil = matchMedia("(max-width: 700px)");
   addEventListener("scroll", () => { const y = scrollY;
     top.classList.toggle("on", y > 700 && (!movil.matches || y < lastY - 2)); if (Math.abs(y - lastY) > 2) lastY = y; }, {passive: true});
+  document.addEventListener("click", ev => {   // «Cómo llegan»: «Ver más» en los últimos partidos (18/12/2026)
+    const b = ev.target.closest(".es-vm"); if (!b) return;
+    const on = b.getAttribute("aria-expanded") !== "true", ul = b.previousElementSibling;
+    b.setAttribute("aria-expanded", String(on)); b.textContent = on ? "Ver menos" : `Ver ${b.dataset.n} más`;
+    ul.querySelectorAll("li.es-mas").forEach((li, i) => { li.hidden = !on; li.classList.remove("entra");
+      if (on) { li.style.animationDelay = Math.min(i, 12) * 25 + "ms"; void li.offsetWidth; li.classList.add("entra"); } });
+    if (!on) b.closest(".es-lw").scrollIntoView({block: "nearest"});
+  });
   document.addEventListener("click", ev => {   // «Cómo llegan»: tocar 4G, 3E o 1P enseña esos partidos (opción A, 18/12/2026)
     const bt = ev.target.closest(".es-lt"); if (!bt || bt.tagName !== "BUTTON") return;
     const ps = bt.closest(".es-ps"), pop = ps && ps.querySelector(".es-pop"); if (!pop) return;
