@@ -1274,6 +1274,7 @@ ul.news.cond { columns: 2 320px; column-gap: 28px; } ul.news.cond li { break-ins
 .dl-bar { height: 6px; background: #edf1f5; } .dl-bar i { display: block; height: 100%; background: var(--navy); }
 .dl-b li b { font: 700 14px var(--display); text-align: right; }
 /* selector por pestañas (mercados de jugador) */
+.seg { min-width: 0; max-width: 100%; }   /* dentro de un .panel en rejilla, sin esto los botones ensanchan toda la página en el móvil */
 .seg-tabs { display: flex; flex-wrap: wrap; border: 1px solid var(--navy); margin-bottom: 10px; width: fit-content; max-width: 100%; }
 .seg-tabs button { border: 0; background: var(--surface); color: var(--navy); padding: 7px 12px; font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .03em; cursor: pointer; }
 .seg-tabs button + button { border-left: 1px solid var(--line); } .seg-tabs button[aria-pressed="true"] { background: var(--navy); color: #fff; }
@@ -1347,6 +1348,11 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .rc-t { grid-column: 1 / -1; font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .rc-r > .rc-t { display: block; }   /* sin esto hereda la rejilla de 4 columnas del otro .rc-t y «Con más cuota» se parte en tres líneas */
 .rc-r > b { font: 700 15px var(--display); display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: baseline; } .rc-r > b i { font-style: normal; color: var(--muted); } .rc-p { font: 700 18px var(--display); color: var(--navy); text-align: right; }
+/* «Con más cuota»: cada «+» va dentro de la selección que le sigue; si no cabe en la línea, salta entera */
+.rc-r > b > .rc-u { max-width: 100%; } .rc-r > b > .rc-u > i { margin-right: .4em; }
+@media (max-width: 420px) { html body .apm .rc-r.a > b:is(b), html body .apm .rc-r.a > b:is(b) > .rc-u > i { font-size: 17px !important; } }
+@media (max-width: 500px) { html body .apm .rc-r.a .rc-o { grid-column: 1; grid-row: 3; justify-self: start; margin-top: 8px; } }   /* la cuota debajo: así las selecciones tienen todo el ancho */
+html body .apm .rc-r > b > .rc-u > i { color: #f0b23e !important; font: 400 1em/1 "Anton", sans-serif !important; font-style: normal !important; }
 .rc-o { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); } .rc-o b { color: var(--fg); }
 /* «Más info»: el porqué de cada apuesta, plegado (12/12/2026) */
 .rc-mi { grid-column: 1 / -1; border: 0; padding: 0; margin-top: 4px; }
@@ -2308,7 +2314,8 @@ def ranges_html(ps: list[dict]) -> str:
         cards.append(f"<div class='rg-card'><h4 class='an-h'>{e(gname)}</h4>{''.join(rows)}</div>")
     return (f"<div class='rg-grid'>{''.join(cards)}</div>"
             "<p class='note rg-leg'><i class='lg-m'></i>lo más probable · <i class='lg-c'></i>lo habitual · "
-            "<i class='lg-w'></i>lo posible</p>")
+            "<i class='lg-w'></i>lo posible. El número de la derecha es lo más probable; la media esperada, que sale en «El cruce», "
+            "puede ser algo mayor.</p>")
 
 
 def _nm_mk(n: str) -> str:
@@ -3367,7 +3374,9 @@ def recomendacion_html(mid: str, home: str, away: str, href: str = "", res: dict
         return ""
     rows = ""
     for r in recs:
-        sel = "<i>+</i>".join(f"<span>{e(_sel_text(l['market'], l['outcome'], home, away))}</span>" for l in r["legs"])
+        # cada «+» va dentro de la selección que le sigue, para que no se parta ni quede suelto al principio o al final de línea
+        sel = "".join(f"<span{'' if i == 0 else ' class=\'rc-u\''}>{'' if i == 0 else '<i>+</i>'}{e(_sel_text(l['market'], l['outcome'], home, away))}</span>"
+                      for i, l in enumerate(r["legs"]))
         why = _porque_rec(r, home, away, res, as_html=True)
         rows += (f"<div class='rc-r {'p' if r['tipo'] == 'La recomendada' else 'a'}'><span class='rc-t'>{e(r['tipo'])}</span>"
                  f"<b>{sel}</b><span class='rc-p'>{nivel_p(r['prob'])}</span>"
@@ -7309,7 +7318,7 @@ def match_views(res) -> tuple[str, str]:
   </div>
   <div class="ftab" data-ft="mercados" hidden>
     {f'<div class="panel"><h3>Estadísticas previstas</h3>{ranges_html(ps_)}</div>' if ranges_html(ps_) else ''}
-    {_af.cruce_html(r.home, r.away, _E)}
+    {_af.cruce_html(r.home, r.away, _E, ps=ps_)}
     {_qt.html(r, jl)}
     {_mkui.bloque_html(cm, _nm_mk)}
   </div>"""}

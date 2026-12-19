@@ -412,7 +412,9 @@ def espejo_html(home: str, away: str, D: Datos | None = None, panel: bool = Fals
            "<button type='button' data-af='v:tot' aria-pressed='false'>Esta temporada</button></div>")
     leg = ("<p class='af-leg'><i class='af-mk-l'></i>La marca de la barra es la media de la liga en esa situación (los locales en casa, "
            "los visitantes fuera). Barra llena: lo que hace el equipo. Barra clara: lo que le hacen. El 1.º es el que más.</p>")
-    box = (f"<div class='af-box af-a' style='--ch:{ch};--ca:{ca}'><p class='af-sub'>Por partido · esta temporada</p>"
+    nn = {"sit": f"{nombres.corto(home)} en casa · {nombres.corto(away)} fuera", "tot": "Esta temporada"}
+    box = (f"<div class='af-box af-a' data-n='{e(json.dumps(nn, ensure_ascii=False))}' style='--ch:{ch};--ca:{ca}'>"
+           f"<p class='af-sub'>Por partido · <span class='af-cn'>{e(nn['sit'])}</span></p>"
            f"{lead}{sel}{vistas}{leg}</div>")
     return f"<div class='panel'><h3>A favor y en contra</h3>{box}</div>" if panel else box
 
@@ -445,7 +447,33 @@ def _esp(E: dict, k: str, lado: int):
     return None if x is None or x != x else float(x)
 
 
-def _fila_b(D: Datos, E: dict, k: str, t1: str, c1: str, t2: str, c2: str, lado: int, ch: str, ca: str) -> str:
+# nombre en «Estadísticas previstas» (markets.RANGE_STATS) de cada cifra del cruce, para el local y el visitante
+_RANGO = {"gol": ("Goles del local", "Goles del visitante"), "sho": ("Tiros del local", "Tiros del visitante"),
+          "sot": ("Tiros a puerta del local", "Tiros a puerta del visitante"), "cor": ("Córners del local", "Córners del visitante"),
+          "off": ("Fueras de juego del local", "Fueras de juego del visitante"), "tar": ("Tarjetas del local", "Tarjetas del visitante"),
+          "par": ("Paradas del portero local", "Paradas del portero visitante")}
+
+
+_SIN_PREV = ("cen", "fal")   # cifras de Ataque y Disciplina que sí comparten bloque con otras que tienen previsión
+
+
+def _probable(PS: dict | None, k: str, lado: int) -> str:
+    """Lo mismo que enseña «Estadísticas previstas» para esa cifra: lo más probable y, entre paréntesis, el margen amplio."""
+    x = (PS or {}).get(_RANGO.get(k, ("", ""))[lado])
+    if not x:
+        return ""
+    r = f" (de {x['lo']} a {x['hi']})" if x["lo"] < x["hi"] else ""
+    return f"<em>Lo más probable: {x['moda']}{r}</em>"
+
+
+def _ex_box(f, ex, PS, k: str, lado: int) -> str:
+    if ex is None:
+        return "<span class='af-arr'>→</span><div class='af-ex vac'><small>Media esperada</small><b>—</b><em>Sin previsión</em></div>"
+    return (f"<span class='af-arr'>→</span><div class='af-ex'><small>Media esperada</small><b>{_n(ex, 1, f[4])}</b>"
+            f"{_probable(PS, k, lado) or '<em>&nbsp;</em>'}</div>")
+
+
+def _fila_b(D: Datos, E: dict, k: str, t1: str, c1: str, t2: str, c2: str, lado: int, ch: str, ca: str, PS: dict | None = None) -> str:
     """t1 saca en su situación c1 y t2 concede en la suya c2; `lado` 0 si t1 es el local."""
     f = FIG[k]
     a, b = D.v(t1, c1, f"{k}_f"), D.v(t2, c2, f"{k}_c")
@@ -456,20 +484,18 @@ def _fila_b(D: Datos, E: dict, k: str, t1: str, c1: str, t2: str, c2: str, lado:
     sent = f"{e(f[1])} {_el(t1, False, 'de')}: {e(vf)} <b>{_n(a, f[3], f[4])}</b> {_donde(c1)} y "
     sent += (f"{_el(t2, False, 'a')} {e(vc)} " if vc.startswith("le ") else f"{_el(t2)} {e(vc)} ") + f"<b>{_n(b, f[3], f[4])}</b> {_donde(c2)}"
     if ex is not None:
-        sent += f" → esperamos <b>{_n(ex, f[3], f[4])}</b>"
+        sent += f" → media esperada <b>{_n(ex, 1, f[4])}</b>"
     escala = max([x for x in (a, b, ma, mb) if x is not None] or [1]) * 1.12 or 1
     col1, col2 = (ch, ca) if lado == 0 else (ca, ch)
     celdas = (f"<div class='af-cw' style='--c:{col1}'>{_celda(e(nombres.corto(t1)) + ' ' + e(vf), a, ma, escala, f, False)}</div>"
               "<span class='af-vs'>contra</span>"
               f"<div class='af-cw' style='--c:{col2}'>{_celda(e(nombres.corto(t2)) + ' ' + e(vc), b, mb, escala, f, True)}</div>")
-    if ex is not None:
-        celdas += f"<span class='af-arr'>→</span><div class='af-ex'><small>Esperamos</small><b>{_n(ex, f[3], f[4])}</b></div>"
-    elif k == "fal":
-        celdas += "<span class='af-arr'>→</span><div class='af-ex vac'><small>Esperamos</small><b>—</b></div>"
+    if ex is not None or k in _SIN_PREV:       # las mismas columnas en todas las filas del bloque: sin previsión, casilla vacía
+        celdas += _ex_box(f, ex, PS, k, lado)
     return f"<div class='af-cr{' clara' if cl else ''}'><p class='af-sn'>{sent}</p><div class='af-vz'>{celdas}</div></div>"
 
 
-def _bloque_b(D: Datos, E: dict, k: str, home: str, away: str, ch: str, ca: str) -> str:
+def _bloque_b(D: Datos, E: dict, k: str, home: str, away: str, ch: str, ca: str, PS: dict | None = None) -> str:
     f = FIG[k]
     if k == "pos":
         a, b = D.v(home, "h", "pos_f"), D.v(away, "a", "pos_f")
@@ -477,34 +503,40 @@ def _bloque_b(D: Datos, E: dict, k: str, home: str, away: str, ch: str, ca: str)
         sent = f"Posesión: {_el(home)} tiene <b>{_n(a, 0, True)}</b> en casa y {_el(away)} <b>{_n(b, 0, True)}</b> fuera"
         eh, ea = _esp(E, "pos", 0), _esp(E, "pos", 1)
         if eh is not None:
-            sent += f" → esperamos <b>{_n(eh, 0, True)}</b> y <b>{_n(ea, 0, True)}</b>"
+            sent += f" → media esperada <b>{_n(eh, 0, True)}</b> y <b>{_n(ea, 0, True)}</b>"
         cel = (f"<div class='af-cw' style='--c:{ch}'>{_celda(e(nombres.corto(home)) + ' tiene', a, ma, 100.0, f, False)}</div><span class='af-vs'>contra</span>"
                f"<div class='af-cw' style='--c:{ca}'>{_celda(e(nombres.corto(away)) + ' tiene', b, mb, 100.0, f, False)}</div>")
         if eh is not None:
-            cel += f"<span class='af-arr'>→</span><div class='af-ex'><small>Esperamos</small><b>{_n(eh, 0)}–{_n(ea, 0)}</b></div>"
+            pl = (PS or {}).get("Posesión del local (%)")
+            cel += (f"<span class='af-arr'>→</span><div class='af-ex'><small>Media esperada</small><b>{_n(eh, 0)}–{_n(ea, 0)}</b>"
+                    f"<em>{'Lo más probable: ' + str(pl['moda']) + ' %' if pl else '&nbsp;'}</em></div>")
         lin = f"<div class='af-cr'><p class='af-sn'>{sent}</p><div class='af-vz'>{cel}</div></div>"
     else:
-        lin = _fila_b(D, E, k, home, "h", away, "a", 0, ch, ca) + _fila_b(D, E, k, away, "a", home, "h", 1, ch, ca)
+        lin = _fila_b(D, E, k, home, "h", away, "a", 0, ch, ca, PS) + _fila_b(D, E, k, away, "a", home, "h", 1, ch, ca, PS)
     extra = ""
     if k == "fal" and E and E.get("fouls") is not None:
         extra = (f"<p class='af-nt'>De las faltas solo tenemos la previsión del partido entero: <b>{_n(E['fouls'], 1)}</b>. "
                  "Por equipo no la hay, de ahí las casillas en blanco.</p>")
+    elif k == "cen":
+        extra = "<p class='af-nt'>De los centros no hay previsión del partido, de ahí las casillas en blanco.</p>"
     return f"<div class='af-bk'><h5>{e(f[1])}</h5>{lin}{extra}</div>"
 
 
-def cruce_html(home: str, away: str, E: dict | None = None, D: Datos | None = None, panel: bool = True) -> str:
+def cruce_html(home: str, away: str, E: dict | None = None, D: Datos | None = None, panel: bool = True, ps: list | None = None) -> str:
     """Boceto B. `E`: las predicciones EXP del blend del partido ({'hc': 6.3, ..., 'fouls': 24.4, 'hposs': 48.2, 'home_goals': 2.3...})."""
     D = D or ACTUAL
     if _vacio(D) or not _ctx_valido(D, home, away):
         return ""
     E = E or {}
+    PS = {x["nombre"]: x for x in (ps or []) if x.get("tipo") == "rango"}   # «Estadísticas previstas» del mismo partido
     ch, ca = colores(home, away)
-    cuerpo = _grupos(D, lambda k: _bloque_b(D, E, k, home, away, ch, ca),
+    cuerpo = _grupos(D, lambda k: _bloque_b(D, E, k, home, away, ch, ca, PS),
                      ks_ok=lambda k: k == "pos" or D.liga.get(("h", f"{k}_c")) is not None)
     sub = (f"<p class='af-sub'>{e(nombres.corto(home))} en casa · {e(nombres.corto(away))} fuera · "
            "lo que saca uno contra lo que concede el otro</p>")
     leg = ("<p class='af-leg'><i class='af-mk-l'></i>La marca es la media de la liga en esa situación. Raya ámbar: los dos números "
-           "están a más de un 10 % de la media y del mismo lado, así que el cruce es claro.</p>")
+           "están a más de un 10 % de la media y del mismo lado, así que el cruce es claro. La media esperada es el promedio de lo que prevemos; "
+           "«lo más probable» es el resultado que más se repetiría y es el que sale en «Estadísticas previstas», por eso puede ser algo menor.</p>")
     box = f"<div class='af-box af-b' style='--ch:{ch};--ca:{ca}'>{sub}{cuerpo}{leg}</div>"
     return f"<div class='panel'><h3>El cruce</h3>{box}</div>" if panel else box
 
@@ -563,26 +595,27 @@ CSS_AFAVOR = """
 .af-lead h4 { margin: 0 0 8px; font: 700 12px var(--display, sans-serif); text-transform: uppercase; letter-spacing: .1em; color: #12263a; }
 .af-lead p { margin: 0 0 9px; font-size: 14px; line-height: 1.55; color: #14202b; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 a.eq-lk.af-k b { font-weight: 700; color: #12263a; }
-.af-sel { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 14px; }
-.af-sel button { flex: none; border: 0; border-radius: 0; background: #eef2f6; color: #12263a; min-height: 44px; padding: 0 14px; cursor: pointer; text-align: left;
+.af-sel { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 14px; border-bottom: 1px solid #e3e9f0; padding-bottom: 4px; }
+.af-sel button { flex: none; border: 0; border-radius: 0; background: transparent; color: #12263a; min-height: 44px; padding: 0 14px; cursor: pointer; text-align: left;
   font: 700 12.5px var(--display, sans-serif); text-transform: uppercase; letter-spacing: .05em; transition: background-color .15s; }
-.af-sel button:hover { background: #e1e8f0; }
+.af-sel button:hover { background: #eef2f6; }
+.af-sel button[aria-pressed="true"]:hover { background: #12263a; }
 .af-sel button[aria-pressed="true"] { background: #12263a; color: #fff; box-shadow: inset 0 -3px 0 #f0b23e; }
 .af-sel button:focus-visible { outline: 2px solid #f0b23e; outline-offset: 2px; }
 .af-gh { margin: 18px 0 0; padding: 0 0 6px; font: 400 15px/1 var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .05em; color: #12263a; border-bottom: 2px solid #12263a; }
 details.af-dd { margin-top: 14px; } details.af-dd > summary { margin-top: 0; }
 .af-gb { margin-top: 4px; }
-.af-th { display: grid; grid-template-columns: 1fr 150px 1fr; align-items: center; padding: 10px 0; border-bottom: 1px solid #e3e9f0; }
+.af-th { display: grid; grid-template-columns: 1fr 130px 1fr; align-items: center; padding: 10px 0; border-bottom: 1px solid #e3e9f0; }
 .af-tt { display: flex; align-items: center; gap: 12px; min-width: 0; } .af-tt.h { justify-content: flex-end; }
 .af-tt a.eq-lk { color: inherit; text-decoration: none; min-width: 0; }
 .af-tt b { font: 400 26px/1 var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .03em; color: #12263a; overflow-wrap: anywhere; }
-.af-ra { display: grid; grid-template-columns: 1fr 150px 1fr; align-items: start; padding: 14px 0; border-bottom: 1px solid #e3e9f0; }
+.af-ra { display: grid; grid-template-columns: 1fr 130px 1fr; align-items: start; padding: 14px 0; border-bottom: 1px solid #e3e9f0; }
 .af-g .af-ra:last-child, .af-gb .af-ra:last-child { border-bottom: 0; }
 .af-rn { align-self: center; text-align: center; font: 400 16px/1.15 var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .04em; color: #12263a; padding: 0 6px; }
 .af-s { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .af-it { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
 .af-it.mir { flex-direction: row-reverse; }
-.af-nb { flex: none; width: 74px; display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.af-nb { flex: none; width: 64px; display: flex; flex-direction: column; gap: 2px; text-align: left; }
 .af-it.mir .af-nb { text-align: right; }
 .af-nb small { font: 600 11px var(--display, sans-serif); text-transform: uppercase; letter-spacing: .07em; color: #5a6673; line-height: 1.1; }
 .af-nb b { font: 400 22px/1.05 var(--titular, "Anton", sans-serif); color: #12263a; font-variant-numeric: tabular-nums; }
@@ -595,9 +628,10 @@ details.af-dd { margin-top: 14px; } details.af-dd > summary { margin-top: 0; }
 .af-mk { position: absolute; top: -4px; bottom: -4px; left: var(--x); width: 2px; background: #12263a; transform: translateX(-1px); }
 .af-it.mir .af-mk { left: auto; right: var(--x); transform: translateX(1px); }
 .af-ft { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 6px; }
+.af-md { white-space: nowrap; }
 .af-it.mir .af-ft { justify-content: flex-end; }
 .af-md { font: 600 11px var(--display, sans-serif); text-transform: uppercase; letter-spacing: .06em; color: #5a6673; }
-.af-tg { display: inline-block; font: 700 10.5px var(--display, sans-serif); font-style: normal; text-transform: uppercase; letter-spacing: .06em; color: #12263a; background: #f0b23e; padding: 3px 7px 2px; border-radius: 1px; }
+.af-tg { display: inline-block; font: 700 10.5px var(--display, sans-serif); font-style: normal; text-transform: uppercase; letter-spacing: .03em; text-wrap: balance; color: #12263a; background: #f0b23e; padding: 3px 7px 2px; border-radius: 1px; }
 .af-bk { margin: 18px 0 0; }
 .af-bk h5 { margin: 0 0 8px; font: 400 15px/1 var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .05em; color: #12263a; padding-bottom: 6px; border-bottom: 1px solid #e3e9f0; }
 .af-cr { padding: 12px 14px 14px; background: #fff; border-bottom: 1px solid #e3e9f0; border-left: 5px solid transparent; }
@@ -614,9 +648,10 @@ details.af-dd { margin-top: 14px; } details.af-dd > summary { margin-top: 0; }
 .af-cl .af-lg { grid-column: 1 / -1; font: 600 10.5px var(--display, sans-serif); font-style: normal; color: #5a6673; text-transform: uppercase; letter-spacing: .06em; }
 .af-vs { font: 600 11px var(--display, sans-serif); text-transform: uppercase; letter-spacing: .1em; color: #5a6673; }
 .af-arr { font: 400 24px var(--titular, "Anton", sans-serif); color: #f0b23e; }
-.af-ex { flex: none; width: 118px; background: #fdf0d5; padding: 9px 12px 8px; text-align: center; box-shadow: inset 0 -3px 0 #f0b23e; }
+.af-ex { flex: none; width: 150px; background: #fdf0d5; padding: 9px 12px 8px; text-align: center; box-shadow: inset 0 -3px 0 #f0b23e; }
 .af-ex small { display: block; font: 700 10.5px var(--display, sans-serif); text-transform: uppercase; letter-spacing: .08em; color: #12263a; }
 .af-ex b { font: 400 30px/1.1 var(--titular, "Anton", sans-serif); color: #12263a; }
+.af-ex em { display: block; margin-top: 3px; font: 600 10.5px/1.25 var(--display, sans-serif); font-style: normal; letter-spacing: .03em; color: #5a6673; text-wrap: balance; }
 .af-ex.vac { background: #f3f6fa; box-shadow: inset 0 -3px 0 #d7dee6; } .af-ex.vac b { color: #7b8794; }
 .af-tw { overflow-x: auto; }
 table.af-pz { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -650,7 +685,8 @@ table.af-pz { width: 100%; border-collapse: collapse; font-size: 14px; }
   .af-it.mir .af-mk { left: var(--x); right: auto; transform: translateX(-1px); }
   .af-it.mir .af-ft { justify-content: flex-start; }
   .af-vz { flex-wrap: wrap; gap: 8px; } .af-cw { flex: 1 1 40%; } .af-vs, .af-arr { display: none; }
-  .af-ex { flex: 1 1 100%; width: auto; display: flex; align-items: baseline; justify-content: space-between; padding: 8px 14px 6px; } .af-ex b { font-size: 28px; }
+  .af-ex { flex: 1 1 100%; width: auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; padding: 8px 14px 6px; } .af-ex b { font-size: 28px; }
+  .af-ex em { flex: 1 1 100%; text-align: left; margin-top: 2px; }
   .af-cr { padding: 12px 10px 14px; }
   table.af-pz { table-layout: fixed; }
   .af-pz thead th, .af-pz td, .af-pz tbody th { padding: 9px 4px; } .af-pz thead th { font-size: 9.5px; letter-spacing: .03em; }
@@ -669,11 +705,9 @@ JS_AFAVOR = """(function () {
     var p = b.getAttribute('data-af').split(':'), tipo = p[0], v = p[1];
     box.querySelectorAll('.af-sel button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     if (tipo === 'v') box.querySelectorAll('.af-v').forEach(function (x) { x.hidden = x.getAttribute('data-v') !== v; });
-    else {
-      box.querySelectorAll('table.af-pz > tbody').forEach(function (x) { x.hidden = x.getAttribute('data-c') !== v; });
-      var n = {}; try { n = JSON.parse(box.getAttribute('data-n') || '{}'); } catch (e) {}
-      var c = box.querySelector('.af-cn'); if (c && n[v]) c.textContent = n[v];
-    }
+    else box.querySelectorAll('table.af-pz > tbody').forEach(function (x) { x.hidden = x.getAttribute('data-c') !== v; });
+    var n = {}; try { n = JSON.parse(box.getAttribute('data-n') || '{}'); } catch (e) {}
+    var c = box.querySelector('.af-cn'); if (c && n[v]) c.textContent = n[v];
   });
 })();"""
 

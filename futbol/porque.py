@@ -1257,12 +1257,13 @@ def _idea(fam: str, hechos: list[dict], semilla: str, umbral: float = 0.65) -> s
 CSS_PORQUE = """
 /* El porqué de cada apuesta (19/12/2026, boceto aprobado): idea, tres razones con cifra, lo que puede torcerla y el pie */
 .rc-mx:has(.pq) { border-left: 0; padding-left: 0; margin-top: 8px; }
-.pq { display: flex; flex-direction: column; gap: 12px; text-transform: none; }
+.pq { display: flex; flex-direction: column; align-items: stretch; gap: 12px; text-transform: none; width: 100%; }
+.rc-mx .pq > * { align-self: stretch; min-width: 0; }   /* llenan el ancho de la tarjeta, no solo lo que mide su contenido */
 .pq * { box-sizing: border-box; }
 .pq-lab { display: block; font: 700 11.5px var(--etiqueta, var(--display)); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 0 0 6px; }
 .pq-idea { background: #fff; box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); border-left: 5px solid var(--ambar); padding: 14px 18px 16px; }
 .rc-mx .pq-idea p { margin: 0; font: 600 18px/1.4 var(--lectura, var(--body)); color: var(--navy); text-align: justify; hyphens: auto; }
-.pq-rz { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.pq-rz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
 .pq-card { background: #fff; box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); padding: 13px 15px 15px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .pq-t { font: 700 11.5px/1.25 var(--etiqueta, var(--display)); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); overflow-wrap: anywhere; }
 .pq-n { font: 400 38px/1 var(--titular, var(--display)); color: var(--navy); letter-spacing: .01em; white-space: nowrap; }
@@ -1274,7 +1275,7 @@ CSS_PORQUE = """
 .pq-bar .f { position: absolute; left: 0; top: 0; bottom: 0; background: var(--navy); }
 .pq-bar .m { position: absolute; top: -5px; bottom: -5px; width: 3px; background: var(--ambar); transform: translateX(-1.5px); }
 .pq-br small { flex: none; font: 600 11px var(--etiqueta, var(--display)); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); white-space: nowrap; }
-.rc-mx .pq-card p { margin: 2px 0 0; font: 400 13.5px/1.5 var(--lectura, var(--body)); color: var(--fg); text-align: justify; hyphens: none; -webkit-hyphens: none; overflow-wrap: break-word; }
+.rc-mx .pq-card p { margin: 2px 0 0; font: 400 13.5px/1.5 var(--lectura, var(--body)); color: var(--fg); text-align: justify !important; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 .pq-tor { display: flex; gap: 12px; align-items: flex-start; background: #fff; box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); border-left: 5px solid #5b6b7c; padding: 13px 18px 14px; }
 .pq-tor svg { flex: none; margin-top: 1px; }
 .pq-tor .pq-lab { color: #5b6b7c; margin-bottom: 4px; }
@@ -1284,7 +1285,7 @@ CSS_PORQUE = """
 .pq-tg.l { background: #fff; box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 8px 18px -14px rgba(18,38,58,.5); }
 .pq-pie .pq-h { flex-basis: 100%; font: 400 13px var(--lectura, var(--body)); color: var(--muted); }
 @media (min-width: 601px) { .pq-rz.c4 { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .pq-rz { grid-template-columns: 1fr; } .rc-mx .pq-idea p { font-size: 16.5px; } }
+@media (max-width: 600px) { .pq-rz { grid-template-columns: 1fr; } .rc-mx .pq-idea p { font-size: 16.5px; } .pq-tg { white-space: normal; text-wrap: balance; } }
 """
 
 _WARN = ("<svg width='28' height='28' viewBox='0 0 28 28' aria-hidden='true'><path d='M14 3 L26 24 H2 Z' fill='none' stroke='#5b6b7c' "
