@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-18T23:32:35.574557+01:00",
+ "hecho": "2026-12-19T19:16:32.469971+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -14,17 +14,17 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Probabilidades coherentes en 10 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 8 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Probabilidades coherentes en 11 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 9 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las 51 bajas registradas tienen su fuente."
+   "texto": "Las 50 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
@@ -54,17 +54,27 @@
   {
    "nivel": "ok",
    "donde": "Prepartidos",
-   "texto": "10 turnos programados en las próximas 72 horas."
+   "texto": "7 turnos programados en las próximas 72 horas."
   },
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las apuestas de los 10 partidos por jugar no se contradicen."
+   "texto": "Las apuestas de los 8 partidos por jugar no se contradicen."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Las apuestas de los 11 partidos por jugar no se contradicen."
+   "texto": "Las apuestas de los 9 partidos por jugar no se contradicen."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Primera",
+   "texto": "Ninguna combinada por jugar lleva hándicap asiático."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Segunda",
+   "texto": "Ninguna combinada por jugar lleva hándicap asiático."
   }
  ]
 }

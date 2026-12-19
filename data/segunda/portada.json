@@ -148,7 +148,7 @@
    ],
    "st": {
     "tiros": [
-     15,
+     16,
      10
     ],
     "puerta": [
@@ -158,11 +158,21 @@
     "corners": [
      7,
      7
-    ]
+    ],
+    "pos": 52
    },
    "gol": [
     [],
-    []
+    [
+     [
+      "Jon Magunacelaya",
+      1
+     ],
+     [
+      "Javier Martón",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -1223,6 +1233,22 @@
     "85'",
     "Gol · 85'"
    ]
+  ],
+  "Ceuta|Eibar": [
+   [
+    "away",
+    23.0,
+    "g",
+    "23'",
+    "Gol · 23'"
+   ],
+   [
+    "away",
+    70.0,
+    "g",
+    "65'",
+    "Gol · 65'"
+   ]
   ]
  },
  "jugados": {
@@ -1722,7 +1748,7 @@
   "2026-27_Ceuta_Eibar": {
    "st": {
     "tiros": [
-     15,
+     16,
      10
     ],
     "puerta": [
@@ -1732,11 +1758,21 @@
     "corners": [
      7,
      7
-    ]
+    ],
+    "pos": 52
    },
    "gol": [
     [],
-    []
+    [
+     [
+      "Jon Magunacelaya",
+      1
+     ],
+     [
+      "Javier Martón",
+      1
+     ]
+    ]
    ]
   }
  },
@@ -2012,7 +2048,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-19T18:46:21.250655+01:00",
+ "updated": "2026-12-19T19:14:15.024511+01:00",
  "datos": [
   {
    "t": "Castellón",
@@ -2076,6 +2112,11 @@
   },
   {
    "t": "Almería",
+   "k": "36 amarillas",
+   "txt": "en 18 partidos: el equipo con menos tarjetas de Segunda."
+  },
+  {
+   "t": "Almería",
    "k": "23 jugadores",
    "txt": "ha usado en toda la temporada: nadie repite tanto el equipo."
   },
@@ -2107,6 +2148,6 @@
   "goleadas": 24,
   "remontadas": 29,
   "descuento": 31,
-  "con_minuto": 181
+  "con_minuto": 182
  }
 }
