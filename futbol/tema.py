@@ -513,7 +513,7 @@ CSS_MOV = """
 JS_MOV = """<script>(() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // contenedores cuyos hijos entran uno detrás de otro
-  const GR = '.fxs, .tz-row, .tm-grid, .how, .tiles, .stat-row, .kp-row, .j5s, .lgsel, .cdw, .news, .nws, .gr, .fm-last, .jp-nums, .jp-ms-g, .jp-es, .tbs, tbody, ' +
+  const GR = '.fxs, .tz-row, .tm-grid, .how, .tiles, .stat-row, .kp-row, .j5s, .lgsel, .cdw, .news, .nws, .gr, .fm-last, .jp-nums, .jp-ms-g, .j30-g, .jp-es, .tbs, tbody, ' +
              '.apks, .en-ps, .en-tr, .ldr > ol, .gl > ol, .tb > ol, .cpls, .apm ul, .axc > ul, .axc > ol, .panel > ul, ' +
              '[class$="-grid"], [class*="-grid "], [class$="-list"], [class*="-list "]';
   // cifras que cuentan desde cero al aparecer (el número es el primer texto del elemento)

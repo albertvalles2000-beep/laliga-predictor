@@ -1048,6 +1048,30 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
   .w-l { display: none; } .w-s { display: inline; } .tm-js td, .tm-js th, .tm-ju td, .tm-ju th { padding: 7px 4px; font-size: 13px; } .tm-js th, .tm-ju th { font-size: 9.5px; letter-spacing: 0; }
   .tm-ju td { white-space: normal; } .tm-ju td.tm-r { white-space: nowrap; }
   .tm-js th:nth-child(3), .tm-js td:nth-child(3), .tm-js th:nth-child(5), .tm-js td:nth-child(5), .tm-js th:nth-child(9), .tm-js td:nth-child(9) { display: none; } .pj-grid { grid-template-columns: 1fr; } .tp-grid { grid-template-columns: 1fr; } }
+/* «El jugador en 30 segundos», formato «Ficha técnica» (boceto A, 19/12/2026): casillas con icono y cifra grande, y debajo la carrera con escudos */
+.j30-g { display: flex; flex-wrap: wrap; gap: 10px; }
+.j30-c { flex: 1 1 170px; min-width: 0; background: #f3f6fa; padding: 13px 14px 14px; display: grid; gap: 7px; align-content: start; box-shadow: inset 0 -3px 0 #f0b23e; }
+.j30-c.j30-w { flex: 2 1 280px; }
+.j30-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.j30-lab { font: 700 11px "Roboto Condensed", var(--display), sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+.j30-ic { width: 22px; height: 22px; flex: none; color: #12263a; }
+.j30-big { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.j30-num { font: 400 34px/1 "Anton", var(--display), sans-serif; color: #12263a; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+.j30-num.j30-t { font-size: 26px; overflow-wrap: anywhere; }
+.j30-u { font: 600 13px "Roboto Condensed", var(--display), sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.j30-sm { font: 500 12.5px "Roboto Condensed", var(--display), sans-serif; color: var(--muted); text-align: left; }
+.j30-sm .jp-tl { font-weight: 700; color: #12263a; }
+.j30-tri { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .j30-tri div { display: grid; gap: 2px; }
+.j30-pais { display: flex; align-items: center; gap: 10px; min-width: 0; } .j30-pais .bdr { --h: 26px; }
+.j30-ante { margin-top: 16px; } .j30-ante > .j30-lab { display: block; margin-bottom: 9px; }
+.j30-fila { display: flex; flex-wrap: wrap; gap: 8px 4px; align-items: flex-start; }
+.j30-k { display: grid; justify-items: center; align-content: start; gap: 5px; width: 84px; text-align: center; }
+.j30-k > span { font: 600 12px/1.15 "Roboto Condensed", var(--display), sans-serif; color: #14202b; overflow-wrap: anywhere; }
+.j30-k small { font: 500 11px "Roboto Condensed", var(--display), sans-serif; color: var(--muted); }
+.j30-ar { align-self: flex-start; margin: 10px -2px 0; color: #f0b23e; font: 400 18px "Anton", var(--display), sans-serif; }
+@media (max-width: 560px) {
+  .j30-g { gap: 8px; } .j30-c { flex: 1 1 calc(50% - 8px); padding: 11px 11px 12px; } .j30-c.j30-w { flex: 1 1 100%; } .j30-num { font-size: 30px; } .j30-num.j30-t { font-size: 22px; }
+  .j30-ar { display: none; } .j30-fila { gap: 10px 0; } .j30-k { width: 33.33%; } }
 /* «Sus partidos»: la tira de la temporada (9/12/2026) */
 .tz-sum { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: baseline; margin-bottom: 14px; font-size: 13.5px; color: var(--muted); }
 .tz-sum b { font: 400 26px/1 var(--titular, "Anton", sans-serif); color: var(--navy); margin-right: 4px; }

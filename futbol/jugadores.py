@@ -892,19 +892,6 @@ VISOR_JS = r"""
     const cifras = (pj, gol) => [pj ? pn(pj, "partido", "partidos") : "", !GK && gol ? pn(gol, "gol", "goles") : ""].filter(Boolean).join(" y ");
     const minE = act.filter(r => r.e === J.e).reduce((a, r) => a + r.min, 0);   // solo los de su equipo (no los del filial o el primer equipo)
     const pct = J.tm ? Math.min(100, Math.round(100 * minE / (J.tm * 90))) : null;
-    const resumen = [
-      `${esc(J.n)} juega en ${esc(J.eh || "el " + J.e)}${J.p && !GK ? ", sobre todo como " + esc(J.p.toLowerCase()) : ""}.`,
-      (B.lu || B.fn) ? `Nació${B.lu ? ` en ${esc(B.lu)}${B.pl && B.pl !== B.lu && !(B.gn && (B.pl === B.nac || String(B.nac || "").split(/, | y | e /).includes(B.pl))) ? ` (${esc(B.pl)})` : ""}` : ""}${B.fn ? ` el ${fdl(B.fn)}` : ""}${edad ? ` y tiene ${edad} años` : ""}.` : "",
-      B.gn ? `Es ${esc(B.gn)}${B.cm ? ` y mide ${alto}` : ""}.`
-        : B.nac ? `Tiene la nacionalidad de ${esc(B.nac)}${B.cm ? ` y mide ${alto}` : ""}.` : B.cm ? `Mide ${alto}.` : "",
-      // sin la liga entre paréntesis («el Benfica», no «el Benfica (Primeira Liga)»: pedido por el usuario el 11/12/2026)
-      antes.length ? `Antes jugó en ${lista(antes.slice(-5).map(x => x.s ? `<a class="pl" href="#${esc(x.s)}">${esc(x.nha || x.nh || x.n)}</a>` : esc(x.nha || x.nh || x.n)))}.` : "",
-      SX && SX.a ? `Internacional absoluto con ${esc(SX.p)}${SX.a.pj ? ` (${cifras(SX.a.pj, SX.a.gol)})` : (SX.a.t || []).length ? ` (${lista(SX.a.t.map(esc))})` : ""}.`
-        : SX && SX.i ? `Ha jugado con las inferiores de ${esc(SX.p)} (${lista([...new Set(SX.i.map(x => x.c.toLowerCase()))])}).` : "",
-      `Esta temporada: ${pn(s.pj, "partido", "partidos")}${titTxt(s.pj, s.ti)} y ${minTxt(s.min)}${pct != null ? ` (el ${pct}&#8239;% de los de su equipo)` : ""}, ${GK ? gkTxt(s, s.nosv) : golAsi(s.gol, s.asi)}.`,
-      // desde la primera temporada que tenemos de él (Primera desde 2015-16 y Segunda desde 2021-22: no siempre es 2015)
-      J.tr.length > act.length ? `En Primera y Segunda desde ${esc(J.tr[J.tr.length - 1].t)}: ${pn(tot.pj, "partido", "partidos")}, ${GK ? gkTxt(tot, true).replace(/^con /, "") : golAsi(tot.gol, tot.asi).replace(/^con /, "")}${equipos.length > 1 ? `, en ${equipos.length} equipos (${lista(equipos.map(esc))})` : ""}.` : "",
-    ].filter(Boolean);
     const tl = (e_, s_, c, px) => s_ ? `<a class="jp-tl" href="#${s_}">${cr(c, px)}${esc(e_)}</a>` : `<span class="jp-tl">${cr(c, px)}${esc(e_)}</span>`;
     const anillo = pct == null ? "" : `<div class="jp-ring" title="${minTxt(minE)} de ${mil(J.tm * 90)} posibles con ${esc(J.eh || J.e)}">
       <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="jp-r0"/><circle cx="60" cy="60" r="50" class="jp-r1" pathLength="100" stroke-dasharray="${pct} 100"/></svg>
@@ -932,6 +919,35 @@ VISOR_JS = r"""
       ${x.de ? `<p class="jp-rc-s">Cedido por ${esc(x.dea || "el " + x.de)}</p>` : (x.lg || []).length ? `<p class="jp-rc-s">${x.lg.map(esc).join(" · ")}</p>` : ""}
       ${x.pj ? `<p class="jp-rc-k"><span><b>${x.pj}</b> ${x.pj === 1 ? "partido" : "partidos"}</span>${!GK && x.gol ? `<span><b>${x.gol}</b> ${x.gol === 1 ? "gol" : "goles"}</span>` : ""}</p><i class="jp-rc-bar" style="--w:${(x.pj / mxPj).toFixed(3)}"></i>`
         : x.t === "can" ? `<p class="jp-rc-s">En las categorías inferiores</p>` : x.t === "fil" ? `<p class="jp-rc-s">En el filial</p>` : ""}</div></div></li>`).join("");
+    // «El jugador en 30 segundos», formato «Ficha técnica» (boceto A, 19/12/2026): casillas con icono y cifra grande; cada una solo si hay dato
+    const IC = d => `<svg class="j30-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+    const ICO = {edad: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+      alto: '<path d="M7 3v18M7 3l-2.5 2.5M7 3l2.5 2.5M7 21l-2.5-2.5M7 21l2.5-2.5"/><path d="M13 6h6M13 10h4M13 14h6M13 18h4"/>',
+      pais: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+      pos: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M12 5v14M3 9.5h3.5v5H3M21 9.5h-3.5v5H21"/><circle cx="12" cy="12" r="2.5"/>',
+      sel: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
+      temp: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', desde: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>'};
+    const casilla = (cl, lab, ico, cuerpo, sub) => `<div class="j30-c ${cl}"><div class="j30-top"><span class="j30-lab">${lab}</span>${IC(ICO[ico])}</div>${cuerpo}${sub ? `<span class="j30-sm">${sub}</span>` : ""}</div>`;
+    const grande = (v, u) => `<div class="j30-big"><span class="j30-num">${v}</span>${u ? `<span class="j30-u">${u}</span>` : ""}</div>`;
+    const tri = a => `<div class="j30-big"><div class="j30-tri">${a.map(([v, u]) => `<div><span class="j30-num">${v}</span><span class="j30-u">${u}</span></div>`).join("")}</div></div>`;
+    const tres = r => GK ? [[r.pj, "partidos"], [r.gc, r.gc === 1 ? "encajado" : "encajados"], [r.cs, "a cero"]] : [[r.pj, "partidos"], [r.gol, r.gol === 1 ? "gol" : "goles"], [r.asi, "asist."]];
+    const fnc = B.fn ? B.fn.split("-").reverse().join("/") : "";
+    const sxA0 = SX && SX.a, sxI0 = (SX && SX.i) || [];
+    const casillas = [
+      edad ? casilla("", "Edad", "edad", grande(edad, "años"), fnc ? `Nació el ${fnc}` : "") : "",
+      alto ? casilla("", "Altura", "alto", grande(alto.replace(" m", ""), "m"), B.kg ? `${esc(String(B.kg).replace(".", ","))} kg` : "") : "",
+      B.nac ? casilla("", "País", "pais", `<div class="j30-big"><span class="j30-pais">${B.nfl ? `<i class="bdr bdr-${esc(B.nfl)}" role="img" aria-label="${esc(B.nac)}"></i>` : ""}<span class="j30-num j30-t">${esc(B.nac)}</span></span></div>`, B.lu ? `Nacido en ${esc(B.lu)}` : "") : "",
+      J.p ? casilla("", "Posición", "pos", `<div class="j30-big"><span class="j30-num j30-t">${esc(J.p)}</span></div>`, `Juega en ${tl(J.eh || J.e, J.s, J.c, 16)}`) : "",
+      sxA0 ? casilla("", "Internacional", "sel", sxA0.pj ? grande(sxA0.pj, sxA0.pj === 1 ? "partido" : "partidos") : `<div class="j30-big"><span class="j30-num j30-t">Absoluto</span></div>`,
+          `${!GK && sxA0.gol ? pn(sxA0.gol, "gol", "goles") + " " : ""}con la absoluta de ${esc(SX.p)}`)
+        : sxI0.length ? casilla("", "Internacional", "sel", `<div class="j30-big"><span class="j30-num j30-t">Inferiores</span></div>`,
+          `Inferiores de ${esc(SX.p)}: ${lista([...new Set(sxI0.map(x => x.c))].map(esc))}`) : "",
+      casilla("j30-w", "Esta temporada", "temp", tri(tres(s))),
+      J.tr.length > act.length ? casilla("j30-w", `Desde ${esc(J.tr[J.tr.length - 1].t)}`, "desde", tri(tres(tot)), "en Primera y Segunda") : "",
+    ].filter(Boolean);
+    const kAnt = (x, px) => `<div class="j30-k">${escR(x, px)}<span>${x.s ? `<a class="jp-tl" href="#${esc(x.s)}">${esc(x.nh || x.n)}</a>` : esc(x.nh || x.n)}</span>${x.d ? `<small>${x.d}</small>` : ""}</div>`;
+    const carrera = antes.length ? `<div class="j30-ante"><span class="j30-lab">Antes jugó en</span><div class="j30-fila">${[...antes.slice(-5).map(x => kAnt(x, 40)), hoyR.n ? kAnt(hoyR, 40) : ""].filter(Boolean).join('<span class="j30-ar" aria-hidden="true">&#8250;</span>')}</div></div>` : "";
+    const resumen30 = `<div class="j30-g">${casillas.join("")}</div>${carrera}`;
     // «Con la selección»: bloque azul marino con la bandera, partidos y goles en grande y la escalera de las inferiores
     const sxA = SX && SX.a, sxI = (SX && SX.i) || [];
     const per = a => a.d ? (a.h ? (a.h === a.d ? `En ${a.d}` : `De ${a.d} a ${a.h}`) : `Desde ${a.d}`) : "";
@@ -950,7 +966,7 @@ VISOR_JS = r"""
         ? kpi(s.sv === 1 && !s.nosv ? "Parada" : "Paradas", sv(s), s.nosv ? "" : p90(s.sv, s.min)) + kpi(s.gc === 1 ? "Gol encajado" : "Goles encajados", s.gc, p90(s.gc, s.min)) + kpi("Tiros parados", !s.nosv && (s.sv + s.gc) ? Math.round(100 * s.sv / (s.sv + s.gc)) + "&#8239;%" : "–", !s.nosv && (s.sv + s.gc) ? `de ${s.sv + s.gc} a puerta` : "") + kpi(s.cs === 1 ? "Portería a cero" : "Porterías a cero", s.cs, "")
         : kpi(s.gol === 1 ? "Gol" : "Goles", s.gol, p90(s.gol, s.min)) + kpi(s.asi === 1 ? "Asistencia" : "Asistencias", s.asi, p90(s.asi, s.min)) + kpi(s.tir === 1 ? "Tiro" : "Tiros", s.tir, p90(s.tir, s.min)) + kpi(s.am + (s.ro || 0) === 1 ? "Tarjeta" : "Tarjetas", s.am + (s.ro ? " · " + s.ro + " R" : ""), "")}</div>
       <div class="ax">
-      <section class="axc ax-hero"><header class="axc-h"><h3>El jugador en 30 segundos</h3></header><ul class="ax-bul">${resumen.map(x => `<li>${x}</li>`).join("")}</ul></section>
+      <section class="axc ax-hero"><header class="axc-h"><h3>El jugador en 30 segundos</h3></header>${resumen30}</section>
       ${partidos ? `<section class="axc"><header class="axc-h"><h3>Sus últimos partidos</h3></header><div class="jp-ms-g">${partidos}</div></section>` : ""}
       ${RC.length ? `<section class="axc"><header class="axc-h"><h3>De dónde viene</h3></header><ol class="jp-rcs">${pasos}</ol>
         ${!B.mano && RC.some(x => x.lg) ? `<p class="note">Las temporadas más antiguas pueden faltar.</p>` : ""}</section>` : ""}
