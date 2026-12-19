@@ -93,7 +93,7 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   y el ámbar. Antes de un cambio de aspecto grande se le enseñan bocetos. Cada cambio de color pasa el medidor de
   contraste de la skill revision-panel.
 - Fichas de jugador (9/12/2026): visuales (cabecera grande, anillo de minutos, cifras, partidos en tarjetas), con
-  «El jugador en 30 segundos» arriba (lo quité una vez y lo echó de menos: se queda), y todo
+  «El jugador en 30 segundos» arriba (lo quité una vez y lo echó de menos: se queda; desde el 19/12/2026 en formato **A «Ficha técnica»**: casillas con icono y cifra grande —edad, altura, país con bandera, posición, internacional, esta temporada y desde que la tenemos— y debajo «Antes jugó en» con escudos y años, elegida entre A, B «Frase con cifra» y C «Cromo»), y todo
   nombre de jugador o entrenador que salga en la web tiene que poder pulsarse; el buscador encuentra también entrenadores. La ficha de un portero enseña arriba cifras de portero (paradas,
   goles encajados, tiros parados, porterías a cero), no goles, asistencias y tiros (10/12/2026).
 - Toda la redacción va justificada (párrafos y viñetas de texto), salvo lo que va centrado a propósito (9/12/2026).
