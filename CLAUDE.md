@@ -25,6 +25,7 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
 - Pensar mejoras de forma continua, tanto visuales como de análisis, y **preguntarle cuáles quiere** antes de
   hacerlas, con opciones de sí o no (pedido el 6/12/2026). No se hace una mejora que no haya aprobado; los arreglos
   de fallos sí se hacen y se cuentan.
+- Hándicap asiático (19/12/2026): bet365 no deja combinarlo; **nunca va en una apuesta de varias selecciones** (combinadas, «Con más cuota» con «+», las de Interno). Como apuesta simple, sí.
 - Cuotas de las dos apuestas (10/12/2026): no se bajan para acertar más. «La recomendada» sigue entre 1,50 y 1,80 y «con
   más cuota» va en torno a 2 o más («es una mierda dar una cuota 1,33»; «alrededor de 2 mínimo»). No se vuelve a proponer.
 - Las crónicas no cuentan si salieron las apuestas o las combinadas; la ficha enseña las dos recomendaciones con su
@@ -267,7 +268,7 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   (elegido tras cuatro tandas de bocetos: portería y palos → «la línea de gol» → «el centro con rosca» → «pizarra a
   tiza»): el **T1, «Pizarra a tiza, un poco más lejos»**: la portería vista desde arriba, la X de quien centra, la
   flecha ámbar a rayas que se abre hacia fuera y se cierra al segundo palo («de fuera a dentro») y el balón esperando,
-  todo con trazo de tiza (`tema.marca_svg()`); la flecha corre al abrir la página y al pasar el ratón por el nombre. Le
+  todo con trazo de tiza (`tema.marca_svg()`); la flecha va quieta (19/12/2026: no le gustaba que se moviera; antes corría al abrir la página y al pasar el ratón). Le
   gustó la versión vintage de pizarra; el escudo, el sello, el balón de cuero y las rayas de los 70 no los eligió.
 - Ideas del 18/12 ya en los paneles (hechas el 18/12 por la tarde): **cabecera del móvil** más corta y zonas de toque de
   **44 px** (`tema.py`); **Quiniela** en una línea por partido en el móvil y a lo ancho en el ordenador; el **billete** de
@@ -284,7 +285,7 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   («Saltar al contenido» y la zona principal marcada en las cinco páginas).
 - Respuestas del 18/12/2026 (tarde): previa en historias en formato **«Estadio XL»** (foto del estadio de fondo en cada pantalla,
   titular grande con su final en ámbar y la marca abajo; el «Cartel XL» no); **desplegables nuevos** en todo el panel (botón
-  azul marino y, al abrir, rejilla de escudos o lista); «Todos los mercados»: ninguno de los seis bocetos (A a F) le gusta.
+  azul marino y, al abrir, rejilla de escudos o lista); «Todos los mercados»: ninguno de los seis bocetos (A a F) le gusta; el 19/12 eligió la **mezcla de G «Tabla de pizarra» y H «Busca tu apuesta»** (buscador y etiquetas por familia arriba, «Las que más se buscan» abiertas y las familias en desplegables azul marino; cada mercado, una fila de casillas con % y cuota justa).
   De la investigación de webs parecidas: **sí** a W4 (lanzadores de penaltis), W5 («Fútbol en la tele», la semana con hora y
   canal), W6 (Zamora y Zarra), W7 (nota de todos los jugadores del partido y media en su ficha), W9 (apercibidos de toda la
   liga) y W16 (iconos de duda, lesión, apercibido o sanción junto al nombre); **no** (no se vuelven a proponer) a W1, W2, W3,

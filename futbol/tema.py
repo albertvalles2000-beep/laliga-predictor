@@ -440,10 +440,7 @@ JS_BARRA = """<script>(() => {      // barra que se comprime al bajar y barra de
 # manden otra vez los estilos normales (el salto al pasar el ratón, por ejemplo).
 CSS_MOV = """
 @media (prefers-reduced-motion: no-preference) {
-  /* la marca: el centro corre de la X al segundo palo al abrir la página y al pasar el ratón por el nombre (18/12/2026) */
-  .asp-tr { animation: asp-corre 1.8s cubic-bezier(.3,.6,.4,1) .3s 1 backwards; }
-  .brand:hover .asp-tr, .pf-t:hover .asp-tr { animation: asp-corre 1s linear infinite; }
-  @keyframes asp-corre { from { stroke-dashoffset: 52; } to { stroke-dashoffset: 0; } }
+  /* la marca va quieta: la flecha a tiza no se mueve (19/12/2026, pedido del usuario: «yo la haría estática») */
   /* listas, rejillas y tablas: los elementos entran uno detrás de otro */
   .mv-s:not(.mv-on) > .mv-i { opacity: 0; }
   .mv-on > .mv-i { animation: mv-up .5s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--i, 0) * 45ms); }

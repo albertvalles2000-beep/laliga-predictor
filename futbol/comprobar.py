@@ -304,9 +304,35 @@ def apuestas_coherentes(out: list) -> None:
             out.append(("ok", lg, f"Las apuestas de los {p.match_id.nunique()} partidos por jugar no se contradicen."))
 
 
+def combinadas_sin_handicap(out: list) -> None:
+    """Ninguna apuesta de varias selecciones (partido1-4, combinada1-4) de un partido por jugar lleva hándicap asiático:
+    bet365 no deja combinarlo (19/12/2026, `picks.no_combinable`)."""
+    from . import picks as pk
+    for lg, path in DBS.items():
+        con = sqlite3.connect(path)
+        try:
+            p = pd.read_sql("SELECT p.match_id, p.ptype, p.legs, p.created_at FROM picks p "
+                            "WHERE p.kind='live' AND (p.ptype LIKE 'partido%' OR p.ptype LIKE 'combinada%')", con)
+            jugados = set(pd.read_sql("SELECT match_id FROM matches WHERE COALESCE(played, 0)", con).match_id)
+        finally:
+            con.close()
+        p = p.sort_values("created_at").groupby(["match_id", "ptype"], dropna=False).tail(1)
+        mal = []
+        for r in p.itertuples():
+            legs = json.loads(r.legs)
+            if len(legs) > 1 and any(pk.no_combinable(l["market"]) for l in legs) \
+                    and not any(l.get("match_id") in jugados for l in legs):
+                mal.append(f"{r.match_id or 'varios partidos'} ({r.ptype})")
+        if mal:
+            out.append(("error", lg, "Combinadas con hándicap asiático, que bet365 no deja combinar: " + "; ".join(mal)
+                        + ". Recalcula con `report` (sin --rapido)."))
+        else:
+            out.append(("ok", lg, "Ninguna combinada por jugar lleva hándicap asiático."))
+
+
 def run(verbose: bool = True) -> list:
     out: list = []
-    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, tarjetas, entrenadores_lista, convocatorias, prepartidos_programados, apuestas_coherentes):
+    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, tarjetas, entrenadores_lista, convocatorias, prepartidos_programados, apuestas_coherentes, combinadas_sin_handicap):
         try:
             f(out)
         except Exception as ex:

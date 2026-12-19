@@ -90,13 +90,26 @@ def safest(c: pd.DataFrame, per_match: int = 6) -> pd.DataFrame:
 
 BANDS = [(0.80, 0.93), (0.70, 0.80), (0.60, 0.70), (0.50, 0.60)]
 
+# 19/12/2026 (pedido del usuario): bet365 no deja combinar el hándicap asiático con otras selecciones. Ninguna apuesta de
+# más de una selección (combinadas entre partidos, «con más cuota», las cuatro del partido, la escalera del generador) puede
+# llevar una pata de estos mercados; como apuesta simple (la recomendada, el valor) sí. Claves: `HCP_*` (hándicap de media
+# línea, ±1,5 y ±2,5, que las casas enseñan como «Hándicap asiático»; markets.py no tiene hándicap europeo de tres vías)
+# y `AH` (línea asiática con cuota real de football-data, solo simple).
+NO_COMBINABLES_PREFIJOS = ("HCP_",)
+NO_COMBINABLES = frozenset({"AH"})
+
+
+def no_combinable(market: str) -> bool:
+    """¿El mercado es un hándicap asiático, que bet365 no deja combinar?"""
+    return market in NO_COMBINABLES or market.startswith(NO_COMBINABLES_PREFIJOS)
+
 
 def combo_pool(c: pd.DataFrame) -> pd.DataFrame:
     """Candidatas para combinadas: por partido, la mejor selección de cada tramo de probabilidad
     (así el buscador puede elegir pocas patas de más cuota o más patas de menos cuota).
     Se prefieren mercados principales (menos margen de la casa) y con cuota real."""
     s = c[(c.prob >= BANDS[-1][0]) & (c.prob <= BANDS[0][1]) & (c.odds >= MIN_LEG_ODDS)].copy()
-    s = s[[mk.bettable(a, b) for a, b in zip(s.market, s.outcome)]]
+    s = s[[mk.bettable(a, b) and not no_combinable(a) for a, b in zip(s.market, s.outcome)]]
     s["event"] = [mk.EVENT_ID[(a, b)] for a, b in zip(s.market, s.outcome)]
     s["main"] = [mk.BY_KEY[a].tier == "main" for a in s.market]
     s["band"] = np.digitize(s.prob, [b[0] for b in reversed(BANDS)])
@@ -408,7 +421,8 @@ def _sgp_found(cm: pd.DataFrame, max_legs: int = 4, recom: tuple | None = None) 
         return []
     P = mk.goals_grid(lh, la, f, f, th).ravel()
     c = cm[(cm.prob >= 0.45) & (cm.prob <= 0.93)].copy()
-    c = c[[mk.bettable(a, b) and mk.BY_KEY.get(a) is not None for a, b in zip(c.market, c.outcome)]]
+    c = c[[mk.bettable(a, b) and mk.BY_KEY.get(a) is not None and not no_combinable(a)
+           for a, b in zip(c.market, c.outcome)]]
     c["grp"] = [{**SGP_GOALS_GROUPS, **SGP_OTHER_GROUPS}.get(mk.BY_KEY[a].group) for a in c.market]
     c = c[c.grp.notna()]
     c["event"] = [mk.EVENT_ID[(a, b)] for a, b in zip(c.market, c.outcome)]
