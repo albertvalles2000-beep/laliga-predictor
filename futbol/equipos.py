@@ -327,6 +327,13 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
                f"<small>{f'{rk[0]}.º de {rk[1]}' if rk else ''}</small></div>")
     out.append(R._cap("", "El equipo en 30 segundos", (f"<div class='ax-plan'>{R._vinetas(fr)}</div>" if fr else "")
                       + (f"<div class='kp-row'>{kp}</div><p class='note'>Media de la temporada y puesto en la liga.</p>" if kp else ""), "ax-hero"))
+    try:      # «A favor y en contra» (C, aprobado el 19/12/2026): lo que hace y lo que concede, con su puesto
+        from . import afavor as _af
+        af_ = _af.tabla_equipo_html(team)
+        if af_:
+            out.append(R._cap("", "A favor y en contra", af_))
+    except Exception as ex:
+        print(f"[aviso] a favor y en contra de {team}: {ex}")
     n = 1
     # 1 · cómo juega
     if P:
@@ -472,7 +479,13 @@ def build(matches: pd.DataFrame, fichas: set, proximas: set | None = None) -> tu
         ps = ps[ps.match_id.isin(ids)]
     except Exception:
         ps = pd.DataFrame()
-    pages = []
+    try:
+        from . import afavor as _af
+        _af.preparar(matches)
+        pages = [_af.recursos()]    # estilos y selectores de «A favor y en contra» (A, B y C), una sola vez
+    except Exception as ex:
+        print(f"[aviso] a favor y en contra: {ex}")
+        pages = []
     for t in teams:
         try:
             pages.append(team_page(t, matches, T, ref, tab, ps, fichas, proximas, season))
@@ -592,14 +605,20 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
         else:
             edad = today.year - tn.year - ((today.month, today.day) < (tn.month, tn.day))   # el día del cumpleaños ya cuenta
             datos.append(f"Nació el {_fecha_larga(b['nac'])}{lugar} · {edad} años")
-    if b.get("paises"):
-        datos.append(e(_lista(b["paises"][:2])))
     desde, prec = _llegada(team, f["entrenador"], f.get("desde"))
     cuando = ("" if desde is None else f" desde el {_fecha_larga(str(desde.date()))}" if prec == "dia"
               else f" desde {MESES[desde.month - 1]} de {desde.year}" if prec == "mes" else f" desde {desde.year}")
     sub = f"Entrenador {e(N.del_(team))}{cuando}"
+    # primera línea como en la ficha de jugador (19/12/2026): [escudo] CLUB · LIGA · [bandera] PAÍS; el club se pulsa
+    from . import banderas as _bd
+    pais_ = (b.get("paises") or [None])[0]
+    nac_ = e(_lista(b["paises"][:2])) if b.get("paises") else ""
+    bf_ = _bd.html(pais_) if pais_ else ""
+    eq_linea = (f"<p class='jp-eq en-eq'><a class='jp-tl' href='#{tslug(team)}'>{crests.img(team, 22)}{e(N.oficial(team))}</a>"
+                f"<span>{'Segunda' if config.SEGUNDA else 'Primera'}</span>"
+                + (f"<span class='jp-nac'>{bf_}{nac_}</span>" if nac_ else "") + "</p>")
     head = (f"<header class='tm-h en-h' style='--c:{crests.color(team)}'>{img}<div class='tm-hi'>"
-            f"<p class='en-k'>Entrenador</p><h2>{e(nom)}</h2><p class='tm-meta'>{sub}</p>"
+            f"{eq_linea}<h2>{e(nom)}</h2><p class='tm-meta'>{sub}</p>"
             + "".join(f"<p>{x}</p>" for x in datos) + f"</div>"
             f"<a class='tm-nx' href='#{tslug(team)}'><span class='tm-nx-l'>Su equipo</span>"
             f"<span class='tm-nx-m'>{crests.img(team, 34)}<b>{N.doble(team)}</b></span><span class='tm-nx-go'>Ver el equipo <i class='fl'>→</i></span></a></header>")
@@ -712,9 +731,9 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
             nom = J.nombre_club(c["club"])
             ms = re.match(r"^Selecci[oó]n (?:de |del )?(.+?)(?: sub-\d+)?$", nom)        # una selección: su bandera
             from . import banderas as _bd
-            fl = _bd.emoji(ms[1]) if ms else ""
+            fl = _bd.html(ms[1]) if ms else ""
             cr = (crests.img(k[0], px) if k and k[0] else
-                  f"<span class='flag' style='font-size:{px - 6}px;width:{px}px' role='img' aria-label='{e(ms[1])}'>{fl}</span>" if fl else
+                  f"<span class='flag' style='--h:{int(px * .6)}px;width:{px}px;display:inline-grid;place-items:center'>{fl}</span>" if fl else
                   f"<span class='jp-bdg' style='--s:{px}px' aria-hidden='true'><b>{e(J.sigla(J._limpio(c['club'])))}</b></span>")
             fi = _fecha(ini)
             sub = (f"Desde {MES[fi.month - 1]} de {fi.year}" if ahora and fi is not None and len(ini) >= 10 else
@@ -785,7 +804,7 @@ a.tm-c { display: grid; position: relative; overflow: hidden; background: var(--
 .ld-n { display: grid; justify-items: center; width: 72px; flex: none; box-sizing: border-box; padding-right: 12px; border-right: 1px solid var(--line); }
 .ld-n b { font: 700 32px/1 var(--display); color: var(--navy); } .ld-n small { font-size: 11px; color: var(--muted); }
 .flag { font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif; font-size: 18px; line-height: 1; flex: none; width: 24px; text-align: center; }
-.ld-t .flag { font-size: 15px; width: auto; margin-right: 6px; }
+.ld-t .flag { font-size: 15px; width: auto; margin-right: 6px; } .flag .bdr { --h: 15px; } .pj .flag .bdr { --h: 16px; }
 .ld-t { display: grid; min-width: 0; } .ld-t small { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .ld-t b { font: 700 16px var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ld-t em { font: 700 14px var(--display); font-style: normal; color: var(--navy); }
 .ld-o { font-size: 12px; color: var(--muted); }
@@ -852,6 +871,23 @@ a.tm-c { display: grid; position: relative; overflow: hidden; background: var(--
 a.jp-ph { transition: transform .16s ease; } a.jp-ph:hover { transform: scale(1.05); }
 .jp-ph img { width: 100%; height: 100%; object-fit: cover; border-radius: 50% !important; }
 .jp-eq { margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 700 13px var(--display); letter-spacing: .08em; text-transform: uppercase; color: #cfd8e2; }
+.en-h a.jp-tl:hover, .en-h a.jp-tl:focus-visible { background: rgba(255,255,255,.2); box-shadow: 0 0 0 3px rgba(255,255,255,.2); } .en-eq { color: #cfd8e2; }
+.jp-nac { display: inline-flex; align-items: center; gap: 7px; min-width: 0; } .jp-eq .bdr { --h: 22px; } .jp-eq { position: relative; z-index: 1; }   /* por encima del nombre grande, que se solapa con su caja y se llevaba el clic */
+/* menú de apartados de la ficha de jugador (19/12/2026): como la barra de pestañas de la página */
+.jp-nav { position: sticky; top: var(--ab-h, 0px); z-index: 15; display: flex; overflow-x: auto; scrollbar-width: none; background: #1b3550; box-shadow: 0 10px 18px -14px rgba(8,18,30,.7); margin-top: 0; }
+.jp-nav::-webkit-scrollbar { display: none; }
+.jp-nav button { position: relative; flex: none; display: flex; align-items: center; min-height: 46px; padding: 0 15px; border: 0; background: none; cursor: pointer; white-space: nowrap;
+  font: 700 12.5px var(--display); letter-spacing: .12em; text-transform: uppercase; color: #b3c1d0; transition: color .15s, background-color .15s; }
+.jp-nav button::after { content: ""; position: absolute; left: 15px; right: 15px; bottom: 7px; height: 3px; background: #f0b23e; transform: skewX(-24deg) scaleX(0); transition: transform .2s; }
+.jp-nav button:hover { color: #fff; background: rgba(255,255,255,.06); }
+.jp-nav button.on { color: #fff; } .jp-nav button.on::after { transform: skewX(-24deg) scaleX(1); }
+.jp-nav button:focus-visible { outline: 2px solid #f0b23e; outline-offset: -2px; }
+.jp-sec { scroll-margin-top: calc(var(--ab-h, 0px) + 58px); }
+@media (max-width: 760px) { .jp-nav button { min-height: 44px; padding: 0 12px; letter-spacing: .08em; } .jp-nav button::after { left: 12px; right: 12px; }
+  .jp-nav.mas { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+  .jp-nav.mas-i { -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(270deg, #000 calc(100% - 36px), transparent); }
+  .jp-nav.mas.mas-i { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); } }
+@media (prefers-reduced-motion: reduce) { .jp-nav button, .jp-nav button::after { transition: none; } }
 .jp-tl { display: inline-flex; align-items: center; gap: 7px; color: inherit; text-decoration: none; min-width: 0; } a.jp-tl { border-radius: 3px; transition: background-color .15s, box-shadow .15s; }
 a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shadow: 0 0 0 3px rgba(18,38,58,.09); }
 .jp-h a.jp-tl:hover, .jp-h a.jp-tl:focus-visible { background: rgba(255,255,255,.2); box-shadow: 0 0 0 3px rgba(255,255,255,.2); }
@@ -874,6 +910,12 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
 .jp-ms-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; }
 .jp-m { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--draw); border-radius: 10px; background: var(--surface-2); color: var(--fg); text-decoration: none;
   transition: transform .16s ease, border-color .16s ease; } .jp-m:hover { transform: translateY(-3px); border-color: var(--accent); }
+.jp-m { position: relative; } .jp-mgo { position: absolute; inset: 0; z-index: 1; border-radius: inherit; } .jp-mgo:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.jp-m .jp-tl { position: relative; z-index: 2; } .jp-mr a.jp-tl { min-width: 0; max-width: 100%; }
+.jp-rc-l { flex: none; display: inline-flex; border-radius: 6px; transition: transform .16s ease; } .jp-rc-l:hover { transform: scale(1.06); }
+.jp-rc-hoy a.jp-tl:hover, .jp-rc-hoy a.jp-tl:focus-visible { background: rgba(255,255,255,.2); box-shadow: 0 0 0 3px rgba(255,255,255,.2); }
+.fe-vs-h a.jp-tl, .fe-tip a.jp-tl { font-weight: 700; box-shadow: inset 0 -2px #f0b23e; border-radius: 0; display: inline; } .fe-tip a.jp-tl { color: #fff; }
+.fe-tip a.jp-tl:hover, .fe-tip a.jp-tl:focus-visible { background: rgba(255,255,255,.2); box-shadow: inset 0 -2px #f0b23e; }
 .jp-m-g { border-left-color: var(--good); } .jp-m-p { border-left-color: var(--bad); }
 .jp-mf { font: 700 11px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .jp-mr { display: flex; align-items: center; gap: 9px; min-width: 0; } .jp-mr b { font: 700 16px var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -963,7 +1005,7 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
 .jp-sx { background: radial-gradient(120% 180% at 100% 0, #1d4468 0%, #12263a 60%); color: #fff; padding: 20px 22px 18px; border-bottom: 4px solid var(--ambar, #f0b23e);
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; align-items: center; }
 .jp-sx-h { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.jp-sx-fl { font-size: 46px !important; width: auto !important; }
+.jp-sx-fl { --h: 40px; }
 .jp-sx-h small { display: flex; align-items: center; gap: 8px; color: var(--ambar, #f0b23e); font: 700 11.5px var(--display); letter-spacing: .14em; text-transform: uppercase; }
 .jp-sx-h small::before { content: ""; width: 8px; height: 15px; background: var(--ambar, #f0b23e); transform: skewX(-14deg); }
 .jp-sx-h b { display: block; font: 400 34px/1.05 "Anton", var(--display); text-transform: uppercase; letter-spacing: .02em; }
@@ -984,7 +1026,7 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
 .jp-sx-o { grid-column: 1 / -1; color: #c9d6e2; margin: 0; font-size: 13.5px; }
 @media (max-width: 760px) {
   .jp-sx { grid-template-columns: minmax(0, 1fr); padding: 16px; } .jp-sx-k { justify-content: flex-start; } .jp-sx-k b { font-size: 44px; }
-  .jp-sx-h b { font-size: 28px; } .jp-sx-fl { font-size: 38px !important; }
+  .jp-sx-h b { font-size: 28px; } .jp-sx-fl { --h: 32px; }
   .jp-esc { flex-wrap: wrap; align-items: stretch; } .jp-esc li { flex: 1 1 calc(50% - 6px); height: auto; min-height: 50px; } }
 .jv-w { display: inline-block; margin-top: 6px; color: var(--sky); font-size: 13px; }
 @media (max-width: 760px) { .jv-tl li { grid-template-columns: 1fr; } .jv-tl small { grid-column: 1; } .tm-h { flex-direction: column; align-items: flex-start; } .tm-nx { width: 100%; box-sizing: border-box; min-width: 0; }

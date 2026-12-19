@@ -16,7 +16,7 @@ from __future__ import annotations
 import html
 import json
 
-from . import config
+from . import config, crests
 from . import nombres as N
 
 RES = ["gol", "puerta", "fuera", "palo", "bloqueado"]
@@ -24,7 +24,7 @@ CU = ["derecha", "izquierda", "cabeza", "otra"]
 SI = ["juego", "contraataque", "corner", "balon_parado", "penalti"]
 
 
-def datos(season: str) -> dict | None:
+def datos(season: str, fichas: set | None = None) -> dict | None:
     """Todos los tiros de Liga de la temporada con posición, en filas cortas para el navegador."""
     from . import fichas_extra as FX
     sh = FX._tiros(season)
@@ -38,6 +38,14 @@ def datos(season: str) -> dict | None:
     jug = sorted(set(sh.jugador.dropna()) | set(sh.asistente.dropna()) - {""})
     ji = {j: i for i, j in enumerate(jug)}
     md = dict(zip(m.match_id, m.matchday)) if "matchday" in m else {}
+    from . import report as _rp
+    import urllib.parse as _up
+    mids = sorted(set(sh.match_id))                      # a qué partido lleva «Ver el partido» (19/12/2026)
+    pi = {x: i for i, x in enumerate(mids)}
+    def _href(x):
+        sl = _rp.slug(x)
+        fs = fichas or set()
+        return f"#{sl}-final" if f"{sl}-final" in fs else f"#{sl}" if sl in fs else f"#a/{_up.quote(x)}"
     rows = []
     for r in sh.itertuples():
         mi = float(r.minuto)
@@ -45,14 +53,14 @@ def datos(season: str) -> dict | None:
         rows.append([ei[r.team], ji.get(r.jugador, -1), round(float(r.x), 1), round(float(r.y), 1),
                      RES.index(r.resultado) if r.resultado in RES else 2, CU.index(r.cuerpo) if r.cuerpo in CU else 3,
                      SI.index(r.situacion) if r.situacion in SI else 0, minuto, ei.get(r.rival, -1),
-                     int(md.get(r.match_id, 0) or 0), ji.get(r.asistente, -1) if r.resultado == "gol" else -1])
+                     int(md.get(r.match_id, 0) or 0), ji.get(r.asistente, -1) if r.resultado == "gol" else -1, pi[r.match_id]])
     npart = [int(((pl.home == t) | (pl.away == t)).sum()) for t in eqs]
-    return {"eq": [N.oficial(t) for t in eqs], "el": [N.el(t) for t in eqs], "k": eqs, "n": npart, "j": jug, "r": rows}
+    return {"eq": [N.oficial(t) for t in eqs], "el": [N.el(t) for t in eqs], "k": eqs, "s": [crests.tslug(t) for t in eqs], "n": npart, "j": jug, "l": [_href(x) for x in mids], "r": rows}
 
 
-def escribir(season: str) -> int:
+def escribir(season: str, fichas: set | None = None) -> int:
     """Escribe reports/tiros/<temporada>.json. Devuelve cuántos tiros lleva (0 si la liga no tiene posiciones)."""
-    D = datos(season)
+    D = datos(season, fichas)
     if not D:
         return 0
     d = config.REPORTS_DIR / "tiros"
@@ -142,6 +150,15 @@ CSS = """
 .mtc .mtc-ch button[aria-pressed="false"] i { opacity: .4; }
 @media (hover: hover) { .mtc .mtc-ch button[aria-pressed="false"]:hover { color: #12263a; } }
 .mtc .mtc-bs { display: contents; }
+.mtc .mtc-side, .mtc .mtc-f, .mtc .mtc-c { grid-template-columns: minmax(0, 1fr); min-width: 0; } .mtc .mtc-ch { min-width: 0; max-width: 100%; }   /* el carril de botones con % ya no ensancha la ficha en el móvil */
+/* porcentaje de cada filtro y cuántos goles (19/12/2026): dentro del mismo botón, debajo del texto */
+.mtc .mtc-ch.pp { align-items: stretch; } .mtc .mtc-ch.pp > small { align-self: center; }
+.mtc .mtc-ch.pp button { height: auto; min-height: 44px; padding: 5px 12px 6px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1px; line-height: 1.15; }
+.mtc .mtc-ch.pp button .mtc-pp { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.mtc .mtc-ch.pp button .mtc-pp b { font: 400 17px/1 var(--titular, var(--display, sans-serif)); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.mtc .mtc-ch.pp button .mtc-pp em { font: 500 11px var(--display, sans-serif); font-style: normal; letter-spacing: .02em; color: #6b7886; }
+.mtc .mtc-ch button.vacio { opacity: .55; }
+.mtc .mtc-ley { margin: 2px 0 0; font-size: 12.5px; }
 .mtc .mtc-ch button i { width: 10px; height: 10px; display: inline-block; border-radius: 50%; }
 .mtc .note { text-align: justify; }
 @media (max-width: 900px) { .mtc .mtc-g { grid-template-columns: minmax(0, 1fr); } }
@@ -150,7 +167,7 @@ CSS = """
   .mtc .mtc-ch > small { display: block; margin-bottom: 6px; }
   .mtc .mtc-bs { display: flex; flex-wrap: nowrap; gap: 6px; padding: 2px 2px 5px; margin: -2px -2px -5px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .mtc .mtc-bs::-webkit-scrollbar { display: none; }
-  .mtc .mtc-ch button { height: 40px; min-height: 40px; }
+  .mtc .mtc-ch button { height: 40px; min-height: 44px; } .mtc .mtc-ch.pp button { height: auto; }
 } @media (max-width: 560px) { .mtc .mtc-foco button { padding: 8px 9px; font-size: 11.5px; } .mtc .mtc-who { grid-template-columns: minmax(0, 1fr); } .mtc .mtc-st { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: no-preference) {
   .mtc svg.mtc-p circle.in { animation: mtc-in .45s cubic-bezier(.2,.8,.2,1.3) backwards; animation-delay: calc(var(--i, 0) * 3ms); transform-box: fill-box; transform-origin: center; }
@@ -178,12 +195,17 @@ JS = r"""<script>
   const franjas = () => { let fr = ''; for (let y = 0; y < 60; y += 12) fr += `<rect class="mtc-fr" x="0" y="${y}" width="100" height="6"/>`; return fr; };   // debajo de las zonas
   const filtro = () => ({res: new Set(['g', 'p', 'f', 'b']), cu: new Set(['d', 'i', 'c']), si: new Set(['j', 'k', 'c', 'b', 'p']), tr: new Set([0, 1, 2, 3, 4, 5])});
   const clave = (G, v) => Object.keys(G).find(k => G[k].includes(v));
-  const pasa = (r, F) => { if (!F.res.has(clave(RG, r[4]))) return false; const c = clave(CG, r[5]);
-    if (c ? !F.cu.has(c) : F.cu.size < 3) return false; return F.si.has(clave(SG, r[6])) && F.tr.has(tramo(r[7])); };
-  const chips = () => { const g = (k, lab, op) => `<div class="mtc-ch" data-k="${k}"><small>${lab}</small><span class="mtc-bs">${op.map(([v, t, sw]) => `<button type="button" data-v="${v}" aria-pressed="true">${sw ? `<i style="${sw}"></i>` : ''}${t}</button>`).join('')}</span></div>`;
+  const pasa = (r, F, sin) => { if (sin !== 'res' && !F.res.has(clave(RG, r[4]))) return false; const c = clave(CG, r[5]);
+    if (sin !== 'cu' && (c ? !F.cu.has(c) : F.cu.size < 3)) return false; return (sin === 'si' || F.si.has(clave(SG, r[6]))) && (sin === 'tr' || F.tr.has(tramo(r[7]))); };
+  const CLV = {cu: r => clave(CG, r[5]), si: r => clave(SG, r[6]), tr: r => tramo(r[7])};
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const cuenta = (b, a, z) => { if (quieto.matches || a === z) { b.textContent = z + ' %'; return; } const t0 = performance.now();   // las cifras cuentan, como en el resto del panel
+    const paso = now => { const k = Math.min(1, (now - t0) / 500), v = Math.round(a + (z - a) * (1 - Math.pow(1 - k, 3))); b.textContent = v + ' %'; if (k < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso); };
+  const chips = () => { const g = (k, lab, op) => { const pp = k !== 'res'; return `<div class="mtc-ch${pp ? ' pp' : ''}" data-k="${k}"><small>${lab}</small><span class="mtc-bs">${op.map(([v, t, sw]) => `<button type="button" data-v="${v}" aria-pressed="true">${sw ? `<i style="${sw}"></i>` : ''}${pp ? `<span class="mtc-tx">${t}</span><span class="mtc-pp"><b>0 %</b><em></em></span>` : t}</button>`).join('')}</span></div>`; };
     return `<div class="mtc-f">${g('res', 'Resultado', [['g', 'Gol', 'background:#f0b23e'], ['p', 'A puerta', 'background:#fff;box-shadow:0 0 0 1px #12263a'], ['f', 'Fuera o al palo', 'background:#9fbfa8'], ['b', 'Bloqueado', 'background:#23402e']])}
       ${g('cu', 'Con qué', [['d', 'Derecha'], ['i', 'Izquierda'], ['c', 'Cabeza']])}${g('si', 'Jugada', [['j', 'En jugada'], ['k', 'Contra'], ['c', 'Córner'], ['b', 'Balón parado'], ['p', 'Penalti']])}
-      ${g('tr', 'Minuto', TR.map((t, i) => [i, t]))}</div>`; };
+      ${g('tr', 'Minuto', TR.map((t, i) => [i, t]))}<p class="note mtc-ley">Debajo de cada filtro, qué parte de sus tiros fue así y cuántos acabaron en gol.</p></div>`; };
 
   function monta(caja, D) {
     const T = D.r, J = D.j, EQ = D.eq, NP = D.n;
@@ -264,6 +286,20 @@ JS = r"""<script>
         mas.sort((a, b) => b[0] - a[0]); const sit = z => zn[z[1]] + (z[1] < 3 ? ' ' + ln[z[2]] : '');
         $('.mtc-c').innerHTML = ra.length ? `<div class="mtc-kv"><span>Tira más que la media desde<b>${sit(mas[0])}</b></span><span>Y menos desde<b>${sit(mas[mas.length - 1])}</b></span><span>Sus tiros<b>${mil(ra.length)}</b></span><span>Tiros de la liga<b>${mil(L.length)}</b></span></div>` : '<p class="note">Con estos filtros no hay tiros.</p>';
       }
+      pintaPp(dos);
+    }
+    // % de cada botón: de los tiros que pasan los filtros de los otros grupos; con «Los dos» se suman, con A o B solo los de ese
+    function pintaPp(dos) {
+      const base = S.m === 'p' && dos ? (S.foco === 'a' ? quien(S.a) : S.foco === 'b' ? quien(S.b) : quien(S.a).concat(quien(S.b))) : quien(S.a);
+      Object.keys(CLV).forEach(k => {
+        const rows = base.filter(r => pasa(r, S.F, k)).filter(r => CLV[k](r) !== undefined), tot = rows.length;
+        caja.querySelectorAll(`.mtc-ch[data-k="${k}"] button`).forEach(b => {
+          const v = k === 'tr' ? +b.dataset.v : b.dataset.v, mine = rows.filter(r => CLV[k](r) === v), n = mine.length, g = mine.filter(r => r[4] === 0).length;
+          const bb = b.querySelector('.mtc-pp b'), z = pc(n, tot), a = +(bb.dataset.v || 0); bb.dataset.v = z;
+          cuenta(bb, a, z);
+          b.querySelector('.mtc-pp em').textContent = g === 0 ? 'sin gol' : g === 1 ? '1 gol' : g + ' goles';
+          b.classList.toggle('vacio', n === 0); });
+      });
     }
     caja.addEventListener('change', ev => { const s = ev.target.closest('select'); if (!s) return;
       const w = s.closest('[data-w]').dataset.w, sels = s.parentNode.querySelectorAll('select');
@@ -283,26 +319,31 @@ JS = r"""<script>
       dibuja(); });
     // la tarjeta de cada gol (la misma de la ficha de equipo y de jugador)
     let tip = null, on = null;
-    const quita = () => { if (on) on.classList.remove('on'); on = null; if (tip) tip.hidden = true; };
-    const pon = c => { if (c === on) return; quita(); const r = T[+c.dataset.g]; if (!r) return;
-      if (!tip) { tip = document.createElement('div'); tip.className = 'fe-tip'; tip.setAttribute('role', 'status'); document.body.appendChild(tip); }
+    let tmr = 0, fija = false;   // fija: al pulsar la bola la tarjeta se queda hasta pulsar fuera o Esc (19/12/2026)
+    const quita = () => { clearTimeout(tmr); fija = false; if (on) on.classList.remove('on'); on = null; if (tip) tip.hidden = true; };
+    const quitaLento = () => { if (fija) return; clearTimeout(tmr); tmr = setTimeout(quita, 300); };
+    document.addEventListener('pointerdown', ev => { if (fija && !ev.target.closest('.fe-tip') && !ev.target.closest('svg.mtc-p')) quita(); });
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && fija) quita(); });   // da tiempo a llegar a la tarjeta y pulsar el rival
+    const pon = c => { clearTimeout(tmr); if (c === on) return; quita(); const r = T[+c.dataset.g]; if (!r) return;
+      if (!tip) { tip = document.createElement('div'); tip.className = 'fe-tip'; tip.setAttribute('role', 'status'); document.body.appendChild(tip); tip.addEventListener('pointerenter', () => clearTimeout(tmr)); tip.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') quitaLento(); }); }
       let como = r[6] === 4 ? 'de penalti' : [CU_N[r[5]], SI_N[r[6]]].filter(Boolean).join(', '); como = como ? como[0].toUpperCase() + como.slice(1) : '';
       const RN = ['Gol', 'Tiro a puerta', 'Tiro fuera', 'Tiro al palo', 'Tiro bloqueado'];
-      tip.innerHTML = `<small>${RN[r[4]] || 'Tiro'} · minuto ${r[7]}${r[9] ? ' · jornada ' + r[9] : ''}</small><b>${esc(J[r[1]] || EQ[r[0]])}</b>` + (r[8] >= 0 ? `<span>Contra ${esc(D.el[r[8]])}</span>` : '')
-        + (como ? `<span>${esc(como)}</span>` : '') + (r[10] >= 0 ? `<span>Pase de ${esc(J[r[10]])}</span>` : '');
+      tip.innerHTML = `<small>${RN[r[4]] || 'Tiro'} · minuto ${r[7]}${r[9] ? ' · jornada ' + r[9] : ''}</small><b>${esc(J[r[1]] || EQ[r[0]])}</b>` + (r[8] >= 0 ? `<span>Contra ${D.s && (window.LabSec && window.LabSec.hay ? window.LabSec.hay(D.s[r[8]]) : document.getElementById(D.s[r[8]])) ? `<a class="jp-tl" href="#${esc(D.s[r[8]])}">${esc(D.el[r[8]])}</a>` : esc(D.el[r[8]])}</span>` : '')
+        + (como ? `<span>${esc(como)}</span>` : '') + (r[10] >= 0 ? `<span>Pase de ${esc(J[r[10]])}</span>` : '')
+        + (D.l && D.l[r[11]] ? `<a class="fe-go" href="${esc(D.l[r[11]])}">Ver el partido <i>→</i></a>` : '');
       tip.hidden = false; c.classList.remove('in'); c.classList.add('on'); on = c; c.parentNode.appendChild(c);   // encima de las demás al crecer
       const b = c.getBoundingClientRect(), w = tip.offsetWidth, hh = tip.offsetHeight;
       tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, b.left + b.width / 2 - w / 2)) + 'px';
       tip.style.top = (b.top - hh - 10 >= 8 ? b.top - hh - 10 : b.bottom + 10) + 'px'; };
-    const busca = ev => { const svg = $('svg.mtc-p'), r = svg.getBoundingClientRect(); if (!r.width) return;
+    const busca = ev => { if (fija && ev.type === 'pointermove') return; const svg = $('svg.mtc-p'), r = svg.getBoundingClientRect(); if (!r.width) return;
       const ux = (ev.clientX - r.left) / r.width * 100, uy = (ev.clientY - r.top) / r.height * 62 - 2;
       let mejor = null, d0 = ev.pointerType === 'mouse' ? 3 : 5.5;
       svg.querySelectorAll('circle[data-g]:not(.apaga)').forEach(c => { const d = Math.hypot(c.cx.baseVal.value - ux, c.cy.baseVal.value - uy); if (d < d0) { d0 = d; mejor = c; } });
-      mejor ? pon(mejor) : quita(); };
+      if (mejor) { pon(mejor); if (ev.type === 'pointerdown') fija = true; } else if (ev.type === 'pointerdown') quita(); else quitaLento(); };
     const svg = $('svg.mtc-p');
     svg.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse') busca(ev); });
     svg.addEventListener('pointerdown', busca);
-    svg.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') quita(); });
+    svg.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') quitaLento(); });
     addEventListener('scroll', quita, {passive: true}); addEventListener('hashchange', quita);
     dibuja();
   }

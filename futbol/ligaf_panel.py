@@ -758,6 +758,9 @@ def tarjeta(M, t, tab) -> str:
             f"<span class='m'><em>{s[1]}</em> pts · {s[2]} PJ</span>{chips}{prox}</span></a>")
 
 
+_AF: dict = {}   # «A favor y en contra» de la liga, calculado una vez por compilación
+
+
 def team_page(R, M, t, tab, ps: pd.DataFrame) -> str:
     m = M[(M.season == SEASON) & ((M.home == t) | (M.away == t))].sort_values("date")
     pl = m[m.played]
@@ -841,6 +844,15 @@ def team_page(R, M, t, tab, ps: pd.DataFrame) -> str:
     body = re.sub(r"<b>([^<]+)</b>, con", lambda mm: f"{_jl(html.unescape(mm.group(1)))}, con", body)
     if body:
         out.append(R._cap("", "El equipo en 30 segundos", body, "ax-hero"))
+    try:      # «A favor y en contra» (C, 19/12/2026): con las cifras de equipo de ESPN que hay en Liga F
+        from . import afavor as _af
+        if "d" not in _AF:
+            _AF["d"] = _af.desde_ligaf(M, LF.resumenes())
+        af_ = _af.tabla_equipo_html(t, _AF["d"])
+        if af_:
+            out.append(R._cap("", "A favor y en contra", af_))
+    except Exception as ex:
+        print(f"[aviso] a favor y en contra de {t}: {ex}")
     n = 1
     # la plantilla (las que han jugado esta temporada, de las actas de ESPN)
     g = ps[ps.team == t]
@@ -1200,7 +1212,9 @@ def build() -> str:
                                                            (f"{tab[at][3]}<small>goles</small>", f"{_corto(at)}, mejor ataque")])
         orden = sorted(tab, key=lambda t: tab[t][0])
         tarjetas = "<div class='tm-grid'>" + "".join(tarjeta(M, t, tab) for t in orden) + "</div>"
-        equipos = "".join(team_page(R, M, t, tab, ps) for t in orden)
+        _AF.clear()
+        from . import afavor as _afv
+        equipos = _afv.recursos() + "".join(team_page(R, M, t, tab, ps) for t in orden)
         franja, linea = sigue_html(M, tab)
         # fichas de partido
         fichas = "".join(ficha(R, M, x, Rs, vids) for x in cur.itertuples())

@@ -155,11 +155,18 @@ def _campo() -> str:
             f"<path class='lin' d='M41 {a:.2f} A9 9 0 0 0 59 {a:.2f}'/><path class='lin' d='M38 60 A12 12 0 0 1 62 60'/>")
 
 
+def _slug_partido(match_id: str) -> str:
+    from . import report as _rp
+    return _rp.slug(match_id)
+
+
 def _dato_gol(r, jugador: str = "") -> str:
     """Lo que se sabe de un gol, para la tarjeta que sale al pasar por encima: jugador|minuto|rival|con qué|jugada|pase de."""
     def txt(v):
         return str(v).replace("|", " ") if isinstance(v, str) and v else ""
-    return "|".join([txt(jugador), str(int(r.minuto) + 1), txt(N.el(r.rival)), txt(r.cuerpo), txt(r.situacion), txt(r.asistente)])
+    return "|".join([txt(jugador), str(int(r.minuto) + 1), txt(N.el(r.rival)), txt(r.cuerpo), txt(r.situacion), txt(r.asistente),
+                     crests.tslug(r.rival) if isinstance(r.rival, str) and r.rival else "",
+                     (_slug_partido(r.match_id) + "~" + str(r.match_id)) if getattr(r, "match_id", None) else ""])
 
 
 def mapa_tiros_html(team: str, season: str) -> str:
@@ -233,7 +240,7 @@ def vestuario_html(team: str, ps: pd.DataFrame) -> str:
 
     cards = ""
     for pais, g in grupos:
-        fl = B.emoji(pais)
+        fl = B.html(pais)
         n = len(g)
         parte = pc(g.m.sum())
         cards += (f"<div class='fe-pa fe-v{' gr' if n >= 4 else ''}'><div class='fe-pa-h'>"
@@ -1265,7 +1272,7 @@ def jugadores_extra(out: dict, db_path, season: str) -> None:
         if out[pid].get("p") == "Portero":
             fx["k"] = [int(x.sv), int(x.gc), int(x.cs)]
         out[pid]["fx"] = fx
-    sh = _q("SELECT team, rival, jugador, asistente, minuto, x, y, cuerpo, zona, situacion, resultado FROM pbp_shots WHERE season=?",
+    sh = _q("SELECT match_id, team, rival, jugador, asistente, minuto, x, y, cuerpo, zona, situacion, resultado FROM pbp_shots WHERE season=?",
             (season,), db_path)
     if not _con_posicion(sh):
         return
@@ -1328,10 +1335,13 @@ CSS = """
 .fe-mt circle.d-g[data-g] { cursor: pointer; transition: transform .15s, stroke-width .15s; }
 .fe-mt circle.d-g.on { stroke: #fff; stroke-width: .7; transform: scale(1.35); }
 .fe-tip { position: fixed; z-index: 90; left: 0; top: 0; max-width: min(260px, calc(100vw - 16px)); padding: 9px 12px 10px; background: #12263a; color: #dbe3ea;
-  box-shadow: inset 3px 0 0 #f0b23e, 0 14px 28px -12px rgba(0,0,0,.6); pointer-events: none; font: 500 13px/1.35 var(--display); }
+  box-shadow: inset 3px 0 0 #f0b23e, 0 14px 28px -12px rgba(0,0,0,.6); pointer-events: auto; font: 500 13px/1.35 var(--display); }
 .fe-tip small { display: block; font: 700 10.5px var(--display); letter-spacing: .1em; text-transform: uppercase; color: #f0b23e; }
 .fe-tip b { display: block; margin: 2px 0 3px; font: 400 19px/1.1 var(--titular, var(--display)); letter-spacing: .01em; text-transform: uppercase; color: #fff; }
 .fe-tip span { display: block; }
+.fe-tip a.fe-go { display: inline-block; position: relative; margin-top: 7px; padding: 3px 0 2px; font: 700 11px var(--display); letter-spacing: .1em; text-transform: uppercase; color: #fff; text-decoration: none; box-shadow: inset 0 -2px #f0b23e; }
+.fe-tip a.fe-go i { font-style: normal; color: #f0b23e; } .fe-tip a.fe-go::after { content: ""; position: absolute; inset: -10px -8px; }
+.fe-tip a.fe-go:hover, .fe-tip a.fe-go:focus-visible { background: rgba(255,255,255,.14); }
 @media (prefers-reduced-motion: no-preference) { .fe-tip:not([hidden]) { animation: fe-tip .16s ease-out backwards; } }
 @keyframes fe-tip { from { opacity: 0; transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .fe-mt circle.d-g[data-g] { transition: none; } }
@@ -1342,7 +1352,7 @@ CSS = """
 .fe-pa { display: grid; align-content: start; gap: 10px; background: var(--surface-2, #f1f4f8); padding: 12px; min-width: 0; }
 .fe-pa.gr { grid-column: 1 / -1; }
 .fe-pa-h { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 10px; align-items: center; }
-.fe-pa-h .flag { grid-row: 1 / span 2; font-size: 32px; line-height: 1; display: block; width: auto; }
+.fe-pa-h .flag { grid-row: 1 / span 2; font-size: 32px; line-height: 1; display: block; width: auto; } .fe-pa-h .flag .bdr { --h: 26px; }
 .fe-pa-h .fe-nofl { display: block; width: 36px; height: 26px; background: #dfe5ec; }
 .fe-pa-h b { grid-column: 2; font: 400 19px/1.05 var(--titular, var(--display)); letter-spacing: .01em; text-transform: uppercase; color: #12263a; overflow-wrap: anywhere; }
 .fe-pa-h small { grid-column: 2; font: 500 12px var(--display); color: #4f5b67; }
@@ -1366,7 +1376,7 @@ CSS = """
   .fe-fg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .fe-pa { padding: 10px; }
   .fe-pa:not(.gr) .fe-pa-h { grid-template-columns: auto minmax(0, 1fr); row-gap: 3px; }
-  .fe-pa:not(.gr) .fe-pa-h .flag { grid-row: 1; grid-column: 1; font-size: 28px; }
+  .fe-pa:not(.gr) .fe-pa-h .flag { grid-row: 1; grid-column: 1; font-size: 28px; } .fe-pa:not(.gr) .fe-pa-h .flag .bdr { --h: 22px; }
   .fe-pa:not(.gr) .fe-pa-h em { grid-row: 1; grid-column: 2; justify-self: end; font-size: 18px; padding: 5px 7px 4px; }
   .fe-pa:not(.gr) .fe-pa-h b { grid-column: 1 / -1; font-size: 17px; }
   .fe-pa:not(.gr) .fe-pa-h small { grid-column: 1 / -1; }
@@ -1922,7 +1932,8 @@ details.fe-cmj > summary:hover .fe-tg { background: #1b3550; }
 .fe-vs-r b.gana { box-shadow: inset 0 -3px 0 #f0b23e; }
 .fe-vs-r small { font: 700 10.5px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: center; }
 .fe-vs-r .tr { height: 14px; position: relative; background: #eef2f6; overflow: hidden; } .fe-vs-r .tr u { position: absolute; top: 0; bottom: 0; width: 0; transition: width .6s cubic-bezier(.3,.8,.3,1); }
-.fe-vs-r .tr.l u { right: 0; background: #12263a; } .fe-vs-r .tr.r u { left: 0; background: #f0b23e; }
+.fe-vs-r .tr.l u { left: 0; background: #12263a; } .fe-vs-r .tr.r u { right: 0; background: #f0b23e; }   /* 19/12/2026: cada barra sale de su borde exterior, junto a su cifra, y crece hacia el centro */
+.fe-vs-r .tr.l::before, .fe-vs-r .tr.r::before { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; z-index: 1; } .fe-vs-r .tr.l::before { left: 0; background: #12263a; } .fe-vs-r .tr.r::before { right: 0; background: #f0b23e; }
 @media (max-width: 560px) { .fe-vs-r { grid-template-columns: 44px minmax(0, 1fr) 80px minmax(0, 1fr) 44px; gap: 5px; } .fe-vs-r b { font-size: 16px; }
   .fe-vs-r small { font-size: 9.5px; letter-spacing: .02em; } .fe-vs-h > div { font-size: 12.5px; } .fe-vs-h .cr { --s: 34px !important; } }
 /* movimiento: solo si el navegador no pide quietud; con backwards, nunca both */
@@ -2151,16 +2162,26 @@ JS = r"""<script>
   const CU = {derecha: 'con la derecha', izquierda: 'con la izquierda', cabeza: 'de cabeza'};
   const SI = {juego: 'en jugada', contraataque: 'al contraataque', corner: 'tras un córner', balon_parado: 'a balón parado'};
   let tip = null, golOn = null;
-  const quitaGol = () => { if (golOn) { golOn.classList.remove('on'); golOn = null; } if (tip) tip.hidden = true; };
+  const hay = id => window.LabSec && window.LabSec.hay ? window.LabSec.hay(id) : !!document.getElementById(id);   // ¿tiene ficha en el panel? (las fichas se montan al abrirlas)
+  let tmrG = 0, golFija = false;   // la tarjeta se queda fija al pulsar la bola, hasta pulsar fuera o Esc
+  document.addEventListener('pointerdown', ev => { if (golFija && !ev.target.closest('.fe-tip') && !ev.target.closest('.fe-mt svg')) quitaGol(); });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && golFija) quitaGol(); });
+  const quitaGol = () => { clearTimeout(tmrG); golFija = false; if (golOn) { golOn.classList.remove('on'); golOn = null; } if (tip) tip.hidden = true; };
+  const quitaGolLento = () => { if (golFija) return; clearTimeout(tmrG); tmrG = setTimeout(quitaGol, 300); };   // da tiempo a llegar a la tarjeta y pulsar el rival
   function ponGol(c) {
+    clearTimeout(tmrG);
     if (c === golOn) return;
     quitaGol();
-    const [j, m, riv, cu, si, as] = (c.dataset.g || '').split('|');
+    const [j, m, riv, cu, si, as, rs, pm] = (c.dataset.g || '').split('|');
+    const [psl, pid] = (pm || '~').split('~');
+    const ph = !psl ? '' : hay(psl + '-final') ? '#' + psl + '-final' : hay(psl) ? '#' + psl : '#a/' + encodeURIComponent(pid);
+    const rv = riv && rs && hay(rs) ? `<a class="jp-tl" href="#${esc(rs)}">${esc(riv)}</a>` : esc(riv);
     let como = si === 'penalti' ? 'de penalti' : [CU[cu], SI[si]].filter(Boolean).join(', ');
     como = como ? como[0].toUpperCase() + como.slice(1) : '';
-    if (!tip) { tip = document.createElement('div'); tip.className = 'fe-tip'; tip.setAttribute('role', 'status'); document.body.appendChild(tip); }
+    if (!tip) { tip = document.createElement('div'); tip.className = 'fe-tip'; tip.setAttribute('role', 'status'); document.body.appendChild(tip); tip.addEventListener('pointerenter', () => clearTimeout(tmrG)); tip.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') quitaGolLento(); }); }
     tip.innerHTML = `<small>Gol · minuto ${esc(m)}</small><b>${esc(j || ('Contra ' + riv))}</b>`
-      + (j && riv ? `<span>Contra ${esc(riv)}</span>` : '') + (como ? `<span>${esc(como)}</span>` : '') + (as ? `<span>Pase de ${esc(as)}</span>` : '');
+      + (j && riv ? `<span>Contra ${rv}</span>` : '') + (como ? `<span>${esc(como)}</span>` : '') + (as ? `<span>Pase de ${esc(as)}</span>` : '')
+      + (ph ? `<a class="fe-go" href="${esc(ph)}">Ver el partido <i>→</i></a>` : '');
     tip.hidden = false; c.classList.add('on'); golOn = c;
     const r = c.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
     const x = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
@@ -2168,8 +2189,10 @@ JS = r"""<script>
     tip.style.left = x + 'px'; tip.style.top = y + 'px';
   }
   function buscaGol(ev) {
+    if (golFija && ev.type === 'pointermove') return;
+    if (ev.target.closest && ev.target.closest('.fe-tip')) return clearTimeout(tmrG);
     const svg = ev.target.closest && ev.target.closest('.fe-mt svg');
-    if (!svg) return quitaGol();
+    if (!svg) return ev.pointerType === 'mouse' && ev.type === 'pointermove' ? quitaGolLento() : quitaGol();
     const r = svg.getBoundingClientRect(); if (!r.width) return;
     const ux = (ev.clientX - r.left) / r.width * 100, uy = (ev.clientY - r.top) / r.height * 60;
     let mejor = null, d0 = ev.pointerType === 'mouse' ? 3.2 : 5.5;   // el dedo necesita más margen que el ratón
@@ -2177,7 +2200,7 @@ JS = r"""<script>
       const d = Math.hypot(c.cx.baseVal.value - ux, c.cy.baseVal.value - uy);
       if (d < d0) { d0 = d; mejor = c; }
     });
-    if (mejor) ponGol(mejor); else quitaGol();
+    if (mejor) { ponGol(mejor); if (ev.type === 'pointerdown') golFija = true; } else if (ev.type === 'pointerdown') quitaGol(); else quitaGolLento();
   }
   document.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse' && (golOn || ev.target.closest('.fe-mt svg'))) buscaGol(ev); });
   document.addEventListener('pointerdown', buscaGol);
@@ -2215,7 +2238,8 @@ JS = r"""<script>
         const ln = linea(x.p), sil = `<svg viewBox="0 0 40 46" aria-hidden="true"><circle cx="20" cy="11" r="8"/><path d="M4 46c0-12 6-20 16-20s16 8 16 20z"/></svg>${ln ? `<small>${ln}</small>` : ''}`;
         const nom = der ? `<a href="#j/${esc(sl)}">${esc(x.n)}</a>` : esc(x.n);
         const cre = x.s ? `<a class="fe-sil" style="--k:${esc(x.k || '#1b3550')}" href="#${esc(x.s)}" aria-label="${esc(x.e)}" title="${esc(LIN[ln] || x.e)}">${sil}</a>` : `<span class="fe-sil" style="--k:${esc(x.k || '#1b3550')}">${sil}</span>`;
-        const sm = `<small>${cr(x.c, 15)}${esc(t)}</small>`;
+        const eqn = x.s ? `<a class="jp-tl" href="#${esc(x.s)}">${esc(x.e)}</a>` : esc(x.e);
+        const sm = `<small>${cr(x.c, 15)}${eqn} · ${x.fx.c[0]} ${x.fx.c[0] === 1 ? 'partido' : 'partidos'}</small>`;
         return der ? `<div><span>${nom}${sm}</span>${cre}</div>` : `<div>${cre}<span>${nom}${sm}</span></div>`; };
       box.querySelector('.fe-vs-h').innerHTML = lado(J, id, false) + lado(O, oid, true);
       const F = GK ? FILAS_GK : FILAS;

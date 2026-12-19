@@ -14,6 +14,9 @@ from . import en_juego as _ej   # «En juego hoy» (c8, 18/12/2026)
 from . import arbitro as _arb   # ficha del árbitro (c5, 18/12/2026)
 from . import fichas_extra as _fx   # bloques nuevos de las fichas (bocetos aprobados el 10/12/2026)
 from . import markets as mk
+from . import afavor as _af   # «A favor y en contra» (A y B, 19/12/2026)
+from . import mercados_ui as _mkui   # «Todos los mercados» de la ficha: buscador, etiquetas y filas (G+H, 19/12/2026)
+from . import porque as _pq   # el porqué de cada apuesta, 19/12/2026
 from . import temporada_extra as _tx
 from . import web as _web   # modo web (LAB_WEB=1): enlaces, interno aparte y almacén propio
 from . import crests as _crx
@@ -6527,7 +6530,26 @@ def _datos_leg0(m: str, o: str, h: str, a: str, mid: str) -> list[str]:
     return out
 
 
+_PQ_AVISO = [False]
+
+
 def _porque_rec(r: dict, home: str, away: str, res: dict | None = None, as_html: bool = False) -> str:
+    """El porqué de una apuesta (19/12/2026): con HTML, el nuevo de `porque.py`; si no cubre el mercado o falla, el de siempre.
+    El texto plano (se guarda y apunta las causas de los fallos) sigue siendo el viejo."""
+    if as_html:
+        try:
+            h = _pq.porque_html(r, home, away, res)
+            if h:
+                return h
+        except Exception as ex:
+            if not _PQ_AVISO[0]:
+                _PQ_AVISO[0] = True
+                import sys
+                print(f"[aviso] porque.porque_html: {type(ex).__name__}: {ex}", file=sys.stderr)
+    return _porque_rec_viejo(r, home, away, res, as_html=as_html)
+
+
+def _porque_rec_viejo(r: dict, home: str, away: str, res: dict | None = None, as_html: bool = False) -> str:
     """El porqué de una recomendación, para el «Más info» de la ficha del partido y del billete de Apuestas (pedido el
     12/12/2026: «que diga el por qué de cada apuesta, pero que le tengas que apretar a algo tipo "más info"… que no salga
     en la página principal»). Frases cortas con las cifras del modelo, sin fórmulas."""
@@ -7138,6 +7160,8 @@ def match_views(res) -> tuple[str, str]:
     """(lista con mini resumen por partido, fichas completas de cada partido)."""
     from .features import LAST
     target, c, safe = res["target"], res["catalog"], res["safe"]
+    if MATCHES_REF.get("m") is not None:
+        _af.preparar(MATCHES_REF["m"])   # medias y puestos de «A favor y en contra», una vez
     an = LAST.get("an")
     rows, details, last_day = [], [], None
     from .recap import kickoff_utc
@@ -7285,8 +7309,8 @@ def match_views(res) -> tuple[str, str]:
   </div>
   <div class="ftab" data-ft="mercados" hidden>
     {f'<div class="panel"><h3>Estadísticas previstas</h3>{ranges_html(ps_)}</div>' if ranges_html(ps_) else ''}
-    <div class="panel"><h3>Lo más probable en cada mercado</h3>{condensed_html(ps_)}
-    <details class='pl-dd'><summary>Ver todos los mercados ({len(cm[cm.market != '_PARAM'])})</summary>{all_markets_html(cm)}</details></div>
+    {_af.cruce_html(r.home, r.away, _E)}
+    {_mkui.bloque_html(cm, _nm_mk)}
   </div>"""}
   <a class="back" href="#inicio">← Todos los partidos</a>
 </section>""", r.home, r.away))
@@ -7925,6 +7949,9 @@ def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = N
     if L:
         out.append(cap(n, "Cómo juega cada uno", "Qué hace cada equipo en cada momento del partido, comparado con el resto de la liga.",
                        LX["momentos_body"])); n += 1
+    _ea = _af.espejo_html(home, away)   # A «Espejo» (19/12/2026): lo que hace y lo que concede cada uno
+    if _ea:
+        out.append(cap(n, "A favor y en contra", "", _ea)); n += 1
     # 2 · los onces
     baj = _md(S["bajas"]) if S["bajas"] else ""
     if not baj and bajas:
@@ -9162,14 +9189,13 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     if LC.get("ataque"):
         c_e.append((f"{LC['ataque'][1]}<small>goles</small>", f"{LC['ataque'][0]}, mejor ataque"))
     st_equipos = vstage(temp_n, "Los <b>equipos</b>", c_e)
-    from .banderas import font_link
-    _flag_font = font_link()
+    from . import banderas as _bd_mod
+    _bd_css = _bd_mod.css()      # banderas SVG de los países que salen en este panel (19/12/2026)
     page = f"""<meta charset="utf-8"><title>{'Segunda' if config.SEGUNDA else 'Primera'} · Al Segundo Palo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700&display=swap">
-{_flag_font}
-<style>{CSS}{_arb.CSS}{_ej.CSS}{_pn.CSS}{_evo_css()}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_mt_css}{_fx.CSS}{_fx.COL_CSS}{_fx.DEST_CSS}
+<style>{_bd_css}{CSS}{_arb.CSS}{_ej.CSS}{_pn.CSS}{_evo_css()}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_mt_css}{_fx.CSS}{_fx.COL_CSS}{_fx.DEST_CSS}{_mkui.CSS}{_pq.CSS_PORQUE}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }}</style>
 {appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + '<!--INT--><a href="#v-interno" data-view="interno" class="tab-int">Interno</a><!--/INT-->', buscar=True)}
@@ -9241,7 +9267,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
               "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
-""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {_web.lab_url_js(config.LIGA)};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _mt_js + _fx.COL_JS + _fx.DEST_JS + _fx.EQ_JS + BUSCA_JS + _evo_js() + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
+""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {_web.lab_url_js(config.LIGA)};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _mt_js + _fx.COL_JS + _fx.DEST_JS + _fx.EQ_JS + _mkui.JS + BUSCA_JS + _evo_js() + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     try:   # los onces dibujados de las fichas cortas, aparte (se cargan al abrir una)
@@ -9253,7 +9279,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         print(f"[aviso] onces de las fichas cortas: {ex}")
     try:   # los tiros del mapa C, aparte (se descargan cuando el mapa entra en pantalla)
         from . import mapa_tiros as _mt
-        _mt.escribir(str(matches[matches.played].season.max()))
+        _mt.escribir(str(matches[matches.played].season.max()), locals().get("ids_"))
     except Exception as ex:
         print(f"[aviso] tiros del mapa: {ex}")
     path = config.REPORTS_DIR / "panel.html"
