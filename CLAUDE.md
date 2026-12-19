@@ -334,4 +334,25 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
     frase, tres razones con cifra, gráfico pequeño y la media de la liga, «Lo que puede torcerla» (lo que va en contra,
     contado) y «Sale X de cada diez veces» con la cuota justa (`futbol/porque.py`). Si lo que va en contra pesa más que lo
     que va a favor, la recomendada pasa a otro mercado de su franja de cuota, **si el experimento con el histórico lo
-    sostiene** (skill experimento-motor).
+    sostiene** (skill experimento-motor). Probado el mismo día: no se sostiene (las «flojas» no fallan más), se queda como está.
+  - Ficha de jugador: **banderas dibujadas** (SVG, no emoji, que en Windows sale como letras) en jugador y entrenador;
+    más nombres pulsables; en el **mapa de tiros**, «Ver el partido →» en la tarjeta de cada tiro y el % y los goles debajo
+    de cada filtro (Con qué / Jugada / Minuto); los **minutos frente a los de su equipo** («de 1.530 posibles», «el 62 %
+    de los de su equipo», y la barra de cada temporada contra el total del equipo); en **«Comparar con otro jugador»** los
+    nombres a los lados y cada barra arranca en su borde exterior, junto a su número, y crece hacia el centro.
+  - **Datos que tenemos y no enseñamos**: lo que es poner una cifra donde ya encaja se hace sin preguntar (faltas y tiros
+    a puerta en la ficha de jugador; pases, entradas, fueras de juego y paradas en «El partido en cifras»). De los bocetos
+    de lo nuevo: **sí** a «Cómo le llegan los goles» (ficha de jugador, Primera: tipo de pase, su socio, con qué remata),
+    «Lesiones y bajas» (ficha de jugador, de `bajas_hist.jsonl`; el historial de años anteriores, con la web propia) y
+    «Por dónde ataca» (ficha de equipo, Primera: carriles de los tiros frente a la liga); los dos primeros, que «se entiendan
+    un poco más». **No** a «Goles por tramo de minuto» (no se vuelve a proponer).
+  - **«Quién los tira»** (boceto B, elegido): en **Todos los mercados** de la ficha, debajo de «El cruce», un solo bloque con
+    pestañas «Penaltis · Córners · Faltas», local y visitante lado a lado: el habitual en grande y pulsable, sus cifras en una
+    frase, quién va detrás y la etiqueta «Baja» con quien lo hereda. Sustituye a «Quién tira los penaltis» del Resumen («no
+    se entiende»). Córners: quién pone los que acaban en remate (la narración no dice quién saca); faltas: quién tira o sirve
+    las de balón parado. Esta temporada y la pasada, solo jugadores de la plantilla actual. En Segunda, solo penaltis. La
+    idea: en Mercados, toda la información para apostar.
+  - «Con más cuota» no debería llevar dentro la recomendada («si falla la primera, la segunda ya no tiene opciones»): se
+    prueba con el histórico antes de cambiarlo.
+  - Quiniela: el marcador «en juego» es una foto fija; lleva la hora a la que se tomó. La lectura de boletos sigue a mano
+    hasta la web propia (no quiere tarea programada).

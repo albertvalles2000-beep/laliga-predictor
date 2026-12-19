@@ -15,19 +15,6 @@
  },
  "rows": [
   {
-   "home": "Sabadell",
-   "away": "Las Palmas",
-   "mid": "2026-27_Sabadell_LasPalmas",
-   "sid": "p-2026-27-sabadell-laspalmas",
-   "ko": "2026-12-19 14:00:00+01:00",
-   "score": null,
-   "p": [
-    0.5361575465487753,
-    0.24579661065524763,
-    0.21804584279597694
-   ]
-  },
-  {
    "home": "Ceuta",
    "away": "Eibar",
    "mid": "2026-27_Ceuta_Eibar",
@@ -35,9 +22,9 @@
    "ko": "2026-12-19 16:15:00+01:00",
    "score": null,
    "p": [
-    0.25423867847920906,
-    0.23698894579131055,
-    0.5087723757294802
+    0.26271125329851247,
+    0.2367357338438173,
+    0.5005530128576703
    ]
   },
   {
@@ -155,6 +142,55 @@
     0.37088403224885946,
     0.25774766856072356,
     0.3713682991904168
+   ]
+  },
+  {
+   "home": "Sabadell",
+   "away": "Las Palmas",
+   "mid": "2026-27_Sabadell_LasPalmas",
+   "sid": "p-2026-27-sabadell-laspalmas-final",
+   "ko": "2026-12-19 14:00:00+01:00",
+   "score": [
+    2,
+    1
+   ],
+   "p": [
+    0.5361575465487753,
+    0.24579661065524763,
+    0.21804584279597694
+   ],
+   "st": {
+    "tiros": [
+     14,
+     9
+    ],
+    "puerta": [
+     5,
+     4
+    ],
+    "corners": [
+     5,
+     3
+    ],
+    "pos": 51
+   },
+   "gol": [
+    [
+     [
+      "Urri",
+      1
+     ],
+     [
+      "Nikolai Óbolo",
+      1
+     ]
+    ],
+    [
+     [
+      "Manu Fuster",
+      1
+     ]
+    ]
    ]
   }
  ],
@@ -848,211 +884,16 @@
    3,
    6,
    2
+  ],
+  "19": [
+   1,
+   3,
+   1,
+   0,
+   0
   ]
  },
  "gmin": {
-  "Real Sociedad B|Leganés": [
-   [
-    "home",
-    20.0,
-    "g",
-    "20'",
-    "Gol · 20'"
-   ],
-   [
-    "home",
-    41.0,
-    "g",
-    "41'",
-    "Gol · 41'"
-   ],
-   [
-    "away",
-    94.0,
-    "r",
-    "89'",
-    "Roja · 89'"
-   ]
-  ],
-  "Sabadell|Eibar": [
-   [
-    "home",
-    98.6,
-    "r",
-    "90'+4'",
-    "Roja · 90'+4'"
-   ]
-  ],
-  "Andorra|Real Oviedo": [
-   [
-    "home",
-    23.0,
-    "g",
-    "23'",
-    "Gol · 23'"
-   ]
-  ],
-  "Tenerife|Eldense": [
-   [
-    "home",
-    5.0,
-    "g",
-    "5'",
-    "Gol · 5'"
-   ],
-   [
-    "away",
-    17.0,
-    "g",
-    "17'",
-    "Gol · 17'"
-   ],
-   [
-    "home",
-    94.0,
-    "r",
-    "89'",
-    "Roja · 89'"
-   ]
-  ],
-  "Celta B|Mallorca": [
-   [
-    "away",
-    70.0,
-    "g",
-    "65'",
-    "Gol · 65'"
-   ]
-  ],
-  "Castellón|Almería": [
-   [
-    "home",
-    72.0,
-    "g",
-    "67'",
-    "Gol · 67'"
-   ],
-   [
-    "home",
-    80.0,
-    "g",
-    "75'",
-    "Gol · 75'"
-   ]
-  ],
-  "Sporting Gijón|Granada": [
-   [
-    "home",
-    99.5,
-    "r",
-    "90'+5'",
-    "Roja · 90'+5'"
-   ]
-  ],
-  "Girona|Valladolid": [
-   [
-    "home",
-    55.0,
-    "g",
-    "50'",
-    "Gol · 50'"
-   ],
-   [
-    "home",
-    93.0,
-    "g",
-    "88'",
-    "Gol · 88'"
-   ]
-  ],
-  "Burgos|Cádiz": [
-   [
-    "away",
-    5.0,
-    "g",
-    "5'",
-    "Gol · 5'"
-   ],
-   [
-    "home",
-    27.0,
-    "g",
-    "27'",
-    "Gol · 27'"
-   ],
-   [
-    "away",
-    29.0,
-    "g",
-    "29'",
-    "Gol · 29'"
-   ],
-   [
-    "home",
-    64.0,
-    "g",
-    "59'",
-    "Gol · 59'"
-   ],
-   [
-    "home",
-    66.0,
-    "g",
-    "61'",
-    "Gol · 61'"
-   ],
-   [
-    "away",
-    83.0,
-    "g",
-    "78'",
-    "Gol · 78'"
-   ],
-   [
-    "home",
-    99.5,
-    "g",
-    "90'+5'",
-    "Gol · 90'+5'"
-   ]
-  ],
-  "Córdoba|Las Palmas": [
-   [
-    "home",
-    59.0,
-    "g",
-    "54'",
-    "Gol · 54'"
-   ],
-   [
-    "home",
-    69.0,
-    "g",
-    "64'",
-    "Gol · 64'"
-   ],
-   [
-    "away",
-    71.0,
-    "g",
-    "66'",
-    "Gol · 66'"
-   ],
-   [
-    "home",
-    74.0,
-    "g",
-    "69'",
-    "Gol · 69'"
-   ],
-   [
-    "home",
-    99.5,
-    "g",
-    "90'+8'",
-    "Gol · 90'+8'"
-   ]
-  ],
   "Almería|Albacete": [
    [
     "away",
@@ -1338,60 +1179,32 @@
     "47'",
     "Gol · 47'"
    ]
+  ],
+  "Sabadell|Las Palmas": [
+   [
+    "away",
+    60.0,
+    "g",
+    "55'",
+    "Gol · 55'"
+   ],
+   [
+    "home",
+    85.0,
+    "g",
+    "80'",
+    "Gol · 80'"
+   ],
+   [
+    "home",
+    90.0,
+    "g",
+    "85'",
+    "Gol · 85'"
+   ]
   ]
  },
  "jugados": {
-  "2026-27_Burgos_Cádiz": {
-   "st": {
-    "tiros": [
-     19,
-     13
-    ],
-    "puerta": [
-     7,
-     5
-    ],
-    "corners": [
-     6,
-     3
-    ],
-    "pos": 47
-   },
-   "gol": [
-    [
-     [
-      "Pablo Galdames",
-      1
-     ],
-     [
-      "Alberto Dadie",
-      1
-     ],
-     [
-      "Álex Forés",
-      1
-     ],
-     [
-      "Jon Karrikaburu",
-      1
-     ]
-    ],
-    [
-     [
-      "Borja Vázquez",
-      1
-     ],
-     [
-      "García Pascual",
-      1
-     ],
-     [
-      "Urko Izeta",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Córdoba_LasPalmas": {
    "st": {
     "tiros": [
@@ -1426,6 +1239,36 @@
     [
      [
       "Ale García",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Granada_Tenerife": {
+   "st": {
+    "tiros": [
+     20,
+     13
+    ],
+    "puerta": [
+     5,
+     6
+    ],
+    "corners": [
+     5,
+     6
+    ],
+    "pos": 69
+   },
+   "gol": [
+    [],
+    [
+     [
+      "Anes Krdzalic",
+      1
+     ],
+     [
+      "Fabricio",
       1
      ]
     ]
@@ -1485,36 +1328,6 @@
      ]
     ],
     []
-   ]
-  },
-  "2026-27_Granada_Tenerife": {
-   "st": {
-    "tiros": [
-     20,
-     13
-    ],
-    "puerta": [
-     5,
-     6
-    ],
-    "corners": [
-     5,
-     6
-    ],
-    "pos": 69
-   },
-   "gol": [
-    [],
-    [
-     [
-      "Anes Krdzalic",
-      1
-     ],
-     [
-      "Fabricio",
-      1
-     ]
-    ]
    ]
   },
   "2026-27_Almería_Albacete": {
@@ -1712,29 +1525,45 @@
     ]
    ]
   },
-  "2026-27_Mallorca_Burgos": {
+  "2026-27_Eibar_SportingGijón": {
    "st": {
     "tiros": [
-     14,
-     16
+     18,
+     14
     ],
     "puerta": [
-     4,
-     4
+     9,
+     2
     ],
     "corners": [
-     5,
+     6,
      5
     ],
-    "pos": 57
+    "pos": 62
    },
    "gol": [
-    [
-     [
-      "John Donald",
-      1
-     ]
+    [],
+    []
+   ]
+  },
+  "2026-27_Granada_Girona": {
+   "st": {
+    "tiros": [
+     16,
+     7
     ],
+    "puerta": [
+     2,
+     3
+    ],
+    "corners": [
+     6,
+     3
+    ],
+    "pos": 45
+   },
+   "gol": [
+    [],
     []
    ]
   },
@@ -1781,6 +1610,32 @@
     ]
    ]
   },
+  "2026-27_Mallorca_Burgos": {
+   "st": {
+    "tiros": [
+     14,
+     16
+    ],
+    "puerta": [
+     4,
+     4
+    ],
+    "corners": [
+     5,
+     5
+    ],
+    "pos": 57
+   },
+   "gol": [
+    [
+     [
+      "John Donald",
+      1
+     ]
+    ],
+    []
+   ]
+  },
   "2026-27_Valladolid_Tenerife": {
    "st": {
     "tiros": [
@@ -1810,48 +1665,6 @@
       1
      ]
     ]
-   ]
-  },
-  "2026-27_Eibar_SportingGijón": {
-   "st": {
-    "tiros": [
-     18,
-     14
-    ],
-    "puerta": [
-     9,
-     2
-    ],
-    "corners": [
-     6,
-     5
-    ],
-    "pos": 62
-   },
-   "gol": [
-    [],
-    []
-   ]
-  },
-  "2026-27_Granada_Girona": {
-   "st": {
-    "tiros": [
-     16,
-     7
-    ],
-    "puerta": [
-     2,
-     3
-    ],
-    "corners": [
-     6,
-     3
-    ],
-    "pos": 45
-   },
-   "gol": [
-    [],
-    []
    ]
   },
   "2026-27_Eldense_Andorra": {
@@ -1888,6 +1701,41 @@
      ]
     ]
    ]
+  },
+  "2026-27_Sabadell_LasPalmas": {
+   "st": {
+    "tiros": [
+     14,
+     9
+    ],
+    "puerta": [
+     5,
+     4
+    ],
+    "corners": [
+     5,
+     3
+    ],
+    "pos": 51
+   },
+   "gol": [
+    [
+     [
+      "Urri",
+      1
+     ],
+     [
+      "Nikolai Óbolo",
+      1
+     ]
+    ],
+    [
+     [
+      "Manu Fuster",
+      1
+     ]
+    ]
+   ]
   }
  },
  "table": [
@@ -1898,7 +1746,7 @@
    "dg": 28,
    "gf": 34,
    "form": "GEGGG",
-   "mv": 1
+   "mv": 0
   },
   {
    "team": "Almería",
@@ -1907,7 +1755,7 @@
    "dg": 15,
    "gf": 33,
    "form": "GGGPE",
-   "mv": -1
+   "mv": 0
   },
   {
    "team": "Granada",
@@ -1934,7 +1782,7 @@
    "dg": 9,
    "gf": 20,
    "form": "EEGPG",
-   "mv": 3
+   "mv": 0
   },
   {
    "team": "Burgos",
@@ -1943,7 +1791,7 @@
    "dg": 1,
    "gf": 25,
    "form": "PGPGP",
-   "mv": -1
+   "mv": 0
   },
   {
    "team": "Eibar",
@@ -1961,15 +1809,15 @@
    "dg": 5,
    "gf": 36,
    "form": "EGGGP",
-   "mv": -2
+   "mv": 0
   },
   {
    "team": "Las Palmas",
-   "pj": 18,
+   "pj": 19,
    "pts": 27,
-   "dg": -1,
-   "gf": 27,
-   "form": "PGGPE",
+   "dg": -2,
+   "gf": 28,
+   "form": "GGPEP",
    "mv": 0
   },
   {
@@ -1979,7 +1827,16 @@
    "dg": 2,
    "gf": 28,
    "form": "PEGPG",
-   "mv": 1
+   "mv": 0
+  },
+  {
+   "team": "Sabadell",
+   "pj": 19,
+   "pts": 25,
+   "dg": 0,
+   "gf": 17,
+   "form": "EEEEG",
+   "mv": 3
   },
   {
    "team": "Real Oviedo",
@@ -1988,7 +1845,7 @@
    "dg": -1,
    "gf": 24,
    "form": "PPEPG",
-   "mv": 1
+   "mv": -1
   },
   {
    "team": "Sporting Gijón",
@@ -1997,7 +1854,7 @@
    "dg": -4,
    "gf": 16,
    "form": "EPPEE",
-   "mv": -2
+   "mv": -1
   },
   {
    "team": "Tenerife",
@@ -2006,15 +1863,6 @@
    "dg": -3,
    "gf": 21,
    "form": "EPEGP",
-   "mv": 2
-  },
-  {
-   "team": "Sabadell",
-   "pj": 18,
-   "pts": 22,
-   "dg": -1,
-   "gf": 15,
-   "form": "PEEEE",
    "mv": -1
   },
   {
@@ -2024,7 +1872,7 @@
    "dg": -6,
    "gf": 20,
    "form": "GPGEP",
-   "mv": -1
+   "mv": 0
   },
   {
    "team": "Andorra",
@@ -2033,7 +1881,7 @@
    "dg": -8,
    "gf": 24,
    "form": "PPGGG",
-   "mv": 5
+   "mv": 0
   },
   {
    "team": "Leganés",
@@ -2042,7 +1890,7 @@
    "dg": -10,
    "gf": 20,
    "form": "GGEPE",
-   "mv": -1
+   "mv": 0
   },
   {
    "team": "Albacete",
@@ -2051,7 +1899,7 @@
    "dg": -7,
    "gf": 21,
    "form": "GPGEE",
-   "mv": -1
+   "mv": 0
   },
   {
    "team": "Celta B",
@@ -2069,7 +1917,7 @@
    "dg": -11,
    "gf": 21,
    "form": "EPPGP",
-   "mv": -2
+   "mv": 0
   },
   {
    "team": "Cádiz",
@@ -2078,7 +1926,7 @@
    "dg": -2,
    "gf": 26,
    "form": "EGPPE",
-   "mv": -1
+   "mv": 0
   },
   {
    "team": "Ceuta",
@@ -2162,7 +2010,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-19T13:57:42.376969+01:00",
+ "updated": "2026-12-19T16:14:26.721438+01:00",
  "datos": [
   {
    "t": "Castellón",
@@ -2170,14 +2018,9 @@
    "txt": "en 18 partidos: el mejor arranque de Segunda de las últimas seis temporadas; el anterior, el del Almería de 2021-22, sumó 41."
   },
   {
-   "t": "Tenerife",
-   "k": "16.565 km",
-   "txt": "en 9 salidas: nadie ha viajado tanto esta temporada."
-  },
-  {
-   "t": "Almería",
-   "k": "+8,5",
-   "txt": "goles por encima de lo que daban sus ocasiones: 33 marcados con 24,5 esperados."
+   "t": "Las Palmas",
+   "k": "17.917 km",
+   "txt": "en 10 salidas: nadie ha viajado tanto esta temporada."
   },
   {
    "t": "Albacete",
@@ -2253,9 +2096,9 @@
  "cifras": {
   "liga": "Segunda",
   "temporada": "2026-27",
-  "partidos": 198,
-  "goles": 531,
-  "local": 91,
+  "partidos": 199,
+  "goles": 534,
+  "local": 92,
   "empates": 50,
   "fuera": 57,
   "cero": 114,

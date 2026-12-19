@@ -71,7 +71,7 @@ sirve: lo que para antes de publicar y lo que llega a publicarse, frente a las p
 
 ### Primera
 
-Revisiones pasadas: 73 (partidos: 28). 3254 afirmaciones comprobadas (45 por revisión), 49 falsas y 22 sin fuente paradas antes de publicar.
+Revisiones pasadas: 75 (partidos: 28). 3324 afirmaciones comprobadas (44 por revisión), 50 falsas y 22 sin fuente paradas antes de publicar.
 Crónicas: 25 revisiones, 984 afirmaciones comprobadas y 7 paradas antes de publicar.
 
 Errores de hecho que llegaron a publicarse (bajas dadas a quien estaba en la lista oficial, más los apuntados a mano):
@@ -90,8 +90,8 @@ Detalle:
 - 2026-11-29 Celta de Vigo - Villarreal [anterior]: Ayoze Pérez (Villarreal) está CONVOCADO (banquillo): es suplente, no baja: «El Villarreal, con muchas bajas (Moleiro, Ayoze, Pau Navarro, Sergi Cardona), forma en 4-4-2 con Buchanan y Macià por la der
 
 Lo último que paró el revisor:
-- 2026-27_Valencia_Espanyol · sin_fuente (baja): Van Oevelen es duda
 - 2026-27_Valencia_Espanyol · sin_fuente (baja): Urko González es duda
+- 2026-27_Valencia_Espanyol · falso (estadistica): Sus jugadas a balón parado valen más que las de casi nadie
 - 2026-27_Villarreal_RayoVallecano · falso (once): Óscar Valentín y Pedro Díaz entran en el once
 - 2026-27_Villarreal_RealSociedad · falso (baja): Rupérez y Folgado son duda
 - 2026-27_Villarreal_RealSociedad · falso (baja): Renato Veiga es duda tras una hiperextensión de rodilla sin lesión grave
@@ -170,6 +170,8 @@ Lo último que paró el revisor:
 - lectura|tiros-rival-tres-centrales · desde 2026-12-14 (0 semanas) · Tiros × f ante un rival que suele jugar con tres o cinco atrás: f 1,025-1,07 (se remata más, no menos); error cuadrático Primera +0,05/−0,32 %, Segunda −0,42/−0,14 % (prueba 2024-26 / 2022-24). Umbral −0,5 % en las cuatro celdas · `lectura|tiros-rival-tres-centrales`
 - lectura|ascendidos-otra-liga · desde 2026-12-18 (0 semanas) · Primera −3,3/−0,2 % tiros, −5,5/+0,2 % córners; Segunda córners +0,9 % · `lectura|ascendidos-otra-liga`
 - lectura|segunda-pitchapi-canales · desde 2026-12-18 (0 semanas) · cabeza −2,5/−1,1 %, balón parado −1,2/−2,1 %, contragolpe −0,4/+0,5 % · `lectura|segunda-pitchapi-canales`
+- recomendada_floja_balance · desde 2026-12-19 (0 semanas) · Acierto base->variante: Primera 61,7->61,7 % (2022-24), 60,9->59,6 % (2024-26); Segunda 60,9->58,9 % y 61,5->61,5 %. Rentabilidad: Primera -1,9->-0,6 y -3,5->-3,9; Segunda -3,3->-5,5 y -2,1->-0,5. Cambia ~28-32 % de las recomendadas; las de balance<0 no fallan mas (62 % vs 61 %). · `recomendada_floja_balance`
+- mas_cuota_independiente · desde 2026-12-19 (0 semanas) · Backtest 2022-26, base con el código del 19/12. V1 (sin selecciones que dependan de la recomendada): acierto de «con más cuota» 46,3→43,4 / 44,7→43,6 % en Primera y 44,2→40,9 / 45,8→41,5 % en Segunda; rentabilidad −6,6→−11,6 / −10,0→−11,0 / −10,2→−16,3 / −7,8→−15,1 %; fallan las dos 29,9→28,2 / 27,8→26,2 / 33,4→31,6 / 30,6→29,7 %. V2 (además P(comb | no R) ≥ 0,6·P): pasa solo en Primera 2024-26. Umbral fijado antes (acierto no más de 1 punto peor y rentabilidad no más de 1 punto peor en las cuatro celdas) no se cumple · `mas_cuota_independiente`
 
 ## Ya no aparecen
 - Segunda · partidos del Córdoba: la lectura se cumple un 85 % (prometía 66 %, 60 puntos) · desde 2026-12-01 (2 semanas) · `equipo|Segunda|Córdoba`

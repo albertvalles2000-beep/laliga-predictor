@@ -265,6 +265,20 @@
    "estado": "adoptado",
    "nota": "error a posteriori −3 a −20 % en 18 celdas; Primera tiros, córners y posesión; Segunda córners y posesión (f_gan de tiros 0,98/1,03)",
    "probado": "2026-12-18"
+  },
+  "recomendada_floja_balance": {
+   "primera_vez": "2026-12-19",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Acierto base->variante: Primera 61,7->61,7 % (2022-24), 60,9->59,6 % (2024-26); Segunda 60,9->58,9 % y 61,5->61,5 %. Rentabilidad: Primera -1,9->-0,6 y -3,5->-3,9; Segunda -3,3->-5,5 y -2,1->-0,5. Cambia ~28-32 % de las recomendadas; las de balance<0 no fallan mas (62 % vs 61 %).",
+   "probado": "2026-12-19"
+  },
+  "mas_cuota_independiente": {
+   "primera_vez": "2026-12-19",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Backtest 2022-26, base con el código del 19/12. V1 (sin selecciones que dependan de la recomendada): acierto de «con más cuota» 46,3→43,4 / 44,7→43,6 % en Primera y 44,2→40,9 / 45,8→41,5 % en Segunda; rentabilidad −6,6→−11,6 / −10,0→−11,0 / −10,2→−16,3 / −7,8→−15,1 %; fallan las dos 29,9→28,2 / 27,8→26,2 / 33,4→31,6 / 30,6→29,7 %. V2 (además P(comb | no R) ≥ 0,6·P): pasa solo en Primera 2024-26. Umbral fijado antes (acierto no más de 1 punto peor y rentabilidad no más de 1 punto peor en las cuatro celdas) no se cumple",
+   "probado": "2026-12-19"
   }
  },
  "semanas": [

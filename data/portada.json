@@ -15,19 +15,6 @@
  },
  "rows": [
   {
-   "home": "Sevilla",
-   "away": "Racing",
-   "mid": "2026-27_Sevilla_Racing",
-   "sid": "p-2026-27-sevilla-racing",
-   "ko": "2026-12-19 14:00:00+01:00",
-   "score": null,
-   "p": [
-    0.6182703488303712,
-    0.20635843911909277,
-    0.1753712120505359
-   ]
-  },
-  {
    "home": "Valencia",
    "away": "Espanyol",
    "mid": "2026-27_Valencia_Espanyol",
@@ -142,6 +129,58 @@
     0.5044861498027539,
     0.25244582358115747,
     0.24306802661608867
+   ]
+  },
+  {
+   "home": "Sevilla",
+   "away": "Racing",
+   "mid": "2026-27_Sevilla_Racing",
+   "sid": "p-2026-27-sevilla-racing-final",
+   "ko": "2026-12-19 14:00:00+01:00",
+   "score": [
+    4,
+    0
+   ],
+   "p": [
+    0.6182703488303712,
+    0.20635843911909277,
+    0.1753712120505359
+   ],
+   "st": {
+    "tiros": [
+     23,
+     11
+    ],
+    "puerta": [
+     10,
+     3
+    ],
+    "corners": [
+     6,
+     2
+    ],
+    "pos": 40
+   },
+   "gol": [
+    [
+     [
+      "Robbie Ure",
+      1
+     ],
+     [
+      "Rubén Vargas",
+      1
+     ],
+     [
+      "Giorgi Kochorashvili",
+      1
+     ],
+     [
+      "Marc Scuri Martí",
+      1
+     ]
+    ],
+    []
    ]
   }
  ],
@@ -760,6 +799,13 @@
    6,
    1
   ],
+  "17": [
+   1,
+   4,
+   1,
+   0,
+   0
+  ],
   "23": [
    2,
    7,
@@ -822,154 +868,13 @@
     "Gol · 88'"
    ]
   ],
-  "Levante|Alavés": [
+  "Sevilla|Racing": [
    [
     "home",
-    5.0,
+    14.0,
     "g",
-    "5'",
-    "Gol · 5'"
-   ],
-   [
-    "home",
-    18.0,
-    "g",
-    "18'",
-    "Gol · 18'"
-   ],
-   [
-    "home",
-    56.0,
-    "g",
-    "51'",
-    "Gol · 51'"
-   ],
-   [
-    "away",
-    61.0,
-    "g",
-    "56'",
-    "Gol · 56'"
-   ],
-   [
-    "away",
-    69.0,
-    "g",
-    "64'",
-    "Gol · 64'"
-   ],
-   [
-    "away",
-    97.7,
-    "r",
-    "90'+3'",
-    "Roja · 90'+3'"
-   ],
-   [
-    "away",
-    99.5,
-    "g",
-    "90'+12'",
-    "Gol · 90'+12'"
-   ]
-  ],
-  "Villarreal|Rayo Vallecano": [
-   [
-    "home",
-    18.0,
-    "g",
-    "18'",
-    "Gol · 18'"
-   ],
-   [
-    "away",
-    86.0,
-    "r",
-    "81'",
-    "Roja · 81'"
-   ],
-   [
-    "home",
-    95.9,
-    "g",
-    "90'+1'",
-    "Gol · 90'+1'"
-   ]
-  ],
-  "Málaga|Barcelona": [
-   [
-    "away",
-    15.0,
-    "g",
-    "15'",
-    "Gol · 15'"
-   ],
-   [
-    "away",
-    33.0,
-    "g",
-    "33'",
-    "Gol · 33'"
-   ],
-   [
-    "away",
-    48.6,
-    "g",
-    "45'+4'",
-    "Gol · 45'+4'"
-   ],
-   [
-    "away",
-    81.0,
-    "g",
-    "76'",
-    "Gol · 76'"
-   ],
-   [
-    "away",
-    85.0,
-    "g",
-    "80'",
-    "Gol · 80'"
-   ],
-   [
-    "away",
-    90.0,
-    "g",
-    "85'",
-    "Gol · 85'"
-   ]
-  ],
-  "Real Betis|Racing": [
-   [
-    "away",
-    30.0,
-    "g",
-    "30'",
-    "Gol · 30'"
-   ],
-   [
-    "home",
-    71.0,
-    "g",
-    "66'",
-    "Gol · 66'"
-   ]
-  ],
-  "Atlético de Madrid|Valencia": [
-   [
-    "home",
-    18.0,
-    "g",
-    "18'",
-    "Gol en propia puerta · 18'"
-   ],
-   [
-    "away",
-    29.0,
-    "g",
-    "29'",
-    "Gol · 29'"
+    "14'",
+    "Gol · 14'"
    ],
    [
     "home",
@@ -979,151 +884,22 @@
     "Gol · 34'"
    ],
    [
-    "away",
-    44.0,
-    "g",
-    "44'",
-    "Gol · 44'"
-   ],
-   [
-    "away",
-    92.0,
-    "r",
-    "87'",
-    "Roja · 87'"
-   ]
-  ],
-  "Deportivo|Athletic Club": [
-   [
     "home",
-    19.0,
+    88.0,
     "g",
-    "19'",
-    "Gol · 19'"
-   ],
-   [
-    "away",
-    90.0,
-    "g",
-    "85'",
-    "Gol en propia puerta · 85'"
-   ]
-  ],
-  "Real Sociedad|Getafe": [
-   [
-    "home",
-    36.0,
-    "g",
-    "36'",
-    "Gol · 36'"
+    "83'",
+    "Gol · 83'"
    ],
    [
     "home",
-    68.0,
+    95.0,
     "g",
-    "63'",
-    "Gol · 63'"
-   ],
-   [
-    "away",
-    93.0,
-    "r",
-    "88'",
-    "Roja · 88'"
-   ]
-  ],
-  "Real Madrid|Osasuna": [
-   [
-    "home",
-    23.0,
-    "g",
-    "23'",
-    "Gol · 23'"
-   ],
-   [
-    "home",
-    56.0,
-    "g",
-    "51'",
-    "Gol · 51'"
-   ],
-   [
-    "home",
-    74.0,
-    "g",
-    "69'",
-    "Gol · 69'"
-   ],
-   [
-    "home",
-    82.0,
-    "g",
-    "77'",
-    "Gol · 77'"
-   ],
-   [
-    "home",
-    92.0,
-    "g",
-    "87'",
-    "Gol · 87'"
-   ]
-  ],
-  "Espanyol|Celta de Vigo": [
-   [
-    "home",
-    16.0,
-    "g",
-    "16'",
-    "Gol · 16'"
-   ],
-   [
-    "away",
-    89.0,
-    "g",
-    "84'",
-    "Gol · 84'"
-   ],
-   [
-    "away",
-    98.6,
-    "r",
-    "90'+4'",
-    "Roja · 90'+4'"
+    "90'",
+    "Gol · 90'"
    ]
   ]
  },
  "jugados": {
-  "2026-27_Osasuna_Elche": {
-   "st": {
-    "tiros": [
-     11,
-     15
-    ],
-    "puerta": [
-     4,
-     4
-    ],
-    "corners": [
-     1,
-     11
-    ],
-    "pos": 29
-   },
-   "gol": [
-    [
-     [
-      "Aimar Oroz",
-      1
-     ],
-     [
-      "Ante Budimir",
-      1
-     ]
-    ],
-    []
-   ]
-  },
   "2026-27_AthleticClub_RealMadrid": {
    "st": {
     "tiros": [
@@ -1358,6 +1134,67 @@
     []
    ]
   },
+  "2026-27_Levante_Alavés": {
+   "st": {
+    "tiros": [
+     15,
+     9
+    ],
+    "puerta": [
+     5,
+     4
+    ],
+    "corners": [
+     2,
+     2
+    ],
+    "pos": 43
+   },
+   "gol": [
+    [
+     [
+      "Petar Ratkov",
+      3
+     ]
+    ],
+    [
+     [
+      "Toni Martínez",
+      3
+     ]
+    ]
+   ]
+  },
+  "2026-27_Villarreal_RayoVallecano": {
+   "st": {
+    "tiros": [
+     23,
+     13
+    ],
+    "puerta": [
+     7,
+     2
+    ],
+    "corners": [
+     9,
+     5
+    ],
+    "pos": 66
+   },
+   "gol": [
+    [
+     [
+      "Nicolas Pépé",
+      1
+     ],
+     [
+      "Pape Gueye",
+      1
+     ]
+    ],
+    []
+   ]
+  },
   "2026-27_Málaga_Barcelona": {
    "st": {
     "tiros": [
@@ -1427,65 +1264,74 @@
     ]
    ]
   },
-  "2026-27_Levante_Alavés": {
+  "2026-27_AtléticodeMadrid_Valencia": {
    "st": {
     "tiros": [
-     15,
-     9
-    ],
-    "puerta": [
-     5,
+     12,
      4
     ],
-    "corners": [
+    "puerta": [
      2,
+     3
+    ],
+    "corners": [
+     3,
      2
     ],
-    "pos": 43
+    "pos": 63
    },
    "gol": [
     [
      [
-      "Petar Ratkov",
-      3
+      "Alejandro Grimaldo",
+      1
+     ],
+     [
+      "En propia",
+      1
      ]
     ],
     [
      [
-      "Toni Martínez",
-      3
+      "Umar Sadiq",
+      1
+     ],
+     [
+      "Arnaut Danjuma",
+      1
      ]
     ]
    ]
   },
-  "2026-27_Villarreal_RayoVallecano": {
+  "2026-27_Deportivo_AthleticClub": {
    "st": {
     "tiros": [
-     23,
-     13
+     4,
+     25
     ],
     "puerta": [
-     7,
-     2
+     1,
+     4
     ],
     "corners": [
-     9,
-     5
+     2,
+     8
     ],
-    "pos": 66
+    "pos": 29
    },
    "gol": [
     [
      [
-      "Nicolas Pépé",
-      1
-     ],
-     [
-      "Pape Gueye",
+      "Bil Nsongo",
       1
      ]
     ],
-    []
+    [
+     [
+      "En propia",
+      1
+     ]
+    ]
    ]
   },
   "2026-27_RealSociedad_Getafe": {
@@ -1560,76 +1406,6 @@
     []
    ]
   },
-  "2026-27_AtléticodeMadrid_Valencia": {
-   "st": {
-    "tiros": [
-     12,
-     4
-    ],
-    "puerta": [
-     2,
-     3
-    ],
-    "corners": [
-     3,
-     2
-    ],
-    "pos": 63
-   },
-   "gol": [
-    [
-     [
-      "Alejandro Grimaldo",
-      1
-     ],
-     [
-      "En propia",
-      1
-     ]
-    ],
-    [
-     [
-      "Umar Sadiq",
-      1
-     ],
-     [
-      "Arnaut Danjuma",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Deportivo_AthleticClub": {
-   "st": {
-    "tiros": [
-     4,
-     25
-    ],
-    "puerta": [
-     1,
-     4
-    ],
-    "corners": [
-     2,
-     8
-    ],
-    "pos": 29
-   },
-   "gol": [
-    [
-     [
-      "Bil Nsongo",
-      1
-     ]
-    ],
-    [
-     [
-      "En propia",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Espanyol_CeltadeVigo": {
    "st": {
     "tiros": [
@@ -1659,6 +1435,44 @@
       1
      ]
     ]
+   ]
+  },
+  "2026-27_Sevilla_Racing": {
+   "st": {
+    "tiros": [
+     23,
+     11
+    ],
+    "puerta": [
+     10,
+     3
+    ],
+    "corners": [
+     6,
+     2
+    ],
+    "pos": 40
+   },
+   "gol": [
+    [
+     [
+      "Robbie Ure",
+      1
+     ],
+     [
+      "Rubén Vargas",
+      1
+     ],
+     [
+      "Giorgi Kochorashvili",
+      1
+     ],
+     [
+      "Marc Scuri Martí",
+      1
+     ]
+    ],
+    []
    ]
   }
  },
@@ -1701,11 +1515,11 @@
   },
   {
    "team": "Sevilla",
-   "pj": 16,
-   "pts": 26,
-   "dg": 5,
-   "gf": 28,
-   "form": "EEGGE",
+   "pj": 17,
+   "pts": 29,
+   "dg": 9,
+   "gf": 32,
+   "form": "EGGEG",
    "mv": 0
   },
   {
@@ -1724,7 +1538,7 @@
    "dg": 9,
    "gf": 26,
    "form": "EPGEE",
-   "mv": 1
+   "mv": 0
   },
   {
    "team": "Villarreal",
@@ -1733,7 +1547,7 @@
    "dg": 6,
    "gf": 26,
    "form": "GPGGG",
-   "mv": -1
+   "mv": 0
   },
   {
    "team": "Alavés",
@@ -1746,11 +1560,11 @@
   },
   {
    "team": "Racing",
-   "pj": 16,
+   "pj": 17,
    "pts": 21,
-   "dg": -11,
+   "dg": -15,
    "gf": 25,
-   "form": "GGGPE",
+   "form": "GGPEP",
    "mv": 0
   },
   {
@@ -1760,7 +1574,7 @@
    "dg": -4,
    "gf": 20,
    "form": "EPPGE",
-   "mv": 1
+   "mv": 0
   },
   {
    "team": "Osasuna",
@@ -1769,7 +1583,7 @@
    "dg": -13,
    "gf": 16,
    "form": "EGEGP",
-   "mv": -1
+   "mv": 0
   },
   {
    "team": "Espanyol",
@@ -1778,7 +1592,7 @@
    "dg": 0,
    "gf": 17,
    "form": "EGEEE",
-   "mv": 1
+   "mv": 0
   },
   {
    "team": "Rayo Vallecano",
@@ -1787,7 +1601,7 @@
    "dg": -12,
    "gf": 18,
    "form": "PPGGP",
-   "mv": -1
+   "mv": 0
   },
   {
    "team": "Valencia",
@@ -1814,7 +1628,7 @@
    "dg": -8,
    "gf": 22,
    "form": "EEPPE",
-   "mv": 1
+   "mv": 0
   },
   {
    "team": "Getafe",
@@ -1823,7 +1637,7 @@
    "dg": -18,
    "gf": 8,
    "form": "PPEPP",
-   "mv": -1
+   "mv": 0
   },
   {
    "team": "Elche",
@@ -1870,9 +1684,9 @@
    "team": "Racing",
    "goals": 13,
    "assists": 0,
-   "pj": 16,
-   "shots": 49,
-   "mpg": 90,
+   "pj": 17,
+   "shots": 50,
+   "mpg": 96,
    "pid": "390389"
   },
   {
@@ -1916,7 +1730,7 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-19T14:10:17.145067+01:00",
+ "updated": "2026-12-19T16:10:10.181237+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -1929,14 +1743,14 @@
    "txt": "en 8 salidas: nadie ha viajado tanto esta temporada."
   },
   {
-   "t": "Sevilla",
-   "k": "+8,6",
-   "txt": "goles por encima de lo que daban sus ocasiones: 28 marcados con 19,4 esperados."
-  },
-  {
    "t": "Rayo Vallecano",
    "k": "30,3 años",
    "txt": "de media entre los que juegan: el equipo más veterano de Primera."
+  },
+  {
+   "t": "Atlético de Madrid",
+   "k": "7 porterías a cero",
+   "txt": "en lo que va de temporada: nadie ha dejado su portería a cero tantas veces."
   },
   {
    "t": "Barcelona",
@@ -1984,26 +1798,31 @@
    "txt": "en 16 partidos: el equipo más amonestado de Primera."
   },
   {
+   "t": "Sevilla",
+   "k": "17 goleadores",
+   "txt": "distintos: nadie reparte tanto el gol."
+  },
+  {
    "t": "Alavés",
    "k": "23 jugadores",
    "txt": "ha usado en toda la temporada: nadie repite tanto el equipo."
   },
   {
-   "t": "Real Sociedad",
-   "k": "63 paradas",
+   "t": "Racing",
+   "k": "69 paradas",
    "txt": "de sus porteros: nadie ha tenido que parar tanto."
   }
  ],
  "cifras": {
   "liga": "Primera",
   "temporada": "2026-27",
-  "partidos": 162,
-  "goles": 495,
-  "local": 66,
+  "partidos": 163,
+  "goles": 499,
+  "local": 67,
   "empates": 43,
   "fuera": 53,
-  "cero": 82,
-  "goleadas": 35,
+  "cero": 83,
+  "goleadas": 36,
   "remontadas": 20,
   "descuento": 31,
   "con_minuto": 148

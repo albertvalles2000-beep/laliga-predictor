@@ -1060,5 +1060,50 @@
   "hora": "21:00",
   "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_19_sabado.pdf?cb=38683872",
   "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-19-de-diciembre-en-0"
+ },
+ "2026-27_Albacete_Mallorca": {
+  "arbitro": "Alejandro Ojaos Valera",
+  "rfef": "Alejandro Ojaos",
+  "var": "Álvaro Moreno",
+  "fecha": "2026-12-20",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_19_domingo.pdf?cb=0a343f7a",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-20-de-diciembre-en-0"
+ },
+ "2026-27_Tenerife_RealOviedo": {
+  "arbitro": "Gonzalo Romero Freixas",
+  "rfef": "Gonzalo Romero",
+  "var": "José Antonio López",
+  "fecha": "2026-12-20",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_19_domingo.pdf?cb=0a343f7a",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-20-de-diciembre-en-0"
+ },
+ "2026-27_SportingGijón_Leganés": {
+  "arbitro": "Juan Manuel Gordillo",
+  "rfef": "Juan Manuel Gordillo",
+  "var": "Daniel Jesús Trujillo",
+  "fecha": "2026-12-20",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_19_domingo.pdf?cb=0a343f7a",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-20-de-diciembre-en-0"
+ },
+ "2026-27_Andorra_Cádiz": {
+  "arbitro": "Alejandro Morilla Turrión",
+  "rfef": "Alejandro Morilla",
+  "var": "Carlos Del Cerro",
+  "fecha": "2026-12-20",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_19_domingo.pdf?cb=0a343f7a",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-20-de-diciembre-en-0"
+ },
+ "2026-27_Castellón_Granada": {
+  "arbitro": "Salvador Lax Franco",
+  "rfef": "Salvador Lax",
+  "var": "Juan Luis Pulido",
+  "fecha": "2026-12-20",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_2a_division_masculina_-_temp_2026-27_-_jornada_19_domingo.pdf?cb=0a343f7a",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-20-de-diciembre-en-0"
  }
 }

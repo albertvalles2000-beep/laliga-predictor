@@ -97,5 +97,50 @@
   "hora": "18:30",
   "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_17_sabado.pdf?cb=0fd46cad",
   "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-19-de-diciembre-en"
+ },
+ "2026-27_RayoVallecano_Málaga": {
+  "arbitro": "Cordero Vega",
+  "rfef": "Adrián Cordero",
+  "var": "Iván Caparrós",
+  "fecha": "2026-12-20",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_17_domingo.pdf?cb=fc0d0cf8",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-20-de-diciembre-en"
+ },
+ "2026-27_CeltadeVigo_AtléticodeMadrid": {
+  "arbitro": "Martínez Munuera",
+  "rfef": "Juan Martínez",
+  "var": "Raúl Martín González",
+  "fecha": "2026-12-20",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_17_domingo.pdf?cb=fc0d0cf8",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-20-de-diciembre-en"
+ },
+ "2026-27_Getafe_Levante": {
+  "arbitro": "Munuera Montero",
+  "rfef": "José Luis Munuera",
+  "var": "Alejandro Muñiz",
+  "fecha": "2026-12-20",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_17_domingo.pdf?cb=fc0d0cf8",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-20-de-diciembre-en"
+ },
+ "2026-27_Alavés_Elche": {
+  "arbitro": "Sánchez Martínez",
+  "rfef": "José María Sánchez",
+  "var": "Valentín Pizarro",
+  "fecha": "2026-12-20",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_17_domingo.pdf?cb=fc0d0cf8",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-20-de-diciembre-en"
+ },
+ "2026-27_Deportivo_RealMadrid": {
+  "arbitro": "Alberola Rojas",
+  "rfef": "Javier Alberola",
+  "var": "Rubén Ávalos",
+  "fecha": "2026-12-20",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_17_domingo.pdf?cb=fc0d0cf8",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-20-de-diciembre-en"
  }
 }
