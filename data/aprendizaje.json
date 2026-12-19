@@ -293,6 +293,13 @@
    "estado": "descartado",
    "nota": "Igual con los dos equipos relacionados (V1 gamma, V1b Poisson bivariante, V2 peso): ninguna celda llega al -0,5 % de log-loss; tarjetas Primera -0,30 % en 24-26 y +0,46 % en 22-24 con V1b; córners y tiros ya cuadran.",
    "probado": "2026-12-19"
+  },
+  "margen|local-por-1": {
+   "primera_vez": "2026-12-19",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Margen con la diferencia más concentrada (V1 Dixon-Coles, V1b bivariante, V2 exp(-k(|d|-1))): V2 mejora margen y marcador en las cuatro celdas pero menos del 0,5 % en tres; local por 1 sigue corto; 2026-27 empeora.",
+   "probado": "2026-12-19"
   }
  },
  "semanas": [
