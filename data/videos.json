@@ -4541,5 +4541,45 @@
   "away": "Castellón",
   "hg": 0,
   "ag": 1
+ },
+ {
+  "id": "IpONJxvZPp4",
+  "liga": 1,
+  "title": "VALENCIA CF 0 - 2 RCD ESPANYOL | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-19T17:24:20+00:00",
+  "home": "Valencia",
+  "away": "Espanyol",
+  "hg": 0,
+  "ag": 2
+ },
+ {
+  "id": "gyEHoBaiuxs",
+  "liga": 1,
+  "title": "SEVILLA FC 4 - 0 R. RACING CLUB | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-19T15:09:36+00:00",
+  "home": "Sevilla",
+  "away": "Racing",
+  "hg": 4,
+  "ag": 0
+ },
+ {
+  "id": "nf1ibo_KLVM",
+  "liga": 2,
+  "title": "AD CEUTA FC 0 - 2 SD EIBAR | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-19T17:33:29+00:00",
+  "home": "Ceuta",
+  "away": "Eibar",
+  "hg": 0,
+  "ag": 2
+ },
+ {
+  "id": "veXW22dUWe4",
+  "liga": 2,
+  "title": "CE SABADELL 2 - 1 UD LAS PALMAS | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-19T15:17:16+00:00",
+  "home": "Sabadell",
+  "away": "Las Palmas",
+  "hg": 2,
+  "ag": 1
  }
 ]

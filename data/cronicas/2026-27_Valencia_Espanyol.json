@@ -1,0 +1,20 @@
+{
+  "cronica": "**Previsión:** Partido abierto, con el Valencia como ligero favorito en Mestalla y mucho sitio para el empate. Esperábamos pocos goles, un Valencia con algo menos de la mitad del balón y algo más de remates, y un Espanyol que buscaría el centro y el balón parado.\n\n**Resultado:** El Espanyol ganó 0-2 en Mestalla. Roberto Fernández abrió el marcador en el 9' con un remate desde el centro del área a un centro de Bryan Zaragoza, y en el añadido de la primera parte Copete marcó en propia puerta, en una jugada que el árbitro anuló por fuera de juego y el VAR dio por buena. Antes del descanso el Espanyol remató ocho veces por tres del Valencia; después fue al revés, 11 remates del Valencia por cinco, pero el Valencia solo tiró cuatro veces a puerta en todo el partido y Fortuño no encajó ninguno. El Valencia vio cinco amarillas y cometió 19 de las 29 faltas del partido.\n\n**Comparación:** El Espanyol hizo daño por donde se esperaba, con el centro de Zaragoza en el primer gol, y el partido se quedó en dos goles, 29 faltas y seis tarjetas. Lo que no se pareció fue el Valencia: no sacó ni un remate a la contra ni tras un pase al hueco, y en la primera parte el mejor fue el Espanyol. Con 0-2 el Espanyol cedió el balón y se replegó, y el Valencia se volcó con centros y córners: remataron de cabeza Copete, Danjuma y Tárrega, y la posesión acabó casi a medias, con un 51 % para el Valencia. Los dos remataron de cabeza y a balón parado. Con un favorito tan ligero, la derrota entra en lo normal: la decidieron el gol tempranero del Espanyol y la falta de puntería del Valencia en la segunda parte.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "Partido de pocos goles",
+    "El Espanyol marcó a la salida de un centro, su vía principal",
+    "Muchas faltas y al menos cuatro tarjetas",
+    "Los dos remataron de cabeza y a balón parado",
+    "Quien se adelantó acabó cediendo el balón y el que iba por detrás se volcó"
+  ],
+  "fallamos": [
+    "El Valencia, ligero favorito, perdió en casa",
+    "El Valencia no remató ni a la contra ni tras un pase al hueco",
+    "El Espanyol fue mejor en la primera parte, con ocho remates por tres"
+  ],
+  "revision": "13d3741bd94363068ee1756302424068c9b1438db00b2ccbff99028ac92bc82f",
+  "match_id": "2026-27_Valencia_Espanyol",
+  "created_at": "2026-12-19T17:58:24.660001+00:00",
+  "sha256": "b0675813dabc2450702ae8479d4d22ebc06df0feaf250aeca28a0b74b69fe43e"
+}

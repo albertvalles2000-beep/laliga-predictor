@@ -1,0 +1,195 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Partido abierto, con el Valencia como ligero favorito en Mestalla y mucho sitio para el empate",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Valencia 44 %, empate 29 %, Espanyol 27 %; previa, «Cómo puede ir», misma frase"
+    },
+    {
+      "texto": "Esperábamos pocos goles",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Habrá pocos goles: entre los dos, algo más de dos de media»"
+    },
+    {
+      "texto": "Esperábamos un Valencia con algo menos de la mitad del balón y algo más de remates",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «algo menos de la mitad del balón y unos 14 remates por 11»; lectura: posesión ~47 %, tiros 13,6 / 11,1"
+    },
+    {
+      "texto": "Esperábamos un Espanyol que buscaría el centro y el balón parado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el Espanyol vive de los centros y del balón parado»"
+    },
+    {
+      "texto": "El Espanyol ganó 0-2 en Mestalla",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final Valencia 0 - 2 Espanyol"
+    },
+    {
+      "texto": "Roberto Fernández abrió el marcador en el 9' con un remate desde el centro del área a un centro de Bryan Zaragoza",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 9': «right footed shot from the centre of the box… Assisted by Bryan Zaragoza with a cross»"
+    },
+    {
+      "texto": "En el añadido de la primera parte Copete marcó en propia puerta",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 45'+1': «Own Goal by Copete, Valencia»; AS, crónica"
+    },
+    {
+      "texto": "Jugada que el árbitro anuló por fuera de juego y el VAR dio por buena",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, «Penalti birlado a Vanja…»: anulado en primera instancia por fuera de juego y volteado tras intervenir el VAR"
+    },
+    {
+      "texto": "Antes del descanso el Espanyol remató ocho veces por tres del Valencia",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 1.ª parte Espanyol 8 remates (9', 22', 30' x2, 32', 33', 34', 35'), Valencia 3 (17', 22', 26')"
+    },
+    {
+      "texto": "Después fue al revés, 11 remates del Valencia por cinco",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 2.ª parte Valencia 11, Espanyol 5; cuadra con el total oficial 14 / 13"
+    },
+    {
+      "texto": "El Valencia solo tiró cuatro veces a puerta en todo el partido y Fortuño no encajó ninguno",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 4; narración: cuatro paradas de Fortuño (22', 26', 48', 68'); marcador 0"
+    },
+    {
+      "texto": "El Valencia vio cinco amarillas y cometió 19 de las 29 faltas del partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: amarillas 5 / 1, faltas 19 / 10"
+    },
+    {
+      "texto": "El Espanyol hizo daño por donde se esperaba, con el centro de Zaragoza en el primer gol",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 9': asistencia de Zaragoza «with a cross»; previa: el Espanyol vive de los centros"
+    },
+    {
+      "texto": "El partido se quedó en dos goles, 29 faltas y seis tarjetas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Marcador 0-2; faltas 19 + 10; amarillas 5 + 1, rojas 0"
+    },
+    {
+      "texto": "Lo que no se pareció fue el Valencia",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "El Valencia no sacó ni un remate a la contra ni tras un pase al hueco",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: ninguno de sus 14 remates figura como contragolpe («fast break») ni tras pase al hueco («through ball»)"
+    },
+    {
+      "texto": "En la primera parte el mejor fue el Espanyol",
+      "tipo": "opinion",
+      "estado": "ok",
+      "fuente": "Remates 8-3 en la 1.ª parte; Mundo Deportivo: «siendo mucho mejor el cuadro de Eder Sarabia»; AS: «No hubo color en esta primera mitad»"
+    },
+    {
+      "texto": "Con 0-2 el Espanyol cedió el balón y se replegó",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, directo 81': «el Espanyol ya le ha cedido la batuta al Valencia… los pericos están muy bien replegados atrás»"
+    },
+    {
+      "texto": "El Valencia se volcó con centros y córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: los 7 córners del Valencia llegan en la 2.ª parte (48', 53', 64', 76', 77', 85', 86'); 11 remates tras el descanso; 20 centros en el partido"
+    },
+    {
+      "texto": "Remataron de cabeza Copete, Danjuma y Tárrega",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: cabezazos de Copete 48', Danjuma 53', Tárrega 64'; tesis 1 real 3"
+    },
+    {
+      "texto": "La posesión acabó casi a medias, con un 51 % para el Valencia",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 51 %"
+    },
+    {
+      "texto": "Los dos remataron de cabeza y a balón parado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 a 4, las cuatro acierto (cabeza 3 / 1, balón parado 3 / 1)"
+    },
+    {
+      "texto": "Con un favorito tan ligero, la derrota entra en lo normal: la decidieron el gol tempranero del Espanyol y la falta de puntería del Valencia en la segunda parte",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración (apoyada en 44 % y 2 de 11 remates a puerta del Valencia tras el descanso)"
+    },
+    {
+      "texto": "Acertamos: partido de pocos goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto], goles 2"
+    },
+    {
+      "texto": "Acertamos: el Espanyol marcó a la salida de un centro, su vía principal",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Cronología 9' «with a cross»; previa: el Espanyol vive de los centros"
+    },
+    {
+      "texto": "Acertamos: muchas faltas y al menos cuatro tarjetas",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto] 29 faltas; tesis 7 [acierto] 6 tarjetas"
+    },
+    {
+      "texto": "Acertamos: los dos remataron de cabeza y a balón parado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 a 4 [acierto]"
+    },
+    {
+      "texto": "Acertamos: quien se adelantó acabó cediendo el balón y el que iba por detrás se volcó",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: «el que marque primero se echará atrás»; Mundo Deportivo 81' (cedida la batuta, replegados); remates 11-5 y 7 córners del Valencia tras el descanso"
+    },
+    {
+      "texto": "Fallamos: el Valencia, ligero favorito, perdió en casa",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades: Valencia 44 %; resultado 0-2"
+    },
+    {
+      "texto": "Fallamos: el Valencia no remató ni a la contra ni tras un pase al hueco",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «a la contra y con pases al hueco»; narración sin remates de ese tipo"
+    },
+    {
+      "texto": "Fallamos: el Espanyol fue mejor en la primera parte, con ocho remates por tres",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 1.ª parte Espanyol 8 remates (9', 22', 30' x2, 32', 33', 34', 35') y Valencia 3 (17', 22', 26'); Mundo Deportivo: «siendo mucho mejor el cuadro de Eder Sarabia»; AS: «No hubo color en esta primera mitad». No choca con tesis ni lectura (que son de todo el partido) y va contra lo previsto: Valencia ligero favorito y con algo más de remates"
+    }
+  ],
+  "resumen": "Segunda vuelta (huella 13d3741bd943): 31 afirmaciones comprobadas, 29 ok y 2 opinión; la frase cambiada de «Fallamos» (ocho remates por tres en la primera parte) cuadra con la narración y la prensa. No queda nada que corregir.",
+  "match_id": "2026-27_Valencia_Espanyol",
+  "clase": "cronica",
+  "huella": "13d3741bd94363068ee1756302424068c9b1438db00b2ccbff99028ac92bc82f",
+  "hecha": "2026-12-19T17:58:22.792283+00:00"
+}
