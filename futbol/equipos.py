@@ -894,8 +894,9 @@ a.jp-ph { transition: transform .16s ease; } a.jp-ph:hover { transform: scale(1.
 .jp-nav button:hover { color: #fff; background: rgba(255,255,255,.06); }
 .jp-nav button.on { color: #fff; } .jp-nav button.on::after { transform: skewX(-24deg) scaleX(1); }
 .jp-nav button:focus-visible { outline: 2px solid #f0b23e; outline-offset: -2px; }
-.jp-sec { scroll-margin-top: calc(var(--ab-h, 0px) + 58px); }
-@media (max-width: 760px) { .jp-nav button { min-height: 44px; padding: 0 12px; letter-spacing: .08em; } .jp-nav button::after { left: 12px; right: 12px; }
+.jp-sec { scroll-margin-top: calc(var(--ab-h, 0px) + 58px); }   /* altura de la barra y del propio menú, y un respiro */
+@media (max-width: 760px) { .jp-nav { margin-inline: -16px; padding-inline: 4px; }   /* a todo el ancho, como la barra de arriba */
+  .jp-nav button { min-height: 44px; padding: 0 12px; letter-spacing: .08em; } .jp-nav button::after { left: 12px; right: 12px; }
   .jp-nav.mas { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
   .jp-nav.mas-i { -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(270deg, #000 calc(100% - 36px), transparent); }
   .jp-nav.mas.mas-i { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); } }
@@ -911,7 +912,7 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
 .jp-ring b { position: absolute; top: 38px; left: 0; right: 0; font: 400 34px/1 "Anton", var(--display); color: #fff; } .jp-ring b small { font-size: 16px; margin-left: 1px; }
 .jp-ring span { font-size: 11.5px; line-height: 1.25; color: #cfd8e2; }
 .jp-kp { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 12px 0 14px; }
-.jp-k1 { display: grid; gap: 2px; padding: 14px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; background: var(--surface); }
+.jp-k1 { display: grid; align-content: start; gap: 2px; padding: 14px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; background: var(--surface); }
 .jp-k1 b { font: 400 clamp(28px, 3.4vw, 42px)/1 "Anton", var(--display); color: var(--fg); } .jp-k1 span { font: 700 11.5px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .jp-k1 small { font-size: 11.5px; color: var(--muted); }
 .jp-nt { display: inline-flex; align-items: center; gap: 8px; margin: 10px 0 0; padding: 5px 12px 5px 5px; border-radius: 2px; background: rgba(255,255,255,.12); }

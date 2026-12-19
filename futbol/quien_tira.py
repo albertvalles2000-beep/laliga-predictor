@@ -26,6 +26,7 @@ _KINDS = {
             "AND COALESCE(s.asistente, s.jugador) IS NOT NULL", "COALESCE(s.asistente, s.jugador)"),
 }
 TIT = {"pen": "Penaltis", "cor": "Córners", "fal": "Faltas"}
+CAP = {"pen": "de los penaltis del equipo", "cor": "de los córners que acaban en remate", "fal": "de las faltas a balón parado"}
 KICK = {"pen": "Lo tira normalmente", "cor": "Los pone normalmente", "fal": "Las tira normalmente"}
 SUB = {
     "pen": "Quién tira los penaltis, y cómo le han salido.",
@@ -141,13 +142,19 @@ def _seq_txt(o: dict) -> str:
     return ", ".join(parts[:-1]) + (" y " if len(parts) > 1 else "") + parts[-1]
 
 
-def _balls(o: dict) -> str:
+def _balls(o: dict) -> str:   # hasta ocho, a 17 px; más, más pequeños: siempre caben en una línea
     tt = {"gol": "Gol", "puerta": "Parado", "palo": "Al palo", "fuera": "Fuera", "bloqueado": "Parado"}
     return "".join(f'<i class="qt-pb {"g" if r == "gol" else "x"}" title="{tt.get(r, "Fallo")}"></i>' for r in o["seq"])
 
 
 def _chip(o: dict) -> str:
     return f'<em class="qt-bj" title="{e(o["baja"] or "")}">Baja</em>'
+
+
+def _unidad(o: dict, team: str, jl, cifras: str = "") -> str:
+    """Un «Nombre (cifras) BAJA» como unidad: salta de línea entera y la etiqueta no se queda sola."""
+    cola = ((f"({cifras})" if cifras else "") + (" " if cifras and o["baja"] else "") + (_chip(o) if o["baja"] else "")).strip()
+    return f'<span class="qt-u">{jl(o["n"], team)}' + (f' <span class="qt-nw">{cola}</span>' if cola else "") + "</span>"
 
 
 def _clara(R: dict) -> bool:
@@ -160,7 +167,7 @@ def _clara(R: dict) -> bool:
 
 
 def _nom(o: dict, team: str, jl) -> str:
-    return jl(o["n"], team) + (" " + _chip(o) if o["baja"] else "")
+    return _unidad(o, team, jl)
 
 
 def _lista(os_: list, team: str, jl) -> str:
@@ -182,7 +189,7 @@ def _detras(R: dict, kind: str, top: dict, team: str, jl) -> str:
                                                   else f'{_w(o["g"])} marcado' + ("s" if o["g"] > 1 else "")))
         else:
             d = _w(o["tot"])
-        xs.append(f'<span class="qt-nw">{jl(o["n"], team)} ({d}){" " + _chip(o) if o["baja"] else ""}</span>')
+        xs.append(_unidad(o, team, jl, d))
     return '<p class="qt-d"><b>Detrás</b> ' + " ".join(xs) + "</p>"
 
 
@@ -223,7 +230,8 @@ def _card(team: str, kind: str, R: dict, jl) -> str:
         else:
             t2 = "Este año aún no ha tirado ninguno."
         t = t1 + " " + t2
-        extra = f'<div class="qt-b"><span class="lg">Del más antiguo al último</span>{_balls(top)}</div>'
+        extra = (f'<div class="qt-b{" m" if len(top["seq"]) > 8 else ""}"><span class="lg">Del más antiguo al último</span>'
+                 f'<span class="qt-bs">{_balls(top)}</span></div>')
     elif kind == "cor":
         t = f'Pone el {p}&nbsp;% de los córners que acaban en remate: {_w(top["tot"])} de {suma} en dos temporadas.'
         if R["suma_este"]:
@@ -236,9 +244,9 @@ def _card(team: str, kind: str, R: dict, jl) -> str:
         if R["suma_este"]:
             t += f' Este año, {_w(top["este"])} de {_w(R["suma_este"])}.'
         extra = ""
-    nm = f'<div class="qt-n">{jl(top["n"], team)}{" " + _chip(top) if top["baja"] else ""}</div>'
-    bar = (f'<div class="qt-bar"><div class="qt-bb"><div class="qt-fill" style="width:{p}%"></div></div>'
-           f'<div class="qt-v">{p}&nbsp;%<small>{top["tot"]} de {suma}</small></div></div>')
+    nm = f'<div class="qt-n">{_unidad(top, team, jl)}</div>'
+    bar = (f'<div class="qt-bar"><div class="qt-bb"><div class="qt-fill" style="width:{p}%" title="{p}&nbsp;%"></div></div>'
+           f'<div class="qt-v"><b>{top["tot"]}</b> de {suma}<small>{CAP[kind]}</small></div></div>')
     heir = ""
     if top["baja"]:
         motivo = top["baja"].split(";")[0].strip()
@@ -288,7 +296,7 @@ def html(r, jl) -> str:
                        f'<div class="qt-g">{_card(r.home, k, Rh, jl)}{_card(r.away, k, Ra, jl)}</div>'
                        f'{"<div class=qt-ver>" + _LEY_PEN + "</div>" if k == "pen" else ""}</div>')
         intro = INTRO if len(ks) > 1 else "Quién tira los penaltis de cada equipo. Cuenta las dos últimas temporadas y solo a quienes siguen en la plantilla."
-        return (f'<div class="panel qt-x" id="{bid}"><h3>Quién los tira</h3><p class="qt-i">{intro}</p>{tabs}{bodies}{_LEYENDA}</div>')
+        return (f'<div class="panel qt-x" id="{bid}"><h3>Quién los tira</h3><p class="qt-i">{intro}</p>{tabs}{bodies}{_LEYENDA if 'class="qt-bj"' in bodies else ""}</div>')
     except Exception as ex:      # un fallo aquí nunca tira la ficha
         print(f"[aviso] quién los tira {getattr(r, 'home', '?')}-{getattr(r, 'away', '?')}: {ex}")
         return ""
@@ -298,12 +306,12 @@ CSS = """
 .qt-x .qt-i { margin: -4px 0 14px; font: 400 13.5px/1.5 var(--lectura, var(--body)); color: var(--muted); text-align: justify; }
 .qt-tabs { display: flex; gap: 4px; margin: 0 0 14px; max-width: 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .qt-tabs::-webkit-scrollbar { display: none; }
-.qt-tab { flex: none; appearance: none; border: 0; border-radius: 0; cursor: pointer; min-height: 44px; padding: 0 16px; background: #eef2f6; color: #12263a;
+.qt-tab { flex: none; appearance: none; border: 0; border-radius: 0; cursor: pointer; min-height: 44px; padding: 0 16px; background: transparent; color: #12263a;
   font: 700 12.5px var(--display, sans-serif); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; transition: background-color .15s; }
-.qt-tab:hover { background: #e1e8f0; }
-.qt-tab[aria-pressed="true"] { background: #12263a; color: #fff; box-shadow: inset 0 -3px 0 #f0b23e; }
-.qt-s { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 400 13px/1.4 var(--lectura, var(--body)); color: var(--muted); }
-.qt-s svg { flex: none; }
+.qt-tab:hover { background: #eef2f6; }
+.qt-tab[aria-pressed="true"], .qt-tab[aria-pressed="true"]:hover { background: #12263a; color: #fff; box-shadow: inset 0 -3px 0 #f0b23e; }
+.qt-s { display: flex; align-items: center; gap: 10px; margin: 0; padding: 8px 0 18px; font: 400 13px/1.4 var(--lectura, var(--body)); color: var(--muted); }
+.qt-s svg { flex: none; display: block; overflow: visible; }
 .qt-body[hidden] { display: none; }
 .qt-g { display: grid; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-bottom: 12px; }
 .qt-card { background: #fff; box-shadow: 0 1px 6px rgba(18, 38, 58, .10); border-left: 4px solid #f0b23e; padding: 12px 14px 14px; min-width: 0; display: flex; flex-direction: column; }
@@ -317,26 +325,35 @@ CSS = """
 .qt-n a.pl { font: inherit; letter-spacing: inherit; color: inherit; display: inline-block; padding-bottom: 2px; }
 .qt-t { margin: 0 0 10px; font: 400 14px/1.5 var(--lectura, var(--body)); color: #14202b; text-align: justify; hyphens: auto; }
 .qt-t a.pl, .qt-d a.pl, .qt-heir a.pl { font-weight: 700; }
-.qt-bar { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin: 2px 0 10px; }
+.qt-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; margin: 2px 0 10px; }
 .qt-bb { position: relative; height: 12px; background: #fff; box-shadow: inset 0 0 0 1px #e3e9f0; }
 .qt-fill { position: absolute; left: 0; top: 0; bottom: 0; background: #12263a; }
-.qt-v { font: 400 24px/1 var(--titular, "Anton"), sans-serif; color: #12263a; text-align: right; min-width: 64px; font-variant-numeric: tabular-nums; }
-.qt-v small { display: block; font: 600 10.5px var(--display, sans-serif); letter-spacing: .06em; color: var(--muted); margin-top: 3px; text-transform: uppercase; }
-.qt-b { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
-.qt-b .lg { font: 600 10.5px var(--display, sans-serif); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
-.qt-pb { width: 17px; height: 17px; border-radius: 50% !important; display: inline-block; position: relative; background: #fff !important; }
+.qt-v { font: 400 24px/1 var(--titular, "Anton"), sans-serif; color: #12263a; text-align: right; max-width: 150px; font-variant-numeric: tabular-nums; }
+.qt-v b { font-weight: 400; }
+.qt-v small { display: block; font: 600 10.5px/1.25 var(--display, sans-serif); letter-spacing: .05em; color: var(--muted); margin-top: 4px; text-transform: uppercase; }
+.qt-b { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0 0 10px; }
+.qt-b .lg { font: 600 10.5px var(--display, sans-serif); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.qt-bs { display: flex; flex-wrap: nowrap; gap: 4px; max-width: 100%; }
+.qt-b.m .qt-pb { width: 13px; height: 13px; }
+.qt-pb { flex: none; width: 17px; height: 17px; border-radius: 50% !important; display: inline-block; position: relative; background: #fff !important; }
 .qt-pb.g { box-shadow: inset 0 0 0 2px #12263a; background: radial-gradient(circle, #12263a 0 2.7px, #fff 3.2px) !important; }
 .qt-pb.x { box-shadow: inset 0 0 0 1.6px #b3261e; }
-.qt-pb.x::before, .qt-pb.x::after { content: ""; position: absolute; left: 7.4px; top: 3.5px; width: 2px; height: 10px; background: #b3261e; transform: rotate(45deg); }
+.qt-pb.x::before, .qt-pb.x::after { content: ""; position: absolute; left: calc(50% - 1px); top: 20%; width: 2px; height: 60%; background: #b3261e; transform: rotate(45deg); }
 .qt-pb.x::after { transform: rotate(-45deg); }
 .qt-d { margin: 0; padding-top: 8px; border-top: 1px solid #e3e9f0; font: 400 13px/1.55 var(--lectura, var(--body)); color: #14202b; }
 .qt-d b { font: 700 10.5px var(--display, sans-serif); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
 .qt-heir { margin: 0 0 10px; padding: 8px 10px; background: #fff; box-shadow: 0 1px 4px rgba(18, 38, 58, .10); border-left: 3px solid #b3261e; font: 400 13px/1.5 var(--lectura, var(--body)); color: #14202b; text-align: justify; }
 .qt-heir b { color: #b3261e; }
 .qt-nw { white-space: nowrap; }
-.qt-d .qt-nw + .qt-nw::before { content: "· "; color: var(--muted); }
-.qt-bj { font: 700 10px var(--display, sans-serif); font-style: normal; letter-spacing: .09em; text-transform: uppercase; color: #b3261e; box-shadow: inset 0 0 0 1.5px #b3261e; padding: 2px 6px 1px; margin-left: 4px; vertical-align: 3px; background: #fff; white-space: nowrap; }
-.qt-n .qt-bj { font-size: 11px; vertical-align: 8px; }
+.qt-u { display: inline-block; max-width: 100%; vertical-align: top; text-align: left; }
+.qt-d { text-align: left; }
+.qt-t .qt-u, .qt-heir .qt-u { display: inline; }
+.qt-d .qt-u { margin-right: 16px; }
+.qt-n .qt-u { display: inline; }
+/* un solo aviso por jugador: con la etiqueta BAJA no va el icono de lesión o apercibido, y en los títulos grandes tampoco */
+.qt-x a.pl[href]::after { content: none !important; display: none !important; }
+.qt-bj { font: 700 10px var(--display, sans-serif); font-style: normal; letter-spacing: .09em; text-transform: uppercase; color: #b3261e; box-shadow: inset 0 0 0 1.5px #b3261e; padding: 2px 6px 1px; margin-left: 2px; line-height: 1.2; vertical-align: .08em; background: #fff; white-space: nowrap; }
+.qt-n .qt-bj { font-size: 11px; vertical-align: .32em; }
 .qt-card.bajaq .qt-n a.pl { opacity: .75; }
 .qt-ver { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font: 400 12.5px/1.4 var(--lectura, var(--body)); color: var(--muted); }
 .qt-ver span { display: inline-flex; align-items: center; gap: 6px; }

@@ -959,8 +959,7 @@ VISOR_JS = r"""
         <p class="note">La barra y el porcentaje son la parte de los minutos de su equipo que jugó cada temporada (con cesiones o cambios a mitad de año, frente a todos los partidos del equipo). Primera desde 2015-16 y Segunda desde 2021-22 (lo que hay en nuestras fuentes).</p></section></div>`;
     if (window.LabFx) window.LabFx.jugador(id, J, host, cargar);   // cómo marca, mapa de tiros y comparador (fichas_extra.py)
     if (window.LabFd) window.LabFd.jugador(id, J, host);   // cómo le llegan los goles y lesiones (fichas_datos.py)
-    // Menú de apartados (19/12/2026): barra fija con un botón por bloque que tenga este jugador; marca el que se lee (IntersectionObserver)
-    if (window.__jpIO) { window.__jpIO.disconnect(); window.__jpIO = null; }
+    // Menú de apartados (19/12/2026): barra fija con un botón por bloque que tenga este jugador; marca el que se lee (según el desplazamiento)
     const CORTO = {"El jugador en 30 segundos": "En 30 segundos", "Sus últimos partidos": "Partidos", "Cómo marca": "Cómo marca", "Mapa de tiros": "Mapa de tiros",
       "Comparar con otro jugador": "Comparar", "De dónde viene": "Trayectoria", "Con la selección": "Selección",
       "Cómo le llegan los goles": "Goles", "Lesiones y bajas": "Bajas"};
@@ -982,14 +981,23 @@ VISOR_JS = r"""
       nav.addEventListener("scroll", borde, {passive: true}); borde();
       nav.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; const el = apart[+b.dataset.i][1];
         marca(+b.dataset.i); el.scrollIntoView({behavior: quieto.matches ? "auto" : "smooth", block: "start"}); });
-      if ("IntersectionObserver" in window) {
-        const vis = new Set();
-        const hh = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ab-h")) || 0) + nav.offsetHeight + 8;
-        window.__jpIO = new IntersectionObserver(es => { es.forEach(e_ => { const i = apart.findIndex(x => x[1] === e_.target); if (e_.isIntersecting) vis.add(i); else vis.delete(i); });
-          if (vis.size) marca(Math.min(...vis)); }, {rootMargin: `-${Math.round(hh)}px 0px -55% 0px`});
-        apart.forEach(x => window.__jpIO.observe(x[1]));
-      }
-      marca(0);
+      // El apartado marcado es el último cuyo comienzo ya ha pasado por debajo del menú (la barra de arriba y el propio menú);
+      // se recalcula en cada desplazamiento y, tras pulsar un botón, cuando termina el desplazamiento suave
+      if (window.__jpSc) window.removeEventListener("scroll", window.__jpSc);
+      let bloq = 0, pend = 0;
+      const calcula = () => { pend = 0; if (!nav.isConnected) return;
+        const base = nav.getBoundingClientRect().bottom + 24;
+        let k = 0; apart.forEach((x, i) => { if (x[1].getBoundingClientRect().top <= base) k = i; });
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = apart.length - 1;
+        marca(k); };
+      window.__jpSc = () => { if (bloq || pend) return; pend = requestAnimationFrame(calcula); };
+      window.addEventListener("scroll", window.__jpSc, {passive: true});
+      const suelta = () => { bloq = 0; calcula(); };
+      nav.addEventListener("click", () => { bloq = 1; clearTimeout(window.__jpT); window.__jpT = setTimeout(suelta, quieto.matches ? 80 : 1100); });
+      if (window.__jpSE) window.removeEventListener("scrollend", window.__jpSE);
+      window.__jpSE = () => { if (bloq) { clearTimeout(window.__jpT); suelta(); } };
+      window.addEventListener("scrollend", window.__jpSE, {passive: true});
+      calcula();
     }
   }
   window.LabPlayer = {open};

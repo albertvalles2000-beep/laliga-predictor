@@ -137,9 +137,12 @@ def _plantilla(season: str, db_path, jugados: set) -> pd.DataFrame:
 
 
 # ----------------------------------------------------------------------------------------------- 1 · cómo le llegan los goles
-# El tipo de gol sale de cómo se jugó y de la asistencia que da la narración. Balón parado y contraataque mandan sobre la
-# asistencia: un córner rematado tras un centro es balón parado, no «centro» (el boceto los contaba solo por la asistencia).
-TIPO_PASE, TIPO_PROF, TIPO_CENTRO, TIPO_BP, TIPO_CONTRA, TIPO_SIN, TIPO_PEN = range(7)
+# El tipo de gol sale de cómo se jugó y de la asistencia que da la narración. Penalti, córner, balón parado y contraataque salen
+# SOLO de la jugada (`situacion`), con las mismas categorías y nombres que los filtros «Jugada» del mapa de tiros
+# (mapa_tiros.SI: En jugada, Contra, Córner, Balón parado, Penalti), para que las cifras cuadren entre los dos bloques (19/12/2026).
+# El resto de los goles «en jugada» se reparte por el tipo de pase.
+TIPO_PASE, TIPO_PROF, TIPO_CENTRO, TIPO_BP, TIPO_CONTRA, TIPO_SIN, TIPO_PEN, TIPO_COR = range(8)
+NTIPOS = 8
 CUERPOS = ["izquierda", "derecha", "cabeza"]
 MIN_GOLES = 3
 
@@ -147,9 +150,11 @@ MIN_GOLES = 3
 def _tipo(asis, sit) -> int:
     if sit == "penalti":
         return TIPO_PEN
-    if sit in ("corner", "balon_parado") or asis in ("corner", "balon_parado"):
+    if sit == "corner":
+        return TIPO_COR
+    if sit == "balon_parado":
         return TIPO_BP
-    if sit == "contraataque" or asis == "contraataque":
+    if sit == "contraataque":
         return TIPO_CONTRA
     if asis == "centro":
         return TIPO_CENTRO
@@ -177,7 +182,7 @@ def goles_jugadores(out: dict, db_path, season: str) -> int:
         return 0
     g["tipo"] = [_tipo(a, s) for a, s in zip(g.asistencia, g.situacion)]
     g["cu"] = g.cuerpo.map({c: i for i, c in enumerate(CUERPOS)}).fillna(3).astype(int)
-    liga = [int(len(g)), [int((g.tipo == i).sum()) for i in range(7)], [int((g.cu == i).sum()) for i in range(4)]]
+    liga = [int(len(g)), [int((g.tipo == i).sum()) for i in range(NTIPOS)], [int((g.cu == i).sum()) for i in range(4)]]
     m = _q("SELECT match_id, date, matchday FROM matches WHERE season=? AND played=1", (season,), db_path)
     jor, fec = dict(zip(m.match_id, m.matchday)), dict(zip(m.match_id, m.date))
     ps = _plantilla(season, db_path, set(m.match_id))
@@ -339,7 +344,7 @@ def _campo_svg(dots: list, team: str) -> str:
     D = [d for d in dots if d[0] >= 50]
     sueltos = "".join(f"M{px(y)} {py(x)}h.01" for x, y, g in D if not g)
     goles = "".join(f"<circle class='fd-g' style='--i:{i}' cx='{px(y)}' cy='{py(x)}' r='2.1'/>" for i, (x, y, g) in enumerate(d for d in D if d[2]))
-    return (f"<svg class='fd-cv' viewBox='0 0 100 60' role='img' aria-label='Campo visto desde arriba con los {len(dots)} tiros de {e(team)}'>"
+    return (f"<svg class='fd-cv' viewBox='0 0 100 60' role='img' aria-label='Campo visto desde arriba con los {len(dots)} tiros {e(N.del_(team))}'>"
             f"<rect class='fd-pasto' width='100' height='60'/>{carril}{lin}<path class='fd-t' d='{sueltos}'/>{goles}</svg>")
 
 
@@ -388,7 +393,7 @@ def equipo_html(team: str, db_path, season: str) -> str:
               f"<div class='fd-key'><span><i class='fd-k-t'></i>Tiro</span><span><i class='fd-k-g'></i>Gol</span><span><i class='fd-k-c'></i>Carriles de los lados</span></div></div>"
               f"<div class='fd-bl'><h4>Frente a la media de la liga</h4>{filas}"
               f"<p class='fd-leg'><i class='fd-mk-s'></i><span>La marca es la media de la liga: dónde acabaría la barra si tirara como el resto. "
-              f"Son {_mil(n)} tiros de {e(N.corto(team))} en {_w(pj)} partidos, frente a {_mil(nl)} de toda la liga.</span></p>"
+              f"Son {_mil(n)} tiros {e(N.del_(team))} en {_w(pj)} partidos, frente a {_mil(nl)} de toda la liga.</span></p>"
               f"<p class='fd-nota'>El campo se ve desde arriba y desde el punto de vista de quien ataca: la portería rival arriba y su izquierda a la izquierda. "
               f"Cada punto es un tiro y cada círculo, un gol ({goles}). El carril del centro es el pasillo central, más o menos el ancho del área pequeña; "
               f"izquierda y derecha son el resto, hasta la banda. Los tiros desde el propio campo no se dibujan, pero cuentan en el reparto.</p></div></div>")
@@ -432,8 +437,11 @@ CSS = """
 .fd-socio p { margin: 8px 0 12px; font: 400 14px/1.5 var(--fd-l); color: #dbe5f1; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .fd-socio p.fd-otros { margin: 12px 0 0; font-size: 13.5px; }
 .fd-socio .fd-otros a.pl { font-weight: 700; text-underline-offset: 3px; }
-.fd-sq { display: flex; gap: 4px; flex-wrap: wrap; }
-.fd-sq i { width: 18px; height: 18px; background: rgba(255,255,255,.18); }
+.fd-socio a.pl[href]::after { content: none !important; display: none !important; }   /* en títulos grandes, sin icono de lesión o apercibido */
+.fd-sqs { display: grid; gap: 10px; }
+.fd-sqr > span { display: block; margin: 0 0 4px; font: 700 11px var(--fd-e); letter-spacing: .08em; text-transform: uppercase; color: #dbe5f1; }
+.fd-sq { display: grid; grid-template-columns: repeat(var(--n, 10), minmax(0, 1fr)); gap: 3px; }
+.fd-sq i { display: block; height: 16px; max-width: 22px; background: rgba(255,255,255,.18); }
 .fd-sq i.on { background: var(--fd-amb); }
 /* desplegable de la casa: botón azul marino con raya y flecha ámbar */
 .fd-dd { margin-top: 18px; }
@@ -473,6 +481,12 @@ CSS = """
 .fd-tira .fd-base { position: absolute; left: 0; right: 0; top: 18px; height: 2px; background: var(--fd-line); }
 .fd-tira .fd-hoy { position: absolute; top: 0; height: 22px; border-left: 2px dashed var(--fd-navy); }
 .fd-tira .fd-ms { position: absolute; top: 25px; padding-left: 3px; border-left: 1px solid var(--fd-line); height: 16px; font: 600 10px/16px var(--fd-e); text-transform: uppercase; letter-spacing: .05em; color: var(--fd-mut); }
+.fd-tk { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 2px 0 6px; font: 400 12.5px var(--fd-l); color: var(--fd-mut); }
+.fd-tk span { display: inline-flex; align-items: center; gap: 6px; }
+.fd-tk i { display: inline-block; width: 16px; height: 10px; }
+.fd-tk-s { background: repeating-linear-gradient(135deg, #d3dce5 0 3px, #f4f7fa 3px 6px); box-shadow: 0 0 0 1px #c7d0d9; }
+.fd-tk-b { background: var(--fd-amb); box-shadow: inset 0 -3px 0 #c98f1d; }
+.fd-tk-h { width: 0 !important; height: 12px !important; border-left: 2px dashed var(--fd-navy); margin: 0 3px; }
 .fd-eps { display: grid; gap: 12px; margin-top: 12px; }
 .fd-ep { display: grid; grid-template-columns: 6px minmax(0, 1fr); background: #fff; box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); }
 .fd-ep > i { background: #c7d0d9; }
@@ -489,6 +503,7 @@ CSS = """
   box-shadow: inset 0 -3px 0 var(--r, #5d6975); font: 700 14px var(--fd-e); letter-spacing: .03em; transition: background-color .15s; }
 .fd-pp:hover, .fd-pp:focus-visible { background: var(--fd-amb-l); }
 .fd-pp:focus-visible { outline: 3px solid var(--fd-amb); outline-offset: 1px; }
+.fd-vr { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 2px; background: var(--r); color: #fff; font: 700 11px/1 var(--fd-e); letter-spacing: 0; }
 .fd-pp.g { --r: #2e7d4f; } .fd-pp.e { --r: #5d6975; } .fd-pp.p { --r: #b3362b; }
 .fd-pie { margin-top: 14px; }
 /* por dónde ataca */
@@ -504,7 +519,7 @@ CSS = """
 .fd-g { fill: #f0b23e; stroke: #12263a; stroke-width: .55; }
 .fd-key { display: flex; gap: 6px 16px; flex-wrap: wrap; margin: 10px 0 0; font: 400 12.5px var(--fd-l); color: var(--fd-mut); }
 .fd-key i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: -1px; border-radius: 50%; }
-.fd-k-t { background: #fff; box-shadow: 0 0 0 1px #9aa7b4; } .fd-k-g { background: #f0b23e; box-shadow: 0 0 0 1.5px #12263a; } .fd-k-c { border-radius: 0 !important; background: rgba(240,178,62,.45); }
+.fd-k-t { background: #fff; box-shadow: 0 0 0 1px #9aa7b4; } .fd-k-g { background: #f0b23e; box-shadow: 0 0 0 1.5px #12263a; } .fd-k-c { border-radius: 0 !important; background: #508448; box-shadow: 0 0 0 1px rgba(18,38,58,.35); }   /* el mismo verde que los lados del campo */
 .fd-pa .fd-rw { grid-template-columns: 80px minmax(0, 1fr) 118px; }
 @media (max-width: 760px) {
   .fd-g2, .fd-campo { grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -566,7 +581,7 @@ JS_FD = r"""
 
   // ---------------------------------------------------------------- 1 · cómo le llegan los goles
   const TIPOS = [["Pase", "Pase de un compañero, al pie o a la cabeza"], ["Pase en profundidad", "A la espalda de la defensa"], ["Centro", "Balón colgado al área desde un lado"],
-    ["Balón parado", "Córner o falta"], ["Contraataque", "Salida rápida tras robar el balón"], ["Sin pase", "Jugada suya"], ["Penalti", "Desde los once metros"]];
+    ["Balón parado", "Faltas y otras jugadas a balón parado"], ["Contraataque", "Salida rápida tras robar el balón"], ["Sin pase", "Jugada suya"], ["Penalti", "Desde los once metros"], ["Córner", "Tras un saque de esquina"]];
   const CUERPO = [["Pie izquierdo", "Con la zurda"], ["Pie derecho", "Con la diestra"], ["De cabeza", "Remate de cabeza"]];
   const MUCHO = 0.12;   // si la liga marca al menos el 12 % de sus goles así, la fila sale aunque sea un cero
   const fila = (lab, aclara, k, n, kl, nl, cls) => { const me = pc(k, n), lg = pc(kl, nl);
@@ -600,7 +615,7 @@ JS_FD = r"""
       const todos1 = otros.length && otros.every(x => x[1][0] === 1);
       socio = `<div class="fd-socio"><small>${unico ? "Su socio" : "Sus socios"}</small><div class="fd-sn">${lista(tops.map(N))}</div>
         <p>${W(w(top))} de sus ${w(n)} goles${unico ? "" : " cada uno"}.${unico && segundo ? ` Nadie más le ha dado más de ${w(segundo, "uno")}.` : ""}</p>
-        <div class="fd-sq" aria-hidden="true">${Array.from({length: n}, (_, i) => `<i class="${i < top ? "on" : ""}" style="--i:${i}"></i>`).join("")}</div>
+        <div class="fd-sqs" aria-hidden="true">${tops.map(x => `<div class="fd-sqr">${unico ? "" : `<span>${esc(x[0])}</span>`}<div class="fd-sq" style="--n:${n}">${Array.from({length: n}, (_, i) => `<i class="${i < top ? "on" : ""}" style="--i:${i}"></i>`).join("")}</div></div>`).join("")}</div>
         ${otros.length ? `<p class="fd-otros">${todos1
           ? `${otros.length === 1 ? "Otro compañero le ha dado un gol" : `Otros ${w(otros.length)} compañeros le han dado un gol cada uno`}: ${lista(otros.slice(0, 6).map(N))}${otros.length > 6 ? ` y ${otros.length - 6} más` : ""}.`
           : `Los demás: ${lista(otros.slice(0, 6).map(x => `${N(x)} (${x[1][0]})`))}${otros.length > 6 ? ` y ${otros.length - 6} más` : ""}.`}</p>` : ""}</div>`;
@@ -609,7 +624,7 @@ JS_FD = r"""
       return `<div class="fd-gr" style="--i:${i}"><a class="fd-go" href="${esc(href(m))}" aria-label="Ver el partido contra ${esc(riv)}, minuto ${mi}"></a>
         <div class="fd-j"><span class="fd-m">J</span>${j}</div><div class="fd-rv">${cr(c, 22)}<span>${esc(riv)}</span></div><div class="fd-mn">${mi}'</div>
         <div class="fd-c4"><span class="fd-m">Pase de</span>${pa ? nm(pa, pid) : '<span class="fd-dim">—</span>'}</div>
-        <div class="fd-c5"><span class="fd-tg${t === 5 || t === 6 ? " sp" : ""}">${esc(TIPOS[t][0])}</span></div>
+        <div class="fd-c5"><span class="fd-tg${t === 5 || t === 6 || t === 7 ? " sp" : ""}">${esc(TIPOS[t][0])}</span></div>
         <div class="fd-c6"><span class="fd-m">Remate</span>${cu < 3 ? esc(CUERPO[cu][0]) : "—"}</div></div>`; }).join("");
     return sec("fd-go-s", "Cómo le llegan los goles", `<p class="fd-txt">${frase}</p>
       <div class="fd-g2"><div class="fd-bl"><h4>De qué tipo son</h4>${tipos.map(x => fila(x[0][0], x[0][1], x[1], n, x[2], nl)).join("")}
@@ -639,16 +654,17 @@ JS_FD = r"""
     for (let m = 7; m < 17; m++) { const s = `${m < 12 ? 2026 : 2027}-${String(m % 12 + 1).padStart(2, "0")}-01`; tira += `<div class="fd-ms" style="left:${pos(s).toFixed(2)}%">${MC[m % 12]}</div>`; }
     if (hoy > ini && hoy < fin) tira += `<div class="fd-hoy" style="left:${pos(hoy).toFixed(2)}%"></div>`;
     tira += `</div>`;
+    const leyenda = `<p class="fd-tk">${B.i > ini ? `<span><i class="fd-tk-s"></i>Sin datos apuntados</span>` : ""}<span><i class="fd-tk-b"></i>De baja</span>${hoy > ini && hoy < fin ? `<span><i class="fd-tk-h"></i>Hoy</span>` : ""}</p>`;
     const tarjetas = E.map((x, i) => {
       const a = dd(x.d), abierta = !x.h, nd = dias(x.d, x.h || hoy) + 1;
       const f = abierta ? `Desde el ${dl(x.d)}` : x.h === x.d ? `El ${dl(x.d)}` : (dd(x.h).m === a.m && dd(x.h).y === a.y) ? `Del ${a.d} al ${dl(x.h)}` : `Del ${dl(x.d)} al ${dl(x.h)}`;
       const pp = x.p.map(p => { const g = p[4] > p[5] ? "g" : p[4] < p[5] ? "p" : "e", r = g === "g" ? "victoria" : g === "p" ? "derrota" : "empate";
-        return `<a class="fd-pp ${g}" href="${esc(href(p[1]))}" aria-label="${esc(p[3])}, ${p[6] ? "en casa" : "fuera"}, el ${dl(p[0])}: ${r} por ${p[4]}-${p[5]}" title="${esc(p[3])} · ${p[6] ? "en casa" : "fuera"} · ${dl(p[0])}">${cr(p[2], 20)}${p[4]}-${p[5]}</a>`; }).join("");
+        return `<a class="fd-pp ${g}" href="${esc(href(p[1]))}" aria-label="${esc(p[3])}, ${p[6] ? "en casa" : "fuera"}, el ${dl(p[0])}: ${r} por ${p[4]}-${p[5]}" title="${esc(p[3])} · ${p[6] ? "en casa" : "fuera"} · ${dl(p[0])}">${cr(p[2], 20)}${p[4]}-${p[5]}<b class="fd-vr" aria-hidden="true">${g === "g" ? "V" : g === "p" ? "D" : "E"}</b></a>`; }).join("");
       let cab = x.p.length ? `${abierta ? "Se ha perdido" : "Se perdió"} ${w(x.p.length)} ${x.p.length === 1 ? "partido" : "partidos"} de su equipo` : abierta ? "Todavía no se ha perdido ningún partido" : "No se perdió ningún partido";
       if (abierta && x.q) cab += `. Le ${x.q === 1 ? "queda un partido" : `quedan ${w(x.q)} partidos`} por jugar hasta esa fecha`;
       return `<article class="fd-ep${abierta ? " on" : ""}" style="--i:${i}"><i></i><div><div class="fd-ef"><b>${f}</b><span class="fd-dias">${nd} ${nd === 1 ? "día" : "días"}</span>${x.v && abierta ? `<span class="fd-vp">Vuelta prevista · ${dl(x.v)}</span>` : ""}</div>
         ${x.m ? `<p class="fd-mo">${esc(x.m)}</p>` : ""}<p class="fd-pc">${esc(cab)}</p>${pp ? `<div class="fd-ps">${pp}</div>` : ""}</div></article>`; }).join("");
-    return sec("fd-ba-s", "Lesiones y bajas", `${resumen}<p class="fd-tira-t">La temporada por meses</p>${tira}<div class="fd-eps">${tarjetas}</div>
+    return sec("fd-ba-s", "Lesiones y bajas", `${resumen}<p class="fd-tira-t">La temporada por meses</p>${tira}${leyenda}<div class="fd-eps">${tarjetas}</div>
       <p class="fd-nota fd-pie">Bajas apuntadas desde el ${dly(B.i)}.</p>`);
   }
 
