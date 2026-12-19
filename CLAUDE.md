@@ -22,6 +22,10 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   arreglos de formato y coherencia (lo que deja algo igual que el resto de la web, sin cambiar qué se enseña) los decide
   y los aplica Claude sin preguntar uno por uno; se le enseña el antes y el después **en tanda** antes de actualizar lo
   público. Se sigue preguntando (con boceto) por lo nuevo: secciones, datos o funciones que no existían.
+- **Sin frenarse por el visto bueno** (19/12/2026, noche: «no te tomes todo al pie de la letra… que me lo pidas digo»):
+  lo que ya aprobó, los arreglos y la coherencia se aplican y se actualizan **sin esperar su permiso** (tuvo un día
+  entero «A favor y en contra» hecho y sin publicar esperando un antes y después). Una vista previa solo cuando de
+  verdad haga falta, y entonces **como boceto que pueda abrir** (artifact), nunca como capturas sueltas.
 - Pensar mejoras de forma continua, tanto visuales como de análisis, y **preguntarle cuáles quiere** antes de
   hacerlas, con opciones de sí o no (pedido el 6/12/2026). No se hace una mejora que no haya aprobado; los arreglos
   de fallos sí se hacen y se cuentan.
