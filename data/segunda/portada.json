@@ -6,8 +6,33 @@
   "mid": "2026-27_Burgos_Girona",
   "sid": "p-2026-27-burgos-girona-final",
   "ko": "2026-12-19 18:30:00+01:00",
-  "score": null,
-  "p": null
+  "score": [
+   3,
+   1
+  ],
+  "p": [
+   0.3413998504239552,
+   0.26876355460109147,
+   0.38983659497495315
+  ],
+  "st": {
+   "tiros": [
+    14,
+    8
+   ],
+   "puerta": [
+    4,
+    3
+   ],
+   "corners": [
+    1,
+    3
+   ]
+  },
+  "gol": [
+   [],
+   []
+  ]
  },
  "rows": [
   {
@@ -107,8 +132,33 @@
    "mid": "2026-27_Burgos_Girona",
    "sid": "p-2026-27-burgos-girona-final",
    "ko": "2026-12-19 18:30:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    3,
+    1
+   ],
+   "p": [
+    0.3413998504239552,
+    0.26876355460109147,
+    0.38983659497495315
+   ],
+   "st": {
+    "tiros": [
+     14,
+     8
+    ],
+    "puerta": [
+     4,
+     3
+    ],
+    "corners": [
+     1,
+     3
+    ]
+   },
+   "gol": [
+    [],
+    []
+   ]
   },
   {
    "home": "Real Sociedad B",
@@ -116,8 +166,33 @@
    "mid": "2026-27_RealSociedadB_Córdoba",
    "sid": "p-2026-27-realsociedadb-cordoba-final",
    "ko": "2026-12-19 18:30:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    2,
+    2
+   ],
+   "p": [
+    0.32755353329696263,
+    0.22815624917115407,
+    0.4442902175318833
+   ],
+   "st": {
+    "tiros": [
+     6,
+     13
+    ],
+    "puerta": [
+     3,
+     6
+    ],
+    "corners": [
+     1,
+     7
+    ]
+   },
+   "gol": [
+    [],
+    []
+   ]
   },
   {
    "home": "Ceuta",
@@ -774,7 +849,7 @@
    "md": 19,
    "n": 4,
    "w": 2,
-   "pend": 9
+   "pend": 7
   }
  },
  "jstats": {
@@ -905,10 +980,10 @@
    2
   ],
   "19": [
+   4,
+   13,
    2,
-   5,
    1,
-   0,
    1
   ]
  },
@@ -1240,36 +1315,6 @@
   ]
  },
  "jugados": {
-  "2026-27_Granada_Tenerife": {
-   "st": {
-    "tiros": [
-     20,
-     13
-    ],
-    "puerta": [
-     5,
-     6
-    ],
-    "corners": [
-     5,
-     6
-    ],
-    "pos": 69
-   },
-   "gol": [
-    [],
-    [
-     [
-      "Anes Krdzalic",
-      1
-     ],
-     [
-      "Fabricio",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Andorra_Mallorca": {
    "st": {
     "tiros": [
@@ -1290,36 +1335,6 @@
     [
      [
       "Hugo López",
-      1
-     ]
-    ],
-    []
-   ]
-  },
-  "2026-27_Castellón_Eibar": {
-   "st": {
-    "tiros": [
-     11,
-     7
-    ],
-    "puerta": [
-     4,
-     2
-    ],
-    "corners": [
-     4,
-     2
-    ],
-    "pos": 52
-   },
-   "gol": [
-    [
-     [
-      "Antonio Gala",
-      1
-     ],
-     [
-      "Israel Suero",
       1
      ]
     ],
@@ -1368,6 +1383,37 @@
      ],
      [
       "Ortu",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_LasPalmas_CeltaB": {
+   "st": {
+    "tiros": [
+     17,
+     17
+    ],
+    "puerta": [
+     4,
+     4
+    ],
+    "corners": [
+     6,
+     6
+    ],
+    "pos": 50
+   },
+   "gol": [
+    [
+     [
+      "Jefté",
+      1
+     ]
+    ],
+    [
+     [
+      "Ángel Arcos",
       1
      ]
     ]
@@ -1490,79 +1536,6 @@
     ]
    ]
   },
-  "2026-27_LasPalmas_CeltaB": {
-   "st": {
-    "tiros": [
-     17,
-     17
-    ],
-    "puerta": [
-     4,
-     4
-    ],
-    "corners": [
-     6,
-     6
-    ],
-    "pos": 50
-   },
-   "gol": [
-    [
-     [
-      "Jefté",
-      1
-     ]
-    ],
-    [
-     [
-      "Ángel Arcos",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Eibar_SportingGijón": {
-   "st": {
-    "tiros": [
-     18,
-     14
-    ],
-    "puerta": [
-     9,
-     2
-    ],
-    "corners": [
-     6,
-     5
-    ],
-    "pos": 62
-   },
-   "gol": [
-    [],
-    []
-   ]
-  },
-  "2026-27_Granada_Girona": {
-   "st": {
-    "tiros": [
-     16,
-     7
-    ],
-    "puerta": [
-     2,
-     3
-    ],
-    "corners": [
-     6,
-     3
-    ],
-    "pos": 45
-   },
-   "gol": [
-    [],
-    []
-   ]
-  },
   "2026-27_Córdoba_Castellón": {
    "st": {
     "tiros": [
@@ -1632,6 +1605,48 @@
     []
    ]
   },
+  "2026-27_Eibar_SportingGijón": {
+   "st": {
+    "tiros": [
+     18,
+     14
+    ],
+    "puerta": [
+     9,
+     2
+    ],
+    "corners": [
+     6,
+     5
+    ],
+    "pos": 62
+   },
+   "gol": [
+    [],
+    []
+   ]
+  },
+  "2026-27_Granada_Girona": {
+   "st": {
+    "tiros": [
+     16,
+     7
+    ],
+    "puerta": [
+     2,
+     3
+    ],
+    "corners": [
+     6,
+     3
+    ],
+    "pos": 45
+   },
+   "gol": [
+    [],
+    []
+   ]
+  },
   "2026-27_Valladolid_Tenerife": {
    "st": {
     "tiros": [
@@ -1698,6 +1713,56 @@
     ]
    ]
   },
+  "2026-27_Ceuta_Eibar": {
+   "st": {
+    "tiros": [
+     16,
+     10
+    ],
+    "puerta": [
+     2,
+     4
+    ],
+    "corners": [
+     7,
+     7
+    ],
+    "pos": 52
+   },
+   "gol": [
+    [],
+    [
+     [
+      "Jon Magunacelaya",
+      1
+     ],
+     [
+      "Javier Martón",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Burgos_Girona": {
+   "st": {
+    "tiros": [
+     14,
+     8
+    ],
+    "puerta": [
+     4,
+     3
+    ],
+    "corners": [
+     1,
+     3
+    ]
+   },
+   "gol": [
+    [],
+    []
+   ]
+  },
   "2026-27_Sabadell_LasPalmas": {
    "st": {
     "tiros": [
@@ -1733,34 +1798,24 @@
     ]
    ]
   },
-  "2026-27_Ceuta_Eibar": {
+  "2026-27_RealSociedadB_Córdoba": {
    "st": {
     "tiros": [
-     16,
-     10
+     6,
+     13
     ],
     "puerta": [
-     2,
-     4
+     3,
+     6
     ],
     "corners": [
-     7,
+     1,
      7
-    ],
-    "pos": 52
+    ]
    },
    "gol": [
     [],
-    [
-     [
-      "Jon Magunacelaya",
-      1
-     ],
-     [
-      "Javier Martón",
-      1
-     ]
-    ]
+    []
    ]
   }
  },
@@ -1784,13 +1839,22 @@
    "mv": 0
   },
   {
+   "team": "Burgos",
+   "pj": 19,
+   "pts": 33,
+   "dg": 3,
+   "gf": 28,
+   "form": "GPGPG",
+   "mv": 3
+  },
+  {
    "team": "Eibar",
    "pj": 19,
    "pts": 32,
    "dg": 9,
    "gf": 28,
    "form": "GEPEG",
-   "mv": 4
+   "mv": 3
   },
   {
    "team": "Granada",
@@ -1799,16 +1863,16 @@
    "dg": 7,
    "gf": 25,
    "form": "EGEPE",
-   "mv": -1
+   "mv": -2
   },
   {
    "team": "Girona",
-   "pj": 18,
+   "pj": 19,
    "pts": 31,
-   "dg": 13,
-   "gf": 30,
-   "form": "GGPGE",
-   "mv": -1
+   "dg": 11,
+   "gf": 31,
+   "form": "GPGEP",
+   "mv": -2
   },
   {
    "team": "Mallorca",
@@ -1817,24 +1881,15 @@
    "dg": 9,
    "gf": 20,
    "form": "EEGPG",
-   "mv": -1
-  },
-  {
-   "team": "Burgos",
-   "pj": 18,
-   "pts": 30,
-   "dg": 1,
-   "gf": 25,
-   "form": "PGPGP",
-   "mv": -1
+   "mv": -2
   },
   {
    "team": "Córdoba",
-   "pj": 18,
-   "pts": 29,
+   "pj": 19,
+   "pts": 30,
    "dg": 5,
-   "gf": 36,
-   "form": "EGGGP",
+   "gf": 38,
+   "form": "GGGPE",
    "mv": 0
   },
   {
@@ -1928,22 +1983,22 @@
    "mv": 0
   },
   {
+   "team": "Real Sociedad B",
+   "pj": 19,
+   "pts": 17,
+   "dg": -11,
+   "gf": 23,
+   "form": "PPGPE",
+   "mv": 1
+  },
+  {
    "team": "Celta B",
    "pj": 18,
    "pts": 16,
    "dg": -8,
    "gf": 23,
    "form": "PEEPE",
-   "mv": 0
-  },
-  {
-   "team": "Real Sociedad B",
-   "pj": 18,
-   "pts": 16,
-   "dg": -11,
-   "gf": 21,
-   "form": "EPPGP",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Cádiz",
@@ -2036,7 +2091,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-19T20:16:58.794527+01:00",
+ "updated": "2026-12-19T20:56:21.851688+01:00",
  "datos": [
   {
    "t": "Castellón",
@@ -2054,13 +2109,18 @@
    "txt": "de media entre los que juegan: el equipo más veterano de Segunda."
   },
   {
+   "t": "Burgos",
+   "k": "26 puntos",
+   "txt": "en casa: nadie ha sumado tantos en su estadio."
+  },
+  {
    "t": "Castellón",
    "k": "23 puntos",
    "txt": "lejos de casa: el mejor visitante de Segunda."
   },
   {
    "t": "Córdoba",
-   "k": "36 goles",
+   "k": "38 goles",
    "txt": "marcados: el equipo más goleador de Segunda."
   },
   {
@@ -2085,18 +2145,18 @@
   },
   {
    "t": "Córdoba",
-   "k": "16,1 tiros",
+   "k": "15,9 tiros",
    "txt": "por partido: nadie remata tanto."
-  },
-  {
-   "t": "Ceuta",
-   "k": "6,3 córneres",
-   "txt": "a favor por partido: nadie bota tantos."
   },
   {
    "t": "Córdoba",
    "k": "1,81",
    "txt": "goles esperados por partido: nadie genera tantas ocasiones."
+  },
+  {
+   "t": "Córdoba",
+   "k": "64 amarillas",
+   "txt": "en 19 partidos: el equipo más amonestado de Segunda."
   },
   {
    "t": "Almería",
@@ -2117,20 +2177,15 @@
    "t": "Almería",
    "k": "36 puntos",
    "txt": "si los partidos acabaran en el descanso: sería el líder."
-  },
-  {
-   "t": "Córdoba",
-   "k": "13 partidos",
-   "txt": "seguidos marcando: la racha más larga que hay ahora en Segunda."
   }
  ],
  "cifras": {
   "liga": "Segunda",
   "temporada": "2026-27",
-  "partidos": 200,
-  "goles": 536,
-  "local": 92,
-  "empates": 50,
+  "partidos": 202,
+  "goles": 544,
+  "local": 93,
+  "empates": 51,
   "fuera": 58,
   "cero": 115,
   "goleadas": 24,

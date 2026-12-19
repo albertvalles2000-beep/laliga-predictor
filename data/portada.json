@@ -111,8 +111,33 @@
    "mid": "2026-27_Osasuna_Villarreal",
    "sid": "p-2026-27-osasuna-villarreal-final",
    "ko": "2026-12-19 18:30:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    1,
+    3
+   ],
+   "p": [
+    0.3144537345800871,
+    0.2709107355649488,
+    0.41463552985496416
+   ],
+   "st": {
+    "tiros": [
+     15,
+     15
+    ],
+    "puerta": [
+     6,
+     6
+    ],
+    "corners": [
+     3,
+     5
+    ]
+   },
+   "gol": [
+    [],
+    []
+   ]
   },
   {
    "home": "Valencia",
@@ -710,7 +735,7 @@
    "md": 17,
    "n": 4,
    "w": 0,
-   "pend": 8
+   "pend": 7
   }
  },
  "jstats": {
@@ -827,11 +852,11 @@
    1
   ],
   "17": [
-   2,
-   6,
+   3,
+   10,
    1,
    0,
-   1
+   2
   ],
   "23": [
    2,
@@ -943,36 +968,6 @@
   ]
  },
  "jugados": {
-  "2026-27_Getafe_Valencia": {
-   "st": {
-    "tiros": [
-     19,
-     5
-    ],
-    "puerta": [
-     4,
-     3
-    ],
-    "corners": [
-     6,
-     1
-    ],
-    "pos": 60
-   },
-   "gol": [
-    [],
-    [
-     [
-      "Arnaut Danjuma",
-      2
-     ],
-     [
-      "Pepelu",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_AtléticodeMadrid_RealBetis": {
    "st": {
     "tiros": [
@@ -1146,67 +1141,6 @@
     []
    ]
   },
-  "2026-27_Villarreal_RayoVallecano": {
-   "st": {
-    "tiros": [
-     23,
-     13
-    ],
-    "puerta": [
-     7,
-     2
-    ],
-    "corners": [
-     9,
-     5
-    ],
-    "pos": 66
-   },
-   "gol": [
-    [
-     [
-      "Nicolas Pépé",
-      1
-     ],
-     [
-      "Pape Gueye",
-      1
-     ]
-    ],
-    []
-   ]
-  },
-  "2026-27_RealBetis_Racing": {
-   "st": {
-    "tiros": [
-     23,
-     8
-    ],
-    "puerta": [
-     6,
-     4
-    ],
-    "corners": [
-     7,
-     2
-    ],
-    "pos": 60
-   },
-   "gol": [
-    [
-     [
-      "Isco",
-      1
-     ]
-    ],
-    [
-     [
-      "Yassir Zabiri",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Levante_Alavés": {
    "st": {
     "tiros": [
@@ -1236,6 +1170,36 @@
       3
      ]
     ]
+   ]
+  },
+  "2026-27_Villarreal_RayoVallecano": {
+   "st": {
+    "tiros": [
+     23,
+     13
+    ],
+    "puerta": [
+     7,
+     2
+    ],
+    "corners": [
+     9,
+     5
+    ],
+    "pos": 66
+   },
+   "gol": [
+    [
+     [
+      "Nicolas Pépé",
+      1
+     ],
+     [
+      "Pape Gueye",
+      1
+     ]
+    ],
+    []
    ]
   },
   "2026-27_Málaga_Barcelona": {
@@ -1274,6 +1238,67 @@
       1
      ]
     ]
+   ]
+  },
+  "2026-27_RealBetis_Racing": {
+   "st": {
+    "tiros": [
+     23,
+     8
+    ],
+    "puerta": [
+     6,
+     4
+    ],
+    "corners": [
+     7,
+     2
+    ],
+    "pos": 60
+   },
+   "gol": [
+    [
+     [
+      "Isco",
+      1
+     ]
+    ],
+    [
+     [
+      "Yassir Zabiri",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_RealSociedad_Getafe": {
+   "st": {
+    "tiros": [
+     13,
+     12
+    ],
+    "puerta": [
+     5,
+     3
+    ],
+    "corners": [
+     10,
+     3
+    ],
+    "pos": 72
+   },
+   "gol": [
+    [
+     [
+      "Mikel Oyarzabal",
+      1
+     ],
+     [
+      "Carlos Soler",
+      1
+     ]
+    ],
+    []
    ]
   },
   "2026-27_RealMadrid_Osasuna": {
@@ -1388,36 +1413,6 @@
     ]
    ]
   },
-  "2026-27_RealSociedad_Getafe": {
-   "st": {
-    "tiros": [
-     13,
-     12
-    ],
-    "puerta": [
-     5,
-     3
-    ],
-    "corners": [
-     10,
-     3
-    ],
-    "pos": 72
-   },
-   "gol": [
-    [
-     [
-      "Mikel Oyarzabal",
-      1
-     ],
-     [
-      "Carlos Soler",
-      1
-     ]
-    ],
-    []
-   ]
-  },
   "2026-27_Espanyol_CeltadeVigo": {
    "st": {
     "tiros": [
@@ -1484,6 +1479,26 @@
       1
      ]
     ],
+    []
+   ]
+  },
+  "2026-27_Osasuna_Villarreal": {
+   "st": {
+    "tiros": [
+     15,
+     15
+    ],
+    "puerta": [
+     6,
+     6
+    ],
+    "corners": [
+     3,
+     5
+    ]
+   },
+   "gol": [
+    [],
     []
    ]
   },
@@ -1565,13 +1580,22 @@
    "mv": 0
   },
   {
+   "team": "Villarreal",
+   "pj": 17,
+   "pts": 27,
+   "dg": 8,
+   "gf": 29,
+   "form": "PGGGG",
+   "mv": 2
+  },
+  {
    "team": "Real Sociedad",
    "pj": 17,
    "pts": 25,
    "dg": -6,
    "gf": 28,
    "form": "PPPPG",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Athletic Club",
@@ -1580,16 +1604,7 @@
    "dg": 9,
    "gf": 26,
    "form": "EPGEE",
-   "mv": 0
-  },
-  {
-   "team": "Villarreal",
-   "pj": 16,
-   "pts": 24,
-   "dg": 6,
-   "gf": 26,
-   "form": "GPGGG",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Espanyol",
@@ -1629,11 +1644,11 @@
   },
   {
    "team": "Osasuna",
-   "pj": 16,
+   "pj": 17,
    "pts": 19,
-   "dg": -13,
-   "gf": 16,
-   "form": "EGEGP",
+   "dg": -15,
+   "gf": 17,
+   "form": "GEGPP",
    "mv": -1
   },
   {
@@ -1772,7 +1787,7 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-19T20:42:37.563516+01:00",
+ "updated": "2026-12-19T20:52:26.315021+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -1853,11 +1868,11 @@
  "cifras": {
   "liga": "Primera",
   "temporada": "2026-27",
-  "partidos": 164,
-  "goles": 501,
+  "partidos": 165,
+  "goles": 505,
   "local": 67,
   "empates": 43,
-  "fuera": 54,
+  "fuera": 55,
   "cero": 84,
   "goleadas": 36,
   "remontadas": 20,
