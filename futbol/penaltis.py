@@ -2,8 +2,8 @@
 
 Sale de la narración jugada a jugada (`pbp_shots`, situación «penalti»): quién tiró cada penalti de su equipo en Liga, en
 qué minuto y cómo acabó (gol, parado, fuera o al palo). En la ficha del equipo, los de esta temporada y, si este año aún
-no ha tirado ninguno o hay pocos, los de la pasada que siguen en la plantilla; en la ficha de un partido por jugar, los
-lanzadores de los dos equipos en una franja.
+no ha tirado ninguno o hay pocos, los de la pasada que siguen en la plantilla. (La franja de la ficha del partido pasó a
+`quien_tira.py` el 19/12/2026.)
 """
 from __future__ import annotations
 
@@ -123,23 +123,6 @@ def equipo_html(team: str, season: str, jl) -> tuple[str, str] | None:
                             f"la cruz, parado, fuera o al palo. Toca o pasa el ratón por cada uno para ver el partido.</p>")
 
 
-def partido_html(r, season: str, jl) -> str:
-    """La franja «Quién tira los penaltis» de la ficha de un partido por jugar (vacía si no se sabe de ninguno)."""
-    from . import crests, nombres
-    if getattr(r, "fthg", None) == getattr(r, "fthg", None) and getattr(r, "fthg", None) is not None:
-        return ""
-    cols, hay = [], False
-    for team in (r.home, r.away):
-        L = lanzadores(team, season)[:2]
-        hay = hay or bool(L)
-        li = "".join(_fila(o, team, jl, i, "<em class='pn-e'>La temporada pasada</em>" if o["pasada"] else "")
-                     for i, o in enumerate(L)) or "<li class='pn-0'>Aún no ha tirado ninguno</li>"
-        cols.append(f"<div><h4>{crests.img(team, 18)}{e(nombres.corto(team))}</h4><ul class='pn-l'>{li}</ul></div>")
-    if not hay:
-        return ""
-    return f"<div class='panel pnp'><h3>Quién tira los penaltis</h3><div class='pnp-c'>{''.join(cols)}</div></div>"
-
-
 CSS = """
 .pn-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .pn-l li { display: grid; grid-template-columns: minmax(0, 1fr) auto 76px; align-items: center; gap: 12px; padding: 9px 12px; background: #fff; border-left: 3px solid #f0b23e; border-bottom: 1px solid #e3e9f0; }
@@ -155,8 +138,6 @@ CSS = """
 .pn-b.x::before, .pn-b.x::after { content: ""; position: absolute; left: 7px; top: 3px; width: 2px; height: 10px; background: #b3261e; transform: rotate(45deg); }
 .pn-b.x::after { transform: rotate(-45deg); }
 .pn-c { font: 400 19px/1 var(--titular, "Anton"), sans-serif; color: #12263a; text-align: right; font-variant-numeric: tabular-nums; }
-.pnp-c { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
-.pnp h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font: 600 13px var(--display); color: #12263a; }
-@media (max-width: 640px) { .pn-l li { grid-template-columns: minmax(0, 1fr) 70px; } .pn-l li.un { grid-template-columns: minmax(0, 1fr) auto; } .pnp .pn-l li { grid-template-columns: minmax(0, 1fr) auto auto; } .pnp .pn-l li.un { grid-template-columns: minmax(0, 1fr) auto; } .pnp .pn-bs { grid-column: auto; grid-row: auto; justify-content: flex-end; } .pn-bs { grid-column: 1 / -1; justify-content: flex-start; max-width: none; grid-row: 2; } .pnp-c { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .pn-l li { grid-template-columns: minmax(0, 1fr) 70px; } .pn-l li.un { grid-template-columns: minmax(0, 1fr) auto; } .pn-bs { grid-column: 1 / -1; justify-content: flex-start; max-width: none; grid-row: 2; } }
 @media (prefers-reduced-motion: no-preference) { .pn-l li { animation: mv-up .45s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--i, 0) * 60ms); } }
 """

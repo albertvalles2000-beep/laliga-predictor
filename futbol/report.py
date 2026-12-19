@@ -10,6 +10,7 @@ import pandas as pd
 
 from . import b365, config, db, engine, evaluate, jugadores, nombres, recap
 from . import penaltis as _pn   # lanzadores de penaltis (W4, 18/12/2026)
+from . import quien_tira as _qt   # «Quién los tira» en Todos los mercados (19/12/2026)
 from . import en_juego as _ej   # «En juego hoy» (c8, 18/12/2026)
 from . import arbitro as _arb   # ficha del árbitro (c5, 18/12/2026)
 from . import fichas_extra as _fx   # bloques nuevos de las fichas (bocetos aprobados el 10/12/2026)
@@ -7292,7 +7293,6 @@ def match_views(res) -> tuple[str, str]:
     <div class="fr-grid"><div class="fr-l">{_lu}<div class="panel claves"><h3>Claves en números</h3>{prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None), bar=False)}{_quini}{bj_html}</div></div><div class="fr-r">{plan_html(doc, an, r.home, r.away)}{press_html(r.home, r.away, 3)}{form_html(MATCHES_REF.get("m"), r, solo_h2h=True) if MATCHES_REF.get("m") is not None else ''}</div></div>
     {estado_html(r.home, r.away, r.date)}
     {_ej.html_(r, MATCHES_REF["m"], jl) if MATCHES_REF.get("m") is not None else ""}
-    {_pn.partido_html(r, r.season, jl)}
     <div class="panel pp-panel"><div class="pp"><span class="pp-state{' ok' if confirmed else ''}"><span>{e(pp_state)}{pp_auto}</span></span></div></div>
   </div>
   <div class="ftab" data-ft="analisis" hidden>
@@ -7310,6 +7310,7 @@ def match_views(res) -> tuple[str, str]:
   <div class="ftab" data-ft="mercados" hidden>
     {f'<div class="panel"><h3>Estadísticas previstas</h3>{ranges_html(ps_)}</div>' if ranges_html(ps_) else ''}
     {_af.cruce_html(r.home, r.away, _E)}
+    {_qt.html(r, jl)}
     {_mkui.bloque_html(cm, _nm_mk)}
   </div>"""}
   <a class="back" href="#inicio">← Todos los partidos</a>
@@ -9195,7 +9196,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700&display=swap">
-<style>{_bd_css}{CSS}{_arb.CSS}{_ej.CSS}{_pn.CSS}{_evo_css()}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_mt_css}{_fx.CSS}{_fx.COL_CSS}{_fx.DEST_CSS}{_mkui.CSS}{_pq.CSS_PORQUE}
+<style>{_bd_css}{CSS}{_arb.CSS}{_ej.CSS}{_pn.CSS}{_qt.CSS}{_evo_css()}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_mt_css}{_fx.CSS}{_fx.COL_CSS}{_fx.DEST_CSS}{_mkui.CSS}{_pq.CSS_PORQUE}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }}</style>
 {appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + '<!--INT--><a href="#v-interno" data-view="interno" class="tab-int">Interno</a><!--/INT-->', buscar=True)}
@@ -9267,7 +9268,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
               "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
-""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {_web.lab_url_js(config.LIGA)};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _mt_js + _fx.COL_JS + _fx.DEST_JS + _fx.EQ_JS + _mkui.JS + BUSCA_JS + _evo_js() + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
+""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {_web.lab_url_js(config.LIGA)};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _mt_js + _fx.COL_JS + _fx.DEST_JS + _fx.EQ_JS + _mkui.JS + _qt.JS + BUSCA_JS + _evo_js() + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     try:   # los onces dibujados de las fichas cortas, aparte (se cargan al abrir una)
