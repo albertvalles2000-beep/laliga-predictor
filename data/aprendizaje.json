@@ -279,6 +279,13 @@
    "estado": "descartado",
    "nota": "Backtest 2022-26, base con el código del 19/12. V1 (sin selecciones que dependan de la recomendada): acierto de «con más cuota» 46,3→43,4 / 44,7→43,6 % en Primera y 44,2→40,9 / 45,8→41,5 % en Segunda; rentabilidad −6,6→−11,6 / −10,0→−11,0 / −10,2→−16,3 / −7,8→−15,1 %; fallan las dos 29,9→28,2 / 27,8→26,2 / 33,4→31,6 / 30,6→29,7 %. V2 (además P(comb | no R) ≥ 0,6·P): pasa solo en Primera 2024-26. Umbral fijado antes (acierto no más de 1 punto peor y rentabilidad no más de 1 punto peor en las cuatro celdas) no se cumple",
    "probado": "2026-12-19"
+  },
+  "bloque-bajo|tiros": {
+   "primera_vez": "2026-12-19",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Tiros contra un rival que se repliega (20/12): despejes κ −0,02/0,00, Primera +0,01/0,00 %; desde fuera κ −0,02/+0,11, +0,09/+0,31 %; con la fuerza de las cuotas +0,04/+0,06 %; Segunda sin dato en 2024-26. Por quintiles, real/panel 0,99-1,02 sin orden.",
+   "probado": "2026-12-19"
   }
  },
  "semanas": [
