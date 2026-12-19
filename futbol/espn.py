@@ -229,6 +229,13 @@ def usage(team: str, before: pd.Timestamp, season_start: pd.Timestamp, last_n: i
     return g.sort_values("rate", ascending=False)
 
 
+def _clave_nombre(n: str) -> tuple:
+    """(inicial del nombre, apellido) sin tildes ni mayúsculas, para reconocer al mismo jugador con otro nombre."""
+    import unicodedata
+    t = "".join(c for c in unicodedata.normalize("NFD", str(n or "")) if unicodedata.category(c) != "Mn").lower().split()
+    return (t[0][:1], t[-1]) if len(t) > 1 else (t[0] if t else "", "")
+
+
 def auto_bajas(home: str, away: str, kickoff: pd.Timestamp, season_start: pd.Timestamp) -> tuple[list[dict], str]:
     """Bajas deducidas del once confirmado: titulares habituales (>=60% de titularidades en los
     últimos 10 partidos) que no salen de inicio. Devuelve (bajas, estado).
@@ -246,12 +253,17 @@ def auto_bajas(home: str, away: str, kickoff: pd.Timestamp, season_start: pd.Tim
     for team in (home, away):
         xi = {x[0] for x in lu[team] if x[2]}
         conv = {x[0] for x in lu[team]}          # convocados: once + banquillo
+        # ESPN cambia a veces el nombre de un partido a otro («Javier Guerra» / «Javi Guerra», 19/12/2026):
+        # también vale la misma inicial y el mismo apellido
+        xi_k = {_clave_nombre(n) for n in xi}
+        conv_k = {_clave_nombre(n) for n in conv}
         u = usage(team, kickoff, season_start)
         for r in u.itertuples():
-            if r.rate >= 0.6 and r.jugador not in xi:
+            if r.rate >= 0.6 and r.jugador not in xi and _clave_nombre(r.jugador) not in xi_k:
                 imp = "clave" if (r.rate >= 0.85 or r.pos == "POR") else "titular"
                 out.append({"equipo": team, "jugador": r.jugador, "pos": r.pos, "importancia": imp,
-                            "fuente": "once ESPN", "titularidades": f"{r.rate:.0%}", "banquillo": r.jugador in conv})
+                            "fuente": "once ESPN", "titularidades": f"{r.rate:.0%}",
+                            "banquillo": r.jugador in conv or _clave_nombre(r.jugador) in conv_k})
     return out, "once confirmado"
 
 
