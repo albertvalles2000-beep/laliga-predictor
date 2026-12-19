@@ -1,0 +1,17 @@
+{
+  "cronica": "**Previsión:** El Sevilla salía como claro favorito. La previa esperaba el balón repartido, unos 19 remates del Sevilla por 11 del Racing y el partido cerca del área cántabra, con cabezazos, córners y balón parado ante una de las defensas que más remates conceden de Primera. El peligro del Racing estaba en su presión a la salida del Sevilla y en las contras de Zabiri.\n\n**Resultado:** El Sevilla goleó al Racing en el Sánchez-Pizjuán con dos goles antes del descanso. Robbie Ure abrió el marcador en el 14', a la salida de un córner ensayado, y Rubén Vargas hizo el segundo en el 34' al rematar en el segundo palo un centro de Guridi tras una contra. En la segunda parte Fofana estrelló un balón en el palo y los suplentes cerraron la cuenta: Kochorashvili marcó en el 83' a pase de Ejuke y Marc Scuri, en su debut en Primera, hizo el cuarto en el 90'. El Sevilla remató 23 veces, 10 a puerta, por 11 del Racing, tres a puerta, y Agirrezabala hizo siete paradas; el balón fue del Racing, con el 60 %.\n\n**Comparación:** El Sevilla remató más del doble que el Racing y lo hizo por donde decía la previa: tres cabezazos, cinco remates a balón parado, seis córners por dos, y el primer gol salió de un córner. Lo que no se cumplió fue el reparto del balón, y lo explica el marcador: el Sevilla marcó en el 14' y en el 34', se echó atrás, dejó la pelota al Racing y lo buscó a la contra. La presión del Racing tampoco apareció: hizo siete faltas en todo el partido, cuatro en campo rival, por 19 del Sevilla. Zabiri remató una sola vez, en el 56', y lo paró Vlachodimos; ocho de los 11 remates del Racing llegaron desde fuera del área.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Sevilla remató más del doble que el Racing (23 por 11)",
+    "El Sevilla remató de cabeza y a balón parado, y abrió el marcador tras un córner",
+    "El Sevilla sacó seis córners",
+    "Hubo goles: el Sevilla marcó cuatro"
+  ],
+  "fallamos": [
+    "El balón no estuvo repartido: el Racing tuvo el 60 % porque el Sevilla, que marcó en el 14' y en el 34', se lo dejó"
+  ],
+  "revision": "fa7bd005f96ed2dec61ebd5cba2aecda4aefee0df29cc50e93aad86851f9f712",
+  "match_id": "2026-27_Sevilla_Racing",
+  "created_at": "2026-12-19T17:40:40.728902+00:00",
+  "sha256": "daa2fefb5b178f6d5b06ea924dddf3f5b7e970bc961c8bfdf43bf4d7e3dafe2c"
+}

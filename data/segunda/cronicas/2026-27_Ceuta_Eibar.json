@@ -1,0 +1,19 @@
+{
+  "cronica": "**Previsión:** Esperábamos un partido de balón repartido en el Alfonso Murube, con el Eibar como favorito pero sin el Ceuta descartado. El Ceuta tenía que vivir de su volumen de remate y de los córners ante un rival que concede muchos tiros, y la duda estaba en la puntería de los dos: la del Ceuta, y la de un Eibar que llevaba tres partidos sin marcar.\n\n**Resultado:** El Eibar ganó 0-2 en Ceuta y se quitó la sequía. Magunacelaya marcó en el minuto 23 y Martón, que había salido del banquillo en el 62', sentenció en el 65' con un pase de Guruzeta. El Ceuta remató 15 veces por 10 del Eibar, pero solo dos de sus tiros fueron a puerta, por cuatro de los visitantes. Sadik, el nueve local, se fue sin gol tras tres remates, y los córners acabaron siete para cada uno. Es la primera victoria del Eibar desde el 3-0 al Burgos de finales de noviembre.\n\n**Comparación:** El Ceuta remató más, como se esperaba ante un Eibar que concede mucho, y volvió a fallar donde estaba la duda: la puntería. El Eibar se adelantó en el 23' y el Ceuta, que necesitaba marcar primero, ya no pudo hacer gol: con el Eibar por delante, la previa ya le daba el partido muy de cara. No salió la ventaja local en los córners: el Eibar, que saca menos de cuatro por partido, igualó los siete del Ceuta. La sequía visitante, el riesgo principal de la previa, se acabó con un gol antes del descanso y otro de Martón, al que situábamos en la pareja de puntas con Bautista y que empezó en el banquillo. En la quiniela salió el 2, el signo del favorito: el Eibar marcó primero y el Ceuta no tuvo acierto para darle la vuelta.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Eibar, favorito, ganó",
+    "El Ceuta remató más que el Eibar y le faltó puntería",
+    "El partido lo decidió el acierto: el Eibar marcó dos con cuatro tiros a puerta",
+    "Con el Eibar por delante, el Ceuta no supo darle la vuelta",
+    "El 2 de la quiniela"
+  ],
+  "fallamos": [
+    "La ventaja del Ceuta en los córners: acabaron siete para cada uno",
+    "Martón, al que situábamos junto a Bautista arriba, empezó en el banquillo"
+  ],
+  "revision": "a9d4291b18d7093a18e4f0f09fa7e69940c4c7eda8ff15b6bf1a0f80dc67ff9e",
+  "match_id": "2026-27_Ceuta_Eibar",
+  "created_at": "2026-12-19T17:40:43.855565+00:00",
+  "sha256": "1d90c380f475dbdb11ba06421637defd3b480487ec5469e8bc34b42e1efa75a0"
+}

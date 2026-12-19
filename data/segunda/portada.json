@@ -137,8 +137,33 @@
    "mid": "2026-27_Ceuta_Eibar",
    "sid": "p-2026-27-ceuta-eibar-final",
    "ko": "2026-12-19 16:15:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    0,
+    2
+   ],
+   "p": [
+    0.26271125329851247,
+    0.2367357338438173,
+    0.5005530128576703
+   ],
+   "st": {
+    "tiros": [
+     15,
+     10
+    ],
+    "puerta": [
+     2,
+     4
+    ],
+    "corners": [
+     7,
+     7
+    ]
+   },
+   "gol": [
+    [],
+    []
+   ]
   },
   {
    "home": "Sabadell",
@@ -734,7 +759,7 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 51,
+   "n": 53,
    "w": 32
   },
   "prueba": {
@@ -749,9 +774,9 @@
   },
   "jornada": {
    "md": 19,
-   "n": 2,
+   "n": 4,
    "w": 2,
-   "pend": 10
+   "pend": 9
   }
  },
  "jstats": {
@@ -882,11 +907,11 @@
    2
   ],
   "19": [
-   1,
-   3,
+   2,
+   5,
    1,
    0,
-   0
+   1
   ]
  },
  "gmin": {
@@ -1201,45 +1226,6 @@
   ]
  },
  "jugados": {
-  "2026-27_Córdoba_LasPalmas": {
-   "st": {
-    "tiros": [
-     19,
-     12
-    ],
-    "puerta": [
-     7,
-     5
-    ],
-    "corners": [
-     3,
-     3
-    ],
-    "pos": 59
-   },
-   "gol": [
-    [
-     [
-      "Percan",
-      2
-     ],
-     [
-      "Cristian Carracedo",
-      1
-     ],
-     [
-      "Kevin Villodres",
-      1
-     ]
-    ],
-    [
-     [
-      "Ale García",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Granada_Tenerife": {
    "st": {
     "tiros": [
@@ -1732,6 +1718,26 @@
      ]
     ]
    ]
+  },
+  "2026-27_Ceuta_Eibar": {
+   "st": {
+    "tiros": [
+     15,
+     10
+    ],
+    "puerta": [
+     2,
+     4
+    ],
+    "corners": [
+     7,
+     7
+    ]
+   },
+   "gol": [
+    [],
+    []
+   ]
   }
  },
  "table": [
@@ -1754,13 +1760,22 @@
    "mv": 0
   },
   {
+   "team": "Eibar",
+   "pj": 19,
+   "pts": 32,
+   "dg": 9,
+   "gf": 28,
+   "form": "GEPEG",
+   "mv": 4
+  },
+  {
    "team": "Granada",
    "pj": 18,
    "pts": 32,
    "dg": 7,
    "gf": 25,
    "form": "EGEPE",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Girona",
@@ -1769,7 +1784,7 @@
    "dg": 13,
    "gf": 30,
    "form": "GGPGE",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Mallorca",
@@ -1778,7 +1793,7 @@
    "dg": 9,
    "gf": 20,
    "form": "EEGPG",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Burgos",
@@ -1787,16 +1802,7 @@
    "dg": 1,
    "gf": 25,
    "form": "PGPGP",
-   "mv": 0
-  },
-  {
-   "team": "Eibar",
-   "pj": 18,
-   "pts": 29,
-   "dg": 7,
-   "gf": 26,
-   "form": "PGEPE",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Córdoba",
@@ -1926,11 +1932,11 @@
   },
   {
    "team": "Ceuta",
-   "pj": 18,
+   "pj": 19,
    "pts": 7,
-   "dg": -25,
+   "dg": -27,
    "gf": 16,
-   "form": "PPPEE",
+   "form": "PPEEP",
    "mv": 0
   }
  ],
@@ -2006,7 +2012,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-19T18:06:04.545907+01:00",
+ "updated": "2026-12-19T18:46:21.250655+01:00",
  "datos": [
   {
    "t": "Castellón",
@@ -2040,7 +2046,7 @@
   },
   {
    "t": "Ceuta",
-   "k": "11 partidos",
+   "k": "12 partidos",
    "txt": "seguidos sin ganar: la racha más larga que hay ahora en Segunda."
   },
   {
@@ -2059,14 +2065,14 @@
    "txt": "por partido: nadie remata tanto."
   },
   {
+   "t": "Ceuta",
+   "k": "6,3 córneres",
+   "txt": "a favor por partido: nadie bota tantos."
+  },
+  {
    "t": "Córdoba",
    "k": "1,81",
    "txt": "goles esperados por partido: nadie genera tantas ocasiones."
-  },
-  {
-   "t": "Eibar",
-   "k": "34 amarillas",
-   "txt": "en 18 partidos: el equipo con menos tarjetas de Segunda."
   },
   {
    "t": "Almería",
@@ -2092,15 +2098,15 @@
  "cifras": {
   "liga": "Segunda",
   "temporada": "2026-27",
-  "partidos": 199,
-  "goles": 534,
+  "partidos": 200,
+  "goles": 536,
   "local": 92,
   "empates": 50,
-  "fuera": 57,
-  "cero": 114,
+  "fuera": 58,
+  "cero": 115,
   "goleadas": 24,
-  "remontadas": 28,
+  "remontadas": 29,
   "descuento": 31,
-  "con_minuto": 180
+  "con_minuto": 181
  }
 }

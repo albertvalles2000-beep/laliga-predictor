@@ -2939,6 +2939,19 @@
     "https://www.mundodeportivo.com/futbol/eldense/20261214/1004263171/andorra-remonta-sobrevive-asedio-eldense.html"
    ],
    "registrado": "2026-12-17T08:55:13+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Sevilla_Racing",
+   "partido": "Sevilla - Racing",
+   "fecha": "2026-12-19",
+   "marcador": "4-0",
+   "clave": "tesis|3",
+   "categoria": "marcador",
+   "causa": "El Sevilla marcó en el 14' y en el 34' y, con 2-0 al descanso, dejó el balón al Racing: se quedó en el 39,9 % de posesión, aunque remató 23 veces por 11.",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-19T17:35:19+00:00"
   }
  ]
 }

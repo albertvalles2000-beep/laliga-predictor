@@ -124,8 +124,33 @@
    "mid": "2026-27_Valencia_Espanyol",
    "sid": "p-2026-27-valencia-espanyol-final",
    "ko": "2026-12-19 16:15:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    0,
+    2
+   ],
+   "p": [
+    0.4358219102999177,
+    0.289646509546146,
+    0.27453158015393614
+   ],
+   "st": {
+    "tiros": [
+     14,
+     13
+    ],
+    "puerta": [
+     4,
+     6
+    ],
+    "corners": [
+     7,
+     7
+    ]
+   },
+   "gol": [
+    [],
+    []
+   ]
   },
   {
    "home": "Sevilla",
@@ -662,7 +687,7 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 48,
+   "n": 50,
    "w": 26
   },
   "prueba": {
@@ -677,9 +702,9 @@
   },
   "jornada": {
    "md": 17,
-   "n": 2,
+   "n": 4,
    "w": 0,
-   "pend": 9
+   "pend": 8
   }
  },
  "jstats": {
@@ -796,11 +821,11 @@
    1
   ],
   "17": [
-   1,
-   4,
+   2,
+   6,
    1,
    0,
-   0
+   1
   ],
   "23": [
    2,
@@ -896,37 +921,6 @@
   ]
  },
  "jugados": {
-  "2026-27_AthleticClub_RealMadrid": {
-   "st": {
-    "tiros": [
-     18,
-     9
-    ],
-    "puerta": [
-     5,
-     3
-    ],
-    "corners": [
-     8,
-     4
-    ],
-    "pos": 59
-   },
-   "gol": [
-    [
-     [
-      "Aymeric Laporte",
-      1
-     ]
-    ],
-    [
-     [
-      "Dean Huijsen",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Getafe_Valencia": {
    "st": {
     "tiros": [
@@ -1130,6 +1124,67 @@
     []
    ]
   },
+  "2026-27_Villarreal_RayoVallecano": {
+   "st": {
+    "tiros": [
+     23,
+     13
+    ],
+    "puerta": [
+     7,
+     2
+    ],
+    "corners": [
+     9,
+     5
+    ],
+    "pos": 66
+   },
+   "gol": [
+    [
+     [
+      "Nicolas Pépé",
+      1
+     ],
+     [
+      "Pape Gueye",
+      1
+     ]
+    ],
+    []
+   ]
+  },
+  "2026-27_RealBetis_Racing": {
+   "st": {
+    "tiros": [
+     23,
+     8
+    ],
+    "puerta": [
+     6,
+     4
+    ],
+    "corners": [
+     7,
+     2
+    ],
+    "pos": 60
+   },
+   "gol": [
+    [
+     [
+      "Isco",
+      1
+     ]
+    ],
+    [
+     [
+      "Yassir Zabiri",
+      1
+     ]
+    ]
+   ]
+  },
   "2026-27_Levante_Alavés": {
    "st": {
     "tiros": [
@@ -1159,36 +1214,6 @@
       3
      ]
     ]
-   ]
-  },
-  "2026-27_Villarreal_RayoVallecano": {
-   "st": {
-    "tiros": [
-     23,
-     13
-    ],
-    "puerta": [
-     7,
-     2
-    ],
-    "corners": [
-     9,
-     5
-    ],
-    "pos": 66
-   },
-   "gol": [
-    [
-     [
-      "Nicolas Pépé",
-      1
-     ],
-     [
-      "Pape Gueye",
-      1
-     ]
-    ],
-    []
    ]
   },
   "2026-27_Málaga_Barcelona": {
@@ -1229,35 +1254,46 @@
     ]
    ]
   },
-  "2026-27_RealBetis_Racing": {
+  "2026-27_RealMadrid_Osasuna": {
    "st": {
     "tiros": [
-     23,
-     8
+     29,
+     7
     ],
     "puerta": [
-     6,
-     4
+     10,
+     0
     ],
     "corners": [
-     7,
-     2
+     10,
+     0
     ],
-    "pos": 60
+    "pos": 64
    },
    "gol": [
     [
      [
-      "Isco",
+      "Bernardo Silva",
+      1
+     ],
+     [
+      "Kylian Mbappé",
+      1
+     ],
+     [
+      "Vinícius Júnior",
+      1
+     ],
+     [
+      "Arda Güler",
+      1
+     ],
+     [
+      "Carlos Espí",
       1
      ]
     ],
-    [
-     [
-      "Yassir Zabiri",
-      1
-     ]
-    ]
+    []
    ]
   },
   "2026-27_AtléticodeMadrid_Valencia": {
@@ -1360,48 +1396,6 @@
     []
    ]
   },
-  "2026-27_RealMadrid_Osasuna": {
-   "st": {
-    "tiros": [
-     29,
-     7
-    ],
-    "puerta": [
-     10,
-     0
-    ],
-    "corners": [
-     10,
-     0
-    ],
-    "pos": 64
-   },
-   "gol": [
-    [
-     [
-      "Bernardo Silva",
-      1
-     ],
-     [
-      "Kylian Mbappé",
-      1
-     ],
-     [
-      "Vinícius Júnior",
-      1
-     ],
-     [
-      "Arda Güler",
-      1
-     ],
-     [
-      "Carlos Espí",
-      1
-     ]
-    ],
-    []
-   ]
-  },
   "2026-27_Espanyol_CeltadeVigo": {
    "st": {
     "tiros": [
@@ -1468,6 +1462,26 @@
       1
      ]
     ],
+    []
+   ]
+  },
+  "2026-27_Valencia_Espanyol": {
+   "st": {
+    "tiros": [
+     14,
+     13
+    ],
+    "puerta": [
+     4,
+     6
+    ],
+    "corners": [
+     7,
+     7
+    ]
+   },
+   "gol": [
+    [],
     []
    ]
   }
@@ -1546,13 +1560,22 @@
    "mv": 0
   },
   {
+   "team": "Espanyol",
+   "pj": 17,
+   "pts": 21,
+   "dg": 2,
+   "gf": 19,
+   "form": "GEEEG",
+   "mv": 4
+  },
+  {
    "team": "Alavés",
    "pj": 16,
    "pts": 21,
    "dg": 1,
    "gf": 25,
    "form": "EGGEE",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Racing",
@@ -1561,7 +1584,7 @@
    "dg": -15,
    "gf": 25,
    "form": "GGPEP",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Deportivo",
@@ -1570,7 +1593,7 @@
    "dg": -4,
    "gf": 20,
    "form": "EPPGE",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Osasuna",
@@ -1579,16 +1602,7 @@
    "dg": -13,
    "gf": 16,
    "form": "EGEGP",
-   "mv": 0
-  },
-  {
-   "team": "Espanyol",
-   "pj": 16,
-   "pts": 18,
-   "dg": 0,
-   "gf": 17,
-   "form": "EGEEE",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Rayo Vallecano",
@@ -1601,11 +1615,11 @@
   },
   {
    "team": "Valencia",
-   "pj": 16,
+   "pj": 17,
    "pts": 17,
-   "dg": -8,
+   "dg": -10,
    "gf": 15,
-   "form": "PGEGE",
+   "form": "GEGEP",
    "mv": 0
   },
   {
@@ -1726,7 +1740,7 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-19T17:50:20.607744+01:00",
+ "updated": "2026-12-19T18:41:59.045288+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -1742,11 +1756,6 @@
    "t": "Rayo Vallecano",
    "k": "30,3 años",
    "txt": "de media entre los que juegan: el equipo más veterano de Primera."
-  },
-  {
-   "t": "Atlético de Madrid",
-   "k": "7 porterías a cero",
-   "txt": "en lo que va de temporada: nadie ha dejado su portería a cero tantas veces."
   },
   {
    "t": "Barcelona",
@@ -1812,15 +1821,15 @@
  "cifras": {
   "liga": "Primera",
   "temporada": "2026-27",
-  "partidos": 163,
-  "goles": 499,
+  "partidos": 164,
+  "goles": 501,
   "local": 67,
   "empates": 43,
-  "fuera": 53,
-  "cero": 83,
+  "fuera": 54,
+  "cero": 84,
   "goleadas": 36,
   "remontadas": 20,
   "descuento": 31,
-  "con_minuto": 148
+  "con_minuto": 149
  }
 }

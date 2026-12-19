@@ -1,0 +1,219 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Sevilla salía como claro favorito",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Sevilla 62 %; previa: «El Sevilla es claro favorito»"
+    },
+    {
+      "texto": "La previa esperaba el balón repartido",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «La pelota estará repartida», «una posesión muy pareja»; lectura: posesión del Sevilla ~48 %"
+    },
+    {
+      "texto": "Unos 19 remates del Sevilla por 11 del Racing",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «unos 19 remates del Sevilla por 11 del Racing»; lectura 19,0 y 10,7"
+    },
+    {
+      "texto": "El partido cerca del área cántabra, con cabezazos, córners y balón parado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «más cerca del área del Racing», centros y balón parado, unos tres cabezazos; tesis 5 de córners"
+    },
+    {
+      "texto": "Ante una de las defensas que más remates conceden de Primera",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: el Racing «concede casi 19 remates por partido»; base del proyecto (matches antes del 19/12): el Racing es el equipo de Primera que más remates concede (17,9 por partido)"
+    },
+    {
+      "texto": "El peligro del Racing estaba en su presión a la salida del Sevilla y en las contras de Zabiri",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «La presión contra la salida del Sevilla» y «El Racing presiona arriba y sale rápido con Zabiri»"
+    },
+    {
+      "texto": "El Sevilla goleó al Racing (4-0) en el Sánchez-Pizjuán",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 4-0; Estadio Deportivo: disputado en el Ramón Sánchez-Pizjuán"
+    },
+    {
+      "texto": "Dos goles antes del descanso",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Descanso 2-0"
+    },
+    {
+      "texto": "Robbie Ure abrió el marcador en el 14'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 14' Goal, Robbie Ure"
+    },
+    {
+      "texto": "El gol de Ure fue a la salida de un córner ensayado",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: «following a corner»; Mundo Deportivo: «en otro saque de esquina… esta vez ensayado»"
+    },
+    {
+      "texto": "Rubén Vargas hizo el segundo en el 34'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 34' Goal, Rubén Vargas"
+    },
+    {
+      "texto": "Vargas remató en el segundo palo un centro de Guridi tras una contra",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: «Assisted by Jon Guridi with a cross following a fast break»; Estadio Deportivo: «Golazo de Vargas en el segundo palo»; Mundo Deportivo: robo de Suazo y centro pasado de Guridi"
+    },
+    {
+      "texto": "En la segunda parte Fofana estrelló un balón en el palo",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración: 48' Youssouf Fofana hits the left post"
+    },
+    {
+      "texto": "Los suplentes cerraron la cuenta: Kochorashvili marcó en el 83' a pase de Ejuke",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 73' entran Kochorashvili y Ejuke; 83' Goal Kochorashvili, assisted by Chidera Ejuke"
+    },
+    {
+      "texto": "Marc Scuri, en su debut en Primera, hizo el cuarto en el 90'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 85' entra Scuri, 90' Goal Marc Scuri; AS: «Marc Scuri debutó en LaLiga con gol»"
+    },
+    {
+      "texto": "El Sevilla remató 23 veces, 10 a puerta, por 11 del Racing, tres a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 23/11, a puerta 10/3"
+    },
+    {
+      "texto": "Agirrezabala hizo siete paradas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: paradas Racing 7"
+    },
+    {
+      "texto": "El balón fue del Racing, con el 60 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Posesión del local 40 % (39,9)"
+    },
+    {
+      "texto": "El Sevilla remató más del doble que el Racing",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "23 frente a 11 (23 > 22)"
+    },
+    {
+      "texto": "Tres cabezazos del Sevilla",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 1, real 3; narración: Castrín 4', Ure 4' y Ure 64' de cabeza"
+    },
+    {
+      "texto": "Cinco remates a balón parado del Sevilla",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 2, real 5"
+    },
+    {
+      "texto": "Seis córners por dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 6/2"
+    },
+    {
+      "texto": "El primer gol salió de un córner",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 14': «following a corner»"
+    },
+    {
+      "texto": "No se cumplió el reparto del balón",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [fallo], posesión real 39,9 %"
+    },
+    {
+      "texto": "El Sevilla marcó en el 14' y en el 34'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología"
+    },
+    {
+      "texto": "Lo explica el marcador: se echó atrás, dejó la pelota al Racing y lo buscó a la contra",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Explicación; coincide con la causa apuntada «marcador» de la tesis 3"
+    },
+    {
+      "texto": "La presión del Racing no apareció: siete faltas en todo el partido, cuatro en campo rival, por 19 del Sevilla",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: faltas 19/7; lectura: faltas del Racing en campo rival, real 4"
+    },
+    {
+      "texto": "Zabiri remató una sola vez, en el 56', y lo paró Vlachodimos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: único remate de Zabiri, 56' «saved… by Odysseas Vlachodimos»"
+    },
+    {
+      "texto": "Ocho de los 11 remates del Racing llegaron desde fuera del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: fuera del área Luque 7', 8', 32', Vicente 13', Pedro Felipe 24', Facu 45', Salinas 70', Arana 88' (8); dentro Belocian 45', Zabiri 56', Salinas 56' (3)"
+    },
+    {
+      "texto": "Acertamos: el Sevilla remató más del doble que el Racing (23 por 11)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto] real 23; lectura: tiros del Sevilla ✓, tira tanto o más ✓"
+    },
+    {
+      "texto": "Acertamos: el Sevilla remató de cabeza y a balón parado, y abrió el marcador tras un córner",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 y 2 [acierto]; cronología 14'"
+    },
+    {
+      "texto": "Acertamos: el Sevilla sacó seis córners",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto], real 6"
+    },
+    {
+      "texto": "Acertamos: hubo goles, el Sevilla marcó cuatro",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto], real 4"
+    },
+    {
+      "texto": "Fallamos: el balón no estuvo repartido, el Racing tuvo el 60 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [fallo], posesión local 39,9 %"
+    },
+    {
+      "texto": "Porque el Sevilla, que marcó en el 14' y en el 34', se lo dejó",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Causa apuntada «marcador»; minutos confirmados por la cronología"
+    }
+  ],
+  "resumen": "35 afirmaciones comprobadas (33 de hecho, 2 de opinión): todas confirmadas por la cronología, la estadística oficial, la narración, las tesis o la prensa; no hay nada que corregir.",
+  "match_id": "2026-27_Sevilla_Racing",
+  "clase": "cronica",
+  "huella": "fa7bd005f96ed2dec61ebd5cba2aecda4aefee0df29cc50e93aad86851f9f712",
+  "hecha": "2026-12-19T17:40:32.199426+00:00"
+}
