@@ -2,10 +2,10 @@
 Árbitro: Saúl Ais Reig (5.7 tarjetas y 22.4 faltas por partido, 38% victorias locales, 89 partidos)
 
 ## Modelo y mercado
-- 1X2 final: 35% / 27% / 38% · solo modelo (sin cuotas): 41% / 29% / 31%
-- +2,5: 46% · ambos marcan: 54%
-- Córners esperados [5.344552479801864, 3.734482713247125] · tarjetas [2.899124361077819, 2.880133314981855] · faltas totales 26.806812768172016 · tiros [15.407036464641603, 11.04949342000472]
-- Cuotas 1X2 [2.74, 3.15, 2.43] · +2,5 2.02 · movimiento: {'desde': '2026-12-18T16:41', 'hasta': '2026-12-19T16:51', 'cuota_local': [np.float64(2.74), np.float64(2.74)], 'cuota_empate': [np.float64(3.15), np.float64(3.15)], 'cuota_visitante': [np.float64(2.43), np.float64(2.43)], 'cambio_prob_local_pp': np.float64(0.0)}
+- 1X2 final: 34% / 27% / 39% · solo modelo (sin cuotas): 41% / 29% / 31%
+- +2,5: 47% · ambos marcan: 54%
+- Córners esperados [5.369676431580277, 3.734482713247125] · tarjetas [2.9950768592904633, 2.880133314981855] · faltas totales 26.72359047614175 · tiros [15.041707765571472, 10.965319337504445]
+- Cuotas 1X2 [2.74, 3.15, 2.43] · +2,5 2.02 · movimiento: {'desde': '2026-12-18T16:41', 'hasta': '2026-12-19T17:01', 'cuota_local': [np.float64(2.74), np.float64(2.74)], 'cuota_empate': [np.float64(3.15), np.float64(3.15)], 'cuota_visitante': [np.float64(2.43), np.float64(2.43)], 'cambio_prob_local_pp': np.float64(0.0)}
 
 ## Cómo llegan
 - Burgos: 13/11 en Leganés 1-3 P | 22/11 vs Albacete 1-0 G | 28/11 en Eibar 0-3 P | 07/12 vs Cádiz 4-3 G | 13/12 en Mallorca 0-1 P
@@ -38,20 +38,24 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Burgos ~49 %; tiros esperados Burgos 15,5 · Girona 11,7.
-- Marca primero el Burgos (47 %): Tendría mucho ganado (el Burgos gana 6 de cada 10 veces), pero el Girona empata o remonta en el 40 % de los casos. Por delante, el Burgos suele echarse atrás y genera un 29 % menos de peligro. El Girona aprieta cuando pierde y genera un 20 % más de peligro.
-- Marca primero el Girona (46 %): Tendría mucho ganado (el Girona gana 6 de cada 10 veces), pero el Burgos empata o remonta en el 37 % de los casos. Por delante, el Girona suele echarse atrás y genera un 23 % menos de peligro.
-- Sin goles (7 %): El primer gol puede tardar. En un 27 % de los casos no llega hasta la segunda parte.
+- Arranque: posesión esperada de Burgos ~49 %; tiros esperados Burgos 15,3 · Girona 11,6.
+- Marca primero el Burgos (46 %): Tendría mucho ganado (el Burgos gana 6 de cada 10 veces), pero el Girona empata o remonta en el 42 % de los casos. Por delante, el Burgos suele echarse atrás y genera un 29 % menos de peligro. El Girona aprieta cuando pierde y genera un 20 % más de peligro.
+- Marca primero el Girona (47 %): Tendría mucho ganado (el Girona gana 6 de cada 10 veces), pero el Burgos empata o remonta en el 36 % de los casos. Por delante, el Girona suele echarse atrás y genera un 23 % menos de peligro.
+- Sin goles (7 %): El primer gol puede tardar. En un 26 % de los casos no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Burgos: corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_local: media 15,5 · ≥13: 68 % · ≥15: 53 % · ≥17: 39 %
-- Girona: corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 68 % | tiros_visitante: media 11,7 · ≥9: 74 % · ≥11: 57 % · ≥13: 39 %
+- Burgos: corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_local: media 15,3 · ≥13: 67 % · ≥15: 52 % · ≥17: 38 %
+- Girona: corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 68 % | tiros_visitante: media 11,6 · ≥9: 74 % · ≥11: 56 % · ≥13: 39 %
 
-## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Burgos': '4-4-2', 'Girona': '4-4-2'}
-- Burgos: Ander Cantero (G), Curro (CF-L), Unai Vencedor (CM-R), Álex Lizancos (RB), Javi Llabrés (LM), Alberto Dadie (RM), Pablo Galdames (CM-L), Sergio González (CD-R), Brais Martínez (LB), Alex Fores (CF-L), Jon Karrikaburu (CF-R)
-- Girona: Paulo Gazzaniga (G), Fran Beltrán (CM-L), Mateu Morey (RB), David López (CD-R), Vladyslav Vanat (CF-R), Álex Moreno (LB), Izan González (CM-R), Unai Hernandez (CF-L), Alejandro Francés (CD-L), Carles Pérez (LM), Yáser Asprilla (RM)
+## Once (once confirmado (ESPN)) · formación habitual {'Burgos': '4-4-2', 'Girona': '4-4-2'}
+- Burgos: Ander Cantero (G), Oier Luengo (CD-R), Sergio González (CD-R), Brais Martínez (LB), Álex Lizancos (RB), Pablo Galdames (CM-L), Unai Vencedor (CM-R), Javi Llabrés (LM), Alberto Dadie (RM), Curro (CF-L), Jon Karrikaburu (CF-R)
+- Girona: Paulo Gazzaniga (G), Alejandro Francés (CD-L), David López (CD-R), Álex Moreno (LB), Mateu Morey (RB), Izan González (CM-R), Fran Beltrán (CM-L), Lancinet Kourouma (None), Carles Pérez (LM), Vladyslav Vanat (CF-R), Yáser Asprilla (RM)
 
 ## Convocatoria y bajas
-**ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
+Lista oficial del partido (ESPN): manda sobre cualquier noticia. Quien está en el banquillo es suplente, no baja.
+- Burgos · once: Ander Cantero, Oier Luengo, Sergio González, Brais Martínez, Álex Lizancos, Pablo Galdames, Unai Vencedor, Javi Llabrés, Alberto Dadie, Curro, Jon Karrikaburu
+  banquillo: Alex Fores, Kevin Appin, Marc Monedero, Marcelo Expósito, Santiago Lencina, Saúl del Cerro, Iván Martínez, Mario Cantero, Fermín García, José Gragera, Ignasi Vilarrasa, Victor Mollejo
+- Girona · once: Paulo Gazzaniga, Alejandro Francés, David López, Álex Moreno, Mateu Morey, Izan González, Fran Beltrán, Lancinet Kourouma, Carles Pérez, Vladyslav Vanat, Yáser Asprilla
+  banquillo: Abdul Mumin, Vladyslav Krapyvtsov, Sergi Puig, Portu, Holmes Zamorano, Unai Hernandez, Guillem Badía Gutiérrez, Oleksandr Pishchur, Javier Boñar, Javier Sarasa, Ivan Ruiz Morante, Bryan Gil
 - Bajas registradas de Burgos: ninguna
 - Bajas registradas de Girona: Donny van de Beek (https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html), Mauro Furtado (https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html)
   · prensa 2026-12-18T12:21 Mundo Deportivo: Quique Álvarez: "Estoy pidiendo un clic, pero veo muy buena energía" — https://www.mundodeportivo.com/futbol/girona-fc/20261218/1004264598/quique-alvarez-pidiendo-clic-veo-buena-energia.html
@@ -61,36 +65,36 @@
 - Girona · sancionados: ninguno · apercibidos: Mateu Morey (4 am.)
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
-- Atacan Girona por banda L: Carles Pérez 1.6 rec  VS  Álex Lizancos 1.3 com / 0.22 am, Alberto Dadie 1.9 com / 0.28 am (riesgo tarjeta 0.796)
-- Atacan Girona por banda R: Yáser Asprilla 1.6 rec  VS  Javi Llabrés 1.1 com / 0.15 am, Brais Martínez 0.9 com / 0.17 am (riesgo tarjeta 0.514)
-- Atacan Burgos por banda R: Alberto Dadie 1.1 rec  VS  Álex Moreno 1.0 com / 0.28 am, Carles Pérez 1.8 com / 0.19 am (riesgo tarjeta 0.496)
-- Atacan Burgos por banda L: Javi Llabrés 0.7 rec  VS  Mateu Morey 1.5 com / 0.39 am, Yáser Asprilla 1.3 com / 0.24 am (riesgo tarjeta 0.451)
+- Atacan Girona por banda L: Lancinet Kourouma 1.8 rec  VS  Álex Lizancos 1.3 com / 0.22 am, Alberto Dadie 1.9 com / 0.28 am (riesgo tarjeta 0.927)
+- Atacan Burgos por banda R: Alberto Dadie 1.1 rec  VS  Álex Moreno 1.0 com / 0.28 am, Lancinet Kourouma 1.8 com / 0.37 am (riesgo tarjeta 0.689)
+- Atacan Girona por banda R: Carles Pérez 1.6 rec  VS  Brais Martínez 0.9 com / 0.17 am, Javi Llabrés 1.1 com / 0.15 am (riesgo tarjeta 0.511)
+- Atacan Burgos por banda L: Javi Llabrés 0.7 rec  VS  Mateu Morey 1.5 com / 0.39 am, Carles Pérez 1.8 com / 0.19 am (riesgo tarjeta 0.413)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Burgos · amenaza: Alex Fores (2.9 tiros/90, 0.47 goles/90), Jon Karrikaburu (2.8 tiros/90, 0.39 goles/90), Javi Llabrés (2.0 tiros/90, 0.14 goles/90) · provocan faltas: Jon Karrikaburu (2.4 faltas recibidas/90), Álex Lizancos (1.7 faltas recibidas/90) · tarjetas: Pablo Galdames (0.40 amarillas/90), Sergio González (0.32 amarillas/90), Alberto Dadie (0.28 amarillas/90)
-- Girona · amenaza: Vladyslav Vanat (2.2 tiros/90, 0.53 goles/90), Unai Hernandez (2.4 tiros/90, 0.31 goles/90), Yáser Asprilla (2.2 tiros/90, 0.36 goles/90) · provocan faltas: Unai Hernandez (2.5 faltas recibidas/90), Izan González (2.2 faltas recibidas/90) · tarjetas: Mateu Morey (0.39 amarillas/90), Izan González (0.35 amarillas/90), Álex Moreno (0.28 amarillas/90)
+- Burgos · amenaza: Jon Karrikaburu (2.8 tiros/90, 0.39 goles/90), Javi Llabrés (2.0 tiros/90, 0.14 goles/90), Curro (1.5 tiros/90, 0.24 goles/90) · provocan faltas: Jon Karrikaburu (2.4 faltas recibidas/90), Álex Lizancos (1.7 faltas recibidas/90) · tarjetas: Pablo Galdames (0.40 amarillas/90), Oier Luengo (0.32 amarillas/90), Sergio González (0.32 amarillas/90)
+- Girona · amenaza: Vladyslav Vanat (2.2 tiros/90, 0.53 goles/90), Yáser Asprilla (2.2 tiros/90, 0.36 goles/90), Carles Pérez (1.7 tiros/90, 0.19 goles/90) · provocan faltas: Izan González (2.2 faltas recibidas/90), Lancinet Kourouma (1.8 faltas recibidas/90) · tarjetas: Mateu Morey (0.39 amarillas/90), Lancinet Kourouma (0.37 amarillas/90), Izan González (0.35 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%
-- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 29% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- tiros_local: media 15.4 · ≥11: 86% · ≥13: 72% · ≥15: 55% · ≥17: 38% · ≥19: 24% · ≥21: 14%
-- tiros_visitante: media 11.0 · ≥9: 73% · ≥10: 63% · ≥11: 53% · ≥12: 42% · ≥13: 33% · ≥14: 25%
-- tiros_puerta_local: media 5.4 · ≥3: 91% · ≥4: 79% · ≥5: 63% · ≥6: 46% · ≥7: 30% · ≥8: 18%
-- tiros_puerta_visitante: media 3.5 · ≥1: 97% · ≥2: 87% · ≥3: 68% · ≥4: 47% · ≥5: 28% · ≥6: 15%
-- corners_local: media 5.3 · ≥3: 88% · ≥4: 76% · ≥5: 60% · ≥6: 44% · ≥7: 30% · ≥8: 19%
+- goles_visitante: media 1.3 · ≥1: 73% · ≥2: 38% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 46% · ≥4: 25% · ≥5: 11% · ≥6: 4%
+- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 29% · ≥3: 10% · ≥4: 2% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 15.0 · ≥11: 84% · ≥13: 70% · ≥15: 52% · ≥17: 35% · ≥19: 21% · ≥21: 12%
+- tiros_visitante: media 11.0 · ≥8: 81% · ≥9: 72% · ≥10: 62% · ≥11: 52% · ≥12: 42% · ≥13: 32%
+- tiros_puerta_local: media 5.4 · ≥3: 90% · ≥4: 78% · ≥5: 62% · ≥6: 45% · ≥7: 29% · ≥8: 17%
+- tiros_puerta_visitante: media 3.5 · ≥1: 97% · ≥2: 86% · ≥3: 68% · ≥4: 46% · ≥5: 27% · ≥6: 14%
+- corners_local: media 5.4 · ≥3: 88% · ≥4: 76% · ≥5: 60% · ≥6: 44% · ≥7: 30% · ≥8: 19%
 - corners_visitante: media 3.7 · ≥1: 97% · ≥2: 87% · ≥3: 70% · ≥4: 50% · ≥5: 32% · ≥6: 19%
-- corners_total: media 9.1 · ≥7: 78% · ≥8: 67% · ≥9: 54% · ≥10: 42% · ≥11: 31% · ≥12: 22%
-- tarjetas_local: media 2.9 · ≥1: 94% · ≥2: 79% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%
+- corners_total: media 9.1 · ≥7: 78% · ≥8: 67% · ≥9: 55% · ≥10: 42% · ≥11: 31% · ≥12: 22%
+- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 35% · ≥5: 18% · ≥6: 8%
 - tarjetas_visitante: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%
-- tarjetas_total: media 5.8 · ≥3: 93% · ≥4: 83% · ≥5: 68% · ≥6: 52% · ≥7: 36% · ≥8: 23%
-- faltas_total: media 26.8 · ≥22: 85% · ≥24: 73% · ≥26: 59% · ≥28: 43% · ≥30: 29% · ≥32: 18%
-- posesion_local: media 48.7 · ≥38: 93% · ≥43: 79% · ≥48: 56% · ≥53: 31% · ≥58: 12% · ≥63: 3%
+- tarjetas_total: media 5.9 · ≥3: 93% · ≥4: 84% · ≥5: 70% · ≥6: 53% · ≥7: 37% · ≥8: 24%
+- faltas_total: media 26.7 · ≥22: 84% · ≥24: 73% · ≥26: 58% · ≥28: 43% · ≥30: 29% · ≥32: 18%
+- posesion_local: media 48.7 · ≥38: 93% · ≥43: 79% · ≥48: 56% · ≥53: 31% · ≥58: 12% · ≥63: 4%
 - ambos_marcan: 54%
-- resultado: 1 35% · X 27% · 2 38%
+- resultado: 1 34% · X 27% · 2 39%
 
 ## Cara a cara
 - 2021-12-17 Girona 3-1 Burgos | 2022-05-29 Burgos 0-0 Girona | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
