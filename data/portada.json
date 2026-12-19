@@ -15,19 +15,6 @@
  },
  "rows": [
   {
-   "home": "Osasuna",
-   "away": "Villarreal",
-   "mid": "2026-27_Osasuna_Villarreal",
-   "sid": "p-2026-27-osasuna-villarreal",
-   "ko": "2026-12-19 18:30:00+01:00",
-   "score": null,
-   "p": [
-    0.3144537345800871,
-    0.2709107355649488,
-    0.41463552985496416
-   ]
-  },
-  {
    "home": "Barcelona",
    "away": "Real Sociedad",
    "mid": "2026-27_Barcelona_RealSociedad",
@@ -117,6 +104,15 @@
     0.25244582358115747,
     0.24306802661608867
    ]
+  },
+  {
+   "home": "Osasuna",
+   "away": "Villarreal",
+   "mid": "2026-27_Osasuna_Villarreal",
+   "sid": "p-2026-27-osasuna-villarreal-final",
+   "ko": "2026-12-19 18:30:00+01:00",
+   "score": null,
+   "p": null
   },
   {
    "home": "Valencia",
@@ -686,9 +682,9 @@
   "home": "Deportivo",
   "away": "Real Madrid",
   "label": "Hándicap asiático: Deportivo +2,5",
-  "prob": 0.6337939097428597,
-  "fair": 1.5777999514159358,
-  "odds": 1.5274855747216887,
+  "prob": 0.6337907798978485,
+  "fair": 1.577807743055485,
+  "odds": 1.527492759437176,
   "real": false,
   "value": false,
   "sid": "p-2026-27-deportivo-realmadrid",
@@ -1776,7 +1772,7 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-19T19:26:18.811997+01:00",
+ "updated": "2026-12-19T20:35:02.474415+01:00",
  "datos": [
   {
    "t": "Barcelona",

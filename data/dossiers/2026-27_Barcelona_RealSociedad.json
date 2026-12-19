@@ -16,40 +16,56 @@
  },
  "modelo": {
   "1X2": [
-   0.7725222424668023,
-   0.11948805916159735,
-   0.10798969837160041
+   0.7944475255115653,
+   0.11907596215318543,
+   0.08647651233524908
   ],
-  "mas_2_5": 0.7371391883502234,
-  "ambos_marcan": 0.5918538288777712,
+  "mas_2_5": 0.7842797032165176,
+  "ambos_marcan": 0.6163053836896386,
   "corners_esperados": [
-   9.30861519949847,
-   3.408691336936158
+   9.160307106150688,
+   3.4231430849741478
   ],
   "tarjetas_esperadas": [
-   1.5373743666189563,
-   2.401652067100725
+   1.6579723879805472,
+   2.347952728984026
   ],
-  "faltas_esperadas_total": 23.16792455001722,
+  "faltas_esperadas_total": 21.23616633651708,
   "tiros_esperados": [
-   21.728607162683208,
-   9.15416236635182
+   21.642651075197502,
+   9.182342818115744
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.818782915968032,
-   0.09740205375077661,
-   0.08381503028119146
+   0.8182014498306626,
+   0.09865833096770904,
+   0.08314021920162842
   ]
  },
  "mercado": {
   "cuotas_1X2": [
-   null,
-   null,
-   null
+   1.12,
+   9.94,
+   14.41
   ],
-  "cuota_mas_2_5": null,
-  "linea_handicap_asiatico": null,
-  "movimiento": null
+  "cuota_mas_2_5": 1.13,
+  "linea_handicap_asiatico": -2.75,
+  "movimiento": {
+   "desde": "2026-12-18T16:40",
+   "hasta": "2026-12-19T19:17",
+   "cuota_local": [
+    1.12,
+    1.12
+   ],
+   "cuota_empate": [
+    9.94,
+    9.94
+   ],
+   "cuota_visitante": [
+    14.41,
+    14.41
+   ],
+   "cambio_prob_local_pp": 0.0
+  }
  },
  "forma": {
   "Barcelona": [
@@ -141,9 +157,9 @@
  },
  "viaje_visitante_km": 401.39643263922295,
  "clima": {
-  "temperatura": 13.6,
-  "lluvia_mm": 2.9000000000000004,
-  "viento_kmh": 4.2
+  "temperatura": null,
+  "lluvia_mm": null,
+  "viento_kmh": null
  },
  "estilo": {
   "Barcelona": {
@@ -208,22 +224,22 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.036,
-  "totalPasses": 437.398,
+  "possessionPct": 49.126,
+  "totalPasses": 438.052,
   "pass_acc": 0.816,
-  "totalCrosses": 18.235,
+  "totalCrosses": 18.249,
   "long_share": 0.133,
-  "totalTackles": 16.557,
-  "totalClearance": 22.282,
-  "interceptions": 8.919,
-  "foulsCommitted": 12.478,
-  "wonCorners": 4.912,
-  "totalShots": 13.107,
-  "offsides": 1.957
+  "totalTackles": 16.555,
+  "totalClearance": 22.195,
+  "interceptions": 8.914,
+  "foulsCommitted": 12.484,
+  "wonCorners": 4.937,
+  "totalShots": 13.174,
+  "offsides": 1.965
  },
  "estilo_sin_dato": [],
  "once": {
-  "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
+  "fuente": "once confirmado (ESPN)",
   "Barcelona": [
    {
     "jugador": "Joan García",
@@ -240,20 +256,6 @@
     "goalAssists": 0.0
    },
    {
-    "jugador": "Pau Cubarsí",
-    "pos": "CD-R",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 4297,
-    "foulsCommitted": 0.814,
-    "foulsSuffered": 0.356,
-    "yellowCards": 0.136,
-    "totalShots": 0.34,
-    "shotsOnTarget": 0.057,
-    "totalGoals": 0.017,
-    "goalAssists": 0.061
-   },
-   {
     "jugador": "Eric García",
     "pos": "CD-L",
     "grupo": "DEF",
@@ -268,60 +270,18 @@
     "goalAssists": 0.052
    },
    {
-    "jugador": "Anthony Gordon",
-    "pos": "LF",
-    "grupo": "DEL",
-    "banda": "L",
-    "minutos_ponderados": 901,
-    "foulsCommitted": 1.191,
-    "foulsSuffered": 1.211,
-    "yellowCards": 0.122,
-    "totalShots": 2.934,
-    "shotsOnTarget": 1.444,
-    "totalGoals": 0.29,
-    "goalAssists": 0.326
-   },
-   {
-    "jugador": "Rodri",
-    "pos": "CM",
-    "grupo": "MED",
+    "jugador": "Pau Cubarsí",
+    "pos": "CD-R",
+    "grupo": "DEF",
     "banda": "C",
-    "minutos_ponderados": 4015,
-    "foulsCommitted": 1.762,
-    "foulsSuffered": 1.175,
-    "yellowCards": 0.174,
-    "totalShots": 0.916,
-    "shotsOnTarget": 0.252,
-    "totalGoals": 0.076,
-    "goalAssists": 0.08
-   },
-   {
-    "jugador": "Raphinha",
-    "pos": "F",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 3964,
-    "foulsCommitted": 0.725,
-    "foulsSuffered": 1.082,
-    "yellowCards": 0.196,
-    "totalShots": 3.662,
-    "shotsOnTarget": 1.417,
-    "totalGoals": 0.828,
-    "goalAssists": 0.272
-   },
-   {
-    "jugador": "Fermín López",
-    "pos": "RM",
-    "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 3041,
-    "foulsCommitted": 1.948,
-    "foulsSuffered": 1.238,
-    "yellowCards": 0.232,
-    "totalShots": 2.97,
-    "shotsOnTarget": 1.254,
-    "totalGoals": 0.477,
-    "goalAssists": 0.366
+    "minutos_ponderados": 4297,
+    "foulsCommitted": 0.814,
+    "foulsSuffered": 0.356,
+    "yellowCards": 0.136,
+    "totalShots": 0.34,
+    "shotsOnTarget": 0.057,
+    "totalGoals": 0.017,
+    "goalAssists": 0.061
    },
    {
     "jugador": "Gerard Martín",
@@ -352,18 +312,18 @@
     "goalAssists": 0.095
    },
    {
-    "jugador": "Karim Adeyemi",
-    "pos": "RF",
-    "grupo": "DEL",
-    "banda": "R",
-    "minutos_ponderados": 637,
-    "foulsCommitted": 0.913,
-    "foulsSuffered": 2.403,
-    "yellowCards": 0.221,
-    "totalShots": 3.035,
-    "shotsOnTarget": 1.177,
-    "totalGoals": 0.348,
-    "goalAssists": 0.359
+    "jugador": "Rodri",
+    "pos": "CM",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 4015,
+    "foulsCommitted": 1.762,
+    "foulsSuffered": 1.175,
+    "yellowCards": 0.174,
+    "totalShots": 0.916,
+    "shotsOnTarget": 0.252,
+    "totalGoals": 0.076,
+    "goalAssists": 0.08
    },
    {
     "jugador": "Dani Olmo",
@@ -378,6 +338,62 @@
     "shotsOnTarget": 0.949,
     "totalGoals": 0.338,
     "goalAssists": 0.333
+   },
+   {
+    "jugador": "Fermín López",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 3041,
+    "foulsCommitted": 1.948,
+    "foulsSuffered": 1.238,
+    "yellowCards": 0.232,
+    "totalShots": 2.97,
+    "shotsOnTarget": 1.254,
+    "totalGoals": 0.477,
+    "goalAssists": 0.366
+   },
+   {
+    "jugador": "Raphinha",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 3964,
+    "foulsCommitted": 0.725,
+    "foulsSuffered": 1.082,
+    "yellowCards": 0.196,
+    "totalShots": 3.663,
+    "shotsOnTarget": 1.417,
+    "totalGoals": 0.828,
+    "goalAssists": 0.272
+   },
+   {
+    "jugador": "Anthony Gordon",
+    "pos": "LF",
+    "grupo": "DEL",
+    "banda": "L",
+    "minutos_ponderados": 901,
+    "foulsCommitted": 1.191,
+    "foulsSuffered": 1.211,
+    "yellowCards": 0.122,
+    "totalShots": 2.934,
+    "shotsOnTarget": 1.444,
+    "totalGoals": 0.29,
+    "goalAssists": 0.326
+   },
+   {
+    "jugador": "Karim Adeyemi",
+    "pos": "RF",
+    "grupo": "DEL",
+    "banda": "R",
+    "minutos_ponderados": 637,
+    "foulsCommitted": 0.913,
+    "foulsSuffered": 2.403,
+    "yellowCards": 0.221,
+    "totalShots": 3.035,
+    "shotsOnTarget": 1.178,
+    "totalGoals": 0.348,
+    "goalAssists": 0.359
    }
   ],
   "Real Sociedad": [
@@ -396,6 +412,20 @@
     "goalAssists": 0.0
    },
    {
+    "jugador": "Mamadou Sarr",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 785,
+    "foulsCommitted": 1.076,
+    "foulsSuffered": 0.957,
+    "yellowCards": 0.361,
+    "totalShots": 0.386,
+    "shotsOnTarget": 0.048,
+    "totalGoals": 0.013,
+    "goalAssists": 0.018
+   },
+   {
     "jugador": "Jon Martín",
     "pos": "CD-R",
     "grupo": "DEF",
@@ -410,18 +440,60 @@
     "goalAssists": 0.041
    },
    {
-    "jugador": "Mikel Oyarzabal",
-    "pos": "AM",
+    "jugador": "Sergio Gómez",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 3881,
+    "foulsCommitted": 1.04,
+    "foulsSuffered": 0.55,
+    "yellowCards": 0.149,
+    "totalShots": 0.495,
+    "shotsOnTarget": 0.127,
+    "totalGoals": 0.021,
+    "goalAssists": 0.152
+   },
+   {
+    "jugador": "Héctor Fort",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 1230,
+    "foulsCommitted": 1.354,
+    "foulsSuffered": 0.318,
+    "yellowCards": 0.181,
+    "totalShots": 1.107,
+    "shotsOnTarget": 0.296,
+    "totalGoals": 0.098,
+    "goalAssists": 0.2
+   },
+   {
+    "jugador": "Takefusa Kubo",
+    "pos": "AM-R",
+    "grupo": "DEL",
+    "banda": "R",
+    "minutos_ponderados": 4032,
+    "foulsCommitted": 0.829,
+    "foulsSuffered": 2.414,
+    "yellowCards": 0.133,
+    "totalShots": 1.816,
+    "shotsOnTarget": 0.636,
+    "totalGoals": 0.19,
+    "goalAssists": 0.133
+   },
+   {
+    "jugador": "Beñat Turrientes",
+    "pos": "CM-L",
     "grupo": "MED",
     "banda": "C",
-    "minutos_ponderados": 4790,
-    "foulsCommitted": 0.841,
-    "foulsSuffered": 1.259,
-    "yellowCards": 0.129,
-    "totalShots": 2.258,
-    "shotsOnTarget": 0.963,
-    "totalGoals": 0.377,
-    "goalAssists": 0.185
+    "minutos_ponderados": 2561,
+    "foulsCommitted": 1.357,
+    "foulsSuffered": 1.5,
+    "yellowCards": 0.339,
+    "totalShots": 1.28,
+    "shotsOnTarget": 0.428,
+    "totalGoals": 0.043,
+    "goalAssists": 0.089
    },
    {
     "jugador": "Jon Gorrotxategi",
@@ -438,46 +510,32 @@
     "goalAssists": 0.123
    },
    {
-    "jugador": "Jon Aramburu",
-    "pos": "RB",
-    "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 3702,
-    "foulsCommitted": 2.152,
-    "foulsSuffered": 1.526,
-    "yellowCards": 0.351,
-    "totalShots": 0.55,
-    "shotsOnTarget": 0.133,
-    "totalGoals": 0.026,
-    "goalAssists": 0.014
+    "jugador": "Mikel Oyarzabal",
+    "pos": "AM",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 4790,
+    "foulsCommitted": 0.841,
+    "foulsSuffered": 1.259,
+    "yellowCards": 0.129,
+    "totalShots": 2.258,
+    "shotsOnTarget": 0.963,
+    "totalGoals": 0.377,
+    "goalAssists": 0.185
    },
    {
-    "jugador": "Carlos Soler",
+    "jugador": "Gonçalo Guedes",
     "pos": "LM",
     "grupo": "MED",
     "banda": "L",
-    "minutos_ponderados": 4917,
-    "foulsCommitted": 0.943,
-    "foulsSuffered": 1.111,
-    "yellowCards": 0.147,
-    "totalShots": 1.342,
-    "shotsOnTarget": 0.588,
-    "totalGoals": 0.207,
-    "goalAssists": 0.159
-   },
-   {
-    "jugador": "Mamadou Sarr",
-    "pos": "CD-L",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 785,
-    "foulsCommitted": 1.076,
-    "foulsSuffered": 0.957,
-    "yellowCards": 0.361,
-    "totalShots": 0.386,
-    "shotsOnTarget": 0.048,
-    "totalGoals": 0.013,
-    "goalAssists": 0.018
+    "minutos_ponderados": 3975,
+    "foulsCommitted": 0.982,
+    "foulsSuffered": 1.953,
+    "yellowCards": 0.114,
+    "totalShots": 2.395,
+    "shotsOnTarget": 0.794,
+    "totalGoals": 0.304,
+    "goalAssists": 0.176
    },
    {
     "jugador": "Luka Sucic",
@@ -492,48 +550,6 @@
     "shotsOnTarget": 0.682,
     "totalGoals": 0.248,
     "goalAssists": 0.048
-   },
-   {
-    "jugador": "Orri Óskarsson",
-    "pos": "F",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 1840,
-    "foulsCommitted": 1.344,
-    "foulsSuffered": 0.829,
-    "yellowCards": 0.205,
-    "totalShots": 2.655,
-    "shotsOnTarget": 1.185,
-    "totalGoals": 0.518,
-    "goalAssists": 0.066
-   },
-   {
-    "jugador": "Aihen Muñoz",
-    "pos": "LB",
-    "grupo": "DEF",
-    "banda": "L",
-    "minutos_ponderados": 3289,
-    "foulsCommitted": 1.116,
-    "foulsSuffered": 0.768,
-    "yellowCards": 0.212,
-    "totalShots": 0.461,
-    "shotsOnTarget": 0.094,
-    "totalGoals": 0.026,
-    "goalAssists": 0.037
-   },
-   {
-    "jugador": "Job Ochieng",
-    "pos": "AM-L",
-    "grupo": "DEL",
-    "banda": "L",
-    "minutos_ponderados": 510,
-    "foulsCommitted": 1.837,
-    "foulsSuffered": 1.492,
-    "yellowCards": 0.087,
-    "totalShots": 2.19,
-    "shotsOnTarget": 0.68,
-    "totalGoals": 0.23,
-    "goalAssists": 0.312
    }
   ],
   "formacion_habitual": {
@@ -542,72 +558,6 @@
   }
  },
  "duelos_banda": [
-  {
-   "atacan": "home",
-   "banda_ataque": "L",
-   "atacantes": [
-    {
-     "jugador": "Anthony Gordon",
-     "pos": "LF",
-     "grupo": "DEL",
-     "banda": "L",
-     "minutos_ponderados": 901,
-     "foulsCommitted": 1.191,
-     "foulsSuffered": 1.211,
-     "yellowCards": 0.122,
-     "totalShots": 2.934,
-     "shotsOnTarget": 1.444,
-     "totalGoals": 0.29,
-     "goalAssists": 0.326
-    },
-    {
-     "jugador": "Dani Olmo",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 2396,
-     "foulsCommitted": 1.183,
-     "foulsSuffered": 1.866,
-     "yellowCards": 0.109,
-     "totalShots": 2.856,
-     "shotsOnTarget": 0.949,
-     "totalGoals": 0.338,
-     "goalAssists": 0.333
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Jon Gorrotxategi",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 2139,
-     "foulsCommitted": 1.256,
-     "foulsSuffered": 1.121,
-     "yellowCards": 0.212,
-     "totalShots": 0.632,
-     "shotsOnTarget": 0.086,
-     "totalGoals": 0.04,
-     "goalAssists": 0.123
-    },
-    {
-     "jugador": "Jon Aramburu",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 3702,
-     "foulsCommitted": 2.152,
-     "foulsSuffered": 1.526,
-     "yellowCards": 0.351,
-     "totalShots": 0.55,
-     "shotsOnTarget": 0.133,
-     "totalGoals": 0.026,
-     "goalAssists": 0.014
-    }
-   ],
-   "intensidad_faltas": 10.485,
-   "riesgo_tarjeta": 1.731
-  },
   {
    "atacan": "home",
    "banda_ataque": "R",
@@ -636,92 +586,78 @@
      "foulsSuffered": 2.403,
      "yellowCards": 0.221,
      "totalShots": 3.035,
-     "shotsOnTarget": 1.177,
+     "shotsOnTarget": 1.178,
      "totalGoals": 0.348,
      "goalAssists": 0.359
     }
    ],
    "defensores": [
     {
-     "jugador": "Carlos Soler",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 4917,
-     "foulsCommitted": 0.943,
-     "foulsSuffered": 1.111,
-     "yellowCards": 0.147,
-     "totalShots": 1.342,
-     "shotsOnTarget": 0.588,
-     "totalGoals": 0.207,
-     "goalAssists": 0.159
-    },
-    {
-     "jugador": "Aihen Muñoz",
+     "jugador": "Sergio Gómez",
      "pos": "LB",
      "grupo": "DEF",
      "banda": "L",
-     "minutos_ponderados": 3289,
-     "foulsCommitted": 1.116,
-     "foulsSuffered": 0.768,
-     "yellowCards": 0.212,
-     "totalShots": 0.461,
-     "shotsOnTarget": 0.094,
-     "totalGoals": 0.026,
-     "goalAssists": 0.037
+     "minutos_ponderados": 3881,
+     "foulsCommitted": 1.04,
+     "foulsSuffered": 0.55,
+     "yellowCards": 0.149,
+     "totalShots": 0.495,
+     "shotsOnTarget": 0.127,
+     "totalGoals": 0.021,
+     "goalAssists": 0.152
+    },
+    {
+     "jugador": "Beñat Turrientes",
+     "pos": "CM-L",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 2561,
+     "foulsCommitted": 1.357,
+     "foulsSuffered": 1.5,
+     "yellowCards": 0.339,
+     "totalShots": 1.28,
+     "shotsOnTarget": 0.428,
+     "totalGoals": 0.043,
+     "goalAssists": 0.089
     }
    ],
-   "intensidad_faltas": 7.498,
-   "riesgo_tarjeta": 1.307
+   "intensidad_faltas": 8.725,
+   "riesgo_tarjeta": 1.778
   },
   {
    "atacan": "away",
    "banda_ataque": "L",
    "atacantes": [
     {
-     "jugador": "Carlos Soler",
+     "jugador": "Beñat Turrientes",
+     "pos": "CM-L",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 2561,
+     "foulsCommitted": 1.357,
+     "foulsSuffered": 1.5,
+     "yellowCards": 0.339,
+     "totalShots": 1.28,
+     "shotsOnTarget": 0.428,
+     "totalGoals": 0.043,
+     "goalAssists": 0.089
+    },
+    {
+     "jugador": "Gonçalo Guedes",
      "pos": "LM",
      "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 4917,
-     "foulsCommitted": 0.943,
-     "foulsSuffered": 1.111,
-     "yellowCards": 0.147,
-     "totalShots": 1.342,
-     "shotsOnTarget": 0.588,
-     "totalGoals": 0.207,
-     "goalAssists": 0.159
-    },
-    {
-     "jugador": "Job Ochieng",
-     "pos": "AM-L",
-     "grupo": "DEL",
-     "banda": "L",
-     "minutos_ponderados": 510,
-     "foulsCommitted": 1.837,
-     "foulsSuffered": 1.492,
-     "yellowCards": 0.087,
-     "totalShots": 2.19,
-     "shotsOnTarget": 0.68,
-     "totalGoals": 0.23,
-     "goalAssists": 0.312
+     "minutos_ponderados": 3975,
+     "foulsCommitted": 0.982,
+     "foulsSuffered": 1.953,
+     "yellowCards": 0.114,
+     "totalShots": 2.395,
+     "shotsOnTarget": 0.794,
+     "totalGoals": 0.304,
+     "goalAssists": 0.176
     }
    ],
    "defensores": [
-    {
-     "jugador": "Fermín López",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 3041,
-     "foulsCommitted": 1.948,
-     "foulsSuffered": 1.238,
-     "yellowCards": 0.232,
-     "totalShots": 2.97,
-     "shotsOnTarget": 1.254,
-     "totalGoals": 0.477,
-     "goalAssists": 0.366
-    },
     {
      "jugador": "Jules Koundé",
      "pos": "RB",
@@ -735,10 +671,90 @@
      "shotsOnTarget": 0.187,
      "totalGoals": 0.054,
      "goalAssists": 0.095
+    },
+    {
+     "jugador": "Fermín López",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 3041,
+     "foulsCommitted": 1.948,
+     "foulsSuffered": 1.238,
+     "yellowCards": 0.232,
+     "totalShots": 2.97,
+     "shotsOnTarget": 1.254,
+     "totalGoals": 0.477,
+     "goalAssists": 0.366
     }
    ],
-   "intensidad_faltas": 7.155,
-   "riesgo_tarjeta": 1.009
+   "intensidad_faltas": 9.492,
+   "riesgo_tarjeta": 1.338
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Dani Olmo",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 2396,
+     "foulsCommitted": 1.183,
+     "foulsSuffered": 1.866,
+     "yellowCards": 0.109,
+     "totalShots": 2.856,
+     "shotsOnTarget": 0.949,
+     "totalGoals": 0.338,
+     "goalAssists": 0.333
+    },
+    {
+     "jugador": "Anthony Gordon",
+     "pos": "LF",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 901,
+     "foulsCommitted": 1.191,
+     "foulsSuffered": 1.211,
+     "yellowCards": 0.122,
+     "totalShots": 2.934,
+     "shotsOnTarget": 1.444,
+     "totalGoals": 0.29,
+     "goalAssists": 0.326
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Héctor Fort",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 1230,
+     "foulsCommitted": 1.354,
+     "foulsSuffered": 0.318,
+     "yellowCards": 0.181,
+     "totalShots": 1.107,
+     "shotsOnTarget": 0.296,
+     "totalGoals": 0.098,
+     "goalAssists": 0.2
+    },
+    {
+     "jugador": "Jon Gorrotxategi",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2139,
+     "foulsCommitted": 1.256,
+     "foulsSuffered": 1.121,
+     "yellowCards": 0.212,
+     "totalShots": 0.632,
+     "shotsOnTarget": 0.086,
+     "totalGoals": 0.04,
+     "goalAssists": 0.123
+    }
+   ],
+   "intensidad_faltas": 8.029,
+   "riesgo_tarjeta": 1.209
   },
   {
    "atacan": "away",
@@ -757,6 +773,20 @@
      "shotsOnTarget": 0.086,
      "totalGoals": 0.04,
      "goalAssists": 0.123
+    },
+    {
+     "jugador": "Luka Sucic",
+     "pos": "CM-R",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 2597,
+     "foulsCommitted": 0.768,
+     "foulsSuffered": 0.689,
+     "yellowCards": 0.194,
+     "totalShots": 2.047,
+     "shotsOnTarget": 0.682,
+     "totalGoals": 0.248,
+     "goalAssists": 0.048
     }
    ],
    "defensores": [
@@ -789,8 +819,8 @@
      "goalAssists": 0.333
     }
    ],
-   "intensidad_faltas": 2.328,
-   "riesgo_tarjeta": 0.353
+   "intensidad_faltas": 3.758,
+   "riesgo_tarjeta": 0.57
   }
  ],
  "jugadores_clave": {
@@ -805,7 +835,7 @@
      "foulsCommitted": 0.725,
      "foulsSuffered": 1.082,
      "yellowCards": 0.196,
-     "totalShots": 3.662,
+     "totalShots": 3.663,
      "shotsOnTarget": 1.417,
      "totalGoals": 0.828,
      "goalAssists": 0.272
@@ -834,7 +864,7 @@
      "foulsSuffered": 2.403,
      "yellowCards": 0.221,
      "totalShots": 3.035,
-     "shotsOnTarget": 1.177,
+     "shotsOnTarget": 1.178,
      "totalGoals": 0.348,
      "goalAssists": 0.359
     }
@@ -850,7 +880,7 @@
      "foulsSuffered": 2.403,
      "yellowCards": 0.221,
      "totalShots": 3.035,
-     "shotsOnTarget": 1.177,
+     "shotsOnTarget": 1.178,
      "totalGoals": 0.348,
      "goalAssists": 0.359
     },
@@ -894,7 +924,7 @@
      "foulsSuffered": 2.403,
      "yellowCards": 0.221,
      "totalShots": 3.035,
-     "shotsOnTarget": 1.177,
+     "shotsOnTarget": 1.178,
      "totalGoals": 0.348,
      "goalAssists": 0.359
     },
@@ -917,20 +947,6 @@
   "Real Sociedad": {
    "amenaza": [
     {
-     "jugador": "Orri Óskarsson",
-     "pos": "F",
-     "grupo": "DEL",
-     "banda": "C",
-     "minutos_ponderados": 1840,
-     "foulsCommitted": 1.344,
-     "foulsSuffered": 0.829,
-     "yellowCards": 0.205,
-     "totalShots": 2.655,
-     "shotsOnTarget": 1.185,
-     "totalGoals": 0.518,
-     "goalAssists": 0.066
-    },
-    {
      "jugador": "Mikel Oyarzabal",
      "pos": "AM",
      "grupo": "MED",
@@ -945,48 +961,62 @@
      "goalAssists": 0.185
     },
     {
-     "jugador": "Job Ochieng",
-     "pos": "AM-L",
-     "grupo": "DEL",
+     "jugador": "Gonçalo Guedes",
+     "pos": "LM",
+     "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 510,
-     "foulsCommitted": 1.837,
-     "foulsSuffered": 1.492,
-     "yellowCards": 0.087,
-     "totalShots": 2.19,
-     "shotsOnTarget": 0.68,
-     "totalGoals": 0.23,
-     "goalAssists": 0.312
+     "minutos_ponderados": 3975,
+     "foulsCommitted": 0.982,
+     "foulsSuffered": 1.953,
+     "yellowCards": 0.114,
+     "totalShots": 2.395,
+     "shotsOnTarget": 0.794,
+     "totalGoals": 0.304,
+     "goalAssists": 0.176
+    },
+    {
+     "jugador": "Luka Sucic",
+     "pos": "CM-R",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 2597,
+     "foulsCommitted": 0.768,
+     "foulsSuffered": 0.689,
+     "yellowCards": 0.194,
+     "totalShots": 2.047,
+     "shotsOnTarget": 0.682,
+     "totalGoals": 0.248,
+     "goalAssists": 0.048
     }
    ],
    "provocan_faltas": [
     {
-     "jugador": "Jon Aramburu",
-     "pos": "RB",
-     "grupo": "DEF",
+     "jugador": "Takefusa Kubo",
+     "pos": "AM-R",
+     "grupo": "DEL",
      "banda": "R",
-     "minutos_ponderados": 3702,
-     "foulsCommitted": 2.152,
-     "foulsSuffered": 1.526,
-     "yellowCards": 0.351,
-     "totalShots": 0.55,
-     "shotsOnTarget": 0.133,
-     "totalGoals": 0.026,
-     "goalAssists": 0.014
+     "minutos_ponderados": 4032,
+     "foulsCommitted": 0.829,
+     "foulsSuffered": 2.414,
+     "yellowCards": 0.133,
+     "totalShots": 1.816,
+     "shotsOnTarget": 0.636,
+     "totalGoals": 0.19,
+     "goalAssists": 0.133
     },
     {
-     "jugador": "Job Ochieng",
-     "pos": "AM-L",
-     "grupo": "DEL",
+     "jugador": "Gonçalo Guedes",
+     "pos": "LM",
+     "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 510,
-     "foulsCommitted": 1.837,
-     "foulsSuffered": 1.492,
-     "yellowCards": 0.087,
-     "totalShots": 2.19,
-     "shotsOnTarget": 0.68,
-     "totalGoals": 0.23,
-     "goalAssists": 0.312
+     "minutos_ponderados": 3975,
+     "foulsCommitted": 0.982,
+     "foulsSuffered": 1.953,
+     "yellowCards": 0.114,
+     "totalShots": 2.395,
+     "shotsOnTarget": 0.794,
+     "totalGoals": 0.304,
+     "goalAssists": 0.176
     }
    ],
    "candidatos_tarjeta": [
@@ -1005,18 +1035,18 @@
      "goalAssists": 0.018
     },
     {
-     "jugador": "Jon Aramburu",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 3702,
-     "foulsCommitted": 2.152,
-     "foulsSuffered": 1.526,
-     "yellowCards": 0.351,
-     "totalShots": 0.55,
-     "shotsOnTarget": 0.133,
-     "totalGoals": 0.026,
-     "goalAssists": 0.014
+     "jugador": "Beñat Turrientes",
+     "pos": "CM-L",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 2561,
+     "foulsCommitted": 1.357,
+     "foulsSuffered": 1.5,
+     "yellowCards": 0.339,
+     "totalShots": 1.28,
+     "shotsOnTarget": 0.428,
+     "totalGoals": 0.043,
+     "goalAssists": 0.089
     },
     {
      "jugador": "Jon Martín",
@@ -1036,24 +1066,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%",
-  "- goles_visitante: media 0.9 · ≥1: 61% · ≥2: 24% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 3.7 · ≥1: 98% · ≥2: 89% · ≥3: 72% · ≥4: 51% · ≥5: 32% · ≥6: 18%",
-  "- goles_1a_parte: media 1.7 · ≥1: 81% · ≥2: 50% · ≥3: 23% · ≥4: 9% · ≥5: 3% · ≥6: 1%",
-  "- tiros_local: media 21.7 · ≥17: 81% · ≥19: 69% · ≥21: 56% · ≥23: 42% · ≥25: 30% · ≥27: 21%",
-  "- tiros_visitante: media 9.2 · ≥7: 76% · ≥8: 65% · ≥9: 54% · ≥10: 43% · ≥11: 33% · ≥12: 24%",
-  "- tiros_puerta_local: media 8.5 · ≥6: 84% · ≥7: 73% · ≥8: 60% · ≥9: 47% · ≥10: 35% · ≥11: 24%",
-  "- tiros_puerta_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 62% · ≥4: 41% · ≥5: 23% · ≥6: 12%",
-  "- corners_local: media 9.3 · ≥7: 76% · ≥8: 66% · ≥9: 55% · ≥10: 44% · ≥11: 35% · ≥12: 26%",
-  "- corners_visitante: media 3.4 · ≥1: 95% · ≥2: 82% · ≥3: 63% · ≥4: 43% · ≥5: 27% · ≥6: 15%",
-  "- corners_total: media 12.7 · ≥8: 90% · ≥10: 76% · ≥12: 58% · ≥14: 40% · ≥16: 25% · ≥18: 14%",
-  "- tarjetas_local: media 1.5 · ≥1: 79% · ≥2: 45% · ≥3: 20% · ≥4: 7% · ≥5: 2% · ≥6: 1%",
-  "- tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 10% · ≥6: 4%",
-  "- tarjetas_total: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 36% · ≥6: 21%",
-  "- faltas_total: media 23.2 · ≥19: 81% · ≥21: 68% · ≥23: 53% · ≥25: 38% · ≥27: 25% · ≥29: 15%",
-  "- posesion_local: media 63.5 · ≥53: 91% · ≥58: 77% · ≥63: 55% · ≥68: 31% · ≥73: 14% · ≥78: 4%",
-  "- ambos_marcan: 59%",
-  "- resultado: 1 77% · X 12% · 2 11%"
+  "- goles_local: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 60% · ≥4: 37% · ≥5: 20% · ≥6: 9%",
+  "- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 38% · ≥6: 22% · ≥7: 12%",
+  "- goles_1a_parte: media 1.8 · ≥1: 83% · ≥2: 54% · ≥3: 27% · ≥4: 11% · ≥5: 4% · ≥6: 1%",
+  "- tiros_local: media 21.6 · ≥17: 80% · ≥19: 68% · ≥21: 55% · ≥23: 42% · ≥25: 30% · ≥27: 20%",
+  "- tiros_visitante: media 9.2 · ≥7: 76% · ≥8: 66% · ≥9: 54% · ≥10: 43% · ≥11: 33% · ≥12: 24%",
+  "- tiros_puerta_local: media 8.5 · ≥6: 84% · ≥7: 73% · ≥8: 61% · ≥9: 48% · ≥10: 35% · ≥11: 25%",
+  "- tiros_puerta_visitante: media 3.5 · ≥1: 97% · ≥2: 85% · ≥3: 67% · ≥4: 46% · ≥5: 27% · ≥6: 15%",
+  "- corners_local: media 9.2 · ≥7: 75% · ≥8: 64% · ≥9: 53% · ≥10: 43% · ≥11: 33% · ≥12: 25%",
+  "- corners_visitante: media 3.4 · ≥1: 95% · ≥2: 83% · ≥3: 64% · ≥4: 44% · ≥5: 27% · ≥6: 15%",
+  "- corners_total: media 12.6 · ≥8: 89% · ≥10: 75% · ≥12: 57% · ≥14: 39% · ≥16: 23% · ≥18: 13%",
+  "- tarjetas_local: media 1.7 · ≥1: 81% · ≥2: 49% · ≥3: 23% · ≥4: 9% · ≥5: 3% · ≥6: 1%",
+  "- tarjetas_visitante: media 2.3 · ≥1: 90% · ≥2: 68% · ≥3: 42% · ≥4: 21% · ≥5: 9% · ≥6: 3%",
+  "- tarjetas_total: media 4.0 · ≥2: 91% · ≥3: 76% · ≥4: 57% · ≥5: 37% · ≥6: 22% · ≥7: 11%",
+  "- faltas_total: media 21.2 · ≥17: 83% · ≥19: 70% · ≥21: 54% · ≥23: 38% · ≥25: 25% · ≥27: 14%",
+  "- posesion_local: media 63.3 · ≥53: 90% · ≥58: 76% · ≥63: 54% · ≥68: 30% · ≥73: 13% · ≥78: 4%",
+  "- ambos_marcan: 62%",
+  "- resultado: 1 79% · X 12% · 2 9%"
  ],
  "sanciones": {
   "Barcelona": {
@@ -1103,6 +1133,13 @@
  "noticias": {
   "Barcelona": [
    {
+    "fecha": "2026-12-18",
+    "titular": "Flick recupera a Pedri, pone nota al Barça y el club conoce a sus rivales en Copa y Champions",
+    "señales": [
+     "regreso"
+    ]
+   },
+   {
     "fecha": "2026-12-16",
     "titular": "El Barça confirma las lesiones de Dídac Plana y Joao Victor",
     "señales": [
@@ -1110,66 +1147,55 @@
     ]
    },
    {
-    "fecha": "2026-12-11",
-    "titular": "Posible alineación del Barça ante el Málaga: rotaciones a la vista",
-    "señales": [
-     "rotaciones"
-    ]
-   },
-   {
-    "fecha": "2026-12-17",
-    "titular": "Euforia en Alemania tras la contundente victoria del Bayern al Barça",
+    "fecha": "2026-12-19",
+    "titular": "Alineación posible del Barcelona hoy ante la Real Sociedad en LaLiga EA Sports",
     "señales": []
    },
    {
-    "fecha": "2026-12-17",
-    "titular": "El Gabriel Jesus del Barça mejora al de City y Arsenal",
+    "fecha": "2026-12-19",
+    "titular": "La locura que puede vivirse en el Camp Nou en el Barça - Real Sociedad",
     "señales": []
    },
    {
-    "fecha": "2026-12-17",
-    "titular": "El Barça de Flick, a una victoria del récord",
+    "fecha": "2026-12-19",
+    "titular": "Las claves del Barça-Real Sociedad, por el Lobo Carrasco",
     "señales": []
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "El Barça, muy atento a Haaland",
+    "fecha": "2026-12-19",
+    "titular": "La Real Sociedad busca despedir 2026 dando la sorpresa ante el rodillo del Barcelona",
     "señales": []
    }
   ],
   "Real Sociedad": [
    {
-    "fecha": "2026-12-10",
-    "titular": "La curiosa jugada en el área del Torreense: de un posible penalti a favor de la Real Sociedad a una lesión que quedó en nada",
-    "señales": [
-     "lesión"
-    ]
-   },
-   {
-    "fecha": "2026-12-10",
-    "titular": "El canterano de la Real Jorge Aguirre provoca una pitada en Anoeta con un golazo para el Torreense",
-    "señales": [
-     "crisis"
-    ]
-   },
-   {
-    "fecha": "2026-12-17",
-    "titular": "Flick y el reto personal ante la Real Sociedad",
+    "fecha": "2026-12-19",
+    "titular": "Un club convenido de la Real Sociedad da la campanada en la Copa de Francia",
     "señales": []
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "Un rival de menor categoría se emparejará con la Real para los octavos en el sorteo del viernes",
+    "fecha": "2026-12-19",
+    "titular": "Alineación posible del Barcelona hoy ante la Real Sociedad en LaLiga EA Sports",
     "señales": []
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "El 1x1 de los jugadores de la Real Sociedad ante el Reus. ¿Tú qué nota les pondrías?",
+    "fecha": "2026-12-19",
+    "titular": "La locura que puede vivirse en el Camp Nou en el Barça - Real Sociedad",
     "señales": []
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "La Real no es diferente",
+    "fecha": "2026-12-19",
+    "titular": "Las claves del Barça-Real Sociedad, por el Lobo Carrasco",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-19",
+    "titular": "La Real Sociedad busca despedir 2026 dando la sorpresa ante el rodillo del Barcelona",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-19",
+    "titular": "El probable once del Barça ante la Real Sociedad",
     "señales": []
    }
   ]
@@ -1184,9 +1210,67 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Barcelona\n- **Ataque organizado**: posesión 70 % (muy alto); precisión de pase 91 % (muy alto); juego directo (balón largo) 4 % (muy bajo); centros por partido 12,2 (muy bajo); tiros por partido 20,1 (muy alto); xG por partido 2,68 (muy alto); calidad de sus ocasiones (xG por tiro) 0,14 (muy alto); tiros desde dentro del área 69 % (alto); ocasiones tras centro 12 % (muy bajo); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 31 % (bajo)\n- **Defensa organizada**: tiros que concede 7,6 (muy bajo); xG que concede 0,87 (muy bajo); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 1,0 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 9,4 (bajo); faltas en campo rival (presión alta) 80 % (alto); fueras de juego que provoca (línea alta) 3,6 (muy alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,7 (alto)\n- **Balón parado**: tiros a balón parado 1,9 (alto); xG a balón parado 0,37 (muy alto); tiros a balón parado que concede 0,9 (muy bajo); córners a favor 6,0 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 17,9/7,3, empatando 19,1/8,7, perdiendo 25,9/5,3\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +19,2, encajados +5,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Real Sociedad\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 16,3 (medio); tiros por partido 15,1 (alto); xG por partido 1,54 (alto); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 58 % (bajo); ocasiones tras centro 15 % (bajo); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 42 % (alto)\n- **Defensa organizada**: tiros que concede 14,3 (medio); xG que concede 1,74 (muy alto); calidad de lo que concede 0,13 (alto); remates de cabeza que concede 1,9 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,7 (medio); faltas en campo rival (presión alta) 79 % (alto); fueras de juego que provoca (línea alta) 1,4 (bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,8 (muy alto)\n- **Tras recuperarlo**: tiros al contraataque 0,7 (alto)\n- **Balón parado**: tiros a balón parado 1,5 (bajo); xG a balón parado 0,15 (bajo); tiros a balón parado que concede 2,3 (muy alto); córners a favor 6,7 (muy alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 12,5/16,4, empatando 12,9/13,2, perdiendo 17,5/11,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +2,8, encajados +4,5 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Barça debería forzar más córners de lo normal. Se le esperan unos 8 córners, y la media de los equipos de casa es 5,5. Saca 6,0 por partido y la Real Sociedad concede 5,5. (fuerza 0,76)\n### Guion\n- Arranque: posesión esperada de Barcelona ~64 %; tiros esperados Barcelona 21,5 · Real Sociedad 9,2.\n- Marca primero el Barça (76 %): Lo normal es que lo cierre: el Barça gana 9 de cada 10 veces que se adelanta.\n- Marca primero la Real Sociedad (22 %): Ni con el gol a favor sería favorito: el Barça empata o remonta en el 80 % de los casos. Por delante, la Real Sociedad suele echarse atrás y genera un 27 % menos de peligro. El Barça aprieta cuando pierde y genera un 18 % más de peligro.\n- Sin goles (2 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 67 % de los casos.\n- Qué vigilar: Córners del Barça: 4 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Barcelona: tiros_cabeza_local: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 36 % | tiros_balon_parado_local: media 2,1 · ≥1: 85 % · ≥2: 58 % · ≥3: 34 % | tiros_contraataque_local: media 0,7 · ≥1: 50 % · ≥2: 16 % · ≥3: 3 % | corners_local: media 8,5 · ≥6: 76 % · ≥8: 55 % · ≥10: 36 % | tiros_local: media 21,5 · ≥19: 63 % · ≥21: 52 % · ≥23: 41 % | xg_local: 2,89\n- Real Sociedad: tiros_cabeza_visitante: media 1,2 · ≥1: 68 % · ≥2: 34 % · ≥3: 14 % | tiros_balon_parado_visitante: media 1,3 · ≥1: 70 % · ≥2: 36 % · ≥3: 15 % | tiros_contraataque_visitante: media 0,5 · ≥1: 42 % · ≥2: 10 % · ≥3: 2 % | corners_visitante: media 3,6 · ≥1: 96 % · ≥2: 84 % · ≥3: 66 % | tiros_visitante: media 9,2 · ≥7: 74 % · ≥9: 53 % · ≥11: 34 % | xg_visitante: 0,98\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Barcelona\n- **Ataque organizado**: posesión 70 % (muy alto); precisión de pase 91 % (muy alto); juego directo (balón largo) 4 % (muy bajo); centros por partido 12,2 (muy bajo); tiros por partido 20,1 (muy alto); xG por partido 2,68 (muy alto); calidad de sus ocasiones (xG por tiro) 0,14 (muy alto); tiros desde dentro del área 69 % (alto); ocasiones tras centro 12 % (muy bajo); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 31 % (bajo)\n- **Defensa organizada**: tiros que concede 7,6 (muy bajo); xG que concede 0,87 (muy bajo); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 1,0 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 9,4 (bajo); faltas en campo rival (presión alta) 80 % (alto); fueras de juego que provoca (línea alta) 3,6 (muy alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,7 (alto)\n- **Balón parado**: tiros a balón parado 1,9 (alto); xG a balón parado 0,37 (muy alto); tiros a balón parado que concede 0,9 (muy bajo); córners a favor 6,0 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 17,9/7,3, empatando 19,1/8,7, perdiendo 25,9/5,3\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +19,2, encajados +5,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Real Sociedad\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 16,3 (medio); tiros por partido 15,1 (alto); xG por partido 1,54 (alto); calidad de sus ocasiones (xG por tiro) 0,10 (muy bajo); tiros desde dentro del área 58 % (bajo); ocasiones tras centro 15 % (bajo); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 42 % (alto)\n- **Defensa organizada**: tiros que concede 14,3 (medio); xG que concede 1,74 (muy alto); calidad de lo que concede 0,13 (alto); remates de cabeza que concede 1,9 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,7 (medio); faltas en campo rival (presión alta) 79 % (alto); fueras de juego que provoca (línea alta) 1,4 (bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,8 (muy alto)\n- **Tras recuperarlo**: tiros al contraataque 0,7 (alto)\n- **Balón parado**: tiros a balón parado 1,5 (bajo); xG a balón parado 0,15 (bajo); tiros a balón parado que concede 2,3 (muy alto); córners a favor 6,7 (muy alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 12,5/16,4, empatando 12,9/13,2, perdiendo 17,5/11,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +2,8, encajados +4,5 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Barça debería forzar más córners de lo normal. Se le esperan unos 8 córners, y la media de los equipos de casa es 5,5. Saca 6 por partido y la Real Sociedad concede 5,5. (fuerza 0,75)\n### Guion\n- Arranque: posesión esperada de Barcelona ~64 %; tiros esperados Barcelona 23,1 · Real Sociedad 8,6.\n- Marca primero el Barça (77 %): Lo normal es que lo cierre: el Barça gana 9 de cada 10 veces que se adelanta.\n- Marca primero la Real Sociedad (22 %): Ni con el gol a favor sería favorito: el Barça empata o remonta en el 83 % de los casos. Por delante, la Real Sociedad suele echarse atrás y genera un 27 % menos de peligro. El Barça aprieta cuando pierde y genera un 18 % más de peligro.\n- Sin goles (1 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 70 % de los casos.\n- Qué vigilar: Córners del Barça: 4 o más al descanso.\n- Once de Barcelona: sin Lamine Yamal (18 % del xG), Pedri (2 % del xG); xG esperado de 2,89 a 2,71.\n- Once de Real Sociedad: sin Carlos Soler (7 % del xG), Jon Aramburu (1 % del xG); xG esperado de 0,98 a 0,96.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Barcelona: tiros_cabeza_local: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 36 % | tiros_balon_parado_local: media 2,1 · ≥1: 85 % · ≥2: 58 % · ≥3: 34 % | tiros_contraataque_local: media 0,7 · ≥1: 50 % · ≥2: 16 % · ≥3: 3 % | corners_local: media 8,4 · ≥6: 75 % · ≥8: 54 % · ≥10: 35 % | tiros_local: media 23,1 · ≥21: 60 % · ≥23: 50 % · ≥25: 39 % | xg_local: 2,71\n- Real Sociedad: tiros_cabeza_visitante: media 1,2 · ≥1: 68 % · ≥2: 34 % · ≥3: 14 % | tiros_balon_parado_visitante: media 1,3 · ≥1: 70 % · ≥2: 36 % · ≥3: 15 % | tiros_contraataque_visitante: media 0,5 · ≥1: 42 % · ≥2: 10 % · ≥3: 2 % | corners_visitante: media 3,7 · ≥1: 96 % · ≥2: 84 % · ≥3: 66 % | tiros_visitante: media 8,6 · ≥6: 79 % · ≥8: 58 % · ≥10: 37 % | xg_visitante: 0,96\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
-  "oficial": {},
+  "oficial": {
+   "Barcelona": {
+    "once": [
+     "Joan García",
+     "Eric García",
+     "Pau Cubarsí",
+     "Gerard Martín",
+     "Jules Koundé",
+     "Rodri",
+     "Dani Olmo",
+     "Fermín López",
+     "Raphinha",
+     "Anthony Gordon",
+     "Karim Adeyemi"
+    ],
+    "banquillo": [
+     "Álex Campos",
+     "Xavi Espart",
+     "Alejandro Balde",
+     "Brian Fariñas",
+     "Gavi",
+     "Dominik Livakovic",
+     "João Cancelo",
+     "Gabriel Jesus",
+     "Wojciech Szczesny",
+     "Pedri",
+     "Marc Bernal"
+    ]
+   },
+   "Real Sociedad": {
+    "once": [
+     "Álex Remiro",
+     "Mamadou Sarr",
+     "Jon Martín",
+     "Sergio Gómez",
+     "Héctor Fort",
+     "Takefusa Kubo",
+     "Beñat Turrientes",
+     "Jon Gorrotxategi",
+     "Mikel Oyarzabal",
+     "Gonçalo Guedes",
+     "Luka Sucic"
+    ],
+    "banquillo": [
+     "Igor Zubeldia",
+     "Orri Óskarsson",
+     "Pablo Marín",
+     "Arsen Zakharyan",
+     "Ibai Aguirre",
+     "Jon Pacheco",
+     "Daniel Díaz",
+     "Carlos Soler",
+     "Unai Marrero",
+     "Aihen Muñoz",
+     "Yangel Herrera",
+     "Jon Aramburu"
+    ]
+   }
+  },
   "registradas": {
    "Barcelona": [
     {
@@ -1246,102 +1330,102 @@
   "prensa": {
    "Barcelona": [
     {
-     "fecha": "2026-12-17T06:00",
-     "medio": "Mundo Deportivo",
-     "titular": "Adeyemi toma el testigo del lesionado Lamine",
-     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261217/1004263911/adeyemi-toma-testigo-lesionado-lamine.html"
+     "fecha": "2026-12-19T16:10",
+     "medio": "AS",
+     "titular": "Las polémicas de la jornada 17 de LaLiga EA Sports: penaltis, expulsiones y jugadas controvertidas",
+     "enlace": "https://as.com/futbol/primera/las-polemicas-de-la-jornada-17-de-laliga-ea-sports-penaltis-expulsiones-y-jugadas-controvertidas-f202612-n/"
     },
     {
-     "fecha": "2026-12-16T23:22",
-     "medio": "Mundo Deportivo",
-     "titular": "Disputada la jornada 14 División de Honor: Espectaculares goleadas de Zaragoza y Barça",
-     "enlace": "https://www.mundodeportivo.com/futbol/futbol-catala/20261217/1004264058/disputada-jornada-14-division-honor-espectaculares-goleadas-zaragoza-barca.html"
+     "fecha": "2026-12-19T15:22",
+     "medio": "AS",
+     "titular": "La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 17 en LaLiga EA Sports",
+     "enlace": "https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-17-en-laliga-ea-sports-f202612-n/"
     },
     {
-     "fecha": "2026-12-16T10:25",
-     "medio": "Mundo Deportivo",
-     "titular": "El Barça confirma las lesiones de Dídac Plana y Joao Victor",
-     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261216/1004263740/barca-confirma-lesiones-didac-plana-joao-victor.html"
+     "fecha": "2026-12-19T12:36",
+     "medio": "AS",
+     "titular": "Pedri y Espart, novedades confirmadas en la lista",
+     "enlace": "https://as.com/futbol/primera/pedri-y-espart-novedades-confirmadas-en-la-lista-f202612-n/"
     },
     {
-     "fecha": "2026-12-16T10:17",
+     "fecha": "2026-12-19T12:31",
      "medio": "Mundo Deportivo",
-     "titular": "Orian Goren: \"Hansi Flick es como un padre\"",
-     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261216/1004263696/orian-goren-hansi-flick-padre.html"
+     "titular": "Dos refuerzos para Flick para despedir el año",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261219/1004264855/dos-refuerzos-flick-despedir-ano.html"
     },
     {
-     "fecha": "2026-12-15T23:03",
+     "fecha": "2026-12-19T05:45",
      "medio": "Mundo Deportivo",
-     "titular": "Noche plácida para Quintero González en Zaragoza",
-     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261216/1004263588/noche-placida-quintero-gonzalez-zaragoza.html"
+     "titular": "El probable once del Barça ante la Real Sociedad",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261219/1004264732/probable-once-barca-real-sociedad.html"
     },
     {
-     "fecha": "2026-12-15T22:58",
+     "fecha": "2026-12-19T03:55",
      "medio": "Mundo Deportivo",
-     "titular": "Flick: \"Cancelo me ha dicho lo siento; tengo que ver la situación\"",
-     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261215/1004263602/flick-cancelo-me-dicho-siento-ver-situacion.html"
+     "titular": "Un '9' al 2026 del Barça de Flick",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261219/1004264737/9-2026-barca-flick.html"
     },
     {
-     "fecha": "2026-12-15T22:33",
+     "fecha": "2026-12-19T01:15",
      "medio": "Mundo Deportivo",
-     "titular": "Balde no descarta salir y Laporta quiere recuperarlo",
-     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261215/1004263589/balde-no-descarta-salir-laporta-quiere-recuperarlo.html"
+     "titular": "En busca del broche de oro",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261219/1004264789/busca-broche-oro.html"
     },
     {
-     "fecha": "2026-12-15T19:46",
+     "fecha": "2026-12-18T22:30",
      "medio": "Mundo Deportivo",
-     "titular": "4-1: Victoria coral y solvente del Barça ante Jaén",
-     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261215/1004263545/4-1-victoria-coral-solvente-barca-jaen.html"
+     "titular": "Dídac Plana, tras la operación: \"Estoy tranquilo y convencido de que irá bien\"",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261218/1004264817/didac-plana-operacion-tranquilo-convencido-ira.html"
     }
    ],
    "Real Sociedad": [
     {
-     "fecha": "2026-12-16T22:10",
+     "fecha": "2026-12-19T15:22",
+     "medio": "AS",
+     "titular": "La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 17 en LaLiga EA Sports",
+     "enlace": "https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-17-en-laliga-ea-sports-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-19T12:36",
+     "medio": "AS",
+     "titular": "Pedri y Espart, novedades confirmadas en la lista",
+     "enlace": "https://as.com/futbol/primera/pedri-y-espart-novedades-confirmadas-en-la-lista-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-19T08:53",
+     "medio": "AS",
+     "titular": "Eder García vuelve a Zubieta sin camiseta ‘txuri-urdin’ ni rojiblanca",
+     "enlace": "https://as.com/futbol/segunda/eder-garcia-vuelve-a-zubieta-sin-camiseta-txuri-urdin-ni-rojiblanca-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-19T05:45",
+     "medio": "Mundo Deportivo",
+     "titular": "El probable once del Barça ante la Real Sociedad",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261219/1004264732/probable-once-barca-real-sociedad.html"
+    },
+    {
+     "fecha": "2026-12-18T23:15",
      "medio": "Diario Vasco",
-     "titular": "Como si jugara en una cancha de barrio",
-     "enlace": "https://www.diariovasco.com/real-sociedad/jugara-cancha-barrio-20261216230512-nt.html"
+     "titular": "Maragall, Marc Márquez, Cubarsí y Puigdemont, protagonistas en la previa del Barcelona-Real Sociedad en el Camp Nou",
+     "enlace": "https://www.diariovasco.com/real-sociedad/maragall-marc-marquez-cubarsi-puigdemont-protagonistas-previa-20261219001505-nt.html"
     },
     {
-     "fecha": "2026-12-16T21:34",
+     "fecha": "2026-12-18T16:21",
+     "medio": "Mundo Deportivo",
+     "titular": "Flick recupera efectivos ante la Real Sociedad y marca el plazo para la vuelta de Lamine",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261218/1004264691/flick-recupera-efectivos-real-sociedad-marca-plazo-vuelta-lamine.html"
+    },
+    {
+     "fecha": "2026-12-18T15:24",
+     "medio": "AS",
+     "titular": "Matarazzo: “En Barcelona será clave aprovechar las ocasiones”",
+     "enlace": "https://as.com/futbol/primera/matarazzo-en-barcelona-sera-clave-aprovechar-las-ocasiones-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-18T15:02",
      "medio": "Diario Vasco",
-     "titular": "El 1x1 de los jugadores de la Real Sociedad ante el Reus. ¿Tú qué nota les pondrías?",
-     "enlace": "https://www.diariovasco.com/real-sociedad/1x1-jugadores-real-sociedad-ante-reus-nota-20261216223415-nt.html"
-    },
-    {
-     "fecha": "2026-12-16T21:23",
-     "medio": "Mundo Deportivo",
-     "titular": "2-1: Derrota sobre la bocina de la Real en Inglaterra",
-     "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261216/1004263991/2-1-derrota-sobre-bocina-real-inglaterra.html"
-    },
-    {
-     "fecha": "2026-12-16T19:57",
-     "medio": "Diario Vasco",
-     "titular": "Aramburu devuelve los pitos en Reus con un golazo y se señala el escudo de la Real",
-     "enlace": "https://www.diariovasco.com/real-sociedad/aramburu-devuelve-pitos-reus-golazo-senala-escudo-20261216204708-nt.html"
-    },
-    {
-     "fecha": "2026-12-15T18:00",
-     "medio": "Mundo Deportivo",
-     "titular": "Presencia mayoritaria del 'C' en la lista de la Real para retomar la Premier League International Cup",
-     "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261215/1004263377/presencia-mayoritaria-c-lista-real-retomar-premier-league-international-cup.html"
-    },
-    {
-     "fecha": "2026-12-15T13:00",
-     "medio": "Mundo Deportivo",
-     "titular": "Soler no viaja a Reus, regresa Lebarbier y se estrena un portero en una lista sin Carrera",
-     "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261215/1004263382/soler-no-viaja-reus-regresa-lebarbier-estrena-portero-lista-carrera.html"
-    },
-    {
-     "fecha": "2026-12-15T12:01",
-     "medio": "Mundo Deportivo",
-     "titular": "La Real dijo adiós a los canteranos y técnicos que abandonaron Zubieta en un bonito y completo acto",
-     "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261215/1004263338/real-dijo-adios-canteranos-tecnicos-abandonaron-zubieta-julio.html"
-    },
-    {
-     "fecha": "2026-12-15T11:06",
-     "medio": "Mundo Deportivo",
-     "titular": "Una Real muy distinta, y campeona, vuelve a Reus un año después para empezar a defender título",
-     "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261215/1004263320/real-distinta-campeona-vuelve-reus-ano-empezar-defender-titulo.html"
+     "titular": "Matarazzo: «Tenemos que creer en nuestras oportunidades»",
+     "enlace": "https://www.diariovasco.com/real-sociedad/matarazzo-creer-oportunidades-20261218160142-nt.html"
     }
    ]
   }

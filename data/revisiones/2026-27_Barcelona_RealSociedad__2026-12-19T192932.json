@@ -1,0 +1,189 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Barça, líder",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Barcelona 1.º, 48 pts en 17"
+    },
+    {
+      "texto": "Suma siete victorias seguidas en Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base (matches): tras perder 1-2 con el Real Madrid (25/10) gana a Alavés, Atlético, Villarreal, Deportivo, Atlético, Celta y Málaga: 7"
+    },
+    {
+      "texto": "En la más reciente goleó 0-6 en Málaga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 12/12 Liga fuera ante Málaga 6-0 G (Málaga 0, Barcelona 6)"
+    },
+    {
+      "texto": "Sigue sin Lamine Yamal, De Jong, Christensen y Bardghji",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas con fuente y ninguno está en la lista oficial (once ni banquillo)"
+    },
+    {
+      "texto": "Pedri y Cancelo empiezan en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial ESPN: los dos en el banquillo del Barcelona"
+    },
+    {
+      "texto": "Flick sale con Raphinha, Gordon y Adeyemi arriba, y con Olmo y Fermín por delante de Rodri",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial ESPN: Rodri, Dani Olmo, Fermín López, Raphinha, Anthony Gordon y Karim Adeyemi en el once; formación habitual 4-3-3 (dossier)"
+    },
+    {
+      "texto": "Fermín está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, sanciones calculadas: Fermín López apercibido (4)"
+    },
+    {
+      "texto": "La Real ganó 2-0 al Getafe en su último partido de Liga y cortó una racha de cuatro derrotas seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 13/12 Liga 2-0 al Getafe; antes en Liga P ante Racing, Sevilla, Real Madrid y Villarreal (4 seguidas)"
+    },
+    {
+      "texto": "Está en la pelea por Europa",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 6.º con 25 pts; dossier: 1 punto sobre la zona de Europa"
+    },
+    {
+      "texto": "Sigue sin Barrenetxea",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente (operación de isquiotibiales) y no está en la lista oficial"
+    },
+    {
+      "texto": "Óskarsson, Carlos Soler, Aramburu y Yangel Herrera empiezan en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial ESPN: los cuatro en el banquillo de la Real"
+    },
+    {
+      "texto": "Oyarzabal juega por dentro con Kubo, Guedes y Gorrotxategi alrededor",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial ESPN: Oyarzabal, Kubo, Guedes y Gorrotxategi titulares; la colocación es lectura"
+    },
+    {
+      "texto": "Sucic y Sarr, titulares, están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Lista oficial (titulares) y sanciones calculadas: Luka Sucic (4), Mamadou Sarr (4) apercibidos"
+    },
+    {
+      "texto": "La Real suele mandar con la pelota",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión de la Real 55-57 % (alto)"
+    },
+    {
+      "texto": "El Barça saca seis córners por partido y la Real concede casi seis",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor Barça 6,0; la Real concede 5,9 (5,5 en el punto de lectura)"
+    },
+    {
+      "texto": "Se le esperan unos ocho córners, cuando la media de los equipos de casa es 5,5",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura: «Se le esperan unos 8 córners, y la media de los equipos de casa es 5,5»"
+    },
+    {
+      "texto": "La Real concede 2,3 remates a balón parado por partido, una de las cifras más altas de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros a balón parado que concede 2,3 (muy alto)"
+    },
+    {
+      "texto": "El Barça saca del balón parado más goles esperados que casi nadie",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG a balón parado 0,37 (muy alto)"
+    },
+    {
+      "texto": "El Barça provoca 3,6 fueras de juego por partido y concede solo 7,6 tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: fueras de juego que provoca 3,6 (muy alto); tiros que concede 7,6 (muy bajo)"
+    },
+    {
+      "texto": "La Real remata mucho desde fuera del área; sin un nueve de referencia en el once",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde fuera 42 % (alto); Óskarsson en el banquillo (lista oficial)"
+    },
+    {
+      "texto": "Se espera un Barça con cerca de dos tercios del balón y más de 20 remates por unos nueve de la Real",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada ~64 % (media 63,3); tiros esperados 21,6-23,1 frente a 8,6-9,2"
+    },
+    {
+      "texto": "Es gran favorito y lo más probable es que se adelante él",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 79 %; marca primero el Barça 77 %"
+    },
+    {
+      "texto": "Cuando el Barça marca primero lo cierra casi siempre",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: gana 9 de cada 10 veces que se adelanta"
+    },
+    {
+      "texto": "Si se adelanta la Real, se echará atrás y el Barça apretará todavía más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: por delante la Real genera un 27 % menos de peligro; el Barça perdiendo genera un 18 % más"
+    },
+    {
+      "texto": "El primer gol suele llegar pronto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: antes del 30' en el 70 % de los casos"
+    },
+    {
+      "texto": "La Real concede mucho al contragolpe del rival pero también sabe correr",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede al contraataque 0,8 (muy alto); tiros al contraataque 0,7 (alto)"
+    },
+    {
+      "texto": "Matarazzo entrena a la Real",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Pellegrino Matarazzo (desde 2025-12-20)"
+    },
+    {
+      "texto": "Sin Lamine ni Pedri de salida",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial: Lamine fuera, Pedri en el banquillo"
+    },
+    {
+      "texto": "El Barça tendrá el balón y jugará casi todo el partido en campo de la Real; si marca pronto el partido se le pone de cara; el partido puede llegar abierto al final; pierde algo de desequilibrio por dentro",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tesis 1-6 (posesión ≥58, cabeza ≥1, balón parado ≥1, córners ≥7, tiros ≥17, goles ≥2)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; confianzas coinciden con el dossier (76 %, 85 %, 85 %, 75 %, 80 %)"
+    }
+  ],
+  "resumen": "28 afirmaciones de hecho comprobadas, todas ok contra la lista oficial, los hechos de referencia, la base y el dossier; nada que corregir.",
+  "match_id": "2026-27_Barcelona_RealSociedad",
+  "clase": "previa",
+  "huella": "3544c1c02c05a08965a61087be42b8a8914dd10246003fc0c6e471aac8ae4704",
+  "hecha": "2026-12-19T19:29:32.358211+00:00"
+}

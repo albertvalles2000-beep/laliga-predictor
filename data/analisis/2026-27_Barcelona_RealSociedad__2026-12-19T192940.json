@@ -1,0 +1,57 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl Barça tendrá el balón y jugará casi todo el partido en campo de la Real, que suele mandar con la pelota pero aquí pasará largos ratos cerca de su área. El peligro azulgrana llegará por volumen de remates y por el balón parado, justo donde la Real concede más que casi nadie. Si el Barça marca pronto, el partido se le pone muy de cara; la Real necesita aguantar el arranque y salir rápido por Kubo y Guedes.\n\n## La actualidad\n\nEl Barça, líder, llega lanzado: suma siete victorias seguidas en Liga y en la más reciente goleó 0-6 en Málaga. Sigue sin Lamine Yamal, De Jong, Christensen y Bardghji. Pedri y Cancelo empiezan en el banquillo. Flick sale con Raphinha, Gordon y Adeyemi arriba, y con Olmo y Fermín por delante de Rodri. Fermín está a una amarilla de la suspensión.\n\nLa Real ganó 2-0 al Getafe en su último partido de Liga y cortó una racha de cuatro derrotas seguidas. Está en la pelea por Europa. Sigue sin Barrenetxea. Óskarsson, Carlos Soler, Aramburu y Yangel Herrera empiezan en el banquillo, así que Oyarzabal juega por dentro con Kubo, Guedes y Gorrotxategi alrededor. Sucic y Sarr, titulares, están a una amarilla de la suspensión.\n\n## Dónde se decide\n\n**Los córners del Barça.** Saca seis por partido y la Real concede casi seis. Esta vez se le esperan unos ocho, cuando la media de los equipos de casa es 5,5.\n\n**El balón parado.** La Real concede 2,3 remates a balón parado por partido, una de las cifras más altas de la liga. El Barça saca de ahí más goles esperados que casi nadie.\n\n**La espalda del Barça.** Provoca 3,6 fueras de juego por partido y concede solo 7,6 tiros. La Real remata mucho desde fuera del área: sin un nueve de referencia en el once, le costará ganar la espalda.\n\n## Cómo puede ir\n\nSe espera un Barça con cerca de dos tercios del balón y más de 20 remates por unos nueve de la Real. Es gran favorito y lo más probable es que se adelante él. Cuando el Barça marca primero lo cierra casi siempre. Si se adelanta la Real, se echará atrás y el Barça apretará todavía más. El primer gol suele llegar pronto. Qué vigilar: cuatro o más córners del Barça al descanso.\n\n## Dónde puede fallar\n\nLa Real tiene pegada arriba con Oyarzabal, Kubo y Guedes, y concede mucho al contragolpe del rival pero también sabe correr. Si aguanta los primeros 30 minutos sin encajar y Matarazzo mete a Óskarsson en la segunda parte, el partido puede llegar abierto al final. Sin Lamine ni Pedri de salida, el Barça pierde algo de desequilibrio por dentro.\n",
+  "tesis": [
+    {
+      "texto": "El Barça tendrá al menos el 58 % del balón",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 58,
+      "confianza": 0.76,
+      "p_modelo": 0.7569
+    },
+    {
+      "texto": "El Barça rematará al menos una vez de cabeza",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.85,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Barça rematará al menos una vez a balón parado",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.85,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Barça sacará al menos 7 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 7,
+      "confianza": 0.75,
+      "p_modelo": 0.7463
+    },
+    {
+      "texto": "El Barça rematará al menos 17 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 17,
+      "confianza": 0.8,
+      "p_modelo": 0.8023
+    },
+    {
+      "texto": "El Barça marcará al menos dos goles",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.81,
+      "p_modelo": 0.8135
+    }
+  ],
+  "revision": "3544c1c02c05a08965a61087be42b8a8914dd10246003fc0c6e471aac8ae4704",
+  "match_id": "2026-27_Barcelona_RealSociedad",
+  "created_at": "2026-12-19T19:29:40.547147+00:00",
+  "sha256": "b8493e05d3a91a9b640b7e3914b1db1379aa3475828410ebbbcd5d840c8f43a9"
+}

@@ -2,10 +2,10 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 77% / 12% / 11% · solo modelo (sin cuotas): 82% / 10% / 8%
-- +2,5: 74% · ambos marcan: 59%
-- Córners esperados [9.30861519949847, 3.408691336936158] · tarjetas [1.5373743666189563, 2.401652067100725] · faltas totales 23.16792455001722 · tiros [21.728607162683208, 9.15416236635182]
-- Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
+- 1X2 final: 79% / 12% / 9% · solo modelo (sin cuotas): 82% / 10% / 8%
+- +2,5: 78% · ambos marcan: 62%
+- Córners esperados [9.160307106150688, 3.4231430849741478] · tarjetas [1.6579723879805472, 2.347952728984026] · faltas totales 21.23616633651708 · tiros [21.642651075197502, 9.182342818115744]
+- Cuotas 1X2 [1.12, 9.94, 14.41] · +2,5 1.13 · movimiento: {'desde': '2026-12-18T16:40', 'hasta': '2026-12-19T19:17', 'cuota_local': [np.float64(1.12), np.float64(1.12)], 'cuota_empate': [np.float64(9.94), np.float64(9.94)], 'cuota_visitante': [np.float64(14.41), np.float64(14.41)], 'cambio_prob_local_pp': np.float64(0.0)}
 
 ## Cómo llegan
 - Barcelona: 22/11 vs Villarreal 3-2 G | 29/11 en Deportivo 5-1 G | 02/12 vs Atlético de Madrid 2-1 G | 05/12 vs Celta de Vigo 4-1 G | 12/12 en Málaga 6-0 G
@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Barcelona": {"dias_descanso": 4.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 4.0, "km_14_dias": 1023.6437893319763}, "Real Sociedad": {"dias_descanso": 3.0833333333333335, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 349.076859571714}} · viaje visitante 401.39643263922295 km
 ## Clima
-- {'temperatura': 13.6, 'lluvia_mm': 2.9000000000000004, 'viento_kmh': 4.2}
+- {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
 
 ## Estilo (media liga entre paréntesis)
 - Barcelona: posesión 70 % (49 %) · pases 727 · precisión 92 % · centros 11,8 · juego directo 4 % · entradas 15,2 · despejes 18,8 · faltas 10,4 · concede: tiros 7,5, córners 3,3, centros 9,3
@@ -34,7 +34,7 @@
 - **Según el marcador** (tiros por 90 / concedidos por 90): ganando 17,9/7,3, empatando 19,1/8,7, perdiendo 25,9/5,3
 - **Goles frente a xG** en sus 19 partidos con narración: marcados +19,2, encajados +5,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Real Sociedad
-- **Ataque organizado**: posesión 55 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 16,3 (medio); tiros por partido 15,1 (alto); xG por partido 1,54 (alto); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 58 % (bajo); ocasiones tras centro 15 % (bajo); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 42 % (alto)
+- **Ataque organizado**: posesión 55 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 16,3 (medio); tiros por partido 15,1 (alto); xG por partido 1,54 (alto); calidad de sus ocasiones (xG por tiro) 0,10 (muy bajo); tiros desde dentro del área 58 % (bajo); ocasiones tras centro 15 % (bajo); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 42 % (alto)
 - **Defensa organizada**: tiros que concede 14,3 (medio); xG que concede 1,74 (muy alto); calidad de lo que concede 0,13 (alto); remates de cabeza que concede 1,9 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,7 (medio); faltas en campo rival (presión alta) 79 % (alto); fueras de juego que provoca (línea alta) 1,4 (bajo)
 - **Tras perder el balón**: tiros que concede al contraataque 0,8 (muy alto)
 - **Tras recuperarlo**: tiros al contraataque 0,7 (alto)
@@ -42,93 +42,99 @@
 - **Según el marcador** (tiros por 90 / concedidos por 90): ganando 12,5/16,4, empatando 12,9/13,2, perdiendo 17,5/11,6
 - **Goles frente a xG** en sus 19 partidos con narración: marcados +2,8, encajados +4,5 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Dónde se decide (cruces)
-- [Balón parado] El Barça debería forzar más córners de lo normal. Se le esperan unos 8 córners, y la media de los equipos de casa es 5,5. Saca 6,0 por partido y la Real Sociedad concede 5,5. (fuerza 0,76)
+- [Balón parado] El Barça debería forzar más córners de lo normal. Se le esperan unos 8 córners, y la media de los equipos de casa es 5,5. Saca 6 por partido y la Real Sociedad concede 5,5. (fuerza 0,75)
 ### Guion
-- Arranque: posesión esperada de Barcelona ~64 %; tiros esperados Barcelona 21,5 · Real Sociedad 9,2.
-- Marca primero el Barça (76 %): Lo normal es que lo cierre: el Barça gana 9 de cada 10 veces que se adelanta.
-- Marca primero la Real Sociedad (22 %): Ni con el gol a favor sería favorito: el Barça empata o remonta en el 80 % de los casos. Por delante, la Real Sociedad suele echarse atrás y genera un 27 % menos de peligro. El Barça aprieta cuando pierde y genera un 18 % más de peligro.
-- Sin goles (2 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 67 % de los casos.
+- Arranque: posesión esperada de Barcelona ~64 %; tiros esperados Barcelona 23,1 · Real Sociedad 8,6.
+- Marca primero el Barça (77 %): Lo normal es que lo cierre: el Barça gana 9 de cada 10 veces que se adelanta.
+- Marca primero la Real Sociedad (22 %): Ni con el gol a favor sería favorito: el Barça empata o remonta en el 83 % de los casos. Por delante, la Real Sociedad suele echarse atrás y genera un 27 % menos de peligro. El Barça aprieta cuando pierde y genera un 18 % más de peligro.
+- Sin goles (1 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 70 % de los casos.
 - Qué vigilar: Córners del Barça: 4 o más al descanso.
+- Once de Barcelona: sin Lamine Yamal (18 % del xG), Pedri (2 % del xG); xG esperado de 2,89 a 2,71.
+- Once de Real Sociedad: sin Carlos Soler (7 % del xG), Jon Aramburu (1 % del xG); xG esperado de 0,98 a 0,96.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Barcelona: tiros_cabeza_local: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 36 % | tiros_balon_parado_local: media 2,1 · ≥1: 85 % · ≥2: 58 % · ≥3: 34 % | tiros_contraataque_local: media 0,7 · ≥1: 50 % · ≥2: 16 % · ≥3: 3 % | corners_local: media 8,5 · ≥6: 76 % · ≥8: 55 % · ≥10: 36 % | tiros_local: media 21,5 · ≥19: 63 % · ≥21: 52 % · ≥23: 41 % | xg_local: 2,89
-- Real Sociedad: tiros_cabeza_visitante: media 1,2 · ≥1: 68 % · ≥2: 34 % · ≥3: 14 % | tiros_balon_parado_visitante: media 1,3 · ≥1: 70 % · ≥2: 36 % · ≥3: 15 % | tiros_contraataque_visitante: media 0,5 · ≥1: 42 % · ≥2: 10 % · ≥3: 2 % | corners_visitante: media 3,6 · ≥1: 96 % · ≥2: 84 % · ≥3: 66 % | tiros_visitante: media 9,2 · ≥7: 74 % · ≥9: 53 % · ≥11: 34 % | xg_visitante: 0,98
+- Barcelona: tiros_cabeza_local: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 36 % | tiros_balon_parado_local: media 2,1 · ≥1: 85 % · ≥2: 58 % · ≥3: 34 % | tiros_contraataque_local: media 0,7 · ≥1: 50 % · ≥2: 16 % · ≥3: 3 % | corners_local: media 8,4 · ≥6: 75 % · ≥8: 54 % · ≥10: 35 % | tiros_local: media 23,1 · ≥21: 60 % · ≥23: 50 % · ≥25: 39 % | xg_local: 2,71
+- Real Sociedad: tiros_cabeza_visitante: media 1,2 · ≥1: 68 % · ≥2: 34 % · ≥3: 14 % | tiros_balon_parado_visitante: media 1,3 · ≥1: 70 % · ≥2: 36 % · ≥3: 15 % | tiros_contraataque_visitante: media 0,5 · ≥1: 42 % · ≥2: 10 % · ≥3: 2 % | corners_visitante: media 3,7 · ≥1: 96 % · ≥2: 84 % · ≥3: 66 % | tiros_visitante: media 8,6 · ≥6: 79 % · ≥8: 58 % · ≥10: 37 % | xg_visitante: 0,96
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
-## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Barcelona': '4-3-3', 'Real Sociedad': '4-2-3-1'}
-- Barcelona: Joan García (G), Pau Cubarsí (CD-R), Eric García (CD-L), Anthony Gordon (LF), Rodri (CM), Raphinha (F), Fermín López (RM), Gerard Martín (LB), Jules Koundé (RB), Karim Adeyemi (RF), Dani Olmo (LM)
-- Real Sociedad: Álex Remiro (G), Jon Martín (CD-R), Mikel Oyarzabal (AM), Jon Gorrotxategi (RM), Jon Aramburu (RB), Carlos Soler (LM), Mamadou Sarr (CD-L), Luka Sucic (CM-R), Orri Óskarsson (F), Aihen Muñoz (LB), Job Ochieng (AM-L)
+## Once (once confirmado (ESPN)) · formación habitual {'Barcelona': '4-3-3', 'Real Sociedad': '4-2-3-1'}
+- Barcelona: Joan García (G), Eric García (CD-L), Pau Cubarsí (CD-R), Gerard Martín (LB), Jules Koundé (RB), Rodri (CM), Dani Olmo (LM), Fermín López (RM), Raphinha (F), Anthony Gordon (LF), Karim Adeyemi (RF)
+- Real Sociedad: Álex Remiro (G), Mamadou Sarr (CD-L), Jon Martín (CD-R), Sergio Gómez (LB), Héctor Fort (RB), Takefusa Kubo (AM-R), Beñat Turrientes (CM-L), Jon Gorrotxategi (RM), Mikel Oyarzabal (AM), Gonçalo Guedes (LM), Luka Sucic (CM-R)
 
 ## Convocatoria y bajas
-**ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
+Lista oficial del partido (ESPN): manda sobre cualquier noticia. Quien está en el banquillo es suplente, no baja.
+- Barcelona · once: Joan García, Eric García, Pau Cubarsí, Gerard Martín, Jules Koundé, Rodri, Dani Olmo, Fermín López, Raphinha, Anthony Gordon, Karim Adeyemi
+  banquillo: Álex Campos, Xavi Espart, Alejandro Balde, Brian Fariñas, Gavi, Dominik Livakovic, João Cancelo, Gabriel Jesus, Wojciech Szczesny, Pedri, Marc Bernal
+- Real Sociedad · once: Álex Remiro, Mamadou Sarr, Jon Martín, Sergio Gómez, Héctor Fort, Takefusa Kubo, Beñat Turrientes, Jon Gorrotxategi, Mikel Oyarzabal, Gonçalo Guedes, Luka Sucic
+  banquillo: Igor Zubeldia, Orri Óskarsson, Pablo Marín, Arsen Zakharyan, Ibai Aguirre, Jon Pacheco, Daniel Díaz, Carlos Soler, Unai Marrero, Aihen Muñoz, Yangel Herrera, Jon Aramburu
 - Bajas registradas de Barcelona: Lamine Yamal (https://www.mundodeportivo.com/futbol/fc-barcelona/20261203/1004258811/pierde-lamine-barca-lesion.html), Andreas Christensen (https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html), Frenkie de Jong (https://www.mundodeportivo.com/futbol/fc-barcelona/20261211/1004261847/flick-da-ultima-hora-sobre-lesionados-apunta-dos-regresos-cercanos.html), Roony Bardghji (https://www.mundodeportivo.com/futbol/fc-barcelona/20261211/1004261847/flick-da-ultima-hora-sobre-lesionados-apunta-dos-regresos-cercanos.html)
-  · prensa 2026-12-17T06:00 Mundo Deportivo: Adeyemi toma el testigo del lesionado Lamine — https://www.mundodeportivo.com/futbol/fc-barcelona/20261217/1004263911/adeyemi-toma-testigo-lesionado-lamine.html
-  · prensa 2026-12-16T23:22 Mundo Deportivo: Disputada la jornada 14 División de Honor: Espectaculares goleadas de Zaragoza y Barça — https://www.mundodeportivo.com/futbol/futbol-catala/20261217/1004264058/disputada-jornada-14-division-honor-espectaculares-goleadas-zaragoza-barca.html
-  · prensa 2026-12-16T10:25 Mundo Deportivo: El Barça confirma las lesiones de Dídac Plana y Joao Victor — https://www.mundodeportivo.com/futbol/fc-barcelona/20261216/1004263740/barca-confirma-lesiones-didac-plana-joao-victor.html
-  · prensa 2026-12-16T10:17 Mundo Deportivo: Orian Goren: "Hansi Flick es como un padre" — https://www.mundodeportivo.com/futbol/fc-barcelona/20261216/1004263696/orian-goren-hansi-flick-padre.html
-  · prensa 2026-12-15T23:03 Mundo Deportivo: Noche plácida para Quintero González en Zaragoza — https://www.mundodeportivo.com/futbol/fc-barcelona/20261216/1004263588/noche-placida-quintero-gonzalez-zaragoza.html
-  · prensa 2026-12-15T22:58 Mundo Deportivo: Flick: "Cancelo me ha dicho lo siento; tengo que ver la situación" — https://www.mundodeportivo.com/futbol/fc-barcelona/20261215/1004263602/flick-cancelo-me-dicho-siento-ver-situacion.html
-  · prensa 2026-12-15T22:33 Mundo Deportivo: Balde no descarta salir y Laporta quiere recuperarlo — https://www.mundodeportivo.com/futbol/fc-barcelona/20261215/1004263589/balde-no-descarta-salir-laporta-quiere-recuperarlo.html
-  · prensa 2026-12-15T19:46 Mundo Deportivo: 4-1: Victoria coral y solvente del Barça ante Jaén — https://www.mundodeportivo.com/futbol/fc-barcelona/20261215/1004263545/4-1-victoria-coral-solvente-barca-jaen.html
+  · prensa 2026-12-19T16:10 AS: Las polémicas de la jornada 17 de LaLiga EA Sports: penaltis, expulsiones y jugadas controvertidas — https://as.com/futbol/primera/las-polemicas-de-la-jornada-17-de-laliga-ea-sports-penaltis-expulsiones-y-jugadas-controvertidas-f202612-n/
+  · prensa 2026-12-19T15:22 AS: La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 17 en LaLiga EA Sports — https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-17-en-laliga-ea-sports-f202612-n/
+  · prensa 2026-12-19T12:36 AS: Pedri y Espart, novedades confirmadas en la lista — https://as.com/futbol/primera/pedri-y-espart-novedades-confirmadas-en-la-lista-f202612-n/
+  · prensa 2026-12-19T12:31 Mundo Deportivo: Dos refuerzos para Flick para despedir el año — https://www.mundodeportivo.com/futbol/fc-barcelona/20261219/1004264855/dos-refuerzos-flick-despedir-ano.html
+  · prensa 2026-12-19T05:45 Mundo Deportivo: El probable once del Barça ante la Real Sociedad — https://www.mundodeportivo.com/futbol/fc-barcelona/20261219/1004264732/probable-once-barca-real-sociedad.html
+  · prensa 2026-12-19T03:55 Mundo Deportivo: Un '9' al 2026 del Barça de Flick — https://www.mundodeportivo.com/futbol/fc-barcelona/20261219/1004264737/9-2026-barca-flick.html
+  · prensa 2026-12-19T01:15 Mundo Deportivo: En busca del broche de oro — https://www.mundodeportivo.com/futbol/fc-barcelona/20261219/1004264789/busca-broche-oro.html
+  · prensa 2026-12-18T22:30 Mundo Deportivo: Dídac Plana, tras la operación: "Estoy tranquilo y convencido de que irá bien" — https://www.mundodeportivo.com/futbol/fc-barcelona/20261218/1004264817/didac-plana-operacion-tranquilo-convencido-ira.html
 - Bajas registradas de Real Sociedad: Ander Barrenetxea (https://www.elgoldigital.com/futbol/real-sociedad/barrenetxea-operacion-isquiotibiales-temporada-real-sociedad/)
-  · prensa 2026-12-16T22:10 Diario Vasco: Como si jugara en una cancha de barrio — https://www.diariovasco.com/real-sociedad/jugara-cancha-barrio-20261216230512-nt.html
-  · prensa 2026-12-16T21:34 Diario Vasco: El 1x1 de los jugadores de la Real Sociedad ante el Reus. ¿Tú qué nota les pondrías? — https://www.diariovasco.com/real-sociedad/1x1-jugadores-real-sociedad-ante-reus-nota-20261216223415-nt.html
-  · prensa 2026-12-16T21:23 Mundo Deportivo: 2-1: Derrota sobre la bocina de la Real en Inglaterra — https://www.mundodeportivo.com/futbol/real-sociedad/20261216/1004263991/2-1-derrota-sobre-bocina-real-inglaterra.html
-  · prensa 2026-12-16T19:57 Diario Vasco: Aramburu devuelve los pitos en Reus con un golazo y se señala el escudo de la Real — https://www.diariovasco.com/real-sociedad/aramburu-devuelve-pitos-reus-golazo-senala-escudo-20261216204708-nt.html
-  · prensa 2026-12-15T18:00 Mundo Deportivo: Presencia mayoritaria del 'C' en la lista de la Real para retomar la Premier League International Cup — https://www.mundodeportivo.com/futbol/real-sociedad/20261215/1004263377/presencia-mayoritaria-c-lista-real-retomar-premier-league-international-cup.html
-  · prensa 2026-12-15T13:00 Mundo Deportivo: Soler no viaja a Reus, regresa Lebarbier y se estrena un portero en una lista sin Carrera — https://www.mundodeportivo.com/futbol/real-sociedad/20261215/1004263382/soler-no-viaja-reus-regresa-lebarbier-estrena-portero-lista-carrera.html
-  · prensa 2026-12-15T12:01 Mundo Deportivo: La Real dijo adiós a los canteranos y técnicos que abandonaron Zubieta en un bonito y completo acto — https://www.mundodeportivo.com/futbol/real-sociedad/20261215/1004263338/real-dijo-adios-canteranos-tecnicos-abandonaron-zubieta-julio.html
-  · prensa 2026-12-15T11:06 Mundo Deportivo: Una Real muy distinta, y campeona, vuelve a Reus un año después para empezar a defender título — https://www.mundodeportivo.com/futbol/real-sociedad/20261215/1004263320/real-distinta-campeona-vuelve-reus-ano-empezar-defender-titulo.html
+  · prensa 2026-12-19T15:22 AS: La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 17 en LaLiga EA Sports — https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-17-en-laliga-ea-sports-f202612-n/
+  · prensa 2026-12-19T12:36 AS: Pedri y Espart, novedades confirmadas en la lista — https://as.com/futbol/primera/pedri-y-espart-novedades-confirmadas-en-la-lista-f202612-n/
+  · prensa 2026-12-19T08:53 AS: Eder García vuelve a Zubieta sin camiseta ‘txuri-urdin’ ni rojiblanca — https://as.com/futbol/segunda/eder-garcia-vuelve-a-zubieta-sin-camiseta-txuri-urdin-ni-rojiblanca-f202612-n/
+  · prensa 2026-12-19T05:45 Mundo Deportivo: El probable once del Barça ante la Real Sociedad — https://www.mundodeportivo.com/futbol/fc-barcelona/20261219/1004264732/probable-once-barca-real-sociedad.html
+  · prensa 2026-12-18T23:15 Diario Vasco: Maragall, Marc Márquez, Cubarsí y Puigdemont, protagonistas en la previa del Barcelona-Real Sociedad en el Camp Nou — https://www.diariovasco.com/real-sociedad/maragall-marc-marquez-cubarsi-puigdemont-protagonistas-previa-20261219001505-nt.html
+  · prensa 2026-12-18T16:21 Mundo Deportivo: Flick recupera efectivos ante la Real Sociedad y marca el plazo para la vuelta de Lamine — https://www.mundodeportivo.com/futbol/fc-barcelona/20261218/1004264691/flick-recupera-efectivos-real-sociedad-marca-plazo-vuelta-lamine.html
+  · prensa 2026-12-18T15:24 AS: Matarazzo: “En Barcelona será clave aprovechar las ocasiones” — https://as.com/futbol/primera/matarazzo-en-barcelona-sera-clave-aprovechar-las-ocasiones-f202612-n/
+  · prensa 2026-12-18T15:02 Diario Vasco: Matarazzo: «Tenemos que creer en nuestras oportunidades» — https://www.diariovasco.com/real-sociedad/matarazzo-creer-oportunidades-20261218160142-nt.html
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Barcelona · sancionados: ninguno · apercibidos: Lamine Yamal (4 am.), Fermín López (4 am.)
 - Real Sociedad · sancionados: ninguno · apercibidos: Luka Sucic (4 am.), Mamadou Sarr (4 am.), Yangel Herrera (4 am.)
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
-- Atacan Barcelona por banda L: Anthony Gordon 1.2 rec, Dani Olmo 1.9 rec  VS  Jon Gorrotxategi 1.3 com / 0.21 am, Jon Aramburu 2.2 com / 0.35 am (riesgo tarjeta 1.731)
-- Atacan Barcelona por banda R: Fermín López 1.2 rec, Karim Adeyemi 2.4 rec  VS  Carlos Soler 0.9 com / 0.15 am, Aihen Muñoz 1.1 com / 0.21 am (riesgo tarjeta 1.307)
-- Atacan Real Sociedad por banda L: Carlos Soler 1.1 rec, Job Ochieng 1.5 rec  VS  Fermín López 1.9 com / 0.23 am, Jules Koundé 0.8 com / 0.16 am (riesgo tarjeta 1.009)
-- Atacan Real Sociedad por banda R: Jon Gorrotxategi 1.1 rec  VS  Gerard Martín 0.9 com / 0.21 am, Dani Olmo 1.2 com / 0.11 am (riesgo tarjeta 0.353)
+- Atacan Barcelona por banda R: Fermín López 1.2 rec, Karim Adeyemi 2.4 rec  VS  Sergio Gómez 1.0 com / 0.15 am, Beñat Turrientes 1.4 com / 0.34 am (riesgo tarjeta 1.778)
+- Atacan Real Sociedad por banda L: Beñat Turrientes 1.5 rec, Gonçalo Guedes 2.0 rec  VS  Jules Koundé 0.8 com / 0.16 am, Fermín López 1.9 com / 0.23 am (riesgo tarjeta 1.338)
+- Atacan Barcelona por banda L: Dani Olmo 1.9 rec, Anthony Gordon 1.2 rec  VS  Héctor Fort 1.4 com / 0.18 am, Jon Gorrotxategi 1.3 com / 0.21 am (riesgo tarjeta 1.209)
+- Atacan Real Sociedad por banda R: Jon Gorrotxategi 1.1 rec, Luka Sucic 0.7 rec  VS  Gerard Martín 0.9 com / 0.21 am, Dani Olmo 1.2 com / 0.11 am (riesgo tarjeta 0.57)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
 - Barcelona · amenaza: Raphinha (3.7 tiros/90, 0.83 goles/90), Fermín López (3.0 tiros/90, 0.48 goles/90), Karim Adeyemi (3.0 tiros/90, 0.35 goles/90) · provocan faltas: Karim Adeyemi (2.4 faltas recibidas/90), Dani Olmo (1.9 faltas recibidas/90) · tarjetas: Fermín López (0.23 amarillas/90), Karim Adeyemi (0.22 amarillas/90), Gerard Martín (0.21 amarillas/90)
-- Real Sociedad · amenaza: Orri Óskarsson (2.7 tiros/90, 0.52 goles/90), Mikel Oyarzabal (2.3 tiros/90, 0.38 goles/90), Job Ochieng (2.2 tiros/90, 0.23 goles/90) · provocan faltas: Jon Aramburu (1.5 faltas recibidas/90), Job Ochieng (1.5 faltas recibidas/90) · tarjetas: Mamadou Sarr (0.36 amarillas/90), Jon Aramburu (0.35 amarillas/90), Jon Martín (0.23 amarillas/90)
+- Real Sociedad · amenaza: Mikel Oyarzabal (2.3 tiros/90, 0.38 goles/90), Gonçalo Guedes (2.4 tiros/90, 0.30 goles/90), Luka Sucic (2.0 tiros/90, 0.25 goles/90) · provocan faltas: Takefusa Kubo (2.4 faltas recibidas/90), Gonçalo Guedes (2.0 faltas recibidas/90) · tarjetas: Mamadou Sarr (0.36 amarillas/90), Beñat Turrientes (0.34 amarillas/90), Jon Martín (0.23 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%
-- goles_visitante: media 0.9 · ≥1: 61% · ≥2: 24% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_total: media 3.7 · ≥1: 98% · ≥2: 89% · ≥3: 72% · ≥4: 51% · ≥5: 32% · ≥6: 18%
-- goles_1a_parte: media 1.7 · ≥1: 81% · ≥2: 50% · ≥3: 23% · ≥4: 9% · ≥5: 3% · ≥6: 1%
-- tiros_local: media 21.7 · ≥17: 81% · ≥19: 69% · ≥21: 56% · ≥23: 42% · ≥25: 30% · ≥27: 21%
-- tiros_visitante: media 9.2 · ≥7: 76% · ≥8: 65% · ≥9: 54% · ≥10: 43% · ≥11: 33% · ≥12: 24%
-- tiros_puerta_local: media 8.5 · ≥6: 84% · ≥7: 73% · ≥8: 60% · ≥9: 47% · ≥10: 35% · ≥11: 24%
-- tiros_puerta_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 62% · ≥4: 41% · ≥5: 23% · ≥6: 12%
-- corners_local: media 9.3 · ≥7: 76% · ≥8: 66% · ≥9: 55% · ≥10: 44% · ≥11: 35% · ≥12: 26%
-- corners_visitante: media 3.4 · ≥1: 95% · ≥2: 82% · ≥3: 63% · ≥4: 43% · ≥5: 27% · ≥6: 15%
-- corners_total: media 12.7 · ≥8: 90% · ≥10: 76% · ≥12: 58% · ≥14: 40% · ≥16: 25% · ≥18: 14%
-- tarjetas_local: media 1.5 · ≥1: 79% · ≥2: 45% · ≥3: 20% · ≥4: 7% · ≥5: 2% · ≥6: 1%
-- tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 10% · ≥6: 4%
-- tarjetas_total: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 36% · ≥6: 21%
-- faltas_total: media 23.2 · ≥19: 81% · ≥21: 68% · ≥23: 53% · ≥25: 38% · ≥27: 25% · ≥29: 15%
-- posesion_local: media 63.5 · ≥53: 91% · ≥58: 77% · ≥63: 55% · ≥68: 31% · ≥73: 14% · ≥78: 4%
-- ambos_marcan: 59%
-- resultado: 1 77% · X 12% · 2 11%
+- goles_local: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 60% · ≥4: 37% · ≥5: 20% · ≥6: 9%
+- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- goles_total: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 38% · ≥6: 22% · ≥7: 12%
+- goles_1a_parte: media 1.8 · ≥1: 83% · ≥2: 54% · ≥3: 27% · ≥4: 11% · ≥5: 4% · ≥6: 1%
+- tiros_local: media 21.6 · ≥17: 80% · ≥19: 68% · ≥21: 55% · ≥23: 42% · ≥25: 30% · ≥27: 20%
+- tiros_visitante: media 9.2 · ≥7: 76% · ≥8: 66% · ≥9: 54% · ≥10: 43% · ≥11: 33% · ≥12: 24%
+- tiros_puerta_local: media 8.5 · ≥6: 84% · ≥7: 73% · ≥8: 61% · ≥9: 48% · ≥10: 35% · ≥11: 25%
+- tiros_puerta_visitante: media 3.5 · ≥1: 97% · ≥2: 85% · ≥3: 67% · ≥4: 46% · ≥5: 27% · ≥6: 15%
+- corners_local: media 9.2 · ≥7: 75% · ≥8: 64% · ≥9: 53% · ≥10: 43% · ≥11: 33% · ≥12: 25%
+- corners_visitante: media 3.4 · ≥1: 95% · ≥2: 83% · ≥3: 64% · ≥4: 44% · ≥5: 27% · ≥6: 15%
+- corners_total: media 12.6 · ≥8: 89% · ≥10: 75% · ≥12: 57% · ≥14: 39% · ≥16: 23% · ≥18: 13%
+- tarjetas_local: media 1.7 · ≥1: 81% · ≥2: 49% · ≥3: 23% · ≥4: 9% · ≥5: 3% · ≥6: 1%
+- tarjetas_visitante: media 2.3 · ≥1: 90% · ≥2: 68% · ≥3: 42% · ≥4: 21% · ≥5: 9% · ≥6: 3%
+- tarjetas_total: media 4.0 · ≥2: 91% · ≥3: 76% · ≥4: 57% · ≥5: 37% · ≥6: 22% · ≥7: 11%
+- faltas_total: media 21.2 · ≥17: 83% · ≥19: 70% · ≥21: 54% · ≥23: 38% · ≥25: 25% · ≥27: 14%
+- posesion_local: media 63.3 · ≥53: 90% · ≥58: 76% · ≥63: 54% · ≥68: 30% · ≥73: 13% · ≥78: 4%
+- ambos_marcan: 62%
+- resultado: 1 79% · X 12% · 2 9%
 
 ## Cara a cara
 - 2024-05-13 Barcelona 2-0 Real Sociedad | 2024-11-10 Real Sociedad 1-0 Barcelona | 2025-03-02 Barcelona 4-0 Real Sociedad | 2025-09-28 Barcelona 2-1 Real Sociedad | 2026-01-18 Real Sociedad 2-1 Barcelona | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
+- Barcelona 2026-12-18 ['regreso'] Flick recupera a Pedri, pone nota al Barça y el club conoce a sus rivales en Copa y Champions
 - Barcelona 2026-12-16 ['lesión'] El Barça confirma las lesiones de Dídac Plana y Joao Victor
-- Barcelona 2026-12-11 ['rotaciones'] Posible alineación del Barça ante el Málaga: rotaciones a la vista
-- Barcelona 2026-12-17 [] Euforia en Alemania tras la contundente victoria del Bayern al Barça
-- Barcelona 2026-12-17 [] El Gabriel Jesus del Barça mejora al de City y Arsenal
-- Barcelona 2026-12-17 [] El Barça de Flick, a una victoria del récord
-- Real Sociedad 2026-12-10 ['lesión'] La curiosa jugada en el área del Torreense: de un posible penalti a favor de la Real Sociedad a una lesión que quedó en nada
-- Real Sociedad 2026-12-10 ['crisis'] El canterano de la Real Jorge Aguirre provoca una pitada en Anoeta con un golazo para el Torreense
-- Real Sociedad 2026-12-17 [] Flick y el reto personal ante la Real Sociedad
-- Real Sociedad 2026-12-16 [] Un rival de menor categoría se emparejará con la Real para los octavos en el sorteo del viernes
-- Real Sociedad 2026-12-16 [] El 1x1 de los jugadores de la Real Sociedad ante el Reus. ¿Tú qué nota les pondrías?
+- Barcelona 2026-12-19 [] Alineación posible del Barcelona hoy ante la Real Sociedad en LaLiga EA Sports
+- Barcelona 2026-12-19 [] La locura que puede vivirse en el Camp Nou en el Barça - Real Sociedad
+- Barcelona 2026-12-19 [] Las claves del Barça-Real Sociedad, por el Lobo Carrasco
+- Real Sociedad 2026-12-19 [] Un club convenido de la Real Sociedad da la campanada en la Copa de Francia
+- Real Sociedad 2026-12-19 [] Alineación posible del Barcelona hoy ante la Real Sociedad en LaLiga EA Sports
+- Real Sociedad 2026-12-19 [] La locura que puede vivirse en el Camp Nou en el Barça - Real Sociedad
+- Real Sociedad 2026-12-19 [] Las claves del Barça-Real Sociedad, por el Lobo Carrasco
+- Real Sociedad 2026-12-19 [] La Real Sociedad busca despedir 2026 dando la sorpresa ante el rodillo del Barcelona
 
 ## Lecciones del cuaderno
 - 2026-11-29 · Valencia - Osasuna: Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada; la posesión varía unos ±6 puntos entre partidos y un local suele superar su media en casa (Valencia 54,7 % con umbral 52 %).

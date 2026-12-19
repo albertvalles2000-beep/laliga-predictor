@@ -4,42 +4,12 @@
   "home": "Burgos",
   "away": "Girona",
   "mid": "2026-27_Burgos_Girona",
-  "sid": "p-2026-27-burgos-girona",
+  "sid": "p-2026-27-burgos-girona-final",
   "ko": "2026-12-19 18:30:00+01:00",
   "score": null,
-  "p": [
-   0.3413998504239552,
-   0.26876355460109147,
-   0.38983659497495315
-  ]
+  "p": null
  },
  "rows": [
-  {
-   "home": "Burgos",
-   "away": "Girona",
-   "mid": "2026-27_Burgos_Girona",
-   "sid": "p-2026-27-burgos-girona",
-   "ko": "2026-12-19 18:30:00+01:00",
-   "score": null,
-   "p": [
-    0.3413998504239552,
-    0.26876355460109147,
-    0.38983659497495315
-   ]
-  },
-  {
-   "home": "Real Sociedad B",
-   "away": "Córdoba",
-   "mid": "2026-27_RealSociedadB_Córdoba",
-   "sid": "p-2026-27-realsociedadb-cordoba",
-   "ko": "2026-12-19 18:30:00+01:00",
-   "score": null,
-   "p": [
-    0.32755353329696263,
-    0.22815624917115407,
-    0.4442902175318833
-   ]
-  },
   {
    "home": "Almería",
    "away": "Valladolid",
@@ -130,6 +100,24 @@
     0.25774766856072356,
     0.3713682991904168
    ]
+  },
+  {
+   "home": "Burgos",
+   "away": "Girona",
+   "mid": "2026-27_Burgos_Girona",
+   "sid": "p-2026-27-burgos-girona-final",
+   "ko": "2026-12-19 18:30:00+01:00",
+   "score": null,
+   "p": null
+  },
+  {
+   "home": "Real Sociedad B",
+   "away": "Córdoba",
+   "mid": "2026-27_RealSociedadB_Córdoba",
+   "sid": "p-2026-27-realsociedadb-cordoba-final",
+   "ko": "2026-12-19 18:30:00+01:00",
+   "score": null,
+   "p": null
   },
   {
    "home": "Ceuta",
@@ -754,17 +742,17 @@
   }
  ],
  "pick": {
-  "mid": "2026-27_RealSociedadB_Córdoba",
-  "home": "Real Sociedad B",
-  "away": "Córdoba",
-  "label": "Más de 2,5 goles",
-  "prob": 0.6558041121142083,
-  "fair": 1.5248455774029213,
-  "odds": 1.5,
-  "real": true,
+  "mid": "2026-27_CeltaB_Eldense",
+  "home": "Celta B",
+  "away": "Eldense",
+  "label": "Doble oportunidad: Eldense o empate",
+  "prob": 0.6291159677511403,
+  "fair": 1.5895320596846947,
+  "odds": 1.5182289635324848,
+  "real": false,
   "value": false,
-  "sid": "p-2026-27-realsociedadb-cordoba",
-  "porque": "Se esperan 3,3 goles.",
+  "sid": "p-2026-27-celtab-eldense",
+  "porque": "El Eldense parte con un 37 % de opciones.",
   "nivel": ""
  },
  "apuestas": {
@@ -2048,7 +2036,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-19T19:30:39.827805+01:00",
+ "updated": "2026-12-19T20:16:58.794527+01:00",
  "datos": [
   {
    "t": "Castellón",
