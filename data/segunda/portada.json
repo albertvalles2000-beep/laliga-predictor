@@ -36,19 +36,6 @@
  },
  "rows": [
   {
-   "home": "Almería",
-   "away": "Valladolid",
-   "mid": "2026-27_Almería_Valladolid",
-   "sid": "p-2026-27-almeria-valladolid",
-   "ko": "2026-12-19 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.5495029918614773,
-    0.22652257860460548,
-    0.22397442953391725
-   ]
-  },
-  {
    "home": "Albacete",
    "away": "Mallorca",
    "mid": "2026-27_Albacete_Mallorca",
@@ -125,6 +112,15 @@
     0.25774766856072356,
     0.3713682991904168
    ]
+  },
+  {
+   "home": "Almería",
+   "away": "Valladolid",
+   "mid": "2026-27_Almería_Valladolid",
+   "sid": "p-2026-27-almeria-valladolid-final",
+   "ko": "2026-12-19 21:00:00+01:00",
+   "score": null,
+   "p": null
   },
   {
    "home": "Burgos",
@@ -832,8 +828,8 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 53,
-   "w": 32
+   "n": 57,
+   "w": 35
   },
   "prueba": {
    "partido2": {
@@ -847,8 +843,8 @@
   },
   "jornada": {
    "md": 19,
-   "n": 4,
-   "w": 2,
+   "n": 8,
+   "w": 5,
    "pend": 7
   }
  },
@@ -2091,7 +2087,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-19T20:56:21.851688+01:00",
+ "updated": "2026-12-19T21:42:12.178341+01:00",
  "datos": [
   {
    "t": "Castellón",

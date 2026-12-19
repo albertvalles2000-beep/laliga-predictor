@@ -4,29 +4,12 @@
   "home": "Barcelona",
   "away": "Real Sociedad",
   "mid": "2026-27_Barcelona_RealSociedad",
-  "sid": "p-2026-27-barcelona-realsociedad",
+  "sid": "p-2026-27-barcelona-realsociedad-final",
   "ko": "2026-12-19 21:00:00+01:00",
   "score": null,
-  "p": [
-   0.7944475255115653,
-   0.11907596215318543,
-   0.08647651233524908
-  ]
+  "p": null
  },
  "rows": [
-  {
-   "home": "Barcelona",
-   "away": "Real Sociedad",
-   "mid": "2026-27_Barcelona_RealSociedad",
-   "sid": "p-2026-27-barcelona-realsociedad",
-   "ko": "2026-12-19 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.7944475255115653,
-    0.11907596215318543,
-    0.08647651233524908
-   ]
-  },
   {
    "home": "Rayo Vallecano",
    "away": "Málaga",
@@ -104,6 +87,15 @@
     0.25244582358115747,
     0.24306802661608867
    ]
+  },
+  {
+   "home": "Barcelona",
+   "away": "Real Sociedad",
+   "mid": "2026-27_Barcelona_RealSociedad",
+   "sid": "p-2026-27-barcelona-realsociedad-final",
+   "ko": "2026-12-19 21:00:00+01:00",
+   "score": null,
+   "p": null
   },
   {
    "home": "Osasuna",
@@ -707,9 +699,9 @@
   "home": "Deportivo",
   "away": "Real Madrid",
   "label": "Hándicap asiático: Deportivo +2,5",
-  "prob": 0.6337907798978485,
-  "fair": 1.577807743055485,
-  "odds": 1.527492759437176,
+  "prob": 0.6338329253889396,
+  "fair": 1.577702829789678,
+  "odds": 1.52739601817901,
   "real": false,
   "value": false,
   "sid": "p-2026-27-deportivo-realmadrid",
@@ -718,8 +710,8 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 50,
-   "w": 26
+   "n": 52,
+   "w": 27
   },
   "prueba": {
    "partido2": {
@@ -733,8 +725,8 @@
   },
   "jornada": {
    "md": 17,
-   "n": 4,
-   "w": 0,
+   "n": 6,
+   "w": 1,
    "pend": 7
   }
  },
@@ -1787,7 +1779,7 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-19T20:52:26.315021+01:00",
+ "updated": "2026-12-19T21:12:02.890058+01:00",
  "datos": [
   {
    "t": "Barcelona",
