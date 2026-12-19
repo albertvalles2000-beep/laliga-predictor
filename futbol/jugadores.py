@@ -777,6 +777,12 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
         fichas_extra.jugadores_extra(out, LIGAS[liga_actual], season)
     except Exception as ex:
         print(f"[aviso] fichas de jugador, datos de los bloques nuevos: {ex}")
+    try:   # tres bloques con datos que no enseñábamos (fichas_datos.py, 19/12/2026)
+        from . import fichas_datos as _fd
+        _fd.goles_jugadores(out, LIGAS[liga_actual], season)      # solo hay datos en Primera; en Segunda no añade nada
+        _fd.bajas_jugadores(out, LIGAS[liga_actual], season, config.ROOT / "data" / ("segunda" if liga_actual == "Segunda" else "") / "bajas_hist.jsonl")
+    except Exception as ex:
+        print(f"[aviso] fichas de jugador, goles y bajas: {ex}")
     from . import banderas as _bdm   # las banderas SVG que usan las fichas de esta liga (cabecera y «Con la selección»)
     bd = {c: _bdm.uri(c) for c in sorted({x for r_ in out.values() for x in ((r_.get("b") or {}).get("nfl"), ((r_.get("b") or {}).get("sx") or {}).get("fl")) if x})}
     from pathlib import Path
@@ -952,10 +958,12 @@ VISOR_JS = r"""
       <section class="axc"><header class="axc-h"><h3>En Primera y Segunda, temporada a temporada</h3></header><ol class="jp-ss${GK ? " jp-ss-gk" : ""}">${temporadas}</ol>
         <p class="note">La barra y el porcentaje son la parte de los minutos de su equipo que jugó cada temporada (con cesiones o cambios a mitad de año, frente a todos los partidos del equipo). Primera desde 2015-16 y Segunda desde 2021-22 (lo que hay en nuestras fuentes).</p></section></div>`;
     if (window.LabFx) window.LabFx.jugador(id, J, host, cargar);   // cómo marca, mapa de tiros y comparador (fichas_extra.py)
+    if (window.LabFd) window.LabFd.jugador(id, J, host);   // cómo le llegan los goles y lesiones (fichas_datos.py)
     // Menú de apartados (19/12/2026): barra fija con un botón por bloque que tenga este jugador; marca el que se lee (IntersectionObserver)
     if (window.__jpIO) { window.__jpIO.disconnect(); window.__jpIO = null; }
     const CORTO = {"El jugador en 30 segundos": "En 30 segundos", "Sus últimos partidos": "Partidos", "Cómo marca": "Cómo marca", "Mapa de tiros": "Mapa de tiros",
-      "Comparar con otro jugador": "Comparar", "De dónde viene": "Trayectoria", "Con la selección": "Selección"};
+      "Comparar con otro jugador": "Comparar", "De dónde viene": "Trayectoria", "Con la selección": "Selección",
+      "Cómo le llegan los goles": "Goles", "Lesiones y bajas": "Bajas"};
     const apart = [];
     const kpEl = host.querySelector(".jp-kp"); if (kpEl) apart.push(["Cifras", kpEl]);
     host.querySelectorAll(".ax > .axc").forEach(el => { const t = (el.querySelector("h3") || {}).textContent; if (!t) return;
@@ -988,3 +996,6 @@ VISOR_JS = r"""
 })();
 </script>
 """
+
+from . import fichas_datos as _fdj
+VISOR_JS += _fdj.JS

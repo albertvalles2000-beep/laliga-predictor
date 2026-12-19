@@ -334,6 +334,13 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             out.append(R._cap("", "A favor y en contra", af_))
     except Exception as ex:
         print(f"[aviso] a favor y en contra de {team}: {ex}")
+    try:      # «Por dónde ataca» (fichas_datos.py, 19/12/2026): solo Primera, donde hay posición de cada tiro
+        from . import fichas_datos as _fd
+        pd_ = _fd.equipo_html(team, config.DB_PATH, season)
+        if pd_:
+            out.append(pd_)
+    except Exception as ex:
+        print(f"[aviso] por dónde ataca {team}: {ex}")
     n = 1
     # 1 · cómo juega
     if P:
@@ -482,10 +489,15 @@ def build(matches: pd.DataFrame, fichas: set, proximas: set | None = None) -> tu
     try:
         from . import afavor as _af
         _af.preparar(matches)
-        pages = [_af.recursos()]    # estilos y selectores de «A favor y en contra» (A, B y C), una sola vez
+        from . import fichas_datos as _fd
+        pages = [_af.recursos(), _fd.recursos()]    # estilos y selectores de «A favor y en contra» (A, B y C) y de los bloques de fichas_datos, una sola vez
     except Exception as ex:
         print(f"[aviso] a favor y en contra: {ex}")
-        pages = []
+        try:
+            from . import fichas_datos as _fd
+            pages = [_fd.recursos()]
+        except Exception:
+            pages = []
     for t in teams:
         try:
             pages.append(team_page(t, matches, T, ref, tab, ps, fichas, proximas, season))
