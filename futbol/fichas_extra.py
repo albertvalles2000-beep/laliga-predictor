@@ -1484,6 +1484,18 @@ html.fe-st-on, html.fe-st-on body { overflow: hidden; }
 .fe-st-x { position: absolute; z-index: 5; top: calc(20px + env(safe-area-inset-top, 0px)); right: 8px; width: 40px; height: 40px; border: 0; background: none;
   color: #fff; font: 400 32px/1 var(--display); cursor: pointer; }
 .fe-st-x:hover { color: #f0b23e; } .fe-st-x:focus-visible { outline: 2px solid #f0b23e; outline-offset: -4px; }
+/* 19/12/2026: pausa. Botón junto a la ×, solo con ratón; mantener apretado pausa (clase hs-mant, interfaz atenuada); la barra y todo lo que
+   se anima dentro se congelan con animation-play-state */
+.fe-st-pa { display: none; position: absolute; z-index: 5; top: calc(18px + env(safe-area-inset-top, 0px)); right: 48px; width: 44px; height: 44px; padding: 0; border: 0; background: none;
+  color: #fff; cursor: pointer; place-items: center; }
+.fe-st-pa svg { width: 18px; height: 18px; fill: currentColor; } .fe-st-pa .p2 { display: none; }
+.fe-st-ov.hs-man .fe-st-pa .p1 { display: none; } .fe-st-ov.hs-man .fe-st-pa .p2 { display: block; }
+.fe-st-pa:hover { color: #f0b23e; } .fe-st-pa:focus-visible { outline: 2px solid #f0b23e; outline-offset: -4px; }
+@media (hover: hover) and (pointer: fine) { .fe-st-pa { display: grid; } }
+.fe-st-ph { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.fe-st-bar, .fe-st-x, .fe-st-pa, .fe-st-fl { transition: opacity .2s ease; }
+.fe-st-ov.hs-mant :is(.fe-st-bar, .fe-st-x, .fe-st-pa, .fe-st-fl:not(:disabled)) { opacity: .35; }
+.fe-st-ov.hs-pausa .fe-st-bar i.now u, .fe-st-ov.hs-pausa .fe-st-s, .fe-st-ov.hs-pausa .fe-st-s *, .fe-st-ov.hs-pausa .fe-st-s *::before, .fe-st-ov.hs-pausa .fe-st-s *::after { animation-play-state: paused !important; }
 .fe-st-s { position: absolute; inset: 0; padding: calc(58px + env(safe-area-inset-top, 0px)) 22px 22px; color: #fff; display: flex; flex-direction: column; opacity: 0;
   transform: scale(1.03); transition: opacity .35s, transform .35s; pointer-events: none; overflow-y: auto; }
 .fe-st-s.on { opacity: 1; transform: none; }
@@ -2006,6 +2018,48 @@ JS = r"""<script>
     if (ov.parentNode !== document.body) document.body.appendChild(ov);
     const S = [...ov.querySelectorAll('.fe-st-ph > .fe-st-s')], bars = [...ov.querySelectorAll('.fe-st-bar i')];
     let k = 0, tm = 0;
+    // 19/12/2026 · pausa: a mano (botón o espacio, se queda al cambiar de pantalla), mantener apretado (móvil y ratón, solo mientras
+    // se aprieta) y pestaña oculta. El avance es un setTimeout y la barra una animación CSS: se guarda el tiempo que falta y se
+    // congela la animación con la clase hs-pausa.
+    let man = false, mant = false, oc = document.hidden, par = false, resta = DUR, t0 = 0, supr = false, hold = 0, pulsa = false;
+    const ph = ov.querySelector('.fe-st-ph');
+    let pa = ov.querySelector('.fe-st-pa');
+    if (!pa) { pa = document.createElement('button'); pa.type = 'button'; pa.className = 'fe-st-pa';
+      pa.innerHTML = "<svg class='p1' viewBox='0 0 24 24' aria-hidden='true'><rect x='5' y='3.5' width='5' height='17' rx='1'/><rect x='14' y='3.5' width='5' height='17' rx='1'/></svg>"
+        + "<svg class='p2' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 3.8v16.4L20.5 12z'/></svg>";
+      ph.appendChild(pa); }
+    const pausado = () => man || mant || oc;
+    function ui() {
+      ov.classList.toggle('hs-man', man); ov.classList.toggle('hs-mant', mant); ov.classList.toggle('hs-pausa', par);
+      pa.setAttribute('aria-label', man ? 'Seguir' : 'Pausar'); pa.setAttribute('aria-pressed', man ? 'true' : 'false');
+    }
+    function sync() {
+      const p = pausado();
+      if (p !== par) {
+        par = p;
+        if (p) { clearTimeout(tm); resta = Math.max(0, resta - (performance.now() - t0)); }
+        else if (!RM && k < S.length - 1) { t0 = performance.now(); tm = setTimeout(() => ve(k + 1), resta); }
+      }
+      ui();
+    }
+    function suelta() {
+      document.removeEventListener('pointerup', suelta, true); document.removeEventListener('pointercancel', cancela, true);
+      clearTimeout(hold); pulsa = false;
+      if (mant) { mant = false; supr = true; setTimeout(() => { supr = false; }, 80); sync(); }
+    }
+    function cancela() { document.removeEventListener('pointerup', suelta, true); document.removeEventListener('pointercancel', cancela, true);
+      clearTimeout(hold); pulsa = false; if (mant) { mant = false; sync(); } }
+    ph.onpointerdown = ev => {
+      if ((ev.pointerType === 'mouse' && ev.button !== 0) || (ev.target.closest && ev.target.closest('.fe-st-x, .fe-st-pa'))) return;
+      pulsa = true; clearTimeout(hold);
+      hold = setTimeout(() => { if (pulsa) { mant = true; sync(); } }, 220);
+      document.addEventListener('pointerup', suelta, true); document.addEventListener('pointercancel', cancela, true);
+    };
+    ph.addEventListener('click', ev => { if (supr) { supr = false; ev.stopPropagation(); ev.preventDefault(); } }, true);
+    ph.oncontextmenu = ev => { if (mant || pulsa) ev.preventDefault(); };
+    pa.onclick = () => { man = !man; sync(); };
+    function visib() { oc = document.hidden; sync(); }
+    document.addEventListener('visibilitychange', visib);
     // 47 · en el ordenador (900 px o más), la anterior y la siguiente a los lados, pequeñas y apagadas; se pulsan para pasar
     // (14/12/2026). Son copias quietas de la pantalla, sin enlaces activos; en el móvil no salen (CSS).
     let nb = [...ov.querySelectorAll(':scope > .fe-st-nb')];
@@ -2019,22 +2073,28 @@ JS = r"""<script>
         if (s) { const c = s.cloneNode(true); c.classList.add('on'); c.removeAttribute('aria-hidden'); i.appendChild(c); } });
     }
     function ve(n) {
-      k = Math.max(0, Math.min(S.length - 1, n)); clearTimeout(tm);
+      k = Math.max(0, Math.min(S.length - 1, n)); clearTimeout(tm); mant = false; resta = DUR; t0 = performance.now(); par = pausado();
+      ui();   // la clase hs-pausa va antes de arrancar la barra: la pantalla nueva empieza quieta si la pausa era a mano
       S.forEach((s, i) => { s.classList.toggle('on', i === k); s.setAttribute('aria-hidden', i === k ? 'false' : 'true'); });
       bars.forEach((b, i) => { b.className = i < k ? 'done' : ''; b.style.setProperty('--dur', DUR + 'ms'); void b.offsetWidth;
                                if (i === k) b.className = RM ? 'done' : 'now'; });
-      if (!RM && k < S.length - 1) tm = setTimeout(() => ve(k + 1), DUR);      // pasan solas, hasta la última (sin volver a empezar)
+      if (!RM && !par && k < S.length - 1) tm = setTimeout(() => ve(k + 1), DUR);      // pasan solas, hasta la última (sin volver a empezar)
       fl.forEach(b => { b.disabled = +b.dataset.d < 0 ? k === 0 : k === S.length - 1; });
       vecinas();
     }
     const fl = [...ov.querySelectorAll('.fe-st-fl')];
     fl.forEach(b => { b.onclick = () => ve(k + +b.dataset.d); });
     function cierra() {
-      clearTimeout(tm); ov.hidden = true; document.documentElement.classList.remove('fe-st-on');
+      clearTimeout(tm); clearTimeout(hold); ov.hidden = true; document.documentElement.classList.remove('fe-st-on');
+      document.removeEventListener('visibilitychange', visib); document.removeEventListener('keyup', teclaUp, true);
+      document.removeEventListener('pointerup', suelta, true); document.removeEventListener('pointercancel', cancela, true);
+      ov.classList.remove('hs-pausa', 'hs-man', 'hs-mant');
       document.removeEventListener('keydown', tecla, true); abierta = null; btn.focus({preventScroll: true});
     }
+    function teclaUp(ev) { if (ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); } }   // que el espacio no pulse el botón enfocado (la ×)
     function tecla(ev) {
-      if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); cierra(); }
+      if (ev.key === ' ' || ev.code === 'Space') { ev.preventDefault(); ev.stopPropagation(); if (!ev.repeat) { man = !man; sync(); } }
+      else if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); cierra(); }
       else if (ev.key === 'ArrowRight') ve(k + 1);
       else if (ev.key === 'ArrowLeft') ve(k - 1);
     }
@@ -2048,8 +2108,9 @@ JS = r"""<script>
       cierra(); const sec = document.getElementById(b.dataset.sid);
       const t = sec && sec.querySelector('.fnav [data-ft="' + b.dataset.ft + '"]'); if (t) { t.click(); t.scrollIntoView({block: 'start'}); } }; });
     ov.hidden = false; document.documentElement.classList.add('fe-st-on');
-    document.addEventListener('keydown', tecla, true);
+    document.addEventListener('keydown', tecla, true); document.addEventListener('keyup', teclaUp, true);
     abierta = cierra;
+    man = false; mant = false; oc = document.hidden;
     ve(0); ov.querySelector('.fe-st-x').focus({preventScroll: true});
   }
   document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('.fe-st-btn'); if (b) historias(b); });
@@ -2291,9 +2352,10 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
 
         def fila(t, F):
             pts = sum({"G": 3, "E": 1, "P": 0}[f["k"]] for f in F)
-            sq = "".join(f"<i class='{f['k']}{' ult' if j == len(F) - 1 else ''}' style='--i:{j}' title='{pal[f['k']]}: {e(f['txt'])}'></i>"
-                         for j, f in enumerate(F))
-            return f"<div class='lc-fo'>{lk_t(t, 24)}<div class='lc-fo-s'>{sq}</div><b data-n='{pts}'>{pts}</b><small>de {3 * len(F)}</small></div>"
+            # 19/12/2026: la misma racha en globo que la cabecera (V/E/D, casa o fuera, escudo del rival y, al pulsar, los cinco
+            # partidos); antes eran cuadritos mudos sin letra ni nada que pulsar. El último, junto al escudo.
+            sq = R.form_of(t, r.date, "a")
+            return f"<div class='lc-fo'>{lk_t(t, 24)}<div class='lc-fo-s lc-fo-f'>{sq}</div><b data-n='{pts}'>{pts}</b><small>de {3 * len(F)}</small></div>"
         P["Cómo juega cada uno"] = ("<h5>Cómo llegan</h5>" + (fila(home, fh) if fh else "") + (fila(away, fa) if fa else "")
                                     + "<p class='lc-nt'>Sus cinco últimos partidos; el último, junto al escudo.</p>")
     # los onces: las bajas
@@ -2596,9 +2658,9 @@ COL_CSS = """
 .lc-gp b { font: 400 38px/1 Anton, sans-serif; } .lc-gp > span { font: 400 22px Anton, sans-serif; color: #f0b23e; }
 .lc-fo { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 10px; margin: 8px 0; }
 .lc-fo-s { display: flex; gap: 4px; flex-direction: row-reverse; justify-content: flex-end; }
-.lc-fo-s i { width: 22px; height: 22px; border-radius: 4px; display: block; }
-.lc-fo-s i.G { background: #2e9d5b; } .lc-fo-s i.E { background: #b9c2cc; } .lc-fo-s i.P { background: #d2463c; }
-.lc-fo-s i.ult { outline: 2px solid #f0b23e; outline-offset: 2px; }
+.lc-fo-s:not(.lc-fo-f) i { width: 22px; height: 22px; border-radius: 4px; display: block; }
+.lc-fo-s:not(.lc-fo-f) i.G { background: #2e9d5b; } .lc-fo-s i.E { background: #b9c2cc; } .lc-fo-s i.P { background: #d2463c; }
+.lc-fo-s:not(.lc-fo-f) i.ult { outline: 2px solid #f0b23e; outline-offset: 2px; }
 .lc-fo > b { font: 400 23px Anton, sans-serif; } .lc-fo > small { font-size: 12px; color: #4a5866; }
 .lc-nt { font-size: 12.5px; color: #4a5866; margin: 6px 0 0; text-align: left !important; }
 .lc-bj { display: grid; gap: 8px; }
@@ -2684,7 +2746,7 @@ COL_CSS = """
 @media (prefers-reduced-motion: no-preference) {
   .lc-p.on { animation: lc-in .45s cubic-bezier(.2,.7,.2,1) backwards; }
   .lc-p.on .lc-mr i, .lc-p.on .lc-pg i, .lc-p.on .lc-ds i { animation: lc-gr .9s .12s cubic-bezier(.2,.7,.2,1) backwards; }
-  .lc-p.on .lc-fo-s i { animation: lc-pop .35s backwards; animation-delay: calc(var(--i, 0) * 80ms + .1s); }
+  .lc-p.on .lc-fo-s:not(.lc-fo-f) i { animation: lc-pop .35s backwards; animation-delay: calc(var(--i, 0) * 80ms + .1s); }
   .lc-p.on .lc-rg .r1 { animation: lc-rg 1.1s .1s cubic-bezier(.2,.7,.2,1) backwards; }
   .lc-p.on .lc-vj path { animation: lc-dash 1.2s linear backwards; }
   .lc-col.vis .lc-m > div:first-child { animation: lc-l .6s .1s backwards; } .lc-col.vis .lc-m > div:last-child { animation: lc-r .6s .1s backwards; }
