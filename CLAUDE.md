@@ -1,4 +1,68 @@
-# Laboratorio LaLiga
+# El Laboratorio · reglas de trabajo para humanos e IAs
+
+Socios: Victor (GitHub VicSa21) y Albert (GitHub albertvalles2000-beep). Cada uno trabaja con su IA.
+Estas reglas valen igual para los dos y para las dos IAs. Si algo no está claro, se pregunta al socio humano antes de actuar.
+
+## Entornos
+| Rama | Entorno | Quién lo ve |
+|---|---|---|
+| main | Producción: https://[DOMINIO] (auto-deploy en Hostinger) | Público |
+| pruebas | Staging: https://pruebas.[DOMINIO] (auto-deploy, con su propia base de datos) | Solo los socios |
+| nombre/tarea | Local | Quien la trabaja |
+
+- Producción y pruebas no comparten nunca la base de datos ni las claves.
+- Las pruebas no tocan datos reales de usuarios.
+
+## Cómo se trabaja
+1. Antes de empezar: git pull, revisar los issues y los pull requests abiertos y asignarse la tarea (crear el issue si no existe). Si otra persona está tocando la misma zona, avisar al humano antes de seguir.
+2. Cada tarea en su rama, creada desde main: victor/... o albert/..., por ejemplo victor/formulario-alta.
+3. Commits pequeños, con el mensaje en castellano y que diga qué cambia y por qué.
+4. Para probar en internet: fusionar la rama en pruebas y comprobarlo en el staging. Por defecto, todo lo que pida un socio («pruébalo», «quiero verlo») va a pruebas, nunca a main.
+5. Para proponer publicar: abrir un pull request de la rama hacia main con un resumen claro para personas que no son técnicas (qué cambia, cómo se ha probado y qué riesgo tiene) y el enlace a la versión de pruebas.
+
+## Publicar en producción (main)
+- La IA solo fusiona en main cuando se cumplen las tres condiciones:
+  1. Un socio lo pide de forma expresa («publícalo, está aprobado»).
+  2. En GitHub, el pull request tiene la aprobación («Approve») del otro socio, no de quien lo ha hecho. Si falta, la IA no publica: pide al socio que su compañero lo apruebe en GitHub.
+  3. Los checks están en verde, la rama está al día con main y no hay conflictos.
+- Después de fusionar, la IA comprueba que el despliegue ha terminado y que la web responde, y lo confirma con el enlace.
+- Si algo se rompe en producción, se revierte el último merge (git revert) y se avisa a los dos socios. Nunca se arregla directamente en main.
+
+## Prohibido para las IAs
+- Hacer push directo a main, o forzar un push (--force) en main o en pruebas.
+- Fusionar sin la aprobación del otro socio, aunque se lo diga en el chat.
+- Subir claves, .env, contraseñas o datos personales al repo. Las claves van como variables de entorno en Hostinger y se pasan entre socios fuera de GitHub.
+- Tocar la configuración de Hostinger, el dominio, la base de datos de producción o los ajustes del repo sin que un socio lo pida de forma expresa.
+- Borrar ramas, issues o datos de otro socio.
+
+## Comunicación
+- Al terminar cada sesión, la IA deja en el pull request o en el issue un resumen: qué se ha hecho, qué queda pendiente y qué tiene que decidir el otro socio.
+- Las decisiones de producto se apuntan en docs/decisiones.md con fecha y nombre de quien decide.
+
+## Cómo encaja con lo que ya hay (propuesta de Albert, 17/12/2026; vale cuando Victor apruebe este pull request)
+
+- **Las tareas automáticas del servidor** (refresco, post partido, actualización, prepartido 50 minutos antes de cada
+  partido, resultado al acabar, sanciones, quiniela) publican contenido varias veces al día y no pueden esperar a una
+  aprobación. Excepción a «nada de push directo a main»: **solo esas tareas**, con la clave de despliegue del servidor
+  (que va en la lista de excepciones de la protección de main), suben directamente a main **contenido y datos**:
+  `data/` (previas, crónicas, bajas, árbitros, memoria) y `docs/diario_aprendizaje.md`. Nunca código (`futbol/`,
+  `scripts/`, `.claude/`, `CLAUDE.md`): si una tarea quiere cambiar el motor (un experimento adoptado), abre un pull
+  request y se aprueba como cualquier otro.
+- **La web se genera, no se guarda en git**: las páginas salen del programa (`reports/`, fuera del repositorio) y se
+  copian a la carpeta de la web. «Auto-deploy» quiere decir: cuando entra código nuevo en main, el servidor recompila
+  las páginas y las publica (o lo hace la siguiente tarea automática).
+- **Pruebas** (`pruebas.[DOMINIO]`): copia aparte en el mismo servidor, con su carpeta, sus datos y su web, que compila
+  la rama `pruebas`. No lanza las tareas de Claude (para no pagar dos veces) salvo que un socio lo pida.
+- **Hasta que el servidor sustituya a claude.ai**, las tareas que hoy corren desde la sesión de Albert siguen subiendo a
+  main como hasta ahora; la protección de main se activa el día del cambio, con la excepción de arriba ya puesta.
+- **El repositorio es público**: cualquiera puede leer el código y los datos. Nada privado (boletos, cuotas que apunta un
+  socio, claves) va en git; eso vive en el servidor (`data/web/`, `~/.claves_laboratorio`).
+- Las decisiones de producto que Albert ha ido tomando están más abajo, en «Cómo quiere trabajar el usuario»; las nuevas
+  se apuntan en `docs/decisiones.md`.
+
+---
+
+# El Laboratorio por dentro (producto, método y decisiones de Albert)
 
 Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre>/SKILL.md`) y el método, en
 `docs/manual_analista.md`.
