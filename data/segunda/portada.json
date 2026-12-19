@@ -27,11 +27,30 @@
    "corners": [
     1,
     3
-   ]
+   ],
+   "pos": 53
   },
   "gol": [
-   [],
-   []
+   [
+    [
+     "Javi Llabrés",
+     1
+    ],
+    [
+     "Curro",
+     1
+    ],
+    [
+     "Santiago Lencina",
+     1
+    ]
+   ],
+   [
+    [
+     "Yáser Asprilla",
+     1
+    ]
+   ]
   ]
  },
  "rows": [
@@ -119,8 +138,44 @@
    "mid": "2026-27_Almería_Valladolid",
    "sid": "p-2026-27-almeria-valladolid-final",
    "ko": "2026-12-19 21:00:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    1,
+    3
+   ],
+   "p": [
+    0.5495029918614773,
+    0.22652257860460548,
+    0.22397442953391725
+   ],
+   "st": {
+    "tiros": [
+     29,
+     8
+    ],
+    "puerta": [
+     9,
+     3
+    ],
+    "corners": [
+     10,
+     1
+    ],
+    "pos": 65
+   },
+   "gol": [
+    [
+     [
+      "Sergio Arribas",
+      1
+     ]
+    ],
+    [
+     [
+      "Adrián Arnun",
+      3
+     ]
+    ]
+   ]
   },
   {
    "home": "Burgos",
@@ -149,11 +204,30 @@
     "corners": [
      1,
      3
-    ]
+    ],
+    "pos": 53
    },
    "gol": [
-    [],
-    []
+    [
+     [
+      "Javi Llabrés",
+      1
+     ],
+     [
+      "Curro",
+      1
+     ],
+     [
+      "Santiago Lencina",
+      1
+     ]
+    ],
+    [
+     [
+      "Yáser Asprilla",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -183,11 +257,30 @@
     "corners": [
      1,
      7
-    ]
+    ],
+    "pos": 36
    },
    "gol": [
-    [],
-    []
+    [
+     [
+      "Alex Marchal",
+      1
+     ],
+     [
+      "Arkaitz Mariezkurrena",
+      1
+     ]
+    ],
+    [
+     [
+      "Eder García",
+      1
+     ],
+     [
+      "Percan",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -845,7 +938,7 @@
    "md": 19,
    "n": 8,
    "w": 5,
-   "pend": 7
+   "pend": 6
   }
  },
  "jstats": {
@@ -976,11 +1069,11 @@
    2
   ],
   "19": [
-   4,
-   13,
+   5,
+   17,
    2,
    1,
-   1
+   2
   ]
  },
  "gmin": {
@@ -1308,35 +1401,127 @@
     "65'",
     "Gol · 65'"
    ]
+  ],
+  "Burgos|Girona": [
+   [
+    "away",
+    35.0,
+    "g",
+    "35'",
+    "Gol · 35'"
+   ],
+   [
+    "home",
+    40.0,
+    "r",
+    "40'",
+    "Roja · 40'"
+   ],
+   [
+    "away",
+    44.0,
+    "r",
+    "44'",
+    "Roja · 44'"
+   ],
+   [
+    "home",
+    66.0,
+    "g",
+    "61'",
+    "Gol · 61'"
+   ],
+   [
+    "away",
+    66.0,
+    "r",
+    "61'",
+    "Roja · 61'"
+   ],
+   [
+    "home",
+    71.0,
+    "g",
+    "66'",
+    "Gol · 66'"
+   ],
+   [
+    "home",
+    88.0,
+    "g",
+    "83'",
+    "Gol · 83'"
+   ]
+  ],
+  "Real Sociedad B|Córdoba": [
+   [
+    "home",
+    7.0,
+    "g",
+    "7'",
+    "Gol · 7'"
+   ],
+   [
+    "away",
+    22.0,
+    "g",
+    "22'",
+    "Gol · 22'"
+   ],
+   [
+    "away",
+    39.0,
+    "g",
+    "39'",
+    "Gol · 39'"
+   ],
+   [
+    "home",
+    65.0,
+    "r",
+    "60'",
+    "Roja · 60'"
+   ],
+   [
+    "home",
+    87.0,
+    "g",
+    "82'",
+    "Gol · 82'"
+   ]
+  ],
+  "Almería|Valladolid": [
+   [
+    "away",
+    7.0,
+    "g",
+    "7'",
+    "Gol · 7'"
+   ],
+   [
+    "away",
+    9.0,
+    "g",
+    "9'",
+    "Gol · 9'"
+   ],
+   [
+    "away",
+    17.0,
+    "g",
+    "17'",
+    "Gol · 17'"
+   ],
+   [
+    "home",
+    83.0,
+    "g",
+    "78'",
+    "Gol · 78'"
+   ]
   ]
  },
  "jugados": {
-  "2026-27_Andorra_Mallorca": {
-   "st": {
-    "tiros": [
-     20,
-     5
-    ],
-    "puerta": [
-     7,
-     0
-    ],
-    "corners": [
-     5,
-     4
-    ],
-    "pos": 63
-   },
-   "gol": [
-    [
-     [
-      "Hugo López",
-      1
-     ]
-    ],
-    []
-   ]
-  },
   "2026-27_Almería_Albacete": {
    "st": {
     "tiros": [
@@ -1415,44 +1600,36 @@
     ]
    ]
   },
-  "2026-27_Leganés_Ceuta": {
+  "2026-27_RealOviedo_RealSociedadB": {
    "st": {
     "tiros": [
-     13,
-     10
+     18,
+     11
     ],
     "puerta": [
-     7,
+     9,
      5
     ],
     "corners": [
      6,
      5
     ],
-    "pos": 58
+    "pos": 53
    },
    "gol": [
     [
      [
-      "Álex Sancris",
-      2
+      "Ilyas Chaira",
+      1
      ],
      [
-      "Ignasi Miquel",
+      "Carlos Fernández",
       1
      ]
     ],
     [
      [
-      "Kuki Zalazar",
-      1
-     ],
-     [
-      "Anuar",
-      1
-     ],
-     [
-      "Alejandro Camacho",
+      "Arkaitz Mariezkurrena",
       1
      ]
     ]
@@ -1497,39 +1674,89 @@
     ]
    ]
   },
-  "2026-27_RealOviedo_RealSociedadB": {
+  "2026-27_Leganés_Ceuta": {
    "st": {
     "tiros": [
-     18,
-     11
+     13,
+     10
     ],
     "puerta": [
-     9,
+     7,
      5
     ],
     "corners": [
      6,
      5
     ],
-    "pos": 53
+    "pos": 58
    },
    "gol": [
     [
      [
-      "Ilyas Chaira",
-      1
+      "Álex Sancris",
+      2
      ],
      [
-      "Carlos Fernández",
+      "Ignasi Miquel",
       1
      ]
     ],
     [
      [
-      "Arkaitz Mariezkurrena",
+      "Kuki Zalazar",
+      1
+     ],
+     [
+      "Anuar",
+      1
+     ],
+     [
+      "Alejandro Camacho",
       1
      ]
     ]
+   ]
+  },
+  "2026-27_Eibar_SportingGijón": {
+   "st": {
+    "tiros": [
+     18,
+     14
+    ],
+    "puerta": [
+     9,
+     2
+    ],
+    "corners": [
+     6,
+     5
+    ],
+    "pos": 62
+   },
+   "gol": [
+    [],
+    []
+   ]
+  },
+  "2026-27_Granada_Girona": {
+   "st": {
+    "tiros": [
+     16,
+     7
+    ],
+    "puerta": [
+     2,
+     3
+    ],
+    "corners": [
+     6,
+     3
+    ],
+    "pos": 45
+   },
+   "gol": [
+    [],
+    []
    ]
   },
   "2026-27_Córdoba_Castellón": {
@@ -1601,48 +1828,6 @@
     []
    ]
   },
-  "2026-27_Eibar_SportingGijón": {
-   "st": {
-    "tiros": [
-     18,
-     14
-    ],
-    "puerta": [
-     9,
-     2
-    ],
-    "corners": [
-     6,
-     5
-    ],
-    "pos": 62
-   },
-   "gol": [
-    [],
-    []
-   ]
-  },
-  "2026-27_Granada_Girona": {
-   "st": {
-    "tiros": [
-     16,
-     7
-    ],
-    "puerta": [
-     2,
-     3
-    ],
-    "corners": [
-     6,
-     3
-    ],
-    "pos": 45
-   },
-   "gol": [
-    [],
-    []
-   ]
-  },
   "2026-27_Valladolid_Tenerife": {
    "st": {
     "tiros": [
@@ -1709,36 +1894,6 @@
     ]
    ]
   },
-  "2026-27_Ceuta_Eibar": {
-   "st": {
-    "tiros": [
-     16,
-     10
-    ],
-    "puerta": [
-     2,
-     4
-    ],
-    "corners": [
-     7,
-     7
-    ],
-    "pos": 52
-   },
-   "gol": [
-    [],
-    [
-     [
-      "Jon Magunacelaya",
-      1
-     ],
-     [
-      "Javier Martón",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Burgos_Girona": {
    "st": {
     "tiros": [
@@ -1752,11 +1907,69 @@
     "corners": [
      1,
      3
-    ]
+    ],
+    "pos": 53
    },
    "gol": [
-    [],
-    []
+    [
+     [
+      "Javi Llabrés",
+      1
+     ],
+     [
+      "Curro",
+      1
+     ],
+     [
+      "Santiago Lencina",
+      1
+     ]
+    ],
+    [
+     [
+      "Yáser Asprilla",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_RealSociedadB_Córdoba": {
+   "st": {
+    "tiros": [
+     6,
+     13
+    ],
+    "puerta": [
+     3,
+     6
+    ],
+    "corners": [
+     1,
+     7
+    ],
+    "pos": 36
+   },
+   "gol": [
+    [
+     [
+      "Alex Marchal",
+      1
+     ],
+     [
+      "Arkaitz Mariezkurrena",
+      1
+     ]
+    ],
+    [
+     [
+      "Eder García",
+      1
+     ],
+     [
+      "Percan",
+      1
+     ]
+    ]
    ]
   },
   "2026-27_Sabadell_LasPalmas": {
@@ -1794,24 +2007,65 @@
     ]
    ]
   },
-  "2026-27_RealSociedadB_Córdoba": {
+  "2026-27_Ceuta_Eibar": {
    "st": {
     "tiros": [
-     6,
-     13
+     16,
+     10
     ],
     "puerta": [
-     3,
-     6
+     2,
+     4
     ],
     "corners": [
-     1,
+     7,
      7
-    ]
+    ],
+    "pos": 52
    },
    "gol": [
     [],
-    []
+    [
+     [
+      "Jon Magunacelaya",
+      1
+     ],
+     [
+      "Javier Martón",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Almería_Valladolid": {
+   "st": {
+    "tiros": [
+     29,
+     8
+    ],
+    "puerta": [
+     9,
+     3
+    ],
+    "corners": [
+     10,
+     1
+    ],
+    "pos": 65
+   },
+   "gol": [
+    [
+     [
+      "Sergio Arribas",
+      1
+     ]
+    ],
+    [
+     [
+      "Adrián Arnun",
+      3
+     ]
+    ]
    ]
   }
  },
@@ -1827,11 +2081,11 @@
   },
   {
    "team": "Almería",
-   "pj": 18,
+   "pj": 19,
    "pts": 39,
-   "dg": 15,
-   "gf": 33,
-   "form": "GGGPE",
+   "dg": 13,
+   "gf": 34,
+   "form": "GGPEP",
    "mv": 0
   },
   {
@@ -1889,22 +2143,22 @@
    "mv": 0
   },
   {
+   "team": "Valladolid",
+   "pj": 19,
+   "pts": 28,
+   "dg": 4,
+   "gf": 31,
+   "form": "EGPGG",
+   "mv": 1
+  },
+  {
    "team": "Las Palmas",
    "pj": 19,
    "pts": 27,
    "dg": -2,
    "gf": 28,
    "form": "GGPEP",
-   "mv": 0
-  },
-  {
-   "team": "Valladolid",
-   "pj": 18,
-   "pts": 25,
-   "dg": 2,
-   "gf": 28,
-   "form": "PEGPG",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Sabadell",
@@ -2019,12 +2273,22 @@
   {
    "player": "Percan",
    "team": "Córdoba",
-   "goals": 9,
+   "goals": 10,
    "assists": 4,
-   "pj": 18,
-   "shots": 51,
-   "mpg": 140,
+   "pj": 19,
+   "shots": 52,
+   "mpg": 135,
    "pid": "331812"
+  },
+  {
+   "player": "Adrián Arnun",
+   "team": "Valladolid",
+   "goals": 10,
+   "assists": 1,
+   "pj": 15,
+   "shots": 24,
+   "mpg": 111,
+   "pid": "371617"
   },
   {
    "player": "Enric Gallego",
@@ -2051,34 +2315,24 @@
    "team": "Almería",
    "goals": 9,
    "assists": 1,
-   "pj": 18,
-   "shots": 40,
-   "mpg": 161,
+   "pj": 19,
+   "shots": 46,
+   "mpg": 166,
    "pid": "277717"
-  },
-  {
-   "player": "Israel Suero",
-   "team": "Castellón",
-   "goals": 8,
-   "assists": 3,
-   "pj": 14,
-   "shots": 26,
-   "mpg": 115,
-   "pid": "278015"
   }
  ],
  "assisters": [
+  {
+   "player": "Víctor Fernández",
+   "team": "Valladolid",
+   "assists": 7,
+   "pid": "367679"
+  },
   {
    "player": "Cristian Carracedo",
    "team": "Córdoba",
    "assists": 7,
    "pid": "300285"
-  },
-  {
-   "player": "Víctor Fernández",
-   "team": "Valladolid",
-   "assists": 6,
-   "pid": "367679"
   },
   {
    "player": "Julien Ponceau",
@@ -2087,7 +2341,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-19T21:42:12.178341+01:00",
+ "updated": "2026-12-19T23:14:13.766325+01:00",
  "datos": [
   {
    "t": "Castellón",
@@ -2155,9 +2409,9 @@
    "txt": "en 19 partidos: el equipo más amonestado de Segunda."
   },
   {
-   "t": "Almería",
-   "k": "36 amarillas",
-   "txt": "en 18 partidos: el equipo con menos tarjetas de Segunda."
+   "t": "Eibar",
+   "k": "37 amarillas",
+   "txt": "en 19 partidos: el equipo con menos tarjetas de Segunda."
   },
   {
    "t": "Almería",
@@ -2178,15 +2432,15 @@
  "cifras": {
   "liga": "Segunda",
   "temporada": "2026-27",
-  "partidos": 202,
-  "goles": 544,
+  "partidos": 203,
+  "goles": 548,
   "local": 93,
   "empates": 51,
-  "fuera": 58,
+  "fuera": 59,
   "cero": 115,
   "goleadas": 24,
-  "remontadas": 29,
+  "remontadas": 30,
   "descuento": 31,
-  "con_minuto": 182
+  "con_minuto": 185
  }
 }

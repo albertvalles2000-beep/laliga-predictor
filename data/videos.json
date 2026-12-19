@@ -4581,5 +4581,35 @@
   "away": "Las Palmas",
   "hg": 2,
   "ag": 1
+ },
+ {
+  "id": "1cfSjBqnm5o",
+  "liga": 1,
+  "title": "CA OSASUNA 1 - 3 VILLARREAL CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-19T19:41:10+00:00",
+  "home": "Osasuna",
+  "away": "Villarreal",
+  "hg": 1,
+  "ag": 3
+ },
+ {
+  "id": "undoK1_y6N4",
+  "liga": 2,
+  "title": "R. SOCIEDAD B 2 - 2 CÓRDOBA CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-19T19:48:31+00:00",
+  "home": "Real Sociedad B",
+  "away": "Córdoba",
+  "hg": 2,
+  "ag": 2
+ },
+ {
+  "id": "rYxLEsvyOX4",
+  "liga": 2,
+  "title": "BURGOS CF 3 - 1 GIRONA FC | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-19T19:44:29+00:00",
+  "home": "Burgos",
+  "away": "Girona",
+  "hg": 3,
+  "ag": 1
  }
 ]

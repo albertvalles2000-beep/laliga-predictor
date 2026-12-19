@@ -6,8 +6,43 @@
   "mid": "2026-27_Barcelona_RealSociedad",
   "sid": "p-2026-27-barcelona-realsociedad-final",
   "ko": "2026-12-19 21:00:00+01:00",
-  "score": null,
-  "p": null
+  "score": [
+   3,
+   0
+  ],
+  "p": [
+   0.7944475255115653,
+   0.11907596215318543,
+   0.08647651233524908
+  ],
+  "st": {
+   "tiros": [
+    20,
+    11
+   ],
+   "puerta": [
+    7,
+    4
+   ],
+   "corners": [
+    6,
+    4
+   ],
+   "pos": 61
+  },
+  "gol": [
+   [
+    [
+     "Raphinha",
+     2
+    ],
+    [
+     "João Cancelo",
+     1
+    ]
+   ],
+   []
+  ]
  },
  "rows": [
   {
@@ -94,8 +129,43 @@
    "mid": "2026-27_Barcelona_RealSociedad",
    "sid": "p-2026-27-barcelona-realsociedad-final",
    "ko": "2026-12-19 21:00:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    3,
+    0
+   ],
+   "p": [
+    0.7944475255115653,
+    0.11907596215318543,
+    0.08647651233524908
+   ],
+   "st": {
+    "tiros": [
+     20,
+     11
+    ],
+    "puerta": [
+     7,
+     4
+    ],
+    "corners": [
+     6,
+     4
+    ],
+    "pos": 61
+   },
+   "gol": [
+    [
+     [
+      "Raphinha",
+      2
+     ],
+     [
+      "João Cancelo",
+      1
+     ]
+    ],
+    []
+   ]
   },
   {
    "home": "Osasuna",
@@ -124,11 +194,26 @@
     "corners": [
      3,
      5
-    ]
+    ],
+    "pos": 35
    },
    "gol": [
-    [],
-    []
+    [
+     [
+      "Aimar Oroz",
+      1
+     ]
+    ],
+    [
+     [
+      "Georges Mikautadze",
+      2
+     ],
+     [
+      "Carlos Romero",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -727,7 +812,7 @@
    "md": 17,
    "n": 6,
    "w": 1,
-   "pend": 7
+   "pend": 6
   }
  },
  "jstats": {
@@ -844,9 +929,9 @@
    1
   ],
   "17": [
-   3,
-   10,
-   1,
+   4,
+   13,
+   2,
    0,
    2
   ],
@@ -912,6 +997,73 @@
     "Gol · 88'"
    ]
   ],
+  "Barcelona|Real Sociedad": [
+   [
+    "home",
+    1.0,
+    "g",
+    "1'",
+    "Gol · 1'"
+   ],
+   [
+    "home",
+    5.0,
+    "g",
+    "5'",
+    "Gol · 5'"
+   ],
+   [
+    "home",
+    38.0,
+    "r",
+    "38'",
+    "Roja · 38'"
+   ],
+   [
+    "home",
+    56.0,
+    "g",
+    "51'",
+    "Gol · 51'"
+   ]
+  ],
+  "Osasuna|Villarreal": [
+   [
+    "home",
+    5.0,
+    "g",
+    "5'",
+    "Gol · 5'"
+   ],
+   [
+    "away",
+    8.0,
+    "g",
+    "8'",
+    "Gol · 8'"
+   ],
+   [
+    "away",
+    31.0,
+    "g",
+    "31'",
+    "Gol · 31'"
+   ],
+   [
+    "away",
+    35.0,
+    "g",
+    "35'",
+    "Gol · 35'"
+   ],
+   [
+    "home",
+    49.5,
+    "r",
+    "45'+5'",
+    "Roja · 45'+5'"
+   ]
+  ],
   "Sevilla|Racing": [
    [
     "home",
@@ -960,69 +1112,6 @@
   ]
  },
  "jugados": {
-  "2026-27_AtléticodeMadrid_RealBetis": {
-   "st": {
-    "tiros": [
-     15,
-     13
-    ],
-    "puerta": [
-     7,
-     9
-    ],
-    "corners": [
-     8,
-     3
-    ],
-    "pos": 61
-   },
-   "gol": [
-    [
-     [
-      "Marc Pubill",
-      1
-     ],
-     [
-      "Álex Baena",
-      1
-     ],
-     [
-      "Giuliano Simeone",
-      1
-     ],
-     [
-      "Alejandro Grimaldo",
-      1
-     ],
-     [
-      "Jonathan David",
-      1
-     ]
-    ],
-    [
-     [
-      "Abde Ezzalzouli",
-      2
-     ],
-     [
-      "Isco",
-      1
-     ],
-     [
-      "Nelson Deossa",
-      1
-     ],
-     [
-      "Cucho Hernández",
-      1
-     ],
-     [
-      "Troy Parrott",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Sevilla_Málaga": {
    "st": {
     "tiros": [
@@ -1263,6 +1352,76 @@
     ]
    ]
   },
+  "2026-27_AtléticodeMadrid_Valencia": {
+   "st": {
+    "tiros": [
+     12,
+     4
+    ],
+    "puerta": [
+     2,
+     3
+    ],
+    "corners": [
+     3,
+     2
+    ],
+    "pos": 63
+   },
+   "gol": [
+    [
+     [
+      "Alejandro Grimaldo",
+      1
+     ],
+     [
+      "En propia",
+      1
+     ]
+    ],
+    [
+     [
+      "Umar Sadiq",
+      1
+     ],
+     [
+      "Arnaut Danjuma",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Deportivo_AthleticClub": {
+   "st": {
+    "tiros": [
+     4,
+     25
+    ],
+    "puerta": [
+     1,
+     4
+    ],
+    "corners": [
+     2,
+     8
+    ],
+    "pos": 29
+   },
+   "gol": [
+    [
+     [
+      "Bil Nsongo",
+      1
+     ]
+    ],
+    [
+     [
+      "En propia",
+      1
+     ]
+    ]
+   ]
+  },
   "2026-27_RealSociedad_Getafe": {
    "st": {
     "tiros": [
@@ -1335,76 +1494,6 @@
     []
    ]
   },
-  "2026-27_AtléticodeMadrid_Valencia": {
-   "st": {
-    "tiros": [
-     12,
-     4
-    ],
-    "puerta": [
-     2,
-     3
-    ],
-    "corners": [
-     3,
-     2
-    ],
-    "pos": 63
-   },
-   "gol": [
-    [
-     [
-      "Alejandro Grimaldo",
-      1
-     ],
-     [
-      "En propia",
-      1
-     ]
-    ],
-    [
-     [
-      "Umar Sadiq",
-      1
-     ],
-     [
-      "Arnaut Danjuma",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Deportivo_AthleticClub": {
-   "st": {
-    "tiros": [
-     4,
-     25
-    ],
-    "puerta": [
-     1,
-     4
-    ],
-    "corners": [
-     2,
-     8
-    ],
-    "pos": 29
-   },
-   "gol": [
-    [
-     [
-      "Bil Nsongo",
-      1
-     ]
-    ],
-    [
-     [
-      "En propia",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Espanyol_CeltadeVigo": {
    "st": {
     "tiros": [
@@ -1431,6 +1520,41 @@
     [
      [
       "Ilaix Moriba",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Osasuna_Villarreal": {
+   "st": {
+    "tiros": [
+     15,
+     15
+    ],
+    "puerta": [
+     6,
+     6
+    ],
+    "corners": [
+     3,
+     5
+    ],
+    "pos": 35
+   },
+   "gol": [
+    [
+     [
+      "Aimar Oroz",
+      1
+     ]
+    ],
+    [
+     [
+      "Georges Mikautadze",
+      2
+     ],
+     [
+      "Carlos Romero",
       1
      ]
     ]
@@ -1474,23 +1598,33 @@
     []
    ]
   },
-  "2026-27_Osasuna_Villarreal": {
+  "2026-27_Barcelona_RealSociedad": {
    "st": {
     "tiros": [
-     15,
-     15
+     20,
+     11
     ],
     "puerta": [
-     6,
-     6
+     7,
+     4
     ],
     "corners": [
-     3,
-     5
-    ]
+     6,
+     4
+    ],
+    "pos": 61
    },
    "gol": [
-    [],
+    [
+     [
+      "Raphinha",
+      2
+     ],
+     [
+      "João Cancelo",
+      1
+     ]
+    ],
     []
    ]
   },
@@ -1528,10 +1662,10 @@
  "table": [
   {
    "team": "Barcelona",
-   "pj": 17,
-   "pts": 48,
-   "dg": 50,
-   "gf": 68,
+   "pj": 18,
+   "pts": 51,
+   "dg": 53,
+   "gf": 71,
    "form": "GGGGG",
    "mv": 0
   },
@@ -1582,11 +1716,11 @@
   },
   {
    "team": "Real Sociedad",
-   "pj": 17,
+   "pj": 18,
    "pts": 25,
-   "dg": -6,
+   "dg": -9,
    "gf": 28,
-   "form": "PPPPG",
+   "form": "PPPGP",
    "mv": -1
   },
   {
@@ -1711,11 +1845,11 @@
   {
    "player": "Raphinha",
    "team": "Barcelona",
-   "goals": 22,
-   "assists": 4,
-   "pj": 16,
-   "shots": 53,
-   "mpg": 54,
+   "goals": 24,
+   "assists": 5,
+   "pj": 17,
+   "shots": 57,
+   "mpg": 53,
    "pid": "231050"
   },
   {
@@ -1753,9 +1887,9 @@
    "team": "Barcelona",
    "goals": 10,
    "assists": 6,
-   "pj": 14,
-   "shots": 35,
-   "mpg": 99,
+   "pj": 15,
+   "shots": 38,
+   "mpg": 107,
    "pid": "354334"
   }
  ],
@@ -1779,12 +1913,12 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-19T21:12:02.890058+01:00",
+ "updated": "2026-12-19T23:25:56.303750+01:00",
  "datos": [
   {
    "t": "Barcelona",
-   "k": "48 puntos",
-   "txt": "en 17 partidos: el segundo mejor arranque de Primera desde 2005-06, a uno del Barça de 2012-13."
+   "k": "51 puntos",
+   "txt": "en 18 partidos: el segundo mejor arranque de Primera desde 2005-06, a uno del Barça de 2012-13."
   },
   {
    "t": "Celta de Vigo",
@@ -1798,7 +1932,7 @@
   },
   {
    "t": "Barcelona",
-   "k": "24 puntos",
+   "k": "27 puntos",
    "txt": "en casa: nadie ha sumado tantos en su estadio."
   },
   {
@@ -1808,7 +1942,7 @@
   },
   {
    "t": "Barcelona",
-   "k": "68 goles",
+   "k": "71 goles",
    "txt": "marcados: el equipo más goleador de Primera."
   },
   {
@@ -1860,15 +1994,15 @@
  "cifras": {
   "liga": "Primera",
   "temporada": "2026-27",
-  "partidos": 165,
-  "goles": 505,
-  "local": 67,
+  "partidos": 166,
+  "goles": 508,
+  "local": 68,
   "empates": 43,
   "fuera": 55,
-  "cero": 84,
-  "goleadas": 36,
-  "remontadas": 20,
+  "cero": 85,
+  "goleadas": 37,
+  "remontadas": 21,
   "descuento": 31,
-  "con_minuto": 150
+  "con_minuto": 152
  }
 }

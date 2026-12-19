@@ -1,10 +1,15 @@
 {
- "hecho": "2026-12-19T19:16:32.469971+01:00",
+ "hecho": "2026-12-19T23:16:33.253303+01:00",
  "resultados": [
   {
-   "nivel": "ok",
+   "nivel": "error",
    "donde": "Primera",
-   "texto": "Clasificación igual que la de ESPN (20 equipos)."
+   "texto": "Sin resultado cargado: Barcelona-Real Sociedad"
+  },
+  {
+   "nivel": "error",
+   "donde": "Primera",
+   "texto": "Clasificación distinta de la oficial: Barcelona: nosotros 17 PJ / 48 pts, ESPN 18 PJ / 51 pts; Real Sociedad: nosotros 17 PJ / 25 pts, ESPN 18 PJ / 25 pts"
   },
   {
    "nivel": "ok",
@@ -14,12 +19,12 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Probabilidades coherentes en 8 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 6 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Probabilidades coherentes en 9 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 6 partidos (última predicción)."
   },
   {
    "nivel": "ok",
@@ -54,17 +59,17 @@
   {
    "nivel": "ok",
    "donde": "Prepartidos",
-   "texto": "7 turnos programados en las próximas 72 horas."
+   "texto": "6 turnos programados en las próximas 72 horas."
   },
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las apuestas de los 8 partidos por jugar no se contradicen."
+   "texto": "Las apuestas de los 7 partidos por jugar no se contradicen."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Las apuestas de los 9 partidos por jugar no se contradicen."
+   "texto": "Las apuestas de los 6 partidos por jugar no se contradicen."
   },
   {
    "nivel": "ok",

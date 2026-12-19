@@ -132,10 +132,10 @@
   "club": "Unión Deportiva Las Palmas"
  },
  "Leganés": {
-  "entrenador": "Carlos Martínez Fernández",
-  "desde": null,
-  "qid": "Q9196665",
-  "club": "CD Leganés B"
+  "entrenador": "Rubén Albés",
+  "desde": "2026-07-01",
+  "qid": "Q856119",
+  "club": "Club Deportivo Leganés"
  },
  "Levante": {
   "entrenador": "Luís Castro",
@@ -210,8 +210,8 @@
   "club": "Sevilla Fútbol Club"
  },
  "Sporting Gijón": {
-  "entrenador": "Borja Jiménez Sáez",
-  "desde": "2025-10-08",
+  "entrenador": "Nicolás Larcamón",
+  "desde": "2026-07-01",
   "qid": "Q12278",
   "club": "Real Sporting de Gijón"
  },
