@@ -1,15 +1,10 @@
 {
- "hecho": "2026-12-19T23:16:33.253303+01:00",
+ "hecho": "2026-12-19T23:51:06.180898+01:00",
  "resultados": [
   {
-   "nivel": "error",
+   "nivel": "ok",
    "donde": "Primera",
-   "texto": "Sin resultado cargado: Barcelona-Real Sociedad"
-  },
-  {
-   "nivel": "error",
-   "donde": "Primera",
-   "texto": "Clasificación distinta de la oficial: Barcelona: nosotros 17 PJ / 48 pts, ESPN 18 PJ / 51 pts; Real Sociedad: nosotros 17 PJ / 25 pts, ESPN 18 PJ / 25 pts"
+   "texto": "Clasificación igual que la de ESPN (20 equipos)."
   },
   {
    "nivel": "ok",
@@ -47,9 +42,14 @@
    "texto": "Tarjetas contrastadas con las actas de la RFEF hasta la jornada 18: 26 ajustes aplicados y 29 casos por mirar a mano."
   },
   {
+   "nivel": "aviso",
+   "donde": "Entrenadores",
+   "texto": "Elche: la lista dice Pepe Contreras, pero la prensa del 2026-12-19 nombra a Chacho Coudet (https://as.com/futbol/primera/coudet-nuevo-entrenador-del-elche-f202612-n/). Revisa la corrección."
+  },
+  {
    "nivel": "ok",
    "donde": "Entrenadores",
-   "texto": "Corregidos a mano con fuente: Elche → Pepe Contreras (interino); Eldense → Javi Calleja; Málaga → Paco López; Real Sociedad B → Jon Ansotegi; Leganés → Luis Carrión; Eibar → Jokin Aranbarri; Cádiz → Borja Jiménez; Las Palmas → Albert Sánchez; Ceuta → Sergio Lobera; Castellón → Pablo Hernández."
+   "texto": "Corregidos a mano con fuente: Eldense → Javi Calleja; Málaga → Paco López; Real Sociedad B → Jon Ansotegi; Leganés → Luis Carrión; Eibar → Jokin Aranbarri; Cádiz → Borja Jiménez; Las Palmas → Albert Sánchez; Ceuta → Sergio Lobera; Castellón → Pablo Hernández."
   },
   {
    "nivel": "ok",
@@ -64,7 +64,7 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las apuestas de los 7 partidos por jugar no se contradicen."
+   "texto": "Las apuestas de los 6 partidos por jugar no se contradicen."
   },
   {
    "nivel": "ok",
