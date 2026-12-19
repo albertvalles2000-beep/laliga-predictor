@@ -7,6 +7,7 @@ Mientras no haya una fuente automática de alineaciones accesible, las bajas se 
     python -m futbol bajas add "Valencia" "Mosquera" DEF titular --fuente <enlace> --motivo "Rotura de ligamento" --hasta 2027-03-15
     python -m futbol bajas hasta "Valencia" "Mosquera" 2027-03-15      (pone o cambia la fecha de vuelta de una baja ya apuntada)
     python -m futbol bajas list
+    python -m futbol bajas historial [<jugador>]      (historial de bajas: altas, cambios y fines; solo crece)
     python -m futbol bajas clear
 
 Cada baja ajusta los goles esperados del partido. Los ajustes son heurísticos (de la literatura
@@ -34,6 +35,77 @@ IMPACT = {
     ("POR", "clave"): (0.0, 0.08), ("POR", "titular"): (0.0, 0.04), ("POR", "rotacion"): (0.0, 0.0),
 }
 CAP = 0.25
+HIST = config.DATA_DIR / "bajas_hist.jsonl"
+# Historial que solo crece (19/12/2026): una línea por evento (alta, cambio, fin) para enseñar algún día las lesiones de cada
+# jugador. Se escribe SOLO con `registrar_hist`.
+_CAMPOS_HIST = ("equipo", "jugador", "pos", "importancia", "motivo", "fuente", "desde", "hasta")
+
+
+def registrar_hist(evento: str, b: dict, por: str | None = None, t: str | None = None, **extra) -> dict:
+    """Añade una línea al historial (`data/[segunda/]bajas_hist.jsonl`; se crea si no existe). `evento`: alta, cambio o fin;
+    `por`: por qué terminó (caduca_por_partido, fecha_hasta, quitada_a_mano…). Nunca reescribe lo anterior."""
+    linea = {"t": t or pd.Timestamp.now().strftime("%Y-%m-%dT%H:%M:%S"), "evento": evento}
+    for k in _CAMPOS_HIST:
+        linea[k] = b.get(k)
+    if por:
+        linea["por"] = por
+    linea.update(extra)
+    HIST.parent.mkdir(parents=True, exist_ok=True)
+    with HIST.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(linea, ensure_ascii=False) + "\n")
+    return linea
+
+
+def hist_load() -> list[dict]:
+    try:
+        return [json.loads(l) for l in HIST.read_text(encoding="utf-8").splitlines() if l.strip()]
+    except FileNotFoundError:
+        return []
+
+
+def sembrar_hist() -> int:
+    """Siembra el historial con las bajas vigentes como «alta» (con su `desde`). Idempotente: no repite una baja que ya
+    tiene su alta (mismo equipo, jugador y `desde`). Devuelve cuántas líneas ha escrito."""
+    ya = {(h["equipo"], h["jugador"], h.get("desde")) for h in hist_load() if h["evento"] == "alta"}
+    hoy = pd.Timestamp.today().strftime("%Y-%m-%d")
+    n = 0
+    for b in load():
+        b = {**b, "desde": b.get("desde") or hoy}
+        if (b["equipo"], b["jugador"], b["desde"]) not in ya:
+            registrar_hist("alta", b, sembrada=True)
+            n += 1
+    return n
+
+
+def reconstruir_hist_git() -> int:
+    """Reconstruye el pasado a partir de los commits de `bajas.json`: lo que aparece es una alta, lo que cambia de motivo o de
+    fecha de vuelta es un cambio y lo que desaparece es un fin (sin saber por qué: `por` = no_consta). Todo con la fecha del
+    commit y `reconstruida: true`; no se inventa nada. Idempotente: si ya hay líneas reconstruidas, no hace nada."""
+    import subprocess
+    if any(h.get("reconstruida") for h in hist_load()):
+        return 0
+    rel = PATH.relative_to(config.ROOT).as_posix()
+    run = lambda *a: subprocess.run(["git", "-C", str(config.ROOT), *a], capture_output=True, text=True, encoding="utf-8").stdout
+    commits = [l.split(" ", 1) for l in run("log", "--follow", "--reverse", "--format=%H %cI", "--", rel).splitlines() if l.strip()]
+    key = lambda b: (b["equipo"], b["jugador"], b.get("desde"))
+    prev: dict = {}
+    n = 0
+    for h, fecha in commits:
+        try:
+            cur = {key(b): b for b in json.loads(run("show", f"{h}:{rel}") or "[]")}
+        except (json.JSONDecodeError, KeyError):
+            continue
+        t = pd.Timestamp(fecha).tz_convert(None).strftime("%Y-%m-%dT%H:%M:%S") if pd.Timestamp(fecha).tzinfo else fecha[:19]
+        for k, b in cur.items():
+            if k not in prev:
+                registrar_hist("alta", b, t=t, reconstruida=True); n += 1
+            elif any(prev[k].get(c) != b.get(c) for c in ("motivo", "hasta", "importancia", "fuente")):
+                registrar_hist("cambio", b, t=t, reconstruida=True); n += 1
+        for k, b in prev.items():
+            if k not in cur:
+                registrar_hist("fin", b, por="no_consta", t=t, reconstruida=True); n += 1
+        prev = cur
+    return n
 
 
 def load() -> list[dict]:
@@ -81,6 +153,7 @@ def add(team: str, player: str, pos: str, importance: str, fuente: str | None = 
         item["hasta"] = _fecha(hasta)
     items = load() + [item]
     save(items)
+    registrar_hist("alta", item)
     return item
 
 
@@ -92,12 +165,16 @@ def set_hasta(team: str, player: str, hasta: str) -> int:
         if b["equipo"] == t and b["jugador"].lower() == q:
             b["hasta"] = h
             n += 1
+            registrar_hist("cambio", b)
     if n:
         save(items)
     return n
 
 
 def clear(team: str | None = None) -> None:
+    quitadas = load() if team is None else [b for b in load() if b["equipo"] == canonical(team)]
+    for b in quitadas:
+        registrar_hist("fin", b, por="quitada_a_mano")
     save([] if team is None else [b for b in load() if b["equipo"] != canonical(team)])
 
 
@@ -140,11 +217,15 @@ def expire(matches: pd.DataFrame) -> int:
         if b.get("hasta"):
             if hoy <= pd.Timestamp(b["hasta"]):
                 keep.append(b)
+            else:
+                registrar_hist("fin", b, por="fecha_hasta")
             continue
         t, since = b["equipo"], pd.Timestamp(b["desde"])
         later = played[((played.home == t) | (played.away == t)) & (played.date >= since)]
         if later.empty:
             keep.append(b)
+        else:
+            registrar_hist("fin", b, por="caduca_por_partido")
     save(keep)
     return len(items) - len(keep)
 

@@ -322,3 +322,16 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   Billete de Apuestas (19/12/2026, boceto aprobado): la recomendada grande en Anton con raya ámbar, «Con más cuota» en
   Anton sin cajas grises (unidas por un «+» ámbar) con raya azul marino, «Lo más seguro» en etiquetas blancas con sombra
   y la cuota sobre ámbar claro, y línea fina continua entre filas (al final de `tema.CSS_COHER`).
+- Decisiones del 19/12/2026 (tarde):
+  - Ficha de jugador: la nacionalidad (bandera y país) va en la primera línea, junto al club y la liga, y hay un **menú de
+    apartados** fijo bajo la barra, como el de las pestañas.
+  - **«A favor y en contra»** (aprobadas las tres, A, B y C): «Espejo» en Análisis de la ficha del partido, «El cruce» en
+    Mercados y la tabla en la ficha de equipo. Lo que hace y lo que le hacen cada equipo, ordenado por importancia en
+    Ataque (goles y tiros primero), Balón (pases, posesión), Defensa y Disciplina, con la media de la liga escrita, el
+    puesto y «Lo que más destaca» en frases claras (pidió que «se entienda un poco más» y más datos: pases, fueras de juego).
+    `futbol/afavor.py`.
+  - **El porqué de cada apuesta** («Más info»; lo de antes era «muy cutre: ahí es donde aportamos valor»): la idea en una
+    frase, tres razones con cifra, gráfico pequeño y la media de la liga, «Lo que puede torcerla» (lo que va en contra,
+    contado) y «Sale X de cada diez veces» con la cuota justa (`futbol/porque.py`). Si lo que va en contra pesa más que lo
+    que va a favor, la recomendada pasa a otro mercado de su franja de cuota, **si el experimento con el histórico lo
+    sostiene** (skill experimento-motor).

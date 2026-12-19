@@ -318,6 +318,18 @@ def cmd_bajas(args):
             return
         n = bajas.set_hasta(args.equipo, args.jugador, args.pos)
         print(f"Fecha de vuelta {args.pos} apuntada en {n} baja(s)." if n else "No encuentro esa baja (mira `bajas list`).")
+    elif args.accion == "historial":      # bajas historial [<jugador>]: altas, cambios y fines de todas las bajas
+        q = (args.equipo or "").lower()
+        hs = [h for h in bajas.hist_load() if not q or q in h["jugador"].lower()]
+        if not hs:
+            print("Sin historial" + (f" de {args.equipo}." if q else "."))
+        for h in hs:
+            print(f"  {h['t'][:16]}  {h['evento']:6s} {h['equipo']:18s} {h['jugador']:24s} {h.get('pos') or '':3s} desde {h.get('desde')}"
+                  + (f" hasta {h['hasta']}" if h.get("hasta") else "") + (f"  [{h['por']}]" if h.get("por") else "")
+                  + ("  (reconstruida)" if h.get("reconstruida") else "") + f"  {h.get('motivo') or '—'}")
+        print(f"{len(hs)} línea(s).")
+    elif args.accion == "sembrar":      # una vez: reconstruye el pasado desde git y siembra las vigentes (idempotente)
+        print(f"Reconstruidas desde git: {bajas.reconstruir_hist_git()} · sembradas (vigentes): {bajas.sembrar_hist()}.")
     elif args.accion == "clear":
         bajas.clear(args.equipo)
         print("Bajas eliminadas.")
@@ -1248,7 +1260,7 @@ def main(argv=None):
     s.add_argument("--atras", type=float, default=0)
     s.add_argument("--turno", metavar="INICIO"); s.set_defaults(f=cmd_prepartidos)
     s = sub.add_parser("mercados"); s.add_argument("equipo"); s.set_defaults(f=cmd_mercados)
-    s = sub.add_parser("bajas"); s.add_argument("accion", choices=["add", "list", "hasta", "clear"])
+    s = sub.add_parser("bajas"); s.add_argument("accion", choices=["add", "list", "hasta", "historial", "sembrar", "clear"])
     s.add_argument("equipo", nargs="?"); s.add_argument("jugador", nargs="?")
     s.add_argument("pos", nargs="?", default="DEL"); s.add_argument("importancia", nargs="?", default="titular")
     s.add_argument("--fuente", action="append", help="enlace que confirma la baja; se repite por cada fuente. Una oficial (RFEF, LaLiga, el "
