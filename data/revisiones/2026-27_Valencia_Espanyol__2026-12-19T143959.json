@@ -1,0 +1,220 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Valencia ha perdido uno de sus seis partidos de Liga más recientes, el 0-3 contra el Madrid",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/11 G, 07/11 0-3 Real Madrid P, 21/11 G, 29/11 E, 06/12 G, 13/12 E"
+    },
+    {
+      "texto": "El domingo 13 sacó un 2-2 en el Metropolitano",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 13/12 en Atlético de Madrid 2-2 (13/12/2026 fue domingo)"
+    },
+    {
+      "texto": "El miércoles pasó a octavos de Copa en el campo del Sant Andreu (1-2), con dos penaltis en la segunda parte",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia 16/12 Sant Andreu 1-2 (goles 58' y 90+1'); Las Provincias 17/12: «dos goles en sendos penaltis»; Marca: «me dijo que lanzara el segundo penalti»"
+    },
+    {
+      "texto": "En octavos espera el Alavés",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: 06/01 Copa Valencia - Alavés; Las Provincias 18/12 «Valencia-Alavés en la Copa del Rey»"
+    },
+    {
+      "texto": "Aguirre sale con Dimitrievski en la portería, Sadiq arriba y Danjuma, Rioja y Javi Guerra por detrás",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Convocatoria y bajas (lista oficial ESPN): once del Valencia"
+    },
+    {
+      "texto": "Guerra no viajó a la Copa por la muerte de su abuelo y vuelve al once",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Marca 16/12 «Javi Guerra no viaja… por la muerte de su abuelo Antonio»; once oficial"
+    },
+    {
+      "texto": "Pepelu, Diakhaby y Elliott empiezan en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Convocatoria y bajas: banquillo del Valencia"
+    },
+    {
+      "texto": "No están Hugo Duro, sancionado por la roja directa del Metropolitano",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J16: Hugo Duro, 1 partido; BD: roja visitante en Atlético-Valencia 13/12 (J16); no está en la lista"
+    },
+    {
+      "texto": "No está Dieng, lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada (Mundo Deportivo 07/12, lesión confirmada); no está en la lista"
+    },
+    {
+      "texto": "El Espanyol no pierde en Liga desde octubre: dos victorias y cuatro empates en ese tramo",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: última derrota 24/10 en Racing; después 30/10 G, 07/11 E, 20/11 G, 30/11 E, 04/12 E, 14/12 E"
+    },
+    {
+      "texto": "El lunes empató 1-1 con el Celta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 14/12 (lunes) Celta 1-1"
+    },
+    {
+      "texto": "No ha jugado entre semana y llega con cinco días de descanso, por tres del Valencia",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (14/12 y 16/12) y dossier: descanso 4,8 y 2,8 días"
+    },
+    {
+      "texto": "Juega Fortuño y Dmitrovic se queda en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Convocatoria y bajas: once y banquillo del Espanyol"
+    },
+    {
+      "texto": "Roberto Fernández es la referencia arriba, con Zaragoza y Hinojo cerca, y Puado empieza como suplente",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Convocatoria y bajas: once y banquillo del Espanyol"
+    },
+    {
+      "texto": "El Hilali vuelve tras cumplir su sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "bajas_hist: roja directa en Alavés-Espanyol (04/12), fin de la baja tras el Celta; Mundo Deportivo 19/12 «regreso a la lista de Omar El Hilali»; está en el once"
+    },
+    {
+      "texto": "Siguen fuera Cala y Moscardo, con el cruzado roto",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas: Cala, rotura del cruzado de la rodilla izquierda (MD 06/12); Moscardo, rotura del cruzado (Marca 16/12, operado); ninguno en la lista"
+    },
+    {
+      "texto": "Siguen fuera Kike García, lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada (MD 14/12, lesión); no está en la lista oficial"
+    },
+    {
+      "texto": "Los dos tienen el descenso todavía cerca",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Valencia 15.º 17 pts, Espanyol 13.º 18 pts, 18.º Getafe 13 (4 y 5 puntos)"
+    },
+    {
+      "texto": "El Valencia concede 2,4 remates a balón parado por partido, de los más altos de la liga, y 2,5 de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: tiros a balón parado que concede 2,4 (muy alto); remates de cabeza que concede 2,5 (alto)"
+    },
+    {
+      "texto": "El Espanyol saca el 23 % de sus ocasiones de un centro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ocasiones tras centro 23 % (alto)"
+    },
+    {
+      "texto": "Sus jugadas a balón parado valen más que las de casi nadie",
+      "tipo": "estadistica",
+      "estado": "falso",
+      "fuente": "Dossier: xG a balón parado 0,31, nivel «alto» (percentil 70-90 según lectura.NIVEL), no «muy alto»",
+      "correccion": "Rebajarlo: «sus jugadas a balón parado valen más que las de la mayoría» o «están entre las más peligrosas de la liga»"
+    },
+    {
+      "texto": "El Valencia acierta solo el 78 % de sus pases, uno de los porcentajes más bajos de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: estilo precisión 78 %; lectura 79 % (bajo)"
+    },
+    {
+      "texto": "El Valencia remata unas nueve veces y media por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros por partido 9,5 (muy bajo)"
+    },
+    {
+      "texto": "Una de las mejores medias de Primera en calidad de ocasión: 0,14 goles esperados por tiro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG por tiro 0,14 (muy alto)"
+    },
+    {
+      "texto": "Sale muy rápido tras robar y busca el pase al hueco más que casi nadie",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros al contraataque 0,9 (muy alto); ocasiones tras pase filtrado 7 % (muy alto)"
+    },
+    {
+      "texto": "Danjuma y Sadiq son sus dos jugadores con más remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Sadiq 2,2 y Danjuma 2,2 tiros/90, por delante de Guerra 1,4"
+    },
+    {
+      "texto": "Valencia con algo menos de la mitad del balón y unos 14 remates por 11 del Espanyol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada ~47 % (media 49,4); tiros 14,0 / 10,8"
+    },
+    {
+      "texto": "Entre los dos, algo más de dos goles de media",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles_total media 2,3"
+    },
+    {
+      "texto": "Los dos tienden a encerrarse cuando van por delante",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: por delante el Valencia genera un 30 % menos y el Espanyol un 23 % menos"
+    },
+    {
+      "texto": "En tres de cada diez casos el primer gol no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 29 %"
+    },
+    {
+      "texto": "Cuatro de los cinco duelos de Liga más recientes entre los dos acabaron en empate",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "BD matches: 2026-01-24 3-2, 2025-09-23 2-2, 2025-04-22 1-1, 2024-12-18 1-1, 2023-05-28 2-2"
+    },
+    {
+      "texto": "El Espanyol encaja bastantes menos goles de los que darían las ocasiones que concede",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles frente a xG encajados −8,7 en 19 partidos"
+    },
+    {
+      "texto": "Partido abierto, con el Valencia como ligero favorito y mucho sitio para el empate",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Dossier 1X2 40/30/30"
+    },
+    {
+      "texto": "Si el Espanyol le roba cerca de su área, el Valencia pasará mucho rato defendiendo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": ""
+    },
+    {
+      "texto": "En directo, la señal son las pérdidas del Valencia en su propio campo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": ""
+    }
+  ],
+  "resumen": "35 afirmaciones (32 de hecho comprobadas): todas las bajas, sanciones, onces, resultados y calendario cuadran con la lista oficial, los hechos de referencia y la BD; solo hay que rebajar «sus jugadas a balón parado valen más que las de casi nadie» (el xG a balón parado del Espanyol es «alto», no «muy alto»).",
+  "match_id": "2026-27_Valencia_Espanyol",
+  "clase": "previa",
+  "huella": "c88a5066c6581aaed04a76b9459090f05cb78e99f83214a563e5aa77d1e0e7b6",
+  "hecha": "2026-12-19T14:39:59.489513+00:00"
+}
