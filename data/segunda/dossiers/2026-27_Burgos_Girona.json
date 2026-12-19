@@ -7,49 +7,65 @@
   "hora_uk": "17:30",
   "jornada": 19.0,
   "estadio": null,
-  "arbitro": null,
-  "arbitro_tarjetas_partido": null,
-  "arbitro_faltas_partido": null,
-  "arbitro_victorias_local": null,
-  "arbitro_partidos": 0.0,
+  "arbitro": "Saúl Ais Reig",
+  "arbitro_tarjetas_partido": 5.7,
+  "arbitro_faltas_partido": 22.35,
+  "arbitro_victorias_local": 0.375,
+  "arbitro_partidos": 89.0,
   "derbi": false
  },
  "modelo": {
   "1X2": [
-   0.42124677807942196,
-   0.2662548157953083,
-   0.3124984061252698
+   0.34915791405301294,
+   0.27149851317647605,
+   0.37934357277051106
   ],
-  "mas_2_5": 0.476670816638494,
-  "ambos_marcan": 0.542465036364246,
+  "mas_2_5": 0.46319122166700316,
+  "ambos_marcan": 0.5354417343734359,
   "corners_esperados": [
-   5.374191254408293,
-   3.771453204668296
+   5.344552479801864,
+   3.734482713247125
   ],
   "tarjetas_esperadas": [
-   2.9963035843085217,
-   2.963033569010191
+   2.899124361077819,
+   2.880133314981855
   ],
-  "faltas_esperadas_total": 28.24508236623535,
+  "faltas_esperadas_total": 26.806812768172016,
   "tiros_esperados": [
-   15.406152667914137,
-   10.926843515023817
+   15.407036464641603,
+   11.04949342000472
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.40713383247358104,
-   0.2844941852220783,
-   0.30837198230434065
+   0.40515001118593974,
+   0.28886956621828586,
+   0.3059804225957745
   ]
  },
  "mercado": {
   "cuotas_1X2": [
-   null,
-   null,
-   null
+   2.74,
+   3.15,
+   2.43
   ],
-  "cuota_mas_2_5": null,
-  "linea_handicap_asiatico": null,
-  "movimiento": null
+  "cuota_mas_2_5": 2.02,
+  "linea_handicap_asiatico": 0.0,
+  "movimiento": {
+   "desde": "2026-12-18T16:41",
+   "hasta": "2026-12-19T16:51",
+   "cuota_local": [
+    2.74,
+    2.74
+   ],
+   "cuota_empate": [
+    3.15,
+    3.15
+   ],
+   "cuota_visitante": [
+    2.43,
+    2.43
+   ],
+   "cambio_prob_local_pp": 0.0
+  }
  },
  "forma": {
   "Burgos": [
@@ -141,9 +157,9 @@
  },
  "viaje_visitante_km": 539.2933920402269,
  "clima": {
-  "temperatura": 5.3,
-  "lluvia_mm": 0.5999999999999992,
-  "viento_kmh": 18.2
+  "temperatura": 5.7,
+  "lluvia_mm": 0.19999999999999912,
+  "viento_kmh": 26.6
  },
  "estilo": {
   "Burgos": {
@@ -208,18 +224,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.012,
-  "totalPasses": 300.187,
+  "possessionPct": 49.022,
+  "totalPasses": 300.283,
   "pass_acc": 0.801,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.51,
-  "totalClearance": 15.842,
+  "totalTackles": 11.556,
+  "totalClearance": 15.81,
   "interceptions": null,
-  "foulsCommitted": 13.534,
-  "wonCorners": 4.765,
-  "totalShots": 12.435,
-  "offsides": 1.401
+  "foulsCommitted": 13.58,
+  "wonCorners": 4.75,
+  "totalShots": 12.421,
+  "offsides": 1.406
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -253,7 +269,7 @@
     "foulsSuffered": 1.469,
     "yellowCards": 0.197,
     "totalShots": 1.503,
-    "shotsOnTarget": 0.64,
+    "shotsOnTarget": 0.641,
     "totalGoals": 0.24,
     "goalAssists": 0.116
    },
@@ -322,7 +338,7 @@
     "foulsCommitted": 1.811,
     "foulsSuffered": 1.068,
     "yellowCards": 0.395,
-    "totalShots": 1.347,
+    "totalShots": 1.346,
     "shotsOnTarget": 0.294,
     "totalGoals": 0.096,
     "goalAssists": 0.029
@@ -595,7 +611,7 @@
      "goalAssists": 0.086
     }
    ],
-   "intensidad_faltas": 5.023,
+   "intensidad_faltas": 5.024,
    "riesgo_tarjeta": 0.796
   },
   {
@@ -647,7 +663,7 @@
      "goalAssists": 0.007
     }
    ],
-   "intensidad_faltas": 3.144,
+   "intensidad_faltas": 3.145,
    "riesgo_tarjeta": 0.514
   },
   {
@@ -752,7 +768,7 @@
     }
    ],
    "intensidad_faltas": 1.933,
-   "riesgo_tarjeta": 0.45
+   "riesgo_tarjeta": 0.451
   }
  ],
  "jugadores_clave": {
@@ -841,7 +857,7 @@
      "foulsCommitted": 1.811,
      "foulsSuffered": 1.068,
      "yellowCards": 0.395,
-     "totalShots": 1.347,
+     "totalShots": 1.346,
      "shotsOnTarget": 0.294,
      "totalGoals": 0.096,
      "goalAssists": 0.029
@@ -998,24 +1014,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
-  "- goles_visitante: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 46% · ≥4: 25% · ≥5: 11% · ≥6: 4%",
-  "- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_local: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%",
+  "- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 29% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
   "- tiros_local: media 15.4 · ≥11: 86% · ≥13: 72% · ≥15: 55% · ≥17: 38% · ≥19: 24% · ≥21: 14%",
-  "- tiros_visitante: media 10.9 · ≥8: 81% · ≥9: 72% · ≥10: 62% · ≥11: 51% · ≥12: 41% · ≥13: 32%",
-  "- tiros_puerta_local: media 5.5 · ≥3: 91% · ≥4: 80% · ≥5: 64% · ≥6: 47% · ≥7: 31% · ≥8: 19%",
-  "- tiros_puerta_visitante: media 3.4 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 45% · ≥5: 26% · ≥6: 13%",
-  "- corners_local: media 5.4 · ≥3: 88% · ≥4: 76% · ≥5: 60% · ≥6: 44% · ≥7: 30% · ≥8: 19%",
-  "- corners_visitante: media 3.8 · ≥1: 97% · ≥2: 87% · ≥3: 70% · ≥4: 51% · ≥5: 33% · ≥6: 19%",
-  "- corners_total: media 9.1 · ≥7: 78% · ≥8: 67% · ≥9: 55% · ≥10: 43% · ≥11: 32% · ≥12: 23%",
-  "- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 35% · ≥5: 18% · ≥6: 8%",
-  "- tarjetas_visitante: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 57% · ≥4: 34% · ≥5: 18% · ≥6: 8%",
-  "- tarjetas_total: media 6.0 · ≥3: 94% · ≥4: 85% · ≥5: 71% · ≥6: 55% · ≥7: 39% · ≥8: 25%",
-  "- faltas_total: media 28.2 · ≥24: 81% · ≥26: 69% · ≥28: 54% · ≥30: 40% · ≥32: 26% · ≥34: 16%",
-  "- posesion_local: media 48.5 · ≥38: 93% · ≥43: 78% · ≥48: 55% · ≥53: 30% · ≥58: 12% · ≥63: 3%",
+  "- tiros_visitante: media 11.0 · ≥9: 73% · ≥10: 63% · ≥11: 53% · ≥12: 42% · ≥13: 33% · ≥14: 25%",
+  "- tiros_puerta_local: media 5.4 · ≥3: 91% · ≥4: 79% · ≥5: 63% · ≥6: 46% · ≥7: 30% · ≥8: 18%",
+  "- tiros_puerta_visitante: media 3.5 · ≥1: 97% · ≥2: 87% · ≥3: 68% · ≥4: 47% · ≥5: 28% · ≥6: 15%",
+  "- corners_local: media 5.3 · ≥3: 88% · ≥4: 76% · ≥5: 60% · ≥6: 44% · ≥7: 30% · ≥8: 19%",
+  "- corners_visitante: media 3.7 · ≥1: 97% · ≥2: 87% · ≥3: 70% · ≥4: 50% · ≥5: 32% · ≥6: 19%",
+  "- corners_total: media 9.1 · ≥7: 78% · ≥8: 67% · ≥9: 54% · ≥10: 42% · ≥11: 31% · ≥12: 22%",
+  "- tarjetas_local: media 2.9 · ≥1: 94% · ≥2: 79% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%",
+  "- tarjetas_visitante: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%",
+  "- tarjetas_total: media 5.8 · ≥3: 93% · ≥4: 83% · ≥5: 68% · ≥6: 52% · ≥7: 36% · ≥8: 23%",
+  "- faltas_total: media 26.8 · ≥22: 85% · ≥24: 73% · ≥26: 59% · ≥28: 43% · ≥30: 29% · ≥32: 18%",
+  "- posesion_local: media 48.7 · ≥38: 93% · ≥43: 79% · ≥48: 56% · ≥53: 31% · ≥58: 12% · ≥63: 3%",
   "- ambos_marcan: 54%",
-  "- resultado: 1 42% · X 27% · 2 31%"
+  "- resultado: 1 35% · X 27% · 2 38%"
  ],
  "sanciones": {
   "Burgos": {
@@ -1080,14 +1096,19 @@
     "fecha": "2026-12-13",
     "titular": "El RCD Mallorca le pone cabeza y se lleva el partido frente al Burgos",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-11",
-    "titular": "El Burgos, récord de ingresos la pasada temporada, pero pierde cerca de un millón",
-    "señales": []
    }
   ],
   "Girona": [
+   {
+    "fecha": "2026-12-19",
+    "titular": "El Girona busca en Burgos una reacción antes de despedir el año",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-19",
+    "titular": "El Girona quiere derribar el muro de El Plantío",
+    "señales": []
+   },
    {
     "fecha": "2026-12-17",
     "titular": "El Girona, ante el peligro de perder algo más que una eliminatoria",
@@ -1107,23 +1128,13 @@
     "fecha": "2026-12-16",
     "titular": "0-3: El Girona se despide de la Copa frente al Alavés",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-14",
-    "titular": "Aitor Araque, un goleador que llama a la puerta del Girona",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-14",
-    "titular": "El Girona se ahoga en su Liga",
-    "señales": []
    }
   ]
  },
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Burgos\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 78 % (bajo); tiros por partido 13,7 (medio)\n- **Defensa organizada**: tiros que concede 13,4 (medio)\n- **Balón parado**: córners a favor 5,0 (medio)\n### Girona\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 84 % (medio); tiros por partido 13,1 (medio)\n- **Defensa organizada**: tiros que concede 13,7 (alto)\n- **Balón parado**: córners a favor 4,2 (bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Burgos ni de Girona (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Burgos ~49 %; tiros esperados Burgos 15,5 · Girona 11,5.\n- Marca primero el Burgos (54 %): Tendría mucho ganado (el Burgos gana 7 de cada 10 veces), pero el Girona empata o remonta en el 34 % de los casos. Por delante, el Burgos suele echarse atrás y genera un 29 % menos de peligro. El Girona aprieta cuando pierde y genera un 20 % más de peligro.\n- Marca primero el Girona (40 %): Tendría mucho ganado (el Girona gana 6 de cada 10 veces), pero el Burgos empata o remonta en el 45 % de los casos. Por delante, el Girona suele echarse atrás y genera un 23 % menos de peligro.\n- Sin goles (7 %): El primer gol puede tardar. En un 26 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Burgos: corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_local: media 15,5 · ≥13: 68 % · ≥15: 54 % · ≥17: 40 %\n- Girona: corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 69 % | tiros_visitante: media 11,5 · ≥9: 73 % · ≥11: 56 % · ≥13: 38 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Burgos\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 78 % (bajo); tiros por partido 13,7 (medio)\n- **Defensa organizada**: tiros que concede 13,4 (medio)\n- **Balón parado**: córners a favor 5,0 (medio)\n### Girona\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 84 % (medio); tiros por partido 13,1 (medio)\n- **Defensa organizada**: tiros que concede 13,7 (alto)\n- **Balón parado**: córners a favor 4,2 (bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Burgos ni de Girona (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Burgos ~49 %; tiros esperados Burgos 15,5 · Girona 11,7.\n- Marca primero el Burgos (47 %): Tendría mucho ganado (el Burgos gana 6 de cada 10 veces), pero el Girona empata o remonta en el 40 % de los casos. Por delante, el Burgos suele echarse atrás y genera un 29 % menos de peligro. El Girona aprieta cuando pierde y genera un 20 % más de peligro.\n- Marca primero el Girona (46 %): Tendría mucho ganado (el Girona gana 6 de cada 10 veces), pero el Burgos empata o remonta en el 37 % de los casos. Por delante, el Girona suele echarse atrás y genera un 23 % menos de peligro.\n- Sin goles (7 %): El primer gol puede tardar. En un 27 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Burgos: corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_local: media 15,5 · ≥13: 68 % · ≥15: 53 % · ≥17: 39 %\n- Girona: corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 68 % | tiros_visitante: media 11,7 · ≥9: 74 % · ≥11: 57 % · ≥13: 39 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1153,7 +1164,14 @@
   },
   "prensa": {
    "Burgos": [],
-   "Girona": []
+   "Girona": [
+    {
+     "fecha": "2026-12-18T12:21",
+     "medio": "Mundo Deportivo",
+     "titular": "Quique Álvarez: \"Estoy pidiendo un clic, pero veo muy buena energía\"",
+     "enlace": "https://www.mundodeportivo.com/futbol/girona-fc/20261218/1004264598/quique-alvarez-pidiendo-clic-veo-buena-energia.html"
+    }
+   ]
   }
  }
 }

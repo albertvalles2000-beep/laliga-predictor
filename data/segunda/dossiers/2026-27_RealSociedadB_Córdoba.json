@@ -7,49 +7,65 @@
   "hora_uk": "17:30",
   "jornada": 19.0,
   "estadio": null,
-  "arbitro": null,
-  "arbitro_tarjetas_partido": null,
-  "arbitro_faltas_partido": null,
-  "arbitro_victorias_local": null,
-  "arbitro_partidos": 0.0,
+  "arbitro": "Andrés Fuentes Molina",
+  "arbitro_tarjetas_partido": 5.95,
+  "arbitro_faltas_partido": 26.775,
+  "arbitro_victorias_local": 0.55,
+  "arbitro_partidos": 98.0,
   "derbi": false
  },
  "modelo": {
   "1X2": [
-   0.3723251563668093,
-   0.23412389759904365,
-   0.39355094603414714
+   0.3543267273145748,
+   0.22882538597738789,
+   0.4168478867080373
   ],
-  "mas_2_5": 0.6360287072000905,
-  "ambos_marcan": 0.6660488250763309,
+  "mas_2_5": 0.660152557500554,
+  "ambos_marcan": 0.6830642191719368,
   "corners_esperados": [
-   5.396932306357926,
-   5.098707181399848
+   5.361109752700074,
+   5.131598401941111
   ],
   "tarjetas_esperadas": [
-   3.3399057423055707,
-   3.3189333957033056
+   3.3341865768895356,
+   3.3042386406720174
   ],
-  "faltas_esperadas_total": 28.958957416982905,
+  "faltas_esperadas_total": 29.025967419388646,
   "tiros_esperados": [
-   14.763885785425183,
-   13.750834008543961
+   14.684141721086585,
+   13.633360531879545
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.3600148197290338,
-   0.22553131131293258,
-   0.4144538689580336
+   0.36135354316922824,
+   0.22722953179178554,
+   0.4114169250389862
   ]
  },
  "mercado": {
   "cuotas_1X2": [
-   null,
-   null,
-   null
+   2.8,
+   3.68,
+   2.16
   ],
-  "cuota_mas_2_5": null,
-  "linea_handicap_asiatico": null,
-  "movimiento": null
+  "cuota_mas_2_5": 1.46,
+  "linea_handicap_asiatico": 0.25,
+  "movimiento": {
+   "desde": "2026-12-18T16:41",
+   "hasta": "2026-12-19T16:51",
+   "cuota_local": [
+    2.8,
+    2.8
+   ],
+   "cuota_empate": [
+    3.68,
+    3.68
+   ],
+   "cuota_visitante": [
+    2.16,
+    2.16
+   ],
+   "cambio_prob_local_pp": 0.0
+  }
  },
  "forma": {
   "Real Sociedad B": [
@@ -141,9 +157,9 @@
  },
  "viaje_visitante_km": 647.3348487425366,
  "clima": {
-  "temperatura": 12.1,
-  "lluvia_mm": 0.1000000000000009,
-  "viento_kmh": 7.6
+  "temperatura": 11.6,
+  "lluvia_mm": 1.1,
+  "viento_kmh": 11.6
  },
  "estilo": {
   "Real Sociedad B": {
@@ -208,18 +224,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.012,
-  "totalPasses": 300.187,
+  "possessionPct": 49.022,
+  "totalPasses": 300.283,
   "pass_acc": 0.801,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.51,
-  "totalClearance": 15.842,
+  "totalTackles": 11.556,
+  "totalClearance": 15.81,
   "interceptions": null,
-  "foulsCommitted": 13.534,
-  "wonCorners": 4.765,
-  "totalShots": 12.435,
-  "offsides": 1.401
+  "foulsCommitted": 13.58,
+  "wonCorners": 4.75,
+  "totalShots": 12.421,
+  "offsides": 1.406
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -365,7 +381,7 @@
     "foulsSuffered": 0.358,
     "yellowCards": 0.128,
     "totalShots": 0.279,
-    "shotsOnTarget": 0.041,
+    "shotsOnTarget": 0.042,
     "totalGoals": 0.011,
     "goalAssists": 0.014
    },
@@ -461,10 +477,10 @@
     "grupo": "MED",
     "banda": "C",
     "minutos_ponderados": 1028,
-    "foulsCommitted": 2.087,
+    "foulsCommitted": 2.088,
     "foulsSuffered": 0.809,
     "yellowCards": 0.243,
-    "totalShots": 1.992,
+    "totalShots": 1.991,
     "shotsOnTarget": 0.503,
     "totalGoals": 0.206,
     "goalAssists": 0.201
@@ -517,7 +533,7 @@
     "grupo": "DEF",
     "banda": "L",
     "minutos_ponderados": 3327,
-    "foulsCommitted": 1.932,
+    "foulsCommitted": 1.933,
     "foulsSuffered": 0.433,
     "yellowCards": 0.275,
     "totalShots": 0.596,
@@ -609,8 +625,8 @@
      "goalAssists": 0.142
     }
    ],
-   "intensidad_faltas": 9.417,
-   "riesgo_tarjeta": 1.836
+   "intensidad_faltas": 9.418,
+   "riesgo_tarjeta": 1.837
   },
   {
    "atacan": "away",
@@ -675,7 +691,7 @@
      "goalAssists": 0.096
     }
    ],
-   "intensidad_faltas": 5.987,
+   "intensidad_faltas": 5.988,
    "riesgo_tarjeta": 1.316
   },
   {
@@ -727,7 +743,7 @@
      "goalAssists": 0.111
     }
    ],
-   "intensidad_faltas": 3.992,
+   "intensidad_faltas": 3.993,
    "riesgo_tarjeta": 0.863
   },
   {
@@ -770,7 +786,7 @@
      "grupo": "DEF",
      "banda": "L",
      "minutos_ponderados": 3327,
-     "foulsCommitted": 1.932,
+     "foulsCommitted": 1.933,
      "foulsSuffered": 0.433,
      "yellowCards": 0.275,
      "totalShots": 0.596,
@@ -954,10 +970,10 @@
      "grupo": "MED",
      "banda": "C",
      "minutos_ponderados": 1028,
-     "foulsCommitted": 2.087,
+     "foulsCommitted": 2.088,
      "foulsSuffered": 0.809,
      "yellowCards": 0.243,
-     "totalShots": 1.992,
+     "totalShots": 1.991,
      "shotsOnTarget": 0.503,
      "totalGoals": 0.206,
      "goalAssists": 0.201
@@ -1028,7 +1044,7 @@
      "grupo": "DEF",
      "banda": "L",
      "minutos_ponderados": 3327,
-     "foulsCommitted": 1.932,
+     "foulsCommitted": 1.933,
      "foulsSuffered": 0.433,
      "yellowCards": 0.275,
      "totalShots": 0.596,
@@ -1040,24 +1056,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.6 · ≥1: 79% · ≥2: 47% · ≥3: 21% · ≥4: 8% · ≥5: 2% · ≥6: 1%",
-  "- goles_visitante: media 1.6 · ≥1: 80% · ≥2: 48% · ≥3: 22% · ≥4: 8% · ≥5: 3% · ≥6: 1%",
-  "- goles_total: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 62% · ≥4: 40% · ≥5: 22% · ≥6: 11%",
-  "- goles_1a_parte: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 14.8 · ≥10: 89% · ≥12: 76% · ≥14: 59% · ≥16: 41% · ≥18: 26% · ≥20: 15%",
-  "- tiros_visitante: media 13.8 · ≥9: 89% · ≥11: 76% · ≥13: 58% · ≥15: 41% · ≥17: 25% · ≥19: 14%",
-  "- tiros_puerta_local: media 5.2 · ≥3: 89% · ≥4: 77% · ≥5: 60% · ≥6: 43% · ≥7: 27% · ≥8: 16%",
-  "- tiros_puerta_visitante: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 53% · ≥6: 35% · ≥7: 21%",
-  "- corners_local: media 5.4 · ≥3: 88% · ≥4: 76% · ≥5: 61% · ≥6: 45% · ≥7: 31% · ≥8: 19%",
-  "- corners_visitante: media 5.1 · ≥3: 86% · ≥4: 72% · ≥5: 56% · ≥6: 40% · ≥7: 26% · ≥8: 16%",
+  "- goles_local: media 1.6 · ≥1: 80% · ≥2: 47% · ≥3: 21% · ≥4: 8% · ≥5: 2% · ≥6: 1%",
+  "- goles_visitante: media 1.7 · ≥1: 82% · ≥2: 52% · ≥3: 25% · ≥4: 10% · ≥5: 3% · ≥6: 1%",
+  "- goles_total: media 3.3 · ≥1: 96% · ≥2: 84% · ≥3: 64% · ≥4: 42% · ≥5: 24% · ≥6: 12%",
+  "- goles_1a_parte: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 17% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
+  "- tiros_local: media 14.7 · ≥10: 88% · ≥12: 75% · ≥14: 58% · ≥16: 40% · ≥18: 25% · ≥20: 14%",
+  "- tiros_visitante: media 13.6 · ≥9: 88% · ≥11: 75% · ≥13: 57% · ≥15: 40% · ≥17: 25% · ≥19: 14%",
+  "- tiros_puerta_local: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 59% · ≥6: 41% · ≥7: 26% · ≥8: 15%",
+  "- tiros_puerta_visitante: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 53% · ≥6: 36% · ≥7: 22%",
+  "- corners_local: media 5.4 · ≥3: 88% · ≥4: 76% · ≥5: 60% · ≥6: 44% · ≥7: 30% · ≥8: 19%",
+  "- corners_visitante: media 5.1 · ≥3: 86% · ≥4: 72% · ≥5: 56% · ≥6: 40% · ≥7: 27% · ≥8: 17%",
   "- corners_total: media 10.5 · ≥8: 80% · ≥9: 70% · ≥10: 59% · ≥11: 47% · ≥12: 37% · ≥13: 27%",
   "- tarjetas_local: media 3.3 · ≥1: 96% · ≥2: 85% · ≥3: 65% · ≥4: 43% · ≥5: 24% · ≥6: 12%",
   "- tarjetas_visitante: media 3.3 · ≥1: 96% · ≥2: 84% · ≥3: 64% · ≥4: 42% · ≥5: 24% · ≥6: 12%",
-  "- tarjetas_total: media 6.7 · ≥4: 90% · ≥5: 79% · ≥6: 65% · ≥7: 50% · ≥8: 35% · ≥9: 23%",
-  "- faltas_total: media 29.0 · ≥24: 85% · ≥26: 73% · ≥28: 60% · ≥30: 45% · ≥32: 31% · ≥34: 20%",
-  "- posesion_local: media 43.0 · ≥32: 93% · ≥37: 80% · ≥42: 58% · ≥47: 32% · ≥52: 13% · ≥57: 4%",
-  "- ambos_marcan: 67%",
-  "- resultado: 1 37% · X 23% · 2 39%"
+  "- tarjetas_total: media 6.6 · ≥4: 90% · ≥5: 79% · ≥6: 65% · ≥7: 50% · ≥8: 35% · ≥9: 23%",
+  "- faltas_total: media 29.0 · ≥25: 80% · ≥27: 67% · ≥29: 53% · ≥31: 38% · ≥33: 25% · ≥35: 15%",
+  "- posesion_local: media 42.9 · ≥32: 93% · ≥37: 80% · ≥42: 57% · ≥47: 32% · ≥52: 13% · ≥57: 4%",
+  "- ambos_marcan: 68%",
+  "- resultado: 1 35% · X 23% · 2 42%"
  ],
  "sanciones": {
   "Real Sociedad B": {
@@ -1132,18 +1148,13 @@
  "noticias": {
   "Real Sociedad B": [
    {
+    "fecha": "2026-12-18",
+    "titular": "El Sanse necesita reaccionar en Zubieta para no comerse el turrón en descenso",
+    "señales": []
+   },
+   {
     "fecha": "2026-12-12",
     "titular": "2-1: La 'ley del ex' y el talento de Goti castigan en las áreas a un Sanse que murió en la orilla",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-12",
-    "titular": "El Sanse, a pescar en el río revuelto carbayón",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-12",
-    "titular": "Posible once del Real Oviedo ante la Real Sociedad B en la Liga Hypermotion",
     "señales": []
    }
   ],
@@ -1172,18 +1183,13 @@
     "fecha": "2026-12-13",
     "titular": "El Córdoba no puede parar la inercia del Castellón",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-12",
-    "titular": "Pablo Hernández quiere romper el maleficio ante el Córdoba",
-    "señales": []
    }
   ]
  },
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Real Sociedad B\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 79 % (bajo); tiros por partido 13,6 (medio)\n- **Defensa organizada**: tiros que concede 13,7 (alto)\n- **Balón parado**: córners a favor 5,0 (medio)\n### Córdoba\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 82 % (medio); tiros por partido 16,4 (muy alto)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 6,5 (muy alto)\n- _Sin narración jugada a jugada en los últimos partidos de Real Sociedad B ni de Córdoba (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Real Sociedad B ~43 %; tiros esperados Real Sociedad B 14,9 · Córdoba 14,0.\n- Marca primero el Sanse (45 %): Tendría mucho ganado (el Sanse gana 6 de cada 10 veces), pero el Córdoba empata o remonta en el 44 % de los casos. El Córdoba aprieta cuando pierde y genera un 18 % más de peligro.\n- Marca primero el Córdoba (51 %): Tendría mucho ganado (el Córdoba gana 6 de cada 10 veces), pero el Sanse empata o remonta en el 43 % de los casos. Por delante, el Córdoba suele echarse atrás y genera un 29 % menos de peligro. El Sanse aprieta cuando pierde y genera un 28 % más de peligro.\n- Sin goles (4 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 59 % de los casos.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Real Sociedad B: corners_local: media 5,2 · ≥3: 84 % · ≥5: 55 % · ≥7: 29 % | tiros_local: media 14,9 · ≥12: 71 % · ≥14: 57 % · ≥16: 42 %\n- Córdoba: corners_visitante: media 5,1 · ≥3: 82 % · ≥5: 53 % · ≥7: 27 % | tiros_visitante: media 14,0 · ≥11: 73 % · ≥13: 58 % · ≥15: 42 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Real Sociedad B\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 79 % (bajo); tiros por partido 13,6 (medio)\n- **Defensa organizada**: tiros que concede 13,7 (alto)\n- **Balón parado**: córners a favor 5,0 (medio)\n### Córdoba\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 82 % (medio); tiros por partido 16,4 (muy alto)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 6,5 (muy alto)\n- _Sin narración jugada a jugada en los últimos partidos de Real Sociedad B ni de Córdoba (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Real Sociedad B ~43 %; tiros esperados Real Sociedad B 14,7 · Córdoba 14,1.\n- Marca primero el Sanse (44 %): Ni así está hecho: el Córdoba empata o remonta casi la mitad de las veces (47 %). El Córdoba aprieta cuando pierde y genera un 18 % más de peligro.\n- Marca primero el Córdoba (53 %): Tendría mucho ganado (el Córdoba gana 6 de cada 10 veces), pero el Sanse empata o remonta en el 41 % de los casos. Por delante, el Córdoba suele echarse atrás y genera un 29 % menos de peligro. El Sanse aprieta cuando pierde y genera un 28 % más de peligro.\n- Sin goles (3 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 60 % de los casos.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Real Sociedad B: corners_local: media 5,2 · ≥3: 83 % · ≥5: 55 % · ≥7: 29 % | tiros_local: media 14,7 · ≥12: 70 % · ≥14: 55 % · ≥16: 41 %\n- Córdoba: corners_visitante: media 5,1 · ≥3: 83 % · ≥5: 54 % · ≥7: 27 % | tiros_visitante: media 14,1 · ≥12: 66 % · ≥14: 51 % · ≥16: 36 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1222,8 +1228,21 @@
    ]
   },
   "prensa": {
-   "Real Sociedad B": [],
+   "Real Sociedad B": [
+    {
+     "fecha": "2026-12-19T08:53",
+     "medio": "AS",
+     "titular": "Eder García vuelve a Zubieta sin camiseta ‘txuri-urdin’ ni rojiblanca",
+     "enlace": "https://as.com/futbol/segunda/eder-garcia-vuelve-a-zubieta-sin-camiseta-txuri-urdin-ni-rojiblanca-f202612-n/"
+    }
+   ],
    "Córdoba": [
+    {
+     "fecha": "2026-12-19T08:53",
+     "medio": "AS",
+     "titular": "Eder García vuelve a Zubieta sin camiseta ‘txuri-urdin’ ni rojiblanca",
+     "enlace": "https://as.com/futbol/segunda/eder-garcia-vuelve-a-zubieta-sin-camiseta-txuri-urdin-ni-rojiblanca-f202612-n/"
+    },
     {
      "fecha": "2026-12-17T18:23",
      "medio": "AS",
