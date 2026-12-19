@@ -70,5 +70,32 @@
   "hora": "20:00",
   "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_8_aplazado.pdf?cb=5f3453ed",
   "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-aplazado-del-miercoles-9-de-diciembre"
+ },
+ "2026-27_Sevilla_Racing": {
+  "arbitro": "Soto Grado",
+  "rfef": "César Soto",
+  "var": "Carlos Del Cerro",
+  "fecha": "2026-12-19",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_17_sabado.pdf?cb=0fd46cad",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-19-de-diciembre-en"
+ },
+ "2026-27_Valencia_Espanyol": {
+  "arbitro": "De Burgos Bengoetxea",
+  "rfef": "Ricardo De Burgos",
+  "var": "Jorge Figueroa",
+  "fecha": "2026-12-19",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_17_sabado.pdf?cb=0fd46cad",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-19-de-diciembre-en"
+ },
+ "2026-27_Osasuna_Villarreal": {
+  "arbitro": "Orellana Cid",
+  "rfef": "Manuel Jesús Orellana",
+  "var": "Javier Iglesias",
+  "fecha": "2026-12-19",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_17_sabado.pdf?cb=0fd46cad",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-19-de-diciembre-en"
  }
 }

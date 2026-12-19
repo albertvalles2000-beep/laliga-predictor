@@ -1498,17 +1498,24 @@ a.tx-rr:hover .tx-rb { box-shadow: 0 8px 18px -10px rgba(18,38,58,.8); }
 .tx-muro .cf { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-top: 10px; }
 .tx-muro .cf div { background: rgba(255,255,255,.08); padding: 8px; } .tx-muro .cf b { display: block; font: 400 24px/1.1 var(--titular); color: #fff; }
 .tx-muro .cf small { color: #d6dee6; letter-spacing: .04em; }
-.tx-muro-list { display: grid; gap: 3px; }
-.tx-muro-list > div { display: grid; grid-template-columns: 24px 22px minmax(0,1fr) minmax(60px,150px) 58px 50px 50px 36px; gap: 8px; align-items: center;
-  padding: 6px 10px; background: #f1f4f7; font: 500 13px var(--display); }
-.tx-muro-list > div.h { background: none; padding: 2px 10px 4px; font: 700 10.5px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #5b6b7a); }
-.tx-muro-list > div.h em { font-weight: 700; color: inherit; font-size: 10.5px; }
-.tx-muro-list .n { font: 400 16px var(--titular); color: #12263a; text-align: center; }
-.tx-muro-list .nm { min-width: 0; text-align: left; justify-self: stretch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tx-muro-list .nm small { margin-left: 7px; font-size: 11.5px; color: var(--muted, #5b6b7a); }
-.tx-muro-list .pb { height: 6px; background: #dfe5eb; } .tx-muro-list > div.h .pb { background: none; } .tx-muro-list .pb i { display: block; height: 100%; background: #12263a; }
-.tx-muro-list em { font-style: normal; font-weight: 700; text-align: right; color: #12263a; font-variant-numeric: tabular-nums; }
-.tx-muro-list .c { text-align: center; font-variant-numeric: tabular-nums; }
+.tx-muro-list { display: grid; gap: 0; background: #fff; box-shadow: 0 1px 3px rgba(18,38,58,.14), 0 1px 1px rgba(18,38,58,.06); }
+.tx-muro-list > div { display: grid; grid-template-columns: 34px 22px minmax(0,1fr) minmax(60px,150px) 84px 54px 54px 36px; gap: 8px; align-items: center;
+  padding: 0 10px; min-height: 50px; background: #fff; border-bottom: 1px solid #e3e9f0; font: 500 13px var(--display); }
+.tx-muro-list > div.h { background: #12263a; color: #fff; min-height: 38px; border: 0; font: 700 11px var(--display); letter-spacing: .08em; text-transform: uppercase; }
+.tx-muro-list > div.h span, .tx-muro-list > div.h em { color: #fff; }
+.tx-muro-list > div.h em { background: #0b1a2a; box-shadow: inset 0 -3px 0 #f0b23e; font: 700 11px var(--display); letter-spacing: .08em; }
+.tx-muro-list > div.h .c { font: inherit; letter-spacing: inherit; }
+.tx-muro-list > div.h .nm { text-align: left; justify-items: start; justify-content: start; }
+.tx-muro-list .n { font: 400 15px var(--titular); color: #12263a; text-align: center; }
+.tx-muro > .tx-muro-list > div.r:nth-child(2) .n, .tx-muro > .tx-muro-list > div.r:nth-child(3) .n {
+  background: linear-gradient(105deg, transparent 0 calc(50% - 15px), #f0b23e calc(50% - 12px) calc(50% + 12px), transparent calc(50% + 15px)) center / 100% 26px no-repeat; line-height: 26px; }
+.tx-muro-list .nm { min-width: 0; text-align: left; justify-self: stretch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: grid; line-height: 1.2; }
+.tx-muro-list .nm a.pl { font: 600 14.5px var(--body); color: var(--fg, #12263a); justify-self: start; }
+.tx-muro-list .nm small { margin: 0; font: 400 12px var(--body); color: var(--muted, #5b6b7a); }
+.tx-muro-list .pb { height: 4px; background: #e3e9f0; } .tx-muro-list > div.h .pb { background: none; visibility: hidden; } .tx-muro-list .pb i { display: block; height: 100%; background: #2b4a6f; }
+.tx-muro-list em { align-self: stretch; display: flex; align-items: center; justify-content: center; background: #f3f6fa; font: 400 18px var(--titular);
+  font-style: normal; color: #12263a; font-variant-numeric: tabular-nums; }
+.tx-muro-list .c { text-align: center; font: 400 14px var(--display); font-variant-numeric: tabular-nums; }
 .tx-muro-mas > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 8px 14px; background: #fff;
   box-shadow: 0 0 0 1px #d5dde5; font: 700 12px var(--display); letter-spacing: .06em; text-transform: uppercase; color: #12263a; }
 .tx-muro-mas > summary::-webkit-details-marker { display: none; }
@@ -1516,7 +1523,7 @@ a.tx-rr:hover .tx-rb { box-shadow: 0 8px 18px -10px rgba(18,38,58,.8); }
 .tx-muro-mas[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
 .tx-muro-mas > summary:hover { background: #f1f4f7; }
 .tx-muro-mas[open] > summary .tx-ver, .tx-muro-mas:not([open]) > summary .tx-ocu { display: none; }
-.tx-muro-mas > .tx-muro-list { margin-top: 6px; }
+.tx-muro-mas > .tx-muro-list { margin-top: 0; box-shadow: none; }
 
 /* 49 · los rematadores */
 .tx-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
@@ -1566,8 +1573,12 @@ a.tx-rr:hover .tx-rb { box-shadow: 0 8px 18px -10px rgba(18,38,58,.8); }
   .tx-cp-r { grid-template-columns: 40px minmax(0,1fr) 74px minmax(0,1fr) 40px; gap: 5px; } .tx-cp-r small { font-size: 10px; letter-spacing: .03em; }
   .tx-cp-h .tx-a { font-size: 15px; } .tx-cp-h .cr { --s: 34px !important; }
   .tx-muro .top > div > b { font-size: 24px; } .tx-muro .cf b { font-size: 20px; }
-  .tx-muro-list > div { grid-template-columns: 20px 20px minmax(0,1fr) 50px 40px 40px; gap: 6px; padding: 6px 8px; }
+  .tx-muro-list > div { grid-template-columns: 26px 20px minmax(0,1fr) 58px 38px 38px; gap: 6px; padding: 0 6px; min-height: 46px; }
   .tx-muro-list .pb, .tx-muro-list .x { display: none; } .tx-muro-list .nm small { display: none; }
+  .tx-muro-list > div.h, .tx-muro-list > div.h em { font-size: 9.5px; letter-spacing: .03em; }
+  .tx-muro-list .nm { white-space: normal; } .tx-muro-list .nm a.pl { font-size: 13.5px; } .tx-muro-list em { font-size: 15px; }
+  .tx-muro > .tx-muro-list > div.r:nth-child(2) .n, .tx-muro > .tx-muro-list > div.r:nth-child(3) .n {
+    background: linear-gradient(105deg, transparent 0 calc(50% - 12px), #f0b23e calc(50% - 9px) calc(50% + 9px), transparent calc(50% + 12px)) center / 100% 24px no-repeat; line-height: 24px; }
   .tx-pin .cr { --s: 17px !important; }
   .tx-mapinfo b { font-size: 24px; }
 }

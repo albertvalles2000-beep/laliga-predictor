@@ -16,40 +16,56 @@
  },
  "modelo": {
   "1X2": [
-   0.5661603429507067,
-   0.2551250316925766,
-   0.17871462535671678
+   0.6182703488303712,
+   0.20635843911909277,
+   0.1753712120505359
   ],
-  "mas_2_5": 0.6483549510530742,
-  "ambos_marcan": 0.6595785580393552,
+  "mas_2_5": 0.6558333932803642,
+  "ambos_marcan": 0.6303623978787927,
   "corners_esperados": [
-   6.751394564807658,
-   3.805981912987971
+   6.338749799969251,
+   3.7858397351869044
   ],
   "tarjetas_esperadas": [
-   1.9625590861225402,
-   2.5079420454752275
+   2.1188706368076335,
+   2.5477689722396732
   ],
-  "faltas_esperadas_total": 24.97548167229764,
+  "faltas_esperadas_total": 24.440627927471976,
   "tiros_esperados": [
-   18.70415041260152,
-   10.761693130636882
+   18.195396038811026,
+   10.96600177532598
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.5610438565914685,
-   0.25586674880681576,
-   0.18308939460171583
+   0.5611349256042378,
+   0.25460755570320787,
+   0.18425751869255438
   ]
  },
  "mercado": {
   "cuotas_1X2": [
-   null,
-   null,
-   null
+   1.53,
+   4.53,
+   5.22
   ],
-  "cuota_mas_2_5": null,
-  "linea_handicap_asiatico": null,
-  "movimiento": null
+  "cuota_mas_2_5": 1.43,
+  "linea_handicap_asiatico": -1.0,
+  "movimiento": {
+   "desde": "2026-12-18T16:40",
+   "hasta": "2026-12-19T12:14",
+   "cuota_local": [
+    1.53,
+    1.53
+   ],
+   "cuota_empate": [
+    4.53,
+    4.53
+   ],
+   "cuota_visitante": [
+    5.22,
+    5.22
+   ],
+   "cambio_prob_local_pp": 0.0
+  }
  },
  "forma": {
   "Sevilla": [
@@ -142,8 +158,8 @@
  "viaje_visitante_km": 700.7912185112685,
  "clima": {
   "temperatura": 18.8,
-  "lluvia_mm": 0.4999999999999991,
-  "viento_kmh": 20.1
+  "lluvia_mm": 0.09999999999999912,
+  "viento_kmh": 18.3
  },
  "estilo": {
   "Sevilla": {
@@ -223,7 +239,7 @@
  },
  "estilo_sin_dato": [],
  "once": {
-  "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
+  "fuente": "once confirmado (ESPN)",
   "Sevilla": [
    {
     "jugador": "Odisseas Vlachodimos",
@@ -240,20 +256,6 @@
     "goalAssists": 0.0
    },
    {
-    "jugador": "Lucien Agoumé",
-    "pos": "LM",
-    "grupo": "MED",
-    "banda": "L",
-    "minutos_ponderados": 3913,
-    "foulsCommitted": 1.899,
-    "foulsSuffered": 0.58,
-    "yellowCards": 0.305,
-    "totalShots": 0.548,
-    "shotsOnTarget": 0.109,
-    "totalGoals": 0.029,
-    "goalAssists": 0.097
-   },
-   {
     "jugador": "Gabriel Suazo",
     "pos": "LB",
     "grupo": "DEF",
@@ -266,20 +268,6 @@
     "shotsOnTarget": 0.168,
     "totalGoals": 0.034,
     "goalAssists": 0.024
-   },
-   {
-    "jugador": "Enrique Salas",
-    "pos": "CD-L",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 4206,
-    "foulsCommitted": 1.198,
-    "foulsSuffered": 0.809,
-    "yellowCards": 0.201,
-    "totalShots": 0.878,
-    "shotsOnTarget": 0.307,
-    "totalGoals": 0.117,
-    "goalAssists": 0.044
    },
    {
     "jugador": "Juan Iglesias",
@@ -296,6 +284,34 @@
     "goalAssists": 0.073
    },
    {
+    "jugador": "Andrés Castrín",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 1987,
+    "foulsCommitted": 0.813,
+    "foulsSuffered": 0.573,
+    "yellowCards": 0.282,
+    "totalShots": 0.591,
+    "shotsOnTarget": 0.172,
+    "totalGoals": 0.035,
+    "goalAssists": 0.009
+   },
+   {
+    "jugador": "Enrique Salas",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 4206,
+    "foulsCommitted": 1.198,
+    "foulsSuffered": 0.809,
+    "yellowCards": 0.201,
+    "totalShots": 0.878,
+    "shotsOnTarget": 0.307,
+    "totalGoals": 0.117,
+    "goalAssists": 0.044
+   },
+   {
     "jugador": "Youssouf Fofana",
     "pos": "AM",
     "grupo": "MED",
@@ -308,6 +324,20 @@
     "shotsOnTarget": 0.573,
     "totalGoals": 0.211,
     "goalAssists": 0.204
+   },
+   {
+    "jugador": "Jon Guridi",
+    "pos": "AM",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 3141,
+    "foulsCommitted": 1.232,
+    "foulsSuffered": 0.818,
+    "yellowCards": 0.201,
+    "totalShots": 1.086,
+    "shotsOnTarget": 0.437,
+    "totalGoals": 0.096,
+    "goalAssists": 0.052
    },
    {
     "jugador": "Felix Correia",
@@ -324,34 +354,6 @@
     "goalAssists": 0.245
    },
    {
-    "jugador": "Andrés Castrín",
-    "pos": "CD-R",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 1987,
-    "foulsCommitted": 0.813,
-    "foulsSuffered": 0.573,
-    "yellowCards": 0.282,
-    "totalShots": 0.591,
-    "shotsOnTarget": 0.172,
-    "totalGoals": 0.035,
-    "goalAssists": 0.009
-   },
-   {
-    "jugador": "Lucas Stassin",
-    "pos": "F",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 677,
-    "foulsCommitted": 1.366,
-    "foulsSuffered": 1.559,
-    "yellowCards": 0.074,
-    "totalShots": 2.412,
-    "shotsOnTarget": 0.797,
-    "totalGoals": 0.195,
-    "goalAssists": 0.205
-   },
-   {
     "jugador": "Rubén Vargas",
     "pos": "AM-R",
     "grupo": "DEL",
@@ -366,18 +368,32 @@
     "goalAssists": 0.198
    },
    {
-    "jugador": "Giorgi Kochorashvili",
-    "pos": "RM",
+    "jugador": "Lucien Agoumé",
+    "pos": "LM",
     "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 486,
-    "foulsCommitted": 1.335,
-    "foulsSuffered": 1.853,
-    "yellowCards": 0.301,
-    "totalShots": 1.275,
-    "shotsOnTarget": 0.275,
-    "totalGoals": 0.051,
-    "goalAssists": 0.136
+    "banda": "L",
+    "minutos_ponderados": 3913,
+    "foulsCommitted": 1.899,
+    "foulsSuffered": 0.58,
+    "yellowCards": 0.305,
+    "totalShots": 0.548,
+    "shotsOnTarget": 0.109,
+    "totalGoals": 0.029,
+    "goalAssists": 0.097
+   },
+   {
+    "jugador": "Robbie Ure",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 549,
+    "foulsCommitted": 2.011,
+    "foulsSuffered": 2.17,
+    "yellowCards": 0.25,
+    "totalShots": 2.184,
+    "shotsOnTarget": 0.656,
+    "totalGoals": 0.225,
+    "goalAssists": 0.221
    }
   ],
   "Racing": [
@@ -394,6 +410,76 @@
     "shotsOnTarget": 0.0,
     "totalGoals": 0.0,
     "goalAssists": 0.0
+   },
+   {
+    "jugador": "Facundo González",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 322,
+    "foulsCommitted": 1.53,
+    "foulsSuffered": 0.797,
+    "yellowCards": 0.364,
+    "totalShots": 0.291,
+    "shotsOnTarget": 0.077,
+    "totalGoals": 0.021,
+    "goalAssists": 0.028
+   },
+   {
+    "jugador": "Jorge Salinas",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 1136,
+    "foulsCommitted": 1.087,
+    "foulsSuffered": 1.354,
+    "yellowCards": 0.318,
+    "totalShots": 0.605,
+    "shotsOnTarget": 0.188,
+    "totalGoals": 0.01,
+    "goalAssists": 0.069
+   },
+   {
+    "jugador": "Pedro Felipe ",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 540,
+    "foulsCommitted": 1.011,
+    "foulsSuffered": 0.364,
+    "yellowCards": 0.278,
+    "totalShots": 0.394,
+    "shotsOnTarget": 0.06,
+    "totalGoals": 0.016,
+    "goalAssists": 0.022
+   },
+   {
+    "jugador": "Jeanuël Belocian",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 853,
+    "foulsCommitted": 1.195,
+    "foulsSuffered": 0.718,
+    "yellowCards": 0.206,
+    "totalShots": 0.679,
+    "shotsOnTarget": 0.233,
+    "totalGoals": 0.076,
+    "goalAssists": 0.017
+   },
+   {
+    "jugador": "André Almeida",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 2893,
+    "foulsCommitted": 1.222,
+    "foulsSuffered": 1.743,
+    "yellowCards": 0.079,
+    "totalShots": 0.907,
+    "shotsOnTarget": 0.314,
+    "totalGoals": 0.041,
+    "goalAssists": 0.168
    },
    {
     "jugador": "Iñigo Vicente",
@@ -424,48 +510,6 @@
     "goalAssists": 0.144
    },
    {
-    "jugador": "Yassir Zabiri",
-    "pos": "F",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 1058,
-    "foulsCommitted": 1.222,
-    "foulsSuffered": 1.038,
-    "yellowCards": 0.259,
-    "totalShots": 3.388,
-    "shotsOnTarget": 1.695,
-    "totalGoals": 0.789,
-    "goalAssists": 0.041
-   },
-   {
-    "jugador": "Matteo Prati",
-    "pos": "RM",
-    "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 903,
-    "foulsCommitted": 1.115,
-    "foulsSuffered": 0.967,
-    "yellowCards": 0.085,
-    "totalShots": 0.701,
-    "shotsOnTarget": 0.124,
-    "totalGoals": 0.035,
-    "goalAssists": 0.035
-   },
-   {
-    "jugador": "Jorge Salinas",
-    "pos": "RB",
-    "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 1136,
-    "foulsCommitted": 1.087,
-    "foulsSuffered": 1.354,
-    "yellowCards": 0.318,
-    "totalShots": 0.605,
-    "shotsOnTarget": 0.188,
-    "totalGoals": 0.01,
-    "goalAssists": 0.069
-   },
-   {
     "jugador": "Iker Luque",
     "pos": "AM-R",
     "grupo": "DEL",
@@ -478,20 +522,6 @@
     "shotsOnTarget": 0.984,
     "totalGoals": 0.279,
     "goalAssists": 0.217
-   },
-   {
-    "jugador": "Pedro Felipe ",
-    "pos": "CD-R",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 540,
-    "foulsCommitted": 1.011,
-    "foulsSuffered": 0.364,
-    "yellowCards": 0.278,
-    "totalShots": 0.394,
-    "shotsOnTarget": 0.06,
-    "totalGoals": 0.016,
-    "goalAssists": 0.022
    },
    {
     "jugador": "Iván Martín",
@@ -508,32 +538,18 @@
     "goalAssists": 0.056
    },
    {
-    "jugador": "Jeanuël Belocian",
-    "pos": "CD-L",
-    "grupo": "DEF",
+    "jugador": "Yassir Zabiri",
+    "pos": "F",
+    "grupo": "DEL",
     "banda": "C",
-    "minutos_ponderados": 853,
-    "foulsCommitted": 1.195,
-    "foulsSuffered": 0.718,
-    "yellowCards": 0.206,
-    "totalShots": 0.679,
-    "shotsOnTarget": 0.233,
-    "totalGoals": 0.076,
-    "goalAssists": 0.017
-   },
-   {
-    "jugador": "Aarón Martín",
-    "pos": "LB",
-    "grupo": "DEF",
-    "banda": "L",
-    "minutos_ponderados": 3815,
-    "foulsCommitted": 1.259,
-    "foulsSuffered": 0.751,
-    "yellowCards": 0.135,
-    "totalShots": 0.23,
-    "shotsOnTarget": 0.058,
-    "totalGoals": 0.004,
-    "goalAssists": 0.058
+    "minutos_ponderados": 1058,
+    "foulsCommitted": 1.222,
+    "foulsSuffered": 1.038,
+    "yellowCards": 0.259,
+    "totalShots": 3.388,
+    "shotsOnTarget": 1.695,
+    "totalGoals": 0.789,
+    "goalAssists": 0.041
    }
   ],
   "formacion_habitual": {
@@ -546,6 +562,20 @@
    "atacan": "away",
    "banda_ataque": "L",
    "atacantes": [
+    {
+     "jugador": "André Almeida",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 2893,
+     "foulsCommitted": 1.222,
+     "foulsSuffered": 1.743,
+     "yellowCards": 0.079,
+     "totalShots": 0.907,
+     "shotsOnTarget": 0.314,
+     "totalGoals": 0.041,
+     "goalAssists": 0.168
+    },
     {
      "jugador": "Iñigo Vicente",
      "pos": "AM-L",
@@ -589,43 +619,15 @@
      "shotsOnTarget": 0.203,
      "totalGoals": 0.027,
      "goalAssists": 0.073
-    },
-    {
-     "jugador": "Giorgi Kochorashvili",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 486,
-     "foulsCommitted": 1.335,
-     "foulsSuffered": 1.853,
-     "yellowCards": 0.301,
-     "totalShots": 1.275,
-     "shotsOnTarget": 0.275,
-     "totalGoals": 0.051,
-     "goalAssists": 0.136
     }
    ],
-   "intensidad_faltas": 8.322,
-   "riesgo_tarjeta": 1.392
+   "intensidad_faltas": 7.134,
+   "riesgo_tarjeta": 0.833
   },
   {
    "atacan": "away",
    "banda_ataque": "R",
    "atacantes": [
-    {
-     "jugador": "Matteo Prati",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 903,
-     "foulsCommitted": 1.115,
-     "foulsSuffered": 0.967,
-     "yellowCards": 0.085,
-     "totalShots": 0.701,
-     "shotsOnTarget": 0.124,
-     "totalGoals": 0.035,
-     "goalAssists": 0.035
-    },
     {
      "jugador": "Iker Luque",
      "pos": "AM-R",
@@ -643,20 +645,6 @@
    ],
    "defensores": [
     {
-     "jugador": "Lucien Agoumé",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 3913,
-     "foulsCommitted": 1.899,
-     "foulsSuffered": 0.58,
-     "yellowCards": 0.305,
-     "totalShots": 0.548,
-     "shotsOnTarget": 0.109,
-     "totalGoals": 0.029,
-     "goalAssists": 0.097
-    },
-    {
      "jugador": "Gabriel Suazo",
      "pos": "LB",
      "grupo": "DEF",
@@ -669,15 +657,7 @@
      "shotsOnTarget": 0.168,
      "totalGoals": 0.034,
      "goalAssists": 0.024
-    }
-   ],
-   "intensidad_faltas": 7.313,
-   "riesgo_tarjeta": 1.246
-  },
-  {
-   "atacan": "home",
-   "banda_ataque": "L",
-   "atacantes": [
+    },
     {
      "jugador": "Lucien Agoumé",
      "pos": "LM",
@@ -691,7 +671,15 @@
      "shotsOnTarget": 0.109,
      "totalGoals": 0.029,
      "goalAssists": 0.097
-    },
+    }
+   ],
+   "intensidad_faltas": 4.058,
+   "riesgo_tarjeta": 0.691
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "L",
+   "atacantes": [
     {
      "jugador": "Felix Correia",
      "pos": "AM-L",
@@ -705,23 +693,23 @@
      "shotsOnTarget": 0.78,
      "totalGoals": 0.307,
      "goalAssists": 0.245
+    },
+    {
+     "jugador": "Lucien Agoumé",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 3913,
+     "foulsCommitted": 1.899,
+     "foulsSuffered": 0.58,
+     "yellowCards": 0.305,
+     "totalShots": 0.548,
+     "shotsOnTarget": 0.109,
+     "totalGoals": 0.029,
+     "goalAssists": 0.097
     }
    ],
    "defensores": [
-    {
-     "jugador": "Matteo Prati",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 903,
-     "foulsCommitted": 1.115,
-     "foulsSuffered": 0.967,
-     "yellowCards": 0.085,
-     "totalShots": 0.701,
-     "shotsOnTarget": 0.124,
-     "totalGoals": 0.035,
-     "goalAssists": 0.035
-    },
     {
      "jugador": "Jorge Salinas",
      "pos": "RB",
@@ -737,8 +725,8 @@
      "goalAssists": 0.069
     }
    ],
-   "intensidad_faltas": 4.422,
-   "riesgo_tarjeta": 0.809
+   "intensidad_faltas": 2.183,
+   "riesgo_tarjeta": 0.639
   },
   {
    "atacan": "home",
@@ -757,23 +745,23 @@
      "shotsOnTarget": 0.689,
      "totalGoals": 0.281,
      "goalAssists": 0.198
-    },
-    {
-     "jugador": "Giorgi Kochorashvili",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 486,
-     "foulsCommitted": 1.335,
-     "foulsSuffered": 1.853,
-     "yellowCards": 0.301,
-     "totalShots": 1.275,
-     "shotsOnTarget": 0.275,
-     "totalGoals": 0.051,
-     "goalAssists": 0.136
     }
    ],
    "defensores": [
+    {
+     "jugador": "André Almeida",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 2893,
+     "foulsCommitted": 1.222,
+     "foulsSuffered": 1.743,
+     "yellowCards": 0.079,
+     "totalShots": 0.907,
+     "shotsOnTarget": 0.314,
+     "totalGoals": 0.041,
+     "goalAssists": 0.168
+    },
     {
      "jugador": "Iván Martín",
      "pos": "LM",
@@ -787,24 +775,10 @@
      "shotsOnTarget": 0.227,
      "totalGoals": 0.062,
      "goalAssists": 0.056
-    },
-    {
-     "jugador": "Aarón Martín",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 3815,
-     "foulsCommitted": 1.259,
-     "foulsSuffered": 0.751,
-     "yellowCards": 0.135,
-     "totalShots": 0.23,
-     "shotsOnTarget": 0.058,
-     "totalGoals": 0.004,
-     "goalAssists": 0.058
     }
    ],
-   "intensidad_faltas": 6.804,
-   "riesgo_tarjeta": 0.786
+   "intensidad_faltas": 2.555,
+   "riesgo_tarjeta": 0.235
   }
  ],
  "jugadores_clave": {
@@ -825,20 +799,6 @@
      "goalAssists": 0.198
     },
     {
-     "jugador": "Lucas Stassin",
-     "pos": "F",
-     "grupo": "DEL",
-     "banda": "C",
-     "minutos_ponderados": 677,
-     "foulsCommitted": 1.366,
-     "foulsSuffered": 1.559,
-     "yellowCards": 0.074,
-     "totalShots": 2.412,
-     "shotsOnTarget": 0.797,
-     "totalGoals": 0.195,
-     "goalAssists": 0.205
-    },
-    {
      "jugador": "Felix Correia",
      "pos": "AM-L",
      "grupo": "DEL",
@@ -851,36 +811,50 @@
      "shotsOnTarget": 0.78,
      "totalGoals": 0.307,
      "goalAssists": 0.245
+    },
+    {
+     "jugador": "Robbie Ure",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 549,
+     "foulsCommitted": 2.011,
+     "foulsSuffered": 2.17,
+     "yellowCards": 0.25,
+     "totalShots": 2.184,
+     "shotsOnTarget": 0.656,
+     "totalGoals": 0.225,
+     "goalAssists": 0.221
     }
    ],
    "provocan_faltas": [
     {
-     "jugador": "Giorgi Kochorashvili",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 486,
-     "foulsCommitted": 1.335,
-     "foulsSuffered": 1.853,
-     "yellowCards": 0.301,
-     "totalShots": 1.275,
-     "shotsOnTarget": 0.275,
-     "totalGoals": 0.051,
-     "goalAssists": 0.136
-    },
-    {
-     "jugador": "Lucas Stassin",
+     "jugador": "Robbie Ure",
      "pos": "F",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 677,
-     "foulsCommitted": 1.366,
-     "foulsSuffered": 1.559,
-     "yellowCards": 0.074,
-     "totalShots": 2.412,
-     "shotsOnTarget": 0.797,
-     "totalGoals": 0.195,
-     "goalAssists": 0.205
+     "minutos_ponderados": 549,
+     "foulsCommitted": 2.011,
+     "foulsSuffered": 2.17,
+     "yellowCards": 0.25,
+     "totalShots": 2.184,
+     "shotsOnTarget": 0.656,
+     "totalGoals": 0.225,
+     "goalAssists": 0.221
+    },
+    {
+     "jugador": "Juan Iglesias",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 4948,
+     "foulsCommitted": 1.537,
+     "foulsSuffered": 1.494,
+     "yellowCards": 0.18,
+     "totalShots": 0.736,
+     "shotsOnTarget": 0.203,
+     "totalGoals": 0.027,
+     "goalAssists": 0.073
     }
    ],
    "candidatos_tarjeta": [
@@ -899,20 +873,6 @@
      "goalAssists": 0.097
     },
     {
-     "jugador": "Giorgi Kochorashvili",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 486,
-     "foulsCommitted": 1.335,
-     "foulsSuffered": 1.853,
-     "yellowCards": 0.301,
-     "totalShots": 1.275,
-     "shotsOnTarget": 0.275,
-     "totalGoals": 0.051,
-     "goalAssists": 0.136
-    },
-    {
      "jugador": "Andrés Castrín",
      "pos": "CD-R",
      "grupo": "DEF",
@@ -925,6 +885,20 @@
      "shotsOnTarget": 0.172,
      "totalGoals": 0.035,
      "goalAssists": 0.009
+    },
+    {
+     "jugador": "Gabriel Suazo",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 2620,
+     "foulsCommitted": 1.468,
+     "foulsSuffered": 0.954,
+     "yellowCards": 0.268,
+     "totalShots": 0.413,
+     "shotsOnTarget": 0.168,
+     "totalGoals": 0.034,
+     "goalAssists": 0.024
     }
    ]
   },
@@ -989,21 +963,35 @@
      "goalAssists": 0.279
     },
     {
-     "jugador": "Jorge Salinas",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 1136,
-     "foulsCommitted": 1.087,
-     "foulsSuffered": 1.354,
-     "yellowCards": 0.318,
-     "totalShots": 0.605,
-     "shotsOnTarget": 0.188,
-     "totalGoals": 0.01,
-     "goalAssists": 0.069
+     "jugador": "André Almeida",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 2893,
+     "foulsCommitted": 1.222,
+     "foulsSuffered": 1.743,
+     "yellowCards": 0.079,
+     "totalShots": 0.907,
+     "shotsOnTarget": 0.314,
+     "totalGoals": 0.041,
+     "goalAssists": 0.168
     }
    ],
    "candidatos_tarjeta": [
+    {
+     "jugador": "Facundo González",
+     "pos": "CD-L",
+     "grupo": "DEF",
+     "banda": "C",
+     "minutos_ponderados": 322,
+     "foulsCommitted": 1.53,
+     "foulsSuffered": 0.797,
+     "yellowCards": 0.364,
+     "totalShots": 0.291,
+     "shotsOnTarget": 0.077,
+     "totalGoals": 0.021,
+     "goalAssists": 0.028
+    },
     {
      "jugador": "Jorge Salinas",
      "pos": "RB",
@@ -1031,43 +1019,29 @@
      "shotsOnTarget": 0.984,
      "totalGoals": 0.279,
      "goalAssists": 0.217
-    },
-    {
-     "jugador": "Pedro Felipe ",
-     "pos": "CD-R",
-     "grupo": "DEF",
-     "banda": "C",
-     "minutos_ponderados": 540,
-     "foulsCommitted": 1.011,
-     "foulsSuffered": 0.364,
-     "yellowCards": 0.278,
-     "totalShots": 0.394,
-     "shotsOnTarget": 0.06,
-     "totalGoals": 0.016,
-     "goalAssists": 0.022
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 2.2 · ≥1: 89% · ≥2: 64% · ≥3: 37% · ≥4: 18% · ≥5: 7% · ≥6: 2%",
-  "- goles_visitante: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 66% · ≥4: 44% · ≥5: 26% · ≥6: 13%",
+  "- goles_local: media 2.2 · ≥1: 89% · ≥2: 65% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%",
+  "- goles_visitante: media 1.1 · ≥1: 68% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 65% · ≥4: 43% · ≥5: 25% · ≥6: 12%",
   "- goles_1a_parte: media 1.5 · ≥1: 77% · ≥2: 43% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
-  "- tiros_local: media 18.7 · ≥14: 83% · ≥16: 71% · ≥18: 56% · ≥20: 42% · ≥22: 29% · ≥24: 18%",
-  "- tiros_visitante: media 10.8 · ≥8: 79% · ≥9: 70% · ≥10: 60% · ≥11: 49% · ≥12: 40% · ≥13: 31%",
-  "- tiros_puerta_local: media 6.5 · ≥4: 88% · ≥5: 76% · ≥6: 62% · ≥7: 47% · ≥8: 33% · ≥9: 21%",
-  "- tiros_puerta_visitante: media 3.7 · ≥1: 97% · ≥2: 87% · ≥3: 70% · ≥4: 49% · ≥5: 31% · ≥6: 17%",
-  "- corners_local: media 6.8 · ≥4: 86% · ≥5: 75% · ≥6: 63% · ≥7: 49% · ≥8: 37% · ≥9: 26%",
-  "- corners_visitante: media 3.8 · ≥1: 97% · ≥2: 86% · ≥3: 70% · ≥4: 51% · ≥5: 34% · ≥6: 20%",
-  "- corners_total: media 10.6 · ≥8: 78% · ≥9: 69% · ≥10: 58% · ≥11: 48% · ≥12: 37% · ≥13: 28%",
-  "- tarjetas_local: media 2.0 · ≥1: 86% · ≥2: 58% · ≥3: 31% · ≥4: 14% · ≥5: 5% · ≥6: 2%",
-  "- tarjetas_visitante: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 46% · ≥4: 24% · ≥5: 11% · ≥6: 4%",
-  "- tarjetas_total: media 4.5 · ≥2: 94% · ≥3: 82% · ≥4: 65% · ≥5: 46% · ≥6: 29% · ≥7: 17%",
-  "- faltas_total: media 25.0 · ≥20: 84% · ≥22: 73% · ≥24: 59% · ≥26: 45% · ≥28: 31% · ≥30: 20%",
-  "- posesion_local: media 48.2 · ≥38: 90% · ≥43: 75% · ≥48: 53% · ≥53: 30% · ≥58: 13% · ≥63: 4%",
-  "- ambos_marcan: 66%",
-  "- resultado: 1 57% · X 26% · 2 18%"
+  "- tiros_local: media 18.2 · ≥14: 81% · ≥16: 68% · ≥18: 53% · ≥20: 38% · ≥22: 25% · ≥24: 16%",
+  "- tiros_visitante: media 11.0 · ≥8: 80% · ≥9: 71% · ≥10: 62% · ≥11: 51% · ≥12: 42% · ≥13: 33%",
+  "- tiros_puerta_local: media 6.3 · ≥4: 87% · ≥5: 75% · ≥6: 60% · ≥7: 44% · ≥8: 31% · ≥9: 19%",
+  "- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 86% · ≥3: 69% · ≥4: 48% · ≥5: 29% · ≥6: 16%",
+  "- corners_local: media 6.3 · ≥4: 83% · ≥5: 71% · ≥6: 58% · ≥7: 44% · ≥8: 32% · ≥9: 22%",
+  "- corners_visitante: media 3.8 · ≥1: 97% · ≥2: 86% · ≥3: 69% · ≥4: 50% · ≥5: 33% · ≥6: 20%",
+  "- corners_total: media 10.1 · ≥8: 75% · ≥9: 65% · ≥10: 54% · ≥11: 43% · ≥12: 33% · ≥13: 24%",
+  "- tarjetas_local: media 2.1 · ≥1: 88% · ≥2: 63% · ≥3: 36% · ≥4: 16% · ≥5: 6% · ≥6: 2%",
+  "- tarjetas_visitante: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 12% · ≥6: 5%",
+  "- tarjetas_total: media 4.7 · ≥2: 95% · ≥3: 84% · ≥4: 69% · ≥5: 50% · ≥6: 33% · ≥7: 19%",
+  "- faltas_total: media 24.4 · ≥20: 82% · ≥22: 70% · ≥24: 55% · ≥26: 41% · ≥28: 27% · ≥30: 17%",
+  "- posesion_local: media 48.3 · ≥38: 90% · ≥43: 76% · ≥48: 54% · ≥53: 30% · ≥58: 13% · ≥63: 4%",
+  "- ambos_marcan: 63%",
+  "- resultado: 1 62% · X 21% · 2 18%"
  ],
  "sanciones": {
   "Sevilla": {
@@ -1122,6 +1096,13 @@
  "noticias": {
   "Sevilla": [
    {
+    "fecha": "2026-12-18",
+    "titular": "El Sevilla recupera a Agoumé, Isaac y Kike Salas para recibir al Racing",
+    "señales": [
+     "regreso"
+    ]
+   },
+   {
     "fecha": "2026-12-16",
     "titular": "El Sevilla confirma los peores augurios con la grave lesión de Peque: parte médico y tiempo de baja estimado",
     "señales": [
@@ -1155,44 +1136,37 @@
     "señales": [
      "lesión"
     ]
-   },
-   {
-    "fecha": "2026-12-10",
-    "titular": "Guridi vuelve con el grupo y apura sus opciones para viajar a Elche",
-    "señales": [
-     "regreso"
-    ]
    }
   ],
   "Racing": [
    {
-    "fecha": "2026-12-17",
-    "titular": "La portería a cero se le resiste al Racing",
+    "fecha": "2026-12-19",
+    "titular": "Sevilla - Racing | A mantener vivo el sueño europeo: previa, análisis, pronóstico y predicción",
     "señales": []
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "«Estar tan arriba te da ese puntito de confianza», dice Iker Luque sobre la buena marcha del Racing",
+    "fecha": "2026-12-19",
+    "titular": "El Sevilla, a prolongar ante el Racing su mejor racha con García Plaza",
     "señales": []
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "El Atlético-Racing, el sábado 9 de enero, a las 14.00 horas",
+    "fecha": "2026-12-18",
+    "titular": "Un Sevilla en gran momento pone a prueba el juego alegre del Racing",
     "señales": []
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "El Racing abre la cesión de abono para el partido ante el Athletic",
+    "fecha": "2026-12-18",
+    "titular": "Alineación posible del Racing contra el Sevilla en LaLiga EA Sports",
     "señales": []
    },
    {
-    "fecha": "2026-12-15",
-    "titular": "El Racing ingresó más de siete millones de euros netos por derechos televisivos la temporada pasada",
+    "fecha": "2026-12-18",
+    "titular": "José Alberto, entrenador del Racing: “Ningún jugador me ha pedido salir”",
     "señales": []
    },
    {
-    "fecha": "2026-12-15",
-    "titular": "El Racing ingresó casi siete millones de euros por derechos televisivos la temporada pasada",
+    "fecha": "2026-12-18",
+    "titular": "Luis García Plaza: “Zabiri ha puesto al Racing a otro nivel”",
     "señales": []
    }
   ]
@@ -1207,9 +1181,66 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sevilla\n- **Ataque organizado**: posesión 44 % (bajo); precisión de pase 77 % (muy bajo); juego directo (balón largo) 16 % (alto); centros por partido 15,2 (bajo); tiros por partido 13,2 (medio); xG por partido 1,43 (medio); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 67 % (alto); ocasiones tras centro 21 % (medio); ocasiones tras pase filtrado 2 % (bajo); tiros desde fuera 32 % (bajo)\n- **Defensa organizada**: tiros que concede 12,0 (bajo); xG que concede 1,19 (bajo); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 1,6 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,0 (bajo); faltas en campo rival (presión alta) 78 % (alto); fueras de juego que provoca (línea alta) 1,0 (muy bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (alto)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,28 (alto); tiros a balón parado que concede 1,6 (medio); córners a favor 3,6 (muy bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,7/13,8, empatando 11,6/9,9, perdiendo 14,0/10,7\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +5,8, encajados +3,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Racing\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 82 % (medio); juego directo (balón largo) 9 % (bajo); centros por partido 12,6 (muy bajo); tiros por partido 13,7 (medio); xG por partido 1,56 (alto); calidad de sus ocasiones (xG por tiro) 0,12 (medio); tiros desde dentro del área 64 % (medio); ocasiones tras centro 12 % (muy bajo); ocasiones tras pase filtrado 6 % (muy alto); tiros desde fuera 36 % (medio)\n- **Defensa organizada**: tiros que concede 18,6 (muy alto); xG que concede 2,31 (muy alto); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 3,6 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 13,1 (alto); faltas en campo rival (presión alta) 75 % (medio); fueras de juego que provoca (línea alta) 2,6 (alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,7 (muy alto)\n- **Tras recuperarlo**: tiros al contraataque 0,9 (muy alto)\n- **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,21 (medio); tiros a balón parado que concede 2,8 (muy alto); córners a favor 4,9 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,6/23,3, empatando 13,9/14,6, perdiendo 11,9/15,5\n- **Goles frente a xG** en sus 16 partidos con narración: marcados +0,4, encajados −0,5 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Racing presiona arriba: el 75 % de sus faltas las hace en campo rival. Y al Sevilla le cuesta sacar el balón jugado: acierta el 77 % de sus pases, de los porcentajes más bajos de la liga. (fuerza 0,68)\n- [Defensa organizada] El Sevilla presiona arriba: el 78 % de sus faltas las hace en campo rival. El Racing acierta el 82 % de sus pases. (fuerza 0,62)\n### Guion\n- Arranque: posesión esperada de Sevilla ~48 %; tiros esperados Sevilla 18,7 · Racing 10,9.\n- Marca primero el Sevilla (64 %): Lo normal es que lo cierre: el Sevilla gana 8 de cada 10 veces que se adelanta.\n- Marca primero el Racing (32 %): Ni con el gol a favor sería favorito: el Sevilla empata o remonta en el 62 % de los casos. Por delante, el Racing suele echarse atrás y genera un 21 % menos de peligro. El Sevilla aprieta cuando pierde y genera un 16 % más de peligro.\n- Sin goles (3 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 60 % de los casos.\n- Qué vigilar: Faltas del Racing en campo rival; Faltas del Sevilla en campo rival.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sevilla: tiros_cabeza_local: media 2,9 · ≥1: 91 % · ≥2: 73 % · ≥3: 52 % | tiros_balon_parado_local: media 2,1 · ≥1: 85 % · ≥2: 59 % · ≥3: 34 % | tiros_contraataque_local: media 0,6 · ≥1: 44 % · ≥2: 12 % · ≥3: 2 % | corners_local: media 6,6 · ≥4: 83 % · ≥6: 59 % · ≥8: 35 % | tiros_local: media 18,7 · ≥16: 66 % · ≥18: 54 % · ≥20: 41 % | xg_local: 2,21\n- Racing: tiros_cabeza_visitante: media 1,4 · ≥1: 72 % · ≥2: 40 % · ≥3: 18 % | tiros_balon_parado_visitante: media 1,5 · ≥1: 74 % · ≥2: 42 % · ≥3: 19 % | tiros_contraataque_visitante: media 0,6 · ≥1: 46 % · ≥2: 12 % · ≥3: 2 % | corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 68 % | tiros_visitante: media 10,9 · ≥8: 78 % · ≥10: 60 % · ≥12: 41 % | xg_visitante: 1,18\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sevilla\n- **Ataque organizado**: posesión 44 % (bajo); precisión de pase 77 % (muy bajo); juego directo (balón largo) 16 % (alto); centros por partido 15,2 (bajo); tiros por partido 13,2 (medio); xG por partido 1,43 (medio); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 67 % (alto); ocasiones tras centro 21 % (medio); ocasiones tras pase filtrado 2 % (bajo); tiros desde fuera 32 % (bajo)\n- **Defensa organizada**: tiros que concede 12,0 (bajo); xG que concede 1,19 (bajo); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 1,6 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,0 (bajo); faltas en campo rival (presión alta) 78 % (alto); fueras de juego que provoca (línea alta) 1,0 (muy bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (alto)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,28 (alto); tiros a balón parado que concede 1,6 (medio); córners a favor 3,6 (muy bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,7/13,8, empatando 11,6/9,9, perdiendo 14,0/10,7\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +5,8, encajados +3,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Racing\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 82 % (medio); juego directo (balón largo) 9 % (bajo); centros por partido 12,6 (muy bajo); tiros por partido 13,7 (medio); xG por partido 1,56 (alto); calidad de sus ocasiones (xG por tiro) 0,12 (medio); tiros desde dentro del área 64 % (medio); ocasiones tras centro 12 % (muy bajo); ocasiones tras pase filtrado 6 % (muy alto); tiros desde fuera 36 % (medio)\n- **Defensa organizada**: tiros que concede 18,6 (muy alto); xG que concede 2,31 (muy alto); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 3,6 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 13,1 (alto); faltas en campo rival (presión alta) 75 % (medio); fueras de juego que provoca (línea alta) 2,6 (alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,7 (muy alto)\n- **Tras recuperarlo**: tiros al contraataque 0,9 (muy alto)\n- **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,21 (medio); tiros a balón parado que concede 2,8 (muy alto); córners a favor 4,9 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,6/23,3, empatando 13,9/14,6, perdiendo 11,9/15,5\n- **Goles frente a xG** en sus 16 partidos con narración: marcados +0,4, encajados −0,5 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Racing presiona arriba: el 75 % de sus faltas las hace en campo rival. Y al Sevilla le cuesta sacar el balón jugado: acierta el 77 % de sus pases, de los porcentajes más bajos de la liga. (fuerza 0,68)\n- [Defensa organizada] El Sevilla presiona arriba: el 78 % de sus faltas las hace en campo rival. El Racing acierta el 82 % de sus pases. (fuerza 0,62)\n### Guion\n- Arranque: posesión esperada de Sevilla ~48 %; tiros esperados Sevilla 19,0 · Racing 10,7.\n- Marca primero el Sevilla (67 %): Lo normal es que lo cierre: el Sevilla gana 8 de cada 10 veces que se adelanta.\n- Marca primero el Racing (30 %): Ni con el gol a favor sería favorito: el Sevilla empata o remonta en el 65 % de los casos. Por delante, el Racing suele echarse atrás y genera un 21 % menos de peligro. El Sevilla aprieta cuando pierde y genera un 16 % más de peligro.\n- Sin goles (3 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 61 % de los casos.\n- Qué vigilar: Faltas del Racing en campo rival; Faltas del Sevilla en campo rival.\n- Once de Racing: sin Pablo Ramon (3 % del xG), Alvaro Mantilla (3 % del xG), Matteo Prati (1 % del xG); xG esperado de 1,18 a 1,16.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sevilla: tiros_cabeza_local: media 2,9 · ≥1: 91 % · ≥2: 73 % · ≥3: 52 % | tiros_balon_parado_local: media 2,1 · ≥1: 85 % · ≥2: 59 % · ≥3: 34 % | tiros_contraataque_local: media 0,6 · ≥1: 44 % · ≥2: 12 % · ≥3: 2 % | corners_local: media 6,3 · ≥4: 81 % · ≥6: 56 % · ≥8: 32 % | tiros_local: media 19,0 · ≥16: 68 % · ≥18: 56 % · ≥20: 43 % | xg_local: 2,21\n- Racing: tiros_cabeza_visitante: media 1,4 · ≥1: 72 % · ≥2: 40 % · ≥3: 18 % | tiros_balon_parado_visitante: media 1,5 · ≥1: 74 % · ≥2: 42 % · ≥3: 19 % | tiros_contraataque_visitante: media 0,6 · ≥1: 46 % · ≥2: 12 % · ≥3: 2 % | corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 68 % | tiros_visitante: media 10,7 · ≥8: 76 % · ≥10: 57 % · ≥12: 39 % | xg_visitante: 1,16\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
-  "oficial": {},
+  "oficial": {
+   "Sevilla": {
+    "once": [
+     "Odisseas Vlachodimos",
+     "Gabriel Suazo",
+     "Juan Iglesias",
+     "Andrés Castrín",
+     "Enrique Salas",
+     "Youssouf Fofana",
+     "Jon Guridi",
+     "Felix Correia",
+     "Rubén Vargas",
+     "Lucien Agoumé",
+     "Robbie Ure"
+    ],
+    "banquillo": [
+     "Isaac Romero",
+     "Adrián Pérez",
+     "Chidera Ejuke",
+     "Tamiou Miguel Kpebane",
+     "Arouna Sangante",
+     "Lucas Stassin",
+     "Giorgi Kochorashvili",
+     "Marc Scuri Martí",
+     "Fran González",
+     "Manu Bueno",
+     "Iker Ortín",
+     "Julio Díaz"
+    ]
+   },
+   "Racing": {
+    "once": [
+     "Julen Agirrezabala",
+     "Facundo González",
+     "Jorge Salinas",
+     "Pedro Felipe",
+     "Jeanuël Belocian",
+     "André Almeida",
+     "Iñigo Vicente",
+     "Sergio Canales",
+     "Iker Luque",
+     "Iván Martín",
+     "Yassir Zabiri"
+    ],
+    "banquillo": [
+     "Íñigo Sainz",
+     "Simon Eriksson",
+     "Jorge Castellanos Del Olmo",
+     "Manu",
+     "Aarón Martín",
+     "Asier Villalibre",
+     "Matteo Prati",
+     "Juan Carlos Arana",
+     "Hugo Pérez Sañudo",
+     "Giorgi Guliashvili"
+    ]
+   }
+  },
   "registradas": {
    "Sevilla": [
     {
@@ -1315,55 +1346,79 @@
   "prensa": {
    "Sevilla": [
     {
-     "fecha": "2026-12-17T08:12",
+     "fecha": "2026-12-19T11:50",
+     "medio": "Diario de Sevilla",
+     "titular": "Sevilla FC-Racing, en directo: última hora del partido de la jornada 17 de LaLiga",
+     "enlace": "https://www.diariodesevilla.es/sevillafc/sevilla-fc-racing-directo-ultima_10_2008777199.html"
+    },
+    {
+     "fecha": "2026-12-19T09:54",
      "medio": "Estadio Deportivo",
-     "titular": "Salida abrupta del ex del Sevilla Ganso, ídolo del Fluminense y con un futuro incierto",
-     "enlace": "https://www.estadiodeportivo.com/futbol/futbol-internacional/salida-abrupta-ex-sevilla-ganso-idolo-del-fluminense-futuro-incierto-20261217-552517.html"
+     "titular": "Badalona 1-1 (2-3) Sevilla: Sullastres invita a otra ronda",
+     "enlace": "https://www.estadiodeportivo.com/futbol/futbol-femenino/badalona-1-1-2-3-sevilla-sullastres-invita-a-otra-ronda-20261219-552615.html"
     },
     {
-     "fecha": "2026-12-17T04:45",
+     "fecha": "2026-12-19T09:29",
      "medio": "Diario de Sevilla",
-     "titular": "Diego Caneda, descubridor del héroe en la Copa del Rey: “Fran siempre ha destacado muchísimo”",
-     "enlace": "https://www.diariodesevilla.es/sevillafc/diego-caneda-descubridor-heroe-copa_0_2008757103.html"
+     "titular": "Sevilla FC - Racing: A cerrar el 2026 con nota",
+     "enlace": "https://www.diariodesevilla.es/sevillafc/sevilla-fc-racing-cerrar-2026_0_2008772303.html"
     },
     {
-     "fecha": "2026-12-16T19:43",
-     "medio": "Diario de Sevilla",
-     "titular": "Casi la mitad de la primera vuelta del Sevilla FC, entre semana",
-     "enlace": "https://www.diariodesevilla.es/sevillafc/mitad-primera-vuelta-sevilla-fc_0_2008757010.html"
-    },
-    {
-     "fecha": "2026-12-16T14:57",
+     "fecha": "2026-12-18T20:32",
      "medio": "Estadio Deportivo",
-     "titular": "El Sevilla confirma los peores augurios con la grave lesión de Peque: parte médico y tiempo de baja estimado",
-     "enlace": "https://www.estadiodeportivo.com/futbol/sevilla-fc/el-sevilla-confirma-los-peores-augurios-con-la-grave-lesion-de-peque-parte-medico-y-tiempo-de-baja-estimado-20261216-552497.html"
+     "titular": "Alineaciones Sevilla - Racing: alineación probable de Sevilla y Racing en la jornada 17 de LaLiga",
+     "enlace": "https://www.estadiodeportivo.com/futbol/primera-division/alineaciones-sevilla-racing-alineacion-probable-de-sevilla-y-racing-en-la-jornada-17-de-laliga-20261218-552607.html"
     },
     {
-     "fecha": "2026-12-16T14:14",
+     "fecha": "2026-12-18T18:17",
      "medio": "Diario de Sevilla",
-     "titular": "El Sevilla FC confirma lo peor: Peque Fernández sufre una rotura de ligamento cruzado anterior",
-     "enlace": "https://www.diariodesevilla.es/sevillafc/sevilla-fc-confirma-peor-peque-fernandez-rotura-ligamento-cruzado-anterior_0_2008754843.html"
+     "titular": "José Alberto, sobre el Sevilla FC: \"Es un equipo que realiza muchas faltas tácticas\"",
+     "enlace": "https://www.diariodesevilla.es/sevillafc/jose-alberto-sevilla-fc-equipo_0_2008773744.html"
     },
     {
-     "fecha": "2026-12-16T14:09",
+     "fecha": "2026-12-18T18:08",
+     "medio": "Estadio Deportivo",
+     "titular": "Siete ausencias, tres regresos y cinco canteranos en la lista del Sevilla contra el Racing",
+     "enlace": "https://www.estadiodeportivo.com/futbol/sevilla-fc/siete-ausencias-tres-regresos-y-cinco-canteranos-en-la-lista-del-sevilla-contra-el-racing-20261218-552604.html"
+    },
+    {
+     "fecha": "2026-12-18T17:50",
      "medio": "Marca",
-     "titular": "El Sevilla confirma los peores presagios con Peque",
-     "enlace": "https://www.marca.com/futbol/sevilla/2026/12/16/sevilla-confirma-peores-presagios-peque.html"
+     "titular": "El Sevilla recupera a Agoumé, Isaac y Kike Salas para recibir al Racing",
+     "enlace": "https://www.marca.com/futbol/sevilla/2026/12/18/sevilla-recupera-agoume-isaac-kike-salas-recibir-racing.html"
     },
     {
-     "fecha": "2026-12-16T11:18",
-     "medio": "AS",
-     "titular": "Peque se rompe el cruzado",
-     "enlace": "https://as.com/futbol/primera/peque-otro-martir-para-el-sevilla-f202612-n/"
-    },
-    {
-     "fecha": "2026-12-16T08:58",
-     "medio": "Marca",
-     "titular": "El Sevilla, pendiente de Peque... y del mercado",
-     "enlace": "https://www.marca.com/futbol/sevilla/2026/12/16/sevilla-pendiente-peque-mercado.html"
+     "fecha": "2026-12-18T17:41",
+     "medio": "Diario de Sevilla",
+     "titular": "Tres regresos en la convocatoria del Sevilla FC para recibir al Racing de Santander",
+     "enlace": "https://www.diariodesevilla.es/sevillafc/tres-regresos-convocatoria-sevilla-fc_0_2008773456.html"
     }
    ],
    "Racing": [
+    {
+     "fecha": "2026-12-18T13:53",
+     "medio": "El Diario Montañés",
+     "titular": "«El equipo se encuentra físicamente perfecto»",
+     "enlace": "https://www.eldiariomontanes.es/deportes/racing/jose-alberto-comparece-rueda-prensa-previa-sevillaracing-20261218125550-nt.html"
+    },
+    {
+     "fecha": "2026-12-18T13:02",
+     "medio": "AS",
+     "titular": "José Alberto, entrenador del Racing: “Ningún jugador me ha pedido salir”",
+     "enlace": "https://as.com/futbol/jose-alberto-entrenador-del-racing-ningun-jugador-me-ha-pedido-salir-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-18T11:45",
+     "medio": "AS",
+     "titular": "Luis García Plaza: “Zabiri ha puesto al Racing a otro nivel”",
+     "enlace": "https://as.com/futbol/primera/luis-garcia-plaza-zabiri-ha-puesto-al-racing-a-otro-nivel-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-18T06:09",
+     "medio": "El Diario Montañés",
+     "titular": "Íñigo Vicente no entiende de categorías",
+     "enlace": "https://www.eldiariomontanes.es/deportes/racing/inigo-vicente-entiende-categorias-20261218070900-nt.html"
+    },
     {
      "fecha": "2026-12-15T15:19",
      "medio": "AS",

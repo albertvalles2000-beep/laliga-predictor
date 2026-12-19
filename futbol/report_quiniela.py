@@ -773,8 +773,14 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
 .q-file:focus-within {{ outline: 2px solid #12263a; outline-offset: 2px; }}
 .q-pleno {{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font: 500 15px var(--body) !important; margin: 14px 0 10px; }}
 .q-pleno b, .q-pleno strong {{ font: 700 13px var(--body); text-transform: uppercase; letter-spacing: .06em; color: #d50f25; margin-right: 4px; }}
-.q-pleno select {{ appearance: none; -webkit-appearance: none; min-width: 52px; text-align: center; padding: 8px 26px 8px 12px !important; border-radius: 8px !important; border: 1.5px solid #d6dbe1 !important;
+.q-pleno select {{ appearance: none; -webkit-appearance: none; min-width: 52px; text-align: center; padding: 8px 26px 8px 12px !important; border-radius: 0 !important; border: 1.5px solid #d6dbe1 !important;
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23d50f25'/%3E%3C/svg%3E") no-repeat right 10px center !important; cursor: pointer; }}
+.q-pn {{ display: inline-flex; align-items: center; gap: 8px; min-width: 0; }} .q-pt {{ min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
+/* selector de jornada: rojo y blanco, recto, con la misma flecha que el Pleno al 15 (19/12/2026) */
+.jnav select#jsel {{ appearance: none; -webkit-appearance: none; border-radius: 0; border: 1px solid #d5dde5; height: 40px; min-height: 40px; margin: 0 -1px; padding: 0 30px 0 12px; color: var(--fg);
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23d50f25'/%3E%3C/svg%3E") no-repeat right 11px center; cursor: pointer; }}
+.jnav select#jsel:focus-visible {{ outline: 2px solid #d50f25; outline-offset: 1px; position: relative; }}
+.jnav button {{ height: 40px; min-height: 40px; border-radius: 0; }}
 .q-pleno select:focus {{ border-color: #d50f25 !important; outline: none; }}
 #q-up textarea:focus {{ border-color: #d50f25; outline: none; box-shadow: 0 0 0 3px rgba(213,15,37,.12); }}
 .q-ups {{ display: grid; gap: 8px; margin: 10px 0; }} .q-ups:empty {{ display: none; }}
@@ -913,7 +919,9 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
   .qform td:nth-child(2) {{ grid-column: 2 / -1; text-align: left; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; line-height: 1.3; }}
   .qform td:nth-child(3) {{ grid-column: 2; }}
   .qb {{ width: 100%; }}
-  .q-pleno select {{ min-height: 40px; font-size: 15px; padding: 6px 10px; }}
+  .q-pleno select {{ min-height: 40px; font-size: 15px; padding: 6px 26px 6px 10px !important; }}
+  .q-pleno b {{ flex: 0 0 100%; margin: 0; }} .q-pn {{ flex: 1 1 100%; flex-wrap: nowrap; }}
+  .jnav select#jsel, .jnav button {{ height: 44px; min-height: 44px; }}
 }}
 /* colores oficiales de la Quiniela: rojo sobre blanco, sin el azul del resto del panel (11/12/2026) */
 html:root {{ --accent: #c8102e; --accent-ink: #fff; }}

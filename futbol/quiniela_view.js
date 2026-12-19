@@ -24,8 +24,8 @@
     const plBox = form.querySelector(".q-pleno");
     if (pl && plBox) {
       const opt = ["", "0", "1", "2", "M"].map(v => `<option value="${v}">${v || "–"}</option>`).join("");
-      plBox.innerHTML = `<b>Pleno al 15</b>: ${esc(pl.local)} <select data-s="h" aria-label="Goles del local">${opt}</select>
-        – <select data-s="a" aria-label="Goles del visitante">${opt}</select> ${esc(pl.visitante)}`;
+      plBox.innerHTML = `<b>Pleno al 15</b><span class="q-pn"><span class="q-pt">${esc(pl.local)}</span> <select data-s="h" aria-label="Goles del local">${opt}</select>
+        – <select data-s="a" aria-label="Goles del visitante">${opt}</select> <span class="q-pt">${esc(pl.visitante)}</span></span>`;
       plBox.querySelectorAll("select").forEach(s => s.addEventListener("change", () => { pleno[s.dataset.s] = s.value; analyse(); }));
     }
     const out = form.querySelector(".q-out");

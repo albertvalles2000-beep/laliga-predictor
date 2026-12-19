@@ -82,7 +82,22 @@ def lanzadores(team: str, season: str) -> list[dict]:
 
 
 def _de(g: int, tot: int) -> str:
-    return f"{g} de {tot}" if tot > 1 else ("marcado" if g else "fallado")
+    return f"{g} de {tot}"
+
+
+def _fila(o: dict, team: str, jl, i: int, etq: str) -> str:
+    """Una fila de lanzador: nombre, los últimos penaltis en balones (relleno gol, cruz fallo) y «N de M»."""
+    from . import nombres
+    bolas = "".join(f"<i class='pn-b {RES.get(r, ('', 'x'))[1]}' title='{e(RES.get(r, (r, ''))[0])}"
+                    f"{f' en el {m}&#39;' if m else ''} contra {e(nombres.el(riv))}'></i>"
+                    for r, m, riv, _ in o["t"])
+    if o["tot"] == 1:      # solo se sabe el último: el icono basta, con su explicación
+        r, m, riv, _ = o["t"][0]
+        ic = (f"<i class='pn-b {RES.get(r, ('', 'x'))[1]}' title='{'Marcó' if o['g'] else 'Falló'} el último"
+              f"{f', en el {m}&#39;' if m else ''}, contra {e(nombres.el(riv))}'></i>")
+        return (f"<li class='un' style='--i:{i}'><span class='pn-n'>{jl(o['n'], team)}{etq}</span><span class='pn-bs'>{ic}</span></li>")
+    return (f"<li style='--i:{i}'><span class='pn-n'>{jl(o['n'], team)}{etq}</span><span class='pn-bs'>{bolas}</span>"
+            f"<b class='pn-c'>{_de(o['g'], o['tot'])}</b></li>")
 
 
 def equipo_html(team: str, season: str, jl) -> tuple[str, str] | None:
@@ -95,12 +110,8 @@ def equipo_html(team: str, season: str, jl) -> tuple[str, str] | None:
     este = T[(T.team == team) & (T.season == season)]
     filas = []
     for i, o in enumerate(L):
-        bolas = "".join(f"<i class='pn-b {RES.get(r, ('', 'x'))[1]}' title='{e(RES.get(r, (r, ''))[0])}"
-                        f"{f' en el {m}&#39;' if m else ''} contra {e(nombres.el(riv))}'></i>"
-                        for r, m, riv, _ in o["t"])
         etq = "<em class='pn-e'>La temporada pasada</em>" if o["pasada"] else ("<em class='pn-e a'>El último</em>" if i == 0 else "")
-        filas.append(f"<li style='--i:{i}'><span class='pn-n'>{jl(o['n'], team)}{etq}</span><span class='pn-bs'>{bolas}</span>"
-                     f"<b class='pn-c'>{_de(o['g'], o['tot'])}</b></li>")
+        filas.append(_fila(o, team, jl, i, etq))
     if len(este):
         g = int((este.resultado == "gol").sum())
         n_ = len(este)
@@ -121,17 +132,19 @@ def partido_html(r, season: str, jl) -> str:
     for team in (r.home, r.away):
         L = lanzadores(team, season)[:2]
         hay = hay or bool(L)
-        li = "".join(f"<li>{jl(o['n'], team)}<small>{_de(o['g'], o['tot'])}{' · la temporada pasada' if o['pasada'] else ''}</small></li>"
-                     for o in L) or "<li class='pn-0'>Aún no ha tirado ninguno</li>"
-        cols.append(f"<div><h4>{crests.img(team, 18)}{e(nombres.corto(team))}</h4><ul>{li}</ul></div>")
+        li = "".join(_fila(o, team, jl, i, "<em class='pn-e'>La temporada pasada</em>" if o["pasada"] else "")
+                     for i, o in enumerate(L)) or "<li class='pn-0'>Aún no ha tirado ninguno</li>"
+        cols.append(f"<div><h4>{crests.img(team, 18)}{e(nombres.corto(team))}</h4><ul class='pn-l'>{li}</ul></div>")
     if not hay:
         return ""
     return f"<div class='panel pnp'><h3>Quién tira los penaltis</h3><div class='pnp-c'>{''.join(cols)}</div></div>"
 
 
 CSS = """
-.pn-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.pn-l li { display: grid; grid-template-columns: minmax(0, 1fr) auto 84px; align-items: center; gap: 12px; padding: 9px 12px; background: var(--surface-2, #f1f4f8); border-left: 3px solid #f0b23e; }
+.pn-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.pn-l li { display: grid; grid-template-columns: minmax(0, 1fr) auto 76px; align-items: center; gap: 12px; padding: 9px 12px; background: #fff; border-left: 3px solid #f0b23e; border-bottom: 1px solid #e3e9f0; }
+.pn-l li.un { grid-template-columns: minmax(0, 1fr) auto; }
+.pn-l li:last-child { border-bottom: 0; } .pn-l li.pn-0 { display: block; color: var(--muted); font-weight: 400; }
 .pn-n { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; font: 600 15px var(--display); }
 .pn-e { font: 700 10.5px var(--etiqueta, var(--display)); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .pn-e.a { padding: 2px 7px; color: #12263a; background: #f0b23e; }
@@ -144,8 +157,6 @@ CSS = """
 .pn-c { font: 400 19px/1 var(--titular, "Anton"), sans-serif; color: #12263a; text-align: right; font-variant-numeric: tabular-nums; }
 .pnp-c { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
 .pnp h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font: 600 13px var(--display); color: #12263a; }
-.pnp ul { list-style: none; margin: 0; padding: 0; } .pnp li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line, #eef1f5); font: 500 14px var(--display); }
-.pnp li small { color: var(--muted); font-size: 12.5px; white-space: nowrap; } .pnp li.pn-0 { color: var(--muted); font-weight: 400; }
-@media (max-width: 640px) { .pn-l li { grid-template-columns: minmax(0, 1fr) 70px; } .pn-bs { grid-column: 1 / -1; justify-content: flex-start; max-width: none; grid-row: 2; } .pnp-c { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .pn-l li { grid-template-columns: minmax(0, 1fr) 70px; } .pn-l li.un { grid-template-columns: minmax(0, 1fr) auto; } .pnp .pn-l li { grid-template-columns: minmax(0, 1fr) auto auto; } .pnp .pn-l li.un { grid-template-columns: minmax(0, 1fr) auto; } .pnp .pn-bs { grid-column: auto; grid-row: auto; justify-content: flex-end; } .pn-bs { grid-column: 1 / -1; justify-content: flex-start; max-width: none; grid-row: 2; } .pnp-c { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: no-preference) { .pn-l li { animation: mv-up .45s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--i, 0) * 60ms); } }
 """

@@ -135,14 +135,23 @@ CSS = """
 .mtc .mtc-f { display: grid; gap: 8px; }
 .mtc .mtc-ch { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .mtc .mtc-ch > small { min-width: 74px; font: 700 11px var(--display, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: #5b6b7a; }
-.mtc .mtc-ch button { font: 600 12.5px var(--display, sans-serif); letter-spacing: .03em; color: #12263a; background: #fff; border: 1px solid #cfd8e1;
-  padding: 6px 10px; min-height: 34px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform .15s, box-shadow .15s; }
-.mtc .mtc-ch button:hover { transform: translateY(-1px); box-shadow: 0 6px 12px -8px rgba(18,38,58,.5); }
-.mtc .mtc-ch button[aria-pressed="true"] { background: #12263a; color: #fff; border-color: #12263a; }
+.mtc .mtc-ch button { font: 700 12px var(--display, sans-serif); letter-spacing: .04em; color: #12263a; background: #fff; border: 0; border-radius: 2px; flex: none; scroll-snap-align: start;
+  box-shadow: 0 1px 3px rgba(18,38,58,.14), 0 1px 1px rgba(18,38,58,.06), inset 0 -2px 0 #f0b23e; padding: 0 12px; height: 34px; min-height: 34px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  transition: color .15s, box-shadow .15s, background-color .15s; }
+.mtc .mtc-ch button[aria-pressed="false"] { background: transparent; color: #8a97a5; box-shadow: inset 0 0 0 1px #d5dde5; }
+.mtc .mtc-ch button[aria-pressed="false"] i { opacity: .4; }
+@media (hover: hover) { .mtc .mtc-ch button[aria-pressed="false"]:hover { color: #12263a; } }
+.mtc .mtc-bs { display: contents; }
 .mtc .mtc-ch button i { width: 10px; height: 10px; display: inline-block; border-radius: 50%; }
 .mtc .note { text-align: justify; }
 @media (max-width: 900px) { .mtc .mtc-g { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 560px) { .mtc .mtc-foco button { padding: 8px 9px; font-size: 11.5px; } .mtc .mtc-who { grid-template-columns: minmax(0, 1fr); } .mtc .mtc-st { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .mtc .mtc-ch { display: block; }
+  .mtc .mtc-ch > small { display: block; margin-bottom: 6px; }
+  .mtc .mtc-bs { display: flex; flex-wrap: nowrap; gap: 6px; padding: 2px 2px 5px; margin: -2px -2px -5px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .mtc .mtc-bs::-webkit-scrollbar { display: none; }
+  .mtc .mtc-ch button { height: 40px; min-height: 40px; }
+} @media (max-width: 560px) { .mtc .mtc-foco button { padding: 8px 9px; font-size: 11.5px; } .mtc .mtc-who { grid-template-columns: minmax(0, 1fr); } .mtc .mtc-st { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: no-preference) {
   .mtc svg.mtc-p circle.in { animation: mtc-in .45s cubic-bezier(.2,.8,.2,1.3) backwards; animation-delay: calc(var(--i, 0) * 3ms); transform-box: fill-box; transform-origin: center; }
   @keyframes mtc-in { from { opacity: 0; transform: scale(.2); } }
@@ -171,7 +180,7 @@ JS = r"""<script>
   const clave = (G, v) => Object.keys(G).find(k => G[k].includes(v));
   const pasa = (r, F) => { if (!F.res.has(clave(RG, r[4]))) return false; const c = clave(CG, r[5]);
     if (c ? !F.cu.has(c) : F.cu.size < 3) return false; return F.si.has(clave(SG, r[6])) && F.tr.has(tramo(r[7])); };
-  const chips = () => { const g = (k, lab, op) => `<div class="mtc-ch" data-k="${k}"><small>${lab}</small>${op.map(([v, t, sw]) => `<button type="button" data-v="${v}" aria-pressed="true">${sw ? `<i style="${sw}"></i>` : ''}${t}</button>`).join('')}</div>`;
+  const chips = () => { const g = (k, lab, op) => `<div class="mtc-ch" data-k="${k}"><small>${lab}</small><span class="mtc-bs">${op.map(([v, t, sw]) => `<button type="button" data-v="${v}" aria-pressed="true">${sw ? `<i style="${sw}"></i>` : ''}${t}</button>`).join('')}</span></div>`;
     return `<div class="mtc-f">${g('res', 'Resultado', [['g', 'Gol', 'background:#f0b23e'], ['p', 'A puerta', 'background:#fff;box-shadow:0 0 0 1px #12263a'], ['f', 'Fuera o al palo', 'background:#9fbfa8'], ['b', 'Bloqueado', 'background:#23402e']])}
       ${g('cu', 'Con qué', [['d', 'Derecha'], ['i', 'Izquierda'], ['c', 'Cabeza']])}${g('si', 'Jugada', [['j', 'En jugada'], ['k', 'Contra'], ['c', 'Córner'], ['b', 'Balón parado'], ['p', 'Penalti']])}
       ${g('tr', 'Minuto', TR.map((t, i) => [i, t]))}</div>`; };

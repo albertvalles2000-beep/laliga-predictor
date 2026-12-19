@@ -987,9 +987,9 @@ body select:not([multiple]):focus-visible { outline: 2px solid #f0b23e; outline-
 body select option { font: 500 14px var(--display, sans-serif); text-transform: none; color: #14212e; background: #fff; }
 .dd-pn { position: absolute; z-index: 1200; background: #fff; color: #14212e; box-shadow: 0 18px 40px rgba(12,27,49,.32); padding: 12px; animation: dd-baja .2s ease-out backwards; }
 @keyframes dd-baja { from { opacity: 0; transform: translateY(-6px); } }
-.dd-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-.dd-h span { font: 700 11px var(--display, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: #5a6673; }
-.dd-h button { border: 0; background: #eef2f7; width: 36px; height: 36px; cursor: pointer; font: 400 22px/1 sans-serif; color: #12263a; }
+.dd-pn .dd-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.dd-pn .dd-h span { font: 700 11px var(--display, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: #5a6673; }
+.dd-pn .dd-h button { border: 0; background: #eef2f7; width: 36px; height: 36px; cursor: pointer; font: 400 22px/1 sans-serif; color: #12263a; }
 .dd-b { max-height: min(60vh, 460px); overflow-y: auto; overscroll-behavior: contain; }
 .dd-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 6px; }
 .dd-g button { border: 0; background: #f3f6fa; padding: 8px 4px; min-height: 74px; cursor: pointer; display: flex; flex-direction: column; align-items: center;
@@ -1061,7 +1061,7 @@ JS_DD = """<script>(() => {
   }, true);
   document.addEventListener("click", e => {
     if (!pn) return;
-    if (e.target.closest(".dd-h button")) { cierra(true); return; }
+    if (e.target.closest(".dd-pn .dd-h button")) { cierra(true); return; }
     const x = e.target.closest(".dd-pn button[data-i]");
     if (x && !x.disabled) {
       const s = sel; s.selectedIndex = +x.dataset.i; cierra(true);

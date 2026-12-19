@@ -804,9 +804,9 @@ a.tm-c { display: grid; position: relative; overflow: hidden; background: var(--
 .en-ley span { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: -6px; } .en-ley span.fE { background: #9aa6b2; }
 .en-h4 { margin: 16px 0 8px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .en-ps { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; }
-.en-p { display: grid; justify-items: center; gap: 2px; padding: 8px 4px 6px; background: var(--surface); border: 1px solid var(--line); border-bottom: 4px solid;
+.en-p { display: grid; justify-items: center; gap: 2px; padding: 8px 4px 6px; background: #fff; border: 0; border-radius: 2px; box-shadow: 0 1px 3px rgba(18,38,58,.14), 0 1px 1px rgba(18,38,58,.06); border-bottom: 3px solid;
   color: var(--fg); text-decoration: none; transition: transform .15s; } .en-p:hover { transform: translateY(-2px); }
-.en-p.fG { background: var(--surface); border-bottom-color: var(--good); } .en-p.fE { background: var(--surface); border-bottom-color: #9aa6b2; } .en-p.fP { background: var(--surface); border-bottom-color: var(--bad); }
+.en-p.fG { border-bottom-color: var(--good); } .en-p.fE { border-bottom-color: #9aa6b2; } .en-p.fP { border-bottom-color: var(--bad); }
 .en-p b { font: 700 15px var(--display); } .en-p small { font-size: 11px; color: var(--muted); }
 .en-tr { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .en-tr li { display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(80px, 34%); gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); }
@@ -845,7 +845,7 @@ a.tm-c { display: grid; position: relative; overflow: hidden; background: var(--
 .tm-t tr.mr-E td:first-child { box-shadow: inset 3px 0 0 #9aa6b2; }
 /* ficha de jugador (9/12/2026, por la noche): cabecera grande, anillo de minutos, cifras y partidos en tarjetas */
 .jp-h { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 22px; align-items: center; padding: 26px 28px;
-  border-radius: 14px; color: #fff; background: radial-gradient(120% 140% at 100% 0, color-mix(in srgb, var(--c) 55%, #12263a) 0%, #12263a 58%, #0b1826 100%); border: 1px solid rgba(241,230,208,.16); }
+  border-radius: 0; color: #fff; background: radial-gradient(120% 140% at 100% 0, color-mix(in srgb, var(--c) 55%, #12263a) 0%, #12263a 58%, #0b1826 100%); border: 0; box-shadow: inset 0 -3px 0 #f0b23e; }
 .jp-h::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .6;
   background-image: linear-gradient(rgba(241,230,208,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(241,230,208,.06) 1px, transparent 1px); background-size: 36px 36px; }
 .jp-ph { width: 150px; height: 150px; display: grid; place-items: center; border-radius: 50% !important; background: rgba(255,255,255,.08); box-shadow: 0 0 0 4px var(--c), 0 0 0 8px rgba(255,255,255,.12); overflow: hidden; }
@@ -856,7 +856,7 @@ a.jp-ph { transition: transform .16s ease; } a.jp-ph:hover { transform: scale(1.
 a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shadow: 0 0 0 3px rgba(18,38,58,.09); }
 .jp-h a.jp-tl:hover, .jp-h a.jp-tl:focus-visible { background: rgba(255,255,255,.2); box-shadow: 0 0 0 3px rgba(255,255,255,.2); }
 .jp-n { margin: 0; font: 400 clamp(34px, 6vw, 72px)/.92 "Anton", var(--display) !important; text-transform: uppercase; letter-spacing: .01em; color: #fff; overflow-wrap: anywhere; }
-.jp-ch { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; } .jp-ch span { padding: 5px 11px; border: 1px solid rgba(241,230,208,.35); border-radius: 999px !important; font-size: 13px; color: #f1e6d0; }
+.jp-ch { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px; } .jp-ch span { padding: 5px 10px; border: 0; border-radius: 2px !important; background: rgba(255,255,255,.10); font: 600 12px var(--display); letter-spacing: .04em; text-transform: uppercase; color: #e3e9ef; }
 .jp-ring { position: relative; width: 132px; display: grid; justify-items: center; gap: 6px; text-align: center; } .jp-ring svg { width: 116px; height: 116px; transform: rotate(-90deg); }
 .jp-r0, .jp-r1 { fill: none; stroke-width: 11; } .jp-r0 { stroke: rgba(255,255,255,.14); } .jp-r1 { stroke: #f0b23e; stroke-linecap: round; animation: jp-gira 1s ease-out both; }
 @keyframes jp-gira { from { stroke-dasharray: 0 100; } }
@@ -866,11 +866,11 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
 .jp-k1 { display: grid; gap: 2px; padding: 14px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; background: var(--surface); }
 .jp-k1 b { font: 400 clamp(28px, 3.4vw, 42px)/1 "Anton", var(--display); color: var(--fg); } .jp-k1 span { font: 700 11.5px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .jp-k1 small { font-size: 11.5px; color: var(--muted); }
-.jp-nt { display: inline-flex; align-items: center; gap: 8px; margin: 10px 0 0; padding: 5px 12px 5px 5px; border-radius: 999px; background: rgba(255,255,255,.12); }
-.jp-nt b { display: grid; place-items: center; min-width: 44px; height: 34px; padding: 0 6px; border-radius: 17px; font: 400 21px/1 "Anton", var(--display); color: #fff; background: #33415c; }
+.jp-nt { display: inline-flex; align-items: center; gap: 8px; margin: 10px 0 0; padding: 5px 12px 5px 5px; border-radius: 2px; background: rgba(255,255,255,.12); }
+.jp-nt b { display: grid; place-items: center; min-width: 44px; height: 34px; padding: 0 6px; border-radius: 2px; font: 400 21px/1 "Anton", var(--display); color: #fff; background: #33415c; }
 .jp-nt.hi b { background: #1b7f45; } .jp-nt.lo b { background: #b3261e; }
 .jp-nt span { color: #f1e6d0; font: 700 11px/1.15 var(--display); letter-spacing: .06em; text-transform: uppercase; } .jp-nt small { font-weight: 400; letter-spacing: 0; text-transform: none; opacity: .8; }
-.jp-mn { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 8px; font: 700 12px var(--display); font-style: normal; color: #fff; background: #33415c; } .jp-mn.hi { background: #1b7f45; } .jp-mn.lo { background: #b3261e; }   /* W7 */
+.jp-mn { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 2px; font: 700 12px var(--display); font-style: normal; color: #fff; background: #33415c; } .jp-mn.hi { background: #1b7f45; } .jp-mn.lo { background: #b3261e; }   /* W7 */
 .jp-ms-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; }
 .jp-m { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--draw); border-radius: 10px; background: var(--surface-2); color: var(--fg); text-decoration: none;
   transition: transform .16s ease, border-color .16s ease; } .jp-m:hover { transform: translateY(-3px); border-color: var(--accent); }

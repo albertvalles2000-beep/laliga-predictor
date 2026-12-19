@@ -78,6 +78,78 @@
     "La meta del conjunto malaguista es la de lograr un buen resultado que lo permita reengancharse a la lucha por la permanencia, que para lo mal que está yendo la temporada, el desfase con la salvación ahora mismo es de ocho puntos, una distancia considerable pero asumible.Este Rayo Vallecano-Málaga   "
    ],
    "error": null
+  },
+  "https://www.diariodesevilla.es/realbetis/athletic-betis-horario-ver-tv_0_2008769142.html": {
+   "src": "Diario de Sevilla",
+   "fecha": "2026-12-19T06:01",
+   "titulo": "Athletic-Betis: Horario y dónde ver por TV en directo el partido de la jornada 17 de LaLiga",
+   "canales": [
+    "DAZN"
+   ],
+   "frases": [
+    "El partido entre béticos y rojiblancos será retransmitido por DAZN y DAZN LaLiga."
+   ],
+   "error": null
+  },
+  "https://as.com/futbol/primera/a-que-hora-es-el-barcelona-real-sociedad-horario-tv-donde-y-como-ver-laliga-ea-sports-f202612-n/": {
+   "src": "AS",
+   "fecha": "2026-12-19T10:08",
+   "titulo": "¿A qué hora es el Barcelona - Real Sociedad? Horario, TV, dónde y cómo ver LaLiga EA Sports",
+   "canales": [
+    "M+ LaLiga"
+   ],
+   "frases": [
+    "El Barcelona - Real Sociedad de la jornada 17 de LaLiga EA Sports se podrá disfrutar en directo en televisión a través de Movistar Plus + por Movistar LaLiga y LaLiga 3 en Movistar   y en Orange  , LaLiga HDR en Movistar   y en Orange  , LaLiga TV Bar y LaLiga TV M4."
+   ],
+   "error": null
+  },
+  "https://www.marca.com/futbol/primera-division/2026/12/19/osasuna-villarreal-horario-donde-ver-tv-canal-partido-laliga-ea-sports.html": {
+   "src": "Marca",
+   "fecha": "2026-12-19T08:48",
+   "titulo": "Osasuna - Villarreal: horario, dónde ver en TV y canal del partido de LaLiga EA Sports",
+   "canales": [
+    "M+ LaLiga"
+   ],
+   "frases": [
+    "El partido entre Osasuna y Villarreal de la jornada 17 de LaLiga EA Sports se podrá ver por televisión en directo a través de Movistar LaLiga."
+   ],
+   "error": null
+  },
+  "https://www.estadiodeportivo.com/futbol/primera-division/horario-canal-y-donde-ver-en-tv-y-online-el-sevilla-racing-de-santander-de-laliga-20261219-552561.html": {
+   "src": "Estadio Deportivo",
+   "fecha": "2026-12-19T07:00",
+   "titulo": "Horario, canal y dónde ver en TV y online el Sevilla - Racing de Santander de LaLiga",
+   "canales": [
+    "DAZN"
+   ],
+   "frases": [
+    "El choque que enfrenta a nervionenses con ilicitanos podrá verse en abierto, ya que la plataforma DAZN ofrece el encuentro de manera gratuita tanto en su web como en sus aplicaciones para Smart TV, móvil y tablet."
+   ],
+   "error": null
+  },
+  "https://www.marca.com/futbol/primera-division/2026/12/19/sevilla-racing-santander-horario-donde-ver-hoy-tv-canal-partido-laliga-ea-sports.html": {
+   "src": "Marca",
+   "fecha": "2026-12-19T08:24",
+   "titulo": "Sevilla - Racing de Santander: horario, dónde ver hoy en TV y canal del partido de LaLiga EA Sports",
+   "canales": [
+    "DAZN"
+   ],
+   "frases": [
+    "El partido entre Sevilla y Racing de Santander de la jornada 17 de LaLiga EA Sports se podrá ver por televisión en directo a través del canal DAZN."
+   ],
+   "error": null
+  },
+  "https://www.marca.com/futbol/primera-division/2026/12/19/hora-valencia-espanyol-horario-ver-tv-online-partido-laliga-ea-sports.html": {
+   "src": "Marca",
+   "fecha": "2026-12-19T08:37",
+   "titulo": "A qué hora es el Valencia - Espanyol: horario y dónde ver en TV y online el partido de LaLiga EA Sports",
+   "canales": [
+    "M+ LaLiga"
+   ],
+   "frases": [
+    "El Valencia - Espanyol se podrá ver por televisión a través de Movistar LaLiga, disponible en la plataforma Movistar Plus+."
+   ],
+   "error": null
   }
  },
  "partidos": {
@@ -94,10 +166,18 @@
      [
       "AS",
       "https://as.com/futbol/primera/sevilla-racing-tv-horario-y-como-ver-laliga-ea-sports-online-hoy-f202612-n/"
+     ],
+     [
+      "Estadio Deportivo",
+      "https://www.estadiodeportivo.com/futbol/primera-division/horario-canal-y-donde-ver-en-tv-y-online-el-sevilla-racing-de-santander-de-laliga-20261219-552561.html"
+     ],
+     [
+      "Marca",
+      "https://www.marca.com/futbol/primera-division/2026/12/19/sevilla-racing-santander-horario-donde-ver-hoy-tv-canal-partido-laliga-ea-sports.html"
      ]
     ]
    },
-   "visto": "2026-12-18T22:15"
+   "visto": "2026-12-19T12:14"
   }
  }
 }

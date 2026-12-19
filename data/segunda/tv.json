@@ -86,7 +86,50 @@
     "El Real Sociedad B-Córdoba de la jornada 19 de LaLiga Hypermotion se podrá disfrutar en directo en televisión a través de LaLigaTV Hypermotion  ."
    ],
    "error": null
+  },
+  "https://www.marca.com/futbol/segunda-division/2026/12/19/sabadell-palmas-horario-donde-ver-tv-canal-partido-laliga-hypermotion.html": {
+   "src": "Marca",
+   "fecha": "2026-12-19T08:30",
+   "titulo": "Sabadell - Las Palmas: horario, dónde ver en TV y canal del partido de LaLiga Hypermotion",
+   "canales": [
+    "M+ LaLiga"
+   ],
+   "frases": [
+    "El partido entre Sabadell y Las Palmas de la jornada 19 de LaLiga Hypermotion se podrá ver por televisión en directo a través del canal Movistar LaLiga."
+   ],
+   "error": null
+  },
+  "https://www.marca.com/futbol/segunda-division/2026/12/19/burgos-cf-girona-horario-donde-ver-hoy-tv-canal-partido-laliga-hypermotion.html": {
+   "src": "Marca",
+   "fecha": "2026-12-19T08:55",
+   "titulo": "Burgos CF - Girona: horario, dónde ver hoy en TV y canal del partido de LaLiga Hypermotion",
+   "canales": [
+    "LaLiga TV Hypermotion"
+   ],
+   "frases": [
+    "El partido entre Burgos CF y Girona se podrá ver en televisión a través del canal LaLiga TV Hypermotion, accesible a través de las plataformas de pago que ofrecen dicho canal."
+   ],
+   "error": null
   }
  },
- "partidos": {}
+ "partidos": {
+  "2026-27_Burgos_Girona": {
+   "canales": [
+    "LaLiga TV Hypermotion"
+   ],
+   "fuentes": {
+    "LaLiga TV Hypermotion": [
+     [
+      "AS",
+      "https://as.com/futbol/segunda/burgos-girona-tv-horario-y-como-ver-laliga-hypermotion-online-f202612-n/"
+     ],
+     [
+      "Marca",
+      "https://www.marca.com/futbol/segunda-division/2026/12/19/burgos-cf-girona-horario-donde-ver-hoy-tv-canal-partido-laliga-hypermotion.html"
+     ]
+    ]
+   },
+   "visto": "2026-12-19T12:25"
+  }
+ }
 }

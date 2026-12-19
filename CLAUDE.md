@@ -18,6 +18,10 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   imagen. Las decisiones de detalle (alineados, espaciados, tamaños) las puede tomar Claude con una regla: que la
   experiencia sea perfecta y se note una web con rigor y currada, nada cutre; pero **se le enseña cómo queda antes** de
   actualizar lo público.
+- **Más autonomía** (19/12/2026: «no hace falta que me preguntes absolutamente todo, sé un poco más autónomo»): los
+  arreglos de formato y coherencia (lo que deja algo igual que el resto de la web, sin cambiar qué se enseña) los decide
+  y los aplica Claude sin preguntar uno por uno; se le enseña el antes y el después **en tanda** antes de actualizar lo
+  público. Se sigue preguntando (con boceto) por lo nuevo: secciones, datos o funciones que no existían.
 - Pensar mejoras de forma continua, tanto visuales como de análisis, y **preguntarle cuáles quiere** antes de
   hacerlas, con opciones de sí o no (pedido el 6/12/2026). No se hace una mejora que no haya aprobado; los arreglos
   de fallos sí se hacen y se cuentan.

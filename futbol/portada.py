@@ -1167,8 +1167,8 @@ def build() -> str:
                       f"<p><strong>{e(_nc(d['t'], lg))}</strong> · {e(d['txt'])}</p></div></div>" for i, (lg, d) in enumerate(dd_xs))
         rayas = "".join(f"<button type='button' aria-label='Dato {i + 1}' aria-pressed='{'true' if i == 0 else 'false'}' data-i='{i}'></button>"
                         for i in range(min(8, len(dd_xs))))
-        flechas = ("<span class='dd-fl'><button type='button' class='dd-f' data-d='-1' aria-label='Dato anterior'>‹</button>"
-                   "<button type='button' class='dd-f' data-d='1' aria-label='Dato siguiente'>›</button></span>")   # 10/12/2026: «una flechita para ir pasando»
+        flechas = ("<span class='dd-fl'><button type='button' class='dd-f' data-d='-1' aria-label='Dato anterior'></button>"
+                   "<button type='button' class='dd-f' data-d='1' aria-label='Dato siguiente'></button></span>")   # 10/12/2026: «una flechita para ir pasando»
         dato = (f"<section class='dd' aria-label='El dato' aria-live='polite'><h2 class='dd-h'>El dato</h2><div class='dd-v'>{sl_}</div>"
                 f"{f'<div class=dd-r><div class=dd-ry>{rayas}</div>{flechas}</div>' if len(dd_xs) > 1 else ''}</section>")
     # ---------- la temporada en cifras (28A, 10/12/2026): debajo de la clasificación, se cuentan solas al llegar ----------
@@ -1486,8 +1486,8 @@ PCSS = """
 .dd { position: relative; overflow: hidden; isolation: isolate; margin: 0 0 18px; padding: 18px 22px 20px; background: var(--navy, #12263a); color: #fff;
   box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 18px 36px -24px rgba(0,0,0,.7); }
 .dd::after { content: ""; position: absolute; right: -40px; top: 0; bottom: 0; width: 150px; background: #f0b23e; transform: skewX(-20deg); opacity: .12; z-index: -1; }
-.dd-h { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; font: 700 11.5px var(--display); letter-spacing: .12em; text-transform: uppercase; color: #ffd28a; }
-.dd-h::before { content: ""; width: 7px; height: 15px; background: #f0b23e; transform: skewX(-16deg); }
+.dd-h { display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin: 0 0 14px; font: 400 20px/1 var(--titular, "Anton", sans-serif); letter-spacing: .03em; text-transform: uppercase; color: #fff; }
+.dd-h::before { content: ""; width: 8px; height: 20px; background: #f0b23e; transform: skewX(-16deg); }
 .dd-v { display: grid; }
 .dd-s { grid-area: 1 / 1; display: flex; gap: 18px; align-items: center; min-width: 0; opacity: 0; visibility: hidden; transform: translateX(30px);
   transition: opacity .45s, transform .45s cubic-bezier(.2,.8,.2,1), visibility 0s .45s; }
@@ -1506,9 +1506,11 @@ PCSS = """
 .dd-ry button[aria-pressed="true"] { background-image: linear-gradient(#f0b23e, #f0b23e); flex-basis: 34px; }
 .dd-ry button:hover { background-image: linear-gradient(rgba(255,255,255,.6), rgba(255,255,255,.6)); } .dd-ry button:focus-visible { outline: 2px solid #f0b23e; outline-offset: 3px; }
 .dd-fl { display: flex; gap: 8px; flex: none; }
-.dd-f { width: 36px; height: 36px; display: grid; place-items: center; padding: 0 0 3px; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; background: transparent;
-  color: #f0b23e; font: 400 26px/1 var(--titular, "Anton", sans-serif); cursor: pointer; transition: background-color .2s, border-color .2s, transform .2s; }
-.dd-f:hover { background: rgba(255,255,255,.12); border-color: #f0b23e; transform: scale(1.08); }
+.dd-f { position: relative; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: #1d3d5c; box-shadow: inset 0 -3px 0 #f0b23e;
+  font-size: 0; color: transparent; cursor: pointer; transition: background-color .15s; }
+.dd-f::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -6px 0 0 -6px; width: 8px; height: 8px; border-right: 2px solid #f0b23e; border-bottom: 2px solid #f0b23e; transform: translateX(-2px) rotate(-45deg); }
+.dd-f[data-d="-1"]::after { transform: translateX(2px) rotate(135deg); }
+.dd-f:hover { background: #24496d; }
 .dd-f:focus-visible { outline: 2px solid #f0b23e; outline-offset: 3px; }
 .dd.atras .dd-s:not(.on) { transform: translateX(-30px); } .dd.atras .dd-s.out { transform: translateX(30px); }
 @media (max-width: 560px) { .dd { padding: 16px 16px 18px; } .dd-s { gap: 12px; align-items: flex-start; } .dd-t b { font-size: 34px; } .dd-t p { font-size: 13.5px; } }

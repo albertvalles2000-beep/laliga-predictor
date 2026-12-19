@@ -2,10 +2,10 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 41% / 30% / 28% · solo modelo (sin cuotas): 40% / 30% / 30%
-- +2,5: 34% · ambos marcan: 43%
-- Córners esperados [5.626526370169713, 3.307112276652413] · tarjetas [2.8749828228946854, 2.604285404148875] · faltas totales 26.58911519063475 · tiros [14.693220936735885, 10.218892806180955]
-- Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
+- 1X2 final: 54% / 25% / 22% · solo modelo (sin cuotas): 40% / 30% / 30%
+- +2,5: 49% · ambos marcan: 53%
+- Córners esperados [5.2946202189064655, 3.312941884812435] · tarjetas [3.13884482167813, 2.6250296867970726] · faltas totales 27.783896440184275 · tiros [14.679122789567632, 10.680023404242782]
+- Cuotas 1X2 [1.89, 3.32, 3.84] · +2,5 2.01 · movimiento: {'desde': '2026-12-18T16:41', 'hasta': '2026-12-19T12:25', 'cuota_local': [np.float64(1.89), np.float64(1.89)], 'cuota_empate': [np.float64(3.32), np.float64(3.32)], 'cuota_visitante': [np.float64(3.84), np.float64(3.84)], 'cambio_prob_local_pp': np.float64(0.0)}
 
 ## Cómo llegan
 - Sabadell: 15/11 en Eldense 0-2 P | 21/11 vs Granada 1-1 E | 27/11 en Leganés 0-0 E | 05/12 vs Eibar 0-0 E | 12/12 en Cádiz 2-2 E
@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Sabadell": {"dias_descanso": 6.90625, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 879.2405099286975}, "Las Palmas": {"dias_descanso": 6.708333333333333, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 1471.0137144958587}} · viaje visitante 2181.2048403715085 km
 ## Clima
-- {'temperatura': 17.5, 'lluvia_mm': 0.0, 'viento_kmh': 13.0}
+- {'temperatura': 16.3, 'lluvia_mm': 0.0, 'viento_kmh': 8.3}
 
 ## Estilo (media liga entre paréntesis)
 - Sabadell: posesión 49 % (49 %) · pases 377 · precisión 76 % · centros sin dato · juego directo sin dato · entradas 15,0 · despejes 29,5 · faltas 15,5 · concede: tiros 10,0, córners 3,8, centros sin dato
@@ -38,24 +38,32 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Sabadell ~48 %; tiros esperados Sabadell 15,5 · Las Palmas 9,5.
-- Marca primero el Sabadell (50 %): Tendría mucho ganado (el Sabadell gana 7 de cada 10 veces), pero Las Palmas empata o remonta en el 30 % de los casos. Por delante, el Sabadell suele echarse atrás y genera un 21 % menos de peligro. Las Palmas aprieta cuando pierde y genera un 20 % más de peligro.
-- Marca primero Las Palmas (37 %): Tendría mucho ganado (Las Palmas gana 6 de cada 10 veces), pero el Sabadell empata o remonta en el 42 % de los casos. Por delante, Las Palmas suele echarse atrás y genera un 24 % menos de peligro. El Sabadell aprieta cuando pierde y genera un 21 % más de peligro.
-- Sin goles (12 %): El primer gol puede tardar. En un 30 % de los casos no llega hasta la segunda parte.
+- Arranque: posesión esperada de Sabadell ~47 %; tiros esperados Sabadell 16,0 · Las Palmas 9,4.
+- Marca primero el Sabadell (62 %): Lo normal es que lo cierre: el Sabadell gana 8 de cada 10 veces que se adelanta. Por delante, el Sabadell suele echarse atrás y genera un 21 % menos de peligro. Las Palmas aprieta cuando pierde y genera un 20 % más de peligro.
+- Marca primero Las Palmas (32 %): Ni con el gol a favor sería favorito: el Sabadell empata o remonta en el 56 % de los casos. Por delante, Las Palmas suele echarse atrás y genera un 24 % menos de peligro. El Sabadell aprieta cuando pierde y genera un 21 % más de peligro.
+- Sin goles (7 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Sabadell: corners_local: media 5,7 · ≥3: 87 % · ≥5: 62 % · ≥7: 36 % | tiros_local: media 15,5 · ≥13: 68 % · ≥15: 54 % · ≥17: 40 %
-- Las Palmas: corners_visitante: media 3,4 · ≥1: 95 % · ≥2: 81 % · ≥3: 62 % | tiros_visitante: media 9,5 · ≥7: 76 % · ≥9: 56 % · ≥11: 36 %
+- Sabadell: corners_local: media 5,5 · ≥3: 86 % · ≥5: 59 % · ≥7: 33 % | tiros_local: media 16,0 · ≥14: 64 % · ≥16: 50 % · ≥18: 37 %
+- Las Palmas: corners_visitante: media 3,4 · ≥1: 95 % · ≥2: 81 % · ≥3: 62 % | tiros_visitante: media 9,4 · ≥7: 76 % · ≥9: 55 % · ≥11: 35 %
 
-## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Sabadell': '4-4-2', 'Las Palmas': '4-4-2'}
-- Sabadell: Diego Fuoli (G), Ton Ripoll (RM), Joel Priego (AM), Ángel Baena (CF-L), Óscar Sanz (CD-R), Edgar González (CD), Pere Pons (CM-L), Gerard Fornés (CD-L), Yanis Rahmani (CF-R), Miquel Codina (LM), Quadri Liameed (CM-R)
-- Las Palmas: Caro (G), Iván Jaime (RM), Kirian Rodríguez (CM-L), Enzo Loiodice (CM-R), Manu Fuster (CF-L), Juanma Herzog (CD-L), Adrián Rodríguez Del Rosario (LB), Álex Suárez (CD-R), Marvin (RB), Ale García (LM), Elias Romero (LM)
+## Once (once confirmado (ESPN)) · formación habitual {'Sabadell': '4-4-2', 'Las Palmas': '4-4-2'}
+- Sabadell: Diego Fuoli (G), Miquel Codina (LM), José Luis Català Vázquez (CD-R), Óscar Sanz (CD-R), Edgar González (CD), Quadri Liameed (CM-R), Pere Pons (CM-L), Urri (CM-R), Ton Ripoll (RM), Joel Priego (AM), Alain Ribeiro (F)
+- Las Palmas: Adri Suárez (None), Álex Suárez (CD-R), Juanma Herzog (CD-L), Valentín Pezzolesi (RB), Marvin (RB), Iñaki González (CM-L), Iván Jaime (RM), Ale García (LM), Kirian Rodríguez (CM-L), Manu Fuster (CF-L), Jefté (F)
 
 ## Convocatoria y bajas
-**ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
+Lista oficial del partido (ESPN): manda sobre cualquier noticia. Quien está en el banquillo es suplente, no baja.
+- Sabadell · once: Diego Fuoli, Miquel Codina, José Luis Català Vázquez, Óscar Sanz, Edgar González, Quadri Liameed, Pere Pons, Urri, Ton Ripoll, Joel Priego, Alain Ribeiro
+  banquillo: Pipa, Eneko Aguilar, Yanis Rahmani, Quim Utgés, Xavi Moreno, Jose Ortega, Juan Carlos Lázaro Cervera, Ángel Baena, Nikolai Óbolo, Gastón Valles, Marc Vidal, Javi López
+- Las Palmas · once: Adri Suárez, Álex Suárez, Juanma Herzog, Valentín Pezzolesi, Marvin, Iñaki González, Iván Jaime, Ale García, Kirian Rodríguez, Manu Fuster, Jefté
+  banquillo: Enzo Loiodice, Rafa Cruz, Mateo Acimovic, Nicholas Opoku, Sergio Ruiz, Jeredian José López Méndez, Jorge Valverde, Giovanni Bonfanti, Sandro, Elias Romero, Adrián Rodríguez Del Rosario, Andrés Rodríguez
 - Bajas registradas de Sabadell: Nicholas Gioacchini (https://www.infobae.com/espana/agencias/2026/12/04/el-sabadell-y-el-eibar-quieren-pasar-pagina-de-la-mala-imagen-copera/)
+  · prensa 2026-12-18T23:39 AS: Alineación posible de Las Palmas contra el Sadabell en LaLiga Hypermotion — https://as.com/futbol/segunda/alineacion-posible-de-las-palmas-contra-el-sadabell-en-laliga-hypermotion-f202612-n/
   · prensa 2026-12-18T08:07 Mundo Deportivo: Edgar, una pieza de confianza para el Sabadell — https://www.mundodeportivo.com/futbol/sabadell/20261218/1004264505/edgar-pieza-confianza-sabadell.html
   · prensa 2026-12-16T09:57 Mundo Deportivo: Priego deja su futuro en el aire: "Me he sentido muy cómodo aquí, pero nunca se sabe" — https://www.mundodeportivo.com/futbol/sabadell/20261216/1004263720/priego-deja-futuro-aire-me-he-sentido-comodo-nunca.html
 - Bajas registradas de Las Palmas: Jeremía Recoba (https://www.mundodeportivo.com/futbol/ud-las-palmas/20261205/1004259424/seis-partidos-sancion-jugador-palmas-recoba.html), Jesé (https://www.infobae.com/espana/agencias/2026/12/12/jese-sera-baja-por-sancion-en-sabadell-pero-se-asegura-jugar-el-derbi-ante-el-tenerife/)
+  · prensa 2026-12-18T23:39 AS: Alineación posible de Las Palmas contra el Sadabell en LaLiga Hypermotion — https://as.com/futbol/segunda/alineacion-posible-de-las-palmas-contra-el-sadabell-en-laliga-hypermotion-f202612-n/
+  · prensa 2026-12-18T22:18 Canarias7: El ascenso de la UD en 2015 vuelve a unir a sus protagonistas en una noche de nostalgia amarilla — https://www.canarias7.es/deportes/ud-las-palmas/ascenso-2015-vuelve-unir-protagonistas-noche-nostalgia-20261218230757-nt.html
+  · prensa 2026-12-18T11:46 Canarias7: La UD Las Palmas sondea fichar al veterano Rubén Vezo para la defensa y Adam Arvelo se va al Torremolinos — https://www.canarias7.es/deportes/ud-las-palmas/palmas-sondea-fichar-veterano-ruben-vezo-defensa-20261218120116-nt.html
   · prensa 2026-12-17T16:24 Marca: Las Palmas, finalmente, busca reforzar la portería en enero — https://www.marca.com/futbol/las-palmas/2026/12/17/palmas-finalmente-busca-reforzar-porteria-enero.html
   · prensa 2026-12-16T21:58 Canarias7: Ramírez: «No existe fractura social, hemos vendido el 50% de las entradas para el derbi y mínimo habrá 20.000 personas en las gradas» — https://www.canarias7.es/deportes/ud-las-palmas/ramirez-existe-fractura-social-vendido-entradas-derbi-20261216204740-nt.html
   · prensa 2026-12-15T21:16 Canarias7: Rafa Cruz vuelve entre collejas y felicitaciones con el desafío de ser en la UD el mismo de Catar — https://www.canarias7.es/deportes/ud-las-palmas/rafa-cruz-vuelve-collejas-felicitaciones-desafio-catar-20261215221550-nt.html
@@ -67,51 +75,50 @@
 - Las Palmas · sancionados: Jesé (ciclo de amarillas (5.ª), titular 90% de los últimos 10) · apercibidos: Giovanni Bonfanti (4 am.)
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
-- Atacan Sabadell por banda R: Ton Ripoll 1.0 rec  VS  Adrián Rodríguez Del Rosario 1.1 com / 0.12 am, Ale García 1.0 com / 0.17 am, Elias Romero 1.5 com / 0.46 am (riesgo tarjeta 0.744)
+- Atacan Sabadell por banda L: Miquel Codina 1.0 rec  VS  Valentín Pezzolesi 1.6 com / 0.30 am, Marvin 1.2 com / 0.38 am, Iván Jaime 1.0 com / 0.22 am (riesgo tarjeta 0.849)
 - Atacan Las Palmas por banda R: Iván Jaime 2.6 rec  VS  Miquel Codina 1.3 com / 0.22 am (riesgo tarjeta 0.572)
-- Atacan Sabadell por banda L: Miquel Codina 1.0 rec  VS  Iván Jaime 1.0 com / 0.22 am, Marvin 1.2 com / 0.38 am (riesgo tarjeta 0.566)
-- Atacan Las Palmas por banda L: Ale García 1.3 rec, Elias Romero 1.2 rec  VS  Ton Ripoll 1.2 com / 0.16 am (riesgo tarjeta 0.398)
+- Atacan Las Palmas por banda L: Ale García 1.3 rec  VS  Ton Ripoll 1.2 com / 0.16 am (riesgo tarjeta 0.203)
+- Atacan Sabadell por banda R: Ton Ripoll 1.0 rec  VS  Ale García 1.0 com / 0.17 am (riesgo tarjeta 0.172)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Sabadell · amenaza: Yanis Rahmani (2.2 tiros/90, 0.12 goles/90), Joel Priego (2.0 tiros/90, 0.03 goles/90), Ángel Baena (1.6 tiros/90, 0.16 goles/90) · provocan faltas: Yanis Rahmani (2.7 faltas recibidas/90), Ángel Baena (1.7 faltas recibidas/90) · tarjetas: Óscar Sanz (0.44 amarillas/90), Edgar González (0.29 amarillas/90), Pere Pons (0.23 amarillas/90)
-- Las Palmas · amenaza: Manu Fuster (2.0 tiros/90, 0.22 goles/90), Ale García (1.7 tiros/90, 0.26 goles/90), Iván Jaime (1.9 tiros/90, 0.12 goles/90) · provocan faltas: Iván Jaime (2.6 faltas recibidas/90), Manu Fuster (2.4 faltas recibidas/90) · tarjetas: Elias Romero (0.46 amarillas/90), Marvin (0.38 amarillas/90), Álex Suárez (0.30 amarillas/90)
+- Sabadell · amenaza: Alain Ribeiro (2.7 tiros/90, 0.40 goles/90), Joel Priego (2.0 tiros/90, 0.03 goles/90), Miquel Codina (1.2 tiros/90, 0.11 goles/90) · provocan faltas: Quadri Liameed (1.4 faltas recibidas/90), Urri (1.2 faltas recibidas/90) · tarjetas: Óscar Sanz (0.44 amarillas/90), Urri (0.30 amarillas/90), Edgar González (0.29 amarillas/90)
+- Las Palmas · amenaza: Jefté (2.9 tiros/90, 0.57 goles/90), Manu Fuster (2.0 tiros/90, 0.22 goles/90), Ale García (1.7 tiros/90, 0.26 goles/90) · provocan faltas: Iván Jaime (2.6 faltas recibidas/90), Manu Fuster (2.4 faltas recibidas/90) · tarjetas: Marvin (0.38 amarillas/90), Álex Suárez (0.30 amarillas/90), Valentín Pezzolesi (0.30 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.1 · ≥1: 68% · ≥2: 31% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 0.9 · ≥1: 59% · ≥2: 22% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.0 · ≥1: 87% · ≥2: 60% · ≥3: 33% · ≥4: 15% · ≥5: 5% · ≥6: 2%
-- goles_1a_parte: media 0.9 · ≥1: 58% · ≥2: 22% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%
+- goles_local: media 1.6 · ≥1: 81% · ≥2: 49% · ≥3: 23% · ≥4: 8% · ≥5: 3% · ≥6: 1%
+- goles_visitante: media 1.0 · ≥1: 61% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- goles_total: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%
+- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - tiros_local: media 14.7 · ≥10: 88% · ≥12: 75% · ≥14: 58% · ≥16: 40% · ≥18: 25% · ≥20: 14%
-- tiros_visitante: media 10.2 · ≥8: 76% · ≥9: 66% · ≥10: 55% · ≥11: 44% · ≥12: 34% · ≥13: 25%
-- tiros_puerta_local: media 4.4 · ≥2: 93% · ≥3: 82% · ≥4: 64% · ≥5: 45% · ≥6: 28% · ≥7: 16%
-- tiros_puerta_visitante: media 3.5 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 46% · ≥5: 27% · ≥6: 14%
-- corners_local: media 5.6 · ≥3: 90% · ≥4: 79% · ≥5: 64% · ≥6: 48% · ≥7: 34% · ≥8: 22%
-- corners_visitante: media 3.3 · ≥1: 95% · ≥2: 82% · ≥3: 62% · ≥4: 42% · ≥5: 25% · ≥6: 13%
-- corners_total: media 8.9 · ≥6: 86% · ≥7: 76% · ≥8: 65% · ≥9: 53% · ≥10: 40% · ≥11: 30%
-- tarjetas_local: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 32% · ≥5: 16% · ≥6: 7%
-- tarjetas_visitante: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%
-- tarjetas_total: media 5.5 · ≥3: 91% · ≥4: 80% · ≥5: 64% · ≥6: 47% · ≥7: 31% · ≥8: 19%
-- faltas_total: media 26.6 · ≥22: 84% · ≥24: 72% · ≥26: 57% · ≥28: 42% · ≥30: 28% · ≥32: 17%
-- posesion_local: media 45.6 · ≥35: 93% · ≥40: 79% · ≥45: 56% · ≥50: 31% · ≥55: 12% · ≥60: 3%
-- ambos_marcan: 43%
-- resultado: 1 41% · X 30% · 2 28%
+- tiros_visitante: media 10.7 · ≥8: 79% · ≥9: 70% · ≥10: 60% · ≥11: 49% · ≥12: 39% · ≥13: 30%
+- tiros_puerta_local: media 4.6 · ≥2: 94% · ≥3: 84% · ≥4: 67% · ≥5: 49% · ≥6: 31% · ≥7: 18%
+- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 88% · ≥3: 70% · ≥4: 49% · ≥5: 30% · ≥6: 16%
+- corners_local: media 5.3 · ≥3: 88% · ≥4: 75% · ≥5: 59% · ≥6: 43% · ≥7: 29% · ≥8: 18%
+- corners_visitante: media 3.3 · ≥1: 95% · ≥2: 82% · ≥3: 63% · ≥4: 42% · ≥5: 25% · ≥6: 13%
+- corners_total: media 8.6 · ≥6: 84% · ≥7: 73% · ≥8: 61% · ≥9: 49% · ≥10: 36% · ≥11: 26%
+- tarjetas_local: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 61% · ≥4: 38% · ≥5: 21% · ≥6: 10%
+- tarjetas_visitante: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%
+- tarjetas_total: media 5.8 · ≥3: 93% · ≥4: 83% · ≥5: 68% · ≥6: 52% · ≥7: 36% · ≥8: 22%
+- faltas_total: media 27.8 · ≥23: 84% · ≥25: 73% · ≥27: 58% · ≥29: 43% · ≥31: 30% · ≥33: 18%
+- posesion_local: media 45.3 · ≥35: 92% · ≥40: 78% · ≥45: 54% · ≥50: 29% · ≥55: 11% · ≥60: 3%
+- ambos_marcan: 53%
+- resultado: 1 54% · X 25% · 2 22%
 
 ## Cara a cara
 - (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
+- Sabadell 2026-12-18 [] Albert Sánchez: "El Sabadell es un equipo que a su estilo es superreconocible; va a ser un choque de estilos"
 - Sabadell 2026-12-18 [] Edgar, una pieza de confianza para el Sabadell
 - Sabadell 2026-12-14 [] Un Sabadell de vuelo sostenido
 - Sabadell 2026-12-12 [] 2-2: El Sabadell reacciona y salva un empate ante el Cádiz
-- Sabadell 2026-12-12 [] "El Sabadell te exige estar muy concentrado, sus números no hacen justicia a sus ocasiones"
-- Sabadell 2026-12-12 [] El Sabadell busca en Cádiz el impulso que necesita
 - Las Palmas 2026-12-15 ['lesión'] Una rotura fibrilar en el isquiotibial izquierdo podría dejar a Caro sin el derbi
-- Las Palmas 2026-12-17 [] Las Palmas, finalmente, busca reforzar la portería en enero
-- Las Palmas 2026-12-17 [] Ramírez le pone picante al derbi y le deja un recado a su entrenador: "Míster, hay que arreglar esto"
-- Las Palmas 2026-12-15 [] El Estadio de Gran Canaria pone la primera piedra de su nueva era
-- Las Palmas 2026-12-15 [] Rafa Cruz regresa a Las Palmas con la Bota de Bronce y el objetivo de convencer a Albert Sánchez
+- Las Palmas 2026-12-19 [] C.E Sabadell - UD Las Palmas: el conjunto amarillo sale con Iñaki por Loiodice y Adri Suárez y Jefté
+- Las Palmas 2026-12-18 [] Alineación posible de Las Palmas contra el Sadabell en LaLiga Hypermotion
+- Las Palmas 2026-12-18 [] Tenerife y Las Palmas, unidos por el Teide de Oro
+- Las Palmas 2026-12-18 [] La UD Las Palmas ejerce la renovación automática del delantero Elías Romero hasta 2029
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.
