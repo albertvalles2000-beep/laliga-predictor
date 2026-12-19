@@ -300,6 +300,13 @@
    "estado": "descartado",
    "nota": "Margen con la diferencia más concentrada (V1 Dixon-Coles, V1b bivariante, V2 exp(-k(|d|-1))): V2 mejora margen y marcador en las cuatro celdas pero menos del 0,5 % en tres; local por 1 sigue corto; 2026-27 empeora.",
    "probado": "2026-12-19"
+  },
+  "campo|corners-tiros": {
+   "primera_vez": "2026-12-19",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Factor de campo en Más córners/tiros/a puerta: ninguna celda llega al -0,5 %; las medias cuadran y el exceso del Local es de temporadas sueltas (Primera 2024-25). Pista: córners del local en Segunda desde 2024-25.",
+   "probado": "2026-12-19"
   }
  },
  "semanas": [

@@ -175,6 +175,7 @@ Lo último que paró el revisor:
 - bloque-bajo|tiros · desde 2026-12-19 (0 semanas) · Tiros contra un rival que se repliega (20/12): despejes κ −0,02/0,00, Primera +0,01/0,00 %; desde fuera κ −0,02/+0,11, +0,09/+0,31 %; con la fuerza de las cuotas +0,04/+0,06 %; Segunda sin dato en 2024-26. Por quintiles, real/panel 0,99-1,02 sin orden. · `bloque-bajo|tiros`
 - igual|tarjetas-corners-tiros · desde 2026-12-19 (0 semanas) · Igual con los dos equipos relacionados (V1 gamma, V1b Poisson bivariante, V2 peso): ninguna celda llega al -0,5 % de log-loss; tarjetas Primera -0,30 % en 24-26 y +0,46 % en 22-24 con V1b; córners y tiros ya cuadran. · `igual|tarjetas-corners-tiros`
 - margen|local-por-1 · desde 2026-12-19 (0 semanas) · Margen con la diferencia más concentrada (V1 Dixon-Coles, V1b bivariante, V2 exp(-k(|d|-1))): V2 mejora margen y marcador en las cuatro celdas pero menos del 0,5 % en tres; local por 1 sigue corto; 2026-27 empeora. · `margen|local-por-1`
+- campo|corners-tiros · desde 2026-12-19 (0 semanas) · Factor de campo en Más córners/tiros/a puerta: ninguna celda llega al -0,5 %; las medias cuadran y el exceso del Local es de temporadas sueltas (Primera 2024-25). Pista: córners del local en Segunda desde 2024-25. · `campo|corners-tiros`
 
 ## Ya no aparecen
 - Segunda · partidos del Córdoba: la lectura se cumple un 85 % (prometía 66 %, 60 puntos) · desde 2026-12-01 (2 semanas) · `equipo|Segunda|Córdoba`
