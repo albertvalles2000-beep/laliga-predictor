@@ -286,6 +286,13 @@
    "estado": "descartado",
    "nota": "Tiros contra un rival que se repliega (20/12): despejes κ −0,02/0,00, Primera +0,01/0,00 %; desde fuera κ −0,02/+0,11, +0,09/+0,31 %; con la fuerza de las cuotas +0,04/+0,06 %; Segunda sin dato en 2024-26. Por quintiles, real/panel 0,99-1,02 sin orden.",
    "probado": "2026-12-19"
+  },
+  "igual|tarjetas-corners-tiros": {
+   "primera_vez": "2026-12-19",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Igual con los dos equipos relacionados (V1 gamma, V1b Poisson bivariante, V2 peso): ninguna celda llega al -0,5 % de log-loss; tarjetas Primera -0,30 % en 24-26 y +0,46 % en 22-24 con V1b; córners y tiros ya cuadran.",
+   "probado": "2026-12-19"
   }
  },
  "semanas": [
