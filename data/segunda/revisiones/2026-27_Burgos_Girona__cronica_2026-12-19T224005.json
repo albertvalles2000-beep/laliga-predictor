@@ -1,0 +1,237 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Partido abierto en El Plantío, sin un favorito claro",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Burgos 34 %, empate 27 %, Girona 39 %; previa: «con el partido abierto»"
+    },
+    {
+      "texto": "Entre dos aspirantes al playoff",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Duelo directo por el playoff»"
+    },
+    {
+      "texto": "Esperábamos el balón repartido y un Burgos que rematara bastante más que el Girona",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «con el balón repartido y un Burgos que rematará bastante más»"
+    },
+    {
+      "texto": "Esperábamos un primer gol con mucho peso",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El primer gol pesará mucho»"
+    },
+    {
+      "texto": "Aunque con el Burgos capaz de empatar o remontar si se adelantaba el Girona",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Marca primero el Girona. El Burgos empata o remonta muchas veces en ese caso»"
+    },
+    {
+      "texto": "Con la duda de cómo llegaría el Girona tras la Copa del miércoles",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «lo que le pese la Copa del miércoles»"
+    },
+    {
+      "texto": "El Burgos ganó 3-1 a un Girona que acabó con nueve",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 3-1; rojas Beltrán 44' y Gazzaniga 61'"
+    },
+    {
+      "texto": "El Burgos remontó con uno más",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Descanso 0-1; el 2-1 (66') llegó con 10 contra 9 tras la roja de Gazzaniga (61')"
+    },
+    {
+      "texto": "Asprilla adelantó al Girona en el 35'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 35' Goal, Yáser Asprilla (MD: 36')"
+    },
+    {
+      "texto": "Con un disparo potente que Cantero llegó a tocar",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «potentísimo lanzamiento directo que Cantero no consiguió repeler, pese a contactar con el balón» (fue de falta directa, AS y MD)"
+    },
+    {
+      "texto": "En el 40', Ais Reig expulsó a Lizancos por un empujón a Izan",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 40' Red Card Álex Lizancos; MD: «Saúl Ais expulsó a Lizancos por un empujón sobre Izan»"
+    },
+    {
+      "texto": "Fran Beltrán vio dos amarillas casi seguidas en el 44'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: amarilla 43' y roja 44'; MD: «dos amarillas en apenas un minuto»"
+    },
+    {
+      "texto": "Llabrés empató en el 61' con un tiro que tocó en Francés",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 61' Goal Javi Llabrés; MD: «cuyo disparo se desvió en Francés» (61')"
+    },
+    {
+      "texto": "En la celebración Gazzaniga empujó a Karrikaburu y se fue a la calle",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 61' Red Card Gazzaniga; MD: «Karrikaburu celebró el tanto ante Gazzaniga y el argentino cayó en la provocación, empujando al delantero»"
+    },
+    {
+      "texto": "Con diez contra nueve, Curro hizo el 2-1 en el 66' tras un balón suelto en el área",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 66' Goal Curro; MD: «aprovechó un balón que quedó muerto ante un Krapyvtsov recién incorporado»"
+    },
+    {
+      "texto": "Lencina, que había salido en el 76'",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Narración: 76' Substitution, entra Santiago Lencina por Pablo Galdames"
+    },
+    {
+      "texto": "Lencina cerró el partido en el 83'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 83' Goal Santiago Lencina"
+    },
+    {
+      "texto": "Con su primer gol en Liga con el Burgos",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "ESPN, las 19 jornadas de Liga del Burgos 2026-27: el 83' ante el Girona es el único gol de Santiago Lencina (cedido por River en agosto de 2026)"
+    },
+    {
+      "texto": "El Burgos remató 14 veces, cuatro a puerta, por ocho del Girona",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 14 / 8, a puerta 4 / 3"
+    },
+    {
+      "texto": "El Burgos remató casi el doble que el Girona",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "14 / 8"
+    },
+    {
+      "texto": "El Burgos acabó con el 53 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Posesión del local: 53 %"
+    },
+    {
+      "texto": "Cifras cercanas a lo previsto que llegaron sobre todo con uno más",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura: posesión ~49 % (real 53), tiros ~15,3 (real 14)"
+    },
+    {
+      "texto": "En la primera parte el Girona llegó a tener cerca del 70 % de la posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «llegaron a registrar cerca del 70% de posesión»"
+    },
+    {
+      "texto": "No se le notó la derrota de Copa ante el Alavés",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "MD: «versión muy distinta a la del pasado miércoles frente al Alavés»; «dos derrotas consecutivas entre Liga y Copa»"
+    },
+    {
+      "texto": "El Girona se adelantó y el Burgos le dio la vuelta, como se veía posible en ese caso, aunque con las expulsiones de por medio",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Cronología: 0-1 (35'), 1-1 (61'), 2-1 (66'), 3-1 (83'); previa: «Marca primero el Girona. El Burgos empata o remonta muchas veces en ese caso»; rojas 40', 44' y 61'"
+    },
+    {
+      "texto": "Por delante desde el 66' y con un jugador más, el Burgos tuvo el balón sin necesidad de buscar el área",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Cronología: 2-1 en el 66' con 10 contra 9; causa apuntada (MD)"
+    },
+    {
+      "texto": "Sus córners se quedaron en uno, cuando suele sacar cinco",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística: córners 1 / 3; previa: «El Burgos saca cinco por partido» (dossier: media 5,4 en casa)"
+    },
+    {
+      "texto": "Las nueve amarillas y las tres rojas pasaron de largo lo previsto en tarjetas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: amarillas 5 / 4, rojas 1 / 2; tesis 7 (al menos cuatro tarjetas): real 12"
+    },
+    {
+      "texto": "En la quiniela salió el 1",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Victoria local 3-1"
+    },
+    {
+      "texto": "Un partido que decidieron las expulsiones",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración (apoyada en MD y AS)"
+    },
+    {
+      "texto": "Acertamos: el Burgos remató más que el Girona, 14 a ocho, y tiró cuatro veces a puerta",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 y 3 [acierto]; lectura «Burgos tira tanto o más» ✓; estadística 14 / 8, 4 a puerta"
+    },
+    {
+      "texto": "Acertamos: el Burgos tuvo al menos el 43 % del balón (acabó con el 53 %)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto], real 53,1"
+    },
+    {
+      "texto": "Acertamos: el Girona remató ocho veces y tiró tres a puerta (se esperaban al menos ocho y dos)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 y 6 [acierto], reales 8 y 3"
+    },
+    {
+      "texto": "Acertamos: partido de muchas tarjetas: nueve amarillas y tres rojas",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [acierto], real 12 = 9 amarillas + 3 rojas (estadística oficial 5 / 4 y 1 / 2)"
+    },
+    {
+      "texto": "Acertamos: el Burgos volvió a ganar en El Plantío: el 1 de la quiniela",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "3-1; su anterior partido en casa fue un 4-3 al Cádiz (07/12, fd_2627)"
+    },
+    {
+      "texto": "Fallamos: el Burgos sacó un córner y se esperaban al menos cuatro",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [fallo], real 1"
+    },
+    {
+      "texto": "Fallamos: el balón no estuvo repartido en la primera parte: el Girona llegó a tener cerca del 70 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "MD: cerca del 70 % de posesión del Girona; la previa esperaba el balón repartido (la tesis de posesión, sobre el partido entero, fue acierto)"
+    },
+    {
+      "texto": "Fallamos: la Copa no pesó en el Girona, que mandó hasta las expulsiones",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "MD: el Girona asumió la iniciativa y dominó en la primera parte; la previa dejaba en duda lo que pesaría la Copa"
+    }
+  ],
+  "resumen": "Segunda vuelta: 38 afirmaciones comprobadas, todas ok u opinión; las seis frases cambiadas quedan bien y no hay nada que corregir.",
+  "match_id": "2026-27_Burgos_Girona",
+  "clase": "cronica",
+  "huella": "0c76ce411ddccb4dc95170b7e155dcd1ae366f54b55fee55956fa25cc6c676e7",
+  "hecha": "2026-12-19T22:40:05.566444+00:00"
+}

@@ -1,0 +1,220 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Previsión: partido abierto, sin favorito claro y con goles",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Cómo puede ir»: «Partido abierto, sin un favorito claro, y con goles»; probabilidades 33/23/44"
+    },
+    {
+      "texto": "Esperábamos un Córdoba con el balón y mucho volumen de remate ante un Sanse que concede bastante, y un filial con gol suficiente para hacerle daño",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases» y «El volumen del Córdoba» (el Sanse concede casi 14 tiros; el filial tiene gol suficiente para castigarle)"
+    },
+    {
+      "texto": "Empate a dos en Zubieta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 2-2; prensa (AS, MD): Zubieta"
+    },
+    {
+      "texto": "El Sanse en inferioridad desde el 60'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 60' Red Card, Aitor Fraga"
+    },
+    {
+      "texto": "Marchal adelantó al filial en el 7' tras un pase atrás de Lebarbier",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 7' Goal Alex Marchal; MD y AS: Lebarbier pisó línea de fondo y puso el centro/cesión atrás"
+    },
+    {
+      "texto": "Eder García empató en el 22' con un balón que soltó Fraga",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 22' Goal Eder García; MD: Fraga no pudo quedarse con el balón a la salida de un córner; AS: no acertó a blocar"
+    },
+    {
+      "texto": "Percan, servido por Budesca, hizo el 1-2 en el 39'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 39' Goal Percan; narración MD: «Asistencia de Daniel Budesca con un centro al área»"
+    },
+    {
+      "texto": "Con su décimo gol (Percan)",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica de Mundo Deportivo: «Su décimo tanto»"
+    },
+    {
+      "texto": "Al descanso 1-2",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: al descanso 1-2"
+    },
+    {
+      "texto": "Fraga vio la roja en el 60' por una mano fuera del área",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología 60' Red Card; AS: el portero desvió el balón con la mano fuera del área; narración MD: «Mano de Aitor Fraga»"
+    },
+    {
+      "texto": "Mariezkurrena, que acababa de salir, empató en el 82'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 81' entra Mariezkurrena, 82' Goal Mariezkurrena; AS y MD: en su primera acción"
+    },
+    {
+      "texto": "El 2-2 fue en un mano a mano",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "MD: «aprovechó su mano a mano»; AS: «solo ante Iker Álvarez»"
+    },
+    {
+      "texto": "El 2-2 llegó tras un resbalón de Carracedo",
+      "tipo": "gol",
+      "estado": "sin_fuente",
+      "fuente": "MD dice «tras un error de Carracedo»; la entradilla de AS (aprobados y suspensos) habla de «un resbalón» sin decir de quién, el artículo no se pudo leer (403) y ni la narración de MD ni la de LaLiga mencionan un resbalón",
+      "correccion": "tras un error de Carracedo"
+    },
+    {
+      "texto": "El Córdoba tuvo el 64 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión local 36 %"
+    },
+    {
+      "texto": "El Córdoba remató 13 veces, seis a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 6/13, a puerta 3/6"
+    },
+    {
+      "texto": "El Sanse se quedó en seis remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 6/13"
+    },
+    {
+      "texto": "El Córdoba remató más del doble que el Sanse",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "13 frente a 6"
+    },
+    {
+      "texto": "Hubo goles en las dos áreas, como se esperaba",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: «Se esperan goles en las dos áreas»; tesis 6 acierto (4 goles)"
+    },
+    {
+      "texto": "El Sanse se quedó lejos de los diez remates que le dábamos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 (tiros_local >= 10) fallo, real 6"
+    },
+    {
+      "texto": "Por detrás desde el 39'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cronología: 39' gol de Percan (1-2) y no hubo más goles hasta el 82'"
+    },
+    {
+      "texto": "No logró volcarse ante un Córdoba que lo dominó con posesiones largas",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; MD habla de posesiones largas del Córdoba en la primera parte y la posesión final fue 36-64"
+    },
+    {
+      "texto": "Desde el 60' jugó con diez",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología 60' Red Card Fraga"
+    },
+    {
+      "texto": "Con el 1-2 y un hombre más, el Córdoba no cerró el partido y lo pagó en el 82'",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración apoyada en hechos ciertos (1-2 desde el 39', roja en el 60', 2-2 en el 82')"
+    },
+    {
+      "texto": "Sacó siete córners por uno del Sanse",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 1/7"
+    },
+    {
+      "texto": "Hubo cinco tarjetas, las que se esperaban",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Estadística: 2+2 amarillas y 1 roja; tesis 7 (tarjetas_total >= 5) acierto, real 5"
+    },
+    {
+      "texto": "En la quiniela salió la X, el signo con menos opciones",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: empate 23 %, el más bajo"
+    },
+    {
+      "texto": "La X salió por el gol de Mariezkurrena con uno menos",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: roja en el 60', gol de Mariezkurrena en el 82'"
+    },
+    {
+      "texto": "Acertamos: el Córdoba tuvo el balón; el Sanse se quedó en el 36 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 acierto, real 36.1; lectura punto por punto ✓ posesión"
+    },
+    {
+      "texto": "Acertamos: el Córdoba remató 13 veces y tiró seis a puerta (se esperaban al menos nueve y tres)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 y 3 acierto (>= 9 y >= 3), real 13 y 6"
+    },
+    {
+      "texto": "Acertamos: el Córdoba sacó siete córners (se esperaban al menos cuatro)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 acierto (>= 4), real 7"
+    },
+    {
+      "texto": "Acertamos: goles en las dos áreas, cuatro en total",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 acierto (>= 2 goles), real 4; marcaron los dos"
+    },
+    {
+      "texto": "Acertamos: cinco tarjetas, las que se esperaban",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 acierto, real 5"
+    },
+    {
+      "texto": "Fallamos: el Sanse remató seis veces y se esperaban al menos diez",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 fallo, real 6"
+    },
+    {
+      "texto": "Fallamos: con el 1-2 no se volcó y desde el 60' jugó con diez",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Explicación; el hecho (roja en el 60') está en la cronología"
+    },
+    {
+      "texto": "Fallamos: salió la X, el signo con menos opciones",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: empate 23 %"
+    }
+  ],
+  "resumen": "35 afirmaciones comprobadas: 31 ok, 3 opinión y 1 sin fuente: «tras un resbalón de Carracedo» en el 2-2 (las fuentes dicen «un error de Carracedo»; nada atribuye el resbalón a él).",
+  "match_id": "2026-27_RealSociedadB_Córdoba",
+  "clase": "cronica",
+  "huella": "7e527b581308b14572716552298fb2943bc59ac49d61f48d128519f96442554c",
+  "hecha": "2026-12-19T22:37:35.969622+00:00"
+}

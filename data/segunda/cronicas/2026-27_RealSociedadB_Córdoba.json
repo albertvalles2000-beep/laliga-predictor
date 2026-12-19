@@ -1,0 +1,19 @@
+{
+  "cronica": "**Previsión:** Partido abierto, sin favorito claro y con goles. Esperábamos un Córdoba con el balón y mucho volumen de remate ante un Sanse que concede bastante, y un filial con gol suficiente para hacerle daño.\n\n**Resultado:** Empate a dos en Zubieta, con el Sanse en inferioridad desde el 60'. Marchal adelantó al filial en el 7' tras un pase atrás de Lebarbier, y Eder García empató en el 22' con un balón que soltó Fraga. Percan, servido por Budesca, hizo el 1-2 en el 39' con su décimo gol. Fraga vio la roja en el 60' por una mano fuera del área. Mariezkurrena, que acababa de salir, empató en el 82' en un mano a mano tras un error de Carracedo. El Córdoba tuvo el 64 % del balón y remató 13 veces, seis a puerta. El Sanse se quedó en seis remates.\n\n**Comparación:** El Córdoba tuvo el balón y remató más del doble que el Sanse, y hubo goles en las dos áreas, como se esperaba. El Sanse se quedó lejos de los diez remates que le dábamos. Por detrás desde el 39', no logró volcarse ante un Córdoba que lo dominó con posesiones largas, y desde el 60' jugó con diez. Con el 1-2 y un hombre más, el Córdoba no cerró el partido y lo pagó en el 82'. Sacó siete córners por uno del Sanse y hubo cinco tarjetas, las que se esperaban. En la quiniela salió la X, el signo con menos opciones, por el gol de Mariezkurrena con uno menos.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Córdoba tuvo el balón: el Sanse se quedó en el 36 %",
+    "El Córdoba remató 13 veces y tiró seis a puerta (se esperaban al menos nueve y tres)",
+    "El Córdoba sacó siete córners (se esperaban al menos cuatro)",
+    "Goles en las dos áreas, cuatro en total",
+    "Cinco tarjetas, las que se esperaban"
+  ],
+  "fallamos": [
+    "El Sanse remató seis veces y se esperaban al menos diez: con el 1-2 no se volcó y desde el 60' jugó con diez",
+    "Salió la X, el signo con menos opciones"
+  ],
+  "revision": "d9c2c91b03838703a4dc5b1c1778d35f762d55f1a3bc6e4203050adec68c56ec",
+  "match_id": "2026-27_RealSociedadB_Córdoba",
+  "created_at": "2026-12-19T22:38:05.633049+00:00",
+  "sha256": "616e0b2a5fa3c59d8a890aec201b0610bcb080dfb23a567e0f5f89b4cef2a1b2"
+}

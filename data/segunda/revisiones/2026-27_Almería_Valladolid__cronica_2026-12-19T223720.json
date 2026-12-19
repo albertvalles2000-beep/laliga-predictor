@@ -1,0 +1,213 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Almería era claro favorito en su campo",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Almería es claro favorito»; probabilidades publicadas Almería 55 %, empate 23 %, Valladolid 22 %"
+    },
+    {
+      "texto": "El Almería no había perdido en casa en toda la Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Previa (La actualidad): «no ha perdido en casa en toda la Liga, con siete victorias y dos empates»; último partido antes de este, el 3-3 con el Albacete"
+    },
+    {
+      "texto": "Esperábamos un Almería con la pelota ante un Valladolid replegado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Almería tendrá la pelota y el Valladolid la esperará para salir rápido»; tesis 1 (posesión ≥ 49 %)"
+    },
+    {
+      "texto": "Esperábamos goles",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Se esperan goles. Que haya más de 2,5 tiene un 59 %»"
+    },
+    {
+      "texto": "Esperábamos un partido muy encarrilado si el Almería marcaba primero",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Marca primero el Almería. Tendría el partido muy encarrilado»"
+    },
+    {
+      "texto": "El Valladolid ganó 1-3 en Almería",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Almería 1 - 3 Valladolid"
+    },
+    {
+      "texto": "Triplete de Arnu en diez minutos: 7', 9' y 17'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: goles de Adrián Arnu en el 7', 9' y 17'; AS: «hat-trick en apenas diez minutos»"
+    },
+    {
+      "texto": "Los goles castigaron errores de la defensa local",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS: «castigó los errores defensivos del conjunto rojiblanco»"
+    },
+    {
+      "texto": "García Pimienta hizo tres cambios en el descanso",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: tres cambios del Almería en el 45' (Cipenga, De la Fuente, Dzodic); AS: «los de García Pimienta»"
+    },
+    {
+      "texto": "El Almería se volcó, con 29 remates y diez córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística: tiros 29, córners 10; AS: «el Almería se volcó en busca de la remontada»"
+    },
+    {
+      "texto": "Aceves hizo siete paradas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística: paradas 0 / 7 (portero del Valladolid, Álvaro Aceves)"
+    },
+    {
+      "texto": "Arribas y De la Fuente dieron en el larguero en el 67' y el 72'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, directo: «67' Sergio Arribas remata al larguero»; «72' Miguel de la Fuente remata al larguero»"
+    },
+    {
+      "texto": "Arribas recortó de penalti en el 78', tras una falta sobre él",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 78' Penalty - Scored, Sergio Arribas; Mundo Deportivo: «77' Penalti a favor del Almería. Sergio Arribas sufrió falta en el área»"
+    },
+    {
+      "texto": "El Valladolid acabó con ocho remates y el 35 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística: tiros 8 del Valladolid; posesión local 65 % (65,1)"
+    },
+    {
+      "texto": "Es la primera derrota del Almería en casa esta Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Previa: siete victorias y dos empates en casa, sin derrotas; este 1-3 es la primera"
+    },
+    {
+      "texto": "El Almería tuvo el balón y remató mucho más que el Valladolid, como se esperaba",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 y 2 acierto; lectura «Almería tira tanto o más que Valladolid» ✓ (29-8)"
+    },
+    {
+      "texto": "El partido se decidió antes del 20'",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Se apoya en el 0-3 en el 17' (cronología)"
+    },
+    {
+      "texto": "El Valladolid tiró tres veces a puerta en todo el partido y las tres fueron gol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística: a puerta 3 del Valladolid; tres goles"
+    },
+    {
+      "texto": "Desde el 0-3 el Valladolid se encerró",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Se apoya en 35 % de posesión y 46 despejes"
+    },
+    {
+      "texto": "El Valladolid se quedó en ocho remates y un córner, menos de lo que le dábamos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 (≥ 10 tiros) y 5 (≥ 3 córners), fallo; real 8 y 1"
+    },
+    {
+      "texto": "Los 29 remates del Almería, el doble de lo previsto",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura: tiros de Almería ~14,2, real 29 (×2,04)"
+    },
+    {
+      "texto": "El Almería iba por detrás desde el 7'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: primer gol, Arnu 7'"
+    },
+    {
+      "texto": "Se temía por las segundas partes del Almería",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, Dónde puede fallar: «El Almería de las segundas partes»"
+    },
+    {
+      "texto": "El mejor rato del Almería llegó tras el descanso, con el 0-3 en contra",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Descanso 0-3; AS: «Tras el paso por vestuarios, el Almería se volcó… acumuló innumerables ocasiones»"
+    },
+    {
+      "texto": "En la quiniela salió el 2 y no el 1 del favorito",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador 1-3 (signo 2); favorito Almería (55 %)"
+    },
+    {
+      "texto": "Por el acierto de Arnu y las paradas de Aceves",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "Acertamos: el Almería tuvo el balón (65 %) y remató mucho más que el Valladolid",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 y 2 acierto; posesión 65,1, tiros 29-8"
+    },
+    {
+      "texto": "Acertamos: el Almería tiró nueve veces a puerta y marcó",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 y 6 acierto; a puerta 9, goles 1"
+    },
+    {
+      "texto": "Acertamos: el Valladolid vio tres tarjetas (se esperaban al menos dos)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 acierto; amarillas del Valladolid 3 (Torres, Abed, Alejo)"
+    },
+    {
+      "texto": "Acertamos: hubo goles, cuatro en total",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Marcador 1-3; previa «Se esperan goles»"
+    },
+    {
+      "texto": "Fallamos: ganó el Valladolid y el Almería era claro favorito; su primera derrota en casa en la Liga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador 1-3; probabilidades 55/23/22; previa sin derrotas en casa"
+    },
+    {
+      "texto": "Fallamos: el Valladolid marcó primero, y tres veces antes del 20', con sus tres tiros a puerta",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 7', 9', 17'; a puerta 3"
+    },
+    {
+      "texto": "Fallamos: el Valladolid remató ocho veces (se esperaban al menos diez) y sacó un córner (al menos tres)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 y 5 fallo; real 8 y 1"
+    },
+    {
+      "texto": "Fallamos: el Almería remató 29 veces, el doble de lo previsto, por ir por detrás desde el 7'",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura «Tiros de Almería ~14,2» ✗, real 29; primer gol en contra en el 7'"
+    }
+  ],
+  "resumen": "34 afirmaciones comprobadas (31 ok y 3 opiniones); no hay nada falso ni sin fuente, no hay que corregir nada.",
+  "match_id": "2026-27_Almería_Valladolid",
+  "clase": "cronica",
+  "huella": "26a96e7b06b48ba0125facfc6d056d5720414baa189d7cf1b87b41901226b6b1",
+  "hecha": "2026-12-19T22:37:20.037173+00:00"
+}

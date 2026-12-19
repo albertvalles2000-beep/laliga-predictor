@@ -1,0 +1,18 @@
+{
+  "cronica": "**Previsión:** El Barça, líder y con siete victorias seguidas en Liga, era gran favorito ante la Real. Esperábamos que tuviera el balón cerca de dos tercios del tiempo y jugara en campo rival, con más de 20 remates y mucho balón parado. Un gol pronto le pondría el partido de cara.\n\n**Resultado:** El Barça ganó 3-0 a la Real con dos goles de Raphinha en el 1' y en el 5', el segundo de falta directa. Gerard Martín vio la roja directa en el 38', tras revisión del VAR, y ya con diez Cancelo, que había entrado en el descanso, hizo el tercero desde fuera del área en el 51'. El Barça tuvo el 61 % del balón y remató 20 veces por 11 de la Real. Joan García se retiró lesionado en el 63' y Yangel Herrera estrelló un disparo en el palo en el 90+5'.\n\n**Comparación:** El Barça tuvo la pelota, jugó en campo de la Real y se adelantó en el primer minuto, el arranque que la Real necesitaba evitar. La roja a Gerard Martín le quitó volumen, con 15 remates antes del descanso y cinco después. El balón parado dio el gol de falta de Raphinha, pero con diez el Barça sacó un solo córner tras el descanso y se quedó en seis, y no remató ni una vez de cabeza. La Real tiró sobre todo de lejos, siete de sus 11 remates, y cayó cinco veces en fuera de juego.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Barça tuvo el balón (61 %) y remató 20 veces por 11 de la Real",
+    "El primer gol llegó pronto, en el 1', y el Barça marcó más de dos",
+    "El balón parado dio fruto: gol de falta de Raphinha y remate de Gerard Martín tras un córner",
+    "La Real tiró sobre todo de lejos y cayó cinco veces en fuera de juego"
+  ],
+  "fallamos": [
+    "El Barça sacó seis córners, dos menos de los unos ocho que se esperaban: con diez desde el 38' solo forzó uno en la segunda parte",
+    "El Barça no remató ni una vez de cabeza"
+  ],
+  "revision": "cd37125751b402abea141ae39cfa266371cf41a055b991a46366f9d0a97fc469",
+  "match_id": "2026-27_Barcelona_RealSociedad",
+  "created_at": "2026-12-19T22:37:50.411235+00:00",
+  "sha256": "129c1c972a9645af5c5d9e97a0c4583cc89056b9a0772623f00d66174078021b"
+}

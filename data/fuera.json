@@ -2952,6 +2952,141 @@
    "previsible": "no",
    "fuentes": [],
    "registrado": "2026-12-19T17:35:19+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Burgos_Girona",
+   "partido": "Burgos - Girona",
+   "fecha": "2026-12-19",
+   "marcador": "3-1",
+   "clave": "tesis|4",
+   "categoria": "hecho",
+   "causa": "Tres expulsiones (Lizancos 40', Beltrán 44', Gazzaniga 61'); el Girona llegó a tener cerca del 70 % del balón en la primera parte y el Burgos, por delante desde el 66' y con uno más, no necesitó buscar el área: un córner en todo el partido",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/girona-fc/20261219/1004265070/girona-pierde-papeles-confianza-burgos.html"
+   ],
+   "registrado": "2026-12-19T22:34:40+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_RealSociedadB_Córdoba",
+   "partido": "Real Sociedad B - Córdoba",
+   "fecha": "2026-12-19",
+   "marcador": "2-2",
+   "clave": "lectura|Tiros de Real Sociedad B ~14,7",
+   "categoria": "lectura",
+   "causa": "El Córdoba tuvo el 64 % del balón y dominó con posesiones largas; el Sanse, por detrás desde el 39', no se volcó y desde el 60' jugó con diez por la roja a Fraga: seis remates",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/real-sociedad/20261219/1004265014/cronica-sanse-cordoba.html"
+   ],
+   "registrado": "2026-12-19T22:34:41+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_RealSociedadB_Córdoba",
+   "partido": "Real Sociedad B - Córdoba",
+   "fecha": "2026-12-19",
+   "marcador": "2-2",
+   "clave": "tesis|5",
+   "categoria": "lectura",
+   "causa": "El Córdoba tuvo el 64 % del balón y dominó con posesiones largas; el Sanse, por detrás desde el 39', no se volcó y desde el 60' jugó con diez por la roja a Fraga: seis remates",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/real-sociedad/20261219/1004265014/cronica-sanse-cordoba.html"
+   ],
+   "registrado": "2026-12-19T22:34:43+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Almería_Valladolid",
+   "partido": "Almería - Valladolid",
+   "fecha": "2026-12-19",
+   "marcador": "1-3",
+   "clave": "resultado",
+   "categoria": "azar",
+   "causa": "Arnu marcó en el 7', el 9' y el 17' tras errores defensivos; el Valladolid tiró tres veces a puerta y las tres fueron gol, mientras el Almería remató 29 veces, dio dos veces en el larguero (67' y 72') y Aceves hizo siete paradas",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/segunda/almeria-valladolid-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-19T22:34:44+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Almería_Valladolid",
+   "partido": "Almería - Valladolid",
+   "fecha": "2026-12-19",
+   "marcador": "1-3",
+   "clave": "lectura|Tiros de Almería ~14,2",
+   "categoria": "marcador",
+   "causa": "Con 0-3 desde el 17', el Almería se volcó (tres cambios en el descanso): 29 remates, 65 % de posesión y diez córners",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/segunda/almeria-valladolid-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-19T22:34:45+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Almería_Valladolid",
+   "partido": "Almería - Valladolid",
+   "fecha": "2026-12-19",
+   "marcador": "1-3",
+   "clave": "tesis|4",
+   "categoria": "marcador",
+   "causa": "Por delante 0-3 desde el 17', el Valladolid se encerró con el 35 % del balón y 46 despejes: ocho remates",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/segunda/almeria-valladolid-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-19T22:34:47+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Almería_Valladolid",
+   "partido": "Almería - Valladolid",
+   "fecha": "2026-12-19",
+   "marcador": "1-3",
+   "clave": "tesis|5",
+   "categoria": "marcador",
+   "causa": "Por delante 0-3 desde el 17', el Valladolid se encerró con el 35 % del balón: un córner",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/segunda/almeria-valladolid-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-19T22:34:48+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Barcelona_RealSociedad",
+   "partido": "Barcelona - Real Sociedad",
+   "fecha": "2026-12-19",
+   "marcador": "3-0",
+   "clave": "tesis|4",
+   "categoria": "hecho",
+   "causa": "Con diez desde el 38' por la roja directa a Gerard Martín, el Barça sacó cinco córners antes del descanso y uno solo después: acabó con 6. Ganaba 3-0 desde el 51'.",
+   "previsible": "no",
+   "fuentes": [
+    "http://www.espn.com/soccer/report/_/gameId/401882762"
+   ],
+   "registrado": "2026-12-19T22:35:16+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Barcelona_RealSociedad",
+   "partido": "Barcelona - Real Sociedad",
+   "fecha": "2026-12-19",
+   "marcador": "3-0",
+   "clave": "tesis|2",
+   "categoria": "azar",
+   "causa": "Ningún remate de cabeza: el Barça centró seis veces en todo el partido; tampoco remató de cabeza con once en los primeros 38 minutos, ganaba 2-0 desde el 5' y tras la roja a Gerard Martín remató cinco veces en la segunda parte.",
+   "previsible": "no",
+   "fuentes": [
+    "http://www.espn.com/soccer/report/_/gameId/401882762"
+   ],
+   "registrado": "2026-12-19T22:35:18+00:00"
   }
  ]
 }

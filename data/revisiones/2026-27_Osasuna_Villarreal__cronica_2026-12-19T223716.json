@@ -1,0 +1,165 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Previsión: partido abierto, con el Villarreal como ligero favorito",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas 31/27/41 y previa: «Partido abierto, con el Villarreal como ligero favorito»"
+    },
+    {
+      "texto": "Esperábamos que el Villarreal tuviera el balón y que Osasuna lo esperara replegado para buscar a Budimir con centros",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»"
+    },
+    {
+      "texto": "El peligro visitante tenía que llegar del balón parado y de los tiros desde fuera del área",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»"
+    },
+    {
+      "texto": "El Villarreal ganó 1-3 en El Sadar",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final Osasuna 1-3 Villarreal; prensa (MD, AS) en El Sadar"
+    },
+    {
+      "texto": "Mikautadze marcó dos goles en cuatro minutos",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: goles de Mikautadze en el 31' y el 35'; MD: «necesitó cuatro minutos»"
+    },
+    {
+      "texto": "Aimar Oroz adelantó a Osasuna en el 5'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 5' Goal, Aimar Oroz"
+    },
+    {
+      "texto": "Carlos Romero empató en el 8', con un disparo desde fuera del área tras un córner",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 8' Carlos Romero «shot from outside the box … following a corner» (la prensa añade que tocó en Moncayola)"
+    },
+    {
+      "texto": "Los goles de Mikautadze llegaron en el 31', a pase de Pépé, y en el 35'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 31' assisted by Nicolas Pepe with a through ball; 35' assisted by Sergi Cardona; MD lo confirma"
+    },
+    {
+      "texto": "A Osasuna le anularon dos goles antes del descanso",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Diario de Navarra y AS: anulados el de Budimir (falta previa) y el de Moncayola (balón fuera por banda, VAR) en la primera parte"
+    },
+    {
+      "texto": "En el 45+5' Boyomo vio la roja directa por derribar a Mikautadze, que se iba solo",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 45'+5' roja a Boyomo tras falta sobre Mikautadze; Diario de Navarra: Mikautadze «se fuera a todo tren al área» y Boyomo «le derribó»; Diario Vasco: roja directa, último jugador; MD: roja directa"
+    },
+    {
+      "texto": "Los dos acabaron con 15 remates y seis a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 15/15, a puerta 6/6"
+    },
+    {
+      "texto": "Osasuna tuvo un 35 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión local 35 % (tesis 1: 35,3)"
+    },
+    {
+      "texto": "Osasuna buscó el área con 30 centros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: centros 30 / 7"
+    },
+    {
+      "texto": "El empate visitante nació de un córner y de un tiro desde fuera",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 8': from outside the box following a corner"
+    },
+    {
+      "texto": "Eran las dos vías de peligro que se esperaban",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: balón parado y tiros desde fuera del área"
+    },
+    {
+      "texto": "El 1-0 apenas duró tres minutos",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 5' y 8'"
+    },
+    {
+      "texto": "Osasuna remató tres veces de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 2: real 3; narración: Catena 20', Boyomo 23', Budimir 78'"
+    },
+    {
+      "texto": "Budimir remató de cabeza solo una vez, en el 78', y Luiz Júnior la paró",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 78' Budimir header saved by Luiz Júnior; único cabezazo suyo (MD lo sitúa en el 77')"
+    },
+    {
+      "texto": "El Villarreal tiró desde fuera siete de sus 15 remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: fuera del área en 2', 8', 29', 45+7', 50', 59', 88' (7 de 15)"
+    },
+    {
+      "texto": "El Villarreal no pisó el área más de lo habitual: el 53 % de sus tiros salieron de dentro, por debajo de su media",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: real 53 (su media 61); narración 8 de 15 desde dentro"
+    },
+    {
+      "texto": "El Villarreal jugó con uno más desde el descanso",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: roja a Boyomo en el 45'+5'"
+    },
+    {
+      "texto": "Acertamos: Osasuna tuvo poco el balón (35 %) y buscó el área con 30 centros",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] y lectura: posesión ~40 ✓ real 35; centros 30"
+    },
+    {
+      "texto": "Acertamos: el balón parado dio peligro a los dos: el 1-1 nació de un córner y Osasuna remató tres veces de cabeza",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2, 3 y 4 [acierto]; cronología del 8'"
+    },
+    {
+      "texto": "Acertamos: el Villarreal tiró mucho desde fuera del área y así llegó el empate",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Narración 7 de 15 desde fuera; gol del 8' desde fuera"
+    },
+    {
+      "texto": "Acertamos: ganó el Villarreal, ligero favorito, en un partido con cuatro goles y muchas tarjetas",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Probabilidades 41 % Villarreal; tesis 6 (4 goles) y 7 (9 tarjetas) [acierto]"
+    },
+    {
+      "texto": "Fallamos: el Villarreal no pisó el área más de lo normal, 53 % de tiros desde dentro, por debajo de su media",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✗ tiros del Villarreal desde dentro, real 53 (media 61)"
+    }
+  ],
+  "resumen": "26 afirmaciones comprobadas, todas ok: no hay nada que corregir.",
+  "match_id": "2026-27_Osasuna_Villarreal",
+  "clase": "cronica",
+  "huella": "563056fc26f6bf005b09fa02adff707c34ad20f57fb81a1a2a8eaa07ab3a26c7",
+  "hecha": "2026-12-19T22:37:16.824012+00:00"
+}

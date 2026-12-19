@@ -109,11 +109,19 @@ def fetch(verbose: bool = True) -> list[dict]:
     # fuera las jornadas sin cruces de verdad (la página pone «?» mientras no se conocen)
     new = [j for j in new if j.get("partidos") and not any("?" in (x["local"] + x["visitante"]) for x in j["partidos"])
            and not _relleno(j["partidos"])]
+    from zoneinfo import ZoneInfo
+    ahora = _dt.datetime.now(ZoneInfo("Europe/Madrid")).strftime("%H:%M")
     for j in new:
         old = saved.get(j["fecha"])
         # no perder resultados ya guardados si una página trae la jornada con menos datos
         if old and sum(1 for x in old["partidos"] if x.get("goles")) > sum(1 for x in j["partidos"] if x.get("goles")):
             continue
+        # hora de Madrid de esta lectura: el marcador «en juego» es una foto fija y se enseña a qué hora se tomó
+        for x in j["partidos"]:
+            if x.get("goles") and not x.get("final"):
+                x["visto"] = ahora
+            else:
+                x.pop("visto", None)
         saved[j["fecha"]] = j
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(saved, ensure_ascii=False, indent=1))

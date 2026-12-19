@@ -1,0 +1,17 @@
+{
+  "cronica": "**Previsión:** Partido abierto en El Sadar, con el Villarreal como ligero favorito. Esperábamos que el Villarreal tuviera el balón y que Osasuna lo esperara replegado para buscar a Budimir con centros. El peligro visitante tenía que llegar del balón parado y de los tiros desde fuera del área.\n\n**Resultado:** Mikautadze marcó dos goles en cuatro minutos y el Villarreal ganó 1-3 en El Sadar. Aimar Oroz había adelantado a Osasuna en el 5' y Carlos Romero empató en el 8', con un disparo desde fuera del área tras un córner. Sus goles llegaron en el 31', a pase de Pépé, y en el 35'. A Osasuna le anularon dos goles antes del descanso, y en el 45+5' Boyomo vio la roja directa por derribar a Mikautadze, que se iba solo. Los dos acabaron con 15 remates y seis a puerta.\n\n**Comparación:** Osasuna dejó la pelota al Villarreal, con un 35 % de posesión, y buscó el área con 30 centros. El empate visitante nació de un córner y de un tiro desde fuera, las dos vías de peligro que se esperaban, y el 1-0 apenas duró tres minutos. Osasuna remató tres veces de cabeza, pero Budimir solo una, en el 78', y Luiz Júnior la paró. El Villarreal tiró desde fuera casi la mitad de las veces, siete de 15, y no pisó el área más de lo habitual pese a jugar con uno más desde el descanso.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "Osasuna tuvo poco el balón (35 %) y buscó el área con 30 centros",
+    "El balón parado dio peligro a los dos: el 1-1 nació de un córner y Osasuna remató tres veces de cabeza",
+    "El Villarreal tiró mucho desde fuera del área y así llegó el empate",
+    "Ganó el Villarreal, ligero favorito, en un partido con cuatro goles y muchas tarjetas"
+  ],
+  "fallamos": [
+    "El Villarreal no pisó el área más de lo normal: el 53 % de sus tiros salieron de dentro, por debajo de su media"
+  ],
+  "revision": "563056fc26f6bf005b09fa02adff707c34ad20f57fb81a1a2a8eaa07ab3a26c7",
+  "match_id": "2026-27_Osasuna_Villarreal",
+  "created_at": "2026-12-19T22:37:18.656433+00:00",
+  "sha256": "770a50cfe3d028d0258d2d598f1be95f2c69b5418ec881561705a2d4ce15ca61"
+}

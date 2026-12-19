@@ -608,7 +608,10 @@ def jornadas_q_html() -> str:
                          + "<i></i>" + "".join(f"<span class='bx{' on' if k == as_ else ''}'>{k}</span>" for k in "012M") + "</span>")
             else:
                 boxes = "<span class='qbx'><i class='qlab'>Signo</i>" + "".join(f"<span class='bx{' on' if r['real'] == k else ''}'{f' title={chr(39)}Salió {k}{chr(39)}' if r['real'] == k else ''}>{k}</span>" for k in "1X2") + "</span>"
-            score = (f"<span class='qsc{'' if r.get('final') else ' live'}'{'' if r.get('final') else ' title="En juego"'}>{g[0]}<i>-</i>{g[1]}</span>"
+            vis = r.get("visto") if not r.get("final") else None
+            tit = f"En juego · marcador de las {vis}" if vis else "En juego"
+            score = (f"<span class='qsc{'' if r.get('final') else ' live'}'{'' if r.get('final') else f' title=\"{tit}\"'}>{g[0]}<i>-</i>{g[1]}"
+                     f"{f'<small class=\'qvis\'>a las {vis}</small>' if vis else ''}</span>"
                      if done else "<span class='qsc pend'>–</span>")
             mine = ""
             if mia:
@@ -879,6 +882,7 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
 .qt b {{ font: 500 15px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
 .qsc {{ font: 700 20px var(--display); color: var(--navy); text-align: center; white-space: nowrap; }} .qsc i {{ font-style: normal; padding: 0 4px; color: var(--muted); }}
 .qsc.pend {{ color: var(--line-2); }}
+.qsc .qvis {{ display: block; font: 500 10px/1.2 var(--display); letter-spacing: .02em; color: var(--muted); margin-top: 2px; }}
 .qbx {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }}
 .qbx.pl {{ grid-template-columns: repeat(4, 1fr) 6px repeat(4, 1fr); gap: 2px; }}
 .bx {{ border: 1.5px solid var(--lae); height: 32px; display: grid; place-items: center; color: var(--lae); font: 700 15px var(--display); background: #fff; }}
@@ -892,7 +896,7 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
   .qlab {{ display: block; font: 700 10.5px var(--display); font-style: normal; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }}
   .pr {{ grid-column: 2 / -1; justify-self: center; display: flex; gap: 6px; align-items: baseline; }} .pr.e, .me.e {{ display: none; }}
   .qt {{ gap: 6px; }} .qt b {{ font-size: 13.5px; line-height: 1.15; white-space: normal; overflow: visible; overflow-wrap: break-word; }}
-  .qt .cr {{ width: 18px; height: 18px; flex: none; }} .qsc {{ font-size: 17px; }}
+  .qt .cr {{ width: 18px; height: 18px; flex: none; }} .qsc {{ font-size: 17px; }} .qsc .qvis {{ font-size: 9px; }}
   .qbx {{ grid-column: 2 / -1; width: 100%; max-width: 240px; justify-self: center; display: flex; align-items: center; gap: 4px; }}
   .qbx .qlab {{ margin-right: 6px; }} .qbx .bx {{ flex: 1; height: 24px; border: 0; background: #f6eeef; color: #a01818; font-size: 13px; }}
   .qbx .bx.on {{ background: var(--lae); color: #fff; }} .qbx.pl .bx {{ height: 22px; font-size: 11px; }}
@@ -905,7 +909,7 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
   .qrow, .qrow.mine {{ grid-template-columns: 18px minmax(0, 1fr) 30px minmax(0, 1fr) 36px 96px; gap: 0 5px; padding: 7px 8px 7px 6px; }}
   .qrow .qlab {{ display: none; }}
   .qn {{ font-size: 13px; }} .qt b {{ font-size: 13px; line-height: 1.15; }} .qt .cr {{ display: none; }}
-  .qsc {{ font-size: 14px; }} .qsc i {{ padding: 0 1px; }}
+  .qsc {{ font-size: 14px; }} .qsc .qvis {{ font-size: 9px; }} .qsc i {{ padding: 0 1px; }}
   .pr {{ grid-column: auto; display: grid; gap: 0; justify-items: center; }} .pr b {{ font-size: 14px; }} .pr small {{ font-size: 10px; }}
   .pr.e {{ display: grid; visibility: hidden; }}
   .qbx {{ grid-column: auto; max-width: none; width: 100%; justify-self: stretch; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }}

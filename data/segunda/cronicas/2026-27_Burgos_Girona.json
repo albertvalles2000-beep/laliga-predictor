@@ -1,0 +1,20 @@
+{
+  "cronica": "**Previsión:** Partido abierto en El Plantío, sin un favorito claro, entre dos aspirantes al playoff. Esperábamos el balón repartido, un Burgos que rematara bastante más que el Girona y un primer gol con mucho peso, aunque con el Burgos capaz de empatar o remontar si se adelantaba el Girona, con la duda de cómo llegaría el Girona tras la Copa del miércoles.\n\n**Resultado:** El Burgos remontó con uno más y ganó 3-1 a un Girona que acabó con nueve. Asprilla adelantó al Girona en el 35' con un disparo potente que Cantero llegó a tocar. En el 40', Ais Reig expulsó a Lizancos por un empujón a Izan, y Fran Beltrán vio dos amarillas casi seguidas en el 44'. Llabrés empató en el 61' con un tiro que tocó en Francés, y en la celebración Gazzaniga empujó a Karrikaburu y se fue a la calle. Con diez contra nueve, Curro hizo el 2-1 en el 66' tras un balón suelto en el área. Lencina, que había salido en el 76', cerró el partido en el 83' con su primer gol en Liga con el Burgos. El Burgos remató 14 veces, cuatro a puerta, por ocho del Girona.\n\n**Comparación:** El Burgos remató casi el doble que el Girona y acabó con el 53 % del balón, cifras cercanas a lo previsto que llegaron sobre todo con uno más. En la primera parte el Girona llegó a tener cerca del 70 % de la posesión y no se le notó la derrota de Copa ante el Alavés. El Girona se adelantó y el Burgos le dio la vuelta, como se veía posible en ese caso, aunque con las expulsiones de por medio. Por delante desde el 66' y con un jugador más, el Burgos tuvo el balón sin necesidad de buscar el área. Sus córners se quedaron en uno, cuando suele sacar cinco. Las nueve amarillas y las tres rojas pasaron de largo lo previsto en tarjetas. En la quiniela salió el 1, en un partido que decidieron las expulsiones.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "El Burgos remató más que el Girona, 14 a ocho, y tiró cuatro veces a puerta",
+    "El Burgos tuvo al menos el 43 % del balón (acabó con el 53 %)",
+    "El Girona remató ocho veces y tiró tres a puerta (se esperaban al menos ocho y dos)",
+    "Partido de muchas tarjetas: nueve amarillas y tres rojas",
+    "El Burgos volvió a ganar en El Plantío: el 1 de la quiniela"
+  ],
+  "fallamos": [
+    "El Burgos sacó un córner y se esperaban al menos cuatro",
+    "El balón no estuvo repartido en la primera parte: el Girona llegó a tener cerca del 70 %",
+    "La Copa no pesó en el Girona, que mandó hasta las expulsiones"
+  ],
+  "revision": "0c76ce411ddccb4dc95170b7e155dcd1ae366f54b55fee55956fa25cc6c676e7",
+  "match_id": "2026-27_Burgos_Girona",
+  "created_at": "2026-12-19T22:40:07.011120+00:00",
+  "sha256": "7542fd4043d0998523379071bac43a7ff5643300ffe13ad1c7e2b764eea3c317"
+}

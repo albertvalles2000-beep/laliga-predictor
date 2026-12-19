@@ -1,0 +1,202 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Barça llegaba líder y con siete victorias seguidas en Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Previa publicada: «El Barça, líder, llega lanzado: suma siete victorias seguidas en Liga»"
+    },
+    {
+      "texto": "El Barça era gran favorito ante la Real",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Barcelona 79 %, empate 12 %, Real Sociedad 9 %"
+    },
+    {
+      "texto": "Esperábamos que tuviera el balón cerca de dos tercios del tiempo y jugara en campo rival",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Se espera un Barça con cerca de dos tercios del balón»; «jugará casi todo el partido en campo de la Real»; lectura: posesión ~64 %"
+    },
+    {
+      "texto": "Esperábamos más de 20 remates y mucho balón parado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «más de 20 remates»; «El peligro azulgrana llegará por volumen de remates y por el balón parado»; lectura: tiros ~23,1"
+    },
+    {
+      "texto": "Un gol pronto le pondría el partido de cara",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Si el Barça marca pronto, el partido se le pone muy de cara»"
+    },
+    {
+      "texto": "El Barça ganó 3-0 a la Real",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Barcelona 3 - 0 Real Sociedad"
+    },
+    {
+      "texto": "Dos goles de Raphinha en el 1' y en el 5'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 1' Goal Raphinha; 5' Goal - Free-kick Raphinha"
+    },
+    {
+      "texto": "El segundo gol de Raphinha fue de falta directa",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 5' «Raphinha from a free kick with a left footed shot to the bottom left corner»"
+    },
+    {
+      "texto": "Gerard Martín vio la roja directa en el 38', tras revisión del VAR",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 38' Red Card Gerard Martín; Mundo Deportivo («Expulsión de Gerard Martín…»): amarilla en primera instancia, el VAR avisó a Hernández Maeso y tras el monitor le mostró la roja directa"
+    },
+    {
+      "texto": "Cancelo había entrado en el descanso",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 45' Substitution, João Cancelo replaces Karim Adeyemi"
+    },
+    {
+      "texto": "Ya con diez, Cancelo hizo el tercero desde fuera del área en el 51'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 51' Goal João Cancelo «right footed shot from outside the box to the top right corner»; roja en el 38'"
+    },
+    {
+      "texto": "El Barça tuvo el 61 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 61 %"
+    },
+    {
+      "texto": "El Barça remató 20 veces por 11 de la Real",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 20 / 11"
+    },
+    {
+      "texto": "Joan García se retiró lesionado en el 63'",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 63' Livakovic replaces Joan García because of an injury; Mundo Deportivo: posible fractura nasal"
+    },
+    {
+      "texto": "Yangel Herrera estrelló un disparo en el palo en el 90+5'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración: 90'+5' «Yangel Herrera hits the left post with a left footed shot from the centre of the box»"
+    },
+    {
+      "texto": "El Barça tuvo la pelota y jugó en campo de la Real",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión 61 %, pases 736 / 452"
+    },
+    {
+      "texto": "Se adelantó en el primer minuto",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 1' Goal Raphinha (narración: segundo 34)"
+    },
+    {
+      "texto": "Era el arranque que la Real necesitaba evitar",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «la Real necesita aguantar el arranque»"
+    },
+    {
+      "texto": "La roja a Gerard Martín le quitó volumen",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura del partido; el hecho en que se apoya (15 remates antes del descanso y 5 después) está comprobado abajo"
+    },
+    {
+      "texto": "15 remates del Barça antes del descanso y cinco después",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 15 intentos del Barça en la primera parte (1' a 45'+4') y 5 en la segunda (51', 69', 74', 74', 89')"
+    },
+    {
+      "texto": "El balón parado dio el gol de falta de Raphinha",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 5' Goal - Free-kick"
+    },
+    {
+      "texto": "Con diez el Barça sacó un solo córner tras el descanso y se quedó en seis",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: córners del Barça en 26', 36', 44', 45', 45' y 74' (uno en la segunda parte); estadística oficial: 6"
+    },
+    {
+      "texto": "El Barça no remató ni una vez de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 2: tiros_cabeza_local real 0; narración sin remates de cabeza del Barça"
+    },
+    {
+      "texto": "La Real tiró sobre todo de lejos, siete de sus 11 remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: remates de la Real desde fuera del área en 7', 9', 25', 42', 65', 76' y 81' (7 de 11)"
+    },
+    {
+      "texto": "La Real cayó cinco veces en fuera de juego",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: fueras de juego 0 / 5"
+    },
+    {
+      "texto": "Acertamos: el Barça tuvo el balón (61 %) y remató 20 veces por 11 de la Real",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] posesión 61,3; tesis 5 [acierto] tiros 20; lectura: tiros de la Real ~8,6, real 11 ✓; Barça tira más ✓"
+    },
+    {
+      "texto": "Acertamos: el primer gol llegó pronto, en el 1', y el Barça marcó más de dos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: «El primer gol suele llegar pronto»; tesis 6 [acierto] goles_local >= 2, real 3"
+    },
+    {
+      "texto": "Acertamos: el balón parado dio fruto: gol de falta de Raphinha y remate de Gerard Martín tras un córner",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto] tiros a balón parado real 2; narración 36': Gerard Martín «left footed shot… following a corner»"
+    },
+    {
+      "texto": "Acertamos: la Real tiró sobre todo de lejos y cayó cinco veces en fuera de juego",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa, «La espalda del Barça»: provoca 3,6 fueras de juego y «La Real remata mucho desde fuera del área»; real: 7 de 11 desde fuera y 5 fueras de juego"
+    },
+    {
+      "texto": "Fallamos: el Barça sacó seis córners, uno menos de lo esperado",
+      "tipo": "tesis",
+      "estado": "falso",
+      "fuente": "Previa: «Esta vez se le esperan unos ocho»; lectura: córners del Barça ~8,4; tesis 4 pedía al menos 7 (fallo, real 6)",
+      "correccion": "Seis córners, dos menos de los unos ocho que esperábamos (uno por debajo de los siete de la tesis)"
+    },
+    {
+      "texto": "Con diez desde el 38' solo forzó un córner en la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: único córner del Barça en la segunda parte, 74'"
+    },
+    {
+      "texto": "Fallamos: el Barça no remató ni una vez de cabeza",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [fallo] tiros_cabeza_local >= 1, real 0"
+    }
+  ],
+  "resumen": "32 afirmaciones comprobadas: 30 ok, 1 opinión y 1 falsa: en «Fallamos», los seis córners no fueron «uno menos de lo esperado» sino dos menos de los unos ocho que decía la previa (uno por debajo de los siete de la tesis).",
+  "match_id": "2026-27_Barcelona_RealSociedad",
+  "clase": "cronica",
+  "huella": "2beeeccbde4d56d8dbb9a09371b73bbd4bf0d8692b1a5c142e5a5b77b9eb5c70",
+  "hecha": "2026-12-19T22:36:59.611953+00:00"
+}
