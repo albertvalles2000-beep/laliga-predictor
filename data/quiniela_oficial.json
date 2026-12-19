@@ -3881,7 +3881,10 @@
     "n": 1,
     "local": "Sevilla",
     "visitante": "Racing",
-    "goles": null,
+    "goles": [
+     2,
+     0
+    ],
     "final": false
    },
    {
@@ -3958,7 +3961,10 @@
     "n": 12,
     "local": "Sabadell",
     "visitante": "Las Palmas",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
