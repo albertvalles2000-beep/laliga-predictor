@@ -1,0 +1,19 @@
+{
+  "cronica": "**Previsión:** El Sporting era favorito en El Molinón ante un Leganés cerca del descenso. Se esperaba la pelota repartida y muchas más llegadas del Sporting ante una defensa que concede mucho, con dos dudas: su falta de gol, tras cuatro partidos de Liga sin marcar, y cómo llegaría después de jugar la Copa el jueves en Cádiz.\n\n**Resultado:** El Sporting ganó 3-0 al Leganés y volvió a marcar en Liga. Gaspar Campos marcó en el 23' y Pablo Vázquez en el 27', y Antonio Casas cerró el partido en el 71'. El Sporting remató cuatro veces, tres entre los palos, y las tres acabaron en gol. El 2-0 llegó en un córner de Pablo García y el 3-0, en una contra que condujo Otero. El Leganés tuvo más el balón desde el principio y acabó con el 58 % y 14 remates, pero no tiró a puerta hasta cerca de la hora. En la quiniela salió el 1, el del favorito, porque el Sporting acertó en las pocas veces que llegó.\n\n**Comparación:** El Sporting remató cuatro veces, cuando se esperaban al menos 11, y el Leganés se quedó con la pelota y remató más del triple. El Sporting marcó con sus dos primeros tiros a puerta y, con 2-0 desde el 27', esperó atrás, aunque el Leganés ya tenía más el balón antes del primer gol. Los 14 tiros del Leganés llegaron casi siempre de lejos y apenas exigieron a Rubén Yáñez. Tres días después de la Copa, Larcamón dejó en el banquillo a Guillamón, Casas e Iosifov, que entraron en la segunda parte. Hubo menos córners y amarillas de lo previsto, cinco y tres.",
+  "veredicto": "errada",
+  "acertamos": [
+    "El Sporting ganó en casa: el 1 de la quiniela",
+    "El Leganés remató 14 veces (se esperaban al menos nueve), aunque casi siempre de lejos y sin apenas exigir a Rubén Yáñez"
+  ],
+  "fallamos": [
+    "El Sporting remató cuatro veces (se esperaban al menos 11) y el Leganés más del triple; con 2-0 desde el 27', el Sporting esperó atrás",
+    "Tres tiros a puerta del Sporting (se esperaban al menos cuatro), aunque los tres fueron gol",
+    "El Sporting tuvo el 42 % del balón (se esperaba al menos el 43 %); el Leganés ya tenía más la pelota antes del primer gol",
+    "Un córner del Sporting (se esperaban al menos cuatro) y cinco entre los dos (se esperaban al menos siete)",
+    "Tres amarillas (se esperaban al menos cuatro)"
+  ],
+  "revision": "7decc693266a83547dc0c9ef358b1ad67d660313c237eb6b0a09110cfcbe33a8",
+  "match_id": "2026-27_SportingGijón_Leganés",
+  "created_at": "2026-12-20T22:46:45.275745+00:00",
+  "sha256": "0ed29e95b35cea76e142021cdca3a9fb5fa8b526b8d6f2b3c81609d215e1665e"
+}

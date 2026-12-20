@@ -1,0 +1,19 @@
+{
+  "cronica": "**Previsión:** El Madrid llegaba a Riazor como gran favorito. Se esperaba un Madrid con el balón y muchos remates, sobre todo dentro del área y tras córner, ante un Dépor replegado que viviría de los centros y la pelota parada, y con la presión blanca encima de su salida de balón.\n\n**Resultado:** El Madrid ganó 0-3 en Riazor con dos goles de Mbappé y uno de Bellingham. Mbappé marcó de penalti en el 20', por una mano de Mella a centro de Diomande, e hizo el segundo en el 65', a pase de Güler tras un error de Mario Soriano en la salida del Dépor; Bellingham cerró el partido en el 78' a pase de Mbappé. Antes, en el 11', le habían anulado a Mbappé un gol por fuera de juego. Cada equipo remató 14 veces y el Dépor tiró más entre los palos, siete veces por seis, pero Courtois lo paró todo. El Madrid tuvo el 56 % del balón, y Mourinho cambió en el descanso a Camavinga, amonestado en el 13', por Bernardo Silva.\n\n**Comparación:** El Madrid ganó con holgura y su presión hizo daño donde se esperaba: cometió ocho faltas en campo rival y el 0-2 nació de un balón perdido por el Dépor al sacarlo desde atrás. El Dépor, en cambio, no se encerró, y en la primera parte remató ocho veces por seis del Madrid. Hidalgo había avisado antes del partido de que contra el Madrid no se podía jugar solo a defender, y su equipo presionó y tuvo el balón a ratos. El Madrid se quedó en 14 remates, por debajo de su media, y remató de cabeza una sola vez pese a sus seis córners. El gol del 20' tampoco dejó al Dépor sin salidas: siguió llegando, con 10 remates más, y Courtois tuvo que hacer cuatro paradas. El Dépor sí remató de cabeza a balón parado, dos veces tras córner, como se esperaba.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "El Madrid ganó con claridad y tuvo el balón (56 %)",
+    "La presión del Madrid sobre la salida local: ocho faltas en campo rival y el 0-2 nació de un error del Dépor al sacar el balón",
+    "El Madrid sacó seis córners y hubo goles",
+    "El Dépor remató de cabeza a balón parado, dos veces tras córner"
+  ],
+  "fallamos": [
+    "El Dépor no se encerró: remató 14 veces, siete entre los palos, y en la primera parte remató más que el Madrid",
+    "El Madrid no ganó por volumen: 14 remates y un solo cabezazo",
+    "El gol del 20' no dejó al Dépor sin salidas: siguió llegando, con 10 remates más, y Courtois tuvo que hacer cuatro paradas"
+  ],
+  "revision": "be1dfc1b166ddfdc9d3b45007877c95f9576093381b8b23d320f851077009792",
+  "match_id": "2026-27_Deportivo_RealMadrid",
+  "created_at": "2026-12-20T22:47:12.420202+00:00",
+  "sha256": "7c4a7ca68cb8046ce313ca711772847c5682636216db1627b779114b1407db40"
+}

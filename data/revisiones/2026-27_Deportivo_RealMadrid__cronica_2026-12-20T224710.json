@@ -1,0 +1,219 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Madrid llegaba a Riazor como gran favorito",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Real Madrid 77 %; previa, «Cómo puede ir»: «El Madrid es gran favorito»"
+    },
+    {
+      "texto": "Se esperaba un Madrid con el balón y muchos remates, sobre todo dentro del área y tras córner",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Madrid tendrá el balón», «El peligro blanco llegará por volumen, con muchos tiros desde dentro del área y una lluvia de córners»"
+    },
+    {
+      "texto": "ante un Dépor replegado que viviría de los centros y la pelota parada",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el Dépor esperará atrás, con un bloque bajo», «El Dépor vivirá de los centros y de la pelota parada»"
+    },
+    {
+      "texto": "y con la presión blanca encima de su salida de balón",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde se decide»: «El primer cruce está en la presión… El Dépor sale con dificultad… Cada pérdida en la salida será una ocasión blanca»; lectura punto por punto: «Faltas del Madrid en campo rival ~6,4»"
+    },
+    {
+      "texto": "El Madrid ganó 0-3 en Riazor",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Deportivo 0 - 3 Real Madrid; prensa: «ABANCA-Riazor»"
+    },
+    {
+      "texto": "Dos goles de Mbappé y uno de Bellingham",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 20' y 65' Mbappé, 78' Bellingham"
+    },
+    {
+      "texto": "Mbappé marcó de penalti en el 20'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 20' Penalty - Scored, Kylian Mbappé"
+    },
+    {
+      "texto": "El penalti fue por una mano de Mella a centro de Diomande",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo (20:33): «penalti que el colegiado señaló por mano de Mella a centro de Diomande»; crónica de MD lo repite"
+    },
+    {
+      "texto": "Mbappé hizo el segundo en el 65', a pase de Güler",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 65' Goal, Kylian Mbappé, «Assisted by Arda Güler»"
+    },
+    {
+      "texto": "El 0-2 llegó tras un error de Mario Soriano en la salida del Dépor (balón perdido al sacarlo desde atrás)",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, «El Real Madrid acaba 2026 ganando en Riazor»: gol nacido en un error de Mario Soriano al sacar el balón desde atrás; Marca (uno a uno, Güler): «No desperdicia un 'regalo' de Soriano». Soriano seguía en el campo (sustituido en el 70')"
+    },
+    {
+      "texto": "Bellingham cerró el partido en el 78' a pase de Mbappé",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 78' Goal, Jude Bellingham, «Assisted by Kylian Mbappé»"
+    },
+    {
+      "texto": "En el 11' le anularon a Mbappé un gol por fuera de juego",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Narración: 11' Offside, Kylian Mbappé; Mundo Deportivo: «Fue en el minuto 11, pero ese gol no subió al marcador por fuera de juego del francés»; Marca: «Se le anula un gol por fuera de juego»"
+    },
+    {
+      "texto": "Cada equipo remató 14 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 14 / 14"
+    },
+    {
+      "texto": "El Dépor tiró más entre los palos, siete veces por seis",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 7 / 6"
+    },
+    {
+      "texto": "Courtois lo paró todo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: paradas del Madrid 7 con 7 tiros a puerta del Dépor y 0 goles locales; narración: las siete, paradas de Courtois"
+    },
+    {
+      "texto": "El Madrid tuvo el 56 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Posesión del local 44 % (tesis 1: real 44,4) → Madrid 55,6 %"
+    },
+    {
+      "texto": "Mourinho cambió en el descanso a Camavinga por Bernardo Silva",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 45' (inicio de la segunda parte en la narración) Bernardo Silva replaces Eduardo Camavinga; Mundo Deportivo: «Mourinho quitó a Camavinga y dio entrada a Bernardo Silva» al empezar el segundo acto"
+    },
+    {
+      "texto": "Camavinga, amonestado en el 13'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 13' Yellow Card, Eduardo Camavinga (Marca dice el 12': diferencia de un minuto)"
+    },
+    {
+      "texto": "El Madrid ganó con holgura / con claridad",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración apoyada en el 0-3"
+    },
+    {
+      "texto": "La presión del Madrid hizo daño donde se esperaba: cometió ocho faltas en campo rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: «Faltas del Madrid en campo rival ~6,4 · real 8» ✓; la narración da 8 faltas blancas con el rival ganando la falta «in the defensive half»"
+    },
+    {
+      "texto": "El Dépor no se encerró",
+      "tipo": "opinion",
+      "estado": "ok",
+      "fuente": "Hecho en que se apoya: 14 remates, 44 % de posesión, 8 remates por 6 en la primera parte; Mundo Deportivo: «El conjunto gallego se fue haciendo con el balón»; causa apuntada de la tesis 6"
+    },
+    {
+      "texto": "En la primera parte el Dépor remató ocho veces por seis del Madrid",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración, primera parte: Dépor 8 remates (3', 12', 14', 18', 23', 23', 36', 40'), Madrid 6 (1', 4', 15', 20' penalti, 28', 44')"
+    },
+    {
+      "texto": "Hidalgo había avisado antes del partido de que contra el Madrid no se podía jugar solo a defender",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, 19/12: «Hidalgo: “Contra el Madrid no te puedes dedicar sólo a defender”»"
+    },
+    {
+      "texto": "Su equipo presionó y tuvo el balón a ratos",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «El conjunto gallego se fue haciendo con el balón» y «El segundo acto comenzó con el Deportivo presionando la salida de balón»; posesión 44 %"
+    },
+    {
+      "texto": "El Madrid se quedó en 14 remates, por debajo de su media",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 14; previa: «El Madrid tira unas 18 veces por partido»"
+    },
+    {
+      "texto": "El Madrid remató de cabeza una sola vez pese a sus seis córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 3: real 1 (narración: 28' Tchouaméni, cabezazo tras córner); córners 4 / 6"
+    },
+    {
+      "texto": "El gol del 20' (tampoco) no dejó al Dépor sin salidas: siguió llegando, con 10 remates más, y Courtois tuvo que hacer cuatro paradas (Comparación y «Fallamos»)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: tras el 0-1 del 20' el Dépor remató 10 veces (23', 23', 36', 40', 48', 51', 65', 76', 82', 82'; 14 en total menos 4 antes: 3', 12', 14', 18'), cuatro a puerta, y Courtois las paró las cuatro (23' y 23' Quagliata, 51' Quagliata, 82' Casadó)"
+    },
+    {
+      "texto": "El Dépor remató de cabeza a balón parado, dos veces tras córner, como se esperaba",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto], real 2; narración: 36' Loureiro y 65' Nsongo, de cabeza «following a corner»; previa: «vivirá de los centros y de la pelota parada»"
+    },
+    {
+      "texto": "Acertamos: el Madrid ganó con claridad y tuvo el balón (56 %)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] (posesión local 44,4 ≤ 48); el favorito (77 %) ganó 0-3"
+    },
+    {
+      "texto": "Acertamos: la presión del Madrid sobre la salida local (ocho faltas en campo rival y el 0-2 nació de un error del Dépor al sacar el balón)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto ✓ (faltas en campo rival, real 8); Mundo Deportivo y Marca sobre el error de Soriano"
+    },
+    {
+      "texto": "Acertamos: el Madrid sacó seis córners y hubo goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto] (córners visitante 6) y tesis 7 [acierto] (3 goles); lectura ✓ córners del Madrid real 6"
+    },
+    {
+      "texto": "Acertamos: el Dépor remató de cabeza a balón parado, dos veces tras córner",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto], real 2"
+    },
+    {
+      "texto": "Fallamos: el Dépor no se encerró: remató 14 veces, siete entre los palos, y en la primera parte remató más que el Madrid",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Cifras: 14 tiros, 7 a puerta, 8-6 en la primera parte. Lo que falla es la previa («esperará atrás, con un bloque bajo»), recogido en la causa apuntada de la tesis 6. Nota: la lectura punto por punto daba los tiros del Dépor (~10,4, real 14) como cumplidos; el fallo es el planteamiento, no esa cifra"
+    },
+    {
+      "texto": "Fallamos: el Madrid no ganó por volumen: 14 remates y un solo cabezazo",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [fallo]: tiros del Madrid ≥ 15, real 14; previa: «El peligro blanco llegará por volumen». El cabezazo único es correcto (tesis 3 real 1; esa tesis, ≥ 1, sí se cumplió y la crónica no dice lo contrario)"
+    },
+    {
+      "texto": "Fallamos: el gol del 20' no dejó al Dépor sin salidas",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: «Un gol pronto del Madrid dejaría al Dépor con muy pocas salidas»; tras el 20' el Dépor remató diez veces (cuatro a puerta, las cuatro paradas por Courtois)"
+    }
+  ],
+  "resumen": "35 afirmaciones comprobadas en el texto nuevo (huella be1dfc1b166d): 34 bien y 1 valoración; las dos frases cambiadas (la presión sobre la salida y los 10 remates y cuatro paradas tras el 20') cuadran con la previa y la narración, y no queda nada que corregir.",
+  "match_id": "2026-27_Deportivo_RealMadrid",
+  "clase": "cronica",
+  "huella": "be1dfc1b166ddfdc9d3b45007877c95f9576093381b8b23d320f851077009792",
+  "hecha": "2026-12-20T22:47:10.826984+00:00"
+}

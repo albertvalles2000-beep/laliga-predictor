@@ -1,0 +1,18 @@
+{
+  "cronica": "**Previsión:** Partido muy abierto entre dos equipos que pelean por no bajar, con el Getafe como ligero favorito en el Coliseum y mucho sitio para el empate. Se esperaban pocos goles, un Levante con algo más de balón que llegaría por las bandas y un Getafe directo, que buscaría el remate de cabeza con centros y balón parado.\n\n**Resultado:** El Getafe ganó 1-0 al Levante con un penalti en el descuento. Enes Ünal, que había entrado en el 66', lo transformó en el 90+1' después de que Munuera Montero revisara en el monitor una mano en el área del Levante, y el gol cortó una racha de cinco partidos de Liga sin marcar del Getafe. Un minuto después Nacho Pérez vio la segunda amarilla y el Levante acabó con diez. El Getafe remató 16 veces y el Levante, cinco. A puerta fueron dos por bando: Ryan paró un cabezazo de Gudelj en el 63' y Soria, dos disparos de Iván Romero y De la Fuente. El Levante tuvo algo más de balón, el 52 %, y el partido se jugó a trozos, con 28 faltas y siete amarillas.\n\n**Comparación:** El Getafe buscó el área por arriba, como estaba previsto, con 30 centros y cinco remates de cabeza. El Levante apenas atacó con el 0-0, que duró hasta el descuento, y se quedó en cinco remates, tres desde fuera del área y ninguno de cabeza. Lejos del Ciutat de València el Levante remata mucho menos esta temporada, unas nueve veces por partido frente a más de 17 en casa, y se le esperaban unos 12 remates. El Getafe mandó en el partido y casi no pasó apuros atrás. El cansancio del Getafe, que había jugado el jueves en Ámsterdam, no se notó: sus mejores minutos llegaron tras los cambios del 66', con Ünal y Terrats. El primer gol tardó, como se esperaba, y lo decidió un penalti en el descuento.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "Partido de pocos goles en el que el primer gol tardó",
+    "El Getafe buscó el área por arriba: 30 centros y cinco remates de cabeza",
+    "El Levante tuvo algo más de balón (52 %)",
+    "Partido muy cortado, con 28 faltas"
+  ],
+  "fallamos": [
+    "El Levante apenas atacó: cinco remates, ninguno de cabeza, cuando se le esperaban unos 12; fuera de casa remata la mitad que en casa",
+    "El Levante no llegó por las bandas: centró diez veces"
+  ],
+  "revision": "7276e55bc5aff8c86a39a8ac7907280e298fcb60739501952a01d4498d3fdc69",
+  "match_id": "2026-27_Getafe_Levante",
+  "created_at": "2026-12-20T22:45:01.936863+00:00",
+  "sha256": "ae9fadfd7abcfd7c6e0fc8041291c76467d7508061d5d4423297db25a5de4399"
+}

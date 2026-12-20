@@ -1,0 +1,243 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Alavés salía como favorito, sin serlo de forma aplastante, y el empate tenía sitio",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Alavés 53 %, empate 25 %, Elche 21 %; previa «Cómo puede ir»: «El Alavés es favorito, sin serlo de forma aplastante, y el empate tiene sitio»"
+    },
+    {
+      "texto": "Se esperaba un Elche con el balón y un Alavés replegado, que saldría en largo y a la contra",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: «El Elche tendrá la pelota y el Alavés le esperará atrás para salir en largo y a la contra»"
+    },
+    {
+      "texto": "Se esperaba que el Alavés remataría más y buscaría a sus delanteros con centros",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el Alavés rematará más y mejor, sobre todo con centros para Toni Martínez y Mariano»"
+    },
+    {
+      "texto": "Se esperaba que al Elche le costaría pisar el área",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «al Elche le cuesta pisar el área y suele acabar tirando desde fuera»"
+    },
+    {
+      "texto": "El Alavés ganó 2-0 al Elche en Mendizorroza",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final Alavés 2 - 0 Elche; El Correo: «disputada en Mendizorroza ante 15.773 espectadores»"
+    },
+    {
+      "texto": "Los dos goles llegaron en la segunda parte",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Descanso 0-0; goles en el 59' y el 71' (cronología ESPN)"
+    },
+    {
+      "texto": "Toni Martínez marcó el primero en el 59', desde muy cerca",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 59' Goal, Toni Martínez, «right footed shot from very close range»"
+    },
+    {
+      "texto": "El primer gol fue a centro raso de Abde",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: «Assisted by Abde Rebbach»; AS directo: «se lanzó para conectar el centro raso del argelino»; El Correo: «Abde colocó un centro raso al corazón del área»"
+    },
+    {
+      "texto": "Boyé hizo el segundo en el 71', de cabeza",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 71' Goal - Header, Lucas Boyé"
+    },
+    {
+      "texto": "El segundo gol fue a un centro de Ángel Pérez en una jugada a balón parado",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: «Assisted by Ángel Pérez following a set piece situation»; Mundo Deportivo: «un balón colgado por el siempre incisivo Ángel Pérez»"
+    },
+    {
+      "texto": "Antes del descanso al Alavés le anularon dos goles por fuera de juego, uno de Pablo Ibáñez y otro de Boyé",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS directo: «El conjunto babazorro anotó dos goles, pero ambos fueron anulados por fuera de juego» (el de Pablo Ibáñez por fuera de juego previo de Toni Martínez; el de Boyé, adelantado); Mundo Deportivo lo confirma"
+    },
+    {
+      "texto": "El Elche tuvo más balón, con el 58 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 42 % → Elche 58 %"
+    },
+    {
+      "texto": "El Elche no remató ni una vez en la primera parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: el primer tiro del Elche es el de Roy Revivo en el 58'"
+    },
+    {
+      "texto": "El Alavés acabó con 18 remates por siete del Elche",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 18 / 7"
+    },
+    {
+      "texto": "Dituro hizo cinco paradas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: paradas 2 / 5 (Elche 5)"
+    },
+    {
+      "texto": "El Alavés tuvo menos balón y remató mucho más que el Elche",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión 42 %, tiros 18 / 7"
+    },
+    {
+      "texto": "Los dos goles llegaron con centros desde las bandas",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS directo: Toni «abrió para Abde Rebbach» y remató su centro raso; Mundo Deportivo: Boyé cabeceó «casi sin ángulo en el segundo palo» un balón colgado por Ángel Pérez (los dos pasadores, carrileros)"
+    },
+    {
+      "texto": "Seis de los siete tiros del Elche llegaron ya con el 1-0",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: tiros del Elche en 58' (antes del gol del 59'), 62', 62', 77', 82', 85' y 86'"
+    },
+    {
+      "texto": "El Alavés no remató ni una vez a la contra",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: ninguno de los 18 tiros del Alavés lleva «fast break»"
+    },
+    {
+      "texto": "El Alavés presionó desde el inicio",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "El Correo: «Desde el inicio... el cuadro vitoriano aplicó la presión y la insistencia»; AS directo, primeros minutos: «Pese a la presión del Alavés, el conjunto ilicitano insiste en sacar el balón desde atrás»"
+    },
+    {
+      "texto": "El Alavés recuperó muchos balones en campo del Elche",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "El Correo: «aplicó la presión... Ahogaban los albiazules al rival a través de las recuperaciones constantes»"
+    },
+    {
+      "texto": "El Elche hizo ocho faltas en campo rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: «Faltas del Elche en campo rival ~7,3 · real 8»"
+    },
+    {
+      "texto": "El Alavés acertó el 83 % de sus pases",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 281 pases buenos de 340 = 82,6 %"
+    },
+    {
+      "texto": "Su acierto habitual en el pase es del 77 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde se decide»: «el Alavés acierta solo el 77 % de sus pases»"
+    },
+    {
+      "texto": "El Alavés centró 22 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: centros 22 / 7"
+    },
+    {
+      "texto": "El Alavés solo remató una vez de cabeza, la del gol de Boyé",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 1: tiros_cabeza_local real 1.0; narración: el único remate de cabeza del Alavés es el gol del 71'"
+    },
+    {
+      "texto": "Con el 1-0 el Alavés siguió llegando hasta el segundo gol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: tiros del Alavés en 64' (Boyé, parado), 64' (Toni Martínez) y 70' (Abde, bloqueado) entre el 1-0 y el 2-0"
+    },
+    {
+      "texto": "El portero nuevo era otro de los riesgos señalados",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde puede fallar»: «un portero nuevo bajo palos es otro factor»"
+    },
+    {
+      "texto": "Adrián Rodríguez hizo dos paradas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: paradas 2 / 5 (Alavés 2)"
+    },
+    {
+      "texto": "Era el estreno de Adrián Rodríguez en Primera",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «Bajo palos, Adrián hizo su debut en Primera al no estar disponible Sivera»"
+    },
+    {
+      "texto": "Acertamos: el Elche tuvo el balón (58 %) y el Alavés remató mucho más (18 por siete)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto] (posesión local 41,6); lectura: posesión ✓, tiros de cada uno ✓, «Alavés tira tanto o más» ✓"
+    },
+    {
+      "texto": "Acertamos: los dos goles salieron de centros, el segundo de cabeza tras una jugada a balón parado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 y 2 [acierto] (cabeza 1, balón parado 3); previa: centros para los delanteros; cronología del 59' y el 71'"
+    },
+    {
+      "texto": "Acertamos: al Elche le costó llegar al área, no remató en toda la primera parte",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: «Tiros de Elche ~10,2 · real 7» ✓; narración sin tiros del Elche hasta el 58' (el punto del tiro desde dentro del área, ✗, va en Fallamos)"
+    },
+    {
+      "texto": "Acertamos: el Elche presionó la salida del Alavés, con ocho faltas en campo rival",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: «Faltas del Elche en campo rival ~7,3 · real 8» ✓"
+    },
+    {
+      "texto": "Acertamos: partido de muchas faltas (30) y tarjetas (cinco), con dos goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5, 6 y 7 [acierto]: faltas 30, tarjetas 5, goles 2; estadística oficial 17+13 faltas, 4+1 amarillas"
+    },
+    {
+      "texto": "Fallamos: el Alavés no esperó atrás ni remató a la contra",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: «el Alavés le esperará atrás para salir en largo y a la contra»; narración: ningún tiro del Alavés al contragolpe"
+    },
+    {
+      "texto": "Fallamos: el Alavés presionó desde el inicio y encerró al Elche",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "El Correo (presión desde el inicio, recuperaciones constantes); Mundo Deportivo: «puso cerco de inmediato a la portería de Dituro»"
+    },
+    {
+      "texto": "Fallamos: el Elche no vivió del tiro lejano, cuatro de sus siete remates salieron de dentro del área",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: «Tiros del Elche desde dentro del área · real 57 (su media 59)» ✗; narración: 62' Fer Niño, 77' Tete Morente, 82' y 85' Abiel Osorio dentro del área"
+    },
+    {
+      "texto": "Los cuatro remates del Elche desde dentro del área llegaron con el Alavés ya por delante",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 62', 77', 82' y 85', todos después del 1-0 del 59'"
+    }
+  ],
+  "resumen": "39 afirmaciones comprobadas: 39 ok, ninguna falsa ni sin fuente; no hay que corregir nada.",
+  "match_id": "2026-27_Alavés_Elche",
+  "clase": "cronica",
+  "huella": "cc7aaec95a1181c617caa501dea64c87ba1afd844e13f615ec42bd1d2b5bd7e5",
+  "hecha": "2026-12-20T22:46:02.989996+00:00"
+}

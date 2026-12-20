@@ -1,0 +1,225 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Castellón, líder, era claro favorito ante el Granada",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Castellón 68 %; previa: «El Castellón es claro favorito», «reforzó su liderato»; clasificación ESPN: Castellón 1.º"
+    },
+    {
+      "texto": "Se esperaba un Castellón con la pelota y muchos más remates",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Castellón tendrá la pelota… Rematará bastante más que su rival»; lectura: tiros ~16,7 frente a ~8,5"
+    },
+    {
+      "texto": "Un Granada sin Gumbau y sin gol en sus tres últimos partidos de Liga",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: Gumbau sancionado por la quinta amarilla; «tres partidos de Liga sin marcar» (0-0 Gijón, 0-2 Tenerife, 0-0 Girona, confirmados en la base)"
+    },
+    {
+      "texto": "Se esperaba que el Granada llegara muy poco ante una de las defensas que menos conceden en Segunda",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el Granada tendrá muy poco ante una de las defensas que menos conceden de la categoría»"
+    },
+    {
+      "texto": "El Castellón ganó 1-0 al Granada",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Castellón 1 - 0 Granada"
+    },
+    {
+      "texto": "Penalti de Suero en el 60'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 60' Penalty - Scored, Israel Suero (Castellón)"
+    },
+    {
+      "texto": "El penalti fue el único tiro entre los palos del Castellón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros a puerta 1 / 7; Ideal: «con su único tiro a puerta»"
+    },
+    {
+      "texto": "Matthys paró los siete tiros a puerta del Granada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta Granada 7, paradas Castellón 7; Granada 0 goles"
+    },
+    {
+      "texto": "El Granada protestó el penalti",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Ideal (pisotón): «Los rojiblancos se quejaron muchísimo»; titular de Ideal «Un polémico penalti tumba al Granada CF»"
+    },
+    {
+      "texto": "El penalti se pitó por un empujón de Sergio López a Raúl Sánchez",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Ideal: Sergio López tocó el balón «pero luego empujó a su oponente, detalle con el que se quedó el murciano para apuntar al punto»; Granada Hoy: contacto de Sergio López sobre Raúl Sánchez"
+    },
+    {
+      "texto": "Al filo del descanso el Granada reclamó otro penalti por un pisotón a Arnaiz y el VAR no intervino",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Ideal: «reclamó un pisotón del central Alberto… el aviso desde la sala VOR descartaba que tuviera que ir a la pantalla», jugada al final de la primera parte; Granada Hoy: «el VAR tampoco lo hizo»"
+    },
+    {
+      "texto": "Lucas Alcázar falló una muy clara al principio",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Granada Hoy: en los diez primeros minutos, «remate clarísimo y a placer de Lucas en el área pequeña tras un córner»; Ideal: «Lucas Alcázar perdonó en una jugada ensayada»"
+    },
+    {
+      "texto": "Matthys le sacó con el pie un mano a mano a Arnaiz hacia el cuarto de hora",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Granada Hoy: «al cuarto de hora, cuando Matthys evitó el gol con un pie ante Jose Arnaiz en el mano a mano»; Ideal: zurdazo de Arnaiz contra los pies de Matthys"
+    },
+    {
+      "texto": "El Castellón remató 14 veces por 12",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 14 / 12"
+    },
+    {
+      "texto": "En la quiniela salió el 1, el del favorito",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Victoria local 1-0; favorito Castellón (68 %)"
+    },
+    {
+      "texto": "El 1 salió por el penalti y las paradas de Matthys",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "El Castellón tuvo la pelota y remató más que el Granada, como se esperaba",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 y 2 [acierto]; lectura ✓ «Castellón tira tanto o más que Granada» (14-12); posesión 70 %"
+    },
+    {
+      "texto": "Solo el penalti fue entre los palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: Castellón 1 tiro a puerta"
+    },
+    {
+      "texto": "El Granada llegó mucho más de lo previsto",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura: tiros de Granada ~8,5, real 12; tesis 4: a puerta ≤ 4, real 7"
+    },
+    {
+      "texto": "El Granada salió con un once muy distinto al de la Copa",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Granada Hoy: «once muy renovado respecto a la Copa, repitiendo sólo Dylan y Gambín»; Ideal: descansaron nueve titulares ante el Athletic"
+    },
+    {
+      "texto": "El Granada puso siete tiros a puerta cuando se esperaban como mucho cuatro",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [fallo]: tiros_puerta_visitante <= 4, real 7"
+    },
+    {
+      "texto": "La defensa del Granada se ajustó tras los diez primeros minutos y el Castellón apenas encontró huecos",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Granada Hoy: «tres llegadas peligrosas en diez minutos, que fue lo que tardó el Granada en ajustar bien sus líneas»; «incapaz de hincarle el diente al Granada»"
+    },
+    {
+      "texto": "La posesión del Castellón, un 70 %, pasó del margen previsto",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión 70 % (69,9); lectura ✗ «Posesión de Castellón ~59 % (±11)»"
+    },
+    {
+      "texto": "La posesión alta no fue por el marcador, que estuvo 0-0 hasta el 60'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Descanso 0-0 y primer gol en el 60'; causa apuntada: «el cálculo dice que no es el marcador»"
+    },
+    {
+      "texto": "Tampoco esta vez marcó el Granada",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 1-0"
+    },
+    {
+      "texto": "El Granada sacó un solo córner",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 10 / 1"
+    },
+    {
+      "texto": "El Granada suma cuatro partidos de Liga sin gol",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base: 0-0 Gijón (6/12), 0-2 Tenerife (9/12), 0-0 Girona (13/12) y 1-0 en Castellón; antes, 3-1 al Ceuta. Ideal da «quinto partido sin marcar» contando la Copa ante el Athletic"
+    },
+    {
+      "texto": "Acertamos: el Castellón tuvo la pelota, el 70 % (se esperaba al menos el 52 %)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto]: posesion_local >= 52, real 69,9"
+    },
+    {
+      "texto": "Acertamos: el Castellón remató 14 veces (se esperaban al menos 12) y más que el Granada",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto]: tiros_local >= 12, real 14; lectura ✓ 14-12"
+    },
+    {
+      "texto": "Acertamos: el Granada no marcó (se esperaba que no pasara de un gol)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto]: goles_visitante <= 1, real 0"
+    },
+    {
+      "texto": "Acertamos: un córner del Granada (se esperaban como mucho cuatro)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto]: corners_visitante <= 4, real 1"
+    },
+    {
+      "texto": "Acertamos: cuatro amarillas (se esperaban al menos cuatro)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [acierto]: tarjetas_total >= 4, real 4; estadística: amarillas 3 / 1, rojas 0 / 0"
+    },
+    {
+      "texto": "Acertamos: el Castellón ganó, el 1 de la quiniela",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Castellón 68 %; resultado 1-0"
+    },
+    {
+      "texto": "Fallamos: el Granada puso siete tiros entre los palos (se esperaban como mucho cuatro) y Matthys los paró todos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [fallo], real 7; paradas Castellón 7"
+    },
+    {
+      "texto": "Fallamos: el Castellón solo tiró una vez a puerta, el penalti de Suero (se esperaban al menos cuatro)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [fallo]: tiros_puerta_local >= 4, real 1"
+    },
+    {
+      "texto": "Fallamos: la posesión del Castellón, un 70 %, pasó del margen previsto, que la situaba en torno al 59 %, con 0-0 hasta el 60'",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura ✗ «Posesión de Castellón ~59 % (±11) · real 70 %»; 0-0 hasta el penalti del 60'"
+    }
+  ],
+  "resumen": "36 afirmaciones comprobadas (35 ok y 1 opinión); no hay nada falso ni sin fuente y no hay que corregir nada.",
+  "match_id": "2026-27_Castellón_Granada",
+  "clase": "cronica",
+  "huella": "a691ad4adb08ef68556d046f599a147fc3e5e666a54c9a76853b16a5ade661ae",
+  "hecha": "2026-12-20T22:46:46.878156+00:00"
+}

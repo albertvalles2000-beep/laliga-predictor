@@ -1,0 +1,18 @@
+{
+  "cronica": "**Previsión:** El Andorra era favorito ante un Cádiz en puestos de descenso. Se esperaba un Andorra con la pelota y con muchos más remates que un Cádiz metido cerca de su área, y un partido con goles, con la duda de la puntería local, porque el Andorra llegaba mucho y marcaba poco.\n\n**Resultado:** El Andorra ganó 1-0 al Cádiz en Encamp con un gol de Lautaro de León en el 64', su cuarta victoria seguida en Liga. Mandó casi todo el partido ante un Cádiz muy replegado, que solo tiró una vez entre los palos, y el gol llegó tras un despeje fallido de Kovacevic. Antes, Hugo López dio en el larguero y Sidibe la mandó alta en el 58'. Con el 1-0, el Cádiz se fue arriba y rozó el empate, y David Gil evitó el 2-0 al final. El Andorra remató 18 veces, cuatro a puerta, por nueve del Cádiz. En la quiniela salió el 1, el del favorito, que dominó y aprovechó un error rival.\n\n**Comparación:** El Andorra tuvo la pelota y remató el doble que el Cádiz, que apenas inquietó a Pau López. Faltaron los goles, porque el Andorra volvió a llegar mucho y marcar poco, y hubo uno cuando se esperaban al menos dos. La posesión se quedó en el 54 %, algo por debajo de lo previsto, y los córners, siete a tres, fueron los previstos. Marcó primero el Andorra, lo más probable, y el Cádiz tuvo que salir, como se esperaba en ese caso.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Andorra tuvo la pelota: el 54 % (se esperaba al menos el 51 %)",
+    "El Andorra remató 18 veces (se esperaban al menos 15) y el doble que el Cádiz, que se quedó en nueve",
+    "Cuatro tiros a puerta del Andorra (se esperaban al menos cuatro)",
+    "Siete córners del Andorra (se esperaban al menos cinco) y tres del Cádiz (como mucho cuatro)",
+    "El Andorra marcó y ganó: el 1 de la quiniela"
+  ],
+  "fallamos": [
+    "Se esperaban al menos dos goles y hubo uno: Hugo López dio en el larguero, David Gil evitó el 2-0 y el Cádiz solo tiró una vez entre los palos"
+  ],
+  "revision": "6b075d8e3417529db19b1d0689adb80ca13f77c0398828bbdbcc9cf2dbeb3d6f",
+  "match_id": "2026-27_Andorra_Cádiz",
+  "created_at": "2026-12-20T22:46:55.720170+00:00",
+  "sha256": "6dcb9bd385e9e28f112873f0d34b5d418fa39d065c567c7f74243f80a58dca3f"
+}

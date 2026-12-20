@@ -4737,5 +4737,27 @@
   "hg": 3,
   "ag": 0,
   "lista": true
+ },
+ {
+  "id": "Y4707hCQ3as",
+  "liga": 1,
+  "title": "RC DEPORTIVO 0 - 3 REAL MADRID | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-20T22:06:25+00:00",
+  "home": "Deportivo",
+  "away": "Real Madrid",
+  "hg": 0,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "3dGkRMq5y6Q",
+  "liga": 2,
+  "title": "CD CASTELLÓN 1 - 0 GRANADA CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-20T22:14:53+00:00",
+  "home": "Castellón",
+  "away": "Granada",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
  }
 ]

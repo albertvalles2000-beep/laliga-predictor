@@ -1,0 +1,19 @@
+{
+  "cronica": "**Previsión:** El Alavés salía como favorito, sin serlo de forma aplastante, y el empate tenía sitio. Se esperaba un Elche con el balón y un Alavés replegado, que saldría en largo y a la contra, remataría más y buscaría a sus delanteros con centros, mientras al Elche le costaría pisar el área.\n\n**Resultado:** El Alavés ganó 2-0 al Elche en Mendizorroza con los dos goles en la segunda parte. Toni Martínez marcó el primero en el 59', desde muy cerca a centro raso de Abde, y Boyé hizo el segundo en el 71', de cabeza, a un centro de Ángel Pérez en una jugada a balón parado. Antes del descanso al Alavés le habían anulado dos goles por fuera de juego, uno de Pablo Ibáñez y otro de Boyé. El Elche tuvo más balón, con el 58 %, pero no remató ni una vez en la primera parte. El Alavés acabó con 18 remates por siete del Elche, y Dituro hizo cinco paradas.\n\n**Comparación:** El Alavés tuvo menos balón y remató mucho más que el Elche, y los dos goles llegaron por donde se esperaba, con centros desde las bandas. Al Elche le costó pisar el área: no remató en toda la primera parte y seis de sus siete tiros llegaron ya con el 1-0. El Alavés no se quedó esperando la contra, en la que no remató ni una vez. Presionó desde el inicio y recuperó muchos balones en campo del Elche. La presión del Elche, con ocho faltas en campo rival, no le cortó la salida: el Alavés acertó el 83 % de sus pases, más que su 77 % habitual. Centró 22 veces, aunque solo remató una de cabeza, la del gol de Boyé. Con el 1-0 tampoco se echó atrás y siguió llegando hasta el segundo gol. El portero nuevo, otro de los riesgos señalados, apenas tuvo trabajo: Adrián Rodríguez hizo dos paradas en su estreno en Primera.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Elche tuvo el balón (58 %) y el Alavés remató mucho más (18 por siete)",
+    "Los dos goles del Alavés salieron de centros, el segundo de cabeza tras una jugada a balón parado",
+    "Al Elche le costó llegar al área: no remató en toda la primera parte",
+    "El Elche presionó la salida del Alavés, con ocho faltas en campo rival",
+    "Partido de muchas faltas (30) y tarjetas (cinco), con dos goles"
+  ],
+  "fallamos": [
+    "El Alavés no esperó atrás ni remató a la contra: presionó desde el inicio y encerró al Elche",
+    "El Elche no vivió del tiro lejano: cuatro de sus siete remates salieron de dentro del área, los cuatro con el Alavés ya por delante"
+  ],
+  "revision": "cc7aaec95a1181c617caa501dea64c87ba1afd844e13f615ec42bd1d2b5bd7e5",
+  "match_id": "2026-27_Alavés_Elche",
+  "created_at": "2026-12-20T22:46:05.012114+00:00",
+  "sha256": "36c4419290bee5f1eef20ba957b74d0739cfc33318d9e2564eeaa3129e2b4cc1"
+}

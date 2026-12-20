@@ -1,0 +1,21 @@
+{
+  "cronica": "**Previsión:** El Castellón, líder, era claro favorito ante el Granada. Se esperaba un Castellón con la pelota y muchos más remates, y un Granada sin Gumbau y sin gol en sus tres últimos partidos de Liga que llegaría muy poco ante una de las defensas que menos conceden en Segunda.\n\n**Resultado:** El Castellón ganó 1-0 al Granada con un penalti de Suero en el 60', su único tiro entre los palos. Matthys paró los siete tiros a puerta del Granada, que protestó el penalti, pitado por un empujón de Sergio López a Raúl Sánchez. Al filo del descanso, el Granada había reclamado otro por un pisotón a Arnaiz, y el VAR no intervino. Lucas Alcázar falló una muy clara al principio, y Matthys le sacó con el pie un mano a mano a Arnaiz hacia el cuarto de hora. El Castellón remató 14 veces por 12. En la quiniela salió el 1, el del favorito, por el penalti y las paradas de Matthys.\n\n**Comparación:** El Castellón tuvo la pelota y remató más que el Granada, como se esperaba, pero solo el penalti fue entre los palos. El Granada llegó mucho más de lo previsto, con un once muy distinto al de la Copa, y puso siete tiros a puerta cuando se esperaban como mucho cuatro. La defensa del Granada se ajustó tras los diez primeros minutos, y el Castellón apenas encontró huecos. La posesión del Castellón, un 70 %, pasó del margen previsto, y no por el marcador, que estuvo 0-0 hasta el 60'. Tampoco esta vez marcó el Granada, que sacó un solo córner y suma cuatro partidos de Liga sin gol.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "El Castellón tuvo la pelota: el 70 % (se esperaba al menos el 52 %)",
+    "El Castellón remató 14 veces (se esperaban al menos 12) y más que el Granada",
+    "El Granada no marcó (se esperaba que no pasara de un gol)",
+    "Un córner del Granada (se esperaban como mucho cuatro)",
+    "Cuatro amarillas (se esperaban al menos cuatro)",
+    "El Castellón ganó: el 1 de la quiniela"
+  ],
+  "fallamos": [
+    "El Granada puso siete tiros entre los palos (se esperaban como mucho cuatro) y Matthys los paró todos",
+    "El Castellón solo tiró una vez a puerta, el penalti de Suero (se esperaban al menos cuatro); Lucas Alcázar falló una muy clara",
+    "La posesión del Castellón, un 70 %, pasó del margen previsto, que la situaba en torno al 59 %, con 0-0 hasta el 60'"
+  ],
+  "revision": "a691ad4adb08ef68556d046f599a147fc3e5e666a54c9a76853b16a5ade661ae",
+  "match_id": "2026-27_Castellón_Granada",
+  "created_at": "2026-12-20T22:46:48.613022+00:00",
+  "sha256": "02b03aa04d9ae50cd69b3ffc19d1f39e47ab793525d39a6dbcb5fcbd900ddd40"
+}

@@ -1,0 +1,225 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Andorra era favorito",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Andorra 58 % · empate 23 % · Cádiz 19 %"
+    },
+    {
+      "texto": "ante un Cádiz en puestos de descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Previa: «El Cádiz llega en puestos de descenso»; clasificación ESPN: Cádiz 21.º"
+    },
+    {
+      "texto": "Se esperaba un Andorra con la pelota y con muchos más remates que un Cádiz metido cerca de su área",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, la lectura en tres frases: «El Andorra tendrá la pelota y el Cádiz se defenderá cerca de su área. Los de Manso rematarán mucho más»"
+    },
+    {
+      "texto": "y un partido con goles",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, Cómo puede ir: «Se esperan goles»; tesis 7 (al menos dos goles)"
+    },
+    {
+      "texto": "con la duda de la puntería local, porque el Andorra llegaba mucho y marcaba poco",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Se decide en la puntería del Andorra, que llega mucho y marca poco»"
+    },
+    {
+      "texto": "El Andorra ganó 1-0 al Cádiz",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Andorra 1 - 0 Cádiz"
+    },
+    {
+      "texto": "en Encamp",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marca y Mundo Deportivo: Estadi de la FAF d'Encamp; Diario de Cádiz: Nuevo Estadio de Encamp"
+    },
+    {
+      "texto": "con un gol de Lautaro de León en el 64'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 64' Goal, Lautaro De León (FC Andorra)"
+    },
+    {
+      "texto": "su cuarta victoria seguida en Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo (crónica): «su cuarta victoria consecutiva en LaLiga Hypermotion»; AS: «cuatro victorias consecutivas»"
+    },
+    {
+      "texto": "Mandó casi todo el partido ante un Cádiz muy replegado",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; Mundo Deportivo: «dominaron desde el inicio ante un Cádiz muy replegado»"
+    },
+    {
+      "texto": "que solo tiró una vez entre los palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros a puerta 4 / 1"
+    },
+    {
+      "texto": "el gol llegó tras un despeje fallido de Kovacevic",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Diario de Cádiz (crónica): en el 64 Kovacevic «falló a la hora de despejar (ni siquiera tocó el balón)»; AS: «error garrafal de Kovacevic»"
+    },
+    {
+      "texto": "Antes, Hugo López dio en el larguero",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo (directo): 52' «Hugo López (FC Andorra) remata al larguero»; también AS y Diario de Cádiz, antes del gol"
+    },
+    {
+      "texto": "y Sidibe la mandó alta en el 58'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Diario de Cádiz: «En el 58, Moró Sidibe cabeceó alto solo delante de David Gil»; Mundo Deportivo (directo): 59' remate de cabeza de Sidibe «que se le va demasiado alto» (un minuto de diferencia)"
+    },
+    {
+      "texto": "Con el 1-0, el Cádiz se fue arriba y rozó el empate",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo (crónica): «El Cádiz adelantó sus líneas… Gael Alonso evitó el empate casi bajo palos»; Diario de Cádiz: «El empate estuvo cerca» (Petit en el 72, Castro de cabeza en el 80); AS: «El Cádiz espabiló al verse por detrás»"
+    },
+    {
+      "texto": "y David Gil evitó el 2-0 al final",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Diario de Cádiz: «David Gil, en el 87, evitó el 2-0»; Mundo Deportivo (directo): 87' remate parado de Carrique; MD crónica: «Carrique pudo sentenciar, pero David Gil lo impidió»"
+    },
+    {
+      "texto": "El Andorra remató 18 veces, cuatro a puerta, por nueve del Cádiz",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 18 / 9, a puerta 4 / 1"
+    },
+    {
+      "texto": "En la quiniela salió el 1, el del favorito",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador 1-0 (gana el local); probabilidades publicadas: Andorra 58 %"
+    },
+    {
+      "texto": "que dominó y aprovechó un error rival",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; apoyada en la estadística (54 %, 18 tiros) y en el error de Kovacevic (AS, Diario de Cádiz)"
+    },
+    {
+      "texto": "El Andorra tuvo la pelota",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 54 %"
+    },
+    {
+      "texto": "y remató el doble que el Cádiz",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 18 / 9"
+    },
+    {
+      "texto": "que apenas inquietó a Pau López",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; apoyada en la estadística oficial: Cádiz 1 tiro a puerta, paradas del Andorra 1"
+    },
+    {
+      "texto": "Faltaron los goles, porque el Andorra volvió a llegar mucho y marcar poco",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; hechos: 18 tiros y un gol; previa: «Ha marcado un gol por partido en sus diez últimos con más remates que casi nadie»"
+    },
+    {
+      "texto": "y hubo uno cuando se esperaban al menos dos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [fallo]: goles_total >= 2 · real 1"
+    },
+    {
+      "texto": "La posesión se quedó en el 54 %, algo por debajo de lo previsto",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: posesión ~59 % · real 54 %; previa: «En casa se espera un Andorra cerca del 57 %»"
+    },
+    {
+      "texto": "y los córners, siete a tres, fueron los previstos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 7 / 3; tesis 4 [acierto] (≥ 5) y 5 [acierto] (≤ 4)"
+    },
+    {
+      "texto": "Marcó primero el Andorra, lo más probable",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, Cómo puede ir: «El Andorra suele marcar primero»; el único gol fue del Andorra (64')"
+    },
+    {
+      "texto": "y el Cádiz tuvo que salir, como se esperaba en ese caso",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Si lo hace, se echará algo atrás y el Cádiz tendrá que salir»; Mundo Deportivo: «El Cádiz adelantó sus líneas»"
+    },
+    {
+      "texto": "El Andorra tuvo la pelota: el 54 % (se esperaba al menos el 51 %)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto]: posesion_local >= 51 · real 54.4"
+    },
+    {
+      "texto": "El Andorra remató 18 veces (se esperaban al menos 15)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto]: tiros_local >= 15 · real 18"
+    },
+    {
+      "texto": "y el doble que el Cádiz, que se quedó en nueve",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✓ Tiros de Cádiz ~9,9 · real 9; ✓ Andorra tira tanto o más que Cádiz · 18-9"
+    },
+    {
+      "texto": "Cuatro tiros a puerta del Andorra (se esperaban al menos cuatro)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto]: tiros_puerta_local >= 4 · real 4"
+    },
+    {
+      "texto": "Siete córners del Andorra (se esperaban al menos cinco) y tres del Cádiz (como mucho cuatro)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto]: corners_local >= 5 · real 7; tesis 5 [acierto]: corners_visitante <= 4 · real 3"
+    },
+    {
+      "texto": "El Andorra marcó y ganó: el 1 de la quiniela",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto]: goles_local >= 1 · real 1; marcador 1-0 y probabilidades publicadas con el 1 favorito (58 %)"
+    },
+    {
+      "texto": "Se esperaban al menos dos goles y hubo uno",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [fallo]: goles_total >= 2 · real 1"
+    },
+    {
+      "texto": "Hugo López dio en el larguero, David Gil evitó el 2-0 y el Cádiz solo tiró una vez entre los palos",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo (directo) 52' larguero; Diario de Cádiz 87' «David Gil … evitó el 2-0»; estadística oficial: Cádiz 1 tiro a puerta"
+    }
+  ],
+  "resumen": "36 afirmaciones revisadas (32 comprobadas como ok y 4 de opinión): no hay nada falso ni sin fuente, así que no hay que corregir nada.",
+  "match_id": "2026-27_Andorra_Cádiz",
+  "clase": "cronica",
+  "huella": "6b075d8e3417529db19b1d0689adb80ca13f77c0398828bbdbcc9cf2dbeb3d6f",
+  "hecha": "2026-12-20T22:46:54.154331+00:00"
+}

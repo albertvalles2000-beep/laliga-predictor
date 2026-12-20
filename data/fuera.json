@@ -3181,6 +3181,258 @@
     "https://www.mundodeportivo.com/futbol/albacete/20261220/1004265311/agus-medina-le-da-empate-albacete-mallorca.html"
    ],
    "registrado": "2026-12-20T17:58:26+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Andorra_Cádiz",
+   "partido": "Andorra - Cádiz",
+   "fecha": "2026-12-20",
+   "marcador": "1-0",
+   "clave": "tesis|7",
+   "categoria": "azar",
+   "causa": "Un solo gol, el de Lautaro de León en el 64' tras un despeje fallido de Kovacevic. El Andorra remató 18 veces y cuatro a puerta: Hugo López dio en el larguero al poco de empezar la segunda parte, Sidibe la mandó alta solo ante David Gil en el 58' y David Gil evitó el 2-0 al final. El Cádiz, muy replegado hasta el 1-0, tiró una sola vez entre los palos.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/20261220/1004265401/andorra-despide-ano-poker-victorias.html",
+    "https://www.diariodecadiz.es/cadizcf/cadiz-cf-vuelve-fallar-queda-helado-andorra-1-0_0_2008784586.html"
+   ],
+   "registrado": "2026-12-20T22:40:27+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Getafe_Levante",
+   "partido": "Getafe - Levante",
+   "fecha": "2026-12-20",
+   "marcador": "1-0",
+   "clave": "lectura|Tiros de Levante ~12,0",
+   "categoria": "lectura",
+   "causa": "Con 0-0 hasta el 90+1', el Levante remató cinco veces, tres desde fuera del área, y centró diez (16,6 de media fuera de casa). Antes del partido promediaba 8,6 remates fuera y 17,5 en casa: los 12 esperados se acercaban a su media de toda la temporada (13,1) y no a la de sus salidas. El Getafe, que concede 12,6 remates en el Coliseum, llevó la iniciativa y apenas sufrió atrás.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/primera/el-getafe-encuentra-la-luz-antes-de-navidad-f202612-n/",
+    "https://www.mundodeportivo.com/futbol/20261220/1004265330/geta-levante.html"
+   ],
+   "registrado": "2026-12-20T22:40:39+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Getafe_Levante",
+   "partido": "Getafe - Levante",
+   "fecha": "2026-12-20",
+   "marcador": "1-0",
+   "clave": "tesis|7",
+   "categoria": "lectura",
+   "causa": "Cinco remates del Levante con el 0-0 hasta el 90+1', tres de ellos desde fuera del área. Fuera de casa solo había llegado a diez remates en cuatro de sus ocho salidas (8,6 de media, frente a 17,5 en casa); la tesis se apoyaba en una media que mezclaba casa y fuera.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/20261220/1004265330/geta-levante.html"
+   ],
+   "registrado": "2026-12-20T22:40:41+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_SportingGijón_Leganés",
+   "partido": "Sporting Gijón - Leganés",
+   "fecha": "2026-12-20",
+   "marcador": "3-0",
+   "clave": "lectura|Tiros de Sporting Gijón ~17,1",
+   "categoria": "marcador",
+   "causa": "Gaspar Campos (23') y Pablo Vázquez (27') marcaron con los dos primeros tiros a puerta del Sporting; con 2-0, el Sporting esperó atrás, cedió la pelota y cerró el 3-0 en una contra de Otero y Casas (71'). Remató cuatro veces en todo el partido, tres a puerta. El Leganés ya tenía más el balón en el arranque, con muchas faltas y pocas llegadas, y Larcamón dejó de inicio en el banquillo a Guillamón, Casas e Iosifov tres días después de la Copa.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/20261220/1004265394/sporting-rompe-leganes-racha-seis-jornadas-ganar.html",
+    "https://as.com/futbol/los-goles-vuelven-a-el-molinon-quini-para-cerrar-el-ano-f202612-n/"
+   ],
+   "registrado": "2026-12-20T22:40:41+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Getafe_Levante",
+   "partido": "Getafe - Levante",
+   "fecha": "2026-12-20",
+   "marcador": "1-0",
+   "clave": "tesis|4",
+   "categoria": "azar",
+   "causa": "El Levante centró diez veces, por 16,6 de media fuera de casa, y ninguno de sus cinco remates fue de cabeza; fuera había rematado de cabeza en siete de sus ocho salidas. Con 0-0 hasta el 90+1', no fue cosa del marcador; sin más datos sobre por qué centró tan poco, más allá de que el Getafe llevó la iniciativa.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/20261220/1004265330/geta-levante.html"
+   ],
+   "registrado": "2026-12-20T22:40:42+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_SportingGijón_Leganés",
+   "partido": "Sporting Gijón - Leganés",
+   "fecha": "2026-12-20",
+   "marcador": "3-0",
+   "clave": "lectura|Sporting Gijón tira tanto o más que Leganés",
+   "categoria": "marcador",
+   "causa": "Por delante 2-0 desde el 27', el Sporting cedió la pelota y el Leganés acabó con el 58 % y 14 remates por cuatro del Sporting, aunque sin tirar a puerta hasta cerca de la hora y casi siempre desde media distancia. Antes del 1-0 el Leganés ya tenía más el balón, con muchas faltas y pocas llegadas.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/20261220/1004265394/sporting-rompe-leganes-racha-seis-jornadas-ganar.html",
+    "https://as.com/futbol/los-goles-vuelven-a-el-molinon-quini-para-cerrar-el-ano-f202612-n/"
+   ],
+   "registrado": "2026-12-20T22:40:43+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_SportingGijón_Leganés",
+   "partido": "Sporting Gijón - Leganés",
+   "fecha": "2026-12-20",
+   "marcador": "3-0",
+   "clave": "tesis|1",
+   "categoria": "marcador",
+   "causa": "El Sporting remató cuatro veces: marcó con sus dos primeros tiros a puerta (23' y 27') y con 2-0 esperó atrás y dejó la pelota al Leganés (58 %); el 3-0 de Casas llegó en una contra en el 71'. El Leganés ya tenía más el balón antes del 1-0, y Larcamón empezó con Guillamón, Casas e Iosifov en el banquillo tras la Copa del jueves.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/20261220/1004265394/sporting-rompe-leganes-racha-seis-jornadas-ganar.html",
+    "https://as.com/futbol/los-goles-vuelven-a-el-molinon-quini-para-cerrar-el-ano-f202612-n/"
+   ],
+   "registrado": "2026-12-20T22:40:44+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_SportingGijón_Leganés",
+   "partido": "Sporting Gijón - Leganés",
+   "fecha": "2026-12-20",
+   "marcador": "3-0",
+   "clave": "tesis|2",
+   "categoria": "marcador",
+   "causa": "Tres tiros entre los palos y tres goles: Gaspar Campos (23'), Pablo Vázquez (27') y Casas (71'). Con 2-0 desde el 27', el Sporting esperó atrás y remató cuatro veces en todo el partido.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/20261220/1004265394/sporting-rompe-leganes-racha-seis-jornadas-ganar.html",
+    "https://as.com/futbol/los-goles-vuelven-a-el-molinon-quini-para-cerrar-el-ano-f202612-n/"
+   ],
+   "registrado": "2026-12-20T22:40:45+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_SportingGijón_Leganés",
+   "partido": "Sporting Gijón - Leganés",
+   "fecha": "2026-12-20",
+   "marcador": "3-0",
+   "clave": "tesis|4",
+   "categoria": "marcador",
+   "causa": "El Sporting acabó con el 41,9 %: con 2-0 desde el 27' dejó la pelota al Leganés, que tuvo casi el 60 % en la primera parte. El Leganés ya tenía más el balón en el arranque, antes del 1-0 del 23'.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/los-goles-vuelven-a-el-molinon-quini-para-cerrar-el-ano-f202612-n/",
+    "https://www.mundodeportivo.com/futbol/20261220/1004265394/sporting-rompe-leganes-racha-seis-jornadas-ganar.html"
+   ],
+   "registrado": "2026-12-20T22:40:47+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_SportingGijón_Leganés",
+   "partido": "Sporting Gijón - Leganés",
+   "fecha": "2026-12-20",
+   "marcador": "3-0",
+   "clave": "tesis|5",
+   "categoria": "marcador",
+   "causa": "Un solo córner del Sporting, el que botó Pablo García para el 2-0 de Pablo Vázquez en el 27'. Desde ahí el Sporting esperó atrás con la pelota para el Leganés y remató cuatro veces en todo el partido.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/20261220/1004265394/sporting-rompe-leganes-racha-seis-jornadas-ganar.html",
+    "https://as.com/futbol/los-goles-vuelven-a-el-molinon-quini-para-cerrar-el-ano-f202612-n/"
+   ],
+   "registrado": "2026-12-20T22:40:48+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Deportivo_RealMadrid",
+   "partido": "Deportivo - Real Madrid",
+   "fecha": "2026-12-20",
+   "marcador": "0-3",
+   "clave": "tesis|6",
+   "categoria": "planteamiento",
+   "causa": "El Madrid remató 14 veces, una menos de la línea. El Dépor no se encerró como ante el Athletic: presionó la salida, tuvo el balón a ratos y en la primera parte remató ocho veces por seis del Madrid, que con Camavinga amonestado en el 13' perdió el centro del campo hasta la entrada de Bernardo Silva en el descanso. Por delante desde el 20', el Madrid remató diez veces en los 74 minutos que fue ganando, por debajo de lo que suele cuando gana (16,3 cada 90). Hidalgo había dicho antes del partido que contra el Madrid no se podía dedicar solo a defender; la previa se selló el 17/12, antes de esas palabras.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/real-madrid/20261220/1004265437/real-madrid-acaba-2026-ganando-riazor.html",
+    "https://www.marca.com/futbol/real-madrid/2026/12/20/real-madrid-deportivo-valoracion-comentarios.html",
+    "https://www.mundodeportivo.com/futbol/real-madrid/20261219/1004264939/hidalgo-madrid-no-te-puedes-dedicar-defender.html"
+   ],
+   "registrado": "2026-12-20T22:40:49+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_SportingGijón_Leganés",
+   "partido": "Sporting Gijón - Leganés",
+   "fecha": "2026-12-20",
+   "marcador": "3-0",
+   "clave": "tesis|6",
+   "categoria": "marcador",
+   "causa": "Cinco córners: uno del Sporting, que remató cuatro veces y esperó atrás con 2-0 desde el 27', y cuatro del Leganés pese al 58 % del balón y 14 remates, casi todos desde media distancia.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/20261220/1004265394/sporting-rompe-leganes-racha-seis-jornadas-ganar.html",
+    "https://as.com/futbol/los-goles-vuelven-a-el-molinon-quini-para-cerrar-el-ano-f202612-n/"
+   ],
+   "registrado": "2026-12-20T22:40:50+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_SportingGijón_Leganés",
+   "partido": "Sporting Gijón - Leganés",
+   "fecha": "2026-12-20",
+   "marcador": "3-0",
+   "clave": "tesis|7",
+   "categoria": "azar",
+   "causa": "Tres amarillas (Nacho Martínez y Tejero en el 29', Andrés Campos en el 76') en un partido de 39 faltas, 17 del Sporting y 22 del Leganés. Gordillo había sacado entre cinco y 11 amarillas en sus otros ocho partidos de esta Liga. Sin más datos.",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-20T22:40:52+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Castellón_Granada",
+   "partido": "Castellón - Granada",
+   "fecha": "2026-12-20",
+   "marcador": "1-0",
+   "clave": "lectura|Posesión de Castellón ~59 % (±11)",
+   "categoria": "planteamiento",
+   "causa": "El Castellón tuvo el 69,9 % con 0-0 hasta el penalti del 60' (el cálculo dice que no es el marcador). Tras los diez primeros minutos el Granada ajustó sus líneas para protegerse del juego de toque del Castellón y buscó robar y salir rápido; fuera de casa ya se había quedado en el 47 % o menos en seis de sus nueve partidos, y el Castellón pasó del 64 % en cuatro de sus ocho en Castalia.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.granadahoy.com/granadacf/matthys-arbitros-impiden-gran-granada_0_2008784447.html",
+    "https://as.com/futbol/segunda/castellon-granada-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-20T22:41:02+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Castellón_Granada",
+   "partido": "Castellón - Granada",
+   "fecha": "2026-12-20",
+   "marcador": "1-0",
+   "clave": "tesis|3",
+   "categoria": "azar",
+   "causa": "El Castellón remató 14 veces y solo el penalti de Suero (60') fue entre los palos; Alberto Flores no hizo ninguna parada. En los primeros diez minutos Lucas Alcázar falló un remate muy claro tras un córner y Raúl Sánchez y Suero tiraron fuera; luego el Granada cerró los espacios y el Castellón dominó sin encontrar huecos.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.granadahoy.com/granadacf/matthys-arbitros-impiden-gran-granada_0_2008784447.html",
+    "https://as.com/futbol/segunda/castellon-granada-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-20T22:41:03+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Castellón_Granada",
+   "partido": "Castellón - Granada",
+   "fecha": "2026-12-20",
+   "marcador": "1-0",
+   "clave": "tesis|4",
+   "categoria": "rotaciones",
+   "causa": "Pacheta sacó un once muy distinto al de la Copa (solo repitieron Dylan y Gambín), con Pascual recuperado: el Granada robó arriba, salió rápido y puso siete tiros entre los palos, con siete paradas de Matthys. La mayoría llegaron con 0-0: Dylan en el primer minuto, Arnaiz en un mano a mano hacia el 15', Gambín, otra vez Dylan antes del descanso y Pascual al empezar la segunda parte; con 1-0, Alcaraz (71') y Bamba al final. La previa avisaba de que el Granada podía guardar a sus titulares para la Liga.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.granadahoy.com/granadacf/matthys-arbitros-impiden-gran-granada_0_2008784447.html",
+    "https://as.com/futbol/segunda/castellon-granada-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-20T22:41:05+00:00"
   }
  ]
 }

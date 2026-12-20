@@ -1,0 +1,267 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Partido entre dos equipos que pelean por no bajar",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Previa: «Duelo directo por la permanencia»; los dos llegaban con 13 puntos; MD: «enfrentamiento directo por la permanencia»; clasificación ESPN: Getafe 16.º, Levante 18.º"
+    },
+    {
+      "texto": "Se esperaba un partido muy abierto, con el Getafe como ligero favorito en el Coliseum y mucho sitio para el empate",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Getafe 42 %, empate 30 %, Levante 28 %; previa: «Partido muy abierto, con el Getafe como ligero favorito por jugar en casa y el empate con mucho sitio»"
+    },
+    {
+      "texto": "Se esperaban pocos goles",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «se esperan pocos goles»; tesis 5 (como mucho tres goles)"
+    },
+    {
+      "texto": "Se esperaba un Levante con algo más de balón que llegaría por las bandas",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el Levante algo más dueño del balón» y «el Levante llegará sobre todo desde las bandas»; lectura: posesión del Getafe ~43 %"
+    },
+    {
+      "texto": "Se esperaba un Getafe directo que buscaría el remate de cabeza con centros y balón parado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «fiel a su juego largo», «buscará el área por arriba, con centros y pelota parada»; tesis 2 y 3"
+    },
+    {
+      "texto": "El Getafe ganó 1-0 al Levante",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Getafe 1 - 0 Levante"
+    },
+    {
+      "texto": "El gol fue de penalti en el descuento",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 90'+1' Penalty - Scored, Enes Ünal"
+    },
+    {
+      "texto": "Enes Ünal había entrado en el 66'",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 66' Enes Ünal replaces Iván Azón"
+    },
+    {
+      "texto": "Ünal transformó el penalti en el 90+1'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 90'+1' Enes Ünal converts the penalty"
+    },
+    {
+      "texto": "Munuera Montero revisó en el monitor una mano en el área del Levante antes de pitar el penalti",
+      "tipo": "arbitro",
+      "estado": "ok",
+      "fuente": "AS «Otro penalti condena al Levante»: «Munuera Montero, tras revisar la acción en el monitor, señaló la pena máxima»; Marca, Dela (Levante): «me diga que es mano clarísima. ¿Cuánto ha estado revisándola?»"
+    },
+    {
+      "texto": "El gol cortó una racha de cinco partidos de Liga sin marcar del Getafe",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Previa: «El Getafe lleva cinco partidos de Liga sin marcar»; resultados de la temporada (fd_2627): tras el 3-1 al Sevilla del 1/11, 0-2 en Villarreal, 0-3 con el Atlético, 0-0 en Espanyol, 0-3 con el Valencia y 0-2 en Anoeta"
+    },
+    {
+      "texto": "Un minuto después Nacho Pérez vio la segunda amarilla",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 90'+2' Second yellow card to Nacho Pérez (Levante)"
+    },
+    {
+      "texto": "El Levante acabó con diez",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Estadística: rojas 0 / 1; cronología 90'+2'"
+    },
+    {
+      "texto": "El Getafe remató 16 veces y el Levante, cinco",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 16 / 5"
+    },
+    {
+      "texto": "A puerta fueron dos por bando",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 2 / 2"
+    },
+    {
+      "texto": "Ryan paró un cabezazo de Gudelj en el 63'",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 63' Nemanja Gudelj header from the centre of the box is saved ... by Mathew Ryan"
+    },
+    {
+      "texto": "Soria paró dos disparos, de Iván Romero y De la Fuente",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 59' Iván Romero ... saved by David Soria; 70' Adrián de la Fuente ... saved by David Soria; paradas Getafe 2"
+    },
+    {
+      "texto": "El Levante tuvo algo más de balón, el 52 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 48 % (tesis 1: real 47,8)"
+    },
+    {
+      "texto": "28 faltas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: faltas 15 / 13; tesis 6: real 28"
+    },
+    {
+      "texto": "Siete amarillas",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Estadística oficial: amarillas 4 / 3 (la segunda de Nacho Pérez cuenta como roja)"
+    },
+    {
+      "texto": "El partido se jugó a trozos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración apoyada en las 28 faltas"
+    },
+    {
+      "texto": "El Getafe hizo 30 centros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: centros 30 / 10"
+    },
+    {
+      "texto": "El Getafe hizo cinco remates de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 2: real 5; narración: cabezazos de Azón 49', Gudelj 63', Ünal 71', Mario Martín 75' y Zaid Romero 86'"
+    },
+    {
+      "texto": "El Getafe buscó el área por arriba, como estaba previsto",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: «El Getafe buscará el área por arriba»; tesis 2 y 3 en acierto"
+    },
+    {
+      "texto": "El 0-0 duró hasta el descuento",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Descanso 0-0; único gol en el 90'+1'"
+    },
+    {
+      "texto": "El Levante apenas atacó",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración apoyada en sus cinco remates"
+    },
+    {
+      "texto": "El Levante se quedó en cinco remates, tres desde fuera del área y ninguno de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística: tiros Levante 5; narración: fuera del área Sotelo 5', Iván Romero 38' y De la Fuente 70'; dentro, Iván Romero 59' y 65'; ninguno de cabeza (tesis 4: real 0)"
+    },
+    {
+      "texto": "Lejos del Ciutat de València el Levante remata unas nueve veces por partido frente a más de 17 en casa",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Resultados de la temporada (fd_2627): fuera 4+11+11+6+11+6+6+14 = 69 en 8 (8,6); en casa 19+13+20+12+20+18+23+15 = 140 en 8 (17,5)"
+    },
+    {
+      "texto": "Al Levante se le esperaban unos 12 remates",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: Tiros de Levante ~12,0"
+    },
+    {
+      "texto": "El Getafe mandó en el partido y casi no pasó apuros atrás",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración apoyada en 16-5 en remates y dos tiros a puerta del Levante, ambos parados"
+    },
+    {
+      "texto": "El Getafe había jugado el jueves en Ámsterdam",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Previa: «El jueves ganó en Ámsterdam al Ajax»; MD: «tres días después de certificar la clasificación al playoff de la Conference»; AS: «dos victorias ante Ajax y Levante»"
+    },
+    {
+      "texto": "El cansancio del Getafe no se notó",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "Los cambios del 66' del Getafe fueron Ünal y Terrats",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 66' Ramón Terrats replaces Dani Carvajal; 66' Enes Ünal replaces Iván Azón"
+    },
+    {
+      "texto": "Los mejores minutos del Getafe llegaron tras los cambios del 66'",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; narración: 7 de sus 16 remates (penalti incluido) después del 66'"
+    },
+    {
+      "texto": "El primer gol tardó, como se esperaba",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El primer gol puede tardar y no sería raro que llegara ya en la segunda parte»; gol en el 90'+1'"
+    },
+    {
+      "texto": "Lo decidió un penalti en el descuento",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 90'+1' Penalty - Scored"
+    },
+    {
+      "texto": "Acertamos: partido de pocos goles en el que el primer gol tardó",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto]: real 1 gol; previa: el primer gol puede tardar"
+    },
+    {
+      "texto": "Acertamos: el Getafe buscó el área por arriba (30 centros y cinco remates de cabeza)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto] (real 5) y tesis 3 [acierto]; centros 30"
+    },
+    {
+      "texto": "Acertamos: el Levante tuvo algo más de balón (52 %)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] (real 47,8 del Getafe); lectura: posesión ✓"
+    },
+    {
+      "texto": "Acertamos: partido muy cortado, con 28 faltas",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto]: real 28"
+    },
+    {
+      "texto": "Fallamos: el Levante hizo cinco remates, ninguno de cabeza, cuando se le esperaban unos 12",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [fallo] (real 5), tesis 4 [fallo] (real 0), lectura ✗ Tiros de Levante ~12,0"
+    },
+    {
+      "texto": "Fallamos: fuera de casa el Levante remata la mitad que en casa",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "fd_2627: 8,6 por partido fuera frente a 17,5 en casa (49 %)"
+    },
+    {
+      "texto": "Fallamos: el Levante no llegó por las bandas, centró diez veces",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: «el Levante llegará sobre todo desde las bandas» y «Centra unas 20 veces por partido»; estadística: centros Levante 10"
+    }
+  ],
+  "resumen": "43 afirmaciones revisadas: 38 confirmadas por una fuente y 5 opiniones; ninguna falsa ni sin fuente, no hay nada que corregir.",
+  "match_id": "2026-27_Getafe_Levante",
+  "clase": "cronica",
+  "huella": "7276e55bc5aff8c86a39a8ac7907280e298fcb60739501952a01d4498d3fdc69",
+  "hecha": "2026-12-20T22:45:00.085029+00:00"
+}

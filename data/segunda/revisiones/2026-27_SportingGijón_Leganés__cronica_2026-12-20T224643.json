@@ -1,0 +1,267 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Sporting era favorito en El Molinón",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Sporting 49 %, empate 26 %, Leganés 25 %; previa: «El Sporting es claro favorito en El Molinón»"
+    },
+    {
+      "texto": "ante un Leganés cerca del descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Previa: «El Leganés llega cerca del descenso»; clasificación: Leganés 17.º"
+    },
+    {
+      "texto": "Se esperaba la pelota repartida",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «La pelota estará repartida»; tesis 4 (posesión local >= 43) y lectura (posesión ~50 %)"
+    },
+    {
+      "texto": "y muchas más llegadas del Sporting ante una defensa que concede mucho",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Sporting llegará bastante más», «un Leganés que concede muchos remates», «El Leganés concede 16 tiros por partido»; unos 16 tiros del Sporting frente a unos 11 del Leganés"
+    },
+    {
+      "texto": "con dos dudas: su falta de gol, tras cuatro partidos de Liga sin marcar",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, Dónde puede fallar: «La falta de gol del Sporting. Lleva cuatro partidos de Liga sin marcar»"
+    },
+    {
+      "texto": "y cómo llegaría después de jugar la Copa el jueves en Cádiz",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, Dónde puede fallar: «La Copa. El Sporting viaja a Cádiz el jueves»; el Cádiz-Sporting de Copa se jugó el 17/12/2026 (RFEF, ESPN, Livescore)"
+    },
+    {
+      "texto": "El Sporting ganó 3-0 al Leganés",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Sporting Gijón 3 - 0 Leganés"
+    },
+    {
+      "texto": "y volvió a marcar en Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Previa: cuatro partidos de Liga sin marcar; AS: «paró en 416 el contador de minutos sin marcar en la liga»"
+    },
+    {
+      "texto": "Gaspar Campos marcó en el 23'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 23' Goal, Gaspar Campos"
+    },
+    {
+      "texto": "y Pablo Vázquez en el 27'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 27' Goal, Pablo Vázquez"
+    },
+    {
+      "texto": "y Antonio Casas cerró el partido en el 71'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 71' Goal, Antonio Casas"
+    },
+    {
+      "texto": "El Sporting remató cuatro veces, tres entre los palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 4, a puerta 3"
+    },
+    {
+      "texto": "y las tres acabaron en gol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Marcador 3-0 con tres tiros a puerta; Mundo Deportivo: «en los tres únicos remates entre palos de los asturianos»"
+    },
+    {
+      "texto": "El 2-0 llegó en un córner de Pablo García",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «Pablo Vázquez cabeceó un córner botado por Pablo García»"
+    },
+    {
+      "texto": "y el 3-0, en una contra que condujo Otero",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS: «una contra que condujo Otero para combinar con Casas»; Mundo Deportivo: «sentenció al contragolpe»"
+    },
+    {
+      "texto": "El Leganés tuvo más el balón desde el principio",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «El Leganés tuvo más posesión en un inicio marcado por las numerosas faltas»; AS: casi el 60 % en la primera mitad"
+    },
+    {
+      "texto": "y acabó con el 58 % y 14 remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión local 42 % (41,9) → Leganés 58 %; tiros Leganés 14"
+    },
+    {
+      "texto": "pero no tiró a puerta hasta cerca de la hora",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «llegó al descanso sin disparos a puerta»; AS: los dos primeros tiros entre los palos, de Unax del Cura y Álex, «al filo de la hora de juego»"
+    },
+    {
+      "texto": "En la quiniela salió el 1, el del favorito",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "3-0 del local; favorito publicado: Sporting 49 %"
+    },
+    {
+      "texto": "porque el Sporting acertó en las pocas veces que llegó",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Se apoya en 4 tiros, 3 a puerta y 3 goles (estadística oficial)"
+    },
+    {
+      "texto": "El Sporting remató cuatro veces, cuando se esperaban al menos 11",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [fallo]: tiros_local >= 11, real 4"
+    },
+    {
+      "texto": "y el Leganés se quedó con la pelota y remató más del triple",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión 58 % para el Leganés; tiros 14 frente a 4 (3,5 veces)"
+    },
+    {
+      "texto": "El Sporting marcó con sus dos primeros tiros a puerta",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS: «rompió el maleficio después de rematar dos veces sobre la portería de Luca Zidane y acertar en las dos»"
+    },
+    {
+      "texto": "con 2-0 desde el 27'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cronología: goles en el 23' y el 27'; descanso 2-0"
+    },
+    {
+      "texto": "esperó atrás",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "AS lo respalda: «le bastó controlar la situación y esperar la oportunidad para sentenciar», «opuso sobre todo orden y contundencia atrás»"
+    },
+    {
+      "texto": "aunque el Leganés ya tenía más el balón antes del primer gol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «El Leganés tuvo más posesión en un inicio marcado por las numerosas faltas y pocas llegadas, pero el Sporting se adelantó…»"
+    },
+    {
+      "texto": "Los 14 tiros del Leganés llegaron casi siempre de lejos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "AS: «El Lega fue incapaz de llegar a la portería local con remates cercanos», «aunque fuese desde la larga distancia»; Mundo Deportivo: «sus disparos desde media distancia»"
+    },
+    {
+      "texto": "y apenas exigieron a Rubén Yáñez",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «apenas exigieron a Rubén Yáñez»; estadística: 4 tiros a puerta del Leganés"
+    },
+    {
+      "texto": "Tres días después de la Copa",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Copa en Cádiz el jueves 17/12/2026 (previa; RFEF, ESPN, Livescore), partido el domingo 20/12"
+    },
+    {
+      "texto": "Larcamón dejó en el banquillo a Guillamón, Casas e Iosifov",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Onces ESPN: los tres en el banquillo del Sporting; AS: «se guardó en el banquillo sus mejores cartas»"
+    },
+    {
+      "texto": "que entraron en la segunda parte",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 63' Substitution Antonio Casas, Nikita Iosifov, Hugo Guillamón; AS: «dio entrada a Hugo Guillamón, Antonio Casas y Nikita Iosifov en la segunda parte»"
+    },
+    {
+      "texto": "Hubo menos córners y amarillas de lo previsto, cinco y tres",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 1 + 4 = 5, amarillas 1 + 2 = 3 (sin rojas); tesis 6 (>= 7 córners) y 7 (>= 4 tarjetas), fallo las dos"
+    },
+    {
+      "texto": "Acertamos: El Sporting ganó en casa: el 1 de la quiniela",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Sporting 49 % (favorito); resultado 3-0"
+    },
+    {
+      "texto": "Acertamos: El Leganés remató 14 veces (se esperaban al menos nueve)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto]: tiros_visitante >= 9, real 14; lectura: tiros del Leganés ✓"
+    },
+    {
+      "texto": "Acertamos: aunque casi siempre de lejos y sin apenas exigir a Rubén Yáñez",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "AS (sin remates cercanos, desde la larga distancia); Mundo Deportivo («apenas exigieron a Rubén Yáñez»)"
+    },
+    {
+      "texto": "Fallamos: El Sporting remató cuatro veces (se esperaban al menos 11) y el Leganés más del triple",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [fallo], real 4; lectura «Sporting tira tanto o más que Leganés» ✗ (4-14)"
+    },
+    {
+      "texto": "Fallamos: con 2-0 desde el 27', el Sporting esperó atrás",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "El 2-0 desde el 27' es hecho (cronología); «esperó atrás» lo respalda AS"
+    },
+    {
+      "texto": "Fallamos: Tres tiros a puerta del Sporting (se esperaban al menos cuatro), aunque los tres fueron gol",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [fallo]: tiros_puerta_local >= 4, real 3; marcador 3-0"
+    },
+    {
+      "texto": "Fallamos: El Sporting tuvo el 42 % del balón (se esperaba al menos el 43 %)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [fallo]: posesion_local >= 43, real 41,9"
+    },
+    {
+      "texto": "Fallamos: el Leganés ya tenía más la pelota antes del primer gol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: más posesión del Leganés en el inicio, antes del 1-0"
+    },
+    {
+      "texto": "Fallamos: Un córner del Sporting (se esperaban al menos cuatro)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [fallo]: corners_local >= 4, real 1"
+    },
+    {
+      "texto": "Fallamos: y cinco entre los dos (se esperaban al menos siete)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [fallo]: corners_total >= 7, real 5"
+    },
+    {
+      "texto": "Fallamos: Tres amarillas (se esperaban al menos cuatro)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [fallo]: tarjetas_total >= 4, real 3 (cronología: Nacho Martínez y Tejero 29', Andrés Campos 76')"
+    }
+  ],
+  "resumen": "43 afirmaciones revisadas (40 comprobadas como ok y 3 opiniones): ninguna falsa ni sin fuente, no hay nada que corregir.",
+  "match_id": "2026-27_SportingGijón_Leganés",
+  "clase": "cronica",
+  "huella": "7decc693266a83547dc0c9ef358b1ad67d660313c237eb6b0a09110cfcbe33a8",
+  "hecha": "2026-12-20T22:46:43.587707+00:00"
+}
