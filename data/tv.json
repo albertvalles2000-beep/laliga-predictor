@@ -150,6 +150,66 @@
     "El Valencia - Espanyol se podrá ver por televisión a través de Movistar LaLiga, disponible en la plataforma Movistar Plus+."
    ],
    "error": null
+  },
+  "https://www.marca.com/futbol/primera-division/2026/12/20/hora-alaves-elche-horario-ver-hoy-tv-online-partido-laliga-ea-sports.html": {
+   "src": "Marca",
+   "fecha": "2026-12-20T10:20",
+   "titulo": "A qué hora es el Alavés - Elche: horario y dónde ver hoy en TV y online el partido de LaLiga EA Sports",
+   "canales": [
+    "M+ LaLiga"
+   ],
+   "frases": [
+    "El partido entre el Alavés y el Elche, correspondiente a la jornada 17 de LaLiga EA Sports, se disputa este domingo 20 de diciembre a partir de las 18.30 horas en el estadio de Mendizorroza El Alavés - Elche se podrá ver por televisión a través de Movistar LaLiga, disponible en la plataforma Movista"
+   ],
+   "error": null
+  },
+  "https://www.marca.com/futbol/primera-division/2026/12/20/que-hora-celta-atletico-horario-donde-ver-hoy-tv-canal-partido-laliga-ea-sports.html": {
+   "src": "Marca",
+   "fecha": "2026-12-20T09:52",
+   "titulo": "A qué hora es el Celta - Atlético: horario, dónde ver hoy en TV y canal del partido de LaLiga EA Sports",
+   "canales": [
+    "M+ LaLiga"
+   ],
+   "frases": [
+    "El partido entre Celta y Atlético de la jornada 17 de LaLiga EA Sports se podrá ver por televisión en directo a través del canal Movistar LaLiga."
+   ],
+   "error": null
+  },
+  "https://www.marca.com/futbol/primera-division/2026/12/20/deportivo-coruna-real-madrid-horario-donde-ver-hoy-tv-canal-partido-laliga-ea-sports.html": {
+   "src": "Marca",
+   "fecha": "2026-12-20T09:57",
+   "titulo": "Deportivo de A Coruña - Real Madrid: horario, dónde ver hoy en TV y canal del partido de LaLiga EA Sports",
+   "canales": [
+    "DAZN"
+   ],
+   "frases": [
+    "El partido de Liga entre Deportivo de A Coruña y Real Madrid de la jornada 17 de LaLiga EA Sports se disputa hoy domingo 20 de diciembre en el ABANCA-Riazor a las 21:00 horas El Deportivo - Real Madrid se podrá ver por televisión en directo a través del canal DAZN."
+   ],
+   "error": null
+  },
+  "https://www.marca.com/futbol/primera-division/2026/12/20/que-hora-getafe-levante-horario-donde-ver-hoy-tv-online-partido-laliga-ea-sports.html": {
+   "src": "Marca",
+   "fecha": "2026-12-20T10:22",
+   "titulo": "A qué hora es el Getafe - Levante: horario y dónde ver hoy en TV y online el partido de LaLiga EA Sports",
+   "canales": [
+    "DAZN"
+   ],
+   "frases": [
+    "El Getafe - Levante se podrá ver por televisión a través de DAZN."
+   ],
+   "error": null
+  },
+  "https://www.malagahoy.es/malaga_cf/horario-ver-tv-rayo-vallecano_0_2008776725.html": {
+   "src": "Málaga Hoy",
+   "fecha": "2026-12-20T07:00",
+   "titulo": "Horario y donde ver en TV el Rayo Vallecano-Málaga CF",
+   "canales": [
+    "DAZN"
+   ],
+   "frases": [
+    "Cómo ver en TV El partido se podrá ver por DAZN y LaLiga TV Bar."
+   ],
+   "error": null
   }
  },
  "partidos": {
@@ -178,6 +238,24 @@
     ]
    },
    "visto": "2026-12-19T14:49"
+  },
+  "2026-27_RayoVallecano_Málaga": {
+   "canales": [
+    "DAZN"
+   ],
+   "fuentes": {
+    "DAZN": [
+     [
+      "Diario Sur",
+      "https://www.diariosur.es/malagacf/horario-ver-rayo-vallecano-malaga-20261218191409-nt.html"
+     ],
+     [
+      "Málaga Hoy",
+      "https://www.malagahoy.es/malaga_cf/horario-ver-tv-rayo-vallecano_0_2008776725.html"
+     ]
+    ]
+   },
+   "visto": "2026-12-20T12:12"
   }
  }
 }

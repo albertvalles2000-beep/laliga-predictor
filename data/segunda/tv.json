@@ -135,6 +135,62 @@
     "Este Sporting-Leganés de esta jornada 19 de LaLiga Hypermotion se podrá disfrutar en directo en televisión a través de Movistar Plus+, en LALIGA TV Hypermotion, Amazon Prime  , DAZN, Yoigo, MásMóvil y Orange."
    ],
    "error": null
+  },
+  "https://www.marca.com/futbol/segunda-division/2026/12/20/albacete-mallorca-horario-donde-ver-hoy-tv-online-partido-jornada-19-laliga-hypermotion.html": {
+   "src": "Marca",
+   "fecha": "2026-12-20T09:35",
+   "titulo": "Albacete - Mallorca: horario y dónde ver hoy en TV y online el partido de la jornada 19 de LaLiga Hypermotion",
+   "canales": [],
+   "frases": [],
+   "error": null
+  },
+  "https://www.marca.com/futbol/segunda-division/2026/12/20/castellon-granada-cf-horario-donde-ver-hoy-tv-online-partido-jornada-19-laliga-hypermotion.html": {
+   "src": "Marca",
+   "fecha": "2026-12-20T10:50",
+   "titulo": "Castellón - Granada CF: horario y dónde ver hoy en TV y online el partido de la jornada 19 de LaLiga Hypermotion",
+   "canales": [
+    "LaLiga TV Hypermotion"
+   ],
+   "frases": [
+    "El partido entre Castellón y Granada CF de la jornada 19 de LaLiga Hypermotion se podrá ver por televisión en directo a través del canal LaLiga TV Hypermotion."
+   ],
+   "error": null
+  },
+  "https://www.marca.com/futbol/segunda-division/2026/12/20/tenerife-oviedo-horario-donde-ver-hoy-tv-canal-partido-laliga-hypermotion.html": {
+   "src": "Marca",
+   "fecha": "2026-12-20T10:05",
+   "titulo": "Tenerife - Oviedo: horario, dónde ver hoy en TV y canal del partido de LaLiga Hypermotion",
+   "canales": [
+    "LaLiga TV Hypermotion"
+   ],
+   "frases": [
+    "El partido entre Tenerife y Oviedo de la jornada 19 de LaLiga Hypermotion se podrá ver por televisión en directo a través del canal LaLiga TV Hypermotion."
+   ],
+   "error": null
+  },
+  "https://www.marca.com/futbol/segunda-division/2026/12/20/andorra-cadiz-horario-donde-ver-hoy-tv-canal-partido-laliga-hypermotion.html": {
+   "src": "Marca",
+   "fecha": "2026-12-20T10:35",
+   "titulo": "Andorra - Cádiz: horario, dónde ver hoy en TV y canal del partido de LaLiga Hypermotion",
+   "canales": [
+    "LaLiga TV Hypermotion"
+   ],
+   "frases": [
+    "El partido entre FC Andorra y Cádiz de la jornada 19 de LaLiga Hypermotion se podrá ver por televisión en directo a través del canal LaLiga TV Hypermotion."
+   ],
+   "error": null
+  },
+  "https://www.marca.com/futbol/segunda-division/2026/12/20/sporting-gijon-leganes-horario-donde-ver-hoy-tv-canal-partido-laliga-hypermotion.html": {
+   "src": "Marca",
+   "fecha": "2026-12-20T10:29",
+   "titulo": "Sporting de Gijón - Leganés: horario, dónde ver hoy en TV y canal del partido de LaLiga Hypermotion",
+   "canales": [
+    "LaLiga TV Hypermotion"
+   ],
+   "frases": [
+    "El partido entre Sporting de Gijón y Leganés de la jornada 19 de LaLiga Hypermotion se podrá ver por televisión en directo a través del canal LaLiga TV Hypermotion."
+   ],
+   "error": null
   }
  },
  "partidos": {
@@ -155,6 +211,24 @@
     ]
    },
    "visto": "2026-12-19T19:11"
+  },
+  "2026-27_Tenerife_RealOviedo": {
+   "canales": [
+    "LaLiga TV Hypermotion"
+   ],
+   "fuentes": {
+    "LaLiga TV Hypermotion": [
+     [
+      "AS",
+      "https://as.com/futbol/segunda/tenerife-real-oviedo-tv-horario-y-como-ver-laliga-hypermotion-online-f202612-n/"
+     ],
+     [
+      "Marca",
+      "https://www.marca.com/futbol/segunda-division/2026/12/20/tenerife-oviedo-horario-donde-ver-hoy-tv-canal-partido-laliga-hypermotion.html"
+     ]
+    ]
+   },
+   "visto": "2026-12-20T12:20"
   }
  }
 }

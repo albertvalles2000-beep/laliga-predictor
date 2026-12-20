@@ -260,26 +260,6 @@
     "hasta": "2026-12-31"
   },
   {
-    "equipo": "Valencia",
-    "jugador": "Hugo Duro",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-14",
-    "fuente": "https://www.futbolfantasy.com/laliga/noticias/157326-hugo-duro-ve-la-roja-directa-y-se-perdera-el-partido-ante-el-espanyol",
-    "motivo": "Sancionado por roja directa",
-    "hasta": "2026-12-19"
-  },
-  {
-    "equipo": "Espanyol",
-    "jugador": "Kike García",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-14",
-    "fuente": "https://www.mundodeportivo.com/futbol/laliga/20261214/1004262690/espanyol-celta-ambicion-necesidad.html",
-    "motivo": "Lesión de larga duración",
-    "hasta": "2026-12-19"
-  },
-  {
     "equipo": "Elche",
     "jugador": "Federico Redondo",
     "pos": "MED",

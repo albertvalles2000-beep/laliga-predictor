@@ -100,26 +100,6 @@
     "hasta": "2026-12-28"
   },
   {
-    "equipo": "Las Palmas",
-    "jugador": "Jesé",
-    "pos": "DEL",
-    "importancia": "titular",
-    "desde": "2026-12-14",
-    "fuente": "https://www.infobae.com/espana/agencias/2026/12/12/jese-sera-baja-por-sancion-en-sabadell-pero-se-asegura-jugar-el-derbi-ante-el-tenerife/",
-    "motivo": "Sancionado por acumulación de amarillas",
-    "hasta": "2026-12-19"
-  },
-  {
-    "equipo": "Ceuta",
-    "jugador": "Carlos Hernández",
-    "pos": "DEF",
-    "importancia": "clave",
-    "desde": "2026-12-14",
-    "fuente": "https://elfarodeceuta.es/deportes/carlos-hernandez-baja-delicada-partido-eibar/",
-    "motivo": "Sancionado por acumulación de amarillas",
-    "hasta": "2026-12-19"
-  },
-  {
     "equipo": "Córdoba",
     "jugador": "Adilson Mendes",
     "pos": "MED",
@@ -230,16 +210,6 @@
     "hasta": "2026-12-20"
   },
   {
-    "equipo": "Ceuta",
-    "jugador": "Kuki Zalazar",
-    "pos": "MED",
-    "importancia": "clave",
-    "desde": "2026-12-16",
-    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
-    "motivo": "Sancionado por acumulación de amarillas",
-    "hasta": "2026-12-19"
-  },
-  {
     "equipo": "Real Oviedo",
     "jugador": "David Jiménez",
     "pos": "DEF",
@@ -250,36 +220,6 @@
     "hasta": "2026-12-20"
   },
   {
-    "equipo": "Córdoba",
-    "jugador": "Juan Gutiérrez",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-16",
-    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
-    "motivo": "Sancionado por acumulación de amarillas",
-    "hasta": "2026-12-19"
-  },
-  {
-    "equipo": "Córdoba",
-    "jugador": "Álex Martín",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-16",
-    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
-    "motivo": "Sancionado por acumulación de amarillas",
-    "hasta": "2026-12-19"
-  },
-  {
-    "equipo": "Valladolid",
-    "jugador": "Julien Ponceau",
-    "pos": "MED",
-    "importancia": "clave",
-    "desde": "2026-12-16",
-    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
-    "motivo": "Sancionado por acumulación de amarillas",
-    "hasta": "2026-12-19"
-  },
-  {
     "equipo": "Real Oviedo",
     "jugador": "Carlos Domínguez",
     "pos": "DEF",
@@ -288,16 +228,6 @@
     "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
     "motivo": "Sancionado por roja directa",
     "hasta": "2026-12-20"
-  },
-  {
-    "equipo": "Eibar",
-    "jugador": "Anaitz Arbilla",
-    "pos": "DEF",
-    "importancia": "clave",
-    "desde": "2026-12-16",
-    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
-    "motivo": "Sancionado por roja directa",
-    "hasta": "2026-12-19"
   },
   {
     "equipo": "Sporting Gijón",
@@ -318,15 +248,5 @@
     "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
     "motivo": "Sancionado por roja directa",
     "hasta": "2026-12-20"
-  },
-  {
-    "equipo": "Valladolid",
-    "jugador": "Carlos Clerc",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-16",
-    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
-    "motivo": "Sancionado por roja directa",
-    "hasta": "2026-12-19"
   }
 ]
