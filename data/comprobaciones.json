@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-20T12:52:48.441899+01:00",
+ "hecho": "2026-12-20T13:31:55.316687+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -23,23 +23,18 @@
   },
   {
    "nivel": "aviso",
-   "donde": "Noticias de Primera",
-   "texto": "Datos de hace 11 h (límite 6 h)."
-  },
-  {
-   "nivel": "aviso",
    "donde": "Liga F",
    "texto": "Datos de hace 14 h (límite 12 h)."
   },
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las 50 bajas registradas tienen su fuente."
+   "texto": "Las 48 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Las 33 bajas registradas tienen su fuente."
+   "texto": "Las 25 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
@@ -65,6 +60,16 @@
    "nivel": "ok",
    "donde": "Entrenadores",
    "texto": "Sin confirmar por la prensa reciente (1): Celta B."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Primera · Rayo Vallecano - Málaga",
+   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Segunda · Albacete - Mallorca",
+   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   },
   {
    "nivel": "ok",
