@@ -545,12 +545,17 @@ def entrenador_html(team: str, matches: pd.DataFrame) -> str:
 
 # ---------------------------------------------------------------------------------------------------- hooks de la ficha
 def bloques(team: str, matches: pd.DataFrame, fichas: set) -> dict:
-    """Lo que la ficha de equipo pega: `ent` (junto a la cabecera, donde el entrenador) y `tras` (debajo de «Sus partidos»)."""
-    out = {"ent": "", "tras": ""}
+    """Lo que la ficha de equipo pega: `ent` (junto a la cabecera, donde el entrenador), `hist` («Sus entrenadores», detrás de `ent`) y `tras` (debajo de «Sus partidos»)."""
+    out = {"ent": "", "tras": "", "hist": ""}
     try:
         out["ent"] = entrenador_html(team, matches)
     except Exception as ex:
         print(f"[aviso] con el entrenador nuevo de {team}: {ex}")
+    try:      # «Sus entrenadores» (entrenadores_historial.py, 20/12/2026)
+        from . import entrenadores_historial as _eh
+        out["hist"] = _eh.bloque_html(team, matches)
+    except Exception as ex:
+        print(f"[aviso] sus entrenadores de {team}: {ex}")
     tras = ""
     for f in (lambda: alturas_html(team, matches), lambda: queda_html(team, matches, fichas), lambda: contra_html(team, matches),
               lambda: momentos_html(team, matches, fichas)):

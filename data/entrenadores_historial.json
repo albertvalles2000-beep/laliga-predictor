@@ -1,0 +1,5544 @@
+{
+ "consultado": "2026-12-20",
+ "equipos": {
+  "Alavés": {
+   "q": "Q223620",
+   "club": "Deportivo Alavés",
+   "etapas": [
+    {
+     "entrenador": "Asier Garitano",
+     "q": "Q4806891",
+     "ini": "2019-07-01",
+     "fin": "2020-07-05",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-07-01",
+     "fin_cruda": "2020-07-05",
+     "rol": []
+    },
+    {
+     "entrenador": "Pablo Machín",
+     "q": "Q11697229",
+     "ini": "2020-08-05",
+     "fin": "2021-01-12",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-08-05",
+     "fin_cruda": "2021-01-12",
+     "rol": []
+    },
+    {
+     "entrenador": "Abelardo Fernández",
+     "q": "Q318546",
+     "ini": "2021-01-12",
+     "fin": "2021-04-05",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-01-12",
+     "fin_cruda": "2021-04-05",
+     "rol": []
+    },
+    {
+     "entrenador": "Javier Calleja Revilla",
+     "q": "Q1332523",
+     "ini": "2021-04-05",
+     "fin": "2021-12-28",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-04-05",
+     "fin_cruda": "2021-12-28",
+     "rol": []
+    },
+    {
+     "entrenador": "José Luis Mendilibar",
+     "q": "Q460576",
+     "ini": "2021-12-28",
+     "fin": "2022-04-04",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-12-28",
+     "fin_cruda": "2022-04-04",
+     "rol": []
+    },
+    {
+     "entrenador": "Julio Velázquez",
+     "q": "Q901237",
+     "ini": "2022-04-05",
+     "fin": "2022-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-04-05",
+     "fin_cruda": "2022-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis García Plaza",
+     "q": "Q2531438",
+     "ini": "2022-07-01",
+     "fin": "2024-12-02",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-07-01",
+     "fin_cruda": "2024-12-02",
+     "rol": []
+    },
+    {
+     "entrenador": "Eduardo Coudet",
+     "q": "Q2547652",
+     "ini": "2024-12-02",
+     "fin": "2026-03-03",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Argentina"
+     ],
+     "ini_cruda": "2024-12-02",
+     "fin_cruda": "2026-03-03",
+     "rol": []
+    },
+    {
+     "entrenador": "Quique Sánchez Flores",
+     "q": "Q352313",
+     "ini": "2026-03-03",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-03-03",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Albacete": {
+   "q": "Q576285",
+   "club": "Albacete Balompié",
+   "etapas": [
+    {
+     "entrenador": "Enrique Martín Monreal",
+     "q": "Q3814015",
+     "ini": "2017-10-05",
+     "fin": "2018-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2017-10-05",
+     "fin_cruda": "2018-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis Miguel Ramis",
+     "q": "Q3323952",
+     "ini": "2018-07-01",
+     "fin": "2020-02-03",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-07-01",
+     "fin_cruda": "2020-02-03",
+     "rol": []
+    },
+    {
+     "entrenador": "Lucas Alcaraz",
+     "q": "Q775389",
+     "ini": "2020-02-03",
+     "fin": "2020-10-13",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-02-03",
+     "fin_cruda": "2020-10-13",
+     "rol": []
+    },
+    {
+     "entrenador": "Aritz López Garai",
+     "q": "Q3392163",
+     "ini": "2020-10-14",
+     "fin": "2020-12-06",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-10-14",
+     "fin_cruda": "2020-12-06",
+     "rol": []
+    },
+    {
+     "entrenador": "Alejandro Menéndez",
+     "q": "Q11679753",
+     "ini": "2020-12-08",
+     "fin": "2021-05-04",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-12-08",
+     "fin_cruda": "2021-05-04",
+     "rol": []
+    },
+    {
+     "entrenador": "Francisco Noguerol",
+     "q": "Q3081919",
+     "ini": "2021-05-04",
+     "fin": "2021-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-05-04",
+     "fin_cruda": "2021-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Rubén de la Billetera",
+     "q": "Q24090734",
+     "ini": "2021-07-01",
+     "fin": "2022-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-07-01",
+     "fin_cruda": "2022-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Rubén Albés",
+     "q": "Q20021323",
+     "ini": "2022-07-01",
+     "fin": "2024-03-25",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-07-01",
+     "fin_cruda": "2024-03-25",
+     "rol": []
+    },
+    {
+     "entrenador": "Alberto González Fernández",
+     "q": "Q106834905",
+     "ini": "2024-03-27",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-03-27",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Almería": {
+   "q": "Q10407",
+   "club": "Unión Deportiva Almería",
+   "etapas": [
+    {
+     "entrenador": "Francisco Javier García Pimienta",
+     "q": "Q2671442",
+     "ini": null,
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-01-01",
+     "fin_cruda": null,
+     "rol": []
+    },
+    {
+     "entrenador": "Guti",
+     "q": "Q194461",
+     "ini": "2019-11-05",
+     "fin": "2020-06-27",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-11-05",
+     "fin_cruda": "2020-06-27",
+     "rol": []
+    },
+    {
+     "entrenador": "Mário Silva",
+     "q": "Q3054646",
+     "ini": "2020-06-28",
+     "fin": "2020-07-27",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Portugal"
+     ],
+     "ini_cruda": "2020-06-28",
+     "fin_cruda": "2020-07-27",
+     "rol": []
+    },
+    {
+     "entrenador": "José Manuel Gomes",
+     "q": "Q4342579",
+     "ini": "2020-07-27",
+     "fin": "2021-04-27",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Portugal"
+     ],
+     "ini_cruda": "2020-07-27",
+     "fin_cruda": "2021-04-27",
+     "rol": []
+    },
+    {
+     "entrenador": "Joan Francesc Ferrer Sicilia",
+     "q": "Q5573535",
+     "ini": "2021-04-28",
+     "fin": "2023-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-04-28",
+     "fin_cruda": "2023-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Vicente Moreno Peris",
+     "q": "Q3321444",
+     "ini": "2023-07-01",
+     "fin": "2023-09-29",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-07-01",
+     "fin_cruda": "2023-09-29",
+     "rol": []
+    },
+    {
+     "entrenador": "Alberto Lasarte",
+     "q": "Q122854664",
+     "ini": "2023-09-29",
+     "fin": "2023-10-08",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-09-29",
+     "fin_cruda": "2023-10-08",
+     "rol": []
+    },
+    {
+     "entrenador": "Gaizka Garitano",
+     "q": "Q742677",
+     "ini": "2023-10-08",
+     "fin": "2024-03-13",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-10-08",
+     "fin_cruda": "2024-03-13",
+     "rol": []
+    },
+    {
+     "entrenador": "Pepe Mel",
+     "q": "Q2409599",
+     "ini": "2024-03-13",
+     "fin": "2024-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-03-13",
+     "fin_cruda": "2024-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Joan Francesc Ferrer Sicilia",
+     "q": "Q5573535",
+     "ini": "2024-07-01",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-07-01",
+     "fin_cruda": "2026-01-01",
+     "rol": []
+    }
+   ]
+  },
+  "Andorra": {
+   "q": "Q1386854",
+   "club": "Futbol Club Andorra",
+   "etapas": [
+    {
+     "entrenador": "Carles Manso",
+     "q": "Q137211507",
+     "ini": null,
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-01-01",
+     "fin_cruda": null,
+     "rol": []
+    },
+    {
+     "entrenador": "Ferran Costa Pinazo",
+     "q": "Q113841602",
+     "ini": "2024-03-01",
+     "fin": null,
+     "ini_mes": true,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-03-01",
+     "fin_cruda": null,
+     "rol": []
+    },
+    {
+     "entrenador": "Ibai Gómez",
+     "q": "Q194700",
+     "ini": "2025-07-01",
+     "fin": null,
+     "ini_mes": true,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2025-07-01",
+     "fin_cruda": "2025-01-01",
+     "rol": []
+    }
+   ]
+  },
+  "Athletic Club": {
+   "q": "Q8687",
+   "club": "Athletic Club",
+   "etapas": [
+    {
+     "entrenador": "Ernesto Valverde",
+     "q": "Q359118",
+     "ini": "2013-07-01",
+     "fin": "2017-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2013-07-01",
+     "fin_cruda": "2017-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "José Ángel Ziganda",
+     "q": "Q704571",
+     "ini": "2017-07-01",
+     "fin": "2018-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2017-07-01",
+     "fin_cruda": "2018-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Eduardo Berizzo",
+     "q": "Q586415",
+     "ini": "2018-07-01",
+     "fin": "2018-12-04",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Argentina"
+     ],
+     "ini_cruda": "2018-07-01",
+     "fin_cruda": "2018-12-04",
+     "rol": []
+    },
+    {
+     "entrenador": "Gaizka Garitano",
+     "q": "Q742677",
+     "ini": "2018-12-05",
+     "fin": "2021-01-03",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-12-05",
+     "fin_cruda": "2021-01-03",
+     "rol": []
+    },
+    {
+     "entrenador": "Marcelino García Toral",
+     "q": "Q1339589",
+     "ini": "2021-01-04",
+     "fin": "2022-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-01-04",
+     "fin_cruda": "2022-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Edin Terzić",
+     "q": "Q61709977",
+     "ini": "2026-05-01",
+     "fin": null,
+     "ini_mes": true,
+     "fin_mes": false,
+     "paises": [
+      "Croacia",
+      "Bosnia y Herzegovina"
+     ],
+     "ini_cruda": "2026-05-01",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Atlético de Madrid": {
+   "q": "Q8701",
+   "club": "Atlético de Madrid",
+   "etapas": [
+    {
+     "entrenador": "Helenio Herrera",
+     "q": "Q310078",
+     "ini": "1949-07-01",
+     "fin": "1953-01-26",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Francia",
+      "Argentina"
+     ],
+     "ini_cruda": "1949-07-01",
+     "fin_cruda": "1953-01-26",
+     "rol": []
+    },
+    {
+     "entrenador": "Q576614",
+     "q": "Q576614",
+     "ini": "1982-07-01",
+     "fin": "1986-07-26",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1982-07-01",
+     "fin_cruda": "1986-07-26",
+     "rol": []
+    },
+    {
+     "entrenador": "Arrigo Sacchi",
+     "q": "Q294259",
+     "ini": "1998-07-01",
+     "fin": "1999-02-14",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Italia"
+     ],
+     "ini_cruda": "1998-07-01",
+     "fin_cruda": "1999-02-14",
+     "rol": []
+    },
+    {
+     "entrenador": "Claudio Ranieri",
+     "q": "Q235068",
+     "ini": "1999-07-01",
+     "fin": "2000-03-03",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Italia"
+     ],
+     "ini_cruda": "1999-07-01",
+     "fin_cruda": "2000-03-03",
+     "rol": []
+    },
+    {
+     "entrenador": "Javier Aguirre",
+     "q": "Q194311",
+     "ini": "2006-07-01",
+     "fin": "2009-02-02",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "México"
+     ],
+     "ini_cruda": "2006-07-01",
+     "fin_cruda": "2009-02-02",
+     "rol": []
+    },
+    {
+     "entrenador": "Abel Resino",
+     "q": "Q318494",
+     "ini": "2009-02-04",
+     "fin": "2009-10-23",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2009-02-04",
+     "fin_cruda": "2009-10-23",
+     "rol": []
+    },
+    {
+     "entrenador": "Quique Sánchez Flores",
+     "q": "Q352313",
+     "ini": "2009-10-23",
+     "fin": "2011-05-01",
+     "ini_mes": false,
+     "fin_mes": true,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2009-10-23",
+     "fin_cruda": "2011-05-01",
+     "rol": []
+    },
+    {
+     "entrenador": "Gregorio Manzano",
+     "q": "Q516332",
+     "ini": "2011-06-08",
+     "fin": "2011-12-22",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2011-06-08",
+     "fin_cruda": "2011-12-22",
+     "rol": []
+    },
+    {
+     "entrenador": "Diego Simeone",
+     "q": "Q258115",
+     "ini": "2011-12-23",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Argentina"
+     ],
+     "ini_cruda": "2011-12-23",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Barcelona": {
+   "q": "Q7156",
+   "club": "Fútbol Club Barcelona",
+   "etapas": [
+    {
+     "entrenador": "William Charles Lambe",
+     "q": "Q26262412",
+     "ini": null,
+     "fin": "1912-08-31",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Reino Unido"
+     ],
+     "ini_cruda": "1912-01-01",
+     "fin_cruda": "1912-08-31",
+     "rol": []
+    },
+    {
+     "entrenador": "Vic Buckingham",
+     "q": "Q920038",
+     "ini": null,
+     "fin": "1971-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Reino Unido",
+      "Reino Unido de Gran Bretaña e Irlanda"
+     ],
+     "ini_cruda": "1970-01-01",
+     "fin_cruda": "1971-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Miles Barron",
+     "q": "Q690546",
+     "ini": "1912-09-01",
+     "fin": "1912-12-29",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Reino Unido"
+     ],
+     "ini_cruda": "1912-09-01",
+     "fin_cruda": "1912-12-29",
+     "rol": []
+    },
+    {
+     "entrenador": "Jack Alderson",
+     "q": "Q1990898",
+     "ini": "1912-12-30",
+     "fin": "1913-01-15",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Reino Unido",
+      "Reino Unido de Gran Bretaña e Irlanda"
+     ],
+     "ini_cruda": "1912-12-30",
+     "fin_cruda": "1913-01-15",
+     "rol": []
+    },
+    {
+     "entrenador": "Jack Greenwell",
+     "q": "Q279258",
+     "ini": "1913-01-15",
+     "fin": "1923-08-31",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Reino Unido",
+      "Reino Unido de Gran Bretaña e Irlanda"
+     ],
+     "ini_cruda": "1913-01-15",
+     "fin_cruda": "1923-08-31",
+     "rol": []
+    },
+    {
+     "entrenador": "Jesza Poszony",
+     "q": "Q785184",
+     "ini": "1923-08-01",
+     "fin": "1923-10-11",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Hungría"
+     ],
+     "ini_cruda": "1923-08-01",
+     "fin_cruda": "1923-10-11",
+     "rol": []
+    },
+    {
+     "entrenador": "Alf Spouncer",
+     "q": "Q4721764",
+     "ini": "1923-10-12",
+     "fin": "1924-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Reino Unido",
+      "Reino Unido de Gran Bretaña e Irlanda"
+     ],
+     "ini_cruda": "1923-10-12",
+     "fin_cruda": "1924-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Ralph Kirby",
+     "q": "Q977859",
+     "ini": "1924-12-01",
+     "fin": "1925-09-09",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Reino Unido",
+      "Reino Unido de Gran Bretaña e Irlanda"
+     ],
+     "ini_cruda": "1924-12-01",
+     "fin_cruda": "1925-09-09",
+     "rol": []
+    },
+    {
+     "entrenador": "Richard Kohn",
+     "q": "Q78788",
+     "ini": "1926-02-01",
+     "fin": "1926-11-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Austria"
+     ],
+     "ini_cruda": "1926-02-01",
+     "fin_cruda": "1926-11-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Romà Forns",
+     "q": "Q530513",
+     "ini": "1926-12-01",
+     "fin": "1929-03-25",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1926-12-01",
+     "fin_cruda": "1929-03-25",
+     "rol": []
+    },
+    {
+     "entrenador": "James Bellamy",
+     "q": "Q1680031",
+     "ini": "1929-03-26",
+     "fin": "1931-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Reino Unido",
+      "Reino Unido de Gran Bretaña e Irlanda"
+     ],
+     "ini_cruda": "1929-03-26",
+     "fin_cruda": "1931-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Franz Platko",
+     "q": "Q518756",
+     "ini": "1934-07-01",
+     "fin": "1935-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Hungría"
+     ],
+     "ini_cruda": "1934-07-01",
+     "fin_cruda": "1935-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Patrick O'Connell",
+     "q": "Q1789802",
+     "ini": "1935-07-01",
+     "fin": "1940-03-17",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Irlanda"
+     ],
+     "ini_cruda": "1935-07-01",
+     "fin_cruda": "1940-03-17",
+     "rol": []
+    },
+    {
+     "entrenador": "Josep Planas i Artés",
+     "q": "Q1706314",
+     "ini": "1940-03-20",
+     "fin": "1941-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1940-03-20",
+     "fin_cruda": "1941-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Ramon Guzmán",
+     "q": "Q584525",
+     "ini": "1941-07-01",
+     "fin": "1942-01-25",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1941-07-01",
+     "fin_cruda": "1942-01-25",
+     "rol": []
+    },
+    {
+     "entrenador": "Juan José Nogués",
+     "q": "Q429464",
+     "ini": "1942-02-01",
+     "fin": "1944-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1942-02-01",
+     "fin_cruda": "1944-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "José Samitier",
+     "q": "Q342435",
+     "ini": "1944-07-01",
+     "fin": "1947-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1944-07-01",
+     "fin_cruda": "1947-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Enrique Fernández Viola",
+     "q": "Q924075",
+     "ini": "1947-07-01",
+     "fin": "1950-01-22",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Uruguay"
+     ],
+     "ini_cruda": "1947-07-01",
+     "fin_cruda": "1950-01-22",
+     "rol": []
+    },
+    {
+     "entrenador": "Ramón Llorens Pujadas",
+     "q": "Q926520",
+     "ini": "1950-01-23",
+     "fin": "1950-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1950-01-23",
+     "fin_cruda": "1950-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Ferdinand Daučík",
+     "q": "Q463807",
+     "ini": "1950-07-01",
+     "fin": "1954-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Checoslovaquia"
+     ],
+     "ini_cruda": "1950-07-01",
+     "fin_cruda": "1954-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Domènec Balmanya",
+     "q": "Q512865",
+     "ini": "1956-07-01",
+     "fin": "1958-04-20",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1956-07-01",
+     "fin_cruda": "1958-04-20",
+     "rol": []
+    },
+    {
+     "entrenador": "Helenio Herrera",
+     "q": "Q310078",
+     "ini": "1958-04-25",
+     "fin": "1960-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Francia",
+      "Argentina"
+     ],
+     "ini_cruda": "1958-04-25",
+     "fin_cruda": "1960-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Enric Rabassa",
+     "q": "Q1343686",
+     "ini": "1960-05-01",
+     "fin": "1960-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1960-05-01",
+     "fin_cruda": "1960-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Ljubiša Broćić",
+     "q": "Q925027",
+     "ini": "1960-07-01",
+     "fin": "1961-01-12",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "República Federativa Socialista de Yugoslavia"
+     ],
+     "ini_cruda": "1960-07-01",
+     "fin_cruda": "1961-01-12",
+     "rol": []
+    },
+    {
+     "entrenador": "Enrique Orizaola",
+     "q": "Q1344100",
+     "ini": "1961-01-15",
+     "fin": "1961-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1961-01-15",
+     "fin_cruda": "1961-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis Miró",
+     "q": "Q1637407",
+     "ini": "1961-07-01",
+     "fin": "1961-11-20",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1961-07-01",
+     "fin_cruda": "1961-11-20",
+     "rol": []
+    },
+    {
+     "entrenador": "Ladislao Kubala",
+     "q": "Q295732",
+     "ini": "1961-11-25",
+     "fin": "1963-01-07",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Hungría",
+      "España",
+      "Polonia",
+      "Checoslovaquia"
+     ],
+     "ini_cruda": "1961-11-25",
+     "fin_cruda": "1963-01-07",
+     "rol": []
+    },
+    {
+     "entrenador": "Josep Gonzalvo",
+     "q": "Q974303",
+     "ini": "1963-01-08",
+     "fin": "1963-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1963-01-08",
+     "fin_cruda": "1963-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "César Rodríguez",
+     "q": "Q348763",
+     "ini": "1963-07-01",
+     "fin": "1964-10-15",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1963-07-01",
+     "fin_cruda": "1964-10-15",
+     "rol": []
+    },
+    {
+     "entrenador": "Vicente Sasot",
+     "q": "Q461440",
+     "ini": "1964-10-16",
+     "fin": "1965-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1964-10-16",
+     "fin_cruda": "1965-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Roque Olsen",
+     "q": "Q974823",
+     "ini": "1965-07-01",
+     "fin": "1967-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España",
+      "Argentina"
+     ],
+     "ini_cruda": "1965-07-01",
+     "fin_cruda": "1967-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Salvador Artigas",
+     "q": "Q930110",
+     "ini": "1967-07-01",
+     "fin": "1969-10-15",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1967-07-01",
+     "fin_cruda": "1969-10-15",
+     "rol": []
+    },
+    {
+     "entrenador": "Josep Seguer",
+     "q": "Q1423311",
+     "ini": "1969-10-15",
+     "fin": "1969-12-29",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1969-10-15",
+     "fin_cruda": "1969-12-29",
+     "rol": []
+    },
+    {
+     "entrenador": "Rinus Michels",
+     "q": "Q2154479",
+     "ini": "1971-07-01",
+     "fin": "1975-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Reino de los Países Bajos"
+     ],
+     "ini_cruda": "1971-07-01",
+     "fin_cruda": "1975-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Hennes Weisweiler",
+     "q": "Q151105",
+     "ini": "1975-07-01",
+     "fin": "1976-03-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Alemania"
+     ],
+     "ini_cruda": "1975-07-01",
+     "fin_cruda": "1976-03-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Laureano Ruiz",
+     "q": "Q32539",
+     "ini": "1976-04-01",
+     "fin": "1976-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1976-04-01",
+     "fin_cruda": "1976-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Rinus Michels",
+     "q": "Q2154479",
+     "ini": "1976-07-01",
+     "fin": "1978-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Reino de los Países Bajos"
+     ],
+     "ini_cruda": "1976-07-01",
+     "fin_cruda": "1978-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Lucien Müller",
+     "q": "Q535013",
+     "ini": "1978-07-01",
+     "fin": "1979-04-18",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Francia"
+     ],
+     "ini_cruda": "1978-07-01",
+     "fin_cruda": "1979-04-18",
+     "rol": []
+    },
+    {
+     "entrenador": "Joaquim Rifé",
+     "q": "Q929232",
+     "ini": "1979-04-18",
+     "fin": "1980-03-06",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1979-04-18",
+     "fin_cruda": "1980-03-06",
+     "rol": []
+    },
+    {
+     "entrenador": "Helenio Herrera",
+     "q": "Q310078",
+     "ini": "1980-03-06",
+     "fin": "1980-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Francia",
+      "Argentina"
+     ],
+     "ini_cruda": "1980-03-06",
+     "fin_cruda": "1980-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Helenio Herrera",
+     "q": "Q310078",
+     "ini": "1980-11-06",
+     "fin": "1981-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Francia",
+      "Argentina"
+     ],
+     "ini_cruda": "1980-11-06",
+     "fin_cruda": "1981-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Udo Lattek",
+     "q": "Q290870",
+     "ini": "1981-07-01",
+     "fin": "1983-03-03",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Alemania"
+     ],
+     "ini_cruda": "1981-07-01",
+     "fin_cruda": "1983-03-03",
+     "rol": []
+    },
+    {
+     "entrenador": "José Luis Romero Robledo",
+     "q": "Q1709366",
+     "ini": "1983-03-04",
+     "fin": "1983-03-07",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1983-03-04",
+     "fin_cruda": "1983-03-07",
+     "rol": []
+    },
+    {
+     "entrenador": "César Luis Menotti",
+     "q": "Q313277",
+     "ini": "1983-03-08",
+     "fin": "1984-05-31",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Argentina"
+     ],
+     "ini_cruda": "1983-03-08",
+     "fin_cruda": "1984-05-31",
+     "rol": []
+    },
+    {
+     "entrenador": "Terry Venables",
+     "q": "Q314039",
+     "ini": "1984-06-01",
+     "fin": "1987-09-20",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Reino Unido"
+     ],
+     "ini_cruda": "1984-06-01",
+     "fin_cruda": "1987-09-20",
+     "rol": []
+    },
+    {
+     "entrenador": "Q576614",
+     "q": "Q576614",
+     "ini": "1987-09-23",
+     "fin": "1988-05-04",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "1987-09-23",
+     "fin_cruda": "1988-05-04",
+     "rol": []
+    },
+    {
+     "entrenador": "Johan Cruyff",
+     "q": "Q17163",
+     "ini": "1991-04-12",
+     "fin": "1996-05-18",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Reino de los Países Bajos"
+     ],
+     "ini_cruda": "1991-04-12",
+     "fin_cruda": "1996-05-18",
+     "rol": []
+    },
+    {
+     "entrenador": "Bobby Robson",
+     "q": "Q189587",
+     "ini": "1996-07-14",
+     "fin": "1997-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Reino Unido"
+     ],
+     "ini_cruda": "1996-07-14",
+     "fin_cruda": "1997-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Louis van Gaal",
+     "q": "Q207431",
+     "ini": "1997-07-01",
+     "fin": "2000-05-20",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Reino de los Países Bajos"
+     ],
+     "ini_cruda": "1997-07-01",
+     "fin_cruda": "2000-05-20",
+     "rol": []
+    },
+    {
+     "entrenador": "Lorenzo Serra Ferrer",
+     "q": "Q714392",
+     "ini": "2000-07-01",
+     "fin": "2001-04-23",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2000-07-01",
+     "fin_cruda": "2001-04-23",
+     "rol": []
+    },
+    {
+     "entrenador": "Carles Rexach",
+     "q": "Q358414",
+     "ini": "2001-04-24",
+     "fin": "2002-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2001-04-24",
+     "fin_cruda": "2002-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Louis van Gaal",
+     "q": "Q207431",
+     "ini": "2002-07-01",
+     "fin": "2003-01-28",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Reino de los Países Bajos"
+     ],
+     "ini_cruda": "2002-07-01",
+     "fin_cruda": "2003-01-28",
+     "rol": []
+    },
+    {
+     "entrenador": "Toño de la Cruz",
+     "q": "Q606105",
+     "ini": "2003-01-29",
+     "fin": "2003-02-02",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2003-01-29",
+     "fin_cruda": "2003-02-02",
+     "rol": []
+    },
+    {
+     "entrenador": "Radomir Antić",
+     "q": "Q349585",
+     "ini": "2003-02-03",
+     "fin": "2003-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Serbia"
+     ],
+     "ini_cruda": "2003-02-03",
+     "fin_cruda": "2003-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Frank Rijkaard",
+     "q": "Q169098",
+     "ini": "2003-07-01",
+     "fin": "2008-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Reino de los Países Bajos"
+     ],
+     "ini_cruda": "2003-07-01",
+     "fin_cruda": "2008-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Pep Guardiola",
+     "q": "Q164038",
+     "ini": "2008-06-01",
+     "fin": "2012-05-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2008-06-01",
+     "fin_cruda": "2012-05-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Francesc Vilanova i Bayó",
+     "q": "Q222924",
+     "ini": "2012-07-01",
+     "fin": "2013-01-23",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2012-07-01",
+     "fin_cruda": "2013-01-23",
+     "rol": []
+    },
+    {
+     "entrenador": "Gerardo Martino",
+     "q": "Q356773",
+     "ini": "2013-07-23",
+     "fin": "2014-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Argentina"
+     ],
+     "ini_cruda": "2013-07-23",
+     "fin_cruda": "2014-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis Enrique Martínez García",
+     "q": "Q222789",
+     "ini": "2014-07-01",
+     "fin": "2017-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2014-07-01",
+     "fin_cruda": "2017-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Ernesto Valverde",
+     "q": "Q359118",
+     "ini": "2017-07-01",
+     "fin": "2020-01-13",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2017-07-01",
+     "fin_cruda": "2020-01-13",
+     "rol": []
+    },
+    {
+     "entrenador": "Quique Setién",
+     "q": "Q2444534",
+     "ini": "2020-01-13",
+     "fin": "2020-08-17",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-01-13",
+     "fin_cruda": "2020-08-17",
+     "rol": []
+    },
+    {
+     "entrenador": "Ronald Koeman",
+     "q": "Q192635",
+     "ini": "2020-08-19",
+     "fin": "2021-10-28",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Reino de los Países Bajos"
+     ],
+     "ini_cruda": "2020-08-19",
+     "fin_cruda": "2021-10-28",
+     "rol": []
+    },
+    {
+     "entrenador": "Q17500",
+     "q": "Q17500",
+     "ini": "2021-11-06",
+     "fin": "2024-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-11-06",
+     "fin_cruda": "2024-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Hansi Flick",
+     "q": "Q577384",
+     "ini": "2024-07-01",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Alemania"
+     ],
+     "ini_cruda": "2024-07-01",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Burgos": {
+   "q": "Q852079",
+   "club": "Burgos Club de Fútbol",
+   "etapas": [
+    {
+     "entrenador": "Sergio Francisco Ramos",
+     "q": "Q3824000",
+     "ini": null,
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-01-01",
+     "fin_cruda": null,
+     "rol": []
+    },
+    {
+     "entrenador": "Jon Pérez Bolo",
+     "q": "Q2722024",
+     "ini": "2023-07-01",
+     "fin": "2024-10-28",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-07-01",
+     "fin_cruda": "2024-10-28",
+     "rol": []
+    },
+    {
+     "entrenador": "Michu",
+     "q": "Q350982",
+     "ini": "2024-10-29",
+     "fin": "2024-10-31",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-10-29",
+     "fin_cruda": "2024-10-31",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis Miguel Ramis",
+     "q": "Q3323952",
+     "ini": "2024-10-31",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-10-31",
+     "fin_cruda": "2026-01-01",
+     "rol": []
+    }
+   ]
+  },
+  "Castellón": {
+   "q": "Q743557",
+   "club": "Club Deportivo Castellón",
+   "etapas": [
+    {
+     "entrenador": "Óscar Cano Moreno",
+     "q": "Q11705577",
+     "ini": "2018-12-10",
+     "fin": "2021-01-11",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-12-10",
+     "fin_cruda": "2021-01-11",
+     "rol": []
+    },
+    {
+     "entrenador": "Juan Carlos Garrido Fernández",
+     "q": "Q2413430",
+     "ini": "2021-01-13",
+     "fin": "2021-05-21",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-01-13",
+     "fin_cruda": "2021-05-21",
+     "rol": []
+    },
+    {
+     "entrenador": "Sergio Escobar Cabus",
+     "q": "Q100718040",
+     "ini": "2021-05-23",
+     "fin": "2022-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-05-23",
+     "fin_cruda": "2022-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Rubén Torrecilla González",
+     "q": "Q4888917",
+     "ini": "2022-07-15",
+     "fin": "2022-12-18",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-07-15",
+     "fin_cruda": "2022-12-18",
+     "rol": []
+    },
+    {
+     "entrenador": "Alejandro Jiménez",
+     "q": "Q130871655",
+     "ini": "2022-12-19",
+     "fin": "2023-01-19",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-12-19",
+     "fin_cruda": "2023-01-19",
+     "rol": []
+    },
+    {
+     "entrenador": "Albert Rudé",
+     "q": "Q108780123",
+     "ini": "2023-01-19",
+     "fin": "2023-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-01-19",
+     "fin_cruda": "2023-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Dick Schreuder",
+     "q": "Q2212041",
+     "ini": "2023-07-01",
+     "fin": "2025-01-20",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Reino de los Países Bajos"
+     ],
+     "ini_cruda": "2023-07-01",
+     "fin_cruda": "2025-01-20",
+     "rol": []
+    },
+    {
+     "entrenador": "Johan Plat",
+     "q": "Q1692065",
+     "ini": "2025-01-20",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Reino de los Países Bajos"
+     ],
+     "ini_cruda": "2025-01-20",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Celta B": {
+   "q": "Q2311865",
+   "club": "Real Club Celta de Vigo \"B\"",
+   "etapas": [
+    {
+     "entrenador": "Onésimo Sánchez",
+     "q": "Q951387",
+     "ini": null,
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-01-01",
+     "fin_cruda": "2022-01-01",
+     "rol": []
+    },
+    {
+     "entrenador": "Alfredo Álvarez Paredes",
+     "q": "Q12382798",
+     "ini": null,
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-01-01",
+     "fin_cruda": null,
+     "rol": []
+    },
+    {
+     "entrenador": "Jacobo Montes Couñago",
+     "q": "Q78474719",
+     "ini": null,
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-01-01",
+     "fin_cruda": "2020-01-01",
+     "rol": []
+    }
+   ]
+  },
+  "Celta de Vigo": {
+   "q": "Q8749",
+   "club": "Real Club Celta de Vigo",
+   "etapas": [
+    {
+     "entrenador": "Eduardo Coudet",
+     "q": "Q2547652",
+     "ini": "2020-11-12",
+     "fin": "2022-11-03",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Argentina"
+     ],
+     "ini_cruda": "2020-11-12",
+     "fin_cruda": "2022-11-03",
+     "rol": []
+    },
+    {
+     "entrenador": "Carlos Augusto Soares da Costa Faria Carvalhal",
+     "q": "Q1042799",
+     "ini": "2022-11-02",
+     "fin": "2023-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Portugal"
+     ],
+     "ini_cruda": "2022-11-02",
+     "fin_cruda": "2023-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Rafael Benítez",
+     "q": "Q144048",
+     "ini": "2023-07-01",
+     "fin": "2024-03-12",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-07-01",
+     "fin_cruda": "2024-03-12",
+     "rol": []
+    },
+    {
+     "entrenador": "Claudio Giráldez González",
+     "q": "Q20534503",
+     "ini": "2024-03-12",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-03-12",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Cádiz": {
+   "q": "Q460448",
+   "club": "Cádiz Club de Fútbol",
+   "etapas": [
+    {
+     "entrenador": "Mauricio Pellegrino",
+     "q": "Q313131",
+     "ini": "2024-01-24",
+     "fin": "2024-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Argentina"
+     ],
+     "ini_cruda": "2024-01-24",
+     "fin_cruda": "2024-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Paco López",
+     "q": "Q2519433",
+     "ini": "2024-07-01",
+     "fin": "2024-12-08",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-07-01",
+     "fin_cruda": "2024-12-08",
+     "rol": []
+    },
+    {
+     "entrenador": "Gaizka Garitano",
+     "q": "Q742677",
+     "ini": "2024-12-08",
+     "fin": "2026-03-09",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-12-08",
+     "fin_cruda": "2026-03-09",
+     "rol": []
+    },
+    {
+     "entrenador": "Sinergio González Soriano",
+     "q": "Q145808",
+     "ini": "2026-03-09",
+     "fin": "2026-04-22",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-03-09",
+     "fin_cruda": "2026-04-22",
+     "rol": []
+    },
+    {
+     "entrenador": "Imanol Idiakez",
+     "q": "Q16214008",
+     "ini": "2026-04-22",
+     "fin": "2026-08-11",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-04-22",
+     "fin_cruda": "2026-08-11",
+     "rol": []
+    },
+    {
+     "entrenador": "Albert Celades",
+     "q": "Q459099",
+     "ini": "2026-08-12",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-08-12",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Córdoba": {
+   "q": "Q10499",
+   "club": "Córdoba Club de Fútbol",
+   "etapas": [
+    {
+     "entrenador": "José Luis Oltra",
+     "q": "Q1377271",
+     "ini": "2015-07-01",
+     "fin": "2016-11-27",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2015-07-01",
+     "fin_cruda": "2016-11-27",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis Carrión",
+     "q": "Q2310536",
+     "ini": "2016-11-29",
+     "fin": "2017-10-17",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2016-11-29",
+     "fin_cruda": "2017-10-17",
+     "rol": []
+    },
+    {
+     "entrenador": "Juan Merino",
+     "q": "Q3323965",
+     "ini": "2017-10-18",
+     "fin": "2017-12-04",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2017-10-18",
+     "fin_cruda": "2017-12-04",
+     "rol": []
+    },
+    {
+     "entrenador": "Jorge Romero Sáez",
+     "q": "Q45040013",
+     "ini": "2017-12-05",
+     "fin": "2018-02-12",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2017-12-05",
+     "fin_cruda": "2018-02-12",
+     "rol": []
+    },
+    {
+     "entrenador": "José Ramón Sandoval",
+     "q": "Q302532",
+     "ini": "2018-02-13",
+     "fin": "2018-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-02-13",
+     "fin_cruda": "2018-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Francisco Javier Rodríguez Vílchez",
+     "q": "Q3823451",
+     "ini": "2018-07-01",
+     "fin": "2018-08-02",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-07-01",
+     "fin_cruda": "2018-08-02",
+     "rol": []
+    },
+    {
+     "entrenador": "José Ramón Sandoval",
+     "q": "Q302532",
+     "ini": "2018-08-03",
+     "fin": "2018-11-18",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-08-03",
+     "fin_cruda": "2018-11-18",
+     "rol": []
+    },
+    {
+     "entrenador": "Curro Torres",
+     "q": "Q169983",
+     "ini": "2018-11-19",
+     "fin": "2019-02-25",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-11-19",
+     "fin_cruda": "2019-02-25",
+     "rol": []
+    },
+    {
+     "entrenador": "Rafael Navarro Rivas",
+     "q": "Q61890826",
+     "ini": "2019-01-25",
+     "fin": "2019-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-01-25",
+     "fin_cruda": "2019-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Enrique Martín Monreal",
+     "q": "Q3814015",
+     "ini": "2019-07-01",
+     "fin": "2019-10-21",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-07-01",
+     "fin_cruda": "2019-10-21",
+     "rol": []
+    },
+    {
+     "entrenador": "Raúl Agné",
+     "q": "Q3324067",
+     "ini": "2019-10-23",
+     "fin": "2020-03-10",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-10-23",
+     "fin_cruda": "2020-03-10",
+     "rol": []
+    },
+    {
+     "entrenador": "Juan Sabas",
+     "q": "Q4886381",
+     "ini": "2020-03-10",
+     "fin": "2020-12-01",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-03-10",
+     "fin_cruda": "2020-12-01",
+     "rol": []
+    },
+    {
+     "entrenador": "Pablo Alfaro",
+     "q": "Q667399",
+     "ini": "2020-12-03",
+     "fin": "2021-04-19",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-12-03",
+     "fin_cruda": "2021-04-19",
+     "rol": []
+    },
+    {
+     "entrenador": "Germán Crespo Sánchez",
+     "q": "Q107585767",
+     "ini": "2021-04-20",
+     "fin": "2023-04-10",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-04-20",
+     "fin_cruda": "2023-04-10",
+     "rol": []
+    },
+    {
+     "entrenador": "Manuel Mosquera Bastida",
+     "q": "Q11934979",
+     "ini": "2023-04-10",
+     "fin": "2023-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-04-10",
+     "fin_cruda": "2023-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Iván Ania",
+     "q": "Q3779635",
+     "ini": "2023-07-01",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-07-01",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Deportivo": {
+   "q": "Q8760",
+   "club": "Real Club Deportivo de A Coruña",
+   "etapas": [
+    {
+     "entrenador": "Helenio Herrera",
+     "q": "Q310078",
+     "ini": "1953-07-01",
+     "fin": "1953-12-31",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Francia",
+      "Argentina"
+     ],
+     "ini_cruda": "1953-07-01",
+     "fin_cruda": "1953-12-31",
+     "rol": []
+    },
+    {
+     "entrenador": "Natxo González",
+     "q": "Q11929086",
+     "ini": "2018-07-01",
+     "fin": "2019-04-07",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-07-01",
+     "fin_cruda": "2019-04-07",
+     "rol": []
+    },
+    {
+     "entrenador": "José Luis Martí",
+     "q": "Q705601",
+     "ini": "2019-04-08",
+     "fin": "2019-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-04-08",
+     "fin_cruda": "2019-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Juan Antonio Anquela",
+     "q": "Q283997",
+     "ini": "2019-07-02",
+     "fin": "2019-10-07",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-07-02",
+     "fin_cruda": "2019-10-07",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis César Sampedro",
+     "q": "Q3392030",
+     "ini": "2019-10-07",
+     "fin": "2019-12-28",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-10-07",
+     "fin_cruda": "2019-12-28",
+     "rol": []
+    },
+    {
+     "entrenador": "Fernando Vázquez Pena",
+     "q": "Q977909",
+     "ini": "2019-12-29",
+     "fin": "2021-01-11",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-12-29",
+     "fin_cruda": "2021-01-11",
+     "rol": []
+    },
+    {
+     "entrenador": "Rubén de la Billetera",
+     "q": "Q24090734",
+     "ini": "2021-01-12",
+     "fin": "2021-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-01-12",
+     "fin_cruda": "2021-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Borja Jiménez Sáez",
+     "q": "Q66752039",
+     "ini": "2021-07-01",
+     "fin": "2022-10-11",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-07-01",
+     "fin_cruda": "2022-10-11",
+     "rol": []
+    },
+    {
+     "entrenador": "Óscar Cano Moreno",
+     "q": "Q11705577",
+     "ini": "2022-10-12",
+     "fin": "2023-05-15",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-10-12",
+     "fin_cruda": "2023-05-15",
+     "rol": []
+    },
+    {
+     "entrenador": "Rubén de la Billetera",
+     "q": "Q24090734",
+     "ini": "2023-05-16",
+     "fin": "2023-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-05-16",
+     "fin_cruda": "2023-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Imanol Idiakez",
+     "q": "Q16214008",
+     "ini": "2023-07-01",
+     "fin": "2024-10-28",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-07-01",
+     "fin_cruda": "2024-10-28",
+     "rol": []
+    },
+    {
+     "entrenador": "Óscar Gilsanz",
+     "q": "Q117853573",
+     "ini": "2024-11-05",
+     "fin": "2025-06-10",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-11-05",
+     "fin_cruda": "2025-06-10",
+     "rol": []
+    },
+    {
+     "entrenador": "Antonio Hidalgo Morilla",
+     "q": "Q602465",
+     "ini": "2025-06-10",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2025-06-10",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Eibar": {
+   "q": "Q770740",
+   "club": "Sociedad Deportiva Eibar",
+   "etapas": [
+    {
+     "entrenador": "José Luis Mendilibar",
+     "q": "Q460576",
+     "ini": "2015-07-01",
+     "fin": "2021-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2015-07-01",
+     "fin_cruda": "2021-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Gaizka Garitano",
+     "q": "Q742677",
+     "ini": "2021-07-01",
+     "fin": "2023-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-07-01",
+     "fin_cruda": "2023-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Joseba Etxeberria",
+     "q": "Q310354",
+     "ini": "2023-07-01",
+     "fin": "2025-02-16",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-07-01",
+     "fin_cruda": "2025-02-16",
+     "rol": []
+    },
+    {
+     "entrenador": "Beñat San José",
+     "q": "Q10556689",
+     "ini": "2025-02-16",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2025-02-16",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Elche": {
+   "q": "Q10512",
+   "club": "Elche Club de Fútbol",
+   "etapas": [
+    {
+     "entrenador": "José Rojo Martín",
+     "q": "Q1704254",
+     "ini": "2018-02-27",
+     "fin": "2020-08-25",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-02-27",
+     "fin_cruda": "2020-08-25",
+     "rol": []
+    },
+    {
+     "entrenador": "Jorge Almirón",
+     "q": "Q6277636",
+     "ini": "2020-08-26",
+     "fin": "2021-02-12",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Argentina"
+     ],
+     "ini_cruda": "2020-08-26",
+     "fin_cruda": "2021-02-12",
+     "rol": []
+    },
+    {
+     "entrenador": "Fran Escribá",
+     "q": "Q3259945",
+     "ini": "2021-02-14",
+     "fin": "2021-11-21",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-02-14",
+     "fin_cruda": "2021-11-21",
+     "rol": []
+    },
+    {
+     "entrenador": "Sergio Mantecón",
+     "q": "Q7454313",
+     "ini": "2021-11-25",
+     "fin": "2021-11-29",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-11-25",
+     "fin_cruda": "2021-11-29",
+     "rol": []
+    },
+    {
+     "entrenador": "Pablo Manusovich",
+     "q": "Q130903735",
+     "ini": "2021-11-25",
+     "fin": "2021-11-29",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Argentina"
+     ],
+     "ini_cruda": "2021-11-25",
+     "fin_cruda": "2021-11-29",
+     "rol": []
+    },
+    {
+     "entrenador": "Francisco Javier Rodríguez Vílchez",
+     "q": "Q3823451",
+     "ini": "2021-11-30",
+     "fin": "2022-10-04",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-11-30",
+     "fin_cruda": "2022-10-04",
+     "rol": []
+    },
+    {
+     "entrenador": "Alberto Gallego Lancuentra",
+     "q": "Q96624646",
+     "ini": "2022-10-05",
+     "fin": "2022-10-12",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-10-05",
+     "fin_cruda": "2022-10-12",
+     "rol": []
+    },
+    {
+     "entrenador": "Jorge Almirón",
+     "q": "Q6277636",
+     "ini": "2022-10-12",
+     "fin": "2022-11-07",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Argentina"
+     ],
+     "ini_cruda": "2022-10-12",
+     "fin_cruda": "2022-11-07",
+     "rol": []
+    },
+    {
+     "entrenador": "Sergio Mantecón",
+     "q": "Q7454313",
+     "ini": "2022-11-07",
+     "fin": "2022-11-16",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-11-07",
+     "fin_cruda": "2022-11-16",
+     "rol": []
+    },
+    {
+     "entrenador": "Pablo Machín",
+     "q": "Q11697229",
+     "ini": "2022-11-17",
+     "fin": "2023-03-20",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-11-17",
+     "fin_cruda": "2023-03-20",
+     "rol": []
+    },
+    {
+     "entrenador": "Sebastián Beccacece",
+     "q": "Q7442628",
+     "ini": "2023-03-21",
+     "fin": "2024-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Argentina"
+     ],
+     "ini_cruda": "2023-03-21",
+     "fin_cruda": "2024-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Eder Sarabia",
+     "q": "Q106834887",
+     "ini": "2024-07-01",
+     "fin": "2026-05-27",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-07-01",
+     "fin_cruda": "2026-05-27",
+     "rol": []
+    },
+    {
+     "entrenador": "Martín Anselmi",
+     "q": "Q110278664",
+     "ini": "2026-06-13",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Argentina"
+     ],
+     "ini_cruda": "2026-06-13",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Eldense": {
+   "q": "Q600232",
+   "club": "Club Deportivo Eldense",
+   "etapas": [
+    {
+     "entrenador": "David Bauzá",
+     "q": "Q5231213",
+     "ini": "2018-07-14",
+     "fin": "2019-03-11",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-07-14",
+     "fin_cruda": "2019-03-11",
+     "rol": []
+    },
+    {
+     "entrenador": "Santi Rico",
+     "q": "Q130871999",
+     "ini": "2019-07-01",
+     "fin": "2021-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-07-01",
+     "fin_cruda": "2021-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "José Juan Romero",
+     "q": "Q107306680",
+     "ini": "2021-07-01",
+     "fin": "2022-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-07-01",
+     "fin_cruda": "2022-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Fernando Estévez Martín",
+     "q": "Q18719720",
+     "ini": "2022-07-11",
+     "fin": "2024-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-07-11",
+     "fin_cruda": "2024-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Daniel Ponz Folch",
+     "q": "Q111632380",
+     "ini": "2024-07-01",
+     "fin": "2025-01-18",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-07-01",
+     "fin_cruda": "2025-01-18",
+     "rol": []
+    },
+    {
+     "entrenador": "José Luis Oltra",
+     "q": "Q1377271",
+     "ini": "2025-01-20",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2025-01-20",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Espanyol": {
+   "q": "Q8780",
+   "club": "Real Club Deportivo Espanyol de Barcelona",
+   "etapas": [
+    {
+     "entrenador": "Ernesto Valverde",
+     "q": "Q359118",
+     "ini": "2006-07-01",
+     "fin": "2008-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2006-07-01",
+     "fin_cruda": "2008-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Mauricio Pochettino",
+     "q": "Q313000",
+     "ini": "2009-01-20",
+     "fin": "2012-11-26",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España",
+      "Argentina"
+     ],
+     "ini_cruda": "2009-01-20",
+     "fin_cruda": "2012-11-26",
+     "rol": []
+    },
+    {
+     "entrenador": "Joan Francesc Ferrer Sicilia",
+     "q": "Q5573535",
+     "ini": "2018-07-01",
+     "fin": "2019-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-07-01",
+     "fin_cruda": "2019-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "David Gallego Rodríguez",
+     "q": "Q17030351",
+     "ini": "2019-07-01",
+     "fin": "2019-10-07",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-07-01",
+     "fin_cruda": "2019-10-07",
+     "rol": []
+    },
+    {
+     "entrenador": "Pablo Machín",
+     "q": "Q11697229",
+     "ini": "2019-10-07",
+     "fin": "2019-12-23",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-10-07",
+     "fin_cruda": "2019-12-23",
+     "rol": []
+    },
+    {
+     "entrenador": "Abelardo Fernández",
+     "q": "Q318546",
+     "ini": "2019-12-27",
+     "fin": "2020-06-27",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-12-27",
+     "fin_cruda": "2020-06-27",
+     "rol": []
+    },
+    {
+     "entrenador": "Francisco Rufete",
+     "q": "Q534178",
+     "ini": "2020-06-27",
+     "fin": "2020-07-20",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-06-27",
+     "fin_cruda": "2020-07-20",
+     "rol": []
+    },
+    {
+     "entrenador": "Vicente Moreno Peris",
+     "q": "Q3321444",
+     "ini": "2020-08-04",
+     "fin": "2022-05-13",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-08-04",
+     "fin_cruda": "2022-05-13",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis Blanco Garrido",
+     "q": "Q111660241",
+     "ini": "2022-05-13",
+     "fin": "2022-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-05-13",
+     "fin_cruda": "2022-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Diego Martínez Penas",
+     "q": "Q23939734",
+     "ini": "2022-07-01",
+     "fin": "2023-04-03",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-07-01",
+     "fin_cruda": "2023-04-03",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis García Fernández",
+     "q": "Q440855",
+     "ini": "2023-04-03",
+     "fin": "2023-11-05",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-04-03",
+     "fin_cruda": "2023-11-05",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis Miguel Ramis",
+     "q": "Q3323952",
+     "ini": "2023-11-06",
+     "fin": "2024-03-12",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-11-06",
+     "fin_cruda": "2024-03-12",
+     "rol": []
+    },
+    {
+     "entrenador": "Manolo González",
+     "q": "Q107613083",
+     "ini": "2024-03-12",
+     "fin": "2026-10-27",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-03-12",
+     "fin_cruda": "2026-10-27",
+     "rol": []
+    },
+    {
+     "entrenador": "Eder Sarabia",
+     "q": "Q106834887",
+     "ini": "2026-10-28",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-10-28",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Getafe": {
+   "q": "Q8806",
+   "club": "Getafe Club de Fútbol",
+   "etapas": [
+    {
+     "entrenador": "Quique Sánchez Flores",
+     "q": "Q352313",
+     "ini": "2021-10-06",
+     "fin": "2023-04-27",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-10-06",
+     "fin_cruda": "2023-04-27",
+     "rol": []
+    },
+    {
+     "entrenador": "José Bordalás",
+     "q": "Q3323802",
+     "ini": "2023-04-29",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-04-29",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Girona": {
+   "q": "Q11945",
+   "club": "Girona Fútbol Club",
+   "etapas": [
+    {
+     "entrenador": "Eusebio Sacristán",
+     "q": "Q366816",
+     "ini": "2018-07-01",
+     "fin": "2019-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-07-01",
+     "fin_cruda": "2019-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Juan Carlos Unzué",
+     "q": "Q560712",
+     "ini": "2019-07-01",
+     "fin": "2019-10-21",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-07-01",
+     "fin_cruda": "2019-10-21",
+     "rol": []
+    },
+    {
+     "entrenador": "Juan Carlos Moreno Rodríguez",
+     "q": "Q2494806",
+     "ini": "2019-10-21",
+     "fin": "2019-10-28",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-10-21",
+     "fin_cruda": "2019-10-28",
+     "rol": []
+    },
+    {
+     "entrenador": "José Luis Martí",
+     "q": "Q705601",
+     "ini": "2019-10-28",
+     "fin": "2020-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-10-28",
+     "fin_cruda": "2020-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Francisco Javier Rodríguez Vílchez",
+     "q": "Q3823451",
+     "ini": "2020-07-01",
+     "fin": "2021-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-07-01",
+     "fin_cruda": "2021-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Miguel Ángel Sánchez Muñoz",
+     "q": "Q2637295",
+     "ini": "2021-07-09",
+     "fin": "2026-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-07-09",
+     "fin_cruda": "2026-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Quique Álvarez",
+     "q": "Q939408",
+     "ini": "2026-07-01",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-07-01",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Granada": {
+   "q": "Q8812",
+   "club": "Granada Club de Fútbol",
+   "etapas": [
+    {
+     "entrenador": "Diego Martínez Penas",
+     "q": "Q23939734",
+     "ini": "2018-07-01",
+     "fin": "2021-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-07-01",
+     "fin_cruda": "2021-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Rubén Torrecilla González",
+     "q": "Q4888917",
+     "ini": "2022-03-07",
+     "fin": "2022-04-17",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-03-07",
+     "fin_cruda": "2022-04-17",
+     "rol": []
+    },
+    {
+     "entrenador": "Aitor Karanka",
+     "q": "Q373064",
+     "ini": "2022-04-18",
+     "fin": "2022-11-08",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-04-18",
+     "fin_cruda": "2022-11-08",
+     "rol": []
+    },
+    {
+     "entrenador": "Paco López",
+     "q": "Q2519433",
+     "ini": "2022-11-09",
+     "fin": "2023-11-26",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-11-09",
+     "fin_cruda": "2023-11-26",
+     "rol": []
+    },
+    {
+     "entrenador": "Alexander Medina",
+     "q": "Q371399",
+     "ini": "2023-11-27",
+     "fin": "2024-03-19",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Uruguay"
+     ],
+     "ini_cruda": "2023-11-27",
+     "fin_cruda": "2024-03-19",
+     "rol": []
+    },
+    {
+     "entrenador": "José Ramón Sandoval",
+     "q": "Q302532",
+     "ini": "2024-03-19",
+     "fin": "2024-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-03-19",
+     "fin_cruda": "2024-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Guillermo Abascal",
+     "q": "Q51844726",
+     "ini": "2024-07-01",
+     "fin": "2024-09-21",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-07-01",
+     "fin_cruda": "2024-09-21",
+     "rol": []
+    },
+    {
+     "entrenador": "Fran Escribá",
+     "q": "Q3259945",
+     "ini": "2024-09-23",
+     "fin": "2025-05-14",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-09-23",
+     "fin_cruda": "2025-05-14",
+     "rol": []
+    },
+    {
+     "entrenador": "José Rojo Martín",
+     "q": "Q1704254",
+     "ini": "2025-05-14",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2025-05-14",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Las Palmas": {
+   "q": "Q11979",
+   "club": "Unión Deportiva Las Palmas",
+   "etapas": [
+    {
+     "entrenador": "Paco Jémez",
+     "q": "Q2311040",
+     "ini": null,
+     "fin": "2018-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-01-01",
+     "fin_cruda": "2018-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Paco Herrera",
+     "q": "Q3235400",
+     "ini": "2014-07-04",
+     "fin": "2015-10-19",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2014-07-04",
+     "fin_cruda": "2015-10-19",
+     "rol": []
+    },
+    {
+     "entrenador": "Pako Ayestarán",
+     "q": "Q723458",
+     "ini": "2017-09-28",
+     "fin": "2017-11-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2017-09-28",
+     "fin_cruda": "2017-11-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Manolo Jiménez Jiménez",
+     "q": "Q27687",
+     "ini": "2018-07-01",
+     "fin": "2018-11-16",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-07-01",
+     "fin_cruda": "2018-11-16",
+     "rol": []
+    },
+    {
+     "entrenador": "Paco Herrera",
+     "q": "Q3235400",
+     "ini": "2018-11-17",
+     "fin": "2019-03-04",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-11-17",
+     "fin_cruda": "2019-03-04",
+     "rol": []
+    },
+    {
+     "entrenador": "Pepe Mel",
+     "q": "Q2409599",
+     "ini": "2019-03-05",
+     "fin": "2022-01-23",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-03-05",
+     "fin_cruda": "2022-01-23",
+     "rol": []
+    },
+    {
+     "entrenador": "Francisco Javier García Pimienta",
+     "q": "Q2671442",
+     "ini": "2022-01-24",
+     "fin": "2024-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-01-24",
+     "fin_cruda": "2024-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis Carrión",
+     "q": "Q2310536",
+     "ini": "2024-07-01",
+     "fin": "2024-10-08",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-07-01",
+     "fin_cruda": "2024-10-08",
+     "rol": []
+    },
+    {
+     "entrenador": "Diego Martínez Penas",
+     "q": "Q23939734",
+     "ini": "2024-10-08",
+     "fin": "2025-06-05",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-10-08",
+     "fin_cruda": "2025-06-05",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis García Fernández",
+     "q": "Q440855",
+     "ini": "2025-07-01",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2025-07-01",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Leganés": {
+   "q": "Q856119",
+   "club": "Club Deportivo Leganés",
+   "etapas": [
+    {
+     "entrenador": "José Luis Martí",
+     "q": "Q705601",
+     "ini": "2020-08-03",
+     "fin": "2021-01-26",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-08-03",
+     "fin_cruda": "2021-01-26",
+     "rol": []
+    },
+    {
+     "entrenador": "Asier Garitano",
+     "q": "Q4806891",
+     "ini": "2021-01-26",
+     "fin": "2021-10-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-01-26",
+     "fin_cruda": "2021-10-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Mehdi Nafti",
+     "q": "Q380173",
+     "ini": "2021-10-31",
+     "fin": "2022-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Francia",
+      "Túnez"
+     ],
+     "ini_cruda": "2021-10-31",
+     "fin_cruda": "2022-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Imanol Idiakez",
+     "q": "Q16214008",
+     "ini": "2022-07-01",
+     "fin": "2023-04-03",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-07-01",
+     "fin_cruda": "2023-04-03",
+     "rol": []
+    },
+    {
+     "entrenador": "Carlos Martínez Fernández",
+     "q": "Q5042351",
+     "ini": "2023-04-04",
+     "fin": "2023-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-04-04",
+     "fin_cruda": "2023-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Borja Jiménez Sáez",
+     "q": "Q66752039",
+     "ini": "2023-07-01",
+     "fin": "2025-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-07-01",
+     "fin_cruda": "2025-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Igor Oca",
+     "q": "Q115487074",
+     "ini": "2025-12-05",
+     "fin": "2026-05-26",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2025-12-05",
+     "fin_cruda": "2026-05-26",
+     "rol": []
+    },
+    {
+     "entrenador": "Rubén Albés",
+     "q": "Q20021323",
+     "ini": "2026-07-01",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-07-01",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Levante": {
+   "q": "Q8823",
+   "club": "Levante Unión Deportiva",
+   "etapas": [
+    {
+     "entrenador": "Paco López",
+     "q": "Q2519433",
+     "ini": "2018-03-05",
+     "fin": "2021-10-03",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-03-05",
+     "fin_cruda": "2021-10-03",
+     "rol": []
+    },
+    {
+     "entrenador": "Javier Pereira Megía",
+     "q": "Q104853253",
+     "ini": "2021-10-07",
+     "fin": "2021-11-29",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-10-07",
+     "fin_cruda": "2021-11-29",
+     "rol": []
+    },
+    {
+     "entrenador": "Alessio Lisci",
+     "q": "Q109890596",
+     "ini": "2021-11-30",
+     "fin": "2022-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Italia"
+     ],
+     "ini_cruda": "2021-11-30",
+     "fin_cruda": "2022-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Mehdi Nafti",
+     "q": "Q380173",
+     "ini": "2022-07-01",
+     "fin": "2022-10-10",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Francia",
+      "Túnez"
+     ],
+     "ini_cruda": "2022-07-01",
+     "fin_cruda": "2022-10-10",
+     "rol": []
+    },
+    {
+     "entrenador": "Felipe Miñambres",
+     "q": "Q1339327",
+     "ini": "2022-10-11",
+     "fin": "2022-10-16",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-10-11",
+     "fin_cruda": "2022-10-16",
+     "rol": []
+    },
+    {
+     "entrenador": "Javier Calleja Revilla",
+     "q": "Q1332523",
+     "ini": "2022-10-17",
+     "fin": "2024-02-19",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-10-17",
+     "fin_cruda": "2024-02-19",
+     "rol": []
+    },
+    {
+     "entrenador": "Felipe Miñambres",
+     "q": "Q1339327",
+     "ini": "2024-02-19",
+     "fin": "2024-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-02-19",
+     "fin_cruda": "2024-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Julián Calero",
+     "q": "Q24565063",
+     "ini": "2024-07-01",
+     "fin": "2025-11-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-07-01",
+     "fin_cruda": "2025-11-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Luís Castro",
+     "q": "Q112860643",
+     "ini": "2025-12-20",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Portugal"
+     ],
+     "ini_cruda": "2025-12-20",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Mallorca": {
+   "q": "Q8835",
+   "club": "Real Club Deportivo Mallorca",
+   "etapas": [
+    {
+     "entrenador": "Luis García Plaza",
+     "q": "Q2531438",
+     "ini": "2020-08-06",
+     "fin": "2022-03-22",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-08-06",
+     "fin_cruda": "2022-03-22",
+     "rol": []
+    },
+    {
+     "entrenador": "Javier Aguirre",
+     "q": "Q194311",
+     "ini": "2022-03-24",
+     "fin": "2024-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "México"
+     ],
+     "ini_cruda": "2022-03-24",
+     "fin_cruda": "2024-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Jagoba Arrasate",
+     "q": "Q13422032",
+     "ini": "2024-07-01",
+     "fin": "2026-02-23",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-07-01",
+     "fin_cruda": "2026-02-23",
+     "rol": []
+    },
+    {
+     "entrenador": "Martín Demichelis",
+     "q": "Q150947",
+     "ini": "2026-02-26",
+     "fin": "2026-06-22",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Italia",
+      "Argentina"
+     ],
+     "ini_cruda": "2026-02-26",
+     "fin_cruda": "2026-06-22",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis García Fernández",
+     "q": "Q440855",
+     "ini": "2026-06-01",
+     "fin": null,
+     "ini_mes": true,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-06-01",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Osasuna": {
+   "q": "Q10286",
+   "club": "Club Atlético Osasuna",
+   "etapas": [
+    {
+     "entrenador": "Jagoba Arrasate",
+     "q": "Q13422032",
+     "ini": "2018-07-01",
+     "fin": "2024-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-07-01",
+     "fin_cruda": "2024-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Vicente Moreno Peris",
+     "q": "Q3321444",
+     "ini": "2024-07-01",
+     "fin": "2025-05-24",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-07-01",
+     "fin_cruda": "2025-05-24",
+     "rol": []
+    },
+    {
+     "entrenador": "Alessio Lisci",
+     "q": "Q109890596",
+     "ini": "2025-07-01",
+     "fin": "2026-05-25",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Italia"
+     ],
+     "ini_cruda": "2025-07-01",
+     "fin_cruda": "2026-05-25",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis Miguel Ramis",
+     "q": "Q3323952",
+     "ini": "2026-06-10",
+     "fin": "2026-10-12",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-06-10",
+     "fin_cruda": "2026-10-12",
+     "rol": []
+    },
+    {
+     "entrenador": "Jagoba Arrasate",
+     "q": "Q13422032",
+     "ini": "2026-10-12",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-10-12",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Racing": {
+   "q": "Q12236",
+   "club": "Racing de Santander",
+   "etapas": [
+    {
+     "entrenador": "Iván Ania",
+     "q": "Q3779635",
+     "ini": "2018-07-01",
+     "fin": "2019-11-11",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-07-01",
+     "fin_cruda": "2019-11-11",
+     "rol": []
+    },
+    {
+     "entrenador": "Cristóbal Parralo",
+     "q": "Q2049205",
+     "ini": "2019-11-11",
+     "fin": "2020-02-04",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-11-11",
+     "fin_cruda": "2020-02-04",
+     "rol": []
+    },
+    {
+     "entrenador": "José Luis Oltra",
+     "q": "Q1377271",
+     "ini": "2020-02-04",
+     "fin": "2020-07-20",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-02-04",
+     "fin_cruda": "2020-07-20",
+     "rol": []
+    },
+    {
+     "entrenador": "Javi Rozada",
+     "q": "Q67940463",
+     "ini": "2020-08-03",
+     "fin": "2020-12-21",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-08-03",
+     "fin_cruda": "2020-12-21",
+     "rol": []
+    },
+    {
+     "entrenador": "Aritz Solabarrieta",
+     "q": "Q654516",
+     "ini": "2020-12-21",
+     "fin": "2021-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-12-21",
+     "fin_cruda": "2021-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Guillermo Fernández Romo",
+     "q": "Q106834883",
+     "ini": "2021-07-01",
+     "fin": "2022-12-12",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-07-01",
+     "fin_cruda": "2022-12-12",
+     "rol": []
+    },
+    {
+     "entrenador": "José Alberto López Menéndez",
+     "q": "Q58839682",
+     "ini": "2022-12-13",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-12-13",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Rayo Vallecano": {
+   "q": "Q10300",
+   "club": "Rayo Vallecano",
+   "etapas": [
+    {
+     "entrenador": "Carlos Orúe",
+     "q": "Q5751239",
+     "ini": null,
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": null,
+     "fin_cruda": null,
+     "rol": []
+    },
+    {
+     "entrenador": "Miguel Ángel Sánchez Muñoz",
+     "q": "Q2637295",
+     "ini": "2017-02-21",
+     "fin": "2019-03-18",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2017-02-21",
+     "fin_cruda": "2019-03-18",
+     "rol": []
+    },
+    {
+     "entrenador": "Andoni Iraola",
+     "q": "Q317216",
+     "ini": "2020-08-06",
+     "fin": "2023-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-08-06",
+     "fin_cruda": "2023-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Francisco Javier Rodríguez Vílchez",
+     "q": "Q3823451",
+     "ini": "2023-07-01",
+     "fin": "2024-02-13",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-07-01",
+     "fin_cruda": "2024-02-13",
+     "rol": []
+    },
+    {
+     "entrenador": "Iñigo Pérez",
+     "q": "Q2499750",
+     "ini": "2024-02-14",
+     "fin": "2026-06-01",
+     "ini_mes": false,
+     "fin_mes": true,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-02-14",
+     "fin_cruda": "2026-06-01",
+     "rol": []
+    },
+    {
+     "entrenador": "Beñat San José",
+     "q": "Q10556689",
+     "ini": "2026-06-18",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-06-18",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Real Betis": {
+   "q": "Q8723",
+   "club": "Real Betis Balompié",
+   "etapas": [
+    {
+     "entrenador": "Manuel Pellegrini",
+     "q": "Q296036",
+     "ini": "2020-08-01",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Chile"
+     ],
+     "ini_cruda": "2020-08-01",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Real Madrid": {
+   "q": "Q8682",
+   "club": "Real Madrid Club de Fútbol",
+   "etapas": [
+    {
+     "entrenador": "José Mourinho",
+     "q": "Q79983",
+     "ini": null,
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Portugal"
+     ],
+     "ini_cruda": "2026-01-01",
+     "fin_cruda": null,
+     "rol": []
+    },
+    {
+     "entrenador": "Fabio Capello",
+     "q": "Q183108",
+     "ini": "1996-07-01",
+     "fin": "1997-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Italia"
+     ],
+     "ini_cruda": "1996-07-01",
+     "fin_cruda": "1997-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Jupp Heynckes",
+     "q": "Q152107",
+     "ini": "1997-07-01",
+     "fin": "1998-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Alemania"
+     ],
+     "ini_cruda": "1997-07-01",
+     "fin_cruda": "1998-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Fabio Capello",
+     "q": "Q183108",
+     "ini": "2006-07-06",
+     "fin": "2007-06-28",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Italia"
+     ],
+     "ini_cruda": "2006-07-06",
+     "fin_cruda": "2007-06-28",
+     "rol": []
+    },
+    {
+     "entrenador": "José Mourinho",
+     "q": "Q79983",
+     "ini": "2010-07-01",
+     "fin": "2013-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Portugal"
+     ],
+     "ini_cruda": "2010-07-01",
+     "fin_cruda": "2013-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Carlo Ancelotti",
+     "q": "Q174614",
+     "ini": "2013-07-01",
+     "fin": "2015-05-25",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Italia"
+     ],
+     "ini_cruda": "2013-07-01",
+     "fin_cruda": "2015-05-25",
+     "rol": []
+    },
+    {
+     "entrenador": "Zinedine Zidane",
+     "q": "Q1835",
+     "ini": "2016-01-04",
+     "fin": "2018-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Francia"
+     ],
+     "ini_cruda": "2016-01-04",
+     "fin_cruda": "2018-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Julen Lopetegui",
+     "q": "Q115119",
+     "ini": "2018-07-01",
+     "fin": "2018-10-29",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-07-01",
+     "fin_cruda": "2018-10-29",
+     "rol": []
+    },
+    {
+     "entrenador": "Santiago Solari",
+     "q": "Q315471",
+     "ini": "2018-10-29",
+     "fin": "2019-03-11",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Argentina"
+     ],
+     "ini_cruda": "2018-10-29",
+     "fin_cruda": "2019-03-11",
+     "rol": []
+    },
+    {
+     "entrenador": "Zinedine Zidane",
+     "q": "Q1835",
+     "ini": "2019-03-11",
+     "fin": "2021-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Francia"
+     ],
+     "ini_cruda": "2019-03-11",
+     "fin_cruda": "2021-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Carlo Ancelotti",
+     "q": "Q174614",
+     "ini": "2021-07-01",
+     "fin": "2025-05-24",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Italia"
+     ],
+     "ini_cruda": "2021-07-01",
+     "fin_cruda": "2025-05-24",
+     "rol": []
+    },
+    {
+     "entrenador": "Xabi Alonso",
+     "q": "Q208104",
+     "ini": "2025-05-25",
+     "fin": "2026-01-12",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2025-05-25",
+     "fin_cruda": "2026-01-12",
+     "rol": []
+    },
+    {
+     "entrenador": "Álvaro Arbeloa",
+     "q": "Q250901",
+     "ini": "2026-01-13",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-01-13",
+     "fin_cruda": "2026-01-01",
+     "rol": []
+    }
+   ]
+  },
+  "Real Oviedo": {
+   "q": "Q271574",
+   "club": "Real Oviedo",
+   "etapas": [
+    {
+     "entrenador": "Juan Antonio Anquela",
+     "q": "Q283997",
+     "ini": "2017-06-23",
+     "fin": "2019-04-22",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2017-06-23",
+     "fin_cruda": "2019-04-22",
+     "rol": []
+    },
+    {
+     "entrenador": "Sergio Egea",
+     "q": "Q7454244",
+     "ini": "2019-04-22",
+     "fin": "2019-09-15",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Argentina"
+     ],
+     "ini_cruda": "2019-04-22",
+     "fin_cruda": "2019-09-15",
+     "rol": []
+    },
+    {
+     "entrenador": "Javi Rozada",
+     "q": "Q67940463",
+     "ini": "2019-09-15",
+     "fin": "2020-02-18",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-09-15",
+     "fin_cruda": "2020-02-18",
+     "rol": []
+    },
+    {
+     "entrenador": "José Ángel Ziganda",
+     "q": "Q704571",
+     "ini": "2020-02-18",
+     "fin": "2022-08-06",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-02-18",
+     "fin_cruda": "2022-08-06",
+     "rol": []
+    },
+    {
+     "entrenador": "Jon Pérez Bolo",
+     "q": "Q2722024",
+     "ini": "2022-06-15",
+     "fin": "2022-10-16",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-06-15",
+     "fin_cruda": "2022-10-16",
+     "rol": []
+    },
+    {
+     "entrenador": "Álvaro Cervera",
+     "q": "Q250859",
+     "ini": "2022-10-18",
+     "fin": "2023-09-21",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-10-18",
+     "fin_cruda": "2023-09-21",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis Carrión",
+     "q": "Q2310536",
+     "ini": "2023-09-21",
+     "fin": "2024-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-09-21",
+     "fin_cruda": "2024-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Javier Calleja Revilla",
+     "q": "Q1332523",
+     "ini": "2024-07-06",
+     "fin": "2025-03-25",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-07-06",
+     "fin_cruda": "2025-03-25",
+     "rol": []
+    },
+    {
+     "entrenador": "Victor Veljko Paunović Ramírez",
+     "q": "Q612930",
+     "ini": "2025-03-26",
+     "fin": "2025-10-09",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España",
+      "Serbia"
+     ],
+     "ini_cruda": "2025-03-26",
+     "fin_cruda": "2025-10-09",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis Carrión",
+     "q": "Q2310536",
+     "ini": "2025-10-09",
+     "fin": "2025-12-14",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2025-10-09",
+     "fin_cruda": "2025-12-14",
+     "rol": []
+    },
+    {
+     "entrenador": "Guillermo Almada",
+     "q": "Q5888276",
+     "ini": "2025-12-16",
+     "fin": "2026-05-23",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Uruguay"
+     ],
+     "ini_cruda": "2025-12-16",
+     "fin_cruda": "2026-05-23",
+     "rol": []
+    },
+    {
+     "entrenador": "Julián Calero",
+     "q": "Q24565063",
+     "ini": "2026-07-01",
+     "fin": "2026-11-01",
+     "ini_mes": false,
+     "fin_mes": true,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-07-01",
+     "fin_cruda": "2026-11-01",
+     "rol": []
+    },
+    {
+     "entrenador": "Raúl González Blanco",
+     "q": "Q11576",
+     "ini": "2026-11-09",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-11-09",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Real Sociedad": {
+   "q": "Q10315",
+   "club": "Real Sociedad de Fútbol",
+   "etapas": [
+    {
+     "entrenador": "Asier Garitano",
+     "q": "Q4806891",
+     "ini": "2018-07-01",
+     "fin": "2018-12-26",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-07-01",
+     "fin_cruda": "2018-12-26",
+     "rol": []
+    },
+    {
+     "entrenador": "Imanol Alguacil",
+     "q": "Q9008053",
+     "ini": "2018-12-27",
+     "fin": "2025-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-12-27",
+     "fin_cruda": "2025-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Sergio Francisco Ramos",
+     "q": "Q3824000",
+     "ini": "2025-07-01",
+     "fin": "2025-12-14",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2025-07-01",
+     "fin_cruda": "2025-12-14",
+     "rol": []
+    },
+    {
+     "entrenador": "Pellegrino Matarazzo",
+     "q": "Q80310717",
+     "ini": "2025-12-20",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Estados Unidos"
+     ],
+     "ini_cruda": "2025-12-20",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Sabadell": {
+   "q": "Q12260",
+   "club": "Centre d'Esports Sabadell Futbol Club",
+   "etapas": [
+    {
+     "entrenador": "Ferran Costa Pinazo",
+     "q": "Q113841602",
+     "ini": null,
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": null,
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Sevilla": {
+   "q": "Q10329",
+   "club": "Sevilla Fútbol Club",
+   "etapas": [
+    {
+     "entrenador": "Helenio Herrera",
+     "q": "Q310078",
+     "ini": null,
+     "fin": "1957-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Francia",
+      "Argentina"
+     ],
+     "ini_cruda": "1954-01-01",
+     "fin_cruda": "1957-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Unai Emery",
+     "q": "Q295610",
+     "ini": "2013-01-01",
+     "fin": "2016-06-01",
+     "ini_mes": true,
+     "fin_mes": true,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2013-01-01",
+     "fin_cruda": "2016-06-01",
+     "rol": []
+    },
+    {
+     "entrenador": "Vincenzo Montella",
+     "q": "Q297768",
+     "ini": "2017-12-28",
+     "fin": "2018-04-28",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Italia"
+     ],
+     "ini_cruda": "2017-12-28",
+     "fin_cruda": "2018-04-28",
+     "rol": []
+    },
+    {
+     "entrenador": "Pablo Machín",
+     "q": "Q11697229",
+     "ini": "2018-07-01",
+     "fin": "2019-03-01",
+     "ini_mes": true,
+     "fin_mes": true,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-07-01",
+     "fin_cruda": "2019-03-01",
+     "rol": []
+    },
+    {
+     "entrenador": "Joaquín Caparrós",
+     "q": "Q358692",
+     "ini": "2019-03-01",
+     "fin": "2019-06-01",
+     "ini_mes": true,
+     "fin_mes": true,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-03-01",
+     "fin_cruda": "2019-06-01",
+     "rol": []
+    },
+    {
+     "entrenador": "Julen Lopetegui",
+     "q": "Q115119",
+     "ini": "2019-07-01",
+     "fin": "2022-10-01",
+     "ini_mes": true,
+     "fin_mes": true,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-07-01",
+     "fin_cruda": "2022-10-01",
+     "rol": []
+    },
+    {
+     "entrenador": "Jorge Sampaoli",
+     "q": "Q1089864",
+     "ini": "2022-10-06",
+     "fin": "2023-03-20",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Argentina"
+     ],
+     "ini_cruda": "2022-10-06",
+     "fin_cruda": "2023-03-20",
+     "rol": []
+    },
+    {
+     "entrenador": "José Luis Mendilibar",
+     "q": "Q460576",
+     "ini": "2023-03-21",
+     "fin": "2023-10-08",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-03-21",
+     "fin_cruda": "2023-10-08",
+     "rol": []
+    },
+    {
+     "entrenador": "Diego Alonso",
+     "q": "Q2144609",
+     "ini": "2023-10-10",
+     "fin": "2023-12-16",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Italia",
+      "Uruguay"
+     ],
+     "ini_cruda": "2023-10-10",
+     "fin_cruda": "2023-12-16",
+     "rol": []
+    },
+    {
+     "entrenador": "Quique Sánchez Flores",
+     "q": "Q352313",
+     "ini": "2023-12-18",
+     "fin": "2024-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-12-18",
+     "fin_cruda": "2024-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Francisco Javier García Pimienta",
+     "q": "Q2671442",
+     "ini": "2024-07-01",
+     "fin": "2025-04-13",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-07-01",
+     "fin_cruda": "2025-04-13",
+     "rol": []
+    },
+    {
+     "entrenador": "Joaquín Caparrós",
+     "q": "Q358692",
+     "ini": "2025-04-13",
+     "fin": "2025-06-01",
+     "ini_mes": false,
+     "fin_mes": true,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2025-04-13",
+     "fin_cruda": "2025-06-01",
+     "rol": []
+    },
+    {
+     "entrenador": "Matías Almeyda",
+     "q": "Q359494",
+     "ini": "2025-06-16",
+     "fin": "2026-03-23",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Argentina"
+     ],
+     "ini_cruda": "2025-06-16",
+     "fin_cruda": "2026-03-23",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis García Plaza",
+     "q": "Q2531438",
+     "ini": "2026-03-25",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-03-25",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Sporting Gijón": {
+   "q": "Q12278",
+   "club": "Real Sporting de Gijón",
+   "etapas": [
+    {
+     "entrenador": "Rubén Baraja",
+     "q": "Q299488",
+     "ini": "2017-12-12",
+     "fin": "2018-11-18",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2017-12-12",
+     "fin_cruda": "2018-11-18",
+     "rol": []
+    },
+    {
+     "entrenador": "José Alberto López Menéndez",
+     "q": "Q58839682",
+     "ini": "2018-11-18",
+     "fin": "2019-12-21",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-11-18",
+     "fin_cruda": "2019-12-21",
+     "rol": []
+    },
+    {
+     "entrenador": "Miroslav Đukić",
+     "q": "Q431287",
+     "ini": "2019-12-22",
+     "fin": "2020-07-21",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Serbia"
+     ],
+     "ini_cruda": "2019-12-22",
+     "fin_cruda": "2020-07-21",
+     "rol": []
+    },
+    {
+     "entrenador": "David Gallego Rodríguez",
+     "q": "Q17030351",
+     "ini": "2020-07-21",
+     "fin": "2022-02-22",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-07-21",
+     "fin_cruda": "2022-02-22",
+     "rol": []
+    },
+    {
+     "entrenador": "José Luis Martí",
+     "q": "Q705601",
+     "ini": "2022-02-23",
+     "fin": "2022-05-03",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-02-23",
+     "fin_cruda": "2022-05-03",
+     "rol": []
+    },
+    {
+     "entrenador": "Abelardo Fernández",
+     "q": "Q318546",
+     "ini": "2022-05-03",
+     "fin": "2023-01-15",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-05-03",
+     "fin_cruda": "2023-01-15",
+     "rol": []
+    },
+    {
+     "entrenador": "Miguel Ángel Ramírez",
+     "q": "Q69414067",
+     "ini": "2023-01-17",
+     "fin": "2024-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-01-17",
+     "fin_cruda": "2024-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Rubén Albés",
+     "q": "Q20021323",
+     "ini": "2024-07-01",
+     "fin": "2025-04-06",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-07-01",
+     "fin_cruda": "2025-04-06",
+     "rol": []
+    },
+    {
+     "entrenador": "Asier Garitano",
+     "q": "Q4806891",
+     "ini": "2025-04-08",
+     "fin": "2025-10-05",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2025-04-08",
+     "fin_cruda": "2025-10-05",
+     "rol": []
+    },
+    {
+     "entrenador": "Borja Jiménez Sáez",
+     "q": "Q66752039",
+     "ini": "2025-10-08",
+     "fin": "2026-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2025-10-08",
+     "fin_cruda": "2026-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Nicolás Larcamón",
+     "q": "Q32981622",
+     "ini": "2026-07-01",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Argentina"
+     ],
+     "ini_cruda": "2026-07-01",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Tenerife": {
+   "q": "Q216661",
+   "club": "Club Deportivo Tenerife",
+   "etapas": [
+    {
+     "entrenador": "Jupp Heynckes",
+     "q": "Q152107",
+     "ini": "1995-07-01",
+     "fin": "1997-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Alemania"
+     ],
+     "ini_cruda": "1995-07-01",
+     "fin_cruda": "1997-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "José Luis Oltra",
+     "q": "Q1377271",
+     "ini": "2018-09-17",
+     "fin": "2019-05-13",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-09-17",
+     "fin_cruda": "2019-05-13",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis César Sampedro",
+     "q": "Q3392030",
+     "ini": "2019-05-13",
+     "fin": "2019-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-05-13",
+     "fin_cruda": "2019-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Aritz López Garai",
+     "q": "Q3392163",
+     "ini": "2019-07-01",
+     "fin": "2019-11-18",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-07-01",
+     "fin_cruda": "2019-11-18",
+     "rol": []
+    },
+    {
+     "entrenador": "Juan José Rivero Rodríguez",
+     "q": "Q76183439",
+     "ini": "2019-11-19",
+     "fin": "2019-12-01",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [],
+     "ini_cruda": "2019-11-19",
+     "fin_cruda": "2019-12-01",
+     "rol": []
+    },
+    {
+     "entrenador": "Rubén Baraja",
+     "q": "Q299488",
+     "ini": "2019-12-02",
+     "fin": "2020-07-27",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-12-02",
+     "fin_cruda": "2020-07-27",
+     "rol": []
+    },
+    {
+     "entrenador": "Francisco Javier Fernández Díaz",
+     "q": "Q28873450",
+     "ini": "2020-07-29",
+     "fin": "2020-11-22",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-07-29",
+     "fin_cruda": "2020-11-22",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis Miguel Ramis",
+     "q": "Q3323952",
+     "ini": "2020-11-24",
+     "fin": "2023-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-11-24",
+     "fin_cruda": "2023-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Asier Garitano",
+     "q": "Q4806891",
+     "ini": "2023-07-01",
+     "fin": "2024-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-07-01",
+     "fin_cruda": "2024-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Óscar Cano Moreno",
+     "q": "Q11705577",
+     "ini": "2024-07-01",
+     "fin": "2024-09-15",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-07-01",
+     "fin_cruda": "2024-09-15",
+     "rol": []
+    },
+    {
+     "entrenador": "Pepe Mel",
+     "q": "Q2409599",
+     "ini": "2024-09-16",
+     "fin": "2024-12-23",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-09-16",
+     "fin_cruda": "2024-12-23",
+     "rol": []
+    },
+    {
+     "entrenador": "Álvaro Cervera",
+     "q": "Q250859",
+     "ini": "2024-12-23",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-12-23",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Valencia": {
+   "q": "Q10333",
+   "club": "Valencia Club de Fútbol",
+   "etapas": [
+    {
+     "entrenador": "Claudio Ranieri",
+     "q": "Q235068",
+     "ini": "1997-09-20",
+     "fin": "1999-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Italia"
+     ],
+     "ini_cruda": "1997-09-20",
+     "fin_cruda": "1999-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Claudio Ranieri",
+     "q": "Q235068",
+     "ini": "2004-07-01",
+     "fin": "2005-02-25",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Italia"
+     ],
+     "ini_cruda": "2004-07-01",
+     "fin_cruda": "2005-02-25",
+     "rol": []
+    },
+    {
+     "entrenador": "Ernesto Valverde",
+     "q": "Q359118",
+     "ini": "2012-12-03",
+     "fin": "2013-06-20",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2012-12-03",
+     "fin_cruda": "2013-06-20",
+     "rol": []
+    },
+    {
+     "entrenador": "Marcelino García Toral",
+     "q": "Q1339589",
+     "ini": "2017-07-01",
+     "fin": "2019-09-11",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2017-07-01",
+     "fin_cruda": "2019-09-11",
+     "rol": []
+    },
+    {
+     "entrenador": "Albert Celades",
+     "q": "Q459099",
+     "ini": "2019-09-11",
+     "fin": "2020-06-29",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-09-11",
+     "fin_cruda": "2020-06-29",
+     "rol": []
+    },
+    {
+     "entrenador": "Salvador González Marco",
+     "q": "Q460497",
+     "ini": "2020-06-29",
+     "fin": "2020-07-20",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-06-29",
+     "fin_cruda": "2020-07-20",
+     "rol": []
+    },
+    {
+     "entrenador": "Javi Gracia",
+     "q": "Q4886441",
+     "ini": "2020-07-27",
+     "fin": "2021-05-03",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-07-27",
+     "fin_cruda": "2021-05-03",
+     "rol": []
+    },
+    {
+     "entrenador": "Salvador González Marco",
+     "q": "Q460497",
+     "ini": "2021-05-03",
+     "fin": "2021-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-05-03",
+     "fin_cruda": "2021-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "José Bordalás",
+     "q": "Q3323802",
+     "ini": "2021-05-27",
+     "fin": "2022-06-03",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-05-27",
+     "fin_cruda": "2022-06-03",
+     "rol": []
+    },
+    {
+     "entrenador": "Gennaro Gattuso",
+     "q": "Q116980",
+     "ini": "2022-07-01",
+     "fin": "2023-01-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Italia"
+     ],
+     "ini_cruda": "2022-07-01",
+     "fin_cruda": "2023-01-30",
+     "rol": []
+    },
+    {
+     "entrenador": "Salvador González Marco",
+     "q": "Q460497",
+     "ini": "2023-01-31",
+     "fin": "2023-02-13",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-01-31",
+     "fin_cruda": "2023-02-13",
+     "rol": []
+    },
+    {
+     "entrenador": "Rubén Baraja",
+     "q": "Q299488",
+     "ini": "2023-02-14",
+     "fin": "2024-12-23",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-02-14",
+     "fin_cruda": "2024-12-23",
+     "rol": []
+    },
+    {
+     "entrenador": "Carlos Corberán",
+     "q": "Q27983031",
+     "ini": "2024-12-24",
+     "fin": "2026-09-13",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-12-24",
+     "fin_cruda": "2026-09-13",
+     "rol": []
+    },
+    {
+     "entrenador": "Óscar Sánchez Fuentes",
+     "q": "Q293476",
+     "ini": "2026-09-13",
+     "fin": "2026-09-23",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-09-13",
+     "fin_cruda": "2026-09-23",
+     "rol": [
+      "entrenador interino"
+     ]
+    },
+    {
+     "entrenador": "Javier Aguirre",
+     "q": "Q194311",
+     "ini": "2026-09-23",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "México"
+     ],
+     "ini_cruda": "2026-09-23",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Valladolid": {
+   "q": "Q10319",
+   "club": "Real Valladolid Club de Fútbol",
+   "etapas": [
+    {
+     "entrenador": "Sinergio González Soriano",
+     "q": "Q145808",
+     "ini": "2018-04-10",
+     "fin": "2021-06-30",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-04-10",
+     "fin_cruda": "2021-06-30",
+     "rol": []
+    },
+    {
+     "entrenador": "José Rojo Martín",
+     "q": "Q1704254",
+     "ini": "2021-07-01",
+     "fin": "2023-04-03",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2021-07-01",
+     "fin_cruda": "2023-04-03",
+     "rol": []
+    },
+    {
+     "entrenador": "Paulo Pezzolano",
+     "q": "Q2740889",
+     "ini": "2023-04-04",
+     "fin": "2024-12-01",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Uruguay"
+     ],
+     "ini_cruda": "2023-04-04",
+     "fin_cruda": "2024-12-01",
+     "rol": []
+    },
+    {
+     "entrenador": "Álvaro Rubio",
+     "q": "Q27777",
+     "ini": "2024-12-02",
+     "fin": "2024-12-15",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2024-12-02",
+     "fin_cruda": "2024-12-15",
+     "rol": []
+    },
+    {
+     "entrenador": "Diego Cocca",
+     "q": "Q772376",
+     "ini": "2024-12-15",
+     "fin": "2025-02-17",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Argentina"
+     ],
+     "ini_cruda": "2024-12-15",
+     "fin_cruda": "2025-02-17",
+     "rol": []
+    },
+    {
+     "entrenador": "Fran Escribá",
+     "q": "Q3259945",
+     "ini": "2026-02-16",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-02-16",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Villarreal": {
+   "q": "Q12297",
+   "club": "Villarreal Club de Fútbol",
+   "etapas": [
+    {
+     "entrenador": "Ernesto Valverde",
+     "q": "Q359118",
+     "ini": "2009-06-02",
+     "fin": "2010-01-31",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2009-06-02",
+     "fin_cruda": "2010-01-31",
+     "rol": []
+    },
+    {
+     "entrenador": "Javier Calleja Revilla",
+     "q": "Q1332523",
+     "ini": "2017-09-25",
+     "fin": "2018-12-10",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2017-09-25",
+     "fin_cruda": "2018-12-10",
+     "rol": []
+    },
+    {
+     "entrenador": "Luis García Plaza",
+     "q": "Q2531438",
+     "ini": "2018-12-10",
+     "fin": "2019-01-29",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2018-12-10",
+     "fin_cruda": "2019-01-29",
+     "rol": []
+    },
+    {
+     "entrenador": "Javier Calleja Revilla",
+     "q": "Q1332523",
+     "ini": "2019-01-29",
+     "fin": "2020-07-20",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2019-01-29",
+     "fin_cruda": "2020-07-20",
+     "rol": []
+    },
+    {
+     "entrenador": "Unai Emery",
+     "q": "Q295610",
+     "ini": "2020-07-23",
+     "fin": "2022-10-25",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-07-23",
+     "fin_cruda": "2022-10-25",
+     "rol": []
+    },
+    {
+     "entrenador": "Quique Setién",
+     "q": "Q2444534",
+     "ini": "2022-10-25",
+     "fin": "2023-09-05",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-10-25",
+     "fin_cruda": "2023-09-05",
+     "rol": []
+    },
+    {
+     "entrenador": "José Rojo Martín",
+     "q": "Q1704254",
+     "ini": "2023-09-09",
+     "fin": "2023-11-10",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-09-09",
+     "fin_cruda": "2023-11-10",
+     "rol": []
+    },
+    {
+     "entrenador": "Miguel Ángel Tena",
+     "q": "Q2551128",
+     "ini": "2023-11-10",
+     "fin": "2023-11-12",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-11-10",
+     "fin_cruda": "2023-11-12",
+     "rol": []
+    },
+    {
+     "entrenador": "Marcelino García Toral",
+     "q": "Q1339589",
+     "ini": "2023-11-13",
+     "fin": "2026-05-31",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-11-13",
+     "fin_cruda": "2026-05-31",
+     "rol": []
+    },
+    {
+     "entrenador": "Iñigo Pérez",
+     "q": "Q2499750",
+     "ini": "2026-06-01",
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2026-06-01",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Ceuta": {
+   "q": "Q290841",
+   "club": "Asociación Deportiva Ceuta",
+   "etapas": [
+    {
+     "entrenador": "Andoni Goikoetxea",
+     "q": "Q358424",
+     "ini": null,
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": null,
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Real Sociedad B": {
+   "q": "Q1067750",
+   "club": "Real Sociedad de Fútbol \"B\"",
+   "etapas": [
+    {
+     "entrenador": "Xabi Alonso",
+     "q": "Q208104",
+     "ini": null,
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2020-01-01",
+     "fin_cruda": null,
+     "rol": []
+    },
+    {
+     "entrenador": "Meho Kodro",
+     "q": "Q380566",
+     "ini": null,
+     "fin": null,
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Yugoslavia"
+     ],
+     "ini_cruda": null,
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  },
+  "Málaga": {
+   "q": "Q8857",
+   "club": "Málaga Club de Fútbol",
+   "etapas": [
+    {
+     "entrenador": "Pablo Guede",
+     "q": "Q6056049",
+     "ini": "2022-04-03",
+     "fin": "2022-09-20",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "Argentina"
+     ],
+     "ini_cruda": "2022-04-03",
+     "fin_cruda": "2022-09-20",
+     "rol": []
+    },
+    {
+     "entrenador": "Pepe Mel",
+     "q": "Q2409599",
+     "ini": "2022-09-21",
+     "fin": "2023-01-25",
+     "ini_mes": false,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2022-09-21",
+     "fin_cruda": "2023-01-25",
+     "rol": []
+    },
+    {
+     "entrenador": "Sergio Pellicer García",
+     "q": "Q28094306",
+     "ini": "2023-01-26",
+     "fin": "2025-11-01",
+     "ini_mes": false,
+     "fin_mes": true,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2023-01-26",
+     "fin_cruda": "2025-11-01",
+     "rol": []
+    },
+    {
+     "entrenador": "Juan Francisco Funes Arjona",
+     "q": "Q111423428",
+     "ini": "2025-11-01",
+     "fin": null,
+     "ini_mes": true,
+     "fin_mes": false,
+     "paises": [
+      "España"
+     ],
+     "ini_cruda": "2025-11-01",
+     "fin_cruda": null,
+     "rol": []
+    }
+   ]
+  }
+ }
+}

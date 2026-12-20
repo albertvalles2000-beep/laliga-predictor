@@ -298,9 +298,11 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
         _eeb = _ee.bloques(team, matches, fichas)
     except Exception as ex:
         print(f"[aviso] bloques extra de {team}: {ex}")
-        _eeb = {"ent": "", "tras": ""}
+        _eeb = {"ent": "", "tras": "", "hist": ""}
     if _eeb["ent"]:
         out.append(_eeb["ent"])
+    if _eeb.get("hist"):
+        out.append(_eeb["hist"])
     # › cómo va en cada competición: liga, copa y europa
     out.append(comp_html(team, m, st))
     # › sus partidos (17/12/2026, pedido del usuario: justo antes de «El equipo en 30 segundos»): la tira de la temporada (opción A de los bocetos del 9/12/2026): una casilla por jornada con el
@@ -549,6 +551,8 @@ def build(matches: pd.DataFrame, fichas: set, proximas: set | None = None) -> tu
         pages.insert(0, _ee.recursos())
         from . import entrenador_partidos as _ep
         pages.insert(1, _ep.recursos())    # estilos y script de «Todos sus partidos» de la ficha de entrenador
+        from . import entrenadores_historial as _eh
+        pages.insert(2, _eh.recursos())    # estilos y script de «Sus entrenadores» (20/12/2026)
     except Exception as ex:
         print(f"[aviso] comparador de equipos: {ex}")
     return view, "\n".join(pages)
