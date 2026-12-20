@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-20T16:19:33.507003+01:00",
+ "hecho": "2026-12-20T17:39:52.247748+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -58,18 +58,33 @@
   },
   {
    "nivel": "ok",
-   "donde": "Primera · Celta de Vigo - Atlético de Madrid",
+   "donde": "Primera · Alavés - Elche",
+   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Primera · Getafe - Levante",
+   "texto": "Djené está registrado como baja pero entra en la lista oficial: quítalo de `bajas` y vuelve a calcular."
+  },
+  {
+   "nivel": "error",
+   "donde": "Primera · Getafe - Levante",
+   "texto": "La previa publicada se equivoca con la lista oficial (re-séllala antes del inicio): Djené (Getafe) es TITULAR en la lista oficial y la previa lo da por ausente: «Djené sigue lesionado y se quedó fuera de las tres últimas convocatorias.»"
+  },
+  {
+   "nivel": "ok",
+   "donde": "Segunda · Andorra - Cádiz",
    "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   },
   {
    "nivel": "ok",
-   "donde": "Segunda · Tenerife - Real Oviedo",
+   "donde": "Segunda · Sporting Gijón - Leganés",
    "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   },
   {
    "nivel": "ok",
    "donde": "Prepartidos",
-   "texto": "5 turnos programados en las próximas 72 horas."
+   "texto": "4 turnos programados en las próximas 72 horas."
   },
   {
    "nivel": "ok",
