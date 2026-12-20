@@ -7373,7 +7373,7 @@ def sgp_html(lst: list[dict], gid: str | None = None, mid: str = "", home: str =
                        for l in cb["legs"])
         out.append(f"""<div class="combo"{f' data-lad="{gid}" data-lo="{cb["tramo"][0]}" data-hi="{cb["tramo"][1]}" data-name="{e(cb["perfil"])}"' if gid else ''}><div class="cb-body"><div class="combo-head"><span class="eyebrow">{e(cb['perfil'])} · cuota entre {_c(cb['tramo'][0])} y {_c(cb['tramo'][1])}</span></div>
   <div class="combo-head"><span class="big">{nivel_p(cb['prob'])}</span></div>
-  {legs}{_mine(cb['prob'], False, mid, " + ".join(_sel_label(l['market'], l['outcome']) for l in cb['legs']), "crear_apuesta", STAKE_W.get(cb['perfil'], 0.5), cb['odds'])}</div>{_cb_ctl(gid)}</div>""")
+  {legs}{_mine(cb.get('prob_modelo', cb['prob']), False, mid, " + ".join(_sel_label(l['market'], l['outcome']) for l in cb['legs']), "crear_apuesta", STAKE_W.get(cb['perfil'], 0.5), cb['odds'])}</div>{_cb_ctl(gid)}</div>""")
     return "<div class='sgp'>" + "".join(out) + "</div>"
 
 

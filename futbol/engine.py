@@ -274,7 +274,7 @@ def backtest(first_season: int = config.FIRST_BACKTEST_SEASON, retrain_every: in
         cat["created_at"] = start.isoformat()
         cat_hist.append(cat)
         c, safe, combo_list, vals, sgp = make_picks(pd.concat([cat, params]), matches, rel, mkt_w=mkt_w)
-        pr = picks.to_rows(safe, combo_list, vals, sgp, picks.recomendada(c))
+        pr = picks.to_rows(safe, combo_list, vals, sgp, picks.recomendada(c), sgp_prob="prob_modelo")
         pr["created_at"] = start.isoformat()
         pick_rows.append(pr)
         if verbose and (i % 20 == 0 or i == len(weeks) - 1):
@@ -332,7 +332,7 @@ def replay_backtest(verbose: bool = True) -> pd.DataFrame:
         cat["created_at"] = created
         cat_hist.append(cat)
         c, safe, combo_list, vals, sgp = make_picks(pd.concat([cat, params]), matches, rel, mkt_w=mkt_w)
-        pr = picks.to_rows(safe, combo_list, vals, sgp, picks.recomendada(c))
+        pr = picks.to_rows(safe, combo_list, vals, sgp, picks.recomendada(c), sgp_prob="prob_modelo")
         pr["created_at"] = created
         pick_rows.append(pr)
         if verbose and (i % 40 == 0 or i == len(weeks) - 1):
@@ -387,7 +387,7 @@ def rebuild_backtest_picks(lo: float = 2.0, hi: float = 4.0, verbose: bool = Tru
             rel_season = s_
         full = pd.concat([g, params_from_catalog(g)], ignore_index=True)
         c_, safe, combo_list, vals, sgp = make_picks(full, matches, rel, lo, hi)
-        pr = picks.to_rows(safe, combo_list, vals, sgp, picks.recomendada(c_))
+        pr = picks.to_rows(safe, combo_list, vals, sgp, picks.recomendada(c_), sgp_prob="prob_modelo")
         pr["created_at"] = g.created_at.iloc[0]
         out.append(pr)
     allp = pd.concat(out, ignore_index=True).assign(kind="backtest", run_id="backtest-rebuild")

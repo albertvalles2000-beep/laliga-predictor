@@ -290,8 +290,10 @@ def backfill_recomendada(verbose: bool = True) -> pd.DataFrame:
 
 
 def to_rows(safe: pd.DataFrame, combo_list: list[dict], values: pd.DataFrame, sgp: dict | None = None,
-            rec: pd.DataFrame | None = None) -> pd.DataFrame:
-    """Serializa recomendaciones para guardarlas en la tabla `picks`."""
+            rec: pd.DataFrame | None = None, sgp_prob: str = "prob") -> pd.DataFrame:
+    """Serializa recomendaciones para guardarlas en la tabla `picks`. `sgp_prob`: qué probabilidad guarda de las
+    combinadas del mismo partido: «prob» (la corregida con `sgp_cal`, la que se enseña) o «prob_modelo» (la conjunta
+    sin corregir; la que usa el backtest para que `fit_sgp_calibration` no ajuste sobre lo ya corregido)."""
     rows = []
     leg = lambda r: {"match_id": r["match_id"], "market": r["market"], "outcome": r["outcome"],
                      "prob": float(r["prob"]), "trust": float(r.get("trust", np.nan)),
@@ -304,7 +306,8 @@ def to_rows(safe: pd.DataFrame, combo_list: list[dict], values: pd.DataFrame, sg
         for i, cmb in enumerate(lst):
             # por tramo, no por posición: si un tramo queda vacío, la «con más cuota» (partido2) sigue siendo la conservadora
             i = PERFIL_N.get(cmb.get("perfil"), i)
-            rows.append((f"partido{i + 1}", mid, json.dumps([leg(l) for l in cmb["legs"]]), cmb["odds"], cmb["prob"]))
+            rows.append((f"partido{i + 1}", mid, json.dumps([leg(l) for l in cmb["legs"]]), cmb["odds"],
+                         cmb.get(sgp_prob, cmb["prob"])))
     for r in rec.to_dict("records") if rec is not None and not rec.empty else []:
         rows.append(("recomendada", r["match_id"], json.dumps([leg(r)]), float(r["odds"]), float(r["prob"])))
     for r in values.to_dict("records") if not values.empty else []:
@@ -469,21 +472,35 @@ def _clean(legs: list) -> list:
     return [{k: v for k, v in l.items() if not k.startswith("_") and k not in ("grp", "event")} for l in legs]
 
 
-def fit_sgp_calibration() -> dict:
+def fit_sgp_calibration(forzar: bool = False) -> dict:
     """Corrección de la probabilidad conjunta de las combinadas del mismo partido aprendida del backtest:
-    p' = sigmoide(a·logit(p) + b). Validada fuera de muestra (entreno hasta 2022-23, prueba 2023-26)."""
+    p' = sigmoide(a·logit(j) + b), con j la conjunta SIN corregir (`prob_modelo`). El backtest tiene que haberse
+    guardado con `to_rows(..., sgp_prob="prob_modelo")`; si no, la `prob` guardada ya va corregida y el ajuste se
+    haría sobre lo ya corregido (el fichero oscilaría en cada rehecho). Guarda: si el `sgp_cal.json` actual no dice
+    `"sobre": "prob_modelo"`, el backtest guardado es anterior al arreglo y no se ajusta salvo con `forzar=True`.
+    Validada fuera de muestra (entreno hasta 2022-23, prueba 2023-26)."""
     import json
     from scipy.optimize import minimize
     from . import config, db
-    p = db.query("SELECT prob, result FROM picks WHERE kind='backtest' AND ptype LIKE 'partido%' AND result IN ('win','lose')")
+    f = config.DATA_DIR / "sgp_cal.json"
+    try:
+        actual = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    except ValueError:
+        actual = {}
+    if actual.get("sobre") != "prob_modelo" and not forzar:
+        print("[aviso] sgp_cal.json no marca «sobre: prob_modelo»: el backtest guardado es anterior al arreglo (su prob "
+              "ya va corregida). No se ajusta; rehaz el backtest y llama a fit_sgp_calibration(forzar=True).")
+        return {}
+    p = db.query("SELECT run_id, prob, result FROM picks WHERE kind='backtest' AND ptype LIKE 'partido%' AND result IN ('win','lose')")
     if len(p) < 500:
         return {}
     y = (p.result == "win").to_numpy(float)
     x = np.log(np.clip(p.prob, 1e-6, 1 - 1e-6) / (1 - np.clip(p.prob, 1e-6, 1 - 1e-6))).to_numpy()
     nll = lambda t: -(y * np.log(1 / (1 + np.exp(-(t[0] * x + t[1])))) + (1 - y) * np.log(1 - 1 / (1 + np.exp(-(t[0] * x + t[1]))))).sum()
     a, b = minimize(nll, [1.0, 0.0]).x
-    out = {"a": float(a), "b": float(b), "n": int(len(p))}
-    (config.DATA_DIR / "sgp_cal.json").write_text(json.dumps(out), encoding="utf-8")
+    out = {"a": float(a), "b": float(b), "n": int(len(p)), "sobre": "prob_modelo",
+           "run_id": ",".join(sorted(set(map(str, p.run_id)))[:5])}
+    f.write_text(json.dumps(out), encoding="utf-8")
     _SGP_CAL.clear()
     return out
 
