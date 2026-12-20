@@ -267,12 +267,12 @@ def tabla_tiempo_html(matches: pd.DataFrame) -> str:
     data = {"l": [c[0] for c in cortes], "t": pasos, "z": z}
     return f"""<section id="t-tiempo"><div class="sub-h"><h2>La tabla en el tiempo</h2></div>
 <p class="lead2">Mueve la barra o pulsa «Reproducir» y los equipos suben y bajan hasta el puesto que tenían al acabar cada jornada.</p>
-<div class="box tx-tt"><div class="tx-ctl"><button type="button" class="tx-btn tx-play" aria-pressed="false"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true" style="vertical-align:-1px;margin-right:6px"><path d="M1 .5 9.5 5.5 1 10.5Z" fill="currentColor"/></svg>Reproducir</button>
+<details class="pl-dd pl-s"><summary>Ver la tabla en el tiempo</summary><div class="pl-in"><div class="box tx-tt"><div class="tx-ctl"><button type="button" class="tx-btn tx-play" aria-pressed="false"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true" style="vertical-align:-1px;margin-right:6px"><path d="M1 .5 9.5 5.5 1 10.5Z" fill="currentColor"/></svg>Reproducir</button>
 <input type="range" min="0" max="{len(pasos) - 1}" value="{len(pasos) - 1}" step="1" aria-label="Jornada"><span class="tx-jj">{cortes[-1][0]}</span></div>
 <div class="tx-tt-b" style="height:{n * 28}px">{filas}</div>
 <div class="tx-ley">{ley}</div>
 <p class="tx-nota">La cifra de la derecha dice cuántos puestos ha ganado o perdido respecto a la jornada anterior. Los partidos aplazados
-o adelantados cuentan el día que se jugaron.</p><script type="application/json" class="tx-d">{_js(data)}</script></div></section>"""
+o adelantados cuentan el día que se jugaron.</p><script type="application/json" class="tx-d">{_js(data)}</script></div></div></details></section>"""
 
 
 # ----------------------------------------------------------------------------- 11 · récords de la temporada
@@ -385,7 +385,7 @@ def remontadas_html(matches: pd.DataFrame) -> str:
     return f"""<section id="t-remontadas"><div class="sub-h"><h2>Puntos remontados y puntos que se escapan</h2></div>
 <p class="lead2">Remontados: los que sumó un equipo en partidos en los que fue por detrás en el marcador. Escapados: los que perdió en
 partidos en los que fue por delante.</p>
-<div class="box tx-duo">{duo}<p class="tx-nota">{nota}</p></div></section>"""
+<details class="pl-dd pl-s"><summary>Ver remontados y escapados</summary><div class="pl-in"><div class="box tx-duo">{duo}<p class="tx-nota">{nota}</p></div></div></details></section>"""
 
 
 # ----------------------------------------------------------------------------- 50 · la pelea por subir (Segunda)
@@ -480,10 +480,10 @@ def carrera_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
                   f"<b>{e(x.player)}</b><em>{S[i][-1]}</em></span></a>")
     data = {"l": [c[0] for c in cortes], "s": S, "mx": mx}
     return f"""<section class="panel st-sec" id="est-carrera"><h2>La carrera del pichichi</h2>
-<p class="note">Cómo han ido sumando goles los seis primeros, jornada a jornada. Mueve la barra para ir a una jornada o pulsa «Reproducir» para verlo desde la 1.</p>
+<details class="pl-dd pl-s"><summary>Ver la carrera del pichichi</summary><div class="pl-in"><p class="note">Cómo han ido sumando goles los seis primeros, jornada a jornada. Mueve la barra para ir a una jornada o pulsa «Reproducir» para verlo desde la 1.</p>
 <div class="tx-ctl"><button type="button" class="tx-btn tx-play" aria-pressed="false"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true" style="vertical-align:-1px;margin-right:6px"><path d="M1 .5 9.5 5.5 1 10.5Z" fill="currentColor"/></svg>Reproducir</button>
 <input type="range" min="0" max="{len(cortes) - 1}" value="{len(cortes) - 1}" step="1" aria-label="Jornada"><span class="tx-jj">{cortes[-1][0]}</span></div>
-<div class="tx-race" style="height:{len(S) * 32}px">{filas}<script type="application/json" class="tx-d">{_js(data)}</script></div></section>"""
+<div class="tx-race" style="height:{len(S) * 32}px">{filas}<script type="application/json" class="tx-d">{_js(data)}</script></div></div></details></section>"""
 
 
 # ----------------------------------------------------------------------------- 48 · los porteros, «el muro»
@@ -666,11 +666,21 @@ def estadisticas(html_: str, matches: pd.DataFrame) -> str:
     except Exception as ex:
         print(f"[aviso] estadísticas nuevas: {ex}")
         return html_
-    car, rem, muro, comp = carrera_html(matches, ps), rematadores_html(matches, ps), muro_html(matches, ps), comparador_html(matches)
+    # 20/12/2026: el «Comparador de equipos» de aquí hacía lo mismo que «Comparar dos equipos» de Equipos (dos equipos lado a lado): se quita
+    car, rem, muro, comp = carrera_html(matches, ps), rematadores_html(matches, ps), muro_html(matches, ps), ""
     tro = trofeos_html(matches, ps)
     car += tro
     if tro:
         html_ = html_.replace("<a href='#est-jugadores'>Jugadores</a>", "<a href='#est-jugadores'>Jugadores</a><a href='#est-trofeos'>Trofeos</a>", 1)
+    evi = ""
+    try:   # 20/12/2026: «En forma» y los récords después de los goleadores; «Goles evitados» (solo Primera) después de los porteros
+        from . import forma_records as _fr, porteros as _pt
+        fo, rc, evi = _fr.forma_html(matches), _fr.records_html(matches), _pt.bloque_html(matches)
+        car += fo + rc
+        html_ = html_.replace("<a href='#est-porteros'>Porteros</a>", "<a href='#est-porteros'>Porteros</a>" + ("<a href='#est-evitados'>Goles evitados</a>" if evi else ""), 1)
+        html_ = html_.replace("<a href='#est-equipos'>Equipos</a>", ("<a href='#est-forma'>En forma</a>" if fo else "") + ("<a href='#est-records'>Récords</a>" if rc else "") + "<a href='#est-equipos'>Equipos</a>", 1)
+    except Exception as ex:
+        print(f"[aviso] estadísticas: en forma, récords y goles evitados: {ex}")
     j0 = '<section class="panel st-sec" id="est-jugadores">'
     k0 = '<section class="panel st-sec" id="est-porteros"><h2>Porteros</h2>'
     q0 = '<section class="panel st-sec" id="est-equipos">'
@@ -680,6 +690,10 @@ def estadisticas(html_: str, matches: pd.DataFrame) -> str:
     else:
         html_ += car + rem
     html_ = html_.replace(k0, k0 + muro, 1) if k0 in html_ else html_ + muro
+    if evi:     # «Goles evitados» justo después de la sección de porteros
+        i0 = html_.find('<section class="panel st-sec" id="est-porteros">')
+        i1 = html_.find("</section>", i0) + len("</section>") if i0 >= 0 else -1
+        html_ = html_[:i1] + evi + html_[i1:] if i1 > 0 else html_ + evi
     if q0 in html_:
         html_ = html_.replace(q0, comp + q0, 1)
         if comp:
@@ -1705,3 +1719,10 @@ JS = r"""<script>(() => {
     }));
   });
 })();</script>"""
+
+
+try:    # estilos de «En forma», los récords y «Goles evitados» (20/12/2026)
+    from . import forma_records as _fr_css, porteros as _pt_css
+    CSS += _fr_css.CSS + _pt_css.CSS
+except Exception as _ex:
+    print(f"[aviso] estilos de En forma, récords y goles evitados: {_ex}")

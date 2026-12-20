@@ -55,16 +55,15 @@ def _coma(x: float, d: int = 1) -> str:
     return f"{x:.{d}f}".replace(".", ",")
 
 
-def build(matches: pd.DataFrame, fichas: set) -> str:
-    """Las fichas de todos los árbitros de NOMBRES, como <section class='detail ref'>."""
-    from . import config, crests, nombres as N
-    from . import report as R
+def base(matches: pd.DataFrame):
+    """Lo común a las fichas de árbitro y a «Los árbitros de la jornada» (`jornada_extra`): (partidos jugados, temporada,
+    partidos de esta temporada con las tarjetas corregidas, medias de la liga, penaltis por partido, partidos con
+    narración)."""
+    from . import config
     from . import db
-    if not NOMBRES:
-        return ""
     m = matches[matches.played.astype(bool)].copy()
     cur = m.season.max()
-    mc = m[m.season == cur]
+    mc = m[m.season == cur].copy()
     for c in ("hy", "ay", "hr", "ar", "hf", "af"):
         mc[c] = pd.to_numeric(mc[c], errors="coerce")
     # tarjetas: la tabla de partidos trae algún 0 que no es (Betis-Getafe 2026-27: 0 en la tabla y 4 amarillas en el acta
@@ -96,6 +95,27 @@ def build(matches: pd.DataFrame, fichas: set) -> str:
             pen, pen_ok = {}, set()
     else:
         pen_ok = set()
+    return m, cur, mc, liga, pen, pen_ok
+
+
+def perfil(x: pd.DataFrame, pen: dict, pen_ok: set) -> dict:
+    """Las cifras de un árbitro a partir de sus partidos de esta temporada (`x`, de `base`): partidos, amarillas por
+    partido, rojas y penaltis señalados (solo en los partidos con narración; `None` si no hay ninguno)."""
+    n = len(x)
+    if not n:
+        return {"n": 0, "am": None, "ro": 0, "pen": None, "n_pen": 0}
+    con_pen = [i for i in x.match_id if i in pen_ok]
+    return {"n": n, "am": (x.hy + x.ay).mean(), "ro": int((x.hr + x.ar).sum()),
+            "pen": sum(pen.get(i, 0) for i in con_pen) if con_pen else None, "n_pen": len(con_pen)}
+
+
+def build(matches: pd.DataFrame, fichas: set) -> str:
+    """Las fichas de todos los árbitros de NOMBRES, como <section class='detail ref'>."""
+    from . import config, crests, nombres as N
+    from . import report as R
+    if not NOMBRES:
+        return ""
+    m, cur, mc, liga, pen, pen_ok = base(matches)
     desig = _designados()
     futuros = matches[(~matches.played.astype(bool)) & (matches.season == cur)]
     out = []
@@ -110,16 +130,16 @@ def build(matches: pd.DataFrame, fichas: set) -> str:
                + (f" · {n_h} en {liga_n} desde la {hist.season.min()}" if n_h > n else "") + "</p></div></header>")
         cifras = ""
         if n:
-            am = (x.hy + x.ay).mean(); ro = int((x.hr + x.ar).sum()); fa = (x.hf + x.af).mean()
+            pf = perfil(x, pen, pen_ok)
+            am = pf["am"]; ro = pf["ro"]; fa = (x.hf + x.af).mean()
             loc = (x.fthg > x.ftag).mean()
             fil = [(_coma(am), "amarillas por partido", f"la liga: {_coma(liga['am'])}", am - liga["am"]),
                    (str(ro), "rojas" if ro != 1 else "roja", f"{_coma(ro / n, 2)} por partido; la liga: {_coma(liga['ro'], 2)}", None),
                    (_coma(fa), "faltas por partido", f"la liga: {_coma(liga['fa'])}", None)]
-            con_pen = [i for i in x.match_id if i in pen_ok]
-            if con_pen:
-                np_ = sum(pen.get(i, 0) for i in con_pen)
+            if pf["pen"] is not None:
+                np_ = pf["pen"]
                 fil.append((str(np_), "penaltis señalados" if np_ != 1 else "penalti señalado",
-                            f"en {len(con_pen)} {'partido' if len(con_pen) == 1 else 'partidos'}", None))
+                            f"en {pf['n_pen']} {'partido' if pf['n_pen'] == 1 else 'partidos'}", None))
             fil.append((f"{100 * loc:.0f} %", "de victorias locales en sus partidos", f"la liga: {100 * liga['loc']:.0f} %", None))
             cifras = "<div class='arb-c'>" + "".join(
                 f"<div class='arb-f' style='--i:{i}'><b>{v}</b><span>{e(t)}</span><small>{e(s)}</small></div>"

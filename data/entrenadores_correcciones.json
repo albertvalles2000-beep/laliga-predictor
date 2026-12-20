@@ -70,17 +70,23 @@
   "entrenador": "Albert Sánchez",
   "desde": "2026-10-29",
   "estado": "corregido",
-  "motivo": "Fecha de llegada (18/12/2026).",
+  "motivo": "Las Palmas destituyó a Rubén de la Barrera el 12/10/2026; Juan Manuel Rodríguez (filial) fue interino hasta la llegada de Albert Sánchez el 29/10.",
   "fuente": "https://rtvc.es/albert-sanchez-nuevo-entrenador-ud-las-palmas-29-octubre-2026/",
-  "visto": "2026-12-18"
+  "visto": "2026-12-20",
+  "antes": "Rubén de la Barrera",
+  "antes_hasta": "2026-10-12",
+  "fuente2": "https://www.diariodeleon.es/deportes/261012/2100074/palmas-despide-ruben-barrera-igual-ocurrio-leon_amp.html"
  },
  "Ceuta": {
   "entrenador": "Sergio Lobera",
   "desde": "2026-11-08",
   "estado": "corregido",
-  "motivo": "Fecha de llegada (18/12/2026).",
-  "fuente": "https://www.elgoldigital.com/futbol/ceuta/sergio-lobera-nuevo-entrenador-ceuta/",
-  "visto": "2026-12-18"
+  "motivo": "El Ceuta destituyó a José Juan Romero la noche del 07/11/2026 y cerró a Sergio Lobera el 08/11.",
+  "fuente": "https://elfarodeceuta.es/deportes/ad-ceuta-despide-jj-romero-no-es-decision-facil/",
+  "visto": "2026-12-20",
+  "antes": "José Juan Romero",
+  "antes_hasta": "2026-11-07",
+  "fuente2": "https://www.elgoldigital.com/futbol/ceuta/sergio-lobera-nuevo-entrenador-ceuta/"
  },
  "Castellón": {
   "entrenador": "Pablo Hernández",
@@ -89,5 +95,49 @@
   "motivo": "Fecha de llegada (18/12/2026).",
   "fuente": "https://officialpress.es/el-cd-castellon-destituye-a-johan-plat-y-confia-en-pablo-hernandez-como-tecnico-interino/",
   "visto": "2026-12-18"
+ },
+ "Espanyol": {
+  "entrenador": "Eder Sarabia",
+  "desde": "2026-10-28",
+  "estado": "corregido",
+  "antes": "Manolo González",
+  "antes_hasta": "2026-10-27",
+  "motivo": "El Espanyol cesó a Manolo González la noche del 27/10/2026 y anunció a Eder Sarabia el 28/10; Sergio García (filial) dirigió el partido en Villarreal del 30/10.",
+  "fuente": "https://en.ara.cat/sports/espanyol-announces-by-surprise-eder-sarabia-as-new-coach_1_5893289.html",
+  "fuente2": "https://www.elgoldigital.com/futbol/rcd-espanyol/sergio-garcia-entrenador-espanyol-villarreal-manolo-gonzalez/",
+  "visto": "2026-12-20"
+ },
+ "Osasuna": {
+  "entrenador": "Jagoba Arrasate",
+  "desde": "2026-10-12",
+  "estado": "corregido",
+  "antes": "Luis Miguel Ramis",
+  "antes_hasta": "2026-10-12",
+  "motivo": "Osasuna destituyó a Luis Miguel Ramis el 12/10/2026 y anunció el regreso de Jagoba Arrasate el mismo día.",
+  "fuente": "https://www.comuniate.com/noticias/38397/osasuna-sacude-su-banquillo-destituye-a-ramis-y-confirma-el-esperado-regreso-de-jagoba-arrasate",
+  "fuente2": "https://www.diaridetarragona.com/deportes/272939/sueno-ramis-primera-division-osasuna-le-cesa.html",
+  "visto": "2026-12-20"
+ },
+ "Valencia": {
+  "entrenador": "Javier Aguirre",
+  "desde": "2026-09-23",
+  "estado": "corregido",
+  "antes": "Carlos Corberán",
+  "antes_hasta": "2026-09-13",
+  "motivo": "El Valencia destituyó a Carlos Corberán el 13/09/2026; Óscar Sánchez (Mestalla) fue interino hasta la llegada de Javier Aguirre el 23/09.",
+  "fuente": "https://www.flashscore.es/noticias/futbol-laliga-ea-sports-el-valencia-anuncia-el-despido-de-carlos-corberan-y-del-ceo-de-futbol-ron-gourlay/4UvcZNX1/",
+  "fuente2": "https://www.foxsports.com.mx/2026/09/23/javier-aguirre-nuevo-dt-valencia-contrato-fecha-debut-rival-seleccion-mexico/",
+  "visto": "2026-12-20"
+ },
+ "Real Oviedo": {
+  "entrenador": "Raúl González Blanco",
+  "desde": "2026-11-09",
+  "estado": "corregido",
+  "antes": "Julián Calero",
+  "antes_hasta": "2026-11-09",
+  "motivo": "El Oviedo destituyó a Julián Calero el 09/11/2026 y anunció a Raúl González Blanco el mismo día.",
+  "fuente": "https://www.que.es/2026/11/09/raul-real-oviedo-entrenador/",
+  "fuente2": "https://www.record.pt/internacional/paises/espanha/detalhe/real-oviedo-anuncia-saida-do-treinador-julian-calero",
+  "visto": "2026-12-20"
  }
 }

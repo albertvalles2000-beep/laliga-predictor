@@ -2297,20 +2297,21 @@ JS = r"""<script>
     if (sug.length) pinta(sug[0][0]);
   }
   async function jugador(id, J, host, cargar) {
+    const plegar = (sec, btn) => sec.replace(/<\/header>([\s\S]*)<\/section>\s*$/, (_, c) => `</header><details class="pl-dd pl-s"><summary>${btn}</summary><div class="pl-in">${c}</div></details></section>`);
     const ax = host.querySelector('.ax'), hero = ax && ax.querySelector('.ax-hero');
     const fx = J && J.fx; if (!hero || !fx) return;
     let h = '';
     if (fx.g && fx.g.length) h += comoMarca(fx.g);
     if (fx.t && fx.t.length >= 3) {
-      h += mapaTiros(fx.t);
+      h += plegar(mapaTiros(fx.t), 'Ver el mapa de tiros');
       // 17/12/2026: en la ficha de jugador también se compara con otro jugador (el mapa C de Equipos); hasta que llegan los
       // tiros de la liga se ve el mapa de siempre
-      if (fx.m && window.MtcMira) h = h.replace(/<div class="fe-mt">([\s\S]*)<\/div><\/section>$/, (_, d) => `<div class="mtc" data-t="${esc(fx.m[0])}" data-j="${esc(fx.m[1])}"><div class="fe-mt">${d}</div></div></section>`);
+      if (fx.m && window.MtcMira) h = h.replace(/<div class="fe-mt">([\s\S]*)<\/div>(<\/div><\/details><\/section>)$/, (_, d, cola) => `<div class="mtc" data-t="${esc(fx.m[0])}" data-j="${esc(fx.m[1])}"><div class="fe-mt">${d}</div></div>${cola}`);
     }
-    if (fx.c && fx.c[1] > 0) h += `<section class="axc fe-cp"><header class="axc-h"><h3>Comparar con otro jugador</h3></header>
+    if (fx.c && fx.c[1] > 0) h += `<section class="axc fe-cp"><header class="axc-h"><h3>Comparar con otro jugador</h3></header><details class="pl-dd pl-s"><summary>Ver el comparador</summary><div class="pl-in">
       <div class="fe-pk"><div class="fe-pk-a">${esc(J.n)}</div><span>VS</span><div class="fe-pk-b"><input type="search" placeholder="Busca un ${fx.k ? 'portero' : 'jugador'} de la liga" aria-label="Jugador con el que comparar" autocomplete="off"><div class="fe-sug" hidden></div></div></div>
       <div class="fe-chips"></div><div class="fe-vs-h"></div><div class="fe-vs"></div>
-      <p class="note">Liga de esta temporada. La cifra mejor de cada fila va subrayada en ámbar${fx.k ? '; en los goles encajados, menos es mejor' : ''}. Las cifras cada 90 minutos, desde 270 minutos jugados.</p></section>`;
+      <p class="note">Liga de esta temporada. La cifra mejor de cada fila va subrayada en ámbar${fx.k ? '; en los goles encajados, menos es mejor' : ''}. Las cifras cada 90 minutos, desde 270 minutos jugados.</p></div></details></section>`;
     if (!h) return;
     hero.insertAdjacentHTML('afterend', h);   // junto a «El jugador en 30 segundos», como en el boceto
     vigila(host);
@@ -2862,7 +2863,7 @@ COL_JS = r"""<script>
       const col = b.closest('.lc-col'), t = b.dataset.t;
       const W = col.closest('.lc-wrap'), s = [...W.querySelectorAll(W.dataset.sec || '.ax > .axc')].find(x => tit(x) === t);
       pon(col, t);
-      if (s) { pend = true; scrollTo({top: s.getBoundingClientRect().top + scrollY - 140, behavior: RM ? 'auto' : 'smooth'}); setTimeout(() => { pend = false; }, 900); }
+      if (s) { if (window.__abreDet) window.__abreDet(s); pend = true; scrollTo({top: s.getBoundingClientRect().top + scrollY - 140, behavior: RM ? 'auto' : 'smooth'}); setTimeout(() => { pend = false; }, 900); }
       return;
     }
     if (ev.target.closest('.fnav [data-ft="analisis"], .fnav [data-ft="cronica"]')) setTimeout(mira, 80);

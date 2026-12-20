@@ -520,6 +520,32 @@ CSS_MOV = """
 }
 """
 
+def pleg(boton: str, body: str, resumen: str = "", cls: str = "") -> str:
+    """Lo secundario, plegado (20/12/2026): una línea de resumen a la vista (si la hay) y el desplegable de siempre,
+    `details.pl-dd`, con un botón que dice qué hay dentro. Sin contenido no sale nada."""
+    import html as _h
+    if not (body or "").strip():
+        return ""
+    r = f"<p class='pl-res'>{resumen}</p>" if resumen else ""
+    return f"{r}<details class='pl-dd pl-s {cls}'><summary>{_h.escape(boton)}</summary><div class='pl-in'>{body}</div></details>"
+
+
+JS_ABRE = """<script>(() => {
+  // lo secundario va plegado (20/12/2026): al llegar a algo que está dentro de un <details> cerrado, se abren sus antepasados
+  // (anclas, hashchange, clics en enlaces internos y scrollIntoView del panel)
+  const abre = el => { let n = 0; if (!el || !el.querySelectorAll) return 0;
+    // si se llega a una sección con su desplegable (details.pl-s, hijo directo), se abre; y si está dentro de uno cerrado, se abren los de fuera
+    el.querySelectorAll(':scope > details.pl-s').forEach(d => { if (!d.open) { d.open = true; n++; } });
+    for (let d = el.parentElement && el.parentElement.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) { if (!d.open) { d.open = true; n++; } } return n; };
+  window.__abreDet = abre;
+  const id = h => { try { return document.getElementById(decodeURIComponent((h || '').replace(/^#/, ''))); } catch (e) { return null; } };
+  const sis = () => { const el = id(location.hash); if (el && abre(el)) requestAnimationFrame(() => el.scrollIntoView()); };
+  addEventListener('hashchange', sis); addEventListener('load', sis);
+  addEventListener('click', ev => { const a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (a) { const el = id(a.getAttribute('href')); if (el) abre(el); } }, true);
+  const orig = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function (...a) { abre(this); return orig.apply(this, a); };
+})();</script>"""
+
 JS_MOV = """<script>(() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // contenedores cuyos hijos entran uno detrás de otro
@@ -886,6 +912,11 @@ details.nwm > summary { margin-inline: auto; } details.nwm { text-align: center;
 details:is(.ap-more, .j5-old, .nwm, .tx-muro-mas, .pl-dd):not(.tx-fold):not(.axc) > summary { color: #fff !important; }
 details.nwm .nwm-c { background: #f0b23e !important; color: #12263a !important; font: 700 12px var(--display) !important; }
 details.pl-dd > summary + * { margin-top: 12px; }
+/* lo secundario plegado (20/12/2026): línea de resumen a la vista y contenido que entra suave al abrir */
+p.pl-res { margin: 4px 0 0; font: 500 14px/1.4 var(--body, sans-serif); color: #12263a; text-align: left; }
+details.pl-dd[open] > .pl-in { animation: plIn .28s ease backwards; }
+@keyframes plIn { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { details.pl-dd[open] > .pl-in { animation: none; } }
 /* la previa plegada del partido jugado: «Ver entera» como los demás */
 .lx-prev .lx-ver { background: #12263a !important; color: #fff !important; box-shadow: inset 0 -3px 0 #f0b23e !important; border-radius: 0 !important;
   font: 400 13.5px/1.15 "Anton", var(--display, sans-serif) !important; letter-spacing: .03em; padding: 9px 14px !important; }
@@ -1114,7 +1145,7 @@ def aplicar(html: str, oficial: bool = False) -> str:
         html = html.replace("</style>", "</style>" + extra, 1)
     else:
         html = extra + html
-    js = JS + JS_BARRA + JS_MOV + JS_NAV + JS_RACHA + ('' if oficial else JS_DD)
+    js = JS + JS_BARRA + JS_ABRE + JS_MOV + JS_NAV + JS_RACHA + ('' if oficial else JS_DD)
     return html.replace("</body>", js + "</body>", 1) if "</body>" in html else html + js
 
 

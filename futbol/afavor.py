@@ -584,7 +584,11 @@ def cruce_html(home: str, away: str, E: dict | None = None, D: Datos | None = No
            "están a más de un 10 % de la media y del mismo lado, así que el cruce es claro. La media esperada es el promedio de lo que prevemos; "
            "«lo más probable» es el resultado que más se repetiría y es el que sale en «Estadísticas previstas», por eso puede ser algo menor.</p>")
     box = f"<div class='af-box af-b' style='--ch:{ch};--ca:{ca}'>{sub}{cuerpo}{leg}</div>"
-    return f"<div class='panel'><h3>El cruce</h3>{box}</div>" if panel else box
+    if not panel:
+        return box
+    from .tema import pleg
+    dest = destacados(D, home, away, 1)
+    return f"<div class='panel'><h3>El cruce</h3>{pleg('Ver el cruce completo', box, resumen=dest[0] if dest else '')}</div>"
 
 
 # ------------------------------------------------------------------------------------------------ C · Ficha de equipo

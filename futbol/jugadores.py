@@ -783,6 +783,11 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
         _fd.bajas_jugadores(out, LIGAS[liga_actual], season, config.ROOT / "data" / ("segunda" if liga_actual == "Segunda" else "") / "bajas_hist.jsonl")
     except Exception as ex:
         print(f"[aviso] fichas de jugador, goles y bajas: {ex}")
+    try:   # «Goles evitados» de los porteros (porteros.py, 20/12/2026; solo Primera, donde hay narración jugada a jugada)
+        from . import porteros as _pt
+        _pt.jugadores(out, LIGAS[liga_actual], season)
+    except Exception as ex:
+        print(f"[aviso] fichas de jugador, goles evitados: {ex}")
     from . import banderas as _bdm   # las banderas SVG que usan las fichas de esta liga (cabecera y «Con la selección»)
     bd = {c: _bdm.uri(c) for c in sorted({x for r_ in out.values() for x in ((r_.get("b") or {}).get("nfl"), ((r_.get("b") or {}).get("sx") or {}).get("fl")) if x})}
     from pathlib import Path
@@ -965,17 +970,17 @@ VISOR_JS = r"""
         ${J.s ? `<a class="jp-ph" href="#${J.s}" title="Ver ${esc(J.eh || J.e)}" aria-label="Ver ${esc(J.eh || J.e)}">` : `<div class="jp-ph">`}${J.f ? `<img src="${J.f}" width="150" height="150" alt="" title="Foto: ${esc(J.fc || "Wikimedia Commons")}">` : cr(J.c, 110)}${J.s ? "</a>" : "</div>"}
         <div class="jp-id"><p class="jp-eq">${tl(J.eo || J.e, J.s, J.c, 22)}<span>${esc(J.l)}</span>${B.nac ? `<span class="jp-nac">${B.nfl ? `<i class="bdr bdr-${esc(B.nfl)}" role="img" aria-label="${esc(B.nac)}"></i>` : ""}${esc(B.nac)}</span>` : ""}</p><h2 class="jp-n">${esc(J.n)}</h2>
           <p class="jp-ch">${chips.map(c => `<span>${esc(c)}</span>`).join("")}</p>${J.nm != null ? `<p class="jp-nt ${J.nm >= 7 ? "hi" : J.nm < 6 ? "lo" : "md"}" title="La media de sus notas en esta Liga"><b>${J.nm.toFixed(1).replace(".", ",")}</b><span>Nota media<br><small>en ${J.nn} partidos</small></span></p>` : ""}</div>${anillo}</header>
-      <div class="jp-kp">${kpi(s.pj === 1 ? "Partido" : "Partidos", s.pj, s.ti + " de titular")}${kpi(s.min === 1 ? "Minuto" : "Minutos", mil(s.min), pct == null ? "" : minE === s.min ? `de ${mil(J.tm * 90)} posibles` : `${mil(minE)} con ${esc(J.eh || J.e)}, de ${mil(J.tm * 90)} posibles`)}${GK
-        ? kpi(s.sv === 1 && !s.nosv ? "Parada" : "Paradas", sv(s), s.nosv ? "" : p90(s.sv, s.min)) + kpi(s.gc === 1 ? "Gol encajado" : "Goles encajados", s.gc, p90(s.gc, s.min)) + kpi("Tiros parados", !s.nosv && (s.sv + s.gc) ? Math.round(100 * s.sv / (s.sv + s.gc)) + "&#8239;%" : "–", !s.nosv && (s.sv + s.gc) ? `de ${s.sv + s.gc} a puerta` : "") + kpi(s.cs === 1 ? "Portería a cero" : "Porterías a cero", s.cs, "")
+      <div class="jp-kp${GK && J.ge ? " jp-kp7" : ""}">${kpi(s.pj === 1 ? "Partido" : "Partidos", s.pj, s.ti + " de titular")}${kpi(s.min === 1 ? "Minuto" : "Minutos", mil(s.min), pct == null ? "" : minE === s.min ? `de ${mil(J.tm * 90)} posibles` : `${mil(minE)} con ${esc(J.eh || J.e)}, de ${mil(J.tm * 90)} posibles`)}${GK
+        ? kpi(s.sv === 1 && !s.nosv ? "Parada" : "Paradas", sv(s), s.nosv ? "" : p90(s.sv, s.min)) + kpi(s.gc === 1 ? "Gol encajado" : "Goles encajados", s.gc, p90(s.gc, s.min)) + kpi("Tiros parados", !s.nosv && (s.sv + s.gc) ? Math.round(100 * s.sv / (s.sv + s.gc)) + "&#8239;%" : "–", !s.nosv && (s.sv + s.gc) ? `de ${s.sv + s.gc} a puerta` : "") + kpi(s.cs === 1 ? "Portería a cero" : "Porterías a cero", s.cs, "") + (J.ge ? `<div class="jp-k1 jp-k-ge" title="Goles que le habrían entrado a un portero medio con sus tiros a puerta (${String(J.ge[3]).replace(".", ",")}) menos los que ha encajado (${J.ge[4]})"><b>${(J.ge[0] > 0.049 ? "+" : J.ge[0] < -0.049 ? "−" : "") + Math.abs(J.ge[0]).toFixed(1).replace(".", ",")}</b><span>Goles evitados</span><small><i class="jp-ge-p">${J.ge[1]}.º de ${J.ge[2]}</i></small></div>` : "")
         : kpi(s.gol === 1 ? "Gol" : "Goles", s.gol, p90(s.gol, s.min)) + kpi(s.asi === 1 ? "Asistencia" : "Asistencias", s.asi, p90(s.asi, s.min)) + kpi(s.tir === 1 ? "Tiro" : "Tiros", s.tir, p90(s.tir, s.min)) + kpi(s.am + (s.ro || 0) === 1 ? "Tarjeta" : "Tarjetas", s.am + (s.ro || 0), [s.am ? s.am + (s.am === 1 ? " amarilla" : " amarillas") : "", s.ro ? s.ro + (s.ro === 1 ? " roja" : " rojas") : ""].filter(Boolean).join(" · "))}</div>
       <div class="ax">
       <section class="axc ax-hero"><header class="axc-h"><h3>El jugador en 30 segundos</h3></header>${resumen30}</section>
       ${partidos ? `<section class="axc"><header class="axc-h"><h3>Sus últimos partidos</h3></header><div class="jp-ms-g">${partidos}</div></section>` : ""}
-      ${RC.length ? `<section class="axc"><header class="axc-h"><h3>De dónde viene</h3></header><ol class="jp-rcs">${pasos}</ol>
-        ${!B.mano && RC.some(x => x.lg) ? `<p class="note">Las temporadas más antiguas pueden faltar.</p>` : ""}</section>` : ""}
+      ${RC.length ? `<section class="axc"><header class="axc-h"><h3>De dónde viene</h3></header><details class="pl-dd pl-s"><summary>Ver de dónde viene</summary><div class="pl-in"><ol class="jp-rcs">${pasos}</ol>
+        ${!B.mano && RC.some(x => x.lg) ? `<p class="note">Las temporadas más antiguas pueden faltar.</p>` : ""}</div></details></section>` : ""}
       ${seleccion}
-      <section class="axc"><header class="axc-h"><h3>En Primera y Segunda, temporada a temporada</h3></header><ol class="jp-ss${GK ? " jp-ss-gk" : ""}">${temporadas}</ol>
-        <p class="note">La barra y el porcentaje son la parte de los minutos de su equipo que jugó cada temporada (con cesiones o cambios a mitad de año, frente a todos los partidos del equipo). Primera desde 2015-16 y Segunda desde 2021-22 (lo que hay en nuestras fuentes).</p></section></div>`;
+      <section class="axc"><header class="axc-h"><h3>En Primera y Segunda, temporada a temporada</h3></header><details class="pl-dd pl-s"><summary>Ver temporada a temporada</summary><div class="pl-in"><ol class="jp-ss${GK ? " jp-ss-gk" : ""}">${temporadas}</ol>
+        <p class="note">La barra y el porcentaje son la parte de los minutos de su equipo que jugó cada temporada (con cesiones o cambios a mitad de año, frente a todos los partidos del equipo). Primera desde 2015-16 y Segunda desde 2021-22 (lo que hay en nuestras fuentes).</p></div></details></section></div>`;
     if (window.LabFx) window.LabFx.jugador(id, J, host, cargar);   // cómo marca, mapa de tiros y comparador (fichas_extra.py)
     if (window.LabFd) window.LabFd.jugador(id, J, host);   // cómo le llegan los goles y lesiones (fichas_datos.py)
     // Menú de apartados (19/12/2026): barra fija con un botón por bloque que tenga este jugador; marca el que se lee (según el desplazamiento)

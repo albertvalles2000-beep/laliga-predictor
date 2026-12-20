@@ -17,6 +17,7 @@ import pandas as pd
 from . import config, crests, nombres
 from .jornada_resumen import resalta as _jr_res
 from . import tema as _tema
+from .tema import pleg as _pleg   # lo secundario, plegado (20/12/2026)
 
 OUT = config.ROOT / "reports" / "portada" / "panel.html"
 FOTOS_USADAS: set = set()   # fotos de estadio que usa la portada (se publican con ella)
@@ -466,15 +467,20 @@ def build() -> str:
             f"<span class='gr-p'><b>{e(a['player'])}</b><small>{e(nombres.corto(a['team']))}</small></span>"
             f"<span class='gr-b a'><i style='width:{100 * a['assists'] / mxa:.0f}%'></i></span><em>{a['assists']}</em></a>"
             for a in asis) + "</div>") if asis else ""
-        sc += (f"<div class='gsb' data-lg='{lg}' style='--lc:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{top}<div class='grl'>{resto}</div>{asis_html}"
+        sc += (f"<div class='gsb' data-lg='{lg}' style='--lc:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{top}{_pleg('Ver más goleadores', f"<div class='grl'>{resto}</div>{asis_html}")}"
                f"<a class='gs-more' href='{e(_url(lg, 'v-estadisticas'))}' target='_top'>Todas las estadísticas</a></div>")
 
     def por_liga(grupos, render, cls):
         out_ = ""
         for lg in ("1", "2", "f"):
             xs = grupos.get(lg) or []
-            if xs:
+            if xs and cls == "rgrid" and len(xs) > 4:   # 20/12/2026: a la vista los cuatro más recientes; el resto, plegado
+                from .tema import pleg
+                caja = (f"<div class='{cls}'>{''.join(render(x) for x in xs[:4])}</div>"
+                        + pleg("Ver más resultados", f"<div class='{cls}'>{''.join(render(x) for x in xs[4:])}</div>"))
+            elif xs:
                 caja = f"<div class='{cls}'>{''.join(render(x) for x in xs)}</div>"
+            if xs:
                 if cls.startswith("strip"):   # con ratón no hay forma de arrastrar la fila: flechas para llegar a todos los partidos
                     caja = ("<div class='stw'><button type='button' class='st-b p' aria-label='Partidos anteriores' hidden>‹</button>"
                             + caja.replace(f"<div class='{cls}'>", f"<div class='{cls}' tabindex='0'>", 1)
@@ -1246,8 +1252,8 @@ def build() -> str:
   {f'<section><h2 class="pt-h">Así fue la jornada</h2><div class="j5s">{cinco_html}</div></section>' if cinco_html else ''}
   {f'<section><h2 class="pt-h">Las crónicas</h2>{cron_html}</section>' if cron_html else ''}
   <section><h2 class="pt-h">Clasificaciones</h2><div class="tbs">{tables}</div></section>
-  {f'<section><h2 class="pt-h">La temporada en cifras</h2>{cifras_pt}</section>' if cifras_pt else ''}
-  {f'<section><h2 class="pt-h">En la prensa</h2>{press_html}{mas_html}</section>' if press else ''}
+  {f'<section><h2 class="pt-h">La temporada en cifras</h2>{_pleg("Ver la temporada en cifras", cifras_pt)}</section>' if cifras_pt else ''}
+  {f'<section><h2 class="pt-h">En la prensa</h2>{_pleg("Ver las noticias", press_html + mas_html)}</section>' if press else ''}
   {f'<section><h2 class="pt-h">Goleadores</h2><div class="gss">{sc}</div></section>' if sc else ''}
   {site_footer("Fuentes: ESPN (resultados, calendario, clasificaciones, goleadores, escudos y logotipos), football-data.co.uk, "
                "combinacionganadora.com (quiniela) y las noticias de Marca, AS, Mundo Deportivo, Relevo y ESPN.")}

@@ -293,6 +293,14 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             f"{pl_(st.get('e', 0), 'empate', 'empates')}, {pl_(st.get('p', 0), 'derrota', 'derrotas')} · goles {gf}-{gc}") + "</p>"
             f"<span class='fm'>{chips}</span></div>{nx_html}</header>")
     out = [head]
+    try:      # «Con el entrenador nuevo», «A estas alturas», «Lo que le queda», «Contra los de arriba y abajo» y «Momentos» (equipo_extra.py, 20/12/2026)
+        from . import equipo_extra as _ee
+        _eeb = _ee.bloques(team, matches, fichas)
+    except Exception as ex:
+        print(f"[aviso] bloques extra de {team}: {ex}")
+        _eeb = {"ent": "", "tras": ""}
+    if _eeb["ent"]:
+        out.append(_eeb["ent"])
     # › cómo va en cada competición: liga, copa y europa
     out.append(comp_html(team, m, st))
     # › sus partidos (17/12/2026, pedido del usuario: justo antes de «El equipo en 30 segundos»): la tira de la temporada (opción A de los bocetos del 9/12/2026): una casilla por jornada con el
@@ -329,6 +337,8 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
                f"<i class='rP'></i>Derrota <i class='pend'></i>Por jugar</span></div>")
         out.append(R._cap("", "Sus partidos", f"{cab}<div class='tz-row' style='--n:{(len(m_) + 1) // 2}'>{cas}</div>"
                           "<p class='note'>Su marcador va primero. Pulsa una casilla para ver el partido.</p>"))
+    if _eeb["tras"]:
+        out.append(_eeb["tras"])
     # › el equipo en 30 segundos
     fr = _resumen(team, st, P, tab, form5)
     kp = ""
@@ -387,8 +397,9 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
         if est:
             out.append(R._cap(n, "Según el marcador", f"<div class='es-grid'>{est}</div>")); n += 1
     from . import fichas_extra as FX   # cuándo marca y encaja, mapa de tiros y de dónde son (bocetos del 10/12/2026)
+    _BTN = {"Cuándo marca y cuándo encaja": "Ver cuándo marca y cuándo encaja", "Mapa de tiros": "Ver el mapa de tiros"}
     for tit, body in FX.equipo_tras_juego(team, season):
-        out.append(R._cap(n, tit, body)); n += 1
+        out.append(R._cap(n, tit, R._pleg(_BTN.get(tit, "Ver " + tit.lower()), body))); n += 1
     # 2 · la plantilla
     g = ps[(ps.team == team)] if ps is not None and not ps.empty else pd.DataFrame()
     if not g.empty:
@@ -426,15 +437,15 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
                 cards += (f"<a class='pj' href='#j/{pid_}'>{B.span(pid_)}<span class='pj-t'><b>{e(i)}</b>"
                           f"<small>{_tit_txt(int(y.pj), int(y.tit))}{(' · ' + extra) if extra else ''}</small></span></a>")
             grupos += f"<h4 class='an-h pl-gh'>{e(NOMG.get(gname, 'Otros'))}</h4><div class='pj-grid'>{cards}</div>"
-        out.append(R._cap(n, "La plantilla", f"<div class='ld-grid'>{lideres}</div>{grupos}"
+        out.append(R._cap(n, "La plantilla", f"<div class='ld-grid'>{lideres}</div>{R._pleg('Ver toda la plantilla', grupos)}"
                           f"<p class='note'>Por minutos jugados en Liga esta temporada.</p>")); n += 1
     for tit, body in FX.equipo_tras_plantilla(team, ps):
-        out.append(R._cap(n, tit, body)); n += 1
+        out.append(R._cap(n, tit, R._pleg("Ver de dónde son", body))); n += 1
     try:      # los lanzadores de penaltis (W4, aprobado el 18/12/2026)
         from . import penaltis as _pn
         pn_ = _pn.equipo_html(team, season, R.jl)
         if pn_:
-            out.append(R._cap(n, *pn_)); n += 1
+            out.append(R._cap(n, pn_[0], R._pleg("Ver los penaltis", pn_[1]))); n += 1
     except Exception as ex:
         print(f"[aviso] penaltis de {team}: {ex}")
     # 4 · en casa y fuera
@@ -463,8 +474,8 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             cmp_ += (f"<div class='cmp-r'><span class='va{' w' if sa > sb else ''}'>{fm(a_)}</span><span class='bars'><i class='ba' style='width:{100 * sa / tot:.0f}%'></i>"
                      f"<i class='bb' style='width:{100 * sb / tot:.0f}%'></i></span><span class='vb{' w' if sb > sa else ''}'>{fm(b_)}</span><small>{e(k)}</small></div>")
         cc = R._color_barra(team)   # opción B (11/12/2026): en casa con el color del club y fuera en gris
-        out.append(R._cap(n, "En casa y fuera", f"<div class='cmp-grid' style='--ch:{cc};--ca:{R._GRIS_VIS}'><div class='cmp-hd'><span><i class='sw'></i><b>En casa · {H['n']} partidos</b></span>"
-                          f"<span class='a'><b>Fuera · {A['n']} partidos</b><i class='sw a'></i></span></div>{cmp_}</div>")); n += 1
+        out.append(R._cap(n, "En casa y fuera", R._pleg("Ver en casa y fuera", f"<div class='cmp-grid' style='--ch:{cc};--ca:{R._GRIS_VIS}'><div class='cmp-hd'><span><i class='sw'></i><b>En casa · {H['n']} partidos</b></span>"
+                          f"<span class='a'><b>Fuera · {A['n']} partidos</b><i class='sw a'></i></span></div>{cmp_}</div>"))); n += 1
     # 5 · en la prensa
     pr = R.press_html(team, team, 6)
     if pr:
@@ -532,6 +543,14 @@ def build(matches: pd.DataFrame, fichas: set, proximas: set | None = None) -> tu
     S = {t: (R.season_stats(t, today) or {}) for t in teams}
     order = sorted(teams, key=lambda t: S[t].get("pos", 99))
     view = f"<div class='tm-grid'>{''.join(_tarjeta(t, S[t], matches, season, today) for t in order)}</div>"
+    try:      # «Comparar dos equipos» y los estilos de los bloques nuevos (equipo_extra.py, 20/12/2026)
+        from . import equipo_extra as _ee
+        view += _ee.comparador_html(matches, T)
+        pages.insert(0, _ee.recursos())
+        from . import entrenador_partidos as _ep
+        pages.insert(1, _ep.recursos())    # estilos y script de «Todos sus partidos» de la ficha de entrenador
+    except Exception as ex:
+        print(f"[aviso] comparador de equipos: {ex}")
     return view, "\n".join(pages)
 
 
@@ -712,8 +731,14 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
               f"<i class='fG' style='width:{w(g)}'>{g or ''}</i><i class='fE' style='width:{w(em)}'>{em or ''}</i><i class='fP' style='width:{w(pe)}'>{pe or ''}</i></div>"
               f"<p class='en-ley'><span class='fG'></span>{g} {'victoria' if g == 1 else 'victorias'} <span class='fE'></span>{em} {'empate' if em == 1 else 'empates'} "
               f"<span class='fP'></span>{pe} {'derrota' if pe == 1 else 'derrotas'}</p>")
-        out.append(R._cap("", titulo, kp + f"<h4 class='en-h4'>Últimos partidos</h4><div class='en-ps'>{ult}</div>"
+        try:      # todos sus partidos con el club de ahora, plegados y por temporada (entrenador_partidos.py, 20/12/2026)
+            from . import entrenador_partidos as _ep
+            todos = _ep.dd_actual(m, team, fichas)
+        except Exception as ex:
+            print(f"[aviso] partidos del entrenador {team}: {ex}"); todos = ""
+        out.append(R._cap("", titulo, kp + f"<h4 class='en-h4'>Últimos partidos</h4><div class='en-ps'>{ult}</div>" + todos
                           + (f"<p class='note'>{e(nota)}</p>" if nota else "")))
+        tot_act = (n, 3 * g + em)
     # › trayectoria en los banquillos (Wikidata)
     cl = [c for c in (b.get("clubes") or []) if c.get("club") and (c.get("ini") or c.get("fin"))
           and not re.fullmatch(r"Q\d+", c["club"]) and not c["club"].startswith(("Anexo:", "Temporada "))]
@@ -727,6 +752,11 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
               else c for c in cl]
     if desde is not None and not any(not c.get("fin") and J._mismo(c["club"], team) for c in cl):
         cl.insert(0, {"club": team, "ini": str(desde.date()), "fin": None})   # la lista va de la etapa más reciente a la más antigua
+    try:      # sus otras etapas en banquillos de Primera y Segunda (entrenador_partidos.py, 20/12/2026)
+        from . import entrenador_partidos as _ep
+        out.append(_ep.bloque_otros(cl, team, fichas, matches[matches.played].season.max(), locals().get("tot_act", (0, 0))))
+    except Exception as ex:
+        print(f"[aviso] otros banquillos de {team}: {ex}")
     if cl:
         # formato «Recorrido», como «De dónde viene» de los jugadores (aprobado por el usuario el 11/12/2026): una etapa por
         # banquillo, de la de ahora a la más antigua, con el año en grande, el escudo (o una placa con las siglas), la etiqueta
@@ -935,6 +965,7 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
 .jp-ring b { position: absolute; top: 38px; left: 0; right: 0; font: 400 34px/1 "Anton", var(--display); color: #fff; } .jp-ring b small { font-size: 16px; margin-left: 1px; }
 .jp-ring span { font-size: 11.5px; line-height: 1.25; color: #cfd8e2; }
 .jp-kp { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 12px 0 14px; }
+.jp-kp7 { grid-template-columns: repeat(7, minmax(0, 1fr)); } .jp-k-ge .jp-ge-p { font-style: normal; background: #f0b23e; color: #12263a; font-weight: 700; padding: 2px 6px; }   /* goles evitados: el puesto en etiqueta ámbar */
 .jp-k1 { display: grid; align-content: start; gap: 2px; padding: 14px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; background: var(--surface); }
 .jp-k1 b { font: 400 clamp(28px, 3.4vw, 42px)/1 "Anton", var(--display); color: var(--fg); } .jp-k1 span { font: 700 11.5px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .jp-k1 small { font-size: 11.5px; color: var(--muted); }
@@ -1002,7 +1033,7 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
 .jp-nums { display: grid; grid-template-columns: 42px 120px 62px 64px 64px; gap: 4px 9px; font-size: 13px; color: var(--muted); white-space: nowrap; } .jp-nums b { color: var(--fg); font: 700 14.5px var(--display); }
 .jp-ss-gk .jp-nums { grid-template-columns: 42px 120px 84px 94px 66px 50px; }
 @media (max-width: 760px) { .jp-h { grid-template-columns: 1fr; justify-items: start; padding: 20px 18px; gap: 14px; } .jp-ph { width: 104px; height: 104px; } .jp-ring { width: auto; grid-template-columns: auto 1fr; align-items: center; text-align: left; gap: 12px; }
-  .jp-ring svg { width: 84px; height: 84px; } .jp-ring b { top: 28px; left: 0; right: auto; width: 84px; text-align: center; font-size: 25px; } .jp-kp { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .jp-k1 { padding: 10px; }
+  .jp-ring svg { width: 84px; height: 84px; } .jp-ring b { top: 28px; left: 0; right: auto; width: 84px; text-align: center; font-size: 25px; } .jp-kp { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .jp-kp7 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .jp-kp7 .jp-k1 b { font-size: 24px; white-space: nowrap; } .jp-k1 { padding: 10px; }
   .jp-ms-g { grid-template-columns: 1fr 1fr; gap: 8px; } .jp-m { padding: 10px; } .jp-ms { font-size: 24px; }
   .jp-s, .jp-ss-gk .jp-s { grid-template-columns: 62px minmax(0, 1fr) 64px; } .jp-s .jp-bar, .jp-s .jp-nums { grid-column: 1 / -1; }
   .jp-nums { grid-template-columns: 40px 118px repeat(3, minmax(0, 1fr)); gap: 4px 8px; } .jp-ss-gk .jp-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

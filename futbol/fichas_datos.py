@@ -396,7 +396,8 @@ def equipo_html(team: str, db_path, season: str) -> str:
               f"<p class='fd-nota'>El campo se ve desde arriba y desde el punto de vista de quien ataca: la portería rival arriba y su izquierda a la izquierda. "
               f"Cada punto es un tiro y cada círculo, un gol ({goles}). El carril del centro es el pasillo central, más o menos el ancho del área pequeña; "
               f"izquierda y derecha son el resto, hasta la banda. Los tiros desde el propio campo no se dibujan, pero cuentan en el reparto.</p></div></div>")
-    return f"<section class='axc fd-sec fd-pa'><header class='axc-h'><h3>Por dónde ataca</h3></header>{cuerpo}</section>"
+    from .tema import pleg
+    return f"<section class='axc fd-sec fd-pa'><header class='axc-h'><h3>Por dónde ataca</h3></header>{pleg('Ver por dónde ataca', cuerpo)}</section>"
 
 
 # ----------------------------------------------------------------------------------------------- estilos
@@ -576,6 +577,7 @@ JS_FD = r"""
   const href = m => { const s = slug(m); return hay(s + "-final") ? "#" + s + "-final" : hay(s) ? "#" + s : "#a/" + encodeURIComponent(m); };
   const cr = (c, s) => c ? `<i class="cr crx crx-${esc(c)}" style="--s:${s}px" aria-hidden="true"></i>` : "";
   const nm = (n, id) => id ? `<a class="pl" href="#j/${esc(id)}">${esc(n)}</a>` : `<b>${esc(n)}</b>`;
+  const pleg = (btn, body) => `<details class="pl-dd pl-s"><summary>${esc(btn)}</summary><div class="pl-in">${body}</div></details>`;   // lo secundario, plegado (20/12/2026)
   const sec = (cls, tit, body) => `<section class="axc fd-sec ${cls}"><header class="axc-h"><h3>${esc(tit)}</h3></header>${body}</section>`;
 
   // ---------------------------------------------------------------- 1 · cómo le llegan los goles
@@ -625,12 +627,12 @@ JS_FD = r"""
         <div class="fd-c4"><span class="fd-m">Pase de</span>${pa ? nm(pa, pid) : '<span class="fd-dim">—</span>'}</div>
         <div class="fd-c5"><span class="fd-tg${t === 5 || t === 6 || t === 7 ? " sp" : ""}">${esc(TIPOS[t][0])}</span></div>
         <div class="fd-c6"><span class="fd-m">Remate</span>${cu < 3 ? esc(CUERPO[cu][0]) : "—"}</div></div>`; }).join("");
-    return sec("fd-go-s", "Cómo le llegan los goles", `<p class="fd-txt">${frase}</p>
+    return sec("fd-go-s", "Cómo le llegan los goles", `<p class="fd-txt">${frase}</p>` + pleg("Ver cómo le llegan los goles", `
       <div class="fd-g2"><div class="fd-bl"><h4>De qué tipo son</h4>${tipos.map(x => fila(x[0][0], x[0][1], x[1], n, x[2], nl)).join("")}
         <p class="fd-leg"><i class="fd-mk-s"></i><span>La marca es la media de la liga en los ${nl} goles de esta temporada. Si la barra llega más lejos que la marca, le llegan más goles así que al resto.</span></p></div>
       <div class="fd-bl">${socio}<h4>Con qué remata</h4>${cuerpos.map(x => fila(x[0][0], x[0][1], x[1], n, x[2], nl, " am")).join("")}</div></div>
       <details class="fd-dd pl-dd"><summary>Los ${n} goles, uno a uno</summary><div class="fd-in"><div class="fd-lh"><div>Jor.</div><div>Rival</div><div>Min.</div><div>Pase de</div><div>Tipo</div><div>Remate</div></div>${lst}</div></details>
-      <p class="fd-nota">Goles de Liga de esta temporada. Pulsa un gol para ver el partido.</p>`);
+      <p class="fd-nota">Goles de Liga de esta temporada. Pulsa un gol para ver el partido.</p>`));
   }
 
   // ---------------------------------------------------------------- 2 · lesiones y bajas
@@ -663,8 +665,8 @@ JS_FD = r"""
       if (abierta && x.q) cab += `. Le ${x.q === 1 ? "queda un partido" : `quedan ${w(x.q)} partidos`} por jugar hasta esa fecha`;
       return `<article class="fd-ep${abierta ? " on" : ""}" style="--i:${i}"><i></i><div><div class="fd-ef"><b>${f}</b><span class="fd-dias">${nd} ${nd === 1 ? "día" : "días"}</span>${x.v && abierta ? `<span class="fd-vp">Vuelta prevista · ${dl(x.v)}</span>` : ""}</div>
         ${x.m ? `<p class="fd-mo">${esc(x.m)}</p>` : ""}<p class="fd-pc">${esc(cab)}</p>${pp ? `<div class="fd-ps">${pp}</div>` : ""}</div></article>`; }).join("");
-    return sec("fd-ba-s", "Lesiones y bajas", `${resumen}<p class="fd-tira-t">La temporada por meses</p>${tira}${leyenda}<div class="fd-eps">${tarjetas}</div>
-      <p class="fd-nota fd-pie">Bajas apuntadas desde el ${dly(B.i)}.</p>`);
+    return sec("fd-ba-s", "Lesiones y bajas", resumen + pleg("Ver las lesiones y bajas", `<p class="fd-tira-t">La temporada por meses</p>${tira}${leyenda}<div class="fd-eps">${tarjetas}</div>
+      <p class="fd-nota fd-pie">Bajas apuntadas desde el ${dly(B.i)}.</p>`));
   }
 
   // ---------------------------------------------------------------- montaje
