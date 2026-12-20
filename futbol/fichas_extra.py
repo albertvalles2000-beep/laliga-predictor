@@ -1252,12 +1252,13 @@ def jugadores_extra(out: dict, db_path, season: str) -> None:
     """Añade a cada jugador del JSON de las fichas (`out`, por id) la clave «fx»: sus cifras de la temporada para el
     comparador (c: partidos, minutos, goles, asistencias, tiros, a puerta; k: paradas, encajados y porterías a cero si
     es portero), cómo marcó cada gol (g) y dónde fue cada tiro (t), estos dos solo si la narración trae el detalle."""
-    m = _q("SELECT match_id FROM matches WHERE season=? AND played=1", (season,), db_path)
+    m = _q("SELECT match_id, date FROM matches WHERE season=? AND played=1", (season,), db_path)
     ps = _q("SELECT * FROM player_stats WHERE match_id LIKE ?", (f"{season}%",), db_path)
     ps = ps[ps.match_id.isin(set(m.match_id))].copy()
     if ps.empty:
         return
     ps["pid"] = ps.player_id.astype(str)
+    ps["_f"] = ps.match_id.map(dict(zip(m.match_id, m.date.astype(str))))
     for c in ("minutes", "totalGoals", "goalAssists", "totalShots", "shotsOnTarget", "saves", "goalsConceded"):
         ps[c] = pd.to_numeric(ps[c], errors="coerce").fillna(0) if c in ps else 0
     ps = ps[ps.minutes > 0]
@@ -1280,20 +1281,31 @@ def jugadores_extra(out: dict, db_path, season: str) -> None:
     uno = ps.groupby("player").pid.nunique()
     ids.update({("", n): ps[ps.player == n].pid.iloc[0] for n in uno[uno == 1].index})
     cod = {"gol": "g", "puerta": "p", "fuera": "f", "palo": "f", "bloqueado": "b"}
+    # 20/12/2026: quien cambió de equipo en la temporada junta los tiros de todos sus equipos (antes pisaba con el último)
+    por_pid: dict = {}
     for (t, n), g in sh.groupby(["team", "jugador"]):
         pid = ids.get((t, n)) or ids.get(("", n))
         if not pid or pid not in out or "fx" not in out[pid]:
             continue
-        p = g[g.x.notna()]
-        if len(p):
-            out[pid]["fx"]["t"] = [[round(float(r.x), 1), round(float(r.y), 1), cod.get(r.resultado, "f")]
-                                   + ([_dato_gol(r)] if r.resultado == "gol" else []) for r in p.itertuples()]
-            out[pid]["fx"]["m"] = [t, n]   # equipo y nombre como en tiros/<temporada>.json: el mapa C con su comparador (17/12/2026)
-        gl = g[g.resultado == "gol"].sort_values("minuto")
-        if len(gl):
-            out[pid]["fx"]["g"] = [[int(r.minuto) + 1 if r.minuto < 90 else 90, r.rival, r.cuerpo, r.situacion, r.zona,
-                                    r.asistente if isinstance(r.asistente, str) and r.asistente else "",
-                                    (ids.get((t, r.asistente)) or "") if isinstance(r.asistente, str) else ""] for r in gl.itertuples()]
+        por_pid.setdefault(pid, []).append((t, n, g))
+    for pid, trozos in por_pid.items():
+        pp = ps[ps.pid == pid].sort_values(["_f", "match_id"])
+        actual = pp.team.iloc[-1] if len(pp) else trozos[-1][0]
+        trozos.sort(key=lambda z: z[0] == actual)   # el equipo actual, el último: da el rótulo del mapa
+        tiros, goles = [], []
+        for t, n, g in trozos:
+            p = g[g.x.notna()]
+            tiros += [[round(float(r.x), 1), round(float(r.y), 1), cod.get(r.resultado, "f")]
+                      + ([_dato_gol(r)] if r.resultado == "gol" else []) for r in p.itertuples()]
+            gl = g[g.resultado == "gol"]
+            goles += [(int(r.minuto), r, [int(r.minuto) + 1 if r.minuto < 90 else 90, r.rival, r.cuerpo, r.situacion, r.zona,
+                                          r.asistente if isinstance(r.asistente, str) and r.asistente else "",
+                                          (ids.get((t, r.asistente)) or "") if isinstance(r.asistente, str) else ""]) for r in gl.itertuples()]
+        if tiros:
+            out[pid]["fx"]["t"] = tiros
+            out[pid]["fx"]["m"] = [trozos[-1][0], trozos[-1][1]]   # equipo (el actual) y nombre como en tiros/<temporada>.json: el mapa C con su comparador (17/12/2026)
+        if goles:
+            out[pid]["fx"]["g"] = [x[2] for x in sorted(goles, key=lambda x: x[0])]
 
 
 # ---------------------------------------------------------------------------- estilos

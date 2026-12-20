@@ -145,3 +145,22 @@ def sin_cero(s: str) -> str:
     for n, cero in (("victorias", "ninguna victoria"), ("derrotas", "ninguna derrota"), ("empates", "ningún empate")):
         s = _re.sub(rf"(?<![\d,.])0 {n}\b", cero, s)
     return s
+
+
+_LETRA9 = {2: "dos", 3: "tres", 4: "cuatro", 5: "cinco", 6: "seis", 7: "siete", 8: "ocho", 9: "nueve"}
+_FEM9 = ("victoria", "derrota", "vez", "veces", "jornada", "baja", "tarjeta", "ocasión", "ocasiones", "roja", "amarilla", "semana",
+         "una", "falta", "parada", "asistencia")
+
+
+def letra9(s: str) -> str:
+    """Del uno al nueve, en letra, dentro de una frase (regla de los textos, 20/12/2026): «5 puntos» → «cinco puntos»,
+    «1 derrota» → «una derrota». Deja en cifra los puestos («20.º»), los decimales («1,5»), los porcentajes, los signos
+    («+3») y los números de diez en adelante. Solo para frases; en tablas, marcadores y casillas se sigue con la cifra."""
+    import re as _re
+
+    def f(m):
+        n, sig = int(m.group(1)), m.group(2) or ""
+        if n == 1:
+            return ("una" if sig.lower().startswith(_FEM9) else "un") + (" " + sig if sig else "")
+        return _LETRA9[n] + (" " + sig if sig else "")
+    return _re.sub(r"(?<![\d,.+−\-/])([1-9])(?:\s+([^\W\d_]+))?(?![\d%]|[.,]\d|\.?º|ª|\s*%)", f, s)

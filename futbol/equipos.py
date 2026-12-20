@@ -146,7 +146,7 @@ def _resumen(team: str, st: dict, P: dict, tab: pd.DataFrame, form5: int | None)
                 out.insert(atras[0], frase)
             else:
                 out.append(frase)
-    return out
+    return [N.letra9(x) for x in out]   # del uno al nueve en letra (20/12/2026)
 
 
 def _bar1(col, p, mas):
@@ -193,7 +193,7 @@ def comp_html(team: str, m: pd.DataFrame, st: dict) -> str:
         for x in c["partidos"][-5:][::-1]:
             g = todas.ganador(pd.Series(x)) if c["comp"] not in ("Champions", "Europa League", "Conference") or "league" not in str(x.get("ronda", "")).lower() else None
             k = ("G" if x["gf"] > x["ga"] else "P" if x["gf"] < x["ga"] else ("G" if g == "yo" else "P" if g == "rival" else "E"))
-            sc = (lambda a, b: f"{int(a)}-{int(b)}" if x["home"] else f"{int(b)}-{int(a)}")   # el de casa a la izquierda
+            sc = (lambda a, b: f"{int(a)}-{int(b)}")   # 20/12/2026: el del equipo de la ficha primero, como en la frase de la tarjeta
             pen = f" ({sc(x['pf'], x['pa'])} pen.)" if x.get("pf") == x.get("pf") and x.get("pf") is not None and x["gf"] == x["ga"] else ""
             rd = todas.ronda_es(x.get("ronda", ""))
             ps_ += (f"<li class='cp-{k}'><span class='cp-v'>{R.ICO_CASA if x['home'] else R.ICO_AVION}</span>"
@@ -321,7 +321,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             tit = f"{md} · {'Próximo partido: ' if not nx_ else ''}{riv}, {donde} ({pd.Timestamp(r.date):%d/%m})"
             nx_ = True
         cas += (f"<a class='{cls}' href='{hr}' title='{e(tit)}' aria-label='{e(tit)}'><small>{md}</small>{crests.img(riv, 26)}"
-                f"<b>{txt}</b><em>{R.ICO_CASA if home else R.ICO_AVION}</em>{'<span class=tz-adl>Adelantado</span>' if ' adl' in cls else ''}</a>")
+                f"<b>{txt}</b><em>{R.ICO_CASA if home else R.ICO_AVION}</em>{'<span class=tz-adl title=Adelantado><span class=tz-ll>Adelantado</span><span class=tz-lc>Adel.</span></span>' if ' adl' in cls else ''}</a>")
     if cas:
         quedan = len(m_) - jug_
         cab = (f"<div class='tz-sum'><span><b>{jug_}</b> {'jugado' if jug_ == 1 else 'jugados'}</span><span><b>{pts_}</b> puntos</span>"
@@ -383,7 +383,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             t90, c90 = P.get(f"t90_{k}"), P.get(f"tc90_{k}")
             if t90 == t90 and t90 is not None:
                 est += (f"<div class='es-c'><h4>{lab}</h4><b class='es-p'>{_f(t90)}</b><p>" + N.sin_cero(f"tiros cada 90 minutos · le tiran {_f(c90)}"
-                        f" · el equivalente a {P.get(f'min_{k}', 0) / 90:.0f} partidos así") + "</p></div>")
+                        f" · el equivalente a {(lambda q: N.letra9(f'{q} partido' + ('' if q == 1 else 's')))(round(P.get(f'min_{k}', 0) / 90))} así") + "</p></div>")
         if est:
             out.append(R._cap(n, "Según el marcador", f"<div class='es-grid'>{est}</div>")); n += 1
     from . import fichas_extra as FX   # cuándo marca y encaja, mapa de tiros y de dónde son (bocetos del 10/12/2026)
@@ -402,10 +402,11 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             if x.empty:
                 return ""
             i, v = x.index[0], int(x[col].iloc[0])
-            otros = ", ".join(f"{j} {int(w)}" for j, w in x[col].iloc[1:3].items())
-            return (f"<a class='ld' href='#j/{pid.get(i, '')}'><span class='ld-n'><b>{v}</b><small>{e(unidad)}</small></span>"
-                    f"<span class='ld-t'><small>{e(lab)}</small><b>{B.span(pid.get(i, ''))}{e(i)}</b>"
-                    + (f"<span class='ld-o'>Después: {e(otros)}</span>" if otros else "") + "</span></a>")
+            otros = ", ".join(f"<a href='#j/{pid.get(j, '')}'>{e(j)} {int(w)}</a>" for j, w in x[col].iloc[1:3].items())
+            # 20/12/2026: «Después» fuera del enlace del líder y cada nombre con su propia ficha (la tarjeta entera sigue llevando al líder)
+            return (f"<div class='ld'><span class='ld-n'><b>{v}</b><small>{e(unidad)}</small></span>"
+                    f"<span class='ld-t'><small>{e(lab)}</small><a class='ld-a' href='#j/{pid.get(i, '')}'><b>{B.span(pid.get(i, ''))}{e(i)}</b></a>"
+                    + (f"<span class='ld-o'>Después: {otros}</span>" if otros else "") + "</span></div>")
         lideres = (lider("goles", "Máximo goleador", "goles") + lider("asis", "Más asistencias", "asistencias")
                    + lider("tiros", "Más tiros", "tiros") + lider("tarj", "Más tarjetas", "tarjetas"))
         # la línea de cada uno sale de donde sale el puesto de su ficha (jugadores.lineas). Antes se tomaba la posición
@@ -832,13 +833,15 @@ a.tm-c { display: grid; position: relative; overflow: hidden; background: var(--
 .tm-nx-d { font-size: 13px; display: inline-flex; align-items: center; gap: 6px; } .tm-nx-go { font: 700 12.5px var(--display); color: #fff; } .tm-h .tm-nx-go i.fl { color: #f0b23e; font-style: normal; }
 .ld-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 8px; }
 .ld { display: flex; gap: 12px; align-items: center; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--navy); color: var(--fg); text-decoration: none; }
-.ld:hover .ld-t b { text-decoration: underline; }
+.ld { position: relative; } .ld-a { color: inherit; text-decoration: none; } .ld-a::after { content: ""; position: absolute; inset: 0; }
+.ld-o a { position: relative; z-index: 2; color: inherit; text-decoration: none; border-radius: 3px; }
+.ld-o a:hover, .ld-o a:focus-visible { background: #fdf0d3; }
 .ld-n { display: grid; justify-items: center; width: 72px; flex: none; box-sizing: border-box; padding-right: 12px; border-right: 1px solid var(--line); }
 .ld-n b { font: 700 32px/1 var(--display); color: var(--navy); } .ld-n small { font-size: 11px; color: var(--muted); }
 .flag { font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif; font-size: 18px; line-height: 1; flex: none; width: 24px; text-align: center; }
 .ld-t .flag { font-size: 15px; width: auto; margin-right: 6px; } .flag .bdr { --h: 15px; } .pj .flag .bdr { --h: 16px; }
 .ld-t { display: grid; min-width: 0; } .ld-t small { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-.ld-t b { font: 700 16px var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ld-t em { font: 700 14px var(--display); font-style: normal; color: var(--navy); }
+.ld-t b { font: 700 16px var(--display); white-space: normal; overflow-wrap: anywhere; } .ld-t em { font: 700 14px var(--display); font-style: normal; color: var(--navy); }
 .ld-o { font-size: 12px; color: var(--muted); }
 .en-h .en-f { margin: 0; flex: none; display: grid; justify-items: center; gap: 3px; }
 .en-h .en-f img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--c), 0 0 0 5px rgba(255,255,255,.85); }
@@ -871,7 +874,7 @@ a.tm-c { display: grid; position: relative; overflow: hidden; background: var(--
 .pj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; }
 .pj { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-decoration: none; }
 .pj:hover { border-color: var(--navy); }
-.pj-t { display: grid; min-width: 0; } .pj-t b { font: 600 14px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pj-t small { font-size: 12px; color: var(--muted); }
+.pj-t { display: grid; min-width: 0; } .pj-t b { font: 600 14px var(--body); white-space: normal; overflow-wrap: anywhere; } .pj-t small { font-size: 12px; color: var(--muted); }
 .cp-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 0 0 18px; }
 .cp { background: var(--card, #fff); border: 1px solid var(--line); border-top: 3px solid var(--navy); padding: 12px 14px; display: grid; gap: 4px; align-content: start; min-width: 0; }
 .cp.cp-si { border-top-color: var(--good); } .cp.cp-no { border-top-color: var(--bad); }
@@ -1039,9 +1042,9 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; align-items: center; }
 .jp-sx-h { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .jp-sx-fl { --h: 40px; }
-.jp-sx-h small { display: flex; align-items: center; gap: 8px; color: var(--ambar, #f0b23e); font: 700 11.5px var(--display); letter-spacing: .14em; text-transform: uppercase; }
-.jp-sx-h small::before { content: ""; width: 8px; height: 15px; background: var(--ambar, #f0b23e); transform: skewX(-14deg); }
-.jp-sx-h b { display: block; font: 400 34px/1.05 "Anton", var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.jp-sx-h small { display: flex; align-items: center; gap: 8px; color: var(--ambar, #f0b23e); font: 700 11.5px/1.4 var(--display); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 5px; }
+.jp-sx-h small::before { content: ""; width: 8px; height: 15px; background: var(--ambar, #f0b23e); transform: skewX(-14deg); flex: none; align-self: flex-start; margin-top: 2px; }
+.jp-sx-h b { display: block; padding-top: 3px; font: 400 34px/1.2 "Anton", var(--display); text-transform: uppercase; letter-spacing: .02em; }
 .jp-sx-h span { color: #b3c1d0; font-size: 13.5px; }
 .jp-sx-k { display: flex; gap: 26px; }
 .jp-sx-k div { display: grid; justify-items: center; }
@@ -1110,10 +1113,10 @@ a.tz.rG, a.tz.rE, a.tz.rP { box-shadow: none; } a.tz.rG *, a.tz.rE *, a.tz.rP * 
 a.tz.pend b { font: 700 12px/16px var(--display); color: var(--fg); }
 a.tz.nx { box-shadow: inset 0 0 0 3px #f0b23e; }
 a.tz { position: relative; } a.tz .tz-adl { position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%); font: 700 8.5px/1 var(--body); text-transform: uppercase; letter-spacing: .05em; color: #12263a !important; background: #f0b23e; padding: 2px 4px; white-space: nowrap; }
-a.tz.adl { margin-bottom: 6px; }
+a.tz.adl { margin-bottom: 6px; } a.tz .tz-lc { display: none; }
 a.tz:hover { transform: translateY(-3px); box-shadow: 0 8px 16px -10px rgba(18,38,58,.6); } a.tz.nx:hover { box-shadow: inset 0 0 0 3px #f0b23e, 0 8px 16px -10px rgba(18,38,58,.6); }
 @media (max-width: 960px) { .tz-row { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .tz-row { grid-template-columns: repeat(6, minmax(0, 1fr)); } .tz-ley { margin-left: 0; } }
+@media (max-width: 560px) { .tz-row { grid-template-columns: repeat(6, minmax(0, 1fr)); } .tz-ley { margin-left: 0; } a.tz .tz-ll { display: none; } a.tz .tz-lc { display: inline; } }   /* «Adelantado» no cabe en la casilla del móvil (20/12/2026) */
 @media (prefers-reduced-motion: no-preference) { .tz-row.mv-on > a.tz { animation-name: tz-pop; animation-duration: .4s; animation-delay: calc(var(--i, 0) * 25ms); } }
 @keyframes tz-pop { from { opacity: 0; transform: translateY(10px) scale(.8); } }
 """

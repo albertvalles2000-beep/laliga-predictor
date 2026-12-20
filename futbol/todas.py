@@ -104,7 +104,20 @@ RONDA = {"first round": "primera ronda", "second round": "segunda ronda", "third
          "final": "final", "league phase": "fase liga", "knockout round playoffs": "playoff", "knockout phase playoffs": "playoff",
          "playoff round": "previa", "qualifying": "previa"}
 SIGUIENTE = {"primera ronda": "segunda ronda", "segunda ronda": "dieciseisavos", "tercera ronda": "dieciseisavos",
-             "dieciseisavos": "octavos", "octavos": "cuartos", "cuartos": "semifinales", "semifinales": "la final", "playoff": "octavos"}
+             "dieciseisavos": "octavos", "octavos": "cuartos", "cuartos": "semifinales", "semifinales": "final", "playoff": "octavos"}
+
+
+def con_articulo(r: str) -> str:
+    """La ronda con su artículo: «los octavos», «las semifinales», «la final», «la segunda ronda», «el playoff»."""
+    if r in ("dieciseisavos", "octavos", "cuartos"):
+        return f"los {r}"
+    if r == "semifinales":
+        return "las semifinales"
+    if r == "playoff":
+        return "el playoff"
+    if r in ("final", "primera ronda", "segunda ronda", "tercera ronda", "previa"):
+        return f"la {r}"
+    return r
 EURO = {"Champions": "uefa.champions", "Europa League": "uefa.europa", "Conference": "uefa.europa.conf"}
 EURO_PJ = {"Champions": 8, "Europa League": 8, "Conference": 6}
 
@@ -187,7 +200,7 @@ def competiciones(team: str) -> list[dict]:
                 estado = f"{tab['pos']}.º de {tab['n']}"
                 z = _zona(tab["zona"], cerrada)
                 detalle = (f"{tab['pts']} puntos en {tab['pj']} partidos" + (f" · {z}" if z else "")
-                           + ("" if cerrada else (lambda q: f" · le queda{'' if q == 1 else 'n'} {q}")(EURO_PJ[comp] - tab['pj'])))
+                           + ("" if cerrada else (lambda q: f" · le queda{'' if q == 1 else 'n'} {nombres.letra9(str(q))}")(EURO_PJ[comp] - tab['pj'])))
                 ok = (False if "eliminat" in tab["zona"] else True) if cerrada else None
         elif ult is not None:
             g = ganador(ult)
@@ -197,11 +210,12 @@ def competiciones(team: str) -> list[dict]:
                 estado, detalle = f"Ida de {r}", f"{marc} ante {nombres.el(ult.rival)}"
             elif g == "yo":
                 sig = SIGUIENTE.get(r, "")
-                estado = "Campeón" if r == "final" else (f"Pasa a {sig}" if sig else "Sigue vivo")
-                detalle, ok = f"Pasó la {r} ante {nombres.el(ult.rival)} ({marc})" if r and not r.startswith("la ") else f"Ganó {nombres.al(ult.rival)} ({marc})", True
+                estado = "Campeón" if r == "final" else (f"Pasa a {con_articulo(sig)}" if sig else "Sigue vivo")
+                detalle, ok = (f"{'Ganó' if r == 'final' else 'Pasó'} {con_articulo(r)} ante {nombres.el(ult.rival)} ({marc})" if r
+                               else f"Ganó {nombres.al(ult.rival)} ({marc})"), True
             elif g == "rival":
                 estado = "Subcampeón" if r == "final" else "Eliminado"
-                detalle, ok = f"Cayó en {('la ' + r) if r in ('final', 'primera ronda', 'segunda ronda', 'tercera ronda', 'previa') else r} ante {nombres.el(ult.rival)} ({marc})", False
+                detalle, ok = f"Cayó {'en ' + con_articulo(r) + ' ' if r else ''}ante {nombres.el(ult.rival)} ({marc})", False
             else:
                 estado, detalle = r.capitalize(), f"{marc} ante {ult.rival}"
         out.append({"comp": comp, "estado": estado, "detalle": detalle, "ok": ok,

@@ -8692,6 +8692,8 @@ JS = r"""
   let prev = "";
   // «Volver» lleva siempre al sitio desde el que se entró (10/12/2026): partido → equipo → entrenador → equipo → partido
   const pila = [];
+  let nHist = 0, ultNav = 0, volverClick = false;
+  document.addEventListener("click", ev => { if (ev.target.closest && ev.target.closest("a.back")) { volverClick = true; setTimeout(() => { volverClick = false; }, 600); } }, true);
   const etiqueta = from => {
     if (from.startsWith("j/")) return "← Volver al jugador";
     if (from.startsWith("a/")) return "← Volver al partido";
@@ -8721,9 +8723,18 @@ JS = r"""
     const hay = window.LabSec ? window.LabSec.hay : x => !!document.getElementById(x);   // la ficha puede seguir en su <template>
     if (id && !hay(id) && hay(id + "-final")) id += "-final";
     if (!home.hidden) posLista[prev || ""] = scrollY;   // por dónde iba en la lista, para volver ahí con «Atrás» (17/12/2026)
-    const volviendo = !!(pila.length && pila[pila.length - 1] === id);
+    // 20/12/2026: llegar a la ficha que está en lo alto de la pila solo es «volver» si se vuelve de verdad (el enlace «Volver»
+    // o el botón Atrás del navegador); si se pulsa un escudo o un nombre que lleva al mismo sitio (jugador → su equipo, partido
+    // → su equipo) es un paso adelante y el origen se conserva. Cada entrada del historial lleva un número en history.state
+    const atras = (() => {
+      let st = null; try { st = history.state; } catch (e) {}
+      if (st && typeof st.lab === "number") { const r = st.lab < ultNav; ultNav = st.lab; return r || volverClick; }
+      try { history.replaceState({lab: ++nHist}, ""); ultNav = nHist; return volverClick; } catch (e) { return true; }
+    })();
+    volverClick = false;
+    const volviendo = !!(pila.length && pila[pila.length - 1] === id) && atras;
     const from = prev; prev = id;
-    if (pila.length && pila[pila.length - 1] === id) pila.pop();
+    if (volviendo) pila.pop();
     else if (from && from !== id) { pila.push(from); if (pila.length > 60) pila.shift(); }
     const ret = pila[pila.length - 1] || "";
     document.querySelectorAll(".detail").forEach(d => { d.hidden = true; });

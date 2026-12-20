@@ -188,11 +188,10 @@ def goles_jugadores(out: dict, db_path, season: str) -> int:
     ps = _plantilla(season, db_path, set(m.match_id))
     ids = _ids(ps)
     n = 0
-    for (t, nombre), x in g.groupby(["team", "jugador"]):
+    g["pid"] = [ids.get((t, j)) or ids.get(("", j)) for t, j in zip(g.team, g.jugador)]
+    g = g[g.pid.notna() & g.pid.isin(list(out))]          # un jugador que cambió de equipo junta los goles de todos
+    for pid, x in g.groupby("pid"):
         if len(x) < MIN_GOLES:
-            continue
-        pid = ids.get((t, nombre)) or ids.get(("", nombre))
-        if not pid or pid not in out:
             continue
         x = x.assign(jor_=x.match_id.map(lambda k: int(jor.get(k) or 0)), fec_=x.match_id.map(lambda k: str(fec.get(k) or "")))
         x = x.sort_values(["fec_", "minuto"])
@@ -200,7 +199,7 @@ def goles_jugadores(out: dict, db_path, season: str) -> int:
         for r in x.itertuples():
             pas = r.asistente if isinstance(r.asistente, str) and r.asistente else ""
             filas.append([r.jor_, r.match_id, _cid(r.rival), N.corto(r.rival), _minuto(float(r.minuto)), int(r.tipo), int(r.cu),
-                          pas, (ids.get((t, pas)) or ids.get(("", pas)) or "") if pas else ""])
+                          pas, (ids.get((r.team, pas)) or ids.get(("", pas)) or "") if pas else ""])
         out[pid]["fdg"] = {"g": filas, "l": liga}
         n += 1
     return n
@@ -471,7 +470,7 @@ CSS = """
 .fd-gr .fd-dim { color: var(--fd-mut); }
 .fd-gr .fd-m { display: none; }
 /* lesiones y bajas */
-.fd-res { margin: 0 0 6px; padding: 12px 14px; background: #fff; box-shadow: inset 5px 0 0 var(--fd-amb), 0 1px 0 rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); font: 600 15px/1.5 var(--fd-l); color: var(--fd-navy); text-align: left; }
+.fd-res { margin: 0 0 6px; padding: 12px 14px; background: #fff; box-shadow: inset 5px 0 0 var(--fd-amb), 0 1px 0 rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); font: 600 15px/1.5 var(--fd-l); color: var(--fd-navy); text-align: justify; }
 .fd-res .fd-sep { color: #c98f1d; font-weight: 700; }
 .fd-res .fd-ahora { background: var(--fd-amb-l); padding: 1px 6px; }
 .fd-tira-t { margin: 10px 0 0; font: 700 11px var(--fd-e); text-transform: uppercase; letter-spacing: .09em; color: var(--fd-mut); }
@@ -641,7 +640,7 @@ JS_FD = r"""
   function bajas(J) {
     const B = J.fdb, E = B.e.slice().sort((a, b) => a.d < b.d ? 1 : -1), hoy = hoyS();   // la más reciente, arriba
     const perd = E.reduce((a, x) => a + x.p.length, 0), act = E.find(x => !x.h);
-    const trozos = [`${W(w(E.length))} ${E.length === 1 ? "baja" : "bajas"} esta temporada`,
+    const trozos = [`${W(w(E.length, "una"))} ${E.length === 1 ? "baja" : "bajas"} esta temporada`,
       perd ? `se ha perdido ${w(perd)} ${perd === 1 ? "partido" : "partidos"}` : "no se ha perdido ningún partido"];
     if (act) trozos.push(`<span class="fd-ahora">ahora mismo, ${estado(act.m)}${act.v ? `: vuelta prevista el ${dl(act.v)}` : ""}</span>`);
     const resumen = `<p class="fd-res">${trozos.join('<span class="fd-sep"> · </span>')}</p>`;

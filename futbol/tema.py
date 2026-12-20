@@ -257,8 +257,9 @@ a.pl:hover, a.pl:focus-visible, a.en-a:hover, a.en-a:focus-visible, a.eq-lk:hove
   a.back::after { inset: -11px -8px; } .lab-sh::after { inset: -7px -3px; } .jnav button::after { inset: -6px -3px; }
   button.tx-pin::after { inset: -12px; border-radius: 50%; }
   /* a 44 px (x4, 18/12/2026): los nombres que se pulsan crecen hacia arriba y abajo sin moverse, y los botones de verdad miden 44 */
-  :is(a.pl, a.en-a, a.tx-a, a.tx-cra, a.lu-a, a.jp-tl, a.fh-n, .tn > a, a.vst-a, a.h2x-cr) { position: relative; }
-  :is(a.pl, a.en-a, a.tx-a, a.tx-cra, a.lu-a, a.jp-tl, a.fh-n, .tn > a, a.vst-a, a.h2x-cr)::after { content: ""; position: absolute; inset: -12px -3px; }
+  :is(a.pl, a.en-a, a.tx-a, a.tx-cra, a.lu-a, a.jp-tl, a.fh-n, .tn > a, a.vst-a, a.h2x-cr, .ld-o a) { position: relative; }
+  :is(a.pl, a.en-a, a.tx-a, a.tx-cra, a.lu-a, a.jp-tl, a.fh-n, .tn > a, a.vst-a, a.h2x-cr, .ld-o a)::after { content: ""; position: absolute; inset: -12px -3px; }
+  .detail > a.back:not(.lab-b1) { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }   /* el «Volver» del pie, como el de arriba (20/12/2026) */
   a.lu-a::after, a.tx-cra::after { inset: -8px; }
   .jnav button, .jnav select, .jnow, select.tu-s, select.st-col, select.st-team, .tx-cp-sel select, .tx-cp-sel, button.st-more, .tx-play,
   .fe-pk-b input, .fe-chips button, .lgx-l, a.lab-b1, button.lab-sh { min-height: 44px; }
@@ -288,8 +289,8 @@ img { color-scheme: normal; }
 /* textos con degradado y textos en el color de la liga o del equipo: que se lean sobre oscuro */
 /* tarjetas: sombra suave y un pequeño salto al pasar por encima de lo que se pulsa */
 .box, .panel, .qi, .tb { box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); }
-a.tm-c, a.ld, a.en-p, a.ur, a.rc-t, .tb { transition: transform .16s ease, box-shadow .16s ease; }
-a.tm-c:hover, a.ld:hover, a.ur:hover, .tb:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -12px rgba(18,38,58,.55); }
+a.tm-c, .ld, a.en-p, a.ur, a.rc-t, .tb { transition: transform .16s ease, box-shadow .16s ease; }
+a.tm-c:hover, .ld:hover, a.ur:hover, .tb:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -12px rgba(18,38,58,.55); }
 :focus-visible { outline: 3px solid #2f6fbf; outline-offset: 2px; }
 /* redacción justificada (9/12/2026): lo marca el script en los párrafos y viñetas de texto largo alineados a la izquierda */
 .just { text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }

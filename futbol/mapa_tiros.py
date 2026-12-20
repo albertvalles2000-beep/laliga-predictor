@@ -168,7 +168,7 @@ CSS = """
   .mtc .mtc-bs { display: flex; flex-wrap: nowrap; gap: 6px; padding: 2px 2px 5px; margin: -2px -2px -5px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .mtc .mtc-bs::-webkit-scrollbar { display: none; }
   .mtc .mtc-ch button { height: 40px; min-height: 44px; } .mtc .mtc-ch.pp button { height: auto; }
-} @media (max-width: 560px) { .mtc .mtc-foco button { padding: 8px 9px; font-size: 11.5px; } .mtc .mtc-who { grid-template-columns: minmax(0, 1fr); } .mtc .mtc-st { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+} @media (max-width: 560px) { .mtc .mtc-foco button { padding: 8px 9px; font-size: 11.5px; } .mtc .mtc-who { grid-template-columns: minmax(0, 1fr); } .mtc .mtc-sel select { flex: 1 1 100%; min-height: 44px; } .mtc .mtc-st { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: no-preference) {
   .mtc svg.mtc-p circle.in { animation: mtc-in .45s cubic-bezier(.2,.8,.2,1.3) backwards; animation-delay: calc(var(--i, 0) * 3ms); transform-box: fill-box; transform-origin: center; }
   @keyframes mtc-in { from { opacity: 0; transform: scale(.2); } }
@@ -210,12 +210,12 @@ JS = r"""<script>
   function monta(caja, D) {
     const T = D.r, J = D.j, EQ = D.eq, NP = D.n;
     const yo = D.k.indexOf(caja.dataset.t);   // el equipo de la ficha; -1 en Estadísticas
-    const quien = s => T.filter(r => r[0] === s.t && (s.j < 0 || r[1] === s.j));
+    const quien = s => T.filter(r => s.todo ? r[1] === s.j : r[0] === s.t && (s.j < 0 || r[1] === s.j));   // «todo»: el jugador de la ficha con los tiros de todos sus equipos de la temporada
     const golesDe = t => { const c = {}; T.forEach(r => { if ((t < 0 || r[0] === t) && r[1] >= 0) { const k = r[0] + ':' + r[1]; c[k] = c[k] || [r[0], r[1], 0, 0]; c[k][2] += r[4] === 0; c[k][3]++; } });
       return Object.values(c).sort((a, b) => b[2] - a[2] || b[3] - a[3]); };
     let A, B;
     const jj = caja.dataset.j ? J.indexOf(caja.dataset.j) : -1;   // el jugador de la ficha de jugador (17/12/2026)
-    if (yo >= 0) { A = {t: yo, j: jj}; B = {t: -2, j: -1}; }   // en la ficha: el equipo (o el jugador), sin comparar hasta que se elige otro
+    if (yo >= 0) { A = {t: yo, j: jj, todo: jj >= 0}; B = {t: -2, j: -1}; }   // en la ficha: el equipo (o el jugador), sin comparar hasta que se elige otro
     else { const g = golesDe(-1), o = g.find(x => x[0] !== g[0][0]) || g[1]; A = {t: g[0][0], j: g[0][1]}; B = {t: o[0], j: o[1]}; }
     const S = {m: 'p', a: A, b: B, F: filtro(), foco: ''};
     const optsEq = (sel, sin) => (sin ? `<option value="-2"${sel === -2 ? ' selected' : ''}>Sin comparar</option>` : '') + EQ.map((t, i) => `<option value="${i}"${i === sel ? ' selected' : ''}>${esc(t)}</option>`).join('');
@@ -303,6 +303,7 @@ JS = r"""<script>
     }
     caja.addEventListener('change', ev => { const s = ev.target.closest('select'); if (!s) return;
       const w = s.closest('[data-w]').dataset.w, sels = s.parentNode.querySelectorAll('select');
+      S[w].todo = false;
       if (s === sels[0]) { S[w].t = +s.value; S[w].j = -1; sels[1].innerHTML = optsJug(S[w].t, -1); } else S[w].j = +s.value;
       dibuja(); });
     caja.addEventListener('click', ev => {
