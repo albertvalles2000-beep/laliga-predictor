@@ -6160,29 +6160,39 @@ def _porque_apuesta(market: str, outcome: str, h: str, a: str, cm) -> str:
         # si la apuesta va con el que no es favorito (hándicap a favor o doble oportunidad), el motivo habla de él:
         # «El Sevilla gana en el 65 %» debajo de «Hándicap Málaga +1,5» parecía decir lo contrario
         otro = a if fav == h else h
+        from .porque import _cada
+        ok = lambda v: v is not None and v == v
         mm = _re_hcp.match(market)
-        if mm:
-            eq = h if mm.group(1) == "L" else a
-            rival = a if eq == h else h
-            # «+1,5 sí» protege a ese equipo; «-1,5 no» protege a su rival; en los dos casos le vale perder por n
-            protegido = eq if (mm.group(2), outcome) == ("+", "sí") else rival if (mm.group(2), outcome) == ("-", "no") else None
-            if protegido == otro:
-                n = int(mm.group(3))
-                return f"{Al(otro)} le vale perder por {('un gol', 'dos goles', 'tres goles')[min(n, 3) - 1]}."
+        if mm:      # lo que tiene que pasar para ganar el hándicap, dicho como lo diría una casa
+            lado, sg, n = mm.group(1), mm.group(2), int(mm.group(3))
+            if outcome == "no":     # «Racing +1,5: No» es lo mismo que el rival a -1,5
+                lado, sg = ("V" if lado == "L" else "L"), ("-" if sg == "+" else "+")
+            eq = h if lado == "L" else a
+            goles = lambda k: "un gol" if k == 1 else f"{_nl(k)} goles"
+            que = (f"{El(eq)} gana por {_nl(n + 1)} o más goles" if sg == "-" else
+                   f"{El(eq)} no pierde por más de {goles(n)}")
+            pp = d.get((market, outcome))
+            return f"{que} {_cada(float(pp))}." if ok(pp) else f"{que}."
+        if market == "1X2":
+            if outcome == "X":
+                return f"El empate sale {_cada(px)}." if px == px else ""
+            k, t = (p1, h) if outcome == "1" else (p2, a)
+            return f"{El(t)} gana {_cada(k)}."
+        if market == "DNB":
+            t, pw, pl = (h, p1, p2) if outcome == "1" else (a, p2, p1)
+            if pw >= pl:
+                return f"{El(t)} gana más de lo que pierde: si empatan, se devuelve."
+            return f"{El(t)} no pierde {_cada(1 - pl)} y el empate se devuelve."
         if market == "DOBLE" and ((outcome == "1X" and otro == h) or (outcome == "X2" and otro == a)):
             return f"{Al(otro)} le vale el empate."
         if market == "DOBLE" and outcome == "12" and px == px:     # gana si no hay empate: el motivo es el empate
-            if px < 0.25:
-                return f"El empate solo tiene un {100 * px:.0f}\u00a0% de opciones."
-            # con un empate del 37 % el «solo» engañaba: se dan las opciones de los dos
-            return f"{El(fav)} parte con un {100 * pf:.0f}\u00a0% y {nombres.el(otro, False)}, con un {100 * min(p1, p2):.0f}\u00a0%."
+            return f"Hay ganador {_cada(1 - px)}."
         if market == "DOBLE" and outcome in ("1X", "X2"):      # la apuesta es el favorito o empate: se cuenta lo que cubre
-            from .porque import _cada
             pd_ = d.get(("DOBLE", outcome))
-            pd_ = float(pd_) if pd_ is not None and pd_ == pd_ else (p1 + px if outcome == "1X" else p2 + px)
+            pd_ = float(pd_) if ok(pd_) else (p1 + px if outcome == "1X" else p2 + px)
             if pd_ == pd_:
                 return f"{El(h if outcome == '1X' else a)} gana o empata {_cada(pd_)}."
-        return f"{El(fav)} parte con un {100 * pf:.0f}\u00a0% de opciones."
+        return ""
     z = cm[cm.market.isin(["L_TOT0.5", "V_TOT0.5"]) & (cm.outcome == "menos")].set_index("market")
     col = "prob_raw" if "prob_raw" in cm.columns else "prob"
     if fam in ("TOT", "BTTS", "H1", "H2", "EXACTOS", "PAR") and {"L_TOT0.5", "V_TOT0.5"} <= set(z.index):
@@ -6654,8 +6664,9 @@ def pick_of_day(prev: list) -> str:
         sid_ = slug(x[5]) if len(x) > 5 and x[5] else ""
         signo = {0: f"gana {nombres.el(x[0])}", 1: "empate", 2: f"gana {nombres.el(x[1])}"}[k]
         pk = pct3([x[2], x[3], x[4]])[k]      # el motivo en una frase corta, como en Primera (10/12/2026)
-        porque = (f"El empate tiene un {pk:.0f}\u00a0% de opciones." if k == 1 else
-                  f"{nombres.el(x[0] if k == 0 else x[1], True)} parte con un {pk:.0f}\u00a0% de opciones.")
+        from .porque import _cada
+        porque = (f"El empate sale {_cada(pk / 100)}." if k == 1 else
+                  f"{nombres.el(x[0] if k == 0 else x[1], True)} gana {_cada(pk / 100)}.")
         return (f"<a class='potd' href='#{sid_}'><span class='pz-cr'>{crests.img(x[0], 48)}{crests.img(x[1], 48)}</span>"
                 f"<span class='pl'>Fijo de la jornada</span><span class='pv'><b>{'1X2'[k]} · {e(signo[0].upper() + signo[1:])}</b>{e(x[0])} – {e(x[1])}"
                 f"<small class='pw'>{e(porque)}</small></span>"
