@@ -377,11 +377,33 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   un patrón»). Patrón: cada bloque con su título y lo principal a la vista (**ningún bloque es solo un botón**); solo se
   pliega el detalle largo dentro de un bloque; cada dato, una vez por pestaña; mismas piezas para lo mismo; todo nombre
   pulsable. **Resumen**: «El partido en 30 segundos» (lo que se llamaba «El planteamiento»; el nombre lo pidió él),
-  abierto y con nombres pulsables, junto a Claves en números · Once probable y Bajas (con título) · Cómo llegan · Cara a
-  cara y En juego hoy · El duelo (bloque normal, abierto) · En la prensa (abierto, abajo, con todas las noticias plegadas)
-  · la nota del once. **Análisis**: La actualidad (antes «El contexto», arriba y abierta, sin cajas pastel) · Dónde se
-  decide y Cómo puede ir (tarjetas cortas y el texto de la previa debajo, una sola vez) · Dónde puede fallar · Lo que
-  esperamos (cinco cifras y tesis) · Cómo juega cada uno · Los onces (sin bajas) · A favor y en contra, todo abierto.
+  abierto y con nombres pulsables, y debajo **«Nuestra recomendación»** (las dos apuestas, con la pieza de la ficha
+  jugada: cuota en etiqueta ámbar o azul marino, y «Por qué, combinadas y más» que lleva a Apuestas), junto a Claves en
+  números (sin «Lo más seguro», que sigue en Apuestas) · Once probable y Bajas (con título) · Cómo llegan (con el texto
+  de la actualidad de la previa encima de las cifras; las casillas de puesto dicen «Goles: 26 a favor, 17 en contra»,
+  porque «20-24» no se entendía) · Cara a cara y En juego hoy · El duelo (bloque normal, abierto) · En la prensa
+  (abierto, abajo, con todas las noticias plegadas) · la nota del once. **Análisis** empieza por Dónde se decide
+  (20/12 noche: «La actualidad» arriba «no tenía sentido»; fuera también la etiqueta de la columna y las cuatro cajitas)
+  y Cómo puede ir (tarjetas cortas y el texto de la previa debajo, una sola vez) · Dónde puede fallar · Lo que esperamos
+  (cinco cifras y tesis) · Cómo juega cada uno · Los onces (sin bajas) · A favor y en contra, todo abierto. En la
+  ficha jugada, la previa plegada sigue el mismo orden y la actualidad va al final como «Cómo llegaban».
   **Apuestas**: billete · «Lo más seguro» (antes «Otras opciones probables», con raya ámbar y Anton) · Combinadas
   abiertas (la combinada a la carta, plegada) · Jugadores con los tres primeros a la vista. En Todos los mercados, «El
-  cruce» deja solo «Lo que más destaca» y un enlace a «A favor y en contra». Después, el mismo patrón en la ficha jugada.
+  cruce» deja solo «Lo que más destaca» y un enlace a «A favor y en contra», y **«Cifras previstas»** (antes
+  «Estadísticas previstas», no le gustaba) va con la pieza de «El partido en cifras» de la ficha jugada: media con un
+  decimal, el margen pequeño debajo y las faltas en total. Las tres, la A del boceto del 20/12 noche («todo la A»).
+  Después, el mismo patrón en la ficha jugada.
+- Decisiones del 20/12/2026 (tarde y noche):
+  - Aprobado (menos el punto de los penaltis en «Marcará», que espera): el plan de datos al día está en
+    `docs/servidor.md`; el rótulo «La previa acertó…» y las notas de confianza de las tesis («por debajo del modelo»)
+    van solo en Interno; tarjetas × 0,934 desde la jornada 32, solo en Primera (`ml.FINAL_TARJETAS`); y se rehace el
+    histórico de las combinadas sin hándicap asiático, con `sgp_cal` ajustada sobre la prob sin corregir (hecho el
+    20/12 noche). Las «Con más cuota» ya jugadas que llevaban hándicap asiático (guardadas antes del 19/12) no se
+    reescriben.
+  - Entrenadores: las cabeceras de los partidos jugados enseñan al entrenador de ese día (solo es pulsable si sigue).
+    Elche: Eduardo Coudet desde el 21/12; Pepe Contreras queda como interino del 6/12 al 20/12 en «Sus entrenadores».
+  - **«Equipos en cifras»** en Estadísticas (pedido suyo: «los córners que tira cada equipo, faltas, tarjetas… todo»;
+    «haz como tú creas»): A «Ranking por cifra» a la vista (pestañas por cifra, lo que hace y lo que le hacen, por
+    partido o total, casa o fuera, el primero en grande y los equipos en barras con la media de la liga) y B «Tabla
+    completa» plegada debajo, en lugar de la tabla de equipos de antes. Primera y Segunda (y Liga F si hay datos). La
+    clasificación no se toca.
