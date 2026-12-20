@@ -1,16 +1,6 @@
 {
- "hecho": "2026-12-20T17:59:27.426183+01:00",
+ "hecho": "2026-12-20T18:30:52.045170+01:00",
  "resultados": [
-  {
-   "nivel": "error",
-   "donde": "Primera",
-   "texto": "Sin resultado cargado: Celta de Vigo-Atlético de Madrid"
-  },
-  {
-   "nivel": "error",
-   "donde": "Segunda",
-   "texto": "Sin resultado cargado: Tenerife-Real Oviedo"
-  },
   {
    "nivel": "ok",
    "donde": "Primera",
@@ -34,7 +24,7 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las 47 bajas registradas tienen su fuente."
+   "texto": "Las 46 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
@@ -94,12 +84,12 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las apuestas de los 5 partidos por jugar no se contradicen."
+   "texto": "Las apuestas de los 4 partidos por jugar no se contradicen."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Las apuestas de los 5 partidos por jugar no se contradicen."
+   "texto": "Las apuestas de los 4 partidos por jugar no se contradicen."
   },
   {
    "nivel": "ok",

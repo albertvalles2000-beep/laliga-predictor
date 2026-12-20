@@ -112,8 +112,33 @@
    "mid": "2026-27_Tenerife_RealOviedo",
    "sid": "p-2026-27-tenerife-realoviedo-final",
    "ko": "2026-12-20 16:15:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    0,
+    0
+   ],
+   "p": [
+    0.4261266634790752,
+    0.27205702463693265,
+    0.30181631188399227
+   ],
+   "st": {
+    "tiros": [
+     14,
+     9
+    ],
+    "puerta": [
+     2,
+     3
+    ],
+    "corners": [
+     9,
+     1
+    ]
+   },
+   "gol": [
+    [],
+    []
+   ]
   },
   {
    "home": "Albacete",
@@ -966,7 +991,7 @@
    "md": 19,
    "n": 12,
    "w": 8,
-   "pend": 5
+   "pend": 4
   }
  },
  "jstats": {
@@ -1097,10 +1122,10 @@
    2
   ],
   "19": [
-   6,
+   7,
    19,
    2,
-   2,
+   3,
    2
   ]
  },
@@ -1601,32 +1626,40 @@
     ]
    ]
   },
-  "2026-27_LasPalmas_CeltaB": {
+  "2026-27_Cádiz_Sabadell": {
    "st": {
     "tiros": [
-     17,
-     17
+     13,
+     15
     ],
     "puerta": [
-     4,
-     4
+     5,
+     2
     ],
     "corners": [
-     6,
+     5,
      6
     ],
-    "pos": 50
+    "pos": 48
    },
    "gol": [
     [
      [
-      "Jefté",
+      "Antonio Cordero",
+      1
+     ],
+     [
+      "Ibon Sánchez",
       1
      ]
     ],
     [
      [
-      "Ángel Arcos",
+      "Miquel Codina",
+      1
+     ],
+     [
+      "Alain Ribeiro",
       1
      ]
     ]
@@ -1670,45 +1703,6 @@
      ],
      [
       "Alejandro Camacho",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Cádiz_Sabadell": {
-   "st": {
-    "tiros": [
-     13,
-     15
-    ],
-    "puerta": [
-     5,
-     2
-    ],
-    "corners": [
-     5,
-     6
-    ],
-    "pos": 48
-   },
-   "gol": [
-    [
-     [
-      "Antonio Cordero",
-      1
-     ],
-     [
-      "Ibon Sánchez",
-      1
-     ]
-    ],
-    [
-     [
-      "Miquel Codina",
-      1
-     ],
-     [
-      "Alain Ribeiro",
       1
      ]
     ]
@@ -1891,102 +1885,6 @@
     ]
    ]
   },
-  "2026-27_Almería_Valladolid": {
-   "st": {
-    "tiros": [
-     29,
-     8
-    ],
-    "puerta": [
-     9,
-     3
-    ],
-    "corners": [
-     10,
-     1
-    ],
-    "pos": 65
-   },
-   "gol": [
-    [
-     [
-      "Sergio Arribas",
-      1
-     ]
-    ],
-    [
-     [
-      "Adrián Arnun",
-      3
-     ]
-    ]
-   ]
-  },
-  "2026-27_Sabadell_LasPalmas": {
-   "st": {
-    "tiros": [
-     14,
-     9
-    ],
-    "puerta": [
-     5,
-     4
-    ],
-    "corners": [
-     5,
-     3
-    ],
-    "pos": 51
-   },
-   "gol": [
-    [
-     [
-      "Urri",
-      1
-     ],
-     [
-      "Nikolai Óbolo",
-      1
-     ]
-    ],
-    [
-     [
-      "Manu Fuster",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Ceuta_Eibar": {
-   "st": {
-    "tiros": [
-     16,
-     10
-    ],
-    "puerta": [
-     2,
-     4
-    ],
-    "corners": [
-     7,
-     7
-    ],
-    "pos": 52
-   },
-   "gol": [
-    [],
-    [
-     [
-      "Jon Magunacelaya",
-      1
-     ],
-     [
-      "Javier Martón",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Burgos_Girona": {
    "st": {
     "tiros": [
@@ -2065,6 +1963,102 @@
     ]
    ]
   },
+  "2026-27_Sabadell_LasPalmas": {
+   "st": {
+    "tiros": [
+     14,
+     9
+    ],
+    "puerta": [
+     5,
+     4
+    ],
+    "corners": [
+     5,
+     3
+    ],
+    "pos": 51
+   },
+   "gol": [
+    [
+     [
+      "Urri",
+      1
+     ],
+     [
+      "Nikolai Óbolo",
+      1
+     ]
+    ],
+    [
+     [
+      "Manu Fuster",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Ceuta_Eibar": {
+   "st": {
+    "tiros": [
+     16,
+     10
+    ],
+    "puerta": [
+     2,
+     4
+    ],
+    "corners": [
+     7,
+     7
+    ],
+    "pos": 52
+   },
+   "gol": [
+    [],
+    [
+     [
+      "Jon Magunacelaya",
+      1
+     ],
+     [
+      "Javier Martón",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Almería_Valladolid": {
+   "st": {
+    "tiros": [
+     29,
+     8
+    ],
+    "puerta": [
+     9,
+     3
+    ],
+    "corners": [
+     10,
+     1
+    ],
+    "pos": 65
+   },
+   "gol": [
+    [
+     [
+      "Sergio Arribas",
+      1
+     ]
+    ],
+    [
+     [
+      "Adrián Arnun",
+      3
+     ]
+    ]
+   ]
+  },
   "2026-27_Albacete_Mallorca": {
    "st": {
     "tiros": [
@@ -2094,6 +2088,26 @@
       1
      ]
     ]
+   ]
+  },
+  "2026-27_Tenerife_RealOviedo": {
+   "st": {
+    "tiros": [
+     14,
+     9
+    ],
+    "puerta": [
+     2,
+     3
+    ],
+    "corners": [
+     9,
+     1
+    ]
+   },
+   "gol": [
+    [],
+    []
    ]
   }
  },
@@ -2189,22 +2203,22 @@
    "mv": -1
   },
   {
+   "team": "Real Oviedo",
+   "pj": 19,
+   "pts": 26,
+   "dg": -1,
+   "gf": 24,
+   "form": "PEPGE",
+   "mv": 0
+  },
+  {
    "team": "Sabadell",
    "pj": 19,
    "pts": 25,
    "dg": 0,
    "gf": 17,
    "form": "EEEEG",
-   "mv": 3
-  },
-  {
-   "team": "Real Oviedo",
-   "pj": 18,
-   "pts": 25,
-   "dg": -1,
-   "gf": 24,
-   "form": "PPEPG",
-   "mv": -1
+   "mv": 2
   },
   {
    "team": "Sporting Gijón",
@@ -2217,11 +2231,11 @@
   },
   {
    "team": "Tenerife",
-   "pj": 18,
-   "pts": 23,
+   "pj": 19,
+   "pts": 24,
    "dg": -3,
    "gf": 21,
-   "form": "EPEGP",
+   "form": "PEGPE",
    "mv": -1
   },
   {
@@ -2369,7 +2383,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-20T18:08:03.827327+01:00",
+ "updated": "2026-12-20T18:29:15.119278+01:00",
  "datos": [
   {
    "t": "Castellón",
@@ -2460,12 +2474,12 @@
  "cifras": {
   "liga": "Segunda",
   "temporada": "2026-27",
-  "partidos": 204,
+  "partidos": 205,
   "goles": 550,
   "local": 93,
-  "empates": 52,
+  "empates": 53,
   "fuera": 59,
-  "cero": 115,
+  "cero": 117,
   "goleadas": 24,
   "remontadas": 30,
   "descuento": 31,

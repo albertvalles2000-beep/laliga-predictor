@@ -103,8 +103,33 @@
    "mid": "2026-27_CeltadeVigo_AtléticodeMadrid",
    "sid": "p-2026-27-celtadevigo-atleticodemadrid-final",
    "ko": "2026-12-20 16:15:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    0,
+    2
+   ],
+   "p": [
+    0.2507362188595101,
+    0.27573334938007804,
+    0.47353043176041193
+   ],
+   "st": {
+    "tiros": [
+     13,
+     17
+    ],
+    "puerta": [
+     3,
+     6
+    ],
+    "corners": [
+     6,
+     8
+    ]
+   },
+   "gol": [
+    [],
+    []
+   ]
   },
   {
    "home": "Rayo Vallecano",
@@ -844,7 +869,7 @@
    "md": 17,
    "n": 10,
    "w": 3,
-   "pend": 5
+   "pend": 4
   }
  },
  "jstats": {
@@ -961,11 +986,11 @@
    1
   ],
   "17": [
-   5,
-   18,
+   6,
+   20,
    3,
    0,
-   2
+   3
   ],
   "23": [
    2,
@@ -1181,48 +1206,6 @@
   ]
  },
  "jugados": {
-  "2026-27_RayoVallecano_AthleticClub": {
-   "st": {
-    "tiros": [
-     15,
-     9
-    ],
-    "puerta": [
-     6,
-     6
-    ],
-    "corners": [
-     3,
-     7
-    ],
-    "pos": 50
-   },
-   "gol": [
-    [],
-    [
-     [
-      "Iñigo Ruiz de Galarreta",
-      1
-     ],
-     [
-      "Beñat Gerenabarrena",
-      1
-     ],
-     [
-      "Álex Berenguer",
-      1
-     ],
-     [
-      "Oihan Sancet",
-      1
-     ],
-     [
-      "Aymeric Laporte",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Elche_Sevilla": {
    "st": {
     "tiros": [
@@ -1680,6 +1663,26 @@
     ]
    ]
   },
+  "2026-27_CeltadeVigo_AtléticodeMadrid": {
+   "st": {
+    "tiros": [
+     13,
+     17
+    ],
+    "puerta": [
+     3,
+     6
+    ],
+    "corners": [
+     6,
+     8
+    ]
+   },
+   "gol": [
+    [],
+    []
+   ]
+  },
   "2026-27_RayoVallecano_Málaga": {
    "st": {
     "tiros": [
@@ -1737,11 +1740,11 @@
   },
   {
    "team": "Atlético de Madrid",
-   "pj": 17,
-   "pts": 35,
-   "dg": 15,
-   "gf": 37,
-   "form": "GGPPE",
+   "pj": 18,
+   "pts": 38,
+   "dg": 17,
+   "gf": 39,
+   "form": "GPPEG",
    "mv": 0
   },
   {
@@ -1854,11 +1857,11 @@
   },
   {
    "team": "Celta de Vigo",
-   "pj": 16,
+   "pj": 17,
    "pts": 14,
-   "dg": -5,
+   "dg": -7,
    "gf": 14,
-   "form": "EPPPE",
+   "form": "PPPEP",
    "mv": 0
   },
   {
@@ -1970,7 +1973,7 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-20T17:56:38.089722+01:00",
+ "updated": "2026-12-20T18:20:50.419767+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -1988,14 +1991,14 @@
    "txt": "entre los que juegan: el equipo más veterano de Primera."
   },
   {
-   "t": "Barcelona",
-   "k": "27 puntos en casa",
-   "txt": "nadie ha sumado tantos en su estadio."
+   "t": "Atlético de Madrid",
+   "k": "8 porterías a cero",
+   "txt": "en lo que va de temporada: nadie ha dejado su portería a cero tantas veces."
   },
   {
    "t": "Barcelona",
-   "k": "24 puntos fuera de casa",
-   "txt": "el mejor visitante de Primera."
+   "k": "27 puntos en casa",
+   "txt": "nadie ha sumado tantos en su estadio."
   },
   {
    "t": "Barcelona",
@@ -2006,6 +2009,11 @@
    "t": "Real Madrid",
    "k": "14 goles encajados",
    "txt": "en 17 partidos: la defensa menos goleada de Primera."
+  },
+  {
+   "t": "Barcelona",
+   "k": "8 victorias seguidas",
+   "txt": "la mejor racha que hay ahora en Primera."
   },
   {
    "t": "Málaga",
@@ -2051,12 +2059,12 @@
  "cifras": {
   "liga": "Primera",
   "temporada": "2026-27",
-  "partidos": 167,
-  "goles": 513,
+  "partidos": 168,
+  "goles": 515,
   "local": 69,
   "empates": 43,
-  "fuera": 55,
-  "cero": 85,
+  "fuera": 56,
+  "cero": 86,
   "goleadas": 37,
   "remontadas": 21,
   "descuento": 31,
