@@ -1,0 +1,237 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Albacete partía como ligero favorito y el empate tenía mucho sitio",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Albacete 39 %, empate 27 %, Mallorca 34 %; previa: «con el Albacete como ligero favorito y el empate con mucho sitio»"
+    },
+    {
+      "texto": "Se esperaba un partido de balón repartido y pocos goles",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Partido de balón repartido en el Carlos Belmonte» y «Se esperan pocos goles»"
+    },
+    {
+      "texto": "Se esperaba un Albacete que rematara algo más ante una defensa del Mallorca llena de bajas",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Albacete rematará algo más… ante una defensa visitante llena de bajas»"
+    },
+    {
+      "texto": "Se esperaba un primer gol que valiera mucho",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El primer gol valdrá mucho»"
+    },
+    {
+      "texto": "Empate a uno en el Carlos Belmonte",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 1-1; Marca y AS: el partido se jugó en el Carlos Belmonte"
+    },
+    {
+      "texto": "Cerdà adelantó al Mallorca en el 24'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 24' Goal, Josep Cerdà (Mallorca); AS: «en el 24»"
+    },
+    {
+      "texto": "El suplente Agus Medina igualó de penalti en el 87'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 64' entra Agus Medina; 87' Penalty - Scored, Agus Medina (MD da el 86', un minuto de diferencia)"
+    },
+    {
+      "texto": "El penalti fue por una falta de Darder que el árbitro pitó al verla en el monitor",
+      "tipo": "arbitro",
+      "estado": "ok",
+      "fuente": "MD (directo): «Penalti cometido por Sergi Darder… Decisión del VAR: Penalti Albacete»; MD crónica: «recibió una falta dentro del área de Darder… tras una intensa revisión a través del vídeo arbitraje»; Luis García (MD): «deciden que sea penalti… tras parar la jugada varias veces y verla en un monitor»"
+    },
+    {
+      "texto": "A Cerdà le anularon otro gol por una falta previa sobre Neva",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "MD crónica: «la jugada fue anulada por una falta previa a Neva»; AS: «otro gol anulado a Cerdá por falta previa»"
+    },
+    {
+      "texto": "Mariño hizo seis paradas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: paradas 6 / 0 (Albacete / Mallorca)"
+    },
+    {
+      "texto": "Dos de las paradas de Mariño fueron en mano a mano ante Luvumbo y Buksa",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "MD crónica: «mano a mano de Luvumbo con Mariño en el que salió ganador el portero» y «Buksa, en el minuto 65, dispuso de un cara a cara con Mariño… salió vencedor el portero»"
+    },
+    {
+      "texto": "El Albacete tuvo el 57 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 57 %"
+    },
+    {
+      "texto": "El Albacete remató diez veces por 16 del Mallorca",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 10 / 16"
+    },
+    {
+      "texto": "El único tiro entre los palos del Albacete fue el penalti",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 1 / 6; su único gol fue el penalti de Agus Medina"
+    },
+    {
+      "texto": "En la quiniela salió la X, el signo con menos opciones",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Resultado 1-1; probabilidades publicadas: empate 27 %, la más baja de las tres"
+    },
+    {
+      "texto": "Mariño evitó el 0-2",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "MD crónica: Mariño «evitó el segundo tanto del cuadro bermellón con una mano salvadora a disparo de Álex Sala»"
+    },
+    {
+      "texto": "Agus Medina empató al final",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 87' Penalty - Scored, Agus Medina"
+    },
+    {
+      "texto": "El Mallorca remató más que el Albacete, al revés de lo previsto",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Estadística 10 / 16; lectura punto por punto: ✗ «Albacete tira tanto o más que Mallorca»; previa: «El Albacete rematará algo más»"
+    },
+    {
+      "texto": "El Mallorca pasó más de una hora por delante en el marcador",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cronología: 0-1 en el 24', 1-1 en el 87' (63 minutos)"
+    },
+    {
+      "texto": "Sus llegadas fueron las más claras",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración (apoyada en 6 tiros a puerta del Mallorca por 1 del Albacete)"
+    },
+    {
+      "texto": "La defensa que llegaba con tantas bajas solo concedió un tiro entre los palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta del Albacete, 1; previa: defensa del Mallorca «en cuadro» con varias bajas"
+    },
+    {
+      "texto": "Valjent, que era duda, jugó el partido entero",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Previa: «Valjent, que acabó cojeando, es duda»; ESPN: Valjent en el once y sin cambio (los cambios del Mallorca fueron Luvumbo, Pablo Torre, Cerdà, David López y Buksa)"
+    },
+    {
+      "texto": "Al Albacete le faltó claridad",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración (MD: «con las ideas poco claras en el momento de buscar pases entre líneas»)"
+    },
+    {
+      "texto": "En la segunda parte Higinio remató desviado",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS: «su cabezazo no encontró portería en el 47»; MD directo: 47' remate de cabeza de Higinio Marín que se va por la derecha, centro de Bernabéu"
+    },
+    {
+      "texto": "Álex Rubio no acertó en el 55' con el balón franco que le dejó Bernabéu",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "MD (narración en directo): «55' Remate fallado por Álex Rubio (Albacete) remate con la derecha desde el centro del área… Asistencia de Daniel Bernabéu con un centro al área»; MD crónica: «otro centro de Bernabéu le puso el balón franco a Álex Rubio… pero el delantero blanco erró el remate»"
+    },
+    {
+      "texto": "Sí hubo pocos goles, dos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Marcador 1-1; tesis 7 [acierto]: goles_total <= 3, real 2"
+    },
+    {
+      "texto": "El que se adelantó estuvo cerca de llevarse el partido",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; el Mallorca marcó primero y ganaba hasta el 87' (AS: «una victoria que ya saboreaba»)"
+    },
+    {
+      "texto": "Los córners quedaron cinco a cuatro, dentro de lo previsto para los dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 5 / 4; tesis 4 y 6 [acierto] (al menos tres de cada uno)"
+    },
+    {
+      "texto": "Acertamos: el Albacete tuvo al menos el 45 % del balón: acabó con el 57 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto]: posesion_local >= 45, real 57.2"
+    },
+    {
+      "texto": "Acertamos: el Albacete remató diez veces (se esperaban al menos nueve)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto]: tiros_local >= 9, real 10"
+    },
+    {
+      "texto": "Acertamos: el Mallorca remató 16 veces (se esperaban al menos ocho)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto]: tiros_visitante >= 8, real 16"
+    },
+    {
+      "texto": "Acertamos: cinco córners del Albacete y cuatro del Mallorca (se esperaban al menos tres de cada uno)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 y 6 [acierto]: corners_local >= 3 (real 5), corners_visitante >= 3 (real 4)"
+    },
+    {
+      "texto": "Acertamos: partido de pocos goles: dos, por debajo del tope de tres",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [acierto]: goles_total <= 3, real 2"
+    },
+    {
+      "texto": "Fallamos: se esperaba que el Albacete rematara más que el Mallorca y fue al revés, diez por 16, aunque el Albacete pasó más de una hora por detrás",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✗ «Albacete tira tanto o más que Mallorca», real 10-16; cronología 0-1 del 24' al 87'"
+    },
+    {
+      "texto": "Fallamos: el Albacete solo tiró una vez entre los palos, el penalti del 87' (se esperaban al menos tres)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [fallo]: tiros_puerta_local >= 3, real 1; estadística a puerta 1; penalti en el 87'"
+    },
+    {
+      "texto": "Fallamos: Higinio y Álex Rubio fallaron dos ocasiones claras",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "MD crónica: remate desviado de Higinio «cuando lo más fácil era mandar el cuero al fondo de las redes» y el «balón franco» que erró Álex Rubio"
+    },
+    {
+      "texto": "Fallamos: la defensa del Mallorca, con varias bajas, no fue el punto débil que se esperaba: Valjent jugó y el Albacete apenas la inquietó",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: «Se decide en esa zaga del Mallorca» y «ante una defensa visitante llena de bajas»; tesis 3 [fallo]; Valjent titular sin cambio (ESPN); un solo tiro a puerta del Albacete"
+    },
+    {
+      "texto": "Fallamos: el Albacete era ligero favorito y empató",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Albacete 39 % frente a 34 %; resultado 1-1"
+    }
+  ],
+  "resumen": "38 afirmaciones comprobadas en el texto nuevo: 35 ok y 3 opinión, sin ninguna falsa ni sin fuente; la frase cambiada (Álex Rubio en el 55' con el balón franco de Bernabéu) la confirman la narración en directo y la crónica de Mundo Deportivo.",
+  "match_id": "2026-27_Albacete_Mallorca",
+  "clase": "cronica",
+  "huella": "1b2e89a21f2b3e4c7714d6060ac06ff26287263e44583befc440738fb43f852c",
+  "hecha": "2026-12-20T17:59:21.761159+00:00"
+}

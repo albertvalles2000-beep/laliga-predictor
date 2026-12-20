@@ -124,11 +124,21 @@
     "corners": [
      6,
      8
-    ]
+    ],
+    "pos": 41
    },
    "gol": [
     [],
-    []
+    [
+     [
+      "Dávid Hancko",
+      1
+     ],
+     [
+      "Marcos Llorente",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -169,6 +179,10 @@
      ],
      [
       "Jorge de Frutos",
+      1
+     ],
+     [
+      "En propia",
       1
      ]
     ],
@@ -852,7 +866,7 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 56,
+   "n": 58,
    "w": 29
   },
   "prueba": {
@@ -867,7 +881,7 @@
   },
   "jornada": {
    "md": 17,
-   "n": 10,
+   "n": 12,
    "w": 3,
    "pend": 4
   }
@@ -1082,6 +1096,22 @@
     "g",
     "51'",
     "Gol · 51'"
+   ]
+  ],
+  "Celta de Vigo|Atlético de Madrid": [
+   [
+    "away",
+    46.8,
+    "g",
+    "45'+2'",
+    "Gol · 45'+2'"
+   ],
+   [
+    "away",
+    89.0,
+    "g",
+    "84'",
+    "Gol · 84'"
    ]
   ],
   "Osasuna|Villarreal": [
@@ -1676,11 +1706,21 @@
     "corners": [
      6,
      8
-    ]
+    ],
+    "pos": 41
    },
    "gol": [
     [],
-    []
+    [
+     [
+      "Dávid Hancko",
+      1
+     ],
+     [
+      "Marcos Llorente",
+      1
+     ]
+    ]
    ]
   },
   "2026-27_RayoVallecano_Málaga": {
@@ -1707,6 +1747,10 @@
      ],
      [
       "Jorge de Frutos",
+      1
+     ],
+     [
+      "En propia",
       1
      ]
     ],
@@ -1973,7 +2017,7 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-20T18:20:50.419767+01:00",
+ "updated": "2026-12-20T19:13:59.077867+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -2066,8 +2110,8 @@
   "fuera": 56,
   "cero": 86,
   "goleadas": 37,
-  "remontadas": 21,
+  "remontadas": 22,
   "descuento": 31,
-  "con_minuto": 152
+  "con_minuto": 154
  }
 }

@@ -1,0 +1,201 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Previsión: partido abierto, con el Tenerife como ligero favorito por jugar en casa",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: «Partido abierto, con el Tenerife como ligero favorito por jugar en casa»; probabilidades publicadas Tenerife 43 %, empate 27 %, Oviedo 30 %"
+    },
+    {
+      "texto": "Se esperaba un Oviedo con algo más de balón ante un Tenerife metido en su campo",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Oviedo tendrá más la pelota y el Tenerife esperará en su campo»"
+    },
+    {
+      "texto": "Se esperaban llegadas en las dos áreas",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «habrá llegadas en las dos áreas»"
+    },
+    {
+      "texto": "Se esperaban goles en las dos porterías",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Cómo puede ir»: «Lo más probable es que haya goles en las dos porterías»"
+    },
+    {
+      "texto": "Había duda de cómo llegaría el Tenerife tras jugar la Copa el jueves en Andorra",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el Tenerife juega la Copa el jueves en Andorra»; «El jueves 17 visita al Andorra en la Copa»; Mundo Deportivo 20/12 confirma la eliminación del Andorra en Copa ante el Tenerife"
+    },
+    {
+      "texto": "Empate sin goles en el Heliodoro Rodríguez López",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final Tenerife 0 - 0 Real Oviedo (0-0 al descanso); Marca y El Comercio: se juega en el Heliodoro Rodríguez López"
+    },
+    {
+      "texto": "El Tenerife estuvo más cerca de marcar",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; la respalda El Comercio: «si alguno podría haberse adelantado ese sería el Tenerife»"
+    },
+    {
+      "texto": "Sobre todo en el primer cuarto de hora, un remate de Enric Gallego dio en el palo y Aarón Escandell sacó el balón sobre la línea",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "El Comercio, min. 14: córner que remata Enric Gallego a la madera y Aarón la saca en la línea; AS: balón al palo tras un córner (13')"
+    },
+    {
+      "texto": "Aarón despejó un disparo lejano de Krdzalic",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS: Krdzalic probó desde la frontal y el meta ovetense la mandó a córner con una buena parada (21'); El Comercio, min. 22"
+    },
+    {
+      "texto": "La más clara del Oviedo fue un tiro desviado de Chaira antes del descanso",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS: Ilyas se escapó de Jureskin y disparó desviado (37'); El Comercio, min. 38: «Cerca Ilyas de poner el 0-1»"
+    },
+    {
+      "texto": "La segunda parte fue lenta",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "El Comercio, min. 59: «un segundo tiempo de un ritmo bajísimo»; AS: «varios minutos de poca cosa»"
+    },
+    {
+      "texto": "Un Tenerife que apretó más al final",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS: «Ya con Gomis y Chapela, los locales se volcaron»; El Comercio, min. 94: el Tenerife «es el único que busca romper el 0-0»"
+    },
+    {
+      "texto": "El Tenerife remató 14 veces por nueve del Oviedo, pero solo dos entre los palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 14 / 9, a puerta 2 / 3"
+    },
+    {
+      "texto": "En la quiniela salió la X, el signo con menos opciones",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "El partido es el n.º 14 de la Quiniela del 20/12 (data/quiniela/2026-12-20.json); probabilidades publicadas 43 / 27 / 30: la X es la más baja; 0-0 final"
+    },
+    {
+      "texto": "El palo le negó el 1-0 al Tenerife",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "El Comercio, min. 14 (remate de Enric Gallego a la madera); AS (13')"
+    },
+    {
+      "texto": "El Oviedo apenas inquietó a Dani Martín",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; la respalda AS («a los de Raúl les estaba costando merodear a Dani Martín») y El Comercio (tiro de Chaira «fácil a las manos de Dani Martín», 42'). Ojo: el Oviedo tiró 3 veces a puerta, una más que el Tenerife, y ESPN da 4 paradas a Dani Martín"
+    },
+    {
+      "texto": "El Tenerife remató más que el Oviedo, como se esperaba",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: 13 tiros del Tenerife y 12 del Oviedo; lectura punto por punto: «Tenerife tira tanto o más que Real Oviedo» ✓ (14-9)"
+    },
+    {
+      "texto": "No se quedó esperando en su campo: tuvo la mitad del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Posesión del local 49 % (48,7); la lectura «no se quedó esperando en su campo» es valoración, respaldada por El Comercio, min. 35: «Mucha más presencia en campo rival del equipo local»"
+    },
+    {
+      "texto": "El Tenerife sacó nueve córners por uno del Oviedo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 9 / 1"
+    },
+    {
+      "texto": "El Tenerife no afinó y se topó con el palo de Enric Gallego y dos paradas de Aarón",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Paradas del Oviedo: 2 (estadística oficial); El Comercio: «El poste y un par de acciones de Aarón Escandell»; palo de Gallego, min. 14"
+    },
+    {
+      "texto": "La Copa del jueves no le pesó: fue el Tenerife quien buscó la victoria hasta el final",
+      "tipo": "opinion",
+      "estado": "ok",
+      "fuente": "Lo de la Copa es valoración; el hecho lo confirma El Comercio: «el Tenerife puso algo más de empeño para intentar llevarse la victoria» y en el 94' «es el único que busca romper el 0-0»"
+    },
+    {
+      "texto": "Hubo diez córners entre los dos y cuatro amarillas, lo previsto en los dos casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Córners 9 + 1, amarillas 2 + 2 (estadística oficial y cronología); previa: «unos 10» córners; tesis 5 (≥ 8 córners) y 6 (≥ 4 tarjetas), aciertos"
+    },
+    {
+      "texto": "Acertamos: el Tenerife no pasó del 55 % del balón; el reparto quedó a medias",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto], real 48,7; lectura: posesión ✓ (49 %)"
+    },
+    {
+      "texto": "Acertamos: el Tenerife remató 14 veces (se esperaban al menos nueve) y más que el Oviedo",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto], real 14; lectura: «Tenerife tira tanto o más que Real Oviedo» ✓ 14-9"
+    },
+    {
+      "texto": "Acertamos: el Oviedo remató nueve veces (se esperaban al menos nueve)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto], real 9"
+    },
+    {
+      "texto": "Acertamos: diez córners entre los dos (se esperaban al menos ocho)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto], real 10"
+    },
+    {
+      "texto": "El Oviedo, que suele sacar muchos córners, se quedó en uno",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 1 córner del Oviedo; previa: «El Oviedo saca más de cinco por partido»; base de datos: 99 córners en sus 18 partidos anteriores (5,5 de media)"
+    },
+    {
+      "texto": "Acertamos: cuatro amarillas (se esperaban al menos cuatro)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto] (≥ 4 tarjetas), real 4, todas amarillas"
+    },
+    {
+      "texto": "Fallamos: se esperaban goles en las dos porterías y acabó 0-0",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Lo más probable es que haya goles en las dos porterías»; marcador 0-0"
+    },
+    {
+      "texto": "Fallamos: el Tenerife solo tiró dos veces entre los palos (se esperaban al menos tres)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [fallo], real 2"
+    },
+    {
+      "texto": "Enric Gallego dio en el palo",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "El Comercio, min. 14"
+    },
+    {
+      "texto": "Fallamos: el Tenerife era ligero favorito y empató",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Tenerife 43 % (favorito); 0-0"
+    }
+  ],
+  "resumen": "Segunda vuelta (huella 4068b1b614b7): 32 afirmaciones, 30 ok y 2 opinión. Ya no está en «Fallamos» la línea del balón, que contradecía la tesis 1 y la lectura. Ninguna afirmación falsa ni sin fuente: la crónica se puede guardar.",
+  "match_id": "2026-27_Tenerife_RealOviedo",
+  "clase": "cronica",
+  "huella": "4068b1b614b7ac42e92fce76d507f356d4c65cdd2867a56dc731cafbce47a3de",
+  "hecha": "2026-12-20T17:59:14.759515+00:00"
+}

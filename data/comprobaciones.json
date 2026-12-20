@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-20T18:30:52.045170+01:00",
+ "hecho": "2026-12-20T19:20:25.816451+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -58,28 +58,8 @@
   },
   {
    "nivel": "ok",
-   "donde": "Primera · Alavés - Elche",
-   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
-  },
-  {
-   "nivel": "ok",
-   "donde": "Primera · Getafe - Levante",
-   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
-  },
-  {
-   "nivel": "ok",
-   "donde": "Segunda · Andorra - Cádiz",
-   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
-  },
-  {
-   "nivel": "ok",
-   "donde": "Segunda · Sporting Gijón - Leganés",
-   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
-  },
-  {
-   "nivel": "ok",
    "donde": "Prepartidos",
-   "texto": "4 turnos programados en las próximas 72 horas."
+   "texto": "3 turnos programados en las próximas 72 horas."
   },
   {
    "nivel": "ok",

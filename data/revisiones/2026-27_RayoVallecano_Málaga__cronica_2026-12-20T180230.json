@@ -1,0 +1,219 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Rayo era claro favorito en Vallecas ante el Málaga",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Rayo 62 % · empate 21 % · Málaga 17 %; previa: «El Rayo es claro favorito»"
+    },
+    {
+      "texto": "El Málaga llegaba colista",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Previa: «El Málaga es colista con cinco puntos»"
+    },
+    {
+      "texto": "Paco López, recién llegado al banquillo del Málaga",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Previa: «el nuevo entrenador es Paco López»; AS (20/12): «Paco López debuta»"
+    },
+    {
+      "texto": "Esperábamos un Rayo con algo más de balón, que apretara arriba y llegara por volumen, con mucha pelota parada y contras",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: algo más de balón, apretar arriba, peligro por volumen, mucha pelota parada y contras rápidas"
+    },
+    {
+      "texto": "ante un Málaga replegado que fiaba su peligro a Adrián Niño",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Málaga ... buscará sobrevivir atrás y salir con Adrián Niño»"
+    },
+    {
+      "texto": "El Rayo remontó y ganó 3-2 al Málaga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Rayo Vallecano 3 - 2 Málaga; descanso 1-1; Málaga se adelantó"
+    },
+    {
+      "texto": "El Málaga se adelantó en el 3' con un remate de primeras de Niño a centro de Joaquín",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 3' Niño, «Assisted by Joaquín Muñoz with a cross»; AS: «un gran centro de Joaquín fue rematado de primeras por Adrián Niño»; MD: «remate de primeras ... centro de Joaquín Muñoz»"
+    },
+    {
+      "texto": "El Rayo empató en el 23', en propia puerta de Alfonso Herrero tras un centro de Unai López",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 23' Own Goal by Alfonso Herrero; MD: «Unai López encontró el empate en el minuto 23 con un centro ... que sorprendió a Alfonso Herrero»; AS: «Unai López puso un centro inofensivo»"
+    },
+    {
+      "texto": "Le dio la vuelta tras el descanso con goles de Pedrosa en el 50' y De Frutos en el 52'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 50' Goal Adrià Pedrosa (2-1), 52' Goal Jorge de Frutos (3-1); descanso 1-1"
+    },
+    {
+      "texto": "Niño estrelló un balón en el palo en el 41'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Narración: 41' «Adrián Niño (Malaga) hits the left post»; MD: «en el minuto 41 ... su remate se estrelló en el poste»"
+    },
+    {
+      "texto": "Niño hizo el 3-2 en el 82' tras un mal pase atrás de Álvaro García",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 82' Goal Adrián Niño (3-2); MD: «Un error de Álvaro García en un pase atrás dejó el balón a Adrián Niño»; AS: «Un pase atrás de Álvaro García fue cazado por Niño ... minuto 82»"
+    },
+    {
+      "texto": "Los dos equipos remataron 17 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 17 / 17"
+    },
+    {
+      "texto": "La posesión quedó casi repartida, con el 49 % para el Rayo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 49 %"
+    },
+    {
+      "texto": "A puerta, el Rayo tiró ocho veces y el Málaga, cuatro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 8 / 4"
+    },
+    {
+      "texto": "El Málaga, en el estreno de Paco López, sigue último con cinco puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación ESPN: Málaga 20.º · 5 pts en 17; MD: «el amargo debut de Paco López»"
+    },
+    {
+      "texto": "Nueve de los 17 remates del Málaga llegaron con el marcador en contra, tras el doble golpe del Rayo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: remates del Málaga después del 2-1 del 50': 58', 63', 64', 67', 68', 71', 71', 82', 88' = 9 (17 en total)"
+    },
+    {
+      "texto": "Con el 3-1, el Málaga se fue arriba, como se esperaba de él por detrás",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "MD: «Los de Paco López dieron un paso adelante y obligaron al Rayo a replegarse»; previa: «El Málaga, por detrás, tendría que abrirse»"
+    },
+    {
+      "texto": "El Rayo se replegó y salió a la contra",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "MD: «obligaron al Rayo a replegarse»; De Frutos (MD): «no podemos acabar el final con todos atrás metidos»; directo MD: 73' «Susto y contragolpe» de Álvaro García, 85' «En la contra, los franjirrojos han reclamado penalti»"
+    },
+    {
+      "texto": "Siete de los 12 córners del Rayo llegaron en ese tramo (con 3-1)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 12 córners; narración: córners del Rayo entre el 52' y el 82': 54', 62', 72', 73', 77', 79', 80' = 7"
+    },
+    {
+      "texto": "El Rayo remató cinco veces a balón parado, más del doble de lo esperado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 2: real 5.0; lectura: «Tiros a balón parado del Rayo ~2,2 · real 5» (5 > 4,4); narración: 18', 26', 54', 73', 81'"
+    },
+    {
+      "texto": "El Rayo pisó el área mucho más que de costumbre, con el 76 % de sus tiros desde dentro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Lectura: «Tiros del Rayo desde dentro del área · real 76 (su media 54)»; narración: 13 de 17 dentro del área"
+    },
+    {
+      "texto": "La presión arriba apenas se vio",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Se apoya en la lectura: faltas del Rayo en campo rival ~7,0, real 3 (✗)"
+    },
+    {
+      "texto": "Seis faltas del Rayo en un partido de solo 13",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: faltas 6 / 7"
+    },
+    {
+      "texto": "Cordero Vega fue el árbitro",
+      "tipo": "arbitro",
+      "estado": "ok",
+      "fuente": "MD crónica: «Cordero Vega no señaló nada»; directo MD 90+3': «Cordero Vega le muestra la amarilla»"
+    },
+    {
+      "texto": "El Málaga se adelantó pronto, el riesgo que se apuntaba si Niño acertaba",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde puede fallar»: «Si Niño ... acierta pronto, el partido se pone cuesta arriba para el favorito»"
+    },
+    {
+      "texto": "El empate llegó en un error de Herrero cuando el Rayo ya apretaba",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS: «Error grosero de Alfonso Herrero»; MD: «El conjunto madrileño reaccionó y fue ganando terreno» antes del 23'"
+    },
+    {
+      "texto": "Acertamos: el Rayo ganó y remató 17 veces, con 12 córners, y llegó a rematar a balón parado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 (goles_local >= 1, real 3), 6 (tiros_local >= 15, real 17), 5 (corners_local >= 5, real 12) y 2 (tiros_balon_parado_local >= 1, real 5), las cuatro aciertos; lectura: tiros del Rayo ~20,4 ✓"
+    },
+    {
+      "texto": "Acertamos: el Rayo pisó el área más que de costumbre, el 76 % de sus tiros salió de dentro",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: «✓ Tiros del Rayo desde dentro del área · real 76 (su media 54)»"
+    },
+    {
+      "texto": "Acertamos: el Rayo hizo daño a la contra, el 3-1 de De Frutos llegó en una salida rápida",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 52' De Frutos, «Assisted by Isi Palazón following a fast break»; previa esperaba contras rápidas"
+    },
+    {
+      "texto": "Acertamos: los dos equipos remataron de cabeza, dos veces el Rayo y cuatro el Málaga",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 (real 2.0) y 4 (real 4.0), aciertos; narración: Rayo 73', 81'; Málaga 45', 64', 68', 71'"
+    },
+    {
+      "texto": "Fallamos: el Málaga remató 17 veces, tantas como el Rayo, y nueve con el marcador en contra",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: «✗ Tiros de Málaga ~10,7 · real 17»; narración: 9 remates después del 50'"
+    },
+    {
+      "texto": "Fallamos: el Rayo remató cinco veces a balón parado, más del doble de lo previsto",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: «✗ Tiros a balón parado del Rayo ~2,2 · real 5» (5 > 4,4); narración: 18', 26', 54', 73', 81'"
+    },
+    {
+      "texto": "Fallamos: siete de sus córners con el 3-1 y el Málaga volcado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: córners del Rayo entre el 52' y el 82': 54', 62', 72', 73', 77', 79', 80' = 7; el Málaga remató 8 veces con 3-1; directo MD: 70' «frenar el asedio del Málaga», 77' «son superiores al Rayo y se acercan con insistencia al área»; crónica MD: «obligaron al Rayo a replegarse»"
+    },
+    {
+      "texto": "Fallamos: la presión del Rayo no se vio, hizo seis faltas en todo el partido",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: «✗ Faltas del Rayo en campo rival ~7,0 · real 3»; estadística oficial: 6 faltas del Rayo"
+    },
+    {
+      "texto": "Fallamos: el primer gol fue del Málaga, en el 3'",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «lo más probable es que [el Rayo] marque primero»; cronología: 3' gol de Niño"
+    }
+  ],
+  "resumen": "35 afirmaciones comprobadas en el texto nuevo: 34 correctas y 1 opinión; nada que corregir. El balón parado ya va como acierto solo por la tesis de «al menos uno» y los cinco remates (~2,2 previstos) pasan a «Fallamos», como dice la lectura.",
+  "match_id": "2026-27_RayoVallecano_Málaga",
+  "clase": "cronica",
+  "huella": "0548ec2a4671bf71b42523938e5325800f7fc6887ad42d317337ff83637a71a0",
+  "hecha": "2026-12-20T18:02:30.564363+00:00"
+}

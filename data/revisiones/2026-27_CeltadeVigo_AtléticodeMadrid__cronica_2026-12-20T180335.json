@@ -1,0 +1,237 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Atlético era favorito en Balaídos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Celta 25 %, empate 28 %, Atlético 47 %"
+    },
+    {
+      "texto": "Un Celta metido en la pelea por no bajar",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Previa: «con 13 puntos, en plena pelea por no bajar»; clasificación ESPN: Celta 16.º con 14 pts; AS: «un Celta que cae en descenso»"
+    },
+    {
+      "texto": "Esperábamos que el Atlético llevara la pelota ante un Celta replegado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, lectura en tres frases: «El Atlético llevará la pelota… el Celta… le esperará en su campo»"
+    },
+    {
+      "texto": "Esperábamos que buena parte de su peligro llegara de lejos y a balón parado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «buena parte de su peligro llegará de lejos y a balón parado»"
+    },
+    {
+      "texto": "Esperábamos que el primer gol pesara mucho",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El primer gol pesará mucho»"
+    },
+    {
+      "texto": "El Atlético ganó 0-2 en Balaídos",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final Celta 0 - 2 Atlético, jornada 17, en Balaídos (AS, MD)"
+    },
+    {
+      "texto": "Gol de Llorente en el 45+2'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 45'+2' Goal, Marcos Llorente"
+    },
+    {
+      "texto": "Gol de Hancko en el 84'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 84' Goal, Dávid Hancko (MD y AS lo dan en el 85', un minuto de diferencia)"
+    },
+    {
+      "texto": "Los goleadores fueron un lateral y un central",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Once ESPN: Llorente RB (lateral derecho), Hancko CD-L (central); MD: «una solución de garantías para el lateral derecho»; AS 1x1: «goles de dos zagueros»"
+    },
+    {
+      "texto": "El primero llegó con el Celta en diez por la lesión de Starfelt",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "ESPN: 45'+1' retraso por lesión de Starfelt; AS crónica: «Dejar a su equipo con diez fue la grieta…»; Simeone (AS): «se quedaron con uno menos»; Arcos (MD): «marcar cuando estábamos con 10»"
+    },
+    {
+      "texto": "Giráldez no cambió a Starfelt hasta el descanso",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "ESPN: Marcos Alonso por Starfelt (lesión) al empezar la segunda parte; MD: «Giráldez decidió aguantar el minuto de descuento»; AS: prefirió que pasaran los segundos que quedaban"
+    },
+    {
+      "texto": "El segundo gol llegó tras un córner",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "ESPN: «Assisted by Jonathan David following a corner»; MD directo: «a la salida de un córner»"
+    },
+    {
+      "texto": "Cristian Romero subió a rematar en el añadido y peinó un balón",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Simeone (AS): «subimos al Cuti a cabecear… la peinó y Llorente la agarró muy bien»; ESPN: asistencia de Cristian Romero; MD: «Subió el Cuti al ataque»"
+    },
+    {
+      "texto": "Llorente lo enganchó desde fuera del área",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "ESPN: «right footed shot from outside the box»; MD: lo recogió en la frontal y lo enganchó en el aire"
+    },
+    {
+      "texto": "Primer gol de Llorente en Liga desde agosto de 2024",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "MD: anterior gol en Liga el 25 de agosto de 2024 ante el Girona (847 días); AS 1x1: «no marcaba en Liga desde agosto de 2024»"
+    },
+    {
+      "texto": "Radu mandó a córner un disparo de Jonathan David y, en ese córner, David controló de espaldas en el área y se la dejó a Hancko para el 0-2",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "ESPN: 83' Radu para el disparo de Jonathan David y concede córner; 84' gol de Hancko desde el centro del área «Assisted by Jonathan David following a corner». MD directo: córner botado por Grimaldo, David controla de espaldas a portería y se la cede de cara a Hancko; AS 1x1: «aprovechó una dejada de Jonathan David»; MD crónica: en el córner posterior, balón suelto en el área"
+    },
+    {
+      "texto": "El Atlético tuvo el 59 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 41 % → Atlético 59 %"
+    },
+    {
+      "texto": "El Atlético remató 17 veces por 13 del Celta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 13 / 17"
+    },
+    {
+      "texto": "A puerta, seis a tres",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 3 / 6"
+    },
+    {
+      "texto": "Oblak paró en el 74' una falta directa de Marcos Alonso",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "ESPN: 73' falta de Hancko a Durán en ataque, 74' disparo de Marcos Alonso desde fuera parado por Oblak; AS 1x1: «tuvo que volar ante un libre directo de Marcos Alonso»; MD directo (75'): paradón a la falta de Alonso"
+    },
+    {
+      "texto": "El Atlético marcó por los dos caminos que se esperaban, un disparo de lejos de Llorente y un gol tras un córner",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: peligro «de lejos y a balón parado»; ESPN: gol de Llorente desde fuera del área y gol de Hancko «following a corner»"
+    },
+    {
+      "texto": "Sacó ocho córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 6 / 8"
+    },
+    {
+      "texto": "Remató cuatro veces a balón parado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 2: tiros_balon_parado_visitante real 4"
+    },
+    {
+      "texto": "El Celta, con menos balón, se quedó en 13 remates y solo tres a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión 41 %, tiros 13, a puerta 3"
+    },
+    {
+      "texto": "Nueve de los 13 tiros del Celta llegaron tras el descanso",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración ESPN: 4 tiros del Celta en la primera parte (6', 6', 15', 24') y 9 en la segunda (53', 55', 58', 63', 64', 72', 72', 74', 74')"
+    },
+    {
+      "texto": "El Celta iba ya por detrás en la segunda parte",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Al descanso 0-1"
+    },
+    {
+      "texto": "Jutglà en el campo desde el 58'",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "ESPN: 58' Ferran Jutglà por Hugo Álvarez (MD: 59')"
+    },
+    {
+      "texto": "Simeone respondió en el 69' con la entrada de Pubill",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "ESPN: 69' Marc Pubill por Lee Kang-In (MD: 68')"
+    },
+    {
+      "texto": "La defensa rojiblanca había encajado diez goles en sus tres partidos de Liga anteriores",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Previa: «En esos tres partidos encajó diez goles»; resultados: Barcelona 2-1 Atlético, Atlético 5-6 Betis, Atlético 2-2 Valencia"
+    },
+    {
+      "texto": "El Atlético dejó la portería a cero",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 0-2"
+    },
+    {
+      "texto": "Del Celta se esperaba algún gol",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «un 60 % de que marquen los dos»; «Si el Celta acierta en sus pocas llegadas… el empate tiene sitio»"
+    },
+    {
+      "texto": "Acertamos: el Atlético tuvo la pelota (59 %) y remató 17 veces por 13 del Celta",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 acierto (posesión local 41,4); lectura: ✓ Atlético tira tanto o más que el Celta (17-13)"
+    },
+    {
+      "texto": "Acertamos: marcó por los dos caminos previstos, un disparo de lejos y un gol tras un córner",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa (de lejos y a balón parado); ESPN: gol desde fuera del área y gol tras córner"
+    },
+    {
+      "texto": "Acertamos: el balón parado rojiblanco pesó, con ocho córners y cuatro remates a balón parado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 (real 4) y 5 (real 8), las dos acierto"
+    },
+    {
+      "texto": "Acertamos: el Atlético marcó primero y el Celta no pudo darle la vuelta",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: «lo más probable es que marque primero»; 0-1 en el 45+2' y final 0-2"
+    },
+    {
+      "texto": "Fallamos: el Celta no marcó; la defensa del Atlético, que llegaba de encajar diez goles en tres partidos, dejó la portería a cero",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: 60 % de que marquen los dos; ninguna tesis sobre el gol del Celta; 10 goles encajados en los tres partidos anteriores (2+6+2)"
+    },
+    {
+      "texto": "Fallamos: por detrás, el Celta remató más que con empate, con nueve de sus 13 tiros en la segunda parte",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: «por detrás apenas remata más que con empate»; ESPN: 4 tiros en los 47' con 0-0 y 9 en la segunda parte, ya con 0-1"
+    },
+    {
+      "texto": "Veredicto de la lectura: acertada",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; no se revisa"
+    }
+  ],
+  "resumen": "Segunda vuelta (huella 6ad32469ec91): 37 afirmaciones comprobadas, todas ok; la frase corregida del 0-2 y los cambios de la Comparación y Acertamos están confirmados (ESPN, MD, AS). Nada que corregir.",
+  "match_id": "2026-27_CeltadeVigo_AtléticodeMadrid",
+  "clase": "cronica",
+  "huella": "6ad32469ec917b76170e96454c4ae1c715355e8bf1ad1ecc132c2cff6df71c0d",
+  "hecha": "2026-12-20T18:03:35.942895+00:00"
+}

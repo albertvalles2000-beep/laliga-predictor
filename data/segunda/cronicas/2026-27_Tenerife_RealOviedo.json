@@ -1,0 +1,20 @@
+{
+  "cronica": "**Previsión:** Partido abierto, con el Tenerife como ligero favorito por jugar en casa. Se esperaba un Oviedo con algo más de balón ante un Tenerife metido en su campo, llegadas en las dos áreas y goles en las dos porterías, con la duda de cómo llegaría el Tenerife tras jugar la Copa el jueves en Andorra.\n\n**Resultado:** Empate sin goles en el Heliodoro Rodríguez López. El Tenerife estuvo más cerca de marcar, sobre todo en el primer cuarto de hora, cuando un remate de Enric Gallego dio en el palo y Aarón Escandell sacó el balón sobre la línea. Aarón también despejó un disparo lejano de Krdzalic, y la más clara del Oviedo fue un tiro desviado de Chaira antes del descanso. La segunda parte fue lenta, con un Tenerife que apretó más al final. Remató 14 veces por nueve del Oviedo, pero solo dos entre los palos. En la quiniela salió la X, el signo con menos opciones, porque el palo le negó el 1-0 al Tenerife y el Oviedo apenas inquietó a Dani Martín.\n\n**Comparación:** El Tenerife remató más que el Oviedo, como se esperaba, pero no se quedó esperando en su campo: tuvo la mitad del balón y sacó nueve córners por uno del Oviedo. Faltaron los goles, que se esperaban en las dos porterías, porque el Tenerife no afinó y se topó con el palo de Enric Gallego y dos paradas de Aarón. La Copa del jueves no le pesó: fue el Tenerife quien buscó la victoria hasta el final. Hubo diez córners entre los dos y cuatro amarillas, lo previsto en los dos casos.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Tenerife no pasó del 55 % del balón: el reparto quedó a medias",
+    "El Tenerife remató 14 veces (se esperaban al menos nueve) y más que el Oviedo",
+    "El Oviedo remató nueve veces (se esperaban al menos nueve)",
+    "Diez córners entre los dos (se esperaban al menos ocho); el Oviedo, que suele sacar muchos, se quedó en uno",
+    "Cuatro amarillas (se esperaban al menos cuatro)"
+  ],
+  "fallamos": [
+    "Se esperaban goles en las dos porterías y acabó 0-0",
+    "El Tenerife solo tiró dos veces entre los palos (se esperaban al menos tres); Enric Gallego dio en el palo",
+    "El Tenerife era ligero favorito y empató"
+  ],
+  "revision": "4068b1b614b7ac42e92fce76d507f356d4c65cdd2867a56dc731cafbce47a3de",
+  "match_id": "2026-27_Tenerife_RealOviedo",
+  "created_at": "2026-12-20T17:59:16.620999+00:00",
+  "sha256": "e04251a035a1bf23591dafacac1441e9473492cad6e1001903536b28260d30fb"
+}

@@ -133,7 +133,8 @@
     "corners": [
      9,
      1
-    ]
+    ],
+    "pos": 49
    },
    "gol": [
     [],
@@ -974,8 +975,8 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 61,
-   "w": 38
+   "n": 62,
+   "w": 39
   },
   "prueba": {
    "partido2": {
@@ -989,8 +990,8 @@
   },
   "jornada": {
    "md": 19,
-   "n": 12,
-   "w": 8,
+   "n": 13,
+   "w": 9,
    "pend": 4
   }
  },
@@ -2103,7 +2104,8 @@
     "corners": [
      9,
      1
-    ]
+    ],
+    "pos": 49
    },
    "gol": [
     [],
@@ -2337,9 +2339,9 @@
    "team": "Tenerife",
    "goals": 9,
    "assists": 1,
-   "pj": 15,
-   "shots": 45,
-   "mpg": 131,
+   "pj": 16,
+   "shots": 46,
+   "mpg": 141,
    "pid": "276634"
   },
   {
@@ -2383,7 +2385,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-20T18:29:15.119278+01:00",
+ "updated": "2026-12-20T19:18:16.053764+01:00",
  "datos": [
   {
    "t": "Castellón",
@@ -2397,7 +2399,7 @@
   },
   {
    "t": "Albacete",
-   "k": "29,0 años de media",
+   "k": "28,9 años de media",
    "txt": "entre los que juegan: el equipo más veterano de Segunda."
   },
   {
@@ -2483,6 +2485,6 @@
   "goleadas": 24,
   "remontadas": 30,
   "descuento": 31,
-  "con_minuto": 185
+  "con_minuto": 186
  }
 }

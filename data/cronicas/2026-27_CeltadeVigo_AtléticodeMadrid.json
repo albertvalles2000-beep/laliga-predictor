@@ -1,0 +1,18 @@
+{
+  "cronica": "**Previsión:** El Atlético era favorito en Balaídos ante un Celta metido en la pelea por no bajar. Esperábamos que el Atlético llevara la pelota ante un Celta replegado, que buena parte de su peligro llegara de lejos y a balón parado y que el primer gol pesara mucho.\n\n**Resultado:** El Atlético ganó 0-2 en Balaídos con goles de Llorente en el 45+2' y Hancko en el 84', un lateral y un central. El primero llegó con el Celta en diez por la lesión de Starfelt, al que Giráldez no cambió hasta el descanso, y el segundo, tras un córner. Cristian Romero subió a rematar en el añadido, peinó un balón y Llorente lo enganchó desde fuera del área para marcar su primer gol en Liga desde agosto de 2024. Radu mandó a córner un disparo de Jonathan David y, en ese córner, David controló de espaldas en el área y se la dejó a Hancko para el 0-2. El Atlético tuvo el 59 % del balón y remató 17 veces por 13 del Celta. A puerta, seis a tres. Oblak paró en el 74' una falta directa de Marcos Alonso.\n\n**Comparación:** El Atlético tuvo la pelota y marcó por los dos caminos que se esperaban, un disparo de lejos de Llorente y un gol tras un córner. Sacó ocho córners y remató cuatro veces a balón parado. El Celta, con menos balón, se quedó en 13 remates y solo tres a puerta. Nueve de esos tiros llegaron tras el descanso, ya por detrás y con Jutglà en el campo desde el 58', y Simeone respondió en el 69' con la entrada de Pubill. La defensa rojiblanca, que había encajado diez goles en sus tres partidos de Liga anteriores, dejó la portería a cero ante un Celta del que se esperaba algún gol.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Atlético tuvo la pelota (59 %) y remató 17 veces por 13 del Celta",
+    "Marcó por los dos caminos previstos, un disparo de lejos y un gol tras un córner",
+    "El balón parado rojiblanco pesó, con ocho córners y cuatro remates a balón parado",
+    "El Atlético marcó primero y el Celta no pudo darle la vuelta"
+  ],
+  "fallamos": [
+    "El Celta no marcó: la defensa del Atlético, que llegaba de encajar diez goles en tres partidos, dejó la portería a cero",
+    "Por detrás, el Celta remató más que con empate, con nueve de sus 13 tiros en la segunda parte"
+  ],
+  "revision": "6ad32469ec917b76170e96454c4ae1c715355e8bf1ad1ecc132c2cff6df71c0d",
+  "match_id": "2026-27_CeltadeVigo_AtléticodeMadrid",
+  "created_at": "2026-12-20T18:03:37.609035+00:00",
+  "sha256": "2807b55e1ef51932bff75322640338bcc37ce49690676fb33b84819a9928ebc4"
+}

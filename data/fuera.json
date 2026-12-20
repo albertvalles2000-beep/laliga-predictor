@@ -3087,6 +3087,100 @@
     "http://www.espn.com/soccer/report/_/gameId/401882762"
    ],
    "registrado": "2026-12-19T22:35:18+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Albacete_Mallorca",
+   "partido": "Albacete - Mallorca",
+   "fecha": "2026-12-20",
+   "marcador": "1-1",
+   "clave": "lectura|Albacete tira tanto o más que Mallorca",
+   "categoria": "lectura",
+   "causa": "El Mallorca remató 16 veces, seis a puerta, y el Albacete diez, aunque el Albacete fue por detrás del 24' al 87' y tuvo el 57 % del balón: el marcador empujaba al revés. La zaga visitante, con Valjent titular pese a ser duda, aguantó, y el Albacete llegó con mucha gente pero con poca claridad en el último pase",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/albacete/20261220/1004265311/agus-medina-le-da-empate-albacete-mallorca.html",
+    "https://as.com/futbol/segunda/agus-medina-le-niega-al-mallorca-una-victoria-que-ya-saboreaba-f202612-n/"
+   ],
+   "registrado": "2026-12-20T17:51:44+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Tenerife_RealOviedo",
+   "partido": "Tenerife - Real Oviedo",
+   "fecha": "2026-12-20",
+   "marcador": "0-0",
+   "clave": "tesis|4",
+   "categoria": "azar",
+   "causa": "El Tenerife remató 14 veces y solo dos entre los palos. En el primer cuarto de hora Enric Gallego estrelló un remate en el palo y Aarón Escandell sacó el balón sobre la línea; en la segunda parte Fabricio la echó al lateral de la red (68') y Gallego volvió a quedarse cerca (78')",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.elcomercio.es/real-oviedo/directo-tenerife-real-oviedo-segunda-division-20261220144447-di.html",
+    "https://as.com/futbol/segunda/justo-empate-para-despedir-el-ano-f202612-n/"
+   ],
+   "registrado": "2026-12-20T17:51:52+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RayoVallecano_Málaga",
+   "partido": "Rayo Vallecano - Málaga",
+   "fecha": "2026-12-20",
+   "marcador": "3-2",
+   "clave": "lectura|Tiros de Málaga ~10,7",
+   "categoria": "marcador",
+   "causa": "El Málaga pasó del 50' al final por detrás en el marcador y ahí remató nueve veces, ocho de ellas con 3-1 y el Rayo replegado. Antes ya llevaba ocho remates, seis con 1-1 entre el 32' y el descanso, en el estreno de Paco López en el banquillo.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/laliga/20261220/1004265273/rayo-remonta-malaga-dos-minutos-hunde-aun-colista.html",
+    "https://www.diariosur.es/malagacf/malaga-rayovallecano-cronica-futbol-derrota-20261220161138-nt.html"
+   ],
+   "registrado": "2026-12-20T17:53:09+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RayoVallecano_Málaga",
+   "partido": "Rayo Vallecano - Málaga",
+   "fecha": "2026-12-20",
+   "marcador": "3-2",
+   "clave": "lectura|Faltas del Rayo en campo rival ~7,0",
+   "categoria": "arbitro",
+   "causa": "Partido de muy pocas faltas: 13 entre los dos y seis del Rayo, su cifra más baja de la temporada y la mitad de su media. Arbitró Cordero Vega, que pita unas 21 faltas por partido en sus otros diez de esta Liga, por casi 25 de media en la liga; y desde el 3-1 del 52' el Rayo se replegó.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.diariosur.es/malagacf/malaga-rayovallecano-cronica-futbol-derrota-20261220161138-nt.html",
+    "https://www.mundodeportivo.com/futbol/laliga/20261220/1004265273/rayo-remonta-malaga-dos-minutos-hunde-aun-colista.html"
+   ],
+   "registrado": "2026-12-20T17:53:16+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RayoVallecano_Málaga",
+   "partido": "Rayo Vallecano - Málaga",
+   "fecha": "2026-12-20",
+   "marcador": "3-2",
+   "clave": "lectura|Tiros a balón parado del Rayo ~2,2",
+   "categoria": "marcador",
+   "causa": "El Rayo sacó 12 córners, su máximo de la temporada y más del doble de su media; siete llegaron con 3-1, con el Málaga volcado y el Rayo saliendo a la contra. Tres de sus cinco remates a balón parado fueron después del 52' (54', 73' y 81'); hasta entonces llevaba dos.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/laliga/20261220/1004265273/rayo-remonta-malaga-dos-minutos-hunde-aun-colista.html"
+   ],
+   "registrado": "2026-12-20T17:53:17+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Albacete_Mallorca",
+   "partido": "Albacete - Mallorca",
+   "fecha": "2026-12-20",
+   "marcador": "1-1",
+   "clave": "tesis|3",
+   "categoria": "azar",
+   "causa": "Un solo tiro entre los palos en diez remates, el penalti de Agus Medina en el 87'. Con 0-1, Higinio remató desviado un pase de Bernabéu al empezar la segunda parte y Álex Rubio no acertó en el 55' con el balón franco que le dejó Bernabéu",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/albacete/20261220/1004265311/agus-medina-le-da-empate-albacete-mallorca.html"
+   ],
+   "registrado": "2026-12-20T17:58:26+00:00"
   }
  ]
 }

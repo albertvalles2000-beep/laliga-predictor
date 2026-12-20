@@ -1,0 +1,21 @@
+{
+  "cronica": "**Previsión:** El Albacete partía como ligero favorito y el empate tenía mucho sitio. Se esperaba un partido de balón repartido y pocos goles, con un Albacete que rematara algo más ante una defensa del Mallorca llena de bajas y un primer gol que valiera mucho.\n\n**Resultado:** Empate a uno en el Carlos Belmonte. Cerdà adelantó al Mallorca en el 24' y el suplente Agus Medina igualó de penalti en el 87', tras una falta de Darder que el árbitro pitó al verla en el monitor. A Cerdà le anularon otro gol por una falta previa sobre Neva, y Mariño hizo seis paradas, dos en mano a mano ante Luvumbo y Buksa. El Albacete tuvo el 57 % del balón, pero remató diez veces por 16 del Mallorca y su único tiro entre los palos fue el penalti. En la quiniela salió la X, el signo con menos opciones, porque Mariño evitó el 0-2 y Agus Medina empató al final.\n\n**Comparación:** El Mallorca remató más que el Albacete, al revés de lo previsto, y eso que pasó más de una hora por delante en el marcador. Sus llegadas fueron las más claras, y la defensa que llegaba con tantas bajas solo concedió un tiro entre los palos. Valjent, que era duda, jugó el partido entero. Al Albacete le faltó claridad, y en la segunda parte Higinio remató desviado y Álex Rubio no acertó en el 55' con el balón franco que le dejó Bernabéu. Sí hubo pocos goles, dos, y el que se adelantó estuvo cerca de llevarse el partido. Los córners quedaron cinco a cuatro, dentro de lo previsto para los dos.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "El Albacete tuvo al menos el 45 % del balón: acabó con el 57 %",
+    "El Albacete remató diez veces (se esperaban al menos nueve)",
+    "El Mallorca remató 16 veces (se esperaban al menos ocho)",
+    "Cinco córners del Albacete y cuatro del Mallorca (se esperaban al menos tres de cada uno)",
+    "Partido de pocos goles: dos, por debajo del tope de tres"
+  ],
+  "fallamos": [
+    "Se esperaba que el Albacete rematara más que el Mallorca y fue al revés, diez por 16, aunque el Albacete pasó más de una hora por detrás",
+    "El Albacete solo tiró una vez entre los palos, el penalti del 87' (se esperaban al menos tres); Higinio y Álex Rubio fallaron dos ocasiones claras",
+    "La defensa del Mallorca, con varias bajas, no fue el punto débil que se esperaba: Valjent jugó y el Albacete apenas la inquietó",
+    "El Albacete era ligero favorito y empató"
+  ],
+  "revision": "1b2e89a21f2b3e4c7714d6060ac06ff26287263e44583befc440738fb43f852c",
+  "match_id": "2026-27_Albacete_Mallorca",
+  "created_at": "2026-12-20T17:59:22.991919+00:00",
+  "sha256": "b1a3b6e74b863d314285f69d25103271425b6700cae7ea1adcbbfcfe6354aa12"
+}

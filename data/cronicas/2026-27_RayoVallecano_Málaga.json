@@ -1,0 +1,20 @@
+{
+  "cronica": "**Previsión:** El Rayo era claro favorito en Vallecas ante el Málaga, colista y con Paco López recién llegado al banquillo. Esperábamos un Rayo con algo más de balón, que apretara arriba y llegara por volumen, con mucha pelota parada y contras, ante un Málaga replegado que fiaba su peligro a Adrián Niño.\n\n**Resultado:** El Rayo remontó y ganó 3-2 al Málaga, que se había adelantado en el 3' con un remate de primeras de Niño a centro de Joaquín. El Rayo empató en el 23', en propia puerta de Alfonso Herrero tras un centro de Unai López, y le dio la vuelta tras el descanso con goles de Pedrosa en el 50' y De Frutos en el 52'. Niño, que había estrellado un balón en el palo en el 41', hizo el 3-2 en el 82' tras un mal pase atrás de Álvaro García. Los dos equipos remataron 17 veces y la posesión quedó casi repartida, con el 49 % para el Rayo. A puerta, el Rayo tiró ocho veces y el Málaga, cuatro. El Málaga, en el estreno de Paco López, sigue último con cinco puntos.\n\n**Comparación:** El Málaga remató 17 veces, tantas como el Rayo, y nueve de esos remates llegaron con el marcador en contra, tras el doble golpe del Rayo. Con el 3-1, el Málaga se fue arriba, como se esperaba de él por detrás, y el Rayo se replegó y salió a la contra: siete de sus 12 córners llegaron en ese tramo. El Rayo remató cinco veces a balón parado, más del doble de lo esperado, y pisó el área mucho más que de costumbre, con el 76 % de sus tiros desde dentro. La presión arriba apenas se vio, con seis faltas del Rayo en un partido de solo 13 con Cordero Vega de árbitro. El Málaga se adelantó pronto, el riesgo que se apuntaba si Niño acertaba, y el empate llegó en un error de Herrero cuando el Rayo ya apretaba.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "El Rayo ganó y remató 17 veces, con 12 córners, y llegó a rematar a balón parado",
+    "El Rayo pisó el área más que de costumbre: el 76 % de sus tiros salió de dentro",
+    "El Rayo hizo daño a la contra: el 3-1 de De Frutos llegó en una salida rápida",
+    "Los dos equipos remataron de cabeza, dos veces el Rayo y cuatro el Málaga"
+  ],
+  "fallamos": [
+    "El Málaga remató 17 veces, tantas como el Rayo, y nueve de esos remates llegaron con el marcador en contra",
+    "El Rayo remató cinco veces a balón parado, más del doble de lo previsto, siete de sus córners con el 3-1 y el Málaga volcado",
+    "La presión del Rayo no se vio: hizo seis faltas en todo el partido",
+    "El primer gol fue del Málaga, en el 3'"
+  ],
+  "revision": "0548ec2a4671bf71b42523938e5325800f7fc6887ad42d317337ff83637a71a0",
+  "match_id": "2026-27_RayoVallecano_Málaga",
+  "created_at": "2026-12-20T18:02:32.600912+00:00",
+  "sha256": "a8348ae3997de03ee09afaaea576b92599b38eaf3534e163ac93e77cad3f84fc"
+}

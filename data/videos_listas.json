@@ -97,7 +97,7 @@
  },
  "_visto1": {
   "liga": 0,
-  "dia": "2026-12-19"
+  "dia": "2026-12-20"
  },
  "PLLfaP7EBls7A": {
   "liga": 2,
@@ -203,7 +203,7 @@
  },
  "_visto2": {
   "liga": 0,
-  "dia": "2026-12-19"
+  "dia": "2026-12-20"
  },
  "PLbuHYYcCV2Bo": {
   "liga": 1,
@@ -219,10 +219,22 @@
  },
  "_api1": {
   "liga": 0,
-  "desde": "2026-12-19"
+  "desde": "2026-12-20"
  },
  "_api2": {
   "liga": 0,
-  "desde": "2026-12-19"
+  "desde": "2026-12-20"
+ },
+ "PLT5pQyQxOUys": {
+  "liga": 1,
+  "title": "RESÚMENES J16 | LALIGA EA SPORTS 2026/27",
+  "jornada": 16,
+  "n": 6
+ },
+ "PLJp6M3ngdx-Q": {
+  "liga": 2,
+  "title": "RESÚMENES J18 | LALIGA HYPERMOTION 2026/27",
+  "jornada": 18,
+  "n": 6
  }
 }
