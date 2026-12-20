@@ -1854,7 +1854,7 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 .estado .es-pp.on .es-lt { background: rgba(255,255,255,.14); }
 .estado .es-ps .es-lt[aria-expanded=true] { background: #f0b23e; color: #12263a; }
 .estado .es-lt0 { font: 700 12.5px/1 var(--display); font-style: normal; padding: 5px 4px; opacity: .55; }
-.estado .es-gl { font-style: normal; font: 500 11.5px/1.25 var(--body); color: var(--muted); flex-basis: 100%; margin-top: 2px; } .estado .es-pp.on .es-gl { color: #b3c1d0; }
+.estado .es-gl { font-style: normal; font: 500 11.5px/1.25 var(--body); color: var(--muted); flex-basis: 100%; margin-top: 2px; } .estado .es-pp.on .es-gl { color: #b3c1d0; } .estado .es-pp .es-gl span { font: inherit; text-transform: none; letter-spacing: 0; color: inherit; margin: 0; white-space: nowrap; }
 .estado .es-ps { align-content: start; align-items: start; }
 @media (max-width: 760px) {
   .estado .es-pp small { gap: 3px; } .estado .es-lt { min-width: 25px; padding: 5px 3px; min-height: 30px; font-size: 12px; }
@@ -4751,7 +4751,7 @@ def estado_html(home: str, away: str, before, actual: str = "") -> str:
         # 21/12/2026: los goles, con palabras («Goles: 20 a favor, 24 en contra»); antes «· 20-24», que no se entendía
         rec = lambda k, x: ("".join(f"<button type='button' class='es-lt {L}' data-k='{k}{L}' aria-expanded='false'>{x[L.lower()]}{VED[L]}</button>"
                                     if x[L.lower()] else f"<i class='es-lt0'>0{VED[L]}</i>" for L in "GEP")
-                            + f"<i class='es-gl'>Goles: {x['gf']} a favor, {x['gc']} en contra</i>") if x and x["pj"] else "sin partidos"
+                            + f"<i class='es-gl'>Goles: <span>{x['gf']} a favor,</span> <span>{x['gc']} en contra</span></i>") if x and x["pj"] else "sin partidos"
         pos = "".join(f"<div class='es-pp{' on' if k == hl else ''}'><b>{x['pos']}.º</b><span>{lab}</span><small>{rec(k, x)}</small></div>"
                       for k, lab, x, hl in (("g", "General", g, ""), ("c", "En casa", c, "c" if venue == "home" else ""),
                                             ("f", "Fuera", f, "f" if venue == "away" else "")) if x)
