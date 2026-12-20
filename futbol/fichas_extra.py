@@ -2331,9 +2331,9 @@ JS = r"""<script>
 # columna, «la 3 me mola pero de la primera me molaría lo del estadio»: la cabecera del estadio de la opción 1 y debajo
 # lo que acompaña a la parte de la previa que se está leyendo (opción 3). Solo en ordenador; en el móvil no sale.
 # 20/12/2026, orden nuevo de la ficha, aprobado por el usuario: las etiquetas siguen el orden de las secciones de Análisis
-COL_SECC = ("La actualidad", "Dónde se decide", "Cómo puede ir", "Dónde puede fallar", "Lo que esperamos", "Cómo juega cada uno",
+COL_SECC = ("Dónde se decide", "Cómo puede ir", "Dónde puede fallar", "Lo que esperamos", "Cómo juega cada uno",
             "Los onces", "A favor y en contra")
-_COL_CORTO = {"La actualidad": "La actualidad", "Dónde se decide": "Dónde se decide", "Cómo puede ir": "Cómo puede ir",
+_COL_CORTO = {"Dónde se decide": "Dónde se decide", "Cómo puede ir": "Cómo puede ir",
               "Dónde puede fallar": "Dónde puede fallar", "Lo que esperamos": "Lo que esperamos", "Cómo juega cada uno": "Cómo juegan",
               "Los onces": "Los onces", "A favor y en contra": "A favor y en contra"}
 
@@ -2474,7 +2474,9 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
         cx += (f"<h5>Viaje {e(N.del_(away))}</h5><div class='lc-vj'>{crests.img(away, 24)}<svg viewBox='0 0 160 40' preserveAspectRatio='none' aria-hidden='true'>"
                f"<path d='M4 32 Q 80 -6 156 32'/></svg>{crests.img(home, 24)}</div><div class='lc-big'><b>{_mil(c['viaje'])}</b><span>km</span></div>")
     cx += f"<h5>Árbitro</h5><p class='lc-arb'>{_arb_a(c['arbitro']) if c['arbitro'] else 'Por designar'}</p>"
-    P["La actualidad"] = cx
+    # 21/12/2026: «La actualidad» ya no es una sección de Análisis; sus días de descanso, el viaje y el árbitro pasan a la primera que queda
+    _k0 = next((k for k in COL_SECC if k in P), "Dónde se decide")
+    P[_k0] = P.get(_k0, "") + cx
     # dónde puede fallar: la primera frase de cada punto que la previa da como riesgo
     import re as _re
     fl = []

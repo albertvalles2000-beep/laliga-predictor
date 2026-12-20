@@ -582,7 +582,7 @@ def cruce_html(home: str, away: str, E: dict | None = None, D: Datos | None = No
            "lo que saca uno contra lo que concede el otro</p>")
     leg = ("<p class='af-leg'><i class='af-mk-l'></i>La marca es la media de la liga en esa situación. Raya ámbar: los dos números "
            "están a más de un 10 % de la media y del mismo lado, así que el cruce es claro. La media esperada es el promedio de lo que prevemos; "
-           "«lo más probable» es el resultado que más se repetiría y es el que sale en «Estadísticas previstas», por eso puede ser algo menor.</p>")
+           "«lo más probable» es el resultado que más se repetiría, por eso puede ser algo menor.</p>")
     box = f"<div class='af-box af-b' style='--ch:{ch};--ca:{ca}'>{sub}{cuerpo}{leg}</div>"
     if not panel:
         return box

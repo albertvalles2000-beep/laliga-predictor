@@ -963,6 +963,21 @@ a.h2x-cr:hover, a.cpa-go:hover, .cb-ctl button.cb-swap:hover { background: rgba(
 .rc-done .rc-res .chip { font: 700 11.5px var(--display, sans-serif) !important; letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px !important; border-radius: 0 !important; border: 0 !important; }
 .rc-done .rc-res .chip.ok { background: #1e7a3c !important; color: #fff !important; } .rc-done .rc-res .chip.warn { background: #c62828 !important; color: #fff !important; }
 .rc-done .rc-res .chip:not(.ok):not(.warn) { background: #eef2f6 !important; color: #12263a !important; }
+/* 21/12/2026 · «Nuestra recomendación» del Resumen de un partido por jugar: la misma pieza, con la cuota en etiqueta (ámbar la recomendada, azul marino la de más cuota) donde la jugada pone «Acertada/Fallada» */
+.rc-pn .rc-card.rc-done { max-width: none; }
+.rc-done .rc-cu { display: grid; justify-items: center; gap: 2px; background: #f0b23e; color: #12263a; padding: 6px 13px 7px; transform: skewX(-8deg);
+  font: 700 9.5px var(--display, sans-serif); text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; }
+.rc-done .rc-cu b { font: 400 25px/1 "Anton", var(--display, sans-serif); color: #12263a; letter-spacing: 0; }
+.rc-done .rc-r.a .rc-cu { background: #12263a; color: #b3c1d0; } .rc-done .rc-r.a .rc-cu b { color: #fff; }
+.rc-pn > .af-go { margin-top: 14px; }
+/* el Resumen a dos columnas equilibradas: con la recomendación debajo de «El partido en 30 segundos», «Claves en números» ocupa toda la altura de la fila y reparte su contenido, sin hueco debajo */
+@media (min-width: 961px) {
+  .fr-grid:has(.rc-pn) { align-items: stretch; } .fr-grid:has(.rc-pn) > .fr-r { grid-template-rows: minmax(0, 1fr); }
+  .fr-grid:has(.rc-pn) > .fr-r > .panel.claves { display: flex; flex-direction: column; }
+  .panel.claves > .pb { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
+}
+/* «Cómo llegan»: el texto de la actualidad encima de las cifras de los dos equipos, a todo el ancho del bloque */
+.estado .es-act { margin: 0 0 22px; max-width: none; } .estado .es-act .an-p { margin: 0 0 10px; } .estado .es-act .an-p:last-child { margin-bottom: 0; }
 /* 6 · selectores de pestañas: una fila sin caja, cada opción en gris claro y la elegida en azul marino con raya ámbar */
 :is(.cl-tabs, .seg-tabs, .st-q, .cpa-b) { display: flex !important; flex-wrap: nowrap !important; gap: 4px !important; border: 0 !important; width: auto !important;
   max-width: 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
