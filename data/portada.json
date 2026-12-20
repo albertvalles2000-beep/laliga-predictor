@@ -111,8 +111,33 @@
    "mid": "2026-27_Getafe_Levante",
    "sid": "p-2026-27-getafe-levante-final",
    "ko": "2026-12-20 18:30:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    1,
+    0
+   ],
+   "p": [
+    0.4207283966701835,
+    0.2954911052500486,
+    0.28378049807976785
+   ],
+   "st": {
+    "tiros": [
+     16,
+     5
+    ],
+    "puerta": [
+     2,
+     2
+    ],
+    "corners": [
+     4,
+     2
+    ]
+   },
+   "gol": [
+    [],
+    []
+   ]
   },
   {
    "home": "Celta de Vigo",
@@ -900,7 +925,7 @@
    "md": 17,
    "n": 14,
    "w": 3,
-   "pend": 3
+   "pend": 2
   }
  },
  "jstats": {
@@ -1017,9 +1042,9 @@
    1
   ],
   "17": [
-   7,
-   22,
-   4,
+   8,
+   23,
+   5,
    0,
    3
   ],
@@ -1253,37 +1278,6 @@
   ]
  },
  "jugados": {
-  "2026-27_Levante_Alavés": {
-   "st": {
-    "tiros": [
-     15,
-     9
-    ],
-    "puerta": [
-     5,
-     4
-    ],
-    "corners": [
-     2,
-     2
-    ],
-    "pos": 43
-   },
-   "gol": [
-    [
-     [
-      "Petar Ratkov",
-      3
-     ]
-    ],
-    [
-     [
-      "Toni Martínez",
-      3
-     ]
-    ]
-   ]
-  },
   "2026-27_Villarreal_RayoVallecano": {
    "st": {
     "tiros": [
@@ -1719,6 +1713,26 @@
     ]
    ]
   },
+  "2026-27_Getafe_Levante": {
+   "st": {
+    "tiros": [
+     16,
+     5
+    ],
+    "puerta": [
+     2,
+     2
+    ],
+    "corners": [
+     4,
+     2
+    ]
+   },
+   "gol": [
+    [],
+    []
+   ]
+  },
   "2026-27_Alavés_Elche": {
    "st": {
     "tiros": [
@@ -1916,31 +1930,31 @@
    "mv": 0
   },
   {
+   "team": "Getafe",
+   "pj": 17,
+   "pts": 16,
+   "dg": -17,
+   "gf": 9,
+   "form": "PEPPG",
+   "mv": 2
+  },
+  {
    "team": "Celta de Vigo",
    "pj": 17,
    "pts": 14,
    "dg": -7,
    "gf": 14,
    "form": "PPPEP",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Levante",
-   "pj": 16,
+   "pj": 17,
    "pts": 13,
-   "dg": -8,
+   "dg": -9,
    "gf": 22,
-   "form": "EEPPE",
-   "mv": 0
-  },
-  {
-   "team": "Getafe",
-   "pj": 16,
-   "pts": 13,
-   "dg": -18,
-   "gf": 8,
-   "form": "PPEPP",
-   "mv": 0
+   "form": "EPPEP",
+   "mv": -1
   },
   {
    "team": "Elche",
@@ -2033,7 +2047,7 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-20T20:43:36.130406+01:00",
+ "updated": "2026-12-20T21:03:18.682953+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -2097,8 +2111,8 @@
   },
   {
    "t": "Getafe",
-   "k": "51 amarillas",
-   "txt": "en 16 partidos: el equipo más amonestado de Primera."
+   "k": "55 amarillas",
+   "txt": "en 17 partidos: el equipo más amonestado de Primera."
   },
   {
    "t": "Sevilla",
@@ -2119,12 +2133,12 @@
  "cifras": {
   "liga": "Primera",
   "temporada": "2026-27",
-  "partidos": 169,
-  "goles": 517,
-  "local": 70,
+  "partidos": 170,
+  "goles": 518,
+  "local": 71,
   "empates": 43,
   "fuera": 56,
-  "cero": 87,
+  "cero": 88,
   "goleadas": 37,
   "remontadas": 22,
   "descuento": 31,

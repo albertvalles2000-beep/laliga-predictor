@@ -71,7 +71,7 @@
      1
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 8,
@@ -297,7 +297,7 @@
      3
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 15,
@@ -323,7 +323,7 @@
      1
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 2,
@@ -334,7 +334,7 @@
      0
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 3,
@@ -345,7 +345,7 @@
      3
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 4,
@@ -356,7 +356,7 @@
      1
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 5,
@@ -367,7 +367,7 @@
      1
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 6,
@@ -378,7 +378,7 @@
      0
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 7,
@@ -419,7 +419,7 @@
      0
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 11,
@@ -470,7 +470,7 @@
      3
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    }
   ]
  },
@@ -576,7 +576,7 @@
      1
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 11,
@@ -627,7 +627,7 @@
      3
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    }
   ]
  },
@@ -753,7 +753,7 @@
      2
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 13,
@@ -774,7 +774,7 @@
      0
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 15,
@@ -1110,7 +1110,7 @@
      3
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 2,
@@ -1121,7 +1121,7 @@
      1
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 3,
@@ -1132,7 +1132,7 @@
      0
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 4,
@@ -1143,7 +1143,7 @@
      6
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 5,
@@ -1154,7 +1154,7 @@
      1
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 6,
@@ -1165,7 +1165,7 @@
      3
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 7,
@@ -1186,7 +1186,7 @@
      1
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 9,
@@ -1197,7 +1197,7 @@
      1
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 10,
@@ -1208,7 +1208,7 @@
      4
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 11,
@@ -1219,7 +1219,7 @@
      4
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 12,
@@ -1895,7 +1895,7 @@
      0
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 2,
@@ -3166,7 +3166,7 @@
      3
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 5,
@@ -3227,7 +3227,7 @@
      8
     ],
     "final": false,
-    "visto": "19:18"
+    "visto": "21:08"
    },
    {
     "n": 11,
@@ -3969,18 +3969,21 @@
     "local": "Alavés",
     "visitante": "Elche",
     "goles": [
-     0,
+     2,
      0
     ],
-    "final": false,
-    "visto": "19:18"
+    "final": true
    },
    {
     "n": 8,
     "local": "Deportivo",
     "visitante": "Real Madrid",
-    "goles": null,
-    "final": false
+    "goles": [
+     0,
+     0
+    ],
+    "final": false,
+    "visto": "21:08"
    },
    {
     "n": 9,
@@ -3996,8 +3999,12 @@
     "n": 10,
     "local": "Castellón",
     "visitante": "Granada",
-    "goles": null,
-    "final": false
+    "goles": [
+     0,
+     0
+    ],
+    "final": false,
+    "visto": "21:08"
    },
    {
     "n": 11,
@@ -4024,11 +4031,10 @@
     "local": "Sporting Gijón",
     "visitante": "Leganés",
     "goles": [
-     2,
+     3,
      0
     ],
-    "final": false,
-    "visto": "19:18"
+    "final": true
    },
    {
     "n": 14,

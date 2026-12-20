@@ -4693,5 +4693,49 @@
   "away": "Real Sociedad",
   "hg": 3,
   "ag": 0
+ },
+ {
+  "id": "kqgtiQ4Fnpk",
+  "liga": 1,
+  "title": "GETAFE CF 1 - 0 LEVANTE UD | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-20T19:47:58+00:00",
+  "home": "Getafe",
+  "away": "Levante",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "0rOsyl858kw",
+  "liga": 1,
+  "title": "DEPORTIVO ALAVÉS 2 - 0 ELCHE CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-20T19:33:26+00:00",
+  "home": "Alavés",
+  "away": "Elche",
+  "hg": 2,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "sSU0aA40y3g",
+  "liga": 2,
+  "title": "FC ANDORRA 1 - 0 CÁDIZ CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-20T19:52:39+00:00",
+  "home": "Andorra",
+  "away": "Cádiz",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "e6UZ9ZeSmsI",
+  "liga": 2,
+  "title": "REAL SPORTING 3 - 0 CD LEGANÉS | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-20T19:50:23+00:00",
+  "home": "Sporting Gijón",
+  "away": "Leganés",
+  "hg": 3,
+  "ag": 0,
+  "lista": true
  }
 ]

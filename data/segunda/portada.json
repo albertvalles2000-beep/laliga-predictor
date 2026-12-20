@@ -2453,7 +2453,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-20T20:49:41.370255+01:00",
+ "updated": "2026-12-20T21:07:39.074219+01:00",
  "datos": [
   {
    "t": "Castellón",
@@ -2558,6 +2558,6 @@
   "goleadas": 25,
   "remontadas": 30,
   "descuento": 31,
-  "con_minuto": 186
+  "con_minuto": 188
  }
 }
