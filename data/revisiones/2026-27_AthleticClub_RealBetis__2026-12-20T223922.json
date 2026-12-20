@@ -1,0 +1,285 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Athletic tendrá más la pelota en San Mamés y atacará por fuera, con muchos centros al área",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Dossier: posesión esperada ~55 %, centros por partido 22,8 (muy alto)"
+    },
+    {
+      "texto": "Su arma más afilada es la pelota parada, justo donde el Betis concede bastante",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, balón parado: Athletic 2,9 tiros y 0,44 xG a balón parado (muy alto); el Betis concede 2,0 tiros a balón parado (alto)"
+    },
+    {
+      "texto": "El Betis, sin Lo Celso ni Ceballos",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Convocatoria del Betis publicada por el club el 20/12 (Marca, Diario de Sevilla, Estadio Deportivo): Lo Celso y Ceballos no están en la lista de 22"
+    },
+    {
+      "texto": "Una defensa que juega muy adelantada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: fueras de juego que provoca 3,5 (muy alto), faltas en campo rival 80 % (alto)"
+    },
+    {
+      "texto": "El Athletic con ventaja recula y deja rematar al rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, según el marcador: ganando tira 10,5 y concede 14,3 por 90; empatando 16,1 / 9,3"
+    },
+    {
+      "texto": "El Athletic lleva seis partidos sin perder contando la Copa",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: desde la derrota con el Espanyol (20/11): Málaga G, Numancia G, Madrid E, Rayo G, Deportivo E, Granada G; Mundo Deportivo 20/12: cuatro victorias y dos empates en seis"
+    },
+    {
+      "texto": "El jueves goleó 0-6 en Granada y pasó a octavos",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 17/12 Copa, dieciseisavos, Granada 0-6 (jueves, 21:00); octavos ante el Deportivo el 06/01 (Marca 18/12)"
+    },
+    {
+      "texto": "Con muchos cambios en el once; Unai Simón, Paredes, Galarreta y Berenguer no jugaron",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Alineación ESPN del Granada-Athletic (evento 401938070): titulares Padilla, Rego, Vivian, Yuri, Rincón, Jauregizar, Gerenabarrena, Nico, Navarro, Canales, Iñaki; Simón, Paredes, Galarreta y Berenguer, suplentes sin jugar"
+    },
+    {
+      "texto": "Los hermanos Williams se quedaron en el campo una hora",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN 401938070: Nico e Iñaki Williams sustituidos en el 63'"
+    },
+    {
+      "texto": "En Liga no pierde en sus cuatro últimos partidos",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Málaga 4-3 G, Madrid 1-1 E, Rayo 5-0 G, Deportivo 1-1 E"
+    },
+    {
+      "texto": "El domingo 13 empató 1-1 en Riazor, donde remató 25 veces y solo cuatro fueron a puerta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Base (matches): Deportivo 1-1 Athletic el 13/12 (domingo), Athletic 25 tiros y 4 a puerta"
+    },
+    {
+      "texto": "El empate llegó en un córner, en el 85'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Narración ESPN: córner a favor del Athletic en el 84', cabezazo de Sancet y gol en propia de Villares en el 85'; Terzic (Marca y Mundo Deportivo 20/12): el gol en Riazor fue en un saque de esquina"
+    },
+    {
+      "texto": "Ha encajado 17 goles en 16 partidos de Liga y solo el Madrid ha recibido menos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: goles 26-17; Real Madrid 14 encajados; El Correo 20/12: segundo que menos encaja, empatado con el Espanyol (17, en 17 partidos), solo por detrás del Madrid"
+    },
+    {
+      "texto": "Terzic no tiene a Guruzeta, que se rompió el cruzado y no volverá esta temporada",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente (Bilbao Hiria: rotura del cruzado anterior de la rodilla izquierda, «se pierde el resto de la temporada»); Comuniate y El Gol Digital: el club confirmó el alcance; El Correo y Estadio Deportivo 20/12: Terzic tiene a todos menos Guruzeta y Yeray"
+    },
+    {
+      "texto": "Ni a Yeray, lesionado en el sóleo",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada (El Correo 15/12: lesión moderada en el sóleo de la pierna izquierda, se pierde el partido con el Betis); Marca 19/12: presencia descartada"
+    },
+    {
+      "texto": "Yuri, al que cambió en el descanso en Granada por unas molestias, ha entrenado con normalidad y está disponible",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN 401938070: Yuri sustituido en el 45'; Marca 19/12: molestias musculares, cambio por precaución; El Correo 20/12: entrenó con normalidad sábado y domingo y estará disponible; Estadio Deportivo y Mundo Deportivo 20/12: Terzic podrá contar con él. (Marca 19/12 lo daba ausente en el entrenamiento de ese día; lo posterior manda)"
+    },
+    {
+      "texto": "El Betis empató 1-1 con el Racing el sábado 12, pese a rematar 23 veces",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 12/12 Betis 1-1 Racing; base (matches): Betis 23 tiros"
+    },
+    {
+      "texto": "El martes ganó 0-3 en Zamora y también pasó a octavos de Copa",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 15/12 (martes) Copa, dieciseisavos, Zamora 0-3; próximo de Copa: Castellón - Betis el 06/01"
+    },
+    {
+      "texto": "Pellegrini guardó a Valles y a Abde, que no jugaron, y dio a Isco y a Cucho solo el último tramo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN 401938071: Valles y Abde suplentes sin jugar (portero titular Manu González); Cucho entró en el 60' e Isco en el 70'"
+    },
+    {
+      "texto": "Llega con dos días más de descanso que el Athletic",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: días de descanso Athletic 4,0 y Betis 6,1 (Betis jugó el 15/12, el Athletic el 17/12)"
+    },
+    {
+      "texto": "No están Lo Celso, Ceballos ni Antony, que no jugarán más este año",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas; convocatoria del club del 20/12 (Marca, Diario de Sevilla, Estadio Deportivo): fuera de la lista; es el último partido de 2026"
+    },
+    {
+      "texto": "Ni Valentín Gómez, que se hizo un corte profundo en la espalda en el hotel de concentración",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada; Mundo Deportivo 13/12: «corte de cierta profundidad en la espalda» al caerse con un vidrio en el hotel de concentración (Pellegrini: «más o menos profundo, no grave»); Marca 20/12: percance en el hotel de concentración; fuera de la lista del 20/12. Nota: la frase no nombra a Fornals, quinta baja registrada y fuera de la lista; no es falso, pero el texto enumera solo cuatro"
+    },
+    {
+      "texto": "Natan y Junior, ya recuperados, entran en la lista de 22",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Convocatoria del 20/12 (Marca, Diario de Sevilla, Estadio Deportivo): 22 citados, con Natan y Junior Firpo; Estadio Deportivo: recuperados"
+    },
+    {
+      "texto": "Los dos cierran 2026 en San Mamés",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos (ESPN): el siguiente de cada uno es el 03/01 y el 04/01"
+    },
+    {
+      "texto": "El Betis es cuarto, con 31 puntos, dos más que el Sevilla",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Betis 4.º con 31; clasificación calculada: Sevilla 29"
+    },
+    {
+      "texto": "El Athletic es octavo, con 24, y una victoria le llevaría a los 27 del Villarreal",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Athletic 8.º con 24; Villarreal 6.º con 27"
+    },
+    {
+      "texto": "Remata 2,9 veces por partido a balón parado y el Betis concede dos remates de ese tipo; se le esperan 2,3, cuando la media de un equipo de casa es 1,8",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruce de balón parado: tira 2,9, el Betis concede 2, se le esperan 2,3 frente a 1,8 de media local"
+    },
+    {
+      "texto": "El Athletic centra casi 23 veces por partido y saca 6,2 córners; ante un Betis que concede cinco, se le esperan más de seis",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: centros 22,8 por partido, córners a favor 6,2; el Betis concede 5,1 córners; córners esperados del Athletic 6,4"
+    },
+    {
+      "texto": "Terzic no piensa cambiar su forma de apretar arriba",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Rueda de prensa del 20/12: AS y Marca («No queremos cambiar demasiado/mucho nuestra manera de presionar»), El Correo («nos gusta presionar alto tanto en casa como fuera»)"
+    },
+    {
+      "texto": "El 80 % de las faltas de su equipo son en campo rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: faltas en campo rival (presión alta) 80 %"
+    },
+    {
+      "texto": "Tras robo [el Betis] remata una vez por partido, una cifra muy alta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Betis tras recuperarlo: tiros al contraataque 1,0 (muy alto)"
+    },
+    {
+      "texto": "Una defensa que provoca 3,5 fueras de juego de media",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: fueras de juego que provoca 3,5 (muy alto)"
+    },
+    {
+      "texto": "Isco recibe 2,6 faltas cada 90 minutos y Abde, 2,1",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave y duelos por banda: Isco 2,6 y Abde 2,1 faltas recibidas por 90 (en Liga de esta temporada, a pelo, Abde sale a 1,7)"
+    },
+    {
+      "texto": "Los dos tendrán cerca a Galarreta, que ve muchas amarillas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: duelo de Abde con Galarreta por su banda; Galarreta 0,37 amarillas por 90, el más alto del Athletic (5 amarillas en 713 minutos de Liga esta temporada); titular probable según Estadio Deportivo"
+    },
+    {
+      "texto": "Cucho Hernández es el que más dispara del Betis",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Cucho 2,9 tiros por 90, el más alto del once probable (con Antony de baja). Matiz: en la Liga de esta temporada Deossa tira más por 90 (3,6 en 646 minutos) e Isco suma más tiros en total (31 frente a 28)"
+    },
+    {
+      "texto": "El Athletic parte como favorito en casa; si marca primero tendrá mucho ganado; el Betis no baja el ritmo cuando va por detrás",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 50/25/24; guion: marcando primero gana 7 de cada 10; el Betis aprieta cuando pierde (+23 % de peligro)"
+    },
+    {
+      "texto": "Si se adelanta el Betis, el Athletic empata o remonta más de la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 55 %"
+    },
+    {
+      "texto": "Lo más probable es que marquen los dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ambos marcan 59 %"
+    },
+    {
+      "texto": "Esta temporada ha marcado unos tres goles menos de lo que dicen sus ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tabla del motor (lectura_tm, mismo xG que el dossier): en los 16 partidos de Liga de esta temporada, 25 goles con 27,7 esperados (−2,7), sin contar el gol en propia puerta de Riazor, que no sale de sus ocasiones. Con el xG de la tabla de partidos, 25 frente a 27,5 (−2,5). El −4,1 del dossier es de una ventana de 19 partidos que empieza en mayo; la frase nueva ya no lo sitúa en los últimos partidos (en las cinco últimas jornadas ha marcado por encima de lo esperado, pero «esta temporada» se sostiene)"
+    },
+    {
+      "texto": "En Riazor se quedó en uno con 25 remates",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Base (matches): 1-1 con 25 tiros del Athletic (el gol fue en propia puerta)"
+    },
+    {
+      "texto": "Sin Guruzeta, le falta el delantero que remata dentro del área",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; la baja de Guruzeta está confirmada"
+    },
+    {
+      "texto": "Esta temporada [el Betis] solo ha perdido una vez fuera de casa en Liga, en Levante",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base (matches): fuera, Valencia G, Levante 5-2 P, Villarreal G, Deportivo E, Celta E, Elche G, Sevilla E, Atlético G (15 puntos fuera)"
+    },
+    {
+      "texto": "El Athletic ha sumado en San Mamés la mitad de los puntos que ha jugado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base (matches): 8 partidos en casa (3 G, 3 E, 2 P) = 12 de 24; clasificación calculada: 12 puntos en casa"
+    },
+    {
+      "texto": "El Betis tiene piernas más frescas",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Se apoya en los dos días más de descanso (dossier)"
+    },
+    {
+      "texto": "Tesis 3: al Betis también le gusta tener el balón",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Dossier: posesión del Betis 52 % (media de la liga 49 %); Terzic: «posesiones muy largas»"
+    },
+    {
+      "texto": "Tesis 5: con ventaja [el Athletic] se echa atrás",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, según el marcador: ganando tira 10,5 por 90 frente a 16,1 empatando"
+    }
+  ],
+  "resumen": "Segunda vuelta: 46 afirmaciones comprobadas (4 opiniones), todas bien. La frase cambiada («Esta temporada ha marcado unos tres goles menos de lo que dicen sus ocasiones») cuadra con el xG del motor (25 goles con 27,7 esperados en 16 partidos de Liga, −2,7). El resto del texto no ha cambiado y sigue bien. No hay nada `falso` ni `sin_fuente`. Queda la nota que no bloquea: la lista de bajas del Betis no nombra a Fornals.",
+  "match_id": "2026-27_AthleticClub_RealBetis",
+  "clase": "previa",
+  "huella": "be8e6d8254a8bf9791fe117832a520c317caeb469f16569290279181ff49acac",
+  "hecha": "2026-12-20T22:39:22.524022+00:00"
+}

@@ -1,0 +1,267 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Celta B lleva nueve partidos de Liga sin ganar (en la lectura, la actualidad, «Dónde puede fallar»)",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia + base de Segunda: última victoria 10/10 4-1 a la Real Sociedad B; desde entonces 1-1 Tenerife, 1-5 Girona, 2-2 Córdoba, 1-2 Burgos, 0-1 Albacete, 1-1 Valladolid, 2-2 Oviedo, 0-1 Mallorca, 1-1 Las Palmas = 9 sin ganar"
+    },
+    {
+      "texto": "Es vigésimo, con 16 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial del paquete: Celta B 20.º · 16 pts en 18"
+    },
+    {
+      "texto": "a tres puntos de la salvación",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla calculada con la base: 18.º Albacete 19 pts (17.º Leganés 20); 19 - 16 = 3"
+    },
+    {
+      "texto": "No juega desde el 1-1 en Las Palmas, donde Ángel Arcos lo adelantó en el 86' y el empate llegó en el 90'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 12/12 Las Palmas 1-1; goles 86' Ángel Arcos, 90' Jefté; próximo partido el 21/12"
+    },
+    {
+      "texto": "Llega con nueve días de descanso (Celta B)",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: dias_descanso 8,98 (12/12 → 21/12)"
+    },
+    {
+      "texto": "Arcos fue titular el domingo con el primer equipo ante el Atlético y jugó los 90 minutos, a poco más de un día de este partido",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base de Primera (ESPN): Celta de Vigo 0-2 Atlético, domingo 20/12 15:15; Ángel Arcos titular, 90 minutos. Celta B-Eldense es el lunes 21/12 a las 20:30 (unas 27-29 horas después)"
+    },
+    {
+      "texto": "El Eldense perdió el lunes 14 en casa ante el Andorra (1-2)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 14/12 Liga en casa ante Andorra 1-2 P (21/12 es lunes, luego 14/12 también)"
+    },
+    {
+      "texto": "en un partido que llevó casi siempre en campo contrario",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 14/12: «El Andorra remonta y sobrevive al asedio del Eldense»; 67 % de posesión y 14 córners a 2 en la base"
+    },
+    {
+      "texto": "Tuvo el 67 % del balón y remató más de veinte veces, por seis del Andorra",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda (ESPN), Eldense-Andorra: posesión 67,1 %; tiros 26 (24 en team_box) frente a 6"
+    },
+    {
+      "texto": "Bustillo marcó en el 10' y el Andorra le dio la vuelta con los goles de Hugo López y Sidibé",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 10' Marcos Bustillo, 20' Hugo López, 47' Moró Sidibe"
+    },
+    {
+      "texto": "En sus cinco últimos partidos de Liga suma dos victorias, un empate y dos derrotas (Eldense)",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Sabadell 2-0 G, Castellón 0-2 P, Girona 3-2 G, Tenerife 1-1 E, Andorra 1-2 P"
+    },
+    {
+      "texto": "Lejos de Elda ha ganado dos de sus nueve salidas y ha marcado cinco goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda: 9 partidos fuera (Almería 0, Leganés 0, Sporting 1 G, Burgos 0, Valladolid 3 G, Albacete 0, Las Palmas 0, Castellón 0, Tenerife 1) = 2 victorias y 5 goles; 7 puntos fuera en la clasificación calculada"
+    },
+    {
+      "texto": "Fidel volvió ante el Andorra y jugó los últimos veinte minutos",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "AS 14/12: «Calleja recupera a Fidel»; base de Segunda: Fidel suplente, 20 minutos ante el Andorra; su partido anterior fue el 9/11 en Las Palmas"
+    },
+    {
+      "texto": "Es decimosexto, con 21 puntos, a cuatro puntos del descenso (Eldense)",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Eldense 16.º · 21 pts; 19.º Real Sociedad B 17 → 4 puntos"
+    },
+    {
+      "texto": "llega con siete días de descanso (Eldense)",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: dias_descanso 7,0 (14/12 → 21/12)"
+    },
+    {
+      "texto": "Arbitra Gorka Etayo",
+      "tipo": "arbitro",
+      "estado": "ok",
+      "fuente": "data/segunda/designaciones.json: Gorka Etayo Herrera, designación RFEF jornada 19 (lunes) para Celta B-Eldense"
+    },
+    {
+      "texto": "que saca algo más de cinco tarjetas por partido",
+      "tipo": "arbitro",
+      "estado": "ok",
+      "fuente": "Dossier: 5,1 tarjetas por partido en 34 partidos (el motor cuenta la roja como dos). En la base: 4,8 amarillas y 4,9 tarjetas físicas por partido; 5,0 esta temporada. Redondeo aceptable"
+    },
+    {
+      "texto": "En sus tres últimos partidos en casa, el Eldense pasó del 65 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda: Sabadell 74,0 %, Girona 66,8 %, Andorra 67,1 %"
+    },
+    {
+      "texto": "En sus nueve salidas se queda en el 48 % de media",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda: posesión fuera 43,4 / 48,0 / 44,4 / 52,7 / 43,8 / 62,5 / 38,8 / 47,9 / 55,0 → 48,5 %"
+    },
+    {
+      "texto": "El Celta B ronda el 50 % en su campo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda: posesión media del Celta B en casa 50,6 % (9 partidos)"
+    },
+    {
+      "texto": "en este partido se le espera cerca del 47 % (Celta B)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesion_local media 46,7"
+    },
+    {
+      "texto": "El Celta B concede casi 15 tiros por partido (también en la tesis 4)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda: 14,9 tiros concedidos por partido; dossier: concede 14,7"
+    },
+    {
+      "texto": "Solo el Leganés y el Eibar conceden más en Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda, tiros concedidos por partido: Leganés 16,3, Eibar 15,7, Celta B 14,9, Cádiz 14,9 (algo menos)"
+    },
+    {
+      "texto": "El Eldense, fuera, remata unas diez veces por partido y pone menos de tres entre los palos (también en la tesis 5)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda: fuera 92 tiros y 23 a puerta en 9 partidos → 10,2 y 2,6"
+    },
+    {
+      "texto": "el Eldense, fuera, remata menos que en su campo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda: 17,3 tiros por partido en casa frente a 10,2 fuera"
+    },
+    {
+      "texto": "lejos de Elda la tiene mucho menos (la pelota)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda: 58,6 % en casa frente a 48,5 % fuera"
+    },
+    {
+      "texto": "Se esperan unos 13 tiros del Celta B y 12 del Eldense",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, probabilidades del modelo: tiros_local media 13,1, tiros_visitante 12,1"
+    },
+    {
+      "texto": "Álvaro Marín es el más peligroso del filial, con casi medio gol cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Marín 2,5 tiros/90 y 0,49 goles/90, el primero del filial. Nota: la base da 9 goles en 1.382 minutos (0,59/90); la cifra del dossier está suavizada, no cambia el sentido"
+    },
+    {
+      "texto": "En el Eldense, Manuel Nieto pasa de tres remates en ese tiempo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Nieto 3,1 tiros/90 (base: 27 tiros en 668 minutos, 3,6/90)"
+    },
+    {
+      "texto": "Roberto López, que remató seis veces ante el Andorra",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda: Roberto López 6 tiros (3 a puerta) ante el Andorra"
+    },
+    {
+      "texto": "Roberto López marca algo más que él (Nieto)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 0,29 frente a 0,25 goles/90. Nota: en la base, 4 goles en 613 minutos frente a 1 en 668 (la diferencia real es mayor); el sentido es el mismo"
+    },
+    {
+      "texto": "Lo más probable es que haya goles en las dos porterías, y el total está en el filo de los tres",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ambos marcan 58 %; +2,5 51-52 %"
+    },
+    {
+      "texto": "Quien marque primero gana seis de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «el Celta B gana 6 de cada 10 veces» / «el Eldense gana 6 de cada 10 veces»"
+    },
+    {
+      "texto": "Con ventaja, los dos se echan atrás, el Eldense todavía más que el filial, y el Celta B, cuando va perdiendo, aprieta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: por delante el Celta B genera un 21 % menos y el Eldense un 35 % menos; el Celta B genera un 21 % más cuando pierde"
+    },
+    {
+      "texto": "Si el Eldense mueve el balón en campo rival y suma córners, como ante el Andorra",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda: Eldense 14 córners y 67 % de posesión ante el Andorra"
+    },
+    {
+      "texto": "Si no está con el filial, el Celta B pierde al segundo jugador que más remata",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda: Arcos 33 tiros, segundo tras Marín (40); dossier: 2,3 tiros/90, segundo del once probable"
+    },
+    {
+      "texto": "En Elda remató 14 veces o más en cada uno de sus tres últimos partidos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda: 14 ante el Sabadell, 30 ante el Girona, 26 ante el Andorra"
+    },
+    {
+      "texto": "un filial joven en descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Celta B 20.º (zona de descenso, 19.º a 22.º)"
+    },
+    {
+      "texto": "Tesis 2: ante un Eldense que, fuera, concede casi 13 por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda: 115 tiros concedidos en 9 salidas → 12,8"
+    },
+    {
+      "texto": "Tesis 1: lejos de Elda, el Eldense no lo acapara (el balón)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda: 48,5 % de posesión fuera"
+    },
+    {
+      "texto": "El Eldense querrá la pelota; el Celta B, en casa, no suele regalarla; se espera un reparto casi a medias; los dos llegarán al área; acierta poco; se decide en esa puntería y en el ánimo; partido abierto y sin favorito, con sitio para el empate",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (apoyada en 1X2 37/26/37 y posesión esperada 46,7 %)"
+    },
+    {
+      "texto": "En el directo, la primera media hora; si el Celta B le aguanta la pelota y llega con Marín y Kibet…; el ataque queda en manos de Marín y Kibet; si en Vigo se acerca a esas cifras tendrá más ocasiones; nueve partidos sin ganar pesan y puede venirse abajo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura y escenarios"
+    },
+    {
+      "texto": "Tesis 3, 6 y 7 (tiros a puerta del Celta B, córners, tarjetas)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones sin dato de apoyo escrito"
+    }
+  ],
+  "resumen": "43 afirmaciones revisadas (40 de hecho, todas ok; 3 de opinión): no hay nada falso ni sin fuente. Notas menores: las cifras del dossier de Marín (0,49 goles/90) y de Roberto López frente a Nieto están suavizadas respecto a las de la temporada (0,59; 0,59 frente a 0,13), y las «cinco tarjetas» de Etayo cuentan la roja como dos (4,9 tarjetas físicas). Ninguna cambia el sentido.",
+  "match_id": "2026-27_CeltaB_Eldense",
+  "clase": "previa",
+  "huella": "b4a70b254f0726680e5a1c4c1adb2633c7a980fd79efe782860187d6aca2a0db",
+  "hecha": "2026-12-20T22:34:02.112031+00:00"
+}

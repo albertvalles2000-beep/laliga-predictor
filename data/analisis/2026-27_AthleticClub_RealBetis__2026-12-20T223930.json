@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Athletic tendrá más la pelota en San Mamés y atacará por fuera, con muchos centros al área. Su arma más afilada es la pelota parada, justo donde el Betis concede bastante. El Betis, sin Lo Celso ni Ceballos, buscará a Isco entre líneas para salir de la presión y correr a la espalda de una defensa que juega muy adelantada. El primer gol pesará, porque el Athletic con ventaja recula y deja rematar al rival.\n\n## La actualidad\nEl Athletic lleva seis partidos sin perder contando la Copa. El jueves goleó 0-6 en Granada y pasó a octavos con muchos cambios en el once. Unai Simón, Paredes, Galarreta y Berenguer no jugaron, y los hermanos Williams se quedaron en el campo una hora. En Liga no pierde en sus cuatro últimos partidos. El domingo 13 empató 1-1 en Riazor, donde remató 25 veces y solo cuatro fueron a puerta. El empate llegó en un córner, en el 85'. Atrás es de fiar: ha encajado 17 goles en 16 partidos de Liga y solo el Madrid ha recibido menos.\n\nTerzic no tiene a Guruzeta, que se rompió el cruzado y no volverá esta temporada, ni a Yeray, lesionado en el sóleo. Yuri, al que cambió en el descanso en Granada por unas molestias, ha entrenado con normalidad y está disponible.\n\nEl Betis empató 1-1 con el Racing el sábado 12, pese a rematar 23 veces. El martes ganó 0-3 en Zamora y también pasó a octavos de Copa. Pellegrini guardó a Valles y a Abde, que no jugaron, y dio a Isco y a Cucho solo el último tramo. Llega con dos días más de descanso que el Athletic.\n\nLa enfermería del Betis sigue llena. No están Lo Celso, Ceballos ni Antony, que no jugarán más este año, ni Valentín Gómez, que se hizo un corte profundo en la espalda en el hotel de concentración. Natan y Junior, ya recuperados, entran en la lista de 22.\n\nLos dos cierran 2026 en San Mamés. El Betis es cuarto, con 31 puntos, dos más que el Sevilla. El Athletic es octavo, con 24, y una victoria le llevaría a los 27 del Villarreal.\n\n## Dónde se decide\nEl primer cruce, la pelota parada del Athletic. Remata 2,9 veces por partido a balón parado y el Betis concede dos remates de ese tipo. En este partido se le esperan 2,3, cuando la media de un equipo de casa es 1,8.\n\nEl segundo, los córners. El Athletic centra casi 23 veces por partido y saca 6,2 córners. Ante un Betis que concede cinco, se le esperan más de seis.\n\nEl tercero, la salida del Betis ante la presión. Terzic no piensa cambiar su forma de apretar arriba, y el 80 % de las faltas de su equipo son en campo rival. Si el Betis encuentra a Isco a la espalda de esa presión, tendrá campo para correr. Tras robo remata una vez por partido, una cifra muy alta, y enfrente estará una defensa que provoca 3,5 fueras de juego de media. Isco recibe 2,6 faltas cada 90 minutos y Abde, 2,1. Los dos tendrán cerca a Galarreta, que ve muchas amarillas. Cucho Hernández es el que más dispara del Betis.\n\n## Cómo puede ir\nEl Athletic parte como favorito en casa, aunque el partido está abierto y el empate tiene sitio. Si marca primero, tendrá mucho ganado, pero con ventaja se echa atrás y el Betis no baja el ritmo cuando va por detrás. Si se adelanta el Betis, nada estará decidido, porque el Athletic empata o remonta más de la mitad de las veces. Lo más probable es que marquen los dos.\n\nEn directo, la primera señal está en la pelota parada. Si el Athletic remata así antes del descanso, el partido irá por donde se espera.\n\n## Dónde puede fallar\nLa puntería del Athletic. Esta temporada ha marcado unos tres goles menos de lo que dicen sus ocasiones y en Riazor se quedó en uno con 25 remates. Sin Guruzeta, le falta el delantero que remata dentro del área.\n\nEl otro riesgo es lo bien que viaja el Betis. Esta temporada solo ha perdido una vez fuera de casa en Liga, en Levante, y el Athletic ha sumado en San Mamés la mitad de los puntos que ha jugado. Si la presión rojiblanca no muerde, el Betis tiene piernas más frescas y a Isco para encontrar la contra que tumbe la previsión.\n",
+  "tesis": [
+    {
+      "texto": "El Athletic rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.9,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Athletic rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.88,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Athletic tendrá al menos el 45 % del balón. Dos puntos por debajo del modelo porque al Betis también le gusta tenerlo.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 45,
+      "confianza": 0.89,
+      "p_modelo": 0.9086
+    },
+    {
+      "texto": "El Betis rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.76,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Athletic sacará al menos cuatro córners. Algo por debajo del modelo porque con ventaja se echa atrás.",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.82,
+      "p_modelo": 0.8358
+    },
+    {
+      "texto": "Habrá al menos dos goles en el partido.",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.78,
+      "p_modelo": 0.783
+    },
+    {
+      "texto": "El Betis tirará al menos tres veces entre los tres palos.",
+      "stat": "tiros_puerta_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.8,
+      "p_modelo": 0.8032
+    }
+  ],
+  "revision": "be8e6d8254a8bf9791fe117832a520c317caeb469f16569290279181ff49acac",
+  "match_id": "2026-27_AthleticClub_RealBetis",
+  "created_at": "2026-12-20T22:39:30.841695+00:00",
+  "sha256": "8f6ae4c08daa9b1a752cb9d90204594a39a7a82f80d696fbc11801d770860864"
+}

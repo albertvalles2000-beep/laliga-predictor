@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl Eldense querrá la pelota, pero lejos de Elda la tiene mucho menos y el Celta B, en casa, no suele regalarla, así que se espera un reparto casi a medias. Los dos llegarán al área, porque el filial concede muchos remates y el Eldense, fuera, remata menos que en su campo y acierta poco. Se decide en esa puntería y en el ánimo de un Celta B que lleva nueve partidos de Liga sin ganar. Partido abierto y sin favorito, con sitio para el empate.\n\n## La actualidad\n\nEl Celta B lleva nueve partidos de Liga sin ganar. Es vigésimo, con 16 puntos, a tres puntos de la salvación. No juega desde el 1-1 en Las Palmas, donde Ángel Arcos lo adelantó en el 86' y el empate llegó en el 90'. Llega con nueve días de descanso. Arcos fue titular el domingo con el primer equipo ante el Atlético y jugó los 90 minutos, a poco más de un día de este partido.\n\nEl Eldense perdió el lunes 14 en casa ante el Andorra (1-2) en un partido que llevó casi siempre en campo contrario. Tuvo el 67 % del balón y remató más de veinte veces, por seis del Andorra. Bustillo marcó en el 10' y el Andorra le dio la vuelta con los goles de Hugo López y Sidibé. En sus cinco últimos partidos de Liga suma dos victorias, un empate y dos derrotas.\n\nLejos de Elda, al Eldense le cuesta mucho más: ha ganado dos de sus nueve salidas y ha marcado cinco goles. Fidel volvió ante el Andorra y jugó los últimos veinte minutos. Es decimosexto, con 21 puntos, a cuatro puntos del descenso, y llega con siete días de descanso.\n\nArbitra Gorka Etayo, que saca algo más de cinco tarjetas por partido.\n\n## Dónde se decide\n\n**El balón.** En sus tres últimos partidos en casa, el Eldense pasó del 65 % de posesión. En sus nueve salidas se queda en el 48 % de media. El Celta B ronda el 50 % en su campo, y en este partido se le espera cerca del 47 %.\n\n**Los remates.** El Celta B concede casi 15 tiros por partido. Solo el Leganés y el Eibar conceden más en Segunda. El Eldense, fuera, remata unas diez veces por partido y pone menos de tres entre los palos. Se esperan unos 13 tiros del Celta B y 12 del Eldense.\n\n**Los de arriba.** Álvaro Marín es el más peligroso del filial, con casi medio gol cada 90 minutos. En el Eldense, Manuel Nieto pasa de tres remates en ese tiempo, y Roberto López, que remató seis veces ante el Andorra, marca algo más que él.\n\n## Cómo puede ir\n\nLo más probable es que haya goles en las dos porterías, y el total está en el filo de los tres. Quien marque primero gana seis de cada diez veces. Con ventaja, los dos se echan atrás, el Eldense todavía más que el filial, y el Celta B, cuando va perdiendo, aprieta.\n\nEn el directo, la primera media hora. Si el Eldense mueve el balón en campo rival y suma córners, como ante el Andorra, el filial pasará apuros. Si el Celta B le aguanta la pelota y llega con Marín y Kibet, el Eldense se verá como en sus salidas, con menos balón y poco remate.\n\n## Dónde puede fallar\n\n**Las listas del Celta.** Arcos jugó los 90 minutos el domingo con el primer equipo. Si no está con el filial, el Celta B pierde al segundo jugador que más remata y el ataque queda en manos de Marín y Kibet.\n\n**El Eldense de casa.** En Elda remató 14 veces o más en cada uno de sus tres últimos partidos. Si en Vigo se acerca a esas cifras, tendrá muchas más ocasiones de las previstas.\n\n**El ánimo del filial.** Nueve partidos sin ganar pesan, y un filial joven en descenso puede venirse abajo al primer golpe.",
+  "tesis": [
+    {
+      "texto": "El Celta B tendrá al menos el 41 % del balón: lejos de Elda, el Eldense no lo acapara.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 41,
+      "confianza": 0.79,
+      "p_modelo": 0.7934
+    },
+    {
+      "texto": "El Celta B rematará al menos 10 veces ante un Eldense que, fuera, concede casi 13 por partido.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.8,
+      "p_modelo": 0.8043
+    },
+    {
+      "texto": "El Celta B pondrá al menos 3 tiros entre los palos.",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.8,
+      "p_modelo": 0.8006
+    },
+    {
+      "texto": "El Eldense rematará al menos 8 veces ante un filial que concede casi 15 por partido.",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 8,
+      "confianza": 0.87,
+      "p_modelo": 0.877
+    },
+    {
+      "texto": "El Eldense no pasará de 6 tiros entre los palos: fuera de casa pone menos de 3 por partido.",
+      "stat": "tiros_puerta_visitante",
+      "op": "<=",
+      "valor": 6,
+      "confianza": 0.88,
+      "p_modelo": 0.8817
+    },
+    {
+      "texto": "Habrá al menos 7 córners entre los dos.",
+      "stat": "corners_total",
+      "op": ">=",
+      "valor": 7,
+      "confianza": 0.84,
+      "p_modelo": 0.842
+    },
+    {
+      "texto": "El partido acabará con al menos 4 tarjetas.",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.85,
+      "p_modelo": 0.854
+    }
+  ],
+  "revision": "b4a70b254f0726680e5a1c4c1adb2633c7a980fd79efe782860187d6aca2a0db",
+  "match_id": "2026-27_CeltaB_Eldense",
+  "created_at": "2026-12-20T22:34:11.531917+00:00",
+  "sha256": "2ff1451e7561c7b131b0cc8d090acc4813fc4acae79fce7c8666f751f602fbd1"
+}
