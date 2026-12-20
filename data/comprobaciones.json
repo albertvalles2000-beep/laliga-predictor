@@ -1,6 +1,16 @@
 {
- "hecho": "2026-12-20T17:39:52.247748+01:00",
+ "hecho": "2026-12-20T17:59:27.426183+01:00",
  "resultados": [
+  {
+   "nivel": "error",
+   "donde": "Primera",
+   "texto": "Sin resultado cargado: Celta de Vigo-Atlético de Madrid"
+  },
+  {
+   "nivel": "error",
+   "donde": "Segunda",
+   "texto": "Sin resultado cargado: Tenerife-Real Oviedo"
+  },
   {
    "nivel": "ok",
    "donde": "Primera",
@@ -14,17 +24,17 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Probabilidades coherentes en 5 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 4 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Probabilidades coherentes en 5 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 4 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las 48 bajas registradas tienen su fuente."
+   "texto": "Las 47 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
@@ -62,14 +72,9 @@
    "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   },
   {
-   "nivel": "aviso",
+   "nivel": "ok",
    "donde": "Primera · Getafe - Levante",
-   "texto": "Djené está registrado como baja pero entra en la lista oficial: quítalo de `bajas` y vuelve a calcular."
-  },
-  {
-   "nivel": "error",
-   "donde": "Primera · Getafe - Levante",
-   "texto": "La previa publicada se equivoca con la lista oficial (re-séllala antes del inicio): Djené (Getafe) es TITULAR en la lista oficial y la previa lo da por ausente: «Djené sigue lesionado y se quedó fuera de las tres últimas convocatorias.»"
+   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   },
   {
    "nivel": "ok",

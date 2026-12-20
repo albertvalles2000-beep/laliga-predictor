@@ -55,19 +55,6 @@
  },
  "rows": [
   {
-   "home": "Tenerife",
-   "away": "Real Oviedo",
-   "mid": "2026-27_Tenerife_RealOviedo",
-   "sid": "p-2026-27-tenerife-realoviedo",
-   "ko": "2026-12-20 16:15:00+01:00",
-   "score": null,
-   "p": [
-    0.4261266634790752,
-    0.27205702463693265,
-    0.30181631188399227
-   ]
-  },
-  {
    "home": "Andorra",
    "away": "Cádiz",
    "mid": "2026-27_Andorra_Cádiz",
@@ -118,6 +105,15 @@
     0.25775274118164254,
     0.3713943581308159
    ]
+  },
+  {
+   "home": "Tenerife",
+   "away": "Real Oviedo",
+   "mid": "2026-27_Tenerife_RealOviedo",
+   "sid": "p-2026-27-tenerife-realoviedo-final",
+   "ko": "2026-12-20 16:15:00+01:00",
+   "score": null,
+   "p": null
   },
   {
    "home": "Albacete",
@@ -953,8 +949,8 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 59,
-   "w": 36
+   "n": 61,
+   "w": 38
   },
   "prueba": {
    "partido2": {
@@ -968,8 +964,8 @@
   },
   "jornada": {
    "md": 19,
-   "n": 10,
-   "w": 6,
+   "n": 12,
+   "w": 8,
    "pend": 5
   }
  },
@@ -2373,7 +2369,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-20T16:06:53.573508+01:00",
+ "updated": "2026-12-20T18:08:03.827327+01:00",
  "datos": [
   {
    "t": "Castellón",
