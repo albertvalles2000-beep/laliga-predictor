@@ -13,7 +13,7 @@ from . import b365, config, db, engine, evaluate, jugadores, nombres, recap
 from . import penaltis as _pn   # lanzadores de penaltis (W4, 18/12/2026)
 from . import quien_tira as _qt   # «Quién los tira» en Todos los mercados (19/12/2026)
 from . import en_juego as _ej   # «En juego hoy» (c8, 18/12/2026)
-from . import jornada_extra as _je   # el duelo, el derbi, la jornada en extremos y los árbitros de la jornada (20/12/2026)
+from . import jornada_extra as _je   # el duelo, el derbi, las previsiones de la jornada y las designaciones arbitrales (20/12/2026)
 from . import arbitro as _arb   # ficha del árbitro (c5, 18/12/2026)
 from . import fichas_extra as _fx   # bloques nuevos de las fichas (bocetos aprobados el 10/12/2026)
 from . import markets as mk
@@ -7201,11 +7201,12 @@ def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
         tally = (f"<p class='tally'>Signo acertado en <b>{ok_n} de {tot_n}</b> partidos jugados de esta jornada.</p>" if tot_n else "")
         blocks.append(f"""<div class="jd" data-jd="{m}"{'' if m == default else ' hidden'}>
   {hero_html(featured_match(m, J), RES_REF.get('res', {}))}
-  {_je.jornada_html(J, MATCHES_REF.get("m"))}
   {pick_of_day(J['prev']) if J['up'] else ''}
   {cinco_lineas_html(m)}
   {days}
+  {_je.previsiones_html(J, MATCHES_REF.get("m"))}
   {jornada_summary(m, J, R)}
+  {_je.designaciones_html(J, MATCHES_REF.get("m"))}
 </div>""")
     # «Ir a la actual» (10/12/2026): sale cuando se está viendo otra jornada y devuelve a la de esta semana
     nav = f"""<div class="jnav-w"><button type="button" class="jnow" data-j="{default}" hidden>↺ Ir a la actual</button><div class="jnav" role="group" aria-label="Elegir jornada">
@@ -7358,7 +7359,7 @@ def match_views(res) -> tuple[str, str]:
                     _E[_a], _E[_b] = float(_vh), float(_va)
         except Exception:
             pass
-        _je.registrar(r.match_id, _E)   # «La jornada en extremos» usa las mismas cifras esperadas que la cabecera
+        _je.registrar(r.match_id, _E)   # «Previsiones de la jornada» usa las mismas cifras esperadas que la cabecera
         _hx = {"p": (h, dr, a), "lh": lh, "la": la, "o25": g("TOT2.5", "más"), "E": _E, "bj": bj, "sid": sid,
                "recs": recomendadas(r.match_id, res), "seg": [_sel_text(x.market, x.outcome, r.home, r.away) for x in sp.head(2).itertuples()]}
         _hb, _hov = _fx.historias_partes(r, hour, _hx)   # el botón va sobre el borde de la cabecera; la capa, fuera

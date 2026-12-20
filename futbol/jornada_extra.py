@@ -381,8 +381,10 @@ _ICO = {
     "corn": "<svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round' aria-hidden='true'><path d='M7 21V3'/><path d='M7 3l10 3.5L7 10z' fill='currentColor'/><path d='M3 21h8'/></svg>",
     "tiros": "<svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round' aria-hidden='true'><path d='M3 20V6h18v14'/><path d='M3 11h18M3 16h18M8 6v14M13 6v14M18 6v14' stroke-width='1' opacity='.55'/></svg>",
 }
-_CAT = [("goles", "Más goles", "Goles esperados en el partido"), ("tarj", "Más tarjetas", "Amarillas y rojas esperadas"),
-        ("corn", "Más córners", "Córners esperados entre los dos"), ("tiros", "Más tiros", "Tiros esperados entre los dos")]
+_CAT = [("goles", "Goles", "Previstos en el partido", "Más goles previstos"),
+        ("tarj", "Tarjetas", "Amarillas y rojas previstas", "Más tarjetas previstas"),
+        ("corn", "Córners", "Previstos entre los dos equipos", "Más córners previstos"),
+        ("tiros", "Remates", "Previstos entre los dos equipos", "Más remates previstos")]
 
 
 def _par(x: dict) -> str:
@@ -412,7 +414,7 @@ def extremos_html(infos: list, matches: pd.DataFrame) -> str:
         return ""
     med = medias(matches)
     cajas, resumen = [], []
-    for k, tit, sub in _CAT:
+    for k, tit, sub, rot in _CAT:
         avg, n = med.get(k, (None, 0))
         if n < 20:
             continue
@@ -422,13 +424,13 @@ def extremos_html(infos: list, matches: pd.DataFrame) -> str:
         cajas.append(rk)
         if k in ("goles", "tarj"):
             top = max((x for x in xs if _fin(EXP[x["mid"]].get(k))), key=lambda x: EXP[x["mid"]][k])
-            resumen.append(f"{tit}: <a href='#{top['sid']}'>{e(_par(top))}</a>")
+            resumen.append(f"{rot}: <a href='#{top['sid']}'>{e(_par(top))}</a> ({_coma(EXP[top['mid']][k])})")
     if not cajas:
         return ""
-    return ("<div class='panel jx-ext'><h3>La jornada en extremos</h3>"
+    return ("<div class='panel jx-ext'><h3>Previsiones de la jornada</h3>"
             f"<p class='jx-l'>{' · '.join(resumen)}</p>"
-            "<details class='pl-dd'><summary>Ver los cuatro rankings</summary>"
-            f"<p class='jx-fr'>Los partidos que quedan, ordenados por lo que esperamos de cada uno. La raya ámbar es la media de la liga.</p>"
+            "<details class='pl-dd'><summary>Ver las previsiones por partido</summary>"
+            f"<p class='jx-fr'>Los tres partidos con la cifra prevista más alta en cada apartado, comparados con la media de la liga esta temporada.</p>"
             f"<div class='jx-gr'>{''.join(cajas)}</div></details></div>")
 
 
@@ -467,43 +469,58 @@ def arbitros_html(infos: list, matches: pd.DataFrame) -> str:
             pens = "" if quita_pen else (f"<span class='jx-c'><span class='jx-k2'>Penaltis</span><b>{p['pen'] if p['pen'] is not None else '–'}</b></span>")
             pl = f"{n} {'partido' if n == 1 else 'partidos'} esta temporada"
         else:
-            barra = "<span class='jx-ab'><span class='jx-k2'>Amarillas por partido</span><i class='jx-sin'>Aún no ha pitado esta temporada</i></span>"
+            barra = "<span class='jx-ab'><span class='jx-k2'>Amarillas por partido</span><i class='jx-sin'>Sin partidos dirigidos esta temporada</i></span>"
             rojas = pens = ""
             pl = "Sin partidos esta temporada"
         li += (f"<li class='jx-ar' style='--i:{i}'><a class='jx-pt' href='#{x['sid']}'>{crests.img(x['home'], 22)}{crests.img(x['away'], 22)}"
                f"<span><b>{e(N.corto(x['home']))} – {e(N.corto(x['away']))}</b><small>{e(_hora(x['ko']))}</small></span></a>"
                f"<span class='jx-an'>{_arb.arb_a(nom)}<small>{e(pl)}</small></span>{barra}{rojas}{pens}</li>")
     k = len(filas)
-    cuantos = ("Un árbitro designado" if k == 1 else f"{_n9(k).capitalize()} árbitros designados" if k < 10 else f"{k} árbitros designados")
+    cuantos = ("Un partido con árbitro designado" if k == 1 else f"{_n9(k).capitalize()} partidos con árbitro designado" if k < 10 else f"{k} partidos con árbitro designado")
     linea = e(cuantos)
     if len(con) >= 2:
         top = max(con, key=lambda t: t[2]["am"])
-        linea += f" · el más tarjetero, {_arb.arb_a(top[1])}"
-    pie = f"<p class='jx-ley'><i></i><span>La raya ámbar es la media de la liga: <b>{_coma(avg)}</b> amarillas por partido</span></p>"
+        linea += f" · Más amarillas por partido: {_arb.arb_a(top[1])} ({_coma(top[2]['am'])})"
+    pie = f"<p class='jx-ley'><i></i><span>Media de la liga: <b>{_coma(avg)}</b> amarillas por partido</span></p>"
     sp = " jx-sp" if quita_pen else ""
-    return (f"<div class='panel jx-arb{sp}'><h3>Los árbitros de la jornada</h3>"
+    return (f"<div class='panel jx-arb{sp}'><h3>Designaciones arbitrales</h3>"
             f"<p class='jx-l'>{linea}</p>"
-            "<details class='pl-dd'><summary>Ver los árbitros</summary>"
-            "<p class='jx-fr'>Quién pita cada partido y cómo pita, con lo que lleva esta temporada. El nombre abre su ficha.</p>"
+            "<details class='pl-dd'><summary>Ver las designaciones</summary>"
+            "<p class='jx-fr'>Árbitro de cada partido y sus cifras esta temporada. El nombre abre su ficha.</p>"
             f"<div class='jx-hd' aria-hidden='true'><span>Partido</span><span>Árbitro</span><span>Amarillas por partido</span><span>Rojas</span>"
             f"{'' if quita_pen else '<span>Penaltis</span>'}</div>"
             f"<ol class='jx-al{' jx-sp' if quita_pen else ''}'>{li}</ol>{pie}</details></div>")
 
 
-def jornada_html(J: dict, matches: pd.DataFrame | None) -> str:
-    """Los dos bloques de la pestaña Jornada, para los partidos que quedan por jugar. Vacío si no queda ninguno."""
+def _infos(J: dict, matches) -> list:
     if matches is None:
-        return ""
-    infos = [x["info"] for x in J.get("up", []) if x.get("info")]
+        return []
+    return [x["info"] for x in J.get("up", []) if x.get("info")]
+
+
+def _seguro(f, J: dict, matches) -> str:
+    infos = _infos(J, matches)
     if not infos:
         return ""
-    out = ""
-    for f in (extremos_html, arbitros_html):
-        try:
-            out += f(infos, matches)
-        except Exception as ex:
-            print(f"[aviso] {f.__name__}: {ex}")
-    return out
+    try:
+        return f(infos, matches)
+    except Exception as ex:
+        print(f"[aviso] {f.__name__}: {ex}")
+        return ""
+
+
+def previsiones_html(J: dict, matches: pd.DataFrame | None) -> str:
+    """«Previsiones de la jornada»: para los partidos que quedan por jugar. Vacío si no queda ninguno."""
+    return _seguro(extremos_html, J, matches)
+
+
+def designaciones_html(J: dict, matches: pd.DataFrame | None) -> str:
+    """«Designaciones arbitrales»: para los partidos que quedan por jugar. Vacío si no queda ninguno."""
+    return _seguro(arbitros_html, J, matches)
+
+
+def jornada_html(J: dict, matches: pd.DataFrame | None) -> str:
+    return previsiones_html(J, matches) + designaciones_html(J, matches)
 
 
 CSS = """
