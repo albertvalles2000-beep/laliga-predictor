@@ -559,6 +559,9 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 /* jornada */
 .jgrid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
 .jmain { display: grid; gap: 14px; min-width: 0; }
+.jgrid > .apc { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); align-content: start; }
+.jgrid > .apc > h4, .jgrid > .apc > .apc-n { grid-column: 1 / -1; }
+.jgrid > .apc > .apc-t { align-content: start; }   /* las filas se igualan en alto, pero lo de dentro arriba: escudo y nombre a la misma altura y las etiquetas justo bajo «Próximo» */
 .jh { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; border-bottom: 2px solid var(--navy); padding-bottom: 8px; }
 .jh.jh2 { margin-top: 34px; }
 .jh h1 { margin: 0; font: 700 28px var(--display); text-transform: uppercase; color: var(--navy); }
@@ -9229,6 +9232,16 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     st_equipos = vstage(temp_n, "Los <b>equipos</b>", c_e)
     from . import banderas as _bd_mod
     _bd_css = _bd_mod.css()      # banderas SVG de los países que salen en este panel (19/12/2026)
+    # 20/12/2026: «A una amarilla» sale de la columna de la derecha (la dejaba ~2.000 px más larga que la de la jornada) y va a lo
+    # ancho debajo de las dos columnas, en varias columnas; en el móvil sigue detrás de la clasificación, como antes
+    _lado_j = standings_html(matches) + leaders_html(matches)
+    _apc_j = ""
+    _i = _lado_j.find("<div class='box ldr apc")
+    if _i >= 0:
+        _f = _lado_j.find("apc-n", _i)
+        _f = _lado_j.find("</div>", _f) + len("</div>") if _f >= 0 else -1
+        if _f > _i:
+            _apc_j, _lado_j = _lado_j[_i:_f], _lado_j[:_i] + _lado_j[_f:]
     page = f"""<meta charset="utf-8"><title>{'Segunda' if config.SEGUNDA else 'Primera'} · Al Segundo Palo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -9247,7 +9260,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
   {(f'<p class="note q-nota">El tablero de la quiniela, con los 15 partidos, los dobles y el Pleno al 15, y el análisis de la tuya: <a class="q-lnk" href="{e(config.PANEL_URLS["q"])}" target="_top">Quiniela <i class="fl">→</i></a></p>' if config.PANEL_URLS.get("q") else '') if config.SEGUNDA else ''}
   <section id="jornadas">{jnav_html.split("<!--JBLOCKS-->")[-1]}</section>
   </div>
-  <aside class="jside">{standings_html(matches)}{leaders_html(matches)}</aside></div>
+  <aside class="jside">{_lado_j}</aside>{_apc_j}</div>
 </div>
 
 <div class="view" data-view="apuestas" hidden>
