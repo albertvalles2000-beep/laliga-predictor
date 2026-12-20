@@ -55,32 +55,6 @@
  },
  "rows": [
   {
-   "home": "Andorra",
-   "away": "Cádiz",
-   "mid": "2026-27_Andorra_Cádiz",
-   "sid": "p-2026-27-andorra-cadiz",
-   "ko": "2026-12-20 18:30:00+01:00",
-   "score": null,
-   "p": [
-    0.5811018752204292,
-    0.229398112123339,
-    0.18950001265623173
-   ]
-  },
-  {
-   "home": "Sporting Gijón",
-   "away": "Leganés",
-   "mid": "2026-27_SportingGijón_Leganés",
-   "sid": "p-2026-27-sportinggijon-leganes",
-   "ko": "2026-12-20 18:30:00+01:00",
-   "score": null,
-   "p": [
-    0.4919897470742309,
-    0.2625688184645409,
-    0.2454414344612282
-   ]
-  },
-  {
    "home": "Castellón",
    "away": "Granada",
    "mid": "2026-27_Castellón_Granada",
@@ -88,9 +62,9 @@
    "ko": "2026-12-20 21:00:00+01:00",
    "score": null,
    "p": [
-    0.6716417927005447,
-    0.19464492552234436,
-    0.13371328177711117
+    0.68179325841876,
+    0.1887513956439341,
+    0.12945534593730582
    ]
   },
   {
@@ -104,6 +78,94 @@
     0.37085290068754134,
     0.25775274118164254,
     0.3713943581308159
+   ]
+  },
+  {
+   "home": "Andorra",
+   "away": "Cádiz",
+   "mid": "2026-27_Andorra_Cádiz",
+   "sid": "p-2026-27-andorra-cadiz-final",
+   "ko": "2026-12-20 18:30:00+01:00",
+   "score": [
+    1,
+    0
+   ],
+   "p": [
+    0.5811018752204292,
+    0.229398112123339,
+    0.18950001265623173
+   ],
+   "st": {
+    "tiros": [
+     18,
+     9
+    ],
+    "puerta": [
+     4,
+     1
+    ],
+    "corners": [
+     7,
+     3
+    ],
+    "pos": 54
+   },
+   "gol": [
+    [
+     [
+      "Lautaro De León",
+      1
+     ]
+    ],
+    []
+   ]
+  },
+  {
+   "home": "Sporting Gijón",
+   "away": "Leganés",
+   "mid": "2026-27_SportingGijón_Leganés",
+   "sid": "p-2026-27-sportinggijon-leganes-final",
+   "ko": "2026-12-20 18:30:00+01:00",
+   "score": [
+    3,
+    0
+   ],
+   "p": [
+    0.4919897470742309,
+    0.2625688184645409,
+    0.2454414344612282
+   ],
+   "st": {
+    "tiros": [
+     4,
+     14
+    ],
+    "puerta": [
+     3,
+     4
+    ],
+    "corners": [
+     1,
+     4
+    ],
+    "pos": 42
+   },
+   "gol": [
+    [
+     [
+      "Pablo Vázquez",
+      1
+     ],
+     [
+      "Gaspar Campos",
+      1
+     ],
+     [
+      "Antonio Casas",
+      1
+     ]
+    ],
+    []
    ]
   },
   {
@@ -975,8 +1037,8 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 62,
-   "w": 39
+   "n": 66,
+   "w": 40
   },
   "prueba": {
    "partido2": {
@@ -990,9 +1052,9 @@
   },
   "jornada": {
    "md": 19,
-   "n": 13,
-   "w": 9,
-   "pend": 4
+   "n": 17,
+   "w": 10,
+   "pend": 2
   }
  },
  "jstats": {
@@ -1123,9 +1185,9 @@
    2
   ],
   "19": [
-   7,
-   19,
-   2,
+   9,
+   23,
+   4,
    3,
    2
   ]
@@ -1589,144 +1651,126 @@
     "87'",
     "Gol · 87'"
    ]
+  ],
+  "Andorra|Cádiz": [
+   [
+    "home",
+    69.0,
+    "g",
+    "64'",
+    "Gol · 64'"
+   ]
+  ],
+  "Sporting Gijón|Leganés": [
+   [
+    "home",
+    23.0,
+    "g",
+    "23'",
+    "Gol · 23'"
+   ],
+   [
+    "home",
+    27.0,
+    "g",
+    "27'",
+    "Gol · 27'"
+   ],
+   [
+    "home",
+    76.0,
+    "g",
+    "71'",
+    "Gol · 71'"
+   ]
   ]
  },
  "jugados": {
-  "2026-27_RealOviedo_RealSociedadB": {
+  "2026-27_LasPalmas_CeltaB": {
    "st": {
     "tiros": [
-     18,
-     11
+     17,
+     17
     ],
     "puerta": [
-     9,
-     5
+     4,
+     4
     ],
     "corners": [
      6,
-     5
-    ],
-    "pos": 53
-   },
-   "gol": [
-    [
-     [
-      "Ilyas Chaira",
-      1
-     ],
-     [
-      "Carlos Fernández",
-      1
-     ]
-    ],
-    [
-     [
-      "Arkaitz Mariezkurrena",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Cádiz_Sabadell": {
-   "st": {
-    "tiros": [
-     13,
-     15
-    ],
-    "puerta": [
-     5,
-     2
-    ],
-    "corners": [
-     5,
      6
     ],
-    "pos": 48
+    "pos": 50
    },
    "gol": [
     [
      [
-      "Antonio Cordero",
-      1
-     ],
-     [
-      "Ibon Sánchez",
+      "Jefté",
       1
      ]
     ],
     [
      [
-      "Miquel Codina",
-      1
-     ],
-     [
-      "Alain Ribeiro",
+      "Ángel Arcos",
       1
      ]
     ]
    ]
   },
-  "2026-27_Leganés_Ceuta": {
+  "2026-27_Valladolid_Tenerife": {
    "st": {
     "tiros": [
-     13,
-     10
+     12,
+     8
     ],
     "puerta": [
-     7,
-     5
+     3,
+     1
     ],
     "corners": [
-     6,
-     5
-    ],
-    "pos": 58
-   },
-   "gol": [
-    [
-     [
-      "Álex Sancris",
-      2
-     ],
-     [
-      "Ignasi Miquel",
-      1
-     ]
-    ],
-    [
-     [
-      "Kuki Zalazar",
-      1
-     ],
-     [
-      "Anuar",
-      1
-     ],
-     [
-      "Alejandro Camacho",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Eibar_SportingGijón": {
-   "st": {
-    "tiros": [
-     18,
-     14
-    ],
-    "puerta": [
-     9,
+     3,
      2
     ],
-    "corners": [
-     6,
-     5
-    ],
-    "pos": 62
+    "pos": 54
    },
    "gol": [
-    [],
+    [
+     [
+      "Adrián Arnun",
+      2
+     ]
+    ],
+    [
+     [
+      "Christian Gomis",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Mallorca_Burgos": {
+   "st": {
+    "tiros": [
+     14,
+     16
+    ],
+    "puerta": [
+     4,
+     4
+    ],
+    "corners": [
+     5,
+     5
+    ],
+    "pos": 57
+   },
+   "gol": [
+    [
+     [
+      "John Donald",
+      1
+     ]
+    ],
     []
    ]
   },
@@ -1745,6 +1789,27 @@
      3
     ],
     "pos": 45
+   },
+   "gol": [
+    [],
+    []
+   ]
+  },
+  "2026-27_Eibar_SportingGijón": {
+   "st": {
+    "tiros": [
+     18,
+     14
+    ],
+    "puerta": [
+     9,
+     2
+    ],
+    "corners": [
+     6,
+     5
+    ],
+    "pos": 62
    },
    "gol": [
     [],
@@ -1794,63 +1859,6 @@
     ]
    ]
   },
-  "2026-27_Mallorca_Burgos": {
-   "st": {
-    "tiros": [
-     14,
-     16
-    ],
-    "puerta": [
-     4,
-     4
-    ],
-    "corners": [
-     5,
-     5
-    ],
-    "pos": 57
-   },
-   "gol": [
-    [
-     [
-      "John Donald",
-      1
-     ]
-    ],
-    []
-   ]
-  },
-  "2026-27_Valladolid_Tenerife": {
-   "st": {
-    "tiros": [
-     12,
-     8
-    ],
-    "puerta": [
-     3,
-     1
-    ],
-    "corners": [
-     3,
-     2
-    ],
-    "pos": 54
-   },
-   "gol": [
-    [
-     [
-      "Adrián Arnun",
-      2
-     ]
-    ],
-    [
-     [
-      "Christian Gomis",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Eldense_Andorra": {
    "st": {
     "tiros": [
@@ -1881,6 +1889,71 @@
      ],
      [
       "Hugo López",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Sabadell_LasPalmas": {
+   "st": {
+    "tiros": [
+     14,
+     9
+    ],
+    "puerta": [
+     5,
+     4
+    ],
+    "corners": [
+     5,
+     3
+    ],
+    "pos": 51
+   },
+   "gol": [
+    [
+     [
+      "Urri",
+      1
+     ],
+     [
+      "Nikolai Óbolo",
+      1
+     ]
+    ],
+    [
+     [
+      "Manu Fuster",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Ceuta_Eibar": {
+   "st": {
+    "tiros": [
+     16,
+     10
+    ],
+    "puerta": [
+     2,
+     4
+    ],
+    "corners": [
+     7,
+     7
+    ],
+    "pos": 52
+   },
+   "gol": [
+    [],
+    [
+     [
+      "Jon Magunacelaya",
+      1
+     ],
+     [
+      "Javier Martón",
       1
      ]
     ]
@@ -1964,71 +2037,6 @@
     ]
    ]
   },
-  "2026-27_Sabadell_LasPalmas": {
-   "st": {
-    "tiros": [
-     14,
-     9
-    ],
-    "puerta": [
-     5,
-     4
-    ],
-    "corners": [
-     5,
-     3
-    ],
-    "pos": 51
-   },
-   "gol": [
-    [
-     [
-      "Urri",
-      1
-     ],
-     [
-      "Nikolai Óbolo",
-      1
-     ]
-    ],
-    [
-     [
-      "Manu Fuster",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Ceuta_Eibar": {
-   "st": {
-    "tiros": [
-     16,
-     10
-    ],
-    "puerta": [
-     2,
-     4
-    ],
-    "corners": [
-     7,
-     7
-    ],
-    "pos": 52
-   },
-   "gol": [
-    [],
-    [
-     [
-      "Jon Magunacelaya",
-      1
-     ],
-     [
-      "Javier Martón",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Almería_Valladolid": {
    "st": {
     "tiros": [
@@ -2058,6 +2066,32 @@
       3
      ]
     ]
+   ]
+  },
+  "2026-27_Andorra_Cádiz": {
+   "st": {
+    "tiros": [
+     18,
+     9
+    ],
+    "puerta": [
+     4,
+     1
+    ],
+    "corners": [
+     7,
+     3
+    ],
+    "pos": 54
+   },
+   "gol": [
+    [
+     [
+      "Lautaro De León",
+      1
+     ]
+    ],
+    []
    ]
   },
   "2026-27_Albacete_Mallorca": {
@@ -2109,6 +2143,40 @@
    },
    "gol": [
     [],
+    []
+   ]
+  },
+  "2026-27_SportingGijón_Leganés": {
+   "st": {
+    "tiros": [
+     4,
+     14
+    ],
+    "puerta": [
+     3,
+     4
+    ],
+    "corners": [
+     1,
+     4
+    ],
+    "pos": 42
+   },
+   "gol": [
+    [
+     [
+      "Pablo Vázquez",
+      1
+     ],
+     [
+      "Gaspar Campos",
+      1
+     ],
+     [
+      "Antonio Casas",
+      1
+     ]
+    ],
     []
    ]
   }
@@ -2196,13 +2264,22 @@
    "mv": 1
   },
   {
+   "team": "Sporting Gijón",
+   "pj": 19,
+   "pts": 28,
+   "dg": -1,
+   "gf": 19,
+   "form": "PPEEG",
+   "mv": 2
+  },
+  {
    "team": "Las Palmas",
    "pj": 19,
    "pts": 27,
    "dg": -2,
    "gf": 28,
    "form": "GGPEP",
-   "mv": -1
+   "mv": -2
   },
   {
    "team": "Real Oviedo",
@@ -2211,7 +2288,7 @@
    "dg": -1,
    "gf": 24,
    "form": "PEPGE",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Sabadell",
@@ -2220,16 +2297,7 @@
    "dg": 0,
    "gf": 17,
    "form": "EEEEG",
-   "mv": 2
-  },
-  {
-   "team": "Sporting Gijón",
-   "pj": 18,
-   "pts": 25,
-   "dg": -4,
-   "gf": 16,
-   "form": "EPPEE",
-   "mv": -1
+   "mv": 1
   },
   {
    "team": "Tenerife",
@@ -2241,30 +2309,30 @@
    "mv": -1
   },
   {
+   "team": "Andorra",
+   "pj": 19,
+   "pts": 23,
+   "dg": -7,
+   "gf": 25,
+   "form": "PGGGG",
+   "mv": 1
+  },
+  {
    "team": "Eldense",
    "pj": 18,
    "pts": 21,
    "dg": -6,
    "gf": 20,
    "form": "GPGEP",
-   "mv": 0
-  },
-  {
-   "team": "Andorra",
-   "pj": 18,
-   "pts": 20,
-   "dg": -8,
-   "gf": 24,
-   "form": "PPGGG",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Leganés",
-   "pj": 18,
+   "pj": 19,
    "pts": 20,
-   "dg": -10,
+   "dg": -13,
    "gf": 20,
-   "form": "GGEPE",
+   "form": "GEPEP",
    "mv": 0
   },
   {
@@ -2296,11 +2364,11 @@
   },
   {
    "team": "Cádiz",
-   "pj": 18,
+   "pj": 19,
    "pts": 15,
-   "dg": -2,
+   "dg": -3,
    "gf": 26,
-   "form": "EGPPE",
+   "form": "GPPEP",
    "mv": 0
   },
   {
@@ -2385,7 +2453,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-20T19:18:16.053764+01:00",
+ "updated": "2026-12-20T20:49:41.370255+01:00",
  "datos": [
   {
    "t": "Castellón",
@@ -2423,6 +2491,11 @@
    "txt": "en 18 partidos: la defensa menos goleada de Segunda."
   },
   {
+   "t": "Andorra",
+   "k": "4 victorias seguidas",
+   "txt": "la mejor racha que hay ahora en Segunda."
+  },
+  {
    "t": "Ceuta",
    "k": "12 partidos sin ganar",
    "txt": "la racha más larga que hay ahora en Segunda."
@@ -2448,11 +2521,6 @@
    "txt": "por partido: nadie genera tantas ocasiones."
   },
   {
-   "t": "Córdoba",
-   "k": "64 amarillas",
-   "txt": "en 19 partidos: el equipo más amonestado de Segunda."
-  },
-  {
    "t": "Eibar",
    "k": "37 amarillas",
    "txt": "en 19 partidos: el equipo con menos tarjetas de Segunda."
@@ -2471,18 +2539,23 @@
    "t": "Almería",
    "k": "36 puntos",
    "txt": "si los partidos acabaran en el descanso: sería el líder."
+  },
+  {
+   "t": "Sporting Gijón",
+   "k": "3 partidos seguidos sin encajar",
+   "txt": "nadie lleva tanto con la portería a cero."
   }
  ],
  "cifras": {
   "liga": "Segunda",
   "temporada": "2026-27",
-  "partidos": 205,
-  "goles": 550,
-  "local": 93,
+  "partidos": 207,
+  "goles": 554,
+  "local": 95,
   "empates": 53,
   "fuera": 59,
-  "cero": 117,
-  "goleadas": 24,
+  "cero": 119,
+  "goleadas": 25,
   "remontadas": 30,
   "descuento": 31,
   "con_minuto": 186

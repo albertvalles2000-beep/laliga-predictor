@@ -218,6 +218,18 @@
    "canales": [],
    "frases": [],
    "error": "el medio responde 403 (no se insiste ni se falsea el navegador)"
+  },
+  "https://www.marca.com/futbol/primera-division/2026/12/20/que-hora-deportivo-real-madrid-horario-donde-ver-hoy-tv-canal-partido-laliga-ea-sports.html": {
+   "src": "Marca",
+   "fecha": "2026-12-20T18:19",
+   "titulo": "A qué hora es el Deportivo - Real Madrid: horario, dónde ver hoy en TV y canal del partido de LaLiga EA Sports",
+   "canales": [
+    "DAZN"
+   ],
+   "frases": [
+    "El partido de Liga entre Deportivo de A Coruña y Real Madrid de la jornada 17 de LaLiga EA Sports se disputa hoy domingo 20 de diciembre en el ABANCA-Riazor a las 21:00 horas El Deportivo - Real Madrid se podrá ver por televisión en directo a través del canal DAZN."
+   ],
+   "error": null
   }
  },
  "partidos": {

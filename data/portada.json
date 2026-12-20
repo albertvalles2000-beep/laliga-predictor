@@ -46,32 +46,6 @@
  },
  "rows": [
   {
-   "home": "Alavés",
-   "away": "Elche",
-   "mid": "2026-27_Alavés_Elche",
-   "sid": "p-2026-27-alaves-elche",
-   "ko": "2026-12-20 18:30:00+01:00",
-   "score": null,
-   "p": [
-    0.5314957095326219,
-    0.2548957628499528,
-    0.21360852761742527
-   ]
-  },
-  {
-   "home": "Getafe",
-   "away": "Levante",
-   "mid": "2026-27_Getafe_Levante",
-   "sid": "p-2026-27-getafe-levante",
-   "ko": "2026-12-20 18:30:00+01:00",
-   "score": null,
-   "p": [
-    0.4207283966701835,
-    0.2954911052500486,
-    0.28378049807976785
-   ]
-  },
-  {
    "home": "Deportivo",
    "away": "Real Madrid",
    "mid": "2026-27_Deportivo_RealMadrid",
@@ -96,6 +70,49 @@
     0.25244580156093177,
     0.24306801856096477
    ]
+  },
+  {
+   "home": "Alavés",
+   "away": "Elche",
+   "mid": "2026-27_Alavés_Elche",
+   "sid": "p-2026-27-alaves-elche-final",
+   "ko": "2026-12-20 18:30:00+01:00",
+   "score": [
+    2,
+    0
+   ],
+   "p": [
+    0.5314957095326219,
+    0.2548957628499528,
+    0.21360852761742527
+   ],
+   "st": {
+    "tiros": [
+     18,
+     7
+    ],
+    "puerta": [
+     7,
+     2
+    ],
+    "corners": [
+     6,
+     1
+    ]
+   },
+   "gol": [
+    [],
+    []
+   ]
+  },
+  {
+   "home": "Getafe",
+   "away": "Levante",
+   "mid": "2026-27_Getafe_Levante",
+   "sid": "p-2026-27-getafe-levante-final",
+   "ko": "2026-12-20 18:30:00+01:00",
+   "score": null,
+   "p": null
   },
   {
    "home": "Celta de Vigo",
@@ -855,9 +872,9 @@
   "home": "Deportivo",
   "away": "Real Madrid",
   "label": "Hándicap asiático: Deportivo +2,5",
-  "prob": 0.6338241501423708,
-  "fair": 1.5777246729639096,
-  "odds": 1.5274161599470972,
+  "prob": 0.6338857296135402,
+  "fair": 1.5775714033027182,
+  "odds": 1.5272748284838473,
   "real": false,
   "value": false,
   "sid": "p-2026-27-deportivo-realmadrid",
@@ -866,7 +883,7 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 58,
+   "n": 60,
    "w": 29
   },
   "prueba": {
@@ -881,9 +898,9 @@
   },
   "jornada": {
    "md": 17,
-   "n": 12,
+   "n": 14,
    "w": 3,
-   "pend": 4
+   "pend": 3
   }
  },
  "jstats": {
@@ -1000,9 +1017,9 @@
    1
   ],
   "17": [
-   6,
-   20,
-   3,
+   7,
+   22,
+   4,
    0,
    3
   ],
@@ -1236,27 +1253,6 @@
   ]
  },
  "jugados": {
-  "2026-27_Elche_Sevilla": {
-   "st": {
-    "tiros": [
-     14,
-     9
-    ],
-    "puerta": [
-     2,
-     3
-    ],
-    "corners": [
-     6,
-     1
-    ],
-    "pos": 61
-   },
-   "gol": [
-    [],
-    []
-   ]
-  },
   "2026-27_Levante_Alavés": {
    "st": {
     "tiros": [
@@ -1560,36 +1556,6 @@
     ]
    ]
   },
-  "2026-27_Barcelona_RealSociedad": {
-   "st": {
-    "tiros": [
-     20,
-     11
-    ],
-    "puerta": [
-     7,
-     4
-    ],
-    "corners": [
-     6,
-     4
-    ],
-    "pos": 61
-   },
-   "gol": [
-    [
-     [
-      "Raphinha",
-      2
-     ],
-     [
-      "João Cancelo",
-      1
-     ]
-    ],
-    []
-   ]
-  },
   "2026-27_Osasuna_Villarreal": {
    "st": {
     "tiros": [
@@ -1663,6 +1629,36 @@
     []
    ]
   },
+  "2026-27_Barcelona_RealSociedad": {
+   "st": {
+    "tiros": [
+     20,
+     11
+    ],
+    "puerta": [
+     7,
+     4
+    ],
+    "corners": [
+     6,
+     4
+    ],
+    "pos": 61
+   },
+   "gol": [
+    [
+     [
+      "Raphinha",
+      2
+     ],
+     [
+      "João Cancelo",
+      1
+     ]
+    ],
+    []
+   ]
+  },
   "2026-27_Valencia_Espanyol": {
    "st": {
     "tiros": [
@@ -1721,6 +1717,26 @@
       1
      ]
     ]
+   ]
+  },
+  "2026-27_Alavés_Elche": {
+   "st": {
+    "tiros": [
+     18,
+     7
+    ],
+    "puerta": [
+     7,
+     2
+    ],
+    "corners": [
+     6,
+     1
+    ]
+   },
+   "gol": [
+    [],
+    []
    ]
   },
   "2026-27_RayoVallecano_Málaga": {
@@ -1837,22 +1853,22 @@
    "mv": -1
   },
   {
+   "team": "Alavés",
+   "pj": 17,
+   "pts": 24,
+   "dg": 3,
+   "gf": 27,
+   "form": "GGEEG",
+   "mv": 0
+  },
+  {
    "team": "Espanyol",
    "pj": 17,
    "pts": 21,
    "dg": 2,
    "gf": 19,
    "form": "GEEEG",
-   "mv": 4
-  },
-  {
-   "team": "Alavés",
-   "pj": 16,
-   "pts": 21,
-   "dg": 1,
-   "gf": 25,
-   "form": "EGGEE",
-   "mv": -1
+   "mv": 3
   },
   {
    "team": "Rayo Vallecano",
@@ -1928,11 +1944,11 @@
   },
   {
    "team": "Elche",
-   "pj": 16,
+   "pj": 17,
    "pts": 12,
-   "dg": -9,
+   "dg": -11,
    "gf": 17,
-   "form": "PEPPE",
+   "form": "EPPEP",
    "mv": 0
   },
   {
@@ -2017,7 +2033,7 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-20T19:13:59.077867+01:00",
+ "updated": "2026-12-20T20:43:36.130406+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -2103,12 +2119,12 @@
  "cifras": {
   "liga": "Primera",
   "temporada": "2026-27",
-  "partidos": 168,
-  "goles": 515,
-  "local": 69,
+  "partidos": 169,
+  "goles": 517,
+  "local": 70,
   "empates": 43,
   "fuera": 56,
-  "cero": 86,
+  "cero": 87,
   "goleadas": 37,
   "remontadas": 22,
   "descuento": 31,
