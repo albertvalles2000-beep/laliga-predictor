@@ -377,6 +377,13 @@
    "estado": "descartado",
    "nota": "Primera, todos los parones (71/92 partidos): 1X2 −0,05/+0,01 %, más/menos 2,5 +5,0/+4,7 %, tiros, faltas y tarjetas cambian de signo o empeoran; córners del visitante ×0,97/0,94, −0,89/−0,51 % pero +0,26 % en 2015-22; 1X2 de Navidad θ −0,27/−0,35, −1,23/−0,69 % con 14 y 10 partidos. Segunda (solo Navidad, 22 partidos por periodo): nada pasa. 4 de 63 combinaciones pasan solo en Primera: azar",
    "probado": "2026-12-20"
+  },
+  "hora|faltas": {
+   "primera_vez": "2026-12-20",
+   "semanas": 0,
+   "estado": "adoptado",
+   "nota": "Primera, faltas × hora y día (ECM del grupo, prueba 2024-26 / 2022-24): 14:00 ×1,034 (−3,31 / −3,18 %), noche ×0,975 (−2,25 / −1,38 %), entre semana ×0,985 (−1,43 / −2,90 %); las tres a la vez −1,29 / −1,06 % en todos los partidos y −4,0 % en 2026-27. Frenadas: tarjetas entre semana y córners de las 14:00 en Primera (empeoran en 2026-27) y tiros de noche en Segunda (nivel del azar). Goles, más/menos y factor campo: no.",
+   "probado": "2026-12-20"
   }
  },
  "semanas": [
