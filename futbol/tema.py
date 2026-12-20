@@ -866,6 +866,7 @@ JS_RACHA = """<script>(() => {
 CSS_COHER = """
 /* textos cortos en tarjeta (18/12/2026, boceto C): equipos y marcadores en negrita, como en un periódico */
 html body :is(.j5k p, .kr-t) b.k { font-weight: 700; color: #12263a; hyphens: manual; -webkit-hyphens: manual; }
+html body b.k.mc { white-space: nowrap; }  /* el marcador no se parte en el guion */
 /* ===== Repaso de coherencia (18/12/2026, «que todo tenga un mismo formato»): lo anticuado, a los formatos aprobados ===== */
 /* 1 · plegables y «ver más»: un solo botón, azul marino con raya ámbar y flecha ámbar (como los desplegables nuevos) */
 :is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary, button.st-more, .estado button.es-vm {
@@ -987,6 +988,12 @@ html body .arb-px { background: #fff !important; border: 0 !important; border-le
   box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 10px 24px -20px rgba(18,38,58,.45); }
 html body a.arb-px:hover { background: #fbfcfd !important; box-shadow: 0 1px 2px rgba(18,38,58,.1), 0 14px 26px -18px rgba(18,38,58,.55); }
 html body .arb-px > span:first-child { color: #12263a; }
+/* móvil: zonas de toque de 44 px (repaso 20/12/2026): «Cómo ha cambiado…», botones de «Cómo puede acabar la liga» y los del mapa de tiros */
+@media (max-width: 560px) {
+  a.cpa-go { min-height: 44px !important; }
+  :is(.cl-tabs, .seg-tabs, .st-q, .cpa-b) button { min-height: 44px !important; }
+  .mtc .mtc-foco button, .mtc .mtc-seg button { min-height: 44px !important; }
+}
 """
 
 CSS_DD = """

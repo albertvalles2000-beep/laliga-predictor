@@ -1690,12 +1690,13 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 .j5-l { display: flex; flex-wrap: wrap; gap: 3px 14px; } .j5-l span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 2px; }
 .j5-l b { color: #fff; font-size: 13px; margin-left: 3px; }
 .j5-s { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(214px, 1fr); gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 0 8px; scrollbar-width: thin; }
-.j5k { scroll-snap-align: start; display: grid; align-content: start; gap: 9px; padding: 14px 14px 16px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c); min-width: 0;
+.j5k { scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 9px; padding: 14px 14px 16px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c); min-width: 0;
   transition: transform .16s, box-shadow .16s; }
 .j5k:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(11,27,44,.12); }
 .j5k-t { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; } .j5k-c { display: flex; align-items: center; gap: 7px; }
 .j5k-t em { font: 700 34px/1 var(--display); font-style: normal; color: var(--line-2); }
-.j5k-d { font: 700 42px/1 var(--display); color: var(--navy); } .j5k-d i { font-style: normal; margin: 0 4px; color: var(--accent); }
+.j5k > * { min-width: 0; }
+.j5k-d { font: 700 42px/1 var(--display); color: var(--navy); display: flex; flex-wrap: wrap; align-items: baseline; min-width: 0; overflow-wrap: anywhere; } .j5k-d i { font-style: normal; margin: 0 4px; color: var(--accent); }
 .j5k-d small { margin-left: 7px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .j5k p { margin: 0; font: 400 14px/1.45 var(--body); color: var(--fg); }
 .j5-go { display: inline-block; margin-top: 4px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--accent); text-decoration: none; } .j5-go:hover { text-decoration: underline; }

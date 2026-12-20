@@ -267,7 +267,7 @@ def tabla_tiempo_html(matches: pd.DataFrame) -> str:
     data = {"l": [c[0] for c in cortes], "t": pasos, "z": z}
     return f"""<section id="t-tiempo"><div class="sub-h"><h2>La tabla en el tiempo</h2></div>
 <p class="lead2">Mueve la barra o pulsa «Reproducir» y los equipos suben y bajan hasta el puesto que tenían al acabar cada jornada.</p>
-<div class="box tx-tt"><div class="tx-ctl"><button type="button" class="tx-btn tx-play" aria-pressed="false">▶ Reproducir</button>
+<div class="box tx-tt"><div class="tx-ctl"><button type="button" class="tx-btn tx-play" aria-pressed="false"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true" style="vertical-align:-1px;margin-right:6px"><path d="M1 .5 9.5 5.5 1 10.5Z" fill="currentColor"/></svg>Reproducir</button>
 <input type="range" min="0" max="{len(pasos) - 1}" value="{len(pasos) - 1}" step="1" aria-label="Jornada"><span class="tx-jj">{cortes[-1][0]}</span></div>
 <div class="tx-tt-b" style="height:{n * 28}px">{filas}</div>
 <div class="tx-ley">{ley}</div>
@@ -481,7 +481,7 @@ def carrera_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
     data = {"l": [c[0] for c in cortes], "s": S, "mx": mx}
     return f"""<section class="panel st-sec" id="est-carrera"><h2>La carrera del pichichi</h2>
 <p class="note">Cómo han ido sumando goles los seis primeros, jornada a jornada. Mueve la barra para ir a una jornada o pulsa «Reproducir» para verlo desde la 1.</p>
-<div class="tx-ctl"><button type="button" class="tx-btn tx-play" aria-pressed="false">▶ Reproducir</button>
+<div class="tx-ctl"><button type="button" class="tx-btn tx-play" aria-pressed="false"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true" style="vertical-align:-1px;margin-right:6px"><path d="M1 .5 9.5 5.5 1 10.5Z" fill="currentColor"/></svg>Reproducir</button>
 <input type="range" min="0" max="{len(cortes) - 1}" value="{len(cortes) - 1}" step="1" aria-label="Jornada"><span class="tx-jj">{cortes[-1][0]}</span></div>
 <div class="tx-race" style="height:{len(S) * 32}px">{filas}<script type="application/json" class="tx-d">{_js(data)}</script></div></section>"""
 
@@ -599,7 +599,7 @@ def rematadores_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> s
     def fila(pid, x):
         return (f"<div class='r'>{_cr(x.team, 22, True)}<span>{_jug(pid, x.player)}</span>"
                 f"<small>{_pl(int(x.g), 'gol', 'goles')} en {int(x.s)} tiros</small></div>")
-    dos = (f"<div><h4>Los más certeros (4 goles o más)</h4><div class='tx-two-list'>{''.join(fila(i, x) for i, x in cert.iterrows())}</div></div>"
+    dos = (f"<div><h4>Los más certeros (cuatro goles o más)</h4><div class='tx-two-list'>{''.join(fila(i, x) for i, x in cert.iterrows())}</div></div>"
            f"<div><h4>Muchos tiros, poco premio</h4><div class='tx-two-list'>{''.join(fila(i, x) for i, x in seco.iterrows())}</div></div>")
     return f"""<section class="panel st-sec" id="est-rematadores"><h2>Los rematadores</h2>
 <details class="tx-fold"><summary><span class="tx-ver">Ver los rematadores</span><span class="tx-ocu">Ocultar los rematadores</span></summary>
@@ -1628,7 +1628,7 @@ JS = r"""<script>(() => {
   function reproductor(btn, N, show, ms, rng) {
     if (!btn) return;
     let tm = null;
-    const para = () => { if (tm) clearInterval(tm); tm = null; btn.textContent = '▶ Reproducir'; btn.setAttribute('aria-pressed', 'false'); };
+    const para = () => { if (tm) clearInterval(tm); tm = null; btn.innerHTML = '<svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true" style="vertical-align:-1px;margin-right:6px"><path d="M1 .5 9.5 5.5 1 10.5Z" fill="currentColor"/></svg>Reproducir'; btn.setAttribute('aria-pressed', 'false'); };
     btn.addEventListener('click', () => {
       if (tm) { para(); return; }
       let k = 0; show(0); btn.textContent = '■ Parar'; btn.setAttribute('aria-pressed', 'true');

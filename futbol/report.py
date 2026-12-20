@@ -468,12 +468,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .j5-l { display: flex; flex-wrap: wrap; gap: 3px 14px; } .j5-l span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 2px; }
 .j5-l b { color: #fff; font-size: 13px; margin-left: 3px; }
 .j5-s { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(214px, 1fr); gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 0 8px; scrollbar-width: thin; }
-.j5k { scroll-snap-align: start; display: grid; align-content: start; gap: 9px; padding: 14px 14px 16px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c); min-width: 0;
+.j5k { scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 9px; padding: 14px 14px 16px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c); min-width: 0;
   transition: transform .16s, box-shadow .16s; }
 .j5k:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(11,27,44,.12); }
 .j5k-t { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; } .j5k-c { display: flex; align-items: center; gap: 7px; }
 .j5k-t em { font: 700 34px/1 var(--display); font-style: normal; color: var(--line-2); }
-.j5k-d { font: 700 42px/1 var(--display); color: var(--navy); } .j5k-d i { font-style: normal; margin: 0 4px; color: var(--accent); }
+.j5k > * { min-width: 0; }
+.j5k-d { font: 700 42px/1 var(--display); color: var(--navy); display: flex; flex-wrap: wrap; align-items: baseline; min-width: 0; overflow-wrap: anywhere; } .j5k-d i { font-style: normal; margin: 0 4px; color: var(--accent); }
 .j5k-d small { margin-left: 7px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .j5k p { margin: 0; font: 400 14px/1.45 var(--body); color: var(--fg); }
 .j5-old { margin: 4px 0 0; } .j5-old > summary { cursor: pointer; padding: 10px 0; font: 700 14px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--accent); }
@@ -3468,6 +3469,7 @@ def apuestas_html(res: dict) -> str:
         J = JD.get(m, {})
         if config.SEGUNDA:   # en Segunda solo las dos recomendaciones de cada partido (sin cuotas reales no hay «con valor»)
             blocks.append(f"""<div class="ad" data-ad="a{m}"{_vis(i)}>
+{pick_of_day(J.get('prev', [])) if J.get('prev') and not (junta and i == 0) else ''}
 <section><div class="sub-h"><h2>{_tit(i, m)}</h2></div>
 <div class="apks" role="group" aria-label="Partidos de la jornada">{chips}</div>
 {panels}
@@ -4221,7 +4223,7 @@ def estadisticas_html(matches: pd.DataFrame) -> str:
             ga["g90"] = ga.gc / ga.mins * 90
             gr = "".join(f"<tr data-team='{e(x.team)}'><td class='rk'></td><td class='l pn'><span class='pn-in'>{crests.img(x.team, 22)}<span class='pn-x'><a class='pl' href='#j/{_pid(x.Index)}'>{e(_acentos(x.player, x.Index))}</a><small>{e(nombres.corto(x.team))}</small></span></span></td><td class='l tm'>{e(x.team)}</td>"
                          f"<td data-v='{x.pj}'>{int(x.pj)}</td><td data-v='{x.sv:.0f}'>{int(x.sv)}</td><td data-v='{x.gc:.0f}'>{int(x.gc)}</td>"
-                         f"<td data-v='{-x.g90:.3f}'>{num(x.g90, 2)}</td><td data-v='{(x.pc if x.pc == x.pc else 0):.3f}'>{pct(x.pc) if x.pc == x.pc else '–'}</td>"
+                         f"<td data-v='{-x.g90:.3f}'>{num(x.g90, 2)}</td><td data-v='{(x.pc if x.pc == x.pc else 0):.3f}'>{num(100 * x.pc, 1) + ' %' if x.pc == x.pc else '–'}</td>"
                          f"<td data-v='{x.cs}'>{int(x.cs)}</td></tr>" for x in ga.sort_values("sv", ascending=False).itertuples())
             gtab = f"""<section class="panel st-sec" id="est-porteros"><h2>Porteros</h2>
 <div class="tblw"><table class="sortt" data-limit="0" data-key="4"><thead><tr><th>#</th><th class="l">Portero</th><th class="l">Equipo</th>
@@ -6174,6 +6176,12 @@ def _porque_apuesta(market: str, outcome: str, h: str, a: str, cm) -> str:
                 return f"El empate solo tiene un {100 * px:.0f}\u00a0% de opciones."
             # con un empate del 37 % el «solo» engañaba: se dan las opciones de los dos
             return f"{El(fav)} parte con un {100 * pf:.0f}\u00a0% y {nombres.el(otro, False)}, con un {100 * min(p1, p2):.0f}\u00a0%."
+        if market == "DOBLE" and outcome in ("1X", "X2"):      # la apuesta es el favorito o empate: se cuenta lo que cubre
+            from .porque import _cada
+            pd_ = d.get(("DOBLE", outcome))
+            pd_ = float(pd_) if pd_ is not None and pd_ == pd_ else (p1 + px if outcome == "1X" else p2 + px)
+            if pd_ == pd_:
+                return f"{El(h if outcome == '1X' else a)} gana o empata {_cada(pd_)}."
         return f"{El(fav)} parte con un {100 * pf:.0f}\u00a0% de opciones."
     z = cm[cm.market.isin(["L_TOT0.5", "V_TOT0.5"]) & (cm.outcome == "menos")].set_index("market")
     col = "prob_raw" if "prob_raw" in cm.columns else "prob"

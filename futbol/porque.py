@@ -553,7 +553,8 @@ def _txt_freq(ev: _Ev, T: str, cond: str, k: int, n: int, P: _P, R: str = ""):
             frase = f"En {_n_de(k)} de {ddn} hubo {mas} de {Lf} {nom}{parte}."
         tot = P.v(ev.stat, "f") + P.v(ev.stat, "c")
         tot = tot[~np.isnan(tot)]
-        frase += f" Salen {_x(tot.mean(), S['sg'], S['pl'], S['fem'])} de media{parte}."
+        _med = _x(tot.mean(), S['sg'], S['pl'], S['fem'])
+        frase += f" {'Sale' if _med.split()[0] in ('un', 'una') else 'Salen'} {_med} de media{parte}."
         if cond == "x":
             if ev.stat in ("goles", "g1", "g2") and ev.L == 0.5:
                 pred = f"han tenido goles{parte}" if ev.mas else f"han acabado sin goles{parte}"
@@ -798,14 +799,14 @@ def _razon_ppg(ctx: _Ctx, T: str, buen: int, grupo: str, clave: str):
     frase = f"{_El(T)} suma {_x(m, 'punto', 'puntos')} por partido"
     if N >= 12 and rr <= 6:
         frase += ", " + ("el mejor de la liga" if alto and rr == 1 else "el peor de la liga" if not alto and rr == 1 else
-                         f"el {['', '', 'segundo', 'tercero', 'cuarto', 'quinto', 'sexto'][rr]} {'mejor' if alto else 'peor'} de la liga"
+                         f"el {['', '', 'segundo', 'tercer', 'cuarto', 'quinto', 'sexto'][rr]} {'mejor' if alto else 'peor'} de la liga"
                          if rr > 1 else "")
     frase += "."
     mx = math.ceil(max(max(vals.values()), m) * 1.06 * 10) / 10
     pt = _x(m, "punto", "puntos")
     pred = f"suma {pt} por partido"
     if N >= 12 and rr <= 6:
-        ord_ = ["", "", "segundo", "tercero", "cuarto", "quinto", "sexto"][rr]
+        ord_ = ["", "", "segundo", "tercer", "cuarto", "quinto", "sexto"][rr]
         pred += (", el mejor de la liga" if alto and rr == 1 else ", el peor de la liga" if rr == 1 else
                  f", el {ord_} {'mejor' if alto else 'peor'} de la liga")
     return dict(clave=clave, grupo=grupo, signo=signo, peso=peso, titulo=f"{'Muchos' if alto else 'Pocos'} puntos por partido", cifra=_d(m),
@@ -900,7 +901,7 @@ def _razones_bajas(ctx: _Ctx, reglas: dict, grupo: str):
             w = sum(1.3 if b["importancia"] == "clave" else 0.9 for b in xs)
             peso = min(2.2, w)
             nm = [_acentos_nombre(b["jugador"]) for b in xs]
-            lista = nm[0] if len(nm) == 1 else f"{nm[0]} y {nm[1]}" if len(nm) == 2 else f"{nm[0]}, {nm[1]} y {_nl(len(nm) - 2)} más"
+            lista = nm[0] if len(nm) == 1 else f"{nm[0]} y {nm[1]}" if len(nm) == 2 else f"{nm[0]}, {nm[1]} y " + ("uno más" if len(nm) == 3 else f"otros {_nl(len(nm) - 2)}")
             mot = f" ({xs[0]['motivo'][:1].lower() + xs[0]['motivo'][1:]})" if len(xs) == 1 and xs[0].get("motivo") else ""
             frase = f"{_El(team)} no cuenta con {lista}{mot}."
             out.append(dict(clave=f"bajas:{team}:{','.join(sorted(nm))}", grupo=f"{grupo}:bajas:{team}:{tag}", signo=int(s), peso=peso,
@@ -1260,7 +1261,8 @@ def _idea(fam: str, hechos: list[dict], semilla: str, umbral: float = 0.65) -> s
         de = x.get("dato", {}).get("equipo") != h1.get("dato", {}).get("equipo")
         return 0 if mismo and dc else 1 if de and dc else 2 if de else 3 if dc else 4
     c1 = _clausula(h1)
-    cand = [x for x in resto if not ("peligro" in c1 and "peligro" in x["pred"] and not x.get("pred2"))]
+    cand = [x for x in resto if not ("peligro" in c1 and "peligro" in x["pred"] and not x.get("pred2"))
+            and not (x["pred"].startswith("llega sin") and c1.count("llega sin"))]   # «llega sin» una sola vez en la frase
     h2 = min(cand, key=pref) if cand else None
     formas = _unir(h1, h2, 0)
     return formas[_hash(semilla + "u", len(formas))] + "."
@@ -1319,9 +1321,18 @@ def _viz(v) -> str:
             f"<span class='m' style='left:{min(100, v['media'] / mx * 100):.1f}%'></span></span><small>{e(v['txt'])}</small></div>")
 
 
-def _card(r: dict) -> str:
+def _txt(t: str, equipos) -> str:
+    """Frase plana a HTML escapado, con los jugadores (y entrenadores) como enlace a su ficha (#j/<id>)."""
+    try:
+        from . import report
+        return report._enlaza_nombres(t, equipos)
+    except Exception:
+        return e(t)
+
+
+def _card(r: dict, equipos=()) -> str:
     return (f"<div class='pq-card'><div class='pq-t'>{e(r['titulo'])}</div><div class='pq-n'>{e(r['cifra'])}</div>{_viz(r['viz'])}"
-            f"<p>{e(r['frase'])}</p></div>")
+            f"<p>{_txt(r['frase'], equipos)}</p></div>")
 
 
 def _cada(p: float) -> str:
@@ -1389,6 +1400,21 @@ def _sin_repetir(por_pata: list[list[dict]]) -> list[list[dict]]:
     return [[x for x in rs if (x["clave"], i) not in quitar] for i, rs in enumerate(por_pata)]
 
 
+def _bajas_sin_repetir(por_pata: list[list[dict]]) -> list[list[dict]]:
+    """Las bajas de un mismo equipo no salen dos veces en una apuesta («3 bajas» y «Bajas en el ataque» con los mismos
+    nombres): de las que comparten algún jugador se queda la más concreta (la de menos jugadores)."""
+    todas = [(i, x) for i, rs in enumerate(por_pata) for x in rs if x.get("dato", {}).get("tipo") == "bajas"]
+    quitar: set = set()
+    kept: list = []
+    for i, x in sorted(todas, key=lambda t: (len(t[1]["dato"]["jugadores"]), -t[1]["peso"])):
+        d = x["dato"]
+        if any(k["dato"]["equipo"] == d["equipo"] and k["signo"] == x["signo"] and set(k["dato"]["jugadores"]) & set(d["jugadores"]) for k in kept):
+            quitar.add((i, x["clave"]))
+        else:
+            kept.append(x)
+    return [[x for x in rs if (i, x["clave"]) not in quitar] for i, rs in enumerate(por_pata)]
+
+
 def porque_html(r: dict, home: str, away: str, res: dict | None = None) -> str:
     """El «Más info» de una apuesta: idea, tres razones, lo que puede torcerla y el pie. Sin razones útiles, el de siempre."""
     from . import report
@@ -1404,7 +1430,7 @@ def porque_html(r: dict, home: str, away: str, res: dict | None = None) -> str:
             rs = []
         por_pata.append(rs)
         fams.append(familia(l["market"], l["outcome"], home, away))
-    por_pata = _sin_repetir(por_pata)
+    por_pata = _bajas_sin_repetir(_sin_repetir(por_pata))
     elegidas, contra = _elegir(por_pata, mid)
     cuenta_t: dict = {}
     for x in elegidas:
@@ -1434,9 +1460,9 @@ def porque_html(r: dict, home: str, away: str, res: dict | None = None) -> str:
     cuota = f"{1 / p:.2f}".replace(".", ",")
     tor = ""
     if contra:
-        tor = (f"<div class='pq-tor'>{_WARN}<div><span class='pq-lab'>Lo que puede torcerla</span><p>{e(contra['frase'])}</p></div></div>")
+        tor = (f"<div class='pq-tor'>{_WARN}<div><span class='pq-lab'>Lo que puede torcerla</span><p>{_txt(contra['frase'], (home, away))}</p></div></div>")
     return ("<div class='pq'>"
-            f"<div class='pq-idea'><span class='pq-lab'>Por qué</span><p>{e(idea)}</p></div>"
-            f"<div class='pq-rz{" c4" if len(elegidas) == 4 else ""}'>{''.join(_card(x) for x in elegidas)}</div>{tor}"
+            f"<div class='pq-idea'><span class='pq-lab'>Por qué</span><p>{_txt(idea, (home, away))}</p></div>"
+            f"<div class='pq-rz{" c4" if len(elegidas) == 4 else ""}'>{''.join(_card(x, (home, away)) for x in elegidas)}</div>{tor}"
             f"<div class='pq-pie'><span class='pq-tg l'>Sale {e(_cada(p))}</span><span class='pq-tg'>Cuota justa {cuota}</span>"
             "<span class='pq-h'>Si la casa paga más, hay valor.</span></div></div>")

@@ -358,7 +358,7 @@ def ritmo_html(r) -> str:
             f"<svg viewBox='0 0 {W} {H}' role='img' aria-label='Tiros acumulados minuto a minuto: {nh} {e(N.del_(r.home))} y {na} {e(N.del_(r.away))}'>{g}</svg>"
             f"<div class='fe-k fe-rt-k'><span><i style='background:var(--ch, var(--home, #2563b8))'></i>{e(r.home)}</span>"
             f"<span><i style='background:var(--ca, var(--away, #7c3aed))'></i>{e(r.away)}</span><span><i class='b'></i>Gol</span>"
-            f"<button type='button' class='fe-btn fe-rt-p'>▶ Reproducir</button></div>"
+            f"<button type='button' class='fe-btn fe-rt-p'><svg width='10' height='11' viewBox='0 0 10 11' aria-hidden='true' style='vertical-align:-1px;margin-right:6px'><path d='M1 .5 9.5 5.5 1 10.5Z' fill='currentColor'/></svg>Reproducir</button></div>"
             "<p class='note'>Tiros acumulados de cada equipo. El añadido cuenta en el 45 y en el 90.</p></div>")
 
 

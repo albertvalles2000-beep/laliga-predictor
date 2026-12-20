@@ -127,7 +127,7 @@ def resalta(html_: str, equipos) -> str:
                 dentro = max(0, dentro - 1)
             out.append(trozo)
         else:
-            out.append(trozo if dentro or not trozo else rx.sub(lambda m: f"<b class='k'>{m.group(0)}</b>", trozo))
+            out.append(trozo if dentro or not trozo else rx.sub(lambda m: f"<b class='k mc'>{m.group(0)}</b>" if re.fullmatch(r"\d{1,2}-\d{1,2}", m.group(0)) else f"<b class='k'>{m.group(0)}</b>", trozo))
     return "".join(out)
 
 
