@@ -6918,6 +6918,17 @@ def _enlaza_nombres(t: str, equipos) -> str:
         if (len(pids) == 1 and len(w) >= 5 and w[0].isupper() and w not in cand and w not in ("Junior", "Filho", "Neto")
                 and not any(w in c for c in clubes)):
             cand[w] = next(iter(pids))
+    # 20/12/2026: un apellido con partícula («De Jong», «Le Normand», «van Dijk») se enlaza entero cuando la partícula va delante
+    PART = {"de", "del", "la", "las", "los", "van", "von", "der", "den", "da", "das", "do", "dos", "di", "le", "el", "al"}
+    for n, pid in full.items():
+        ps = n.split()
+        k = len(ps) - 1
+        while k >= 1 and ps[k - 1].lower() in PART:
+            k -= 1
+        if len(ps) >= 2 and 1 <= k < len(ps) - 1:
+            ap_ = " ".join(ps[k:])
+            for v_ in {ap_, ap_[0].upper() + ap_[1:], ap_[0].lower() + ap_[1:]}:
+                cand.setdefault(v_, pid)
     plano = base(t)
     if len(plano) != len(t):
         return e(t)
@@ -8376,7 +8387,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
   <div class="ftab" data-ft="cronica" hidden>
     {'<div class="lc-wrap" data-sec=".lc-main > .panel, .lc-main > .dgrid > .dcol > .panel, .lc-main > details.panel"><div class="lc-main">' if _colj else ''}
     {cronica_html(r)}
-    {(lambda LX, pv, ls: LX["ev"] + _previa_jugada_html(pv, LX) + ls)(
+    {(lambda LX, pv, ls: LX["ev"] + _previa_jugada_html(pv, LX, (r.home, r.away)) + ls)(
         lectura_html(r.match_id, played=bool(r.played), partes=True, tiros=((E.get('hs'), E.get('as')) if r.played else None)),
         analyst_html(doc, aum, (r.home, r.away), sin_tesis=_cronica_con_listas(r), partes=True), lessons_html(r))}
     {('</div>' + _colj + '</div>') if _colj else ''}
@@ -9851,22 +9862,57 @@ def _previa_corta(md: str, equipos=None) -> tuple[str, str]:
     return _md(lines[k], equipos), "\n".join(lines[:k] + lines[k + 1:])
 
 
-def _previa_jugada_html(pv, LX: dict) -> str:
+def _previa_jugada_html(pv, LX: dict, equipos) -> str:
     """El bloque «La previa» de la ficha jugada (20/12/2026, mismo patrón que la ficha sin jugar): la lectura en tres frases a la
-    vista y, plegado, «Leer la previa entera» con el resto del texto, dónde se decide, cómo puede ir y los dos equipos momento a momento."""
-    corto, resto = pv
-    detalle = f"{resto}{LX['cruces']}{LX['guion']}{LX['momentos']}"
-    if not (corto.strip() or detalle.strip()):
+    vista y, plegado, «Leer la previa entera» con las piezas de la pestaña Análisis y cada título una sola vez: la actualidad →
+    dónde se decide (tarjetas cortas y su texto) → cómo puede ir (ídem) → dónde puede fallar → los dos equipos, momento a momento.
+    Si la previa no trae el texto de una sección, van las tarjetas largas, como en la ficha sin jugar."""
+    import re as _re
+    corto, resto, tes = pv
+    S = _previa_secciones(resto)
+    partes, cur = {}, None
+    for ln in (S["claves"] or "").splitlines():
+        m_ = _re.match(r"^##\s+(.+)$", ln.strip())
+        if m_:
+            cur = m_.group(1).strip(); partes[cur] = ""
+        elif cur is not None:
+            partes[cur] += ln + "\n"
+        elif ln.strip():
+            partes.setdefault("claves", ""); partes["claves"] += ln + "\n"; cur = "claves"
+    ini = lambda k, p_: k.lower().startswith(p_)
+    t_dec = next((v for k, v in partes.items() if ini(k, "dónde se decide") and v.strip()), "")
+    t_ir = next((v for k, v in partes.items() if ini(k, "cómo puede ir") and v.strip()), "")
+    otros = "".join(f"## {k}\n{v}\n" if not ini(k, "claves") else f"{v}\n" for k, v in partes.items()
+                    if not (ini(k, "dónde se decide") or ini(k, "cómo puede ir")) and v.strip())
+    md_ = lambda t: _md(t, equipos)
+    sec = lambda tit, body: f"<h4 class='an-h'>{e(tit)}</h4>{body}" if body.strip() else ""
+    txt = lambda t: f"<div class='ax-claves' style='margin-top:14px'>{md_(t)}</div>" if t.strip() else ""
+    d = ""
+    d += sec("La actualidad", md_(S["plan"]))
+    cards = LX.get("cruces_cards_corto" if t_dec else "cruces_cards")
+    if cards or t_dec:
+        d += sec("Dónde se decide", (f"<div class='cx-grid'>{cards}</div>" if cards else "") + txt(t_dec))
+    cards = LX.get("escenarios_cards_corto" if t_ir else "escenarios_cards")
+    if cards or t_ir:
+        vig = f"<div class='lx-vg'><b>Qué vigilar en directo</b>{LX['vigilar']}</div>" if LX.get("vigilar") else ""
+        d += sec("Cómo puede ir", (f"<div class='es-grid'>{cards}</div>{vig}" if cards else "") + txt(t_ir))
+    d += sec("Dónde puede fallar", md_(S["fallar"]))
+    d += sec("Bajas", md_(S["bajas"]))
+    d += md_(otros)
+    mo = LX.get("momentos_body")
+    d += sec("Los dos equipos, momento a momento", mo or "")
+    d += tes
+    if not (corto.strip() or d.strip()):
         return ""
-    return f"<div class='panel lx-prev'><h3>La previa</h3>{corto}{_pleg('Leer la previa entera', detalle)}</div>"
+    return f"<div class='panel lx-prev'><h3>La previa</h3>{corto}{_pleg('Leer la previa entera', d)}</div>"
 
 
 def analyst_html(doc: dict | None, results: pd.DataFrame | None, equipos=None, sin_tesis: bool = False, partes: bool = False):
     """La previa del analista con «Lo que dijimos» (las tesis con su ✓/✗). `sin_tesis` quita esa lista (la ficha jugada ya la
-    tiene en «Se cumplió / No se cumplió»). Con `partes`, devuelve (lo que va a la vista, el resto) para el bloque «La previa»."""
+    tiene en «Se cumplió / No se cumplió»). Con `partes`, devuelve (lo que va a la vista, el resto en Markdown, las tesis) para el bloque «La previa»."""
     if not doc:
         n_ = "<p class='note'>La previa sale la semana del partido.</p>"
-        return (n_, "") if partes else n_
+        return (n_, "", "") if partes else n_
     res = {}
     if results is not None and not results.empty:
         res = {int(r.n): r for r in results.itertuples()}
@@ -9881,7 +9927,7 @@ def analyst_html(doc: dict | None, results: pd.DataFrame | None, equipos=None, s
     tes = "" if sin_tesis else f"<h4 class='an-h'>Lo que dijimos</h4><ul class='news'>{''.join(lis)}</ul>"
     if partes:
         corto, resto = _previa_corta(doc.get("previa", ""), equipos)
-        return corto, _md(resto, equipos) + tes
+        return corto, resto, tes
     return f"{_md(doc.get('previa', ''), equipos)}{tes}"
 
 
