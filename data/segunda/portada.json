@@ -125,8 +125,44 @@
    "mid": "2026-27_Albacete_Mallorca",
    "sid": "p-2026-27-albacete-mallorca-final",
    "ko": "2026-12-20 14:00:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    1,
+    1
+   ],
+   "p": [
+    0.3921943093305046,
+    0.2680576428229089,
+    0.33974804784658647
+   ],
+   "st": {
+    "tiros": [
+     10,
+     16
+    ],
+    "puerta": [
+     1,
+     6
+    ],
+    "corners": [
+     5,
+     4
+    ],
+    "pos": 57
+   },
+   "gol": [
+    [
+     [
+      "Agus Medina",
+      1
+     ]
+    ],
+    [
+     [
+      "Josep Cerdà",
+      1
+     ]
+    ]
+   ]
   },
   {
    "home": "Almería",
@@ -934,7 +970,7 @@
    "md": 19,
    "n": 10,
    "w": 6,
-   "pend": 6
+   "pend": 5
   }
  },
  "jstats": {
@@ -1065,10 +1101,10 @@
    2
   ],
   "19": [
-   5,
-   17,
+   6,
+   19,
    2,
-   1,
+   2,
    2
   ]
  },
@@ -1515,87 +1551,25 @@
     "78'",
     "Gol · 78'"
    ]
+  ],
+  "Albacete|Mallorca": [
+   [
+    "away",
+    24.0,
+    "g",
+    "24'",
+    "Gol · 24'"
+   ],
+   [
+    "home",
+    92.0,
+    "g",
+    "87'",
+    "Gol · 87'"
+   ]
   ]
  },
  "jugados": {
-  "2026-27_Almería_Albacete": {
-   "st": {
-    "tiros": [
-     10,
-     11
-    ],
-    "puerta": [
-     5,
-     4
-    ],
-    "corners": [
-     3,
-     8
-    ],
-    "pos": 58
-   },
-   "gol": [
-    [
-     [
-      "Daijiro Chirino",
-      1
-     ],
-     [
-      "Guilherme Borges Guedes",
-      1
-     ],
-     [
-      "Jon Morcillo",
-      1
-     ]
-    ],
-    [
-     [
-      "Agus Medina",
-      1
-     ],
-     [
-      "Pepe Sánchez",
-      1
-     ],
-     [
-      "Ortu",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_LasPalmas_CeltaB": {
-   "st": {
-    "tiros": [
-     17,
-     17
-    ],
-    "puerta": [
-     4,
-     4
-    ],
-    "corners": [
-     6,
-     6
-    ],
-    "pos": 50
-   },
-   "gol": [
-    [
-     [
-      "Jefté",
-      1
-     ]
-    ],
-    [
-     [
-      "Ángel Arcos",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_RealOviedo_RealSociedadB": {
    "st": {
     "tiros": [
@@ -1631,40 +1605,32 @@
     ]
    ]
   },
-  "2026-27_Cádiz_Sabadell": {
+  "2026-27_LasPalmas_CeltaB": {
    "st": {
     "tiros": [
-     13,
-     15
+     17,
+     17
     ],
     "puerta": [
-     5,
-     2
+     4,
+     4
     ],
     "corners": [
-     5,
+     6,
      6
     ],
-    "pos": 48
+    "pos": 50
    },
    "gol": [
     [
      [
-      "Antonio Cordero",
-      1
-     ],
-     [
-      "Ibon Sánchez",
+      "Jefté",
       1
      ]
     ],
     [
      [
-      "Miquel Codina",
-      1
-     ],
-     [
-      "Alain Ribeiro",
+      "Ángel Arcos",
       1
      ]
     ]
@@ -1708,6 +1674,45 @@
      ],
      [
       "Alejandro Camacho",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Cádiz_Sabadell": {
+   "st": {
+    "tiros": [
+     13,
+     15
+    ],
+    "puerta": [
+     5,
+     2
+    ],
+    "corners": [
+     5,
+     6
+    ],
+    "pos": 48
+   },
+   "gol": [
+    [
+     [
+      "Antonio Cordero",
+      1
+     ],
+     [
+      "Ibon Sánchez",
+      1
+     ]
+    ],
+    [
+     [
+      "Miquel Codina",
+      1
+     ],
+     [
+      "Alain Ribeiro",
       1
      ]
     ]
@@ -1890,6 +1895,102 @@
     ]
    ]
   },
+  "2026-27_Almería_Valladolid": {
+   "st": {
+    "tiros": [
+     29,
+     8
+    ],
+    "puerta": [
+     9,
+     3
+    ],
+    "corners": [
+     10,
+     1
+    ],
+    "pos": 65
+   },
+   "gol": [
+    [
+     [
+      "Sergio Arribas",
+      1
+     ]
+    ],
+    [
+     [
+      "Adrián Arnun",
+      3
+     ]
+    ]
+   ]
+  },
+  "2026-27_Sabadell_LasPalmas": {
+   "st": {
+    "tiros": [
+     14,
+     9
+    ],
+    "puerta": [
+     5,
+     4
+    ],
+    "corners": [
+     5,
+     3
+    ],
+    "pos": 51
+   },
+   "gol": [
+    [
+     [
+      "Urri",
+      1
+     ],
+     [
+      "Nikolai Óbolo",
+      1
+     ]
+    ],
+    [
+     [
+      "Manu Fuster",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Ceuta_Eibar": {
+   "st": {
+    "tiros": [
+     16,
+     10
+    ],
+    "puerta": [
+     2,
+     4
+    ],
+    "corners": [
+     7,
+     7
+    ],
+    "pos": 52
+   },
+   "gol": [
+    [],
+    [
+     [
+      "Jon Magunacelaya",
+      1
+     ],
+     [
+      "Javier Martón",
+      1
+     ]
+    ]
+   ]
+  },
   "2026-27_Burgos_Girona": {
    "st": {
     "tiros": [
@@ -1968,98 +2069,33 @@
     ]
    ]
   },
-  "2026-27_Sabadell_LasPalmas": {
+  "2026-27_Albacete_Mallorca": {
    "st": {
     "tiros": [
-     14,
-     9
-    ],
-    "puerta": [
-     5,
-     4
-    ],
-    "corners": [
-     5,
-     3
-    ],
-    "pos": 51
-   },
-   "gol": [
-    [
-     [
-      "Urri",
-      1
-     ],
-     [
-      "Nikolai Óbolo",
-      1
-     ]
-    ],
-    [
-     [
-      "Manu Fuster",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Ceuta_Eibar": {
-   "st": {
-    "tiros": [
-     16,
-     10
-    ],
-    "puerta": [
-     2,
-     4
-    ],
-    "corners": [
-     7,
-     7
-    ],
-    "pos": 52
-   },
-   "gol": [
-    [],
-    [
-     [
-      "Jon Magunacelaya",
-      1
-     ],
-     [
-      "Javier Martón",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Almería_Valladolid": {
-   "st": {
-    "tiros": [
-     29,
-     8
-    ],
-    "puerta": [
-     9,
-     3
-    ],
-    "corners": [
      10,
-     1
+     16
     ],
-    "pos": 65
+    "puerta": [
+     1,
+     6
+    ],
+    "corners": [
+     5,
+     4
+    ],
+    "pos": 57
    },
    "gol": [
     [
      [
-      "Sergio Arribas",
+      "Agus Medina",
       1
      ]
     ],
     [
      [
-      "Adrián Arnun",
-      3
+      "Josep Cerdà",
+      1
      ]
     ]
    ]
@@ -2103,13 +2139,22 @@
    "mv": 3
   },
   {
+   "team": "Mallorca",
+   "pj": 19,
+   "pts": 32,
+   "dg": 9,
+   "gf": 21,
+   "form": "EGPGE",
+   "mv": 0
+  },
+  {
    "team": "Granada",
    "pj": 18,
    "pts": 32,
    "dg": 7,
    "gf": 25,
    "form": "EGEPE",
-   "mv": -2
+   "mv": -3
   },
   {
    "team": "Girona",
@@ -2118,16 +2163,7 @@
    "dg": 11,
    "gf": 31,
    "form": "GPGEP",
-   "mv": -2
-  },
-  {
-   "team": "Mallorca",
-   "pj": 18,
-   "pts": 31,
-   "dg": 9,
-   "gf": 20,
-   "form": "EEGPG",
-   "mv": -2
+   "mv": -3
   },
   {
    "team": "Córdoba",
@@ -2221,11 +2257,11 @@
   },
   {
    "team": "Albacete",
-   "pj": 18,
-   "pts": 18,
+   "pj": 19,
+   "pts": 19,
    "dg": -7,
-   "gf": 21,
-   "form": "GPGEE",
+   "gf": 22,
+   "form": "PGEEE",
    "mv": 0
   },
   {
@@ -2337,7 +2373,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-20T15:38:54.308400+01:00",
+ "updated": "2026-12-20T16:06:53.573508+01:00",
  "datos": [
   {
    "t": "Castellón",
@@ -2428,10 +2464,10 @@
  "cifras": {
   "liga": "Segunda",
   "temporada": "2026-27",
-  "partidos": 203,
-  "goles": 548,
+  "partidos": 204,
+  "goles": 550,
   "local": 93,
-  "empates": 51,
+  "empates": 52,
   "fuera": 59,
   "cero": 115,
   "goleadas": 24,

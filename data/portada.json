@@ -116,8 +116,48 @@
    "mid": "2026-27_RayoVallecano_Málaga",
    "sid": "p-2026-27-rayovallecano-malaga-final",
    "ko": "2026-12-20 14:00:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    3,
+    2
+   ],
+   "p": [
+    0.618639091535782,
+    0.21189618651994432,
+    0.16946472194427362
+   ],
+   "st": {
+    "tiros": [
+     17,
+     17
+    ],
+    "puerta": [
+     8,
+     4
+    ],
+    "corners": [
+     12,
+     7
+    ],
+    "pos": 49
+   },
+   "gol": [
+    [
+     [
+      "Adrià Pedrosa",
+      1
+     ],
+     [
+      "Jorge de Frutos",
+      1
+     ]
+    ],
+    [
+     [
+      "Adrián Niño",
+      2
+     ]
+    ]
+   ]
   },
   {
    "home": "Barcelona",
@@ -808,7 +848,7 @@
    "md": 17,
    "n": 8,
    "w": 1,
-   "pend": 6
+   "pend": 5
   }
  },
  "jstats": {
@@ -925,9 +965,9 @@
    1
   ],
   "17": [
-   4,
-   13,
-   2,
+   5,
+   18,
+   3,
    0,
    2
   ],
@@ -1060,6 +1100,43 @@
     "Roja · 45'+5'"
    ]
   ],
+  "Rayo Vallecano|Málaga": [
+   [
+    "away",
+    3.0,
+    "g",
+    "3'",
+    "Gol · 3'"
+   ],
+   [
+    "home",
+    23.0,
+    "g",
+    "23'",
+    "Gol en propia puerta · 23'"
+   ],
+   [
+    "home",
+    55.0,
+    "g",
+    "50'",
+    "Gol · 50'"
+   ],
+   [
+    "home",
+    57.0,
+    "g",
+    "52'",
+    "Gol · 52'"
+   ],
+   [
+    "away",
+    87.0,
+    "g",
+    "82'",
+    "Gol · 82'"
+   ]
+  ],
   "Sevilla|Racing": [
    [
     "home",
@@ -1108,53 +1185,6 @@
   ]
  },
  "jugados": {
-  "2026-27_Sevilla_Málaga": {
-   "st": {
-    "tiros": [
-     17,
-     9
-    ],
-    "puerta": [
-     9,
-     1
-    ],
-    "corners": [
-     5,
-     4
-    ],
-    "pos": 51
-   },
-   "gol": [
-    [
-     [
-      "Rubén Vargas",
-      2
-     ],
-     [
-      "Gabriel Suazo",
-      1
-     ],
-     [
-      "Youssouf Fofana",
-      1
-     ],
-     [
-      "Peque",
-      1
-     ],
-     [
-      "Isaac Romero",
-      1
-     ]
-    ],
-    [
-     [
-      "En propia",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_RayoVallecano_AthleticClub": {
    "st": {
     "tiros": [
@@ -1521,6 +1551,36 @@
     ]
    ]
   },
+  "2026-27_Barcelona_RealSociedad": {
+   "st": {
+    "tiros": [
+     20,
+     11
+    ],
+    "puerta": [
+     7,
+     4
+    ],
+    "corners": [
+     6,
+     4
+    ],
+    "pos": 61
+   },
+   "gol": [
+    [
+     [
+      "Raphinha",
+      2
+     ],
+     [
+      "João Cancelo",
+      1
+     ]
+    ],
+    []
+   ]
+  },
   "2026-27_Osasuna_Villarreal": {
    "st": {
     "tiros": [
@@ -1594,36 +1654,6 @@
     []
    ]
   },
-  "2026-27_Barcelona_RealSociedad": {
-   "st": {
-    "tiros": [
-     20,
-     11
-    ],
-    "puerta": [
-     7,
-     4
-    ],
-    "corners": [
-     6,
-     4
-    ],
-    "pos": 61
-   },
-   "gol": [
-    [
-     [
-      "Raphinha",
-      2
-     ],
-     [
-      "João Cancelo",
-      1
-     ]
-    ],
-    []
-   ]
-  },
   "2026-27_Valencia_Espanyol": {
    "st": {
     "tiros": [
@@ -1650,6 +1680,41 @@
      [
       "En propia",
       1
+     ]
+    ]
+   ]
+  },
+  "2026-27_RayoVallecano_Málaga": {
+   "st": {
+    "tiros": [
+     17,
+     17
+    ],
+    "puerta": [
+     8,
+     4
+    ],
+    "corners": [
+     12,
+     7
+    ],
+    "pos": 49
+   },
+   "gol": [
+    [
+     [
+      "Adrià Pedrosa",
+      1
+     ],
+     [
+      "Jorge de Frutos",
+      1
+     ]
+    ],
+    [
+     [
+      "Adrián Niño",
+      2
      ]
     ]
    ]
@@ -1747,13 +1812,22 @@
    "mv": -1
   },
   {
+   "team": "Rayo Vallecano",
+   "pj": 17,
+   "pts": 21,
+   "dg": -11,
+   "gf": 21,
+   "form": "PGGPG",
+   "mv": 3
+  },
+  {
    "team": "Racing",
    "pj": 17,
    "pts": 21,
    "dg": -15,
    "gf": 25,
    "form": "GGPEP",
-   "mv": -1
+   "mv": -2
   },
   {
    "team": "Deportivo",
@@ -1762,7 +1836,7 @@
    "dg": -4,
    "gf": 20,
    "form": "EPPGE",
-   "mv": -1
+   "mv": -2
   },
   {
    "team": "Osasuna",
@@ -1771,16 +1845,7 @@
    "dg": -15,
    "gf": 17,
    "form": "GEGPP",
-   "mv": -1
-  },
-  {
-   "team": "Rayo Vallecano",
-   "pj": 16,
-   "pts": 18,
-   "dg": -12,
-   "gf": 18,
-   "form": "PPGGP",
-   "mv": 0
+   "mv": -2
   },
   {
    "team": "Valencia",
@@ -1829,10 +1894,10 @@
   },
   {
    "team": "Málaga",
-   "pj": 16,
+   "pj": 17,
    "pts": 5,
-   "dg": -27,
-   "gf": 13,
+   "dg": -28,
+   "gf": 15,
    "form": "PPPPP",
    "mv": 0
   }
@@ -1909,7 +1974,7 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-20T15:33:45.741533+01:00",
+ "updated": "2026-12-20T16:02:47.968374+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -1948,7 +2013,7 @@
   },
   {
    "t": "Málaga",
-   "k": "16 partidos sin ganar",
+   "k": "17 partidos sin ganar",
    "txt": "todavía no conoce la victoria esta temporada."
   },
   {
@@ -1990,9 +2055,9 @@
  "cifras": {
   "liga": "Primera",
   "temporada": "2026-27",
-  "partidos": 166,
-  "goles": 508,
-  "local": 68,
+  "partidos": 167,
+  "goles": 513,
+  "local": 69,
   "empates": 43,
   "fuera": 55,
   "cero": 85,

@@ -1,16 +1,6 @@
 {
- "hecho": "2026-12-20T15:40:52.046797+01:00",
+ "hecho": "2026-12-20T16:08:05.241041+01:00",
  "resultados": [
-  {
-   "nivel": "error",
-   "donde": "Primera",
-   "texto": "Sin resultado cargado: Rayo Vallecano-Málaga"
-  },
-  {
-   "nivel": "error",
-   "donde": "Segunda",
-   "texto": "Sin resultado cargado: Albacete-Mallorca"
-  },
   {
    "nivel": "ok",
    "donde": "Primera",
@@ -34,7 +24,7 @@
   {
    "nivel": "aviso",
    "donde": "Liga F",
-   "texto": "Datos de hace 16 h (límite 12 h)."
+   "texto": "Datos de hace 17 h (límite 12 h)."
   },
   {
    "nivel": "aviso",
@@ -94,12 +84,12 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las apuestas de los 6 partidos por jugar no se contradicen."
+   "texto": "Las apuestas de los 5 partidos por jugar no se contradicen."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Las apuestas de los 6 partidos por jugar no se contradicen."
+   "texto": "Las apuestas de los 5 partidos por jugar no se contradicen."
   },
   {
    "nivel": "ok",
