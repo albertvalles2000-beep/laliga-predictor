@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-20T21:09:54.242615+01:00",
+ "hecho": "2026-12-20T23:12:54.930903+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -53,28 +53,18 @@
   },
   {
    "nivel": "ok",
-   "donde": "Primera · Deportivo - Real Madrid",
-   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
-  },
-  {
-   "nivel": "ok",
-   "donde": "Segunda · Castellón - Granada",
-   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
-  },
-  {
-   "nivel": "ok",
    "donde": "Prepartidos",
    "texto": "2 turnos programados en las próximas 72 horas."
   },
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las apuestas de los 2 partidos por jugar no se contradicen."
+   "texto": "Las apuestas de los 1 partidos por jugar no se contradicen."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Las apuestas de los 2 partidos por jugar no se contradicen."
+   "texto": "Las apuestas de los 1 partidos por jugar no se contradicen."
   },
   {
    "nivel": "ok",

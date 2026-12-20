@@ -55,19 +55,6 @@
  },
  "rows": [
   {
-   "home": "Castellón",
-   "away": "Granada",
-   "mid": "2026-27_Castellón_Granada",
-   "sid": "p-2026-27-castellon-granada",
-   "ko": "2026-12-20 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.68179325841876,
-    0.1887513956439341,
-    0.12945534593730582
-   ]
-  },
-  {
    "home": "Celta B",
    "away": "Eldense",
    "mid": "2026-27_CeltaB_Eldense",
@@ -78,6 +65,46 @@
     0.37085290068754134,
     0.25775274118164254,
     0.3713943581308159
+   ]
+  },
+  {
+   "home": "Castellón",
+   "away": "Granada",
+   "mid": "2026-27_Castellón_Granada",
+   "sid": "p-2026-27-castellon-granada-final",
+   "ko": "2026-12-20 21:00:00+01:00",
+   "score": [
+    1,
+    0
+   ],
+   "p": [
+    0.68179325841876,
+    0.1887513956439341,
+    0.12945534593730582
+   ],
+   "st": {
+    "tiros": [
+     14,
+     12
+    ],
+    "puerta": [
+     1,
+     7
+    ],
+    "corners": [
+     10,
+     1
+    ],
+    "pos": 70
+   },
+   "gol": [
+    [
+     [
+      "Israel Suero",
+      1
+     ]
+    ],
+    []
    ]
   },
   {
@@ -1042,19 +1069,19 @@
   },
   "prueba": {
    "partido2": {
-    "n": 2017,
-    "w": 902
+    "n": 2015,
+    "w": 906
    },
    "recomendada": {
-    "n": 1899,
-    "w": 1161
+    "n": 1900,
+    "w": 1163
    }
   },
   "jornada": {
    "md": 19,
    "n": 17,
    "w": 10,
-   "pend": 2
+   "pend": 1
   }
  },
  "jstats": {
@@ -1185,9 +1212,9 @@
    2
   ],
   "19": [
-   9,
-   23,
-   4,
+   10,
+   24,
+   5,
    3,
    2
   ]
@@ -1683,40 +1710,18 @@
     "71'",
     "Gol · 71'"
    ]
+  ],
+  "Castellón|Granada": [
+   [
+    "home",
+    65.0,
+    "g",
+    "60'",
+    "Gol · 60'"
+   ]
   ]
  },
  "jugados": {
-  "2026-27_LasPalmas_CeltaB": {
-   "st": {
-    "tiros": [
-     17,
-     17
-    ],
-    "puerta": [
-     4,
-     4
-    ],
-    "corners": [
-     6,
-     6
-    ],
-    "pos": 50
-   },
-   "gol": [
-    [
-     [
-      "Jefté",
-      1
-     ]
-    ],
-    [
-     [
-      "Ángel Arcos",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Valladolid_Tenerife": {
    "st": {
     "tiros": [
@@ -2068,26 +2073,34 @@
     ]
    ]
   },
-  "2026-27_Andorra_Cádiz": {
+  "2026-27_SportingGijón_Leganés": {
    "st": {
     "tiros": [
-     18,
-     9
+     4,
+     14
     ],
     "puerta": [
-     4,
-     1
+     3,
+     4
     ],
     "corners": [
-     7,
-     3
+     1,
+     4
     ],
-    "pos": 54
+    "pos": 42
    },
    "gol": [
     [
      [
-      "Lautaro De León",
+      "Pablo Vázquez",
+      1
+     ],
+     [
+      "Gaspar Campos",
+      1
+     ],
+     [
+      "Antonio Casas",
       1
      ]
     ],
@@ -2146,34 +2159,52 @@
     []
    ]
   },
-  "2026-27_SportingGijón_Leganés": {
+  "2026-27_Andorra_Cádiz": {
    "st": {
     "tiros": [
-     4,
-     14
+     18,
+     9
     ],
     "puerta": [
-     3,
-     4
+     4,
+     1
     ],
     "corners": [
-     1,
-     4
+     7,
+     3
     ],
-    "pos": 42
+    "pos": 54
    },
    "gol": [
     [
      [
-      "Pablo Vázquez",
+      "Lautaro De León",
       1
-     ],
+     ]
+    ],
+    []
+   ]
+  },
+  "2026-27_Castellón_Granada": {
+   "st": {
+    "tiros": [
+     14,
+     12
+    ],
+    "puerta": [
+     1,
+     7
+    ],
+    "corners": [
+     10,
+     1
+    ],
+    "pos": 70
+   },
+   "gol": [
+    [
      [
-      "Gaspar Campos",
-      1
-     ],
-     [
-      "Antonio Casas",
+      "Israel Suero",
       1
      ]
     ],
@@ -2184,11 +2215,11 @@
  "table": [
   {
    "team": "Castellón",
-   "pj": 18,
-   "pts": 43,
-   "dg": 28,
-   "gf": 34,
-   "form": "GEGGG",
+   "pj": 19,
+   "pts": 46,
+   "dg": 29,
+   "gf": 35,
+   "form": "EGGGG",
    "mv": 0
   },
   {
@@ -2229,11 +2260,11 @@
   },
   {
    "team": "Granada",
-   "pj": 18,
+   "pj": 19,
    "pts": 32,
-   "dg": 7,
+   "dg": 6,
    "gf": 25,
-   "form": "EGEPE",
+   "form": "GEPEP",
    "mv": -3
   },
   {
@@ -2403,6 +2434,16 @@
    "pid": "371617"
   },
   {
+   "player": "Israel Suero",
+   "team": "Castellón",
+   "goals": 9,
+   "assists": 3,
+   "pj": 15,
+   "shots": 31,
+   "mpg": 112,
+   "pid": "278015"
+  },
+  {
    "player": "Enric Gallego",
    "team": "Tenerife",
    "goals": 9,
@@ -2421,16 +2462,6 @@
    "shots": 40,
    "mpg": 154,
    "pid": "367442"
-  },
-  {
-   "player": "Miguel de la Fuente",
-   "team": "Almería",
-   "goals": 9,
-   "assists": 1,
-   "pj": 19,
-   "shots": 46,
-   "mpg": 166,
-   "pid": "277717"
   }
  ],
  "assisters": [
@@ -2453,12 +2484,12 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-20T21:07:39.074219+01:00",
+ "updated": "2026-12-20T23:10:48.714343+01:00",
  "datos": [
   {
    "t": "Castellón",
-   "k": "43 puntos",
-   "txt": "en 18 partidos: el mejor arranque de Segunda de las últimas seis temporadas; el anterior, el del Almería de 2021-22, sumó 41."
+   "k": "46 puntos",
+   "txt": "en 19 partidos: el mejor arranque de Segunda de las últimas seis temporadas; el anterior, el del Almería de 2021-22, sumó 42."
   },
   {
    "t": "Las Palmas",
@@ -2488,12 +2519,7 @@
   {
    "t": "Castellón",
    "k": "6 goles encajados",
-   "txt": "en 18 partidos: la defensa menos goleada de Segunda."
-  },
-  {
-   "t": "Andorra",
-   "k": "4 victorias seguidas",
-   "txt": "la mejor racha que hay ahora en Segunda."
+   "txt": "en 19 partidos: la defensa menos goleada de Segunda."
   },
   {
    "t": "Ceuta",
@@ -2549,15 +2575,15 @@
  "cifras": {
   "liga": "Segunda",
   "temporada": "2026-27",
-  "partidos": 207,
-  "goles": 554,
-  "local": 95,
+  "partidos": 208,
+  "goles": 555,
+  "local": 96,
   "empates": 53,
   "fuera": 59,
-  "cero": 119,
+  "cero": 120,
   "goleadas": 25,
   "remontadas": 30,
   "descuento": 31,
-  "con_minuto": 188
+  "con_minuto": 189
  }
 }

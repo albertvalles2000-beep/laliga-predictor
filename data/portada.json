@@ -46,19 +46,6 @@
  },
  "rows": [
   {
-   "home": "Deportivo",
-   "away": "Real Madrid",
-   "mid": "2026-27_Deportivo_RealMadrid",
-   "sid": "p-2026-27-deportivo-realmadrid",
-   "ko": "2026-12-20 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.09059624188131377,
-    0.13836219448342837,
-    0.7710415636352576
-   ]
-  },
-  {
    "home": "Athletic Club",
    "away": "Real Betis",
    "mid": "2026-27_AthleticClub_RealBetis",
@@ -69,6 +56,50 @@
     0.5044861798781034,
     0.25244580156093177,
     0.24306801856096477
+   ]
+  },
+  {
+   "home": "Deportivo",
+   "away": "Real Madrid",
+   "mid": "2026-27_Deportivo_RealMadrid",
+   "sid": "p-2026-27-deportivo-realmadrid-final",
+   "ko": "2026-12-20 21:00:00+01:00",
+   "score": [
+    0,
+    3
+   ],
+   "p": [
+    0.09059624188131377,
+    0.13836219448342837,
+    0.7710415636352576
+   ],
+   "st": {
+    "tiros": [
+     14,
+     14
+    ],
+    "puerta": [
+     7,
+     6
+    ],
+    "corners": [
+     4,
+     6
+    ],
+    "pos": 44
+   },
+   "gol": [
+    [],
+    [
+     [
+      "Kylian Mbappé",
+      2
+     ],
+     [
+      "Jude Bellingham",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -98,10 +129,20 @@
     "corners": [
      6,
      1
-    ]
+    ],
+    "pos": 42
    },
    "gol": [
-    [],
+    [
+     [
+      "Lucas Boyé",
+      1
+     ],
+     [
+      "Toni Martínez",
+      1
+     ]
+    ],
     []
    ]
   },
@@ -132,10 +173,16 @@
     "corners": [
      4,
      2
-    ]
+    ],
+    "pos": 48
    },
    "gol": [
-    [],
+    [
+     [
+      "Enes Ünal",
+      1
+     ]
+    ],
     []
    ]
   },
@@ -893,17 +940,17 @@
   }
  ],
  "pick": {
-  "mid": "2026-27_Deportivo_RealMadrid",
-  "home": "Deportivo",
-  "away": "Real Madrid",
-  "label": "Hándicap asiático: Deportivo +2,5",
-  "prob": 0.6338857296135402,
-  "fair": 1.5775714033027182,
-  "odds": 1.5272748284838473,
+  "mid": "2026-27_AthleticClub_RealBetis",
+  "home": "Athletic Club",
+  "away": "Real Betis",
+  "label": "Ambos marcan: Sí",
+  "prob": 0.589212333318716,
+  "fair": 1.697181038909247,
+  "odds": 1.58969370549225,
   "real": false,
   "value": false,
-  "sid": "p-2026-27-deportivo-realmadrid",
-  "porque": "El Dépor no pierde por más de dos goles algo más de seis de cada diez veces.",
+  "sid": "p-2026-27-athleticclub-realbetis",
+  "porque": "Se esperan 2,9 goles.",
   "nivel": ""
  },
  "apuestas": {
@@ -914,7 +961,7 @@
   "prueba": {
    "partido2": {
     "n": 4315,
-    "w": 2021
+    "w": 1941
    },
    "recomendada": {
     "n": 4133,
@@ -925,7 +972,7 @@
    "md": 17,
    "n": 14,
    "w": 3,
-   "pend": 2
+   "pend": 1
   }
  },
  "jstats": {
@@ -1042,11 +1089,11 @@
    1
   ],
   "17": [
-   8,
-   23,
+   9,
+   26,
    5,
    0,
-   3
+   4
   ],
   "23": [
    2,
@@ -1110,6 +1157,22 @@
     "Gol · 88'"
    ]
   ],
+  "Alavés|Elche": [
+   [
+    "home",
+    64.0,
+    "g",
+    "59'",
+    "Gol · 59'"
+   ],
+   [
+    "home",
+    76.0,
+    "g",
+    "71'",
+    "Gol · 71'"
+   ]
+  ],
   "Barcelona|Real Sociedad": [
    [
     "home",
@@ -1154,6 +1217,45 @@
     "g",
     "84'",
     "Gol · 84'"
+   ]
+  ],
+  "Deportivo|Real Madrid": [
+   [
+    "away",
+    20.0,
+    "g",
+    "20'",
+    "Gol · 20'"
+   ],
+   [
+    "away",
+    70.0,
+    "g",
+    "65'",
+    "Gol · 65'"
+   ],
+   [
+    "away",
+    83.0,
+    "g",
+    "78'",
+    "Gol · 78'"
+   ]
+  ],
+  "Getafe|Levante": [
+   [
+    "home",
+    95.9,
+    "g",
+    "90'+1'",
+    "Gol · 90'+1'"
+   ],
+   [
+    "away",
+    96.8,
+    "r",
+    "90'+2'",
+    "Roja · 90'+2'"
    ]
   ],
   "Osasuna|Villarreal": [
@@ -1278,36 +1380,6 @@
   ]
  },
  "jugados": {
-  "2026-27_Villarreal_RayoVallecano": {
-   "st": {
-    "tiros": [
-     23,
-     13
-    ],
-    "puerta": [
-     7,
-     2
-    ],
-    "corners": [
-     9,
-     5
-    ],
-    "pos": 66
-   },
-   "gol": [
-    [
-     [
-      "Nicolas Pépé",
-      1
-     ],
-     [
-      "Pape Gueye",
-      1
-     ]
-    ],
-    []
-   ]
-  },
   "2026-27_Málaga_Barcelona": {
    "st": {
     "tiros": [
@@ -1550,6 +1622,36 @@
     ]
    ]
   },
+  "2026-27_Barcelona_RealSociedad": {
+   "st": {
+    "tiros": [
+     20,
+     11
+    ],
+    "puerta": [
+     7,
+     4
+    ],
+    "corners": [
+     6,
+     4
+    ],
+    "pos": 61
+   },
+   "gol": [
+    [
+     [
+      "Raphinha",
+      2
+     ],
+     [
+      "João Cancelo",
+      1
+     ]
+    ],
+    []
+   ]
+  },
   "2026-27_Osasuna_Villarreal": {
    "st": {
     "tiros": [
@@ -1623,36 +1725,6 @@
     []
    ]
   },
-  "2026-27_Barcelona_RealSociedad": {
-   "st": {
-    "tiros": [
-     20,
-     11
-    ],
-    "puerta": [
-     7,
-     4
-    ],
-    "corners": [
-     6,
-     4
-    ],
-    "pos": 61
-   },
-   "gol": [
-    [
-     [
-      "Raphinha",
-      2
-     ],
-     [
-      "João Cancelo",
-      1
-     ]
-    ],
-    []
-   ]
-  },
   "2026-27_Valencia_Espanyol": {
    "st": {
     "tiros": [
@@ -1681,6 +1753,36 @@
       1
      ]
     ]
+   ]
+  },
+  "2026-27_Alavés_Elche": {
+   "st": {
+    "tiros": [
+     18,
+     7
+    ],
+    "puerta": [
+     7,
+     2
+    ],
+    "corners": [
+     6,
+     1
+    ],
+    "pos": 42
+   },
+   "gol": [
+    [
+     [
+      "Lucas Boyé",
+      1
+     ],
+     [
+      "Toni Martínez",
+      1
+     ]
+    ],
+    []
    ]
   },
   "2026-27_CeltadeVigo_AtléticodeMadrid": {
@@ -1713,6 +1815,36 @@
     ]
    ]
   },
+  "2026-27_Deportivo_RealMadrid": {
+   "st": {
+    "tiros": [
+     14,
+     14
+    ],
+    "puerta": [
+     7,
+     6
+    ],
+    "corners": [
+     4,
+     6
+    ],
+    "pos": 44
+   },
+   "gol": [
+    [],
+    [
+     [
+      "Kylian Mbappé",
+      2
+     ],
+     [
+      "Jude Bellingham",
+      1
+     ]
+    ]
+   ]
+  },
   "2026-27_Getafe_Levante": {
    "st": {
     "tiros": [
@@ -1726,30 +1858,16 @@
     "corners": [
      4,
      2
-    ]
+    ],
+    "pos": 48
    },
    "gol": [
-    [],
-    []
-   ]
-  },
-  "2026-27_Alavés_Elche": {
-   "st": {
-    "tiros": [
-     18,
-     7
+    [
+     [
+      "Enes Ünal",
+      1
+     ]
     ],
-    "puerta": [
-     7,
-     2
-    ],
-    "corners": [
-     6,
-     1
-    ]
-   },
-   "gol": [
-    [],
     []
    ]
   },
@@ -1805,11 +1923,11 @@
   },
   {
    "team": "Real Madrid",
-   "pj": 17,
-   "pts": 40,
-   "dg": 30,
-   "gf": 44,
-   "form": "GPGEG",
+   "pj": 18,
+   "pts": 43,
+   "dg": 33,
+   "gf": 47,
+   "form": "PGEGG",
    "mv": 0
   },
   {
@@ -1904,11 +2022,11 @@
   },
   {
    "team": "Deportivo",
-   "pj": 16,
+   "pj": 17,
    "pts": 19,
-   "dg": -4,
+   "dg": -7,
    "gf": 20,
-   "form": "EPPGE",
+   "form": "PPGEP",
    "mv": -2
   },
   {
@@ -1989,11 +2107,11 @@
   {
    "player": "Kylian Mbappé",
    "team": "Real Madrid",
-   "goals": 15,
-   "assists": 3,
-   "pj": 17,
-   "shots": 83,
-   "mpg": 96,
+   "goals": 17,
+   "assists": 4,
+   "pj": 18,
+   "shots": 89,
+   "mpg": 90,
    "pid": "231388"
   },
   {
@@ -2037,7 +2155,7 @@
   {
    "player": "Arda Güler",
    "team": "Real Madrid",
-   "assists": 7,
+   "assists": 8,
    "pid": "310452"
   },
   {
@@ -2047,7 +2165,7 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-20T21:03:18.682953+01:00",
+ "updated": "2026-12-20T23:06:21.433304+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -2082,7 +2200,7 @@
   {
    "t": "Real Madrid",
    "k": "14 goles encajados",
-   "txt": "en 17 partidos: la defensa menos goleada de Primera."
+   "txt": "en 18 partidos: la defensa menos goleada de Primera."
   },
   {
    "t": "Barcelona",
@@ -2101,7 +2219,7 @@
   },
   {
    "t": "Real Madrid",
-   "k": "7,2 córneres por partido",
+   "k": "7,1 córneres por partido",
    "txt": "nadie bota tantos."
   },
   {
@@ -2120,11 +2238,6 @@
    "txt": "nadie reparte tanto el gol."
   },
   {
-   "t": "Alavés",
-   "k": "23 jugadores usados",
-   "txt": "en toda la temporada: nadie repite tanto el equipo."
-  },
-  {
    "t": "Racing",
    "k": "69 paradas",
    "txt": "nadie ha tenido que parar tanto como sus porteros."
@@ -2133,15 +2246,15 @@
  "cifras": {
   "liga": "Primera",
   "temporada": "2026-27",
-  "partidos": 170,
-  "goles": 518,
+  "partidos": 171,
+  "goles": 521,
   "local": 71,
   "empates": 43,
-  "fuera": 56,
-  "cero": 88,
-  "goleadas": 37,
+  "fuera": 57,
+  "cero": 89,
+  "goleadas": 38,
   "remontadas": 22,
-  "descuento": 31,
-  "con_minuto": 154
+  "descuento": 32,
+  "con_minuto": 157
  }
 }
