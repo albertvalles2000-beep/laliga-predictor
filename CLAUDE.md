@@ -368,3 +368,8 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   parecidos. Y una regla para todo lo nuevo y lo que ya hay: **lo secundario va plegado** («muchas cosas son secundarias y
   tienen que estar en modo desplegable, un poco más ocultas; toma tú la decisión»): a la vista, lo principal en poco
   espacio (una línea, el primero o tres casillas); el resto, en desplegables cerrados con el formato de siempre.
+- Entrenadores (20/12/2026): la **ficha de entrenador** enseña **todos sus partidos** (los diez últimos a la vista, el resto
+  por temporada en un desplegable, y «En otros banquillos de Primera y Segunda»). En la ficha de equipo, **«Sus
+  entrenadores»** (el historial que el 9/12 no quería, ahora sí): formato **A «Tabla de pizarra»** con V, E y D **solo en
+  número** (sin barras ni cuadritos), en **listado que se puede filtrar** (periodo, orden, sin interinos), plegado con una
+  frase a la vista. No eligió la tira por temporadas (B), «Recorrido» con cuadritos (C), cromos (D) ni el ranking (E).
