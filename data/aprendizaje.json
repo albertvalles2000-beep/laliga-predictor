@@ -321,6 +321,13 @@
    "estado": "descartado",
    "nota": "Ajustar sgp_cal sobre la prob sin corregir: Primera mejora en 24-26 y 22-24 pero 2026-27 +0,0001 y Con más cuota a 2,1 puntos (135 partidos). No cambia elecciones, solo el %. El fallo de código (oscilación) se arregla aparte.",
    "probado": "2026-12-20"
+  },
+  "sgp|familias-corners-tarjetas": {
+   "primera_vez": "2026-12-20",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Factor por familia en combinadas con córners o tarjetas: la diferencia no sigue con el backtest rehecho, la independencia se sostiene (dependencia 0,99-1,01); log-loss peor en la mayoría de celdas.",
+   "probado": "2026-12-20"
   }
  },
  "semanas": [
