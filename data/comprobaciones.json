@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-20T11:37:34.623384+01:00",
+ "hecho": "2026-12-20T12:52:48.441899+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -24,12 +24,12 @@
   {
    "nivel": "aviso",
    "donde": "Noticias de Primera",
-   "texto": "Datos de hace 9 h (límite 6 h)."
+   "texto": "Datos de hace 11 h (límite 6 h)."
   },
   {
    "nivel": "aviso",
    "donde": "Liga F",
-   "texto": "Datos de hace 12 h (límite 12 h)."
+   "texto": "Datos de hace 14 h (límite 12 h)."
   },
   {
    "nivel": "ok",

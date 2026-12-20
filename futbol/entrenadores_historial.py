@@ -462,8 +462,7 @@ def bloque_html(team: str, matches: pd.DataFrame) -> str:
     filas = "".join(_fila(x, team, i) for i, x in enumerate(es))
     cuerpo = (f"<div class='ho-b' data-cur='{cur}'>{filtros}<div class='ho-l'>{filas}</div>"
               "<p class='ho-vac' hidden>Ningún entrenador con estos filtros.</p>"
-              "<p class='note'>Solo partidos de liga que tenemos (Primera desde el año 2000, Segunda desde 2021-22). Las etapas de las que Wikidata "
-              "no da el día o el mes no salen.</p></div>")
+              "<p class='note'>Solo partidos de liga: Primera desde el año 2000 y Segunda desde la temporada 2021-22.</p></div>")
     boton = N.letra9(f"Ver sus {personas} entrenadores")
     pl = tema.pleg(boton, cuerpo, e(resumen(es)), "ho-dd")
     return R._cap("", "Sus entrenadores", f"<div class='ho-w'>{pl}</div>", "ho-s")
@@ -475,9 +474,9 @@ CSS = """
 .ho-dd .ho-b { padding-top: 2px; }
 .ho-f { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-bottom: 8px; }
 .ho-seg { display: flex; flex-wrap: wrap; gap: 4px; max-width: 100%; }
-.ho-seg button { flex: none; border: 0; border-radius: 0; background: #eef2f6; color: #12263a; min-height: 40px; padding: 0 14px; white-space: nowrap; cursor: pointer;
+.ho-seg button { flex: none; border: 0; border-radius: 0; background: transparent; color: #12263a; min-height: 40px; padding: 0 14px; white-space: nowrap; cursor: pointer;
   font: 700 12.5px var(--display, sans-serif); text-transform: uppercase; letter-spacing: .05em; transition: background-color .15s; }
-.ho-seg button:hover { background: #e1e8f0; }
+.ho-seg button:hover { background: #eef2f6; }
 .ho-seg button[aria-pressed="true"] { background: #12263a; color: #fff; box-shadow: inset 0 -3px 0 #f0b23e; }
 .ho-ck { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; cursor: pointer; font: 700 12.5px var(--display, sans-serif); text-transform: uppercase; letter-spacing: .05em; color: #12263a; }
 .ho-ck input { width: 20px; height: 20px; accent-color: #12263a; margin: 0; cursor: pointer; }
