@@ -328,6 +328,13 @@
    "estado": "descartado",
    "nota": "Factor por familia en combinadas con córners o tarjetas: la diferencia no sigue con el backtest rehecho, la independencia se sostiene (dependencia 0,99-1,01); log-loss peor en la mayoría de celdas.",
    "probado": "2026-12-20"
+  },
+  "derbi|tarjetas-faltas": {
+   "primera_vez": "2026-12-20",
+   "semanas": 0,
+   "estado": "adoptado",
+   "nota": "Tarjetas en el derbi clásico (11 pares): real/esperado 1,19 (157 derbis 2015-27), f 1,17 y 1,22, ECM de los derbis −17,9 % (2024-26) y −4,3 % (2022-24), log-verosimilitud +3,7 y +2,3 %, mejor en 9 de 12 temporadas: ×1,20 en el modelo desde el 20/12/2026. Misma comunidad autónoma: descartado (sin los clásicos, 1,01). Faltas: descartado (−0,48 % en 2022-24, a 0,02 del umbral); pista: faltas ×1,05-1,10 en el clásico.",
+   "probado": "2026-12-20"
   }
  },
  "semanas": [
