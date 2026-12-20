@@ -54,6 +54,16 @@ CONTINUOUS = {"hposs"}   # media y desviación típica (normal), no binomial neg
 # las tarjetas esperadas de los dos equipos; las faltas NO cambian. Los filiales (Real Sociedad B, Celta B...) no cuentan.
 DERBI_TARJETAS = 1.20
 
+# Final de temporada y tarjetas, solo Primera (experimento del 20/12/2026, sección 6 del manual, fila «Final de temporada y
+# tarjetas»; aprobado por el usuario el mismo día): en las jornadas 32-38 el modelo espera más tarjetas de las que salen
+# (real − esperado −0,33 ±0,09 por partido; real/esperado 0,935; antes, −0,00 / −0,04 / −0,03), un escalón y no una tendencia.
+# Con × f desde la jornada 32 (f ajustado 0,921 en 2024-26 y 0,887 en 2022-24; fijado 0,934 con 2015-26 entero) el ECM de esos
+# partidos baja un 3,39 % (2024-26) y un 1,31 % (2022-24), la log-verosimilitud sube +0,99 y +0,45 %, mejora en 9 de 11
+# temporadas y, ajustado solo con 2015-22, baja un 2,16 % en 2022-26. En Segunda y Liga F, no. Se multiplican las tarjetas
+# esperadas de los dos equipos (amarillas + rojas oficiales); las faltas NO cambian. No toca lo guardado del backtest.
+FINAL_TARJETAS = 0.934
+FINAL_DESDE_JORNADA = 32   # de 38 en Primera
+
 # Hora y día del partido (20/12/2026): faltas del partido en Primera × factor; ECM de los partidos afectados −2,13 / −1,81 %
 # (prueba 2024-26 / 2022-24), −1,29 / −1,06 % en todos, −4,0 % en 2026-27. Tarjetas, córners y Segunda, no.
 HORA_FALTAS = {"temprano": 1.034, "noche": 0.975, "entre": 0.985}
@@ -207,12 +217,16 @@ class MLModels:
             out.append(pd.DataFrame({"match_id": ids, "market": mk, "outcome": pos, "value": p}))
             out.append(pd.DataFrame({"match_id": ids, "market": mk, "outcome": neg, "value": 1 - p}))
         derbi = np.array([es_derbi(h, a) for h, a in zip(df.home, df.away)]) if "home" in df else np.zeros(len(df), bool)
+        final = (pd.to_numeric(df["round"], errors="coerce").fillna(0).to_numpy(float) >= FINAL_DESDE_JORNADA
+                 if "round" in df and not SEGUNDA else np.zeros(len(df), bool))
         temprano, noche, entre = franja_dia(df) if "fouls" in self.models and not SEGUNDA else (None,) * 3
         for name in STATS:
             if name in self.models:
                 mu = self.models[name].predict(Xc(name))
                 if name in ("hcards", "acards"):   # único sitio: de aquí salen todos los mercados de tarjetas
                     mu = np.where(derbi, mu * DERBI_TARJETAS, mu)
+                    if not SEGUNDA:   # solo Primera, jornada 32 en adelante
+                        mu = np.where(final, mu * FINAL_TARJETAS, mu)
                 if name == "fouls" and not SEGUNDA:   # solo el total de faltas del partido, solo Primera
                     mu = (mu * np.where(temprano, HORA_FALTAS["temprano"], 1) * np.where(noche, HORA_FALTAS["noche"], 1)
                           * np.where(entre, HORA_FALTAS["entre"], 1))

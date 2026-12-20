@@ -234,6 +234,38 @@ su - laboratorio -c "~/laliga-predictor/scripts/servidor/tareas.sh"
 Desde ese momento todo se hace en el servidor: actualización lunes y jueves, quiniela los viernes, refrescos, post
 partido, sanciones los miércoles, prepartidos 50 minutos antes de cada partido y resultados al acabar.
 
+## Datos de los equipos siempre al día
+
+Plan aprobado por el usuario el 20/12/2026.
+
+**El problema de hoy.** Cada panel es una página única de unos 15 MB. Cambiar un solo dato obliga a montarla entera
+(5 a 8 minutos) y a subirla otra vez. Por eso los datos llegan a tirones: un refresco cada dos horas, el resultado casi
+dos horas después de que empiece el partido, los prepartidos a su hora. Y si dos tareas coinciden, una se aparta y
+espera su turno.
+
+**Con la web en el servidor propio: la página por un lado y los datos por otro.**
+
+- La página es fija. Al abrirse, lee unos ficheros pequeños: la clasificación, los resultados, las cifras de cada
+  equipo y las rachas.
+- El servidor reescribe solo esos ficheros, sin volver a montar la página. Es el «marcador en directo sin recompilar»
+  aprobado el 18/12.
+
+**Qué pasa en un día de partidos.**
+
+- En horario de partido, el servidor pregunta a ESPN cada minuto.
+- Mientras se juega, el marcador, el minuto, los goleadores y la tabla en directo se actualizan solos cada 30 a 60
+  segundos, sin recargar la página.
+- Al acabar un partido, el servidor carga el resultado y rehace la clasificación, las cifras y la racha de esos dos
+  equipos. Tarda uno o dos minutos.
+
+**Lo que no puede ser instantáneo.**
+
+- Las cifras finas (tiros, posesión, la narración jugada a jugada) llegan de ESPN unos minutos después del final.
+- Las sanciones se conocen los miércoles, cuando reúne el Comité.
+- Las crónicas y las previas hay que escribirlas y revisarlas antes de publicarlas.
+
+**Coste.** Ninguno extra: ESPN es gratis y son una consulta por minuto y por liga.
+
 ## Si algo va mal
 
 | Qué pasa | Qué mirar |

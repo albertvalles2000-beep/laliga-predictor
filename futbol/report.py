@@ -5568,7 +5568,7 @@ def como_fue_html(r, bare: bool = False) -> str:
         frases = [corta(txt, 3)]
     v = {"acertada": ("v2", "La previa acertó en lo principal"), "parcial": ("v1", "La previa acertó a medias"),
          "errada": ("v0", "La previa no acertó")}.get(c.get("veredicto"), ("v1", ""))
-    inner = (f"{f'<p class=\"verdict {v[0]}\"><b>{v[1]}</b></p>' if v[1] else ''}"
+    inner = (f"{f'<!--INT--><p class=\"verdict {v[0]}\"><b>{v[1]}</b></p><!--/INT-->' if v[1] else ''}"   # 20/12/2026: el veredicto habla de nosotros, solo en Interno
              f"{''.join(f'<p class=cf-t>{_re_bold(_enlaza_nombres(x, (r.home, r.away)))}</p>' for x in frases)}<button type='button' class='go-tab' data-go='cronica'>Leer la crónica completa →</button>")
     return f"<div class='cf'>{inner}</div>" if bare else f"<div class='panel plan'><h3>Cómo fue</h3>{inner}</div>"
 
@@ -7736,7 +7736,7 @@ def cronica_html(r) -> str:
          "errada": ("v0", "La previa no acertó")}.get(c.get("veredicto"), ("v1", ""))
     li = lambda xs, ic, cl: "".join(f"<li class='{cl}'><span class='ri'>{ic}</span><div><p>{e(x)}</p></div></li>" for x in xs or [])
     return f"""<div class="panel cronica"><h3>Lo previsto y lo que pasó</h3>
-  {f'<p class="verdict {v[0]}"><b>{v[1]}</b></p>' if v[1] else ''}
+  {f'<!--INT--><p class="verdict {v[0]}"><b>{v[1]}</b></p><!--/INT-->' if v[1] else ''}
   {_md(c.get("cronica", ""), (r.home, r.away))}
   {('<h4 class="an-h">Se cumplió</h4><ul class="reading">' + li(c.get('acertamos'), '✓', 'v2') + '</ul>') if c.get('acertamos') else ''}
   {('<h4 class="an-h">No se cumplió</h4><ul class="reading">' + li(c.get('fallamos'), '✗', 'v0') + '</ul>') if c.get('fallamos') else ''}
@@ -8133,7 +8133,7 @@ def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = N
             st = getattr(x, "estado", "")
             mark = {"acierto": "✓", "fallo": "✗", "anulada": "↺"}.get(st, "")
             tes += (f"<div class='ts-c {st}'><span class='ts-p'>{pct(t['confianza'])}</span><span class='ts-b'><i style='width:{100 * t['confianza']:.0f}%'></i></span>"
-                    f"<p>{e(t['texto'])}{f' <b>{mark}</b>' if mark else ''}</p></div>")
+                    f"<p>{_tesis_html(t['texto'])}{f' <b>{mark}</b>' if mark else ''}</p></div>")
         body = (f"<div class='kp-row' style='margin-bottom:18px'>{kp}</div>" if kp else "") + (f"<div class='ts-grid'>{tes}</div>" if tes else "")
         n += 1
         out.append(cap(n, "Lo que esperamos", "", body))
@@ -9907,6 +9907,36 @@ def _previa_jugada_html(pv, LX: dict, equipos) -> str:
     return f"<div class='panel lx-prev'><h3>La previa</h3>{corto}{_pleg('Leer la previa entera', d)}</div>"
 
 
+# 20/12/2026: algunas tesis selladas llevan una nota de proceso («Algo por debajo del modelo porque…», «Un punto menos que la
+# cifra del modelo por la Copa…», «va algo por debajo de lo esperado porque…»). La previa sellada no se toca: la nota se quita al
+# pintar la tesis en lo público y se deja en Interno (entre las marcas INT).
+_TESIS_NOTA_FRASE = re.compile(
+    r"(?:(?<=[.!?])\s+)((?:Confianza\s+)?(?:algo|un\s+punto|algo\s+menos\s+de\s+confianza|un\s+punto\s+menos|algo\s+menos|algo\s+m[aá]s|un\s+punto\s+m[aá]s)\b"
+    r"[^.]*?\bmodelo\b[^.]*\.?)\s*$", re.I)
+_TESIS_NOTA_CLAUSULA = re.compile(r"(?:\s*;\s*|\s+)(va\s+(?:algo\s+|un\s+punto\s+)?por\s+(?:debajo|encima)\s+de\s+lo\s+esperado\s+porque[^.]*)\.?\s*$", re.I)
+_TESIS_NOTA_PAREN = re.compile(r"\s*\(((?:algo|un\s+punto)\s+(?:menos|m[aá]s)\s+que\s+el\s+modelo[^)]*)\)\s*\.?\s*$", re.I)
+
+
+def tesis_texto(texto: str) -> tuple[str, str]:
+    """(texto público de la tesis, nota de proceso quitada o «»)."""
+    t = (texto or "").strip()
+    for rx in (_TESIS_NOTA_FRASE, _TESIS_NOTA_CLAUSULA, _TESIS_NOTA_PAREN):
+        m = rx.search(t)
+        if m:
+            nota = m.group(1).strip()
+            t = t[:m.start()].rstrip()
+            if t and t[-1] not in ".!?":
+                t += "."
+            return t, nota
+    return t, ""
+
+
+def _tesis_html(texto: str) -> str:
+    """La tesis escapada, sin la nota de proceso; la nota queda solo en la versión Interno."""
+    t, nota = tesis_texto(texto)
+    return e(t) + (f"<!--INT--> <small class='nd'>(Nota: {e(nota)})</small><!--/INT-->" if nota else "")
+
+
 def analyst_html(doc: dict | None, results: pd.DataFrame | None, equipos=None, sin_tesis: bool = False, partes: bool = False):
     """La previa del analista con «Lo que dijimos» (las tesis con su ✓/✗). `sin_tesis` quita esa lista (la ficha jugada ya la
     tiene en «Se cumplió / No se cumplió»). Con `partes`, devuelve (lo que va a la vista, el resto en Markdown, las tesis) para el bloque «La previa»."""
@@ -9923,7 +9953,7 @@ def analyst_html(doc: dict | None, results: pd.DataFrame | None, equipos=None, s
         cls = {"acierto": "res-win", "fallo": "res-lose"}.get(getattr(r, "estado", ""), "nd")
         rv = _real_txt(getattr(r, "stat", ""), r.real) if r is not None else None
         real = f" <span class='nd'>(real: {e(rv)})</span>" if rv else ""
-        lis.append(f"<li><span class='{cls}'>{mark}</span> {e(t['texto'])} <span class='nd'>· {pct(t['confianza'])}</span>{real}</li>")
+        lis.append(f"<li><span class='{cls}'>{mark}</span> {_tesis_html(t['texto'])} <span class='nd'>· {pct(t['confianza'])}</span>{real}</li>")
     tes = "" if sin_tesis else f"<h4 class='an-h'>Lo que dijimos</h4><ul class='news'>{''.join(lis)}</ul>"
     if partes:
         corto, resto = _previa_corta(doc.get("previa", ""), equipos)

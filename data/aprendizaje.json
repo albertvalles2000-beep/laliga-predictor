@@ -360,8 +360,8 @@
   "final-temporada|tarjetas-faltas": {
    "primera_vez": "2026-12-20",
    "semanas": 0,
-   "estado": "descartado",
-   "nota": "Final de temporada (jornada >= 32 en Primera, >= 36 en Segunda; sin derbis clásicos): en Primera el modelo se pasa en tarjetas solo al final (real − esperado −0,33 ±0,09 por partido en 32-38 frente a −0,00 / −0,04 / −0,03 en 1-10, 11-20 y 21-31: escalón, no tendencia), en Segunda poco (−0,12 ±0,14). Tarjetas × f: f Primera 0,92 y 0,89, Segunda 0,96 y 0,99; ECM de las últimas jornadas Primera −3,4 % (2024-26) y −1,3 % (2022-24), Segunda +0,4 y −0,2 %; temporadas Primera 9 de 11, Segunda 1 de 4: falla en Segunda. Continua (exp γ·(j − J0)) falla en Primera 2022-24 (+0,4 %) y Segunda 2024-26 (−0,5 %); lineal en toda la temporada, no; faltas, no (Primera +8,5 % en 2024-26). Pista: en Primera sola el escalón cumple todo (también ajustado con 2015-22 → 2022-26: −2,2 %); fijado f = 0,934 para probarlo limpio con las jornadas 32-38 de 2026-27.",
+   "estado": "adoptado",
+   "nota": "Adoptado solo en Primera (aprobado por el usuario el 20/12/2026): tarjetas × 0,934 desde la jornada 32 de 38 (ml.FINAL_TARJETAS). Prueba: en Primera el modelo se pasa en tarjetas solo al final (real − esperado −0,33 ±0,09 por partido en 32-38 frente a −0,00 / −0,04 / −0,03; real/esperado 0,935); V1 f 0,921 y 0,887, ECM de las últimas jornadas −3,39 % (2024-26) y −1,31 % (2022-24), log-verosimilitud +0,99 y +0,45 %, 9 de 11 temporadas, ajustado con 2015-22 → 2022-26 −2,16 %. Segunda y faltas: no (falla en Segunda; faltas Primera +8,5 % en 2022-24).",
    "probado": "2026-12-20"
   },
   "derbi|otros-mercados": {
