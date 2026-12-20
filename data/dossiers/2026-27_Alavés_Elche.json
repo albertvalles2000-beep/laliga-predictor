@@ -7,49 +7,65 @@
   "hora_uk": "17:30",
   "jornada": 17.0,
   "estadio": null,
-  "arbitro": null,
-  "arbitro_tarjetas_partido": null,
-  "arbitro_faltas_partido": null,
-  "arbitro_victorias_local": null,
-  "arbitro_partidos": 0.0,
+  "arbitro": "Sánchez Martínez",
+  "arbitro_tarjetas_partido": 5.35,
+  "arbitro_faltas_partido": 25.825,
+  "arbitro_victorias_local": 0.475,
+  "arbitro_partidos": 193.0,
   "derbi": false
  },
  "modelo": {
   "1X2": [
-   0.4855209046879287,
-   0.291700800429942,
-   0.22277829488212936
+   0.5314957095326219,
+   0.2548957628499528,
+   0.21360852761742527
   ],
-  "mas_2_5": 0.5082768293393138,
-  "ambos_marcan": 0.5778554575874849,
+  "mas_2_5": 0.5216578754707328,
+  "ambos_marcan": 0.5604815966258162,
   "corners_esperados": [
-   5.2130720123081264,
-   4.512796122049192
+   5.300217599465265,
+   4.570760820456215
   ],
   "tarjetas_esperadas": [
-   2.2929843679941246,
-   2.6439791008134903
+   2.452443775454539,
+   2.7013690087843223
   ],
-  "faltas_esperadas_total": 27.658306302593807,
+  "faltas_esperadas_total": 25.96562921333117,
   "tiros_esperados": [
-   15.524418341628735,
-   10.25739604879019
+   15.746490115357512,
+   10.424855116333484
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.48592839652623515,
-   0.2961838867346052,
-   0.21788771673915971
+   0.49744523077603015,
+   0.27774402259007885,
+   0.22481074663389108
   ]
  },
  "mercado": {
   "cuotas_1X2": [
-   null,
-   null,
-   null
+   1.78,
+   3.64,
+   4.4
   ],
-  "cuota_mas_2_5": null,
-  "linea_handicap_asiatico": null,
-  "movimiento": null
+  "cuota_mas_2_5": 1.83,
+  "linea_handicap_asiatico": -0.5,
+  "movimiento": {
+   "desde": "2026-12-18T16:40",
+   "hasta": "2026-12-20T16:41",
+   "cuota_local": [
+    1.78,
+    1.78
+   ],
+   "cuota_empate": [
+    3.64,
+    3.64
+   ],
+   "cuota_visitante": [
+    4.4,
+    4.4
+   ],
+   "cambio_prob_local_pp": 0.0
+  }
  },
  "forma": {
   "Alavés": [
@@ -77,7 +93,7 @@
    -38.979930669160694
   ],
   "posicion": [
-   9.0,
+   10.0,
    19.0
   ],
   "puntos_por_partido": [
@@ -112,13 +128,13 @@
  "motivacion": {
   "Alavés": {
    "puntos_sobre_Champions": -10.0,
-   "puntos_sobre_Europa": -3.0,
+   "puntos_sobre_Europa": -4.0,
    "puntos_sobre_descenso": 8.0,
    "jornadas_restantes": 22.0
   },
   "Elche": {
    "puntos_sobre_Champions": -19.0,
-   "puntos_sobre_Europa": -12.0,
+   "puntos_sobre_Europa": -13.0,
    "puntos_sobre_descenso": -1.0,
    "jornadas_restantes": 22.0
   }
@@ -141,9 +157,9 @@
  },
  "viaje_visitante_km": 536.5992830672869,
  "clima": {
-  "temperatura": 6.7,
-  "lluvia_mm": 0.9000000000000004,
-  "viento_kmh": 21.4
+  "temperatura": null,
+  "lluvia_mm": null,
+  "viento_kmh": null
  },
  "estilo": {
   "Alavés": {
@@ -208,36 +224,36 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.036,
-  "totalPasses": 437.398,
+  "possessionPct": 49.041,
+  "totalPasses": 437.986,
   "pass_acc": 0.816,
-  "totalCrosses": 18.235,
+  "totalCrosses": 18.331,
   "long_share": 0.133,
-  "totalTackles": 16.557,
-  "totalClearance": 22.282,
-  "interceptions": 8.919,
-  "foulsCommitted": 12.478,
-  "wonCorners": 4.912,
-  "totalShots": 13.107,
-  "offsides": 1.957
+  "totalTackles": 16.515,
+  "totalClearance": 22.305,
+  "interceptions": 8.904,
+  "foulsCommitted": 12.418,
+  "wonCorners": 4.969,
+  "totalShots": 13.208,
+  "offsides": 1.965
  },
  "estilo_sin_dato": [],
  "once": {
-  "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
+  "fuente": "once confirmado (ESPN)",
   "Alavés": [
    {
-    "jugador": "Jesús Owono",
+    "jugador": "Adrián Rodríguez",
     "pos": "G",
     "grupo": "POR",
     "banda": "C",
-    "minutos_ponderados": 869,
-    "foulsCommitted": 0.07,
-    "foulsSuffered": 0.175,
-    "yellowCards": 0.081,
-    "totalShots": 0.001,
-    "shotsOnTarget": 0.001,
+    "minutos_ponderados": 121,
+    "foulsCommitted": 0.015,
+    "foulsSuffered": 0.569,
+    "yellowCards": 0.204,
+    "totalShots": 0.003,
+    "shotsOnTarget": 0.002,
     "totalGoals": 0.0,
-    "goalAssists": 0.001
+    "goalAssists": 0.002
    },
    {
     "jugador": "Nahuel Tenaglia",
@@ -254,6 +270,20 @@
     "goalAssists": 0.009
    },
    {
+    "jugador": "Jonny",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 4995,
+    "foulsCommitted": 1.12,
+    "foulsSuffered": 0.821,
+    "yellowCards": 0.224,
+    "totalShots": 0.359,
+    "shotsOnTarget": 0.11,
+    "totalGoals": 0.02,
+    "goalAssists": 0.029
+   },
+   {
     "jugador": "Ville Koski",
     "pos": "CD-R",
     "grupo": "DEF",
@@ -266,62 +296,6 @@
     "shotsOnTarget": 0.151,
     "totalGoals": 0.049,
     "goalAssists": 0.012
-   },
-   {
-    "jugador": "Ángel Pérez",
-    "pos": "RM",
-    "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 1926,
-    "foulsCommitted": 1.204,
-    "foulsSuffered": 1.303,
-    "yellowCards": 0.268,
-    "totalShots": 1.323,
-    "shotsOnTarget": 0.557,
-    "totalGoals": 0.119,
-    "goalAssists": 0.273
-   },
-   {
-    "jugador": "Antonio Blanco",
-    "pos": "CM-L",
-    "grupo": "MED",
-    "banda": "C",
-    "minutos_ponderados": 4626,
-    "foulsCommitted": 1.825,
-    "foulsSuffered": 1.039,
-    "yellowCards": 0.254,
-    "totalShots": 0.991,
-    "shotsOnTarget": 0.201,
-    "totalGoals": 0.034,
-    "goalAssists": 0.077
-   },
-   {
-    "jugador": "Toni Martínez",
-    "pos": "CF-R",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 2961,
-    "foulsCommitted": 1.5,
-    "foulsSuffered": 1.38,
-    "yellowCards": 0.121,
-    "totalShots": 3.162,
-    "shotsOnTarget": 1.093,
-    "totalGoals": 0.459,
-    "goalAssists": 0.075
-   },
-   {
-    "jugador": "Denis Suárez",
-    "pos": "LM",
-    "grupo": "MED",
-    "banda": "L",
-    "minutos_ponderados": 3470,
-    "foulsCommitted": 1.261,
-    "foulsSuffered": 1.459,
-    "yellowCards": 0.206,
-    "totalShots": 0.786,
-    "shotsOnTarget": 0.315,
-    "totalGoals": 0.085,
-    "goalAssists": 0.129
    },
    {
     "jugador": "Abde Rebbach",
@@ -338,46 +312,88 @@
     "goalAssists": 0.109
    },
    {
-    "jugador": "Jonny",
-    "pos": "CD-L",
-    "grupo": "DEF",
+    "jugador": "Antonio Blanco",
+    "pos": "CM-L",
+    "grupo": "MED",
     "banda": "C",
-    "minutos_ponderados": 4995,
-    "foulsCommitted": 1.12,
-    "foulsSuffered": 0.821,
-    "yellowCards": 0.224,
-    "totalShots": 0.359,
-    "shotsOnTarget": 0.11,
-    "totalGoals": 0.02,
-    "goalAssists": 0.029
+    "minutos_ponderados": 4626,
+    "foulsCommitted": 1.825,
+    "foulsSuffered": 1.039,
+    "yellowCards": 0.254,
+    "totalShots": 0.991,
+    "shotsOnTarget": 0.201,
+    "totalGoals": 0.034,
+    "goalAssists": 0.078
    },
    {
-    "jugador": "Mariano Díaz",
+    "jugador": "Ángel Pérez",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 1926,
+    "foulsCommitted": 1.204,
+    "foulsSuffered": 1.303,
+    "yellowCards": 0.268,
+    "totalShots": 1.323,
+    "shotsOnTarget": 0.557,
+    "totalGoals": 0.119,
+    "goalAssists": 0.273
+   },
+   {
+    "jugador": "Denis Suárez",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 3470,
+    "foulsCommitted": 1.261,
+    "foulsSuffered": 1.459,
+    "yellowCards": 0.206,
+    "totalShots": 0.786,
+    "shotsOnTarget": 0.315,
+    "totalGoals": 0.085,
+    "goalAssists": 0.129
+   },
+   {
+    "jugador": "Pablo Ibáñez",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 3379,
+    "foulsCommitted": 1.625,
+    "foulsSuffered": 2.174,
+    "yellowCards": 0.264,
+    "totalShots": 1.638,
+    "shotsOnTarget": 0.376,
+    "totalGoals": 0.061,
+    "goalAssists": 0.054
+   },
+   {
+    "jugador": "Toni Martínez",
+    "pos": "CF-R",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 2961,
+    "foulsCommitted": 1.5,
+    "foulsSuffered": 1.38,
+    "yellowCards": 0.121,
+    "totalShots": 3.162,
+    "shotsOnTarget": 1.093,
+    "totalGoals": 0.459,
+    "goalAssists": 0.075
+   },
+   {
+    "jugador": "Lucas Boyé",
     "pos": "CF-L",
     "grupo": "DEL",
     "banda": "C",
-    "minutos_ponderados": 1597,
-    "foulsCommitted": 1.872,
-    "foulsSuffered": 0.658,
-    "yellowCards": 0.326,
-    "totalShots": 2.868,
-    "shotsOnTarget": 1.004,
-    "totalGoals": 0.325,
-    "goalAssists": 0.251
-   },
-   {
-    "jugador": "Nicolás Valentini",
-    "pos": "CD-L",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 585,
-    "foulsCommitted": 0.883,
-    "foulsSuffered": 0.759,
-    "yellowCards": 0.263,
-    "totalShots": 0.794,
-    "shotsOnTarget": 0.311,
-    "totalGoals": 0.016,
-    "goalAssists": 0.021
+    "minutos_ponderados": 4548,
+    "foulsCommitted": 2.36,
+    "foulsSuffered": 1.674,
+    "yellowCards": 0.198,
+    "totalShots": 2.561,
+    "shotsOnTarget": 0.896,
+    "totalGoals": 0.394,
+    "goalAssists": 0.094
    }
   ],
   "Elche": [
@@ -396,20 +412,6 @@
     "goalAssists": 0.0
    },
    {
-    "jugador": "Germán Valera",
-    "pos": "LM",
-    "grupo": "MED",
-    "banda": "L",
-    "minutos_ponderados": 3050,
-    "foulsCommitted": 1.214,
-    "foulsSuffered": 2.066,
-    "yellowCards": 0.164,
-    "totalShots": 0.946,
-    "shotsOnTarget": 0.258,
-    "totalGoals": 0.116,
-    "goalAssists": 0.119
-   },
-   {
     "jugador": "Víctor Chust",
     "pos": "CD-R",
     "grupo": "DEF",
@@ -422,48 +424,6 @@
     "shotsOnTarget": 0.106,
     "totalGoals": 0.025,
     "goalAssists": 0.029
-   },
-   {
-    "jugador": "Roy Revivo",
-    "pos": "LB",
-    "grupo": "DEF",
-    "banda": "L",
-    "minutos_ponderados": 966,
-    "foulsCommitted": 1.055,
-    "foulsSuffered": 1.254,
-    "yellowCards": 0.194,
-    "totalShots": 0.879,
-    "shotsOnTarget": 0.282,
-    "totalGoals": 0.072,
-    "goalAssists": 0.126
-   },
-   {
-    "jugador": "Fer Niño",
-    "pos": "F",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 1878,
-    "foulsCommitted": 1.484,
-    "foulsSuffered": 1.67,
-    "yellowCards": 0.145,
-    "totalShots": 2.142,
-    "shotsOnTarget": 0.99,
-    "totalGoals": 0.371,
-    "goalAssists": 0.027
-   },
-   {
-    "jugador": "Gonzalo Villar",
-    "pos": "CM-R",
-    "grupo": "MED",
-    "banda": "C",
-    "minutos_ponderados": 2731,
-    "foulsCommitted": 1.978,
-    "foulsSuffered": 2.807,
-    "yellowCards": 0.346,
-    "totalShots": 0.823,
-    "shotsOnTarget": 0.269,
-    "totalGoals": 0.049,
-    "goalAssists": 0.082
    },
    {
     "jugador": "Buba Sangaré",
@@ -480,6 +440,34 @@
     "goalAssists": 0.012
    },
    {
+    "jugador": "Pedro Bigas",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 4500,
+    "foulsCommitted": 0.952,
+    "foulsSuffered": 0.721,
+    "yellowCards": 0.156,
+    "totalShots": 0.582,
+    "shotsOnTarget": 0.184,
+    "totalGoals": 0.046,
+    "goalAssists": 0.049
+   },
+   {
+    "jugador": "Roy Revivo",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 966,
+    "foulsCommitted": 1.055,
+    "foulsSuffered": 1.254,
+    "yellowCards": 0.194,
+    "totalShots": 0.879,
+    "shotsOnTarget": 0.283,
+    "totalGoals": 0.072,
+    "goalAssists": 0.126
+   },
+   {
     "jugador": "Martim Neto",
     "pos": "CM-L",
     "grupo": "MED",
@@ -492,20 +480,6 @@
     "shotsOnTarget": 0.343,
     "totalGoals": 0.136,
     "goalAssists": 0.182
-   },
-   {
-    "jugador": "Javier Morcillo",
-    "pos": "CM",
-    "grupo": "MED",
-    "banda": "C",
-    "minutos_ponderados": 1059,
-    "foulsCommitted": 1.263,
-    "foulsSuffered": 0.821,
-    "yellowCards": 0.339,
-    "totalShots": 0.609,
-    "shotsOnTarget": 0.218,
-    "totalGoals": 0.032,
-    "goalAssists": 0.032
    },
    {
     "jugador": "Marc Aguado",
@@ -522,18 +496,60 @@
     "goalAssists": 0.07
    },
    {
+    "jugador": "Javier Morcillo",
+    "pos": "CM",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 1059,
+    "foulsCommitted": 1.263,
+    "foulsSuffered": 0.821,
+    "yellowCards": 0.339,
+    "totalShots": 0.609,
+    "shotsOnTarget": 0.218,
+    "totalGoals": 0.032,
+    "goalAssists": 0.032
+   },
+   {
+    "jugador": "Fer Niño",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 1878,
+    "foulsCommitted": 1.484,
+    "foulsSuffered": 1.669,
+    "yellowCards": 0.145,
+    "totalShots": 2.142,
+    "shotsOnTarget": 0.99,
+    "totalGoals": 0.371,
+    "goalAssists": 0.027
+   },
+   {
     "jugador": "José Antonio Morente",
     "pos": "RM",
     "grupo": "MED",
     "banda": "R",
     "minutos_ponderados": 3342,
-    "foulsCommitted": 1.694,
+    "foulsCommitted": 1.693,
     "foulsSuffered": 1.165,
     "yellowCards": 0.203,
     "totalShots": 1.435,
     "shotsOnTarget": 0.371,
     "totalGoals": 0.118,
     "goalAssists": 0.155
+   },
+   {
+    "jugador": "Germán Valera",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 3050,
+    "foulsCommitted": 1.214,
+    "foulsSuffered": 2.066,
+    "yellowCards": 0.164,
+    "totalShots": 0.946,
+    "shotsOnTarget": 0.258,
+    "totalGoals": 0.116,
+    "goalAssists": 0.119
    }
   ],
   "formacion_habitual": {
@@ -547,20 +563,6 @@
    "banda_ataque": "L",
    "atacantes": [
     {
-     "jugador": "Denis Suárez",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 3470,
-     "foulsCommitted": 1.261,
-     "foulsSuffered": 1.459,
-     "yellowCards": 0.206,
-     "totalShots": 0.786,
-     "shotsOnTarget": 0.315,
-     "totalGoals": 0.085,
-     "goalAssists": 0.129
-    },
-    {
      "jugador": "Abde Rebbach",
      "pos": "LM",
      "grupo": "MED",
@@ -573,6 +575,20 @@
      "shotsOnTarget": 0.461,
      "totalGoals": 0.05,
      "goalAssists": 0.109
+    },
+    {
+     "jugador": "Denis Suárez",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 3470,
+     "foulsCommitted": 1.261,
+     "foulsSuffered": 1.459,
+     "yellowCards": 0.206,
+     "totalShots": 0.786,
+     "shotsOnTarget": 0.315,
+     "totalGoals": 0.085,
+     "goalAssists": 0.129
     }
    ],
    "defensores": [
@@ -596,7 +612,7 @@
      "grupo": "MED",
      "banda": "R",
      "minutos_ponderados": 3342,
-     "foulsCommitted": 1.694,
+     "foulsCommitted": 1.693,
      "foulsSuffered": 1.165,
      "yellowCards": 0.203,
      "totalShots": 1.435,
@@ -670,7 +686,7 @@
      "grupo": "MED",
      "banda": "R",
      "minutos_ponderados": 3342,
-     "foulsCommitted": 1.694,
+     "foulsCommitted": 1.693,
      "foulsSuffered": 1.165,
      "yellowCards": 0.203,
      "totalShots": 1.435,
@@ -680,20 +696,6 @@
     }
    ],
    "defensores": [
-    {
-     "jugador": "Denis Suárez",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 3470,
-     "foulsCommitted": 1.261,
-     "foulsSuffered": 1.459,
-     "yellowCards": 0.206,
-     "totalShots": 0.786,
-     "shotsOnTarget": 0.315,
-     "totalGoals": 0.085,
-     "goalAssists": 0.129
-    },
     {
      "jugador": "Abde Rebbach",
      "pos": "LM",
@@ -707,6 +709,20 @@
      "shotsOnTarget": 0.461,
      "totalGoals": 0.05,
      "goalAssists": 0.109
+    },
+    {
+     "jugador": "Denis Suárez",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 3470,
+     "foulsCommitted": 1.261,
+     "foulsSuffered": 1.459,
+     "yellowCards": 0.206,
+     "totalShots": 0.786,
+     "shotsOnTarget": 0.315,
+     "totalGoals": 0.085,
+     "goalAssists": 0.129
     }
    ],
    "intensidad_faltas": 3.62,
@@ -733,6 +749,20 @@
    ],
    "defensores": [
     {
+     "jugador": "Roy Revivo",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 966,
+     "foulsCommitted": 1.055,
+     "foulsSuffered": 1.254,
+     "yellowCards": 0.194,
+     "totalShots": 0.879,
+     "shotsOnTarget": 0.283,
+     "totalGoals": 0.072,
+     "goalAssists": 0.126
+    },
+    {
      "jugador": "Germán Valera",
      "pos": "LM",
      "grupo": "MED",
@@ -745,20 +775,6 @@
      "shotsOnTarget": 0.258,
      "totalGoals": 0.116,
      "goalAssists": 0.119
-    },
-    {
-     "jugador": "Roy Revivo",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 966,
-     "foulsCommitted": 1.055,
-     "foulsSuffered": 1.254,
-     "yellowCards": 0.194,
-     "totalShots": 0.879,
-     "shotsOnTarget": 0.282,
-     "totalGoals": 0.072,
-     "goalAssists": 0.126
     }
    ],
    "intensidad_faltas": 2.955,
@@ -783,62 +799,62 @@
      "goalAssists": 0.075
     },
     {
-     "jugador": "Mariano Díaz",
+     "jugador": "Lucas Boyé",
      "pos": "CF-L",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 1597,
-     "foulsCommitted": 1.872,
-     "foulsSuffered": 0.658,
-     "yellowCards": 0.326,
-     "totalShots": 2.868,
-     "shotsOnTarget": 1.004,
-     "totalGoals": 0.325,
-     "goalAssists": 0.251
+     "minutos_ponderados": 4548,
+     "foulsCommitted": 2.36,
+     "foulsSuffered": 1.674,
+     "yellowCards": 0.198,
+     "totalShots": 2.561,
+     "shotsOnTarget": 0.896,
+     "totalGoals": 0.394,
+     "goalAssists": 0.094
     },
     {
-     "jugador": "Ángel Pérez",
-     "pos": "RM",
+     "jugador": "Pablo Ibáñez",
+     "pos": "CM-R",
      "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 1926,
-     "foulsCommitted": 1.204,
-     "foulsSuffered": 1.303,
-     "yellowCards": 0.268,
-     "totalShots": 1.323,
-     "shotsOnTarget": 0.557,
-     "totalGoals": 0.119,
-     "goalAssists": 0.273
+     "banda": "C",
+     "minutos_ponderados": 3379,
+     "foulsCommitted": 1.625,
+     "foulsSuffered": 2.174,
+     "yellowCards": 0.264,
+     "totalShots": 1.638,
+     "shotsOnTarget": 0.376,
+     "totalGoals": 0.061,
+     "goalAssists": 0.054
     }
    ],
    "provocan_faltas": [
     {
-     "jugador": "Denis Suárez",
-     "pos": "LM",
+     "jugador": "Pablo Ibáñez",
+     "pos": "CM-R",
      "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 3470,
-     "foulsCommitted": 1.261,
-     "foulsSuffered": 1.459,
-     "yellowCards": 0.206,
-     "totalShots": 0.786,
-     "shotsOnTarget": 0.315,
-     "totalGoals": 0.085,
-     "goalAssists": 0.129
+     "banda": "C",
+     "minutos_ponderados": 3379,
+     "foulsCommitted": 1.625,
+     "foulsSuffered": 2.174,
+     "yellowCards": 0.264,
+     "totalShots": 1.638,
+     "shotsOnTarget": 0.376,
+     "totalGoals": 0.061,
+     "goalAssists": 0.054
     },
     {
-     "jugador": "Abde Rebbach",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 2419,
-     "foulsCommitted": 1.847,
-     "foulsSuffered": 1.405,
-     "yellowCards": 0.34,
-     "totalShots": 1.501,
-     "shotsOnTarget": 0.461,
-     "totalGoals": 0.05,
-     "goalAssists": 0.109
+     "jugador": "Lucas Boyé",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 4548,
+     "foulsCommitted": 2.36,
+     "foulsSuffered": 1.674,
+     "yellowCards": 0.198,
+     "totalShots": 2.561,
+     "shotsOnTarget": 0.896,
+     "totalGoals": 0.394,
+     "goalAssists": 0.094
     }
    ],
    "candidatos_tarjeta": [
@@ -857,20 +873,6 @@
      "goalAssists": 0.109
     },
     {
-     "jugador": "Mariano Díaz",
-     "pos": "CF-L",
-     "grupo": "DEL",
-     "banda": "C",
-     "minutos_ponderados": 1597,
-     "foulsCommitted": 1.872,
-     "foulsSuffered": 0.658,
-     "yellowCards": 0.326,
-     "totalShots": 2.868,
-     "shotsOnTarget": 1.004,
-     "totalGoals": 0.325,
-     "goalAssists": 0.251
-    },
-    {
      "jugador": "Ángel Pérez",
      "pos": "RM",
      "grupo": "MED",
@@ -883,6 +885,20 @@
      "shotsOnTarget": 0.557,
      "totalGoals": 0.119,
      "goalAssists": 0.273
+    },
+    {
+     "jugador": "Pablo Ibáñez",
+     "pos": "CM-R",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 3379,
+     "foulsCommitted": 1.625,
+     "foulsSuffered": 2.174,
+     "yellowCards": 0.264,
+     "totalShots": 1.638,
+     "shotsOnTarget": 0.376,
+     "totalGoals": 0.061,
+     "goalAssists": 0.054
     }
    ]
   },
@@ -895,7 +911,7 @@
      "banda": "C",
      "minutos_ponderados": 1878,
      "foulsCommitted": 1.484,
-     "foulsSuffered": 1.67,
+     "foulsSuffered": 1.669,
      "yellowCards": 0.145,
      "totalShots": 2.142,
      "shotsOnTarget": 0.99,
@@ -908,7 +924,7 @@
      "grupo": "MED",
      "banda": "R",
      "minutos_ponderados": 3342,
-     "foulsCommitted": 1.694,
+     "foulsCommitted": 1.693,
      "foulsSuffered": 1.165,
      "yellowCards": 0.203,
      "totalShots": 1.435,
@@ -933,20 +949,6 @@
    ],
    "provocan_faltas": [
     {
-     "jugador": "Gonzalo Villar",
-     "pos": "CM-R",
-     "grupo": "MED",
-     "banda": "C",
-     "minutos_ponderados": 2731,
-     "foulsCommitted": 1.978,
-     "foulsSuffered": 2.807,
-     "yellowCards": 0.346,
-     "totalShots": 0.823,
-     "shotsOnTarget": 0.269,
-     "totalGoals": 0.049,
-     "goalAssists": 0.082
-    },
-    {
      "jugador": "Germán Valera",
      "pos": "LM",
      "grupo": "MED",
@@ -959,23 +961,23 @@
      "shotsOnTarget": 0.258,
      "totalGoals": 0.116,
      "goalAssists": 0.119
+    },
+    {
+     "jugador": "Fer Niño",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 1878,
+     "foulsCommitted": 1.484,
+     "foulsSuffered": 1.669,
+     "yellowCards": 0.145,
+     "totalShots": 2.142,
+     "shotsOnTarget": 0.99,
+     "totalGoals": 0.371,
+     "goalAssists": 0.027
     }
    ],
    "candidatos_tarjeta": [
-    {
-     "jugador": "Gonzalo Villar",
-     "pos": "CM-R",
-     "grupo": "MED",
-     "banda": "C",
-     "minutos_ponderados": 2731,
-     "foulsCommitted": 1.978,
-     "foulsSuffered": 2.807,
-     "yellowCards": 0.346,
-     "totalShots": 0.823,
-     "shotsOnTarget": 0.269,
-     "totalGoals": 0.049,
-     "goalAssists": 0.082
-    },
     {
      "jugador": "Javier Morcillo",
      "pos": "CM",
@@ -1003,29 +1005,43 @@
      "shotsOnTarget": 0.148,
      "totalGoals": 0.074,
      "goalAssists": 0.07
+    },
+    {
+     "jugador": "Buba Sangaré",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 1424,
+     "foulsCommitted": 1.607,
+     "foulsSuffered": 0.802,
+     "yellowCards": 0.214,
+     "totalShots": 0.337,
+     "shotsOnTarget": 0.167,
+     "totalGoals": 0.096,
+     "goalAssists": 0.012
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.7 · ≥1: 81% · ≥2: 50% · ≥3: 24% · ≥4: 9% · ≥5: 3% · ≥6: 1%",
-  "- goles_visitante: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 30% · ≥5: 15% · ≥6: 6%",
-  "- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 15.5 · ≥11: 86% · ≥13: 72% · ≥15: 56% · ≥17: 39% · ≥19: 25% · ≥21: 15%",
-  "- tiros_visitante: media 10.3 · ≥8: 75% · ≥9: 65% · ≥10: 55% · ≥11: 44% · ≥12: 35% · ≥13: 26%",
-  "- tiros_puerta_local: media 5.0 · ≥3: 87% · ≥4: 73% · ≥5: 56% · ≥6: 39% · ≥7: 25% · ≥8: 14%",
-  "- tiros_puerta_visitante: media 3.4 · ≥1: 96% · ≥2: 84% · ≥3: 64% · ≥4: 43% · ≥5: 25% · ≥6: 13%",
-  "- corners_local: media 5.2 · ≥3: 86% · ≥4: 72% · ≥5: 57% · ≥6: 42% · ≥7: 28% · ≥8: 18%",
-  "- corners_visitante: media 4.5 · ≥2: 91% · ≥3: 79% · ≥4: 63% · ≥5: 46% · ≥6: 31% · ≥7: 19%",
-  "- corners_total: media 9.7 · ≥7: 81% · ≥8: 72% · ≥9: 61% · ≥10: 49% · ≥11: 39% · ≥12: 29%",
-  "- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%",
-  "- tarjetas_visitante: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%",
-  "- tarjetas_total: media 4.9 · ≥2: 96% · ≥3: 87% · ≥4: 73% · ≥5: 55% · ≥6: 37% · ≥7: 23%",
-  "- faltas_total: media 27.7 · ≥23: 81% · ≥25: 70% · ≥27: 56% · ≥29: 43% · ≥31: 30% · ≥33: 20%",
-  "- posesion_local: media 42.9 · ≥32: 92% · ≥37: 78% · ≥42: 57% · ≥47: 33% · ≥52: 15% · ≥57: 5%",
-  "- ambos_marcan: 58%",
-  "- resultado: 1 49% · X 29% · 2 22%"
+  "- goles_local: media 1.8 · ≥1: 83% · ≥2: 52% · ≥3: 26% · ≥4: 10% · ≥5: 3% · ≥6: 1%",
+  "- goles_visitante: media 1.0 · ≥1: 65% · ≥2: 28% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 6%",
+  "- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 15.7 · ≥11: 87% · ≥13: 74% · ≥15: 58% · ≥17: 41% · ≥19: 27% · ≥21: 16%",
+  "- tiros_visitante: media 10.4 · ≥8: 77% · ≥9: 67% · ≥10: 56% · ≥11: 46% · ≥12: 36% · ≥13: 28%",
+  "- tiros_puerta_local: media 4.9 · ≥2: 95% · ≥3: 86% · ≥4: 72% · ≥5: 54% · ≥6: 37% · ≥7: 23%",
+  "- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 86% · ≥3: 68% · ≥4: 47% · ≥5: 29% · ≥6: 16%",
+  "- corners_local: media 5.3 · ≥3: 86% · ≥4: 73% · ≥5: 58% · ≥6: 43% · ≥7: 30% · ≥8: 19%",
+  "- corners_visitante: media 4.6 · ≥2: 92% · ≥3: 79% · ≥4: 63% · ≥5: 47% · ≥6: 32% · ≥7: 20%",
+  "- corners_total: media 9.9 · ≥7: 82% · ≥8: 73% · ≥9: 62% · ≥10: 51% · ≥11: 40% · ≥12: 30%",
+  "- tarjetas_local: media 2.5 · ≥1: 91% · ≥2: 70% · ≥3: 44% · ≥4: 23% · ≥5: 10% · ≥6: 4%",
+  "- tarjetas_visitante: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 51% · ≥4: 29% · ≥5: 14% · ≥6: 6%",
+  "- tarjetas_total: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 59% · ≥6: 41% · ≥7: 26% · ≥8: 15%",
+  "- faltas_total: media 26.0 · ≥21: 84% · ≥23: 73% · ≥25: 59% · ≥27: 45% · ≥29: 31% · ≥31: 20%",
+  "- posesion_local: media 43.3 · ≥33: 90% · ≥38: 76% · ≥43: 54% · ≥48: 31% · ≥53: 13% · ≥58: 4%",
+  "- ambos_marcan: 56%",
+  "- resultado: 1 53% · X 25% · 2 21%"
  ],
  "sanciones": {
   "Alavés": {
@@ -1074,67 +1090,75 @@
  "noticias": {
   "Alavés": [
    {
-    "fecha": "2026-12-11",
-    "titular": "La plantilla del Alavés arropa a Manu Sánchez, operado de la rodilla",
+    "fecha": "2026-12-20",
+    "titular": "El Alavés mira a Europa y el Elche, tras anunciar a Coudet como nuevo técnico, a la permanencia",
+    "señales": [
+     "entrenador"
+    ]
+   },
+   {
+    "fecha": "2026-12-17",
+    "titular": "Novoa sufre una rotura del ligamento colateral medial",
     "señales": [
      "lesión"
     ]
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "Aleñá se reivindica con dos golazos: «Seguramente es mi mejor partido con el Alavés»",
+    "fecha": "2026-12-19",
+    "titular": "Alineación posible del Alavés ante el Elche en LaLiga EA Sports",
     "señales": []
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "El Alavés disfruta camino a octavos",
+    "fecha": "2026-12-19",
+    "titular": "Alavés - Elche | Sueños y pesadillas en Mendizorroza: previa, análisis, pronóstico y predicción",
     "señales": []
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "Novoa enciende las luces de alarma",
+    "fecha": "2026-12-18",
+    "titular": "Quique: \"Tenemos que ser ambiciosos y apostar fuerte\"",
     "señales": []
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "La viñeta de Cerrajería sobre la victoria del Alavés en Copa",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-16",
-    "titular": "El Alavés pasa a octavos de Copa con holgura",
+    "fecha": "2026-12-18",
+    "titular": "Así quedan los emparejamientos del sorteo de Copa del Rey: todos los cruces de octavos de final",
     "señales": []
    }
   ],
   "Elche": [
    {
-    "fecha": "2026-12-16",
-    "titular": "Recogida navideña de alimentos el día del Elche",
+    "fecha": "2026-12-20",
+    "titular": "El Alavés mira a Europa y el Elche, tras anunciar a Coudet como nuevo técnico, a la permanencia",
+    "señales": [
+     "entrenador"
+    ]
+   },
+   {
+    "fecha": "2026-12-19",
+    "titular": "Chacho Coudet, nuevo entrenador del Elche",
+    "señales": [
+     "entrenador"
+    ]
+   },
+   {
+    "fecha": "2026-12-19",
+    "titular": "Coudet, nuevo entrenador del Elche",
+    "señales": [
+     "entrenador"
+    ]
+   },
+   {
+    "fecha": "2026-12-19",
+    "titular": "Alineación posible del Elche ante el Alavés en LaLiga EA Sports",
     "señales": []
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "Rubén Sánchez ya entrena con el Elche en una sesión sin Villar, Bigas y Lemar",
+    "fecha": "2026-12-19",
+    "titular": "Alavés - Elche | Sueños y pesadillas en Mendizorroza: previa, análisis, pronóstico y predicción",
     "señales": []
    },
    {
-    "fecha": "2026-12-16",
-    "titular": "Marc Aguado y su renovación: “Soy muy feliz en el Elche, ya veremos qué pasa”",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-15",
-    "titular": "El Elche ha caído en sus dos últimas visitas al estadio del Alavés",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-14",
-    "titular": "Nuevo contratiempo para Lemar",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "Lemar, el faro de cristal del Elche",
+    "fecha": "2026-12-18",
+    "titular": "Sánchez Flores: “El Elche tiene menos puntos de los que ha merecido”",
     "señales": []
    }
   ]
@@ -1149,9 +1173,67 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Alavés\n- **Ataque organizado**: posesión 41 % (muy bajo); precisión de pase 77 % (muy bajo); juego directo (balón largo) 18 % (muy alto); centros por partido 19,2 (alto); tiros por partido 12,7 (medio); xG por partido 1,64 (alto); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 65 % (medio); ocasiones tras centro 26 % (alto); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 35 % (medio)\n- **Defensa organizada**: tiros que concede 13,2 (medio); xG que concede 1,42 (medio); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 1,8 (medio); pases que deja dar al rival por acción defensiva (PPDA) 12,4 (medio); faltas en campo rival (presión alta) 70 % (muy bajo); fueras de juego que provoca (línea alta) 1,9 (medio)\n- **Tras perder el balón**: tiros que concede al contraataque 0,3 (bajo)\n- **Tras recuperarlo**: tiros al contraataque 1,0 (muy alto)\n- **Balón parado**: tiros a balón parado 1,3 (bajo); xG a balón parado 0,18 (bajo); tiros a balón parado que concede 1,5 (bajo); córners a favor 4,4 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,1/11,8, empatando 11,8/12,5, perdiendo 14,3/10,9\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,9, encajados −0,7 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Elche\n- **Ataque organizado**: posesión 54 % (alto); precisión de pase 85 % (alto); juego directo (balón largo) 12 % (medio); centros por partido 17,3 (medio); tiros por partido 11,4 (medio); xG por partido 1,16 (bajo); calidad de sus ocasiones (xG por tiro) 0,11 (bajo); tiros desde dentro del área 59 % (bajo); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 2 % (bajo); tiros desde fuera 41 % (alto)\n- **Defensa organizada**: tiros que concede 13,7 (medio); xG que concede 1,63 (alto); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 2,0 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,3 (medio); faltas en campo rival (presión alta) 76 % (medio); fueras de juego que provoca (línea alta) 3,5 (muy alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,5 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (bajo)\n- **Balón parado**: tiros a balón parado 1,7 (medio); xG a balón parado 0,18 (bajo); tiros a balón parado que concede 1,8 (medio); córners a favor 5,1 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 9,0/15,8, empatando 9,1/13,8, perdiendo 13,2/10,4\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,3, encajados −2,9 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Ataque organizado] El Elche tendrá el balón (54 % de media), pero le cuesta pisar el área: solo el 59 % de sus tiros salen de dentro. Contra un rival que se repliega como el Alavés, le costará sacar ocasiones claras. (fuerza 0,77)\n- [Defensa organizada] El Elche presiona arriba: el 76 % de sus faltas las hace en campo rival. Y al Alavés le cuesta sacar el balón jugado: acierta el 77 % de sus pases, de los porcentajes más bajos de la liga. (fuerza 0,68)\n### Guion\n- Arranque: posesión esperada de Alavés ~42 %; tiros esperados Alavés 15,3 · Elche 10,4.\n- Marca primero el Alavés (59 %): Tendría mucho ganado (el Alavés gana 7 de cada 10 veces), pero el Elche empata o remonta en el 27 % de los casos. Por delante, el Alavés suele echarse atrás y genera un 23 % menos de peligro. El Elche aprieta cuando pierde y genera un 18 % más de peligro.\n- Marca primero el Elche (34 %): Ni así está hecho: el Alavés empata o remonta casi la mitad de las veces (55 %). El Alavés aprieta cuando pierde y genera un 24 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.\n- Qué vigilar: Tiros del Elche desde fuera del área; Faltas del Elche en campo rival.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Alavés: tiros_cabeza_local: media 2,6 · ≥1: 88 % · ≥2: 68 % · ≥3: 45 % | tiros_balon_parado_local: media 1,7 · ≥1: 80 % · ≥2: 50 % · ≥3: 26 % | tiros_contraataque_local: media 0,7 · ≥1: 50 % · ≥2: 15 % · ≥3: 3 % | corners_local: media 5,0 · ≥3: 82 % · ≥5: 53 % · ≥7: 27 % | tiros_local: media 15,3 · ≥13: 67 % · ≥15: 52 % · ≥17: 38 % | xg_local: 1,92\n- Elche: tiros_cabeza_visitante: media 1,5 · ≥1: 75 % · ≥2: 44 % · ≥3: 21 % | tiros_balon_parado_visitante: media 1,5 · ≥1: 75 % · ≥2: 43 % · ≥3: 20 % | tiros_contraataque_visitante: media 0,4 · ≥1: 31 % · ≥2: 6 % · ≥3: 1 % | corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 10,4 · ≥8: 74 % · ≥10: 55 % · ≥12: 36 % | xg_visitante: 1,10\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Alavés\n- **Ataque organizado**: posesión 41 % (muy bajo); precisión de pase 77 % (muy bajo); juego directo (balón largo) 18 % (muy alto); centros por partido 19,2 (alto); tiros por partido 12,7 (medio); xG por partido 1,64 (alto); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 65 % (medio); ocasiones tras centro 26 % (alto); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 35 % (medio)\n- **Defensa organizada**: tiros que concede 13,2 (medio); xG que concede 1,42 (medio); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 1,8 (medio); pases que deja dar al rival por acción defensiva (PPDA) 12,4 (medio); faltas en campo rival (presión alta) 70 % (muy bajo); fueras de juego que provoca (línea alta) 1,9 (medio)\n- **Tras perder el balón**: tiros que concede al contraataque 0,3 (bajo)\n- **Tras recuperarlo**: tiros al contraataque 1,0 (muy alto)\n- **Balón parado**: tiros a balón parado 1,3 (bajo); xG a balón parado 0,18 (bajo); tiros a balón parado que concede 1,5 (bajo); córners a favor 4,4 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,1/11,8, empatando 11,8/12,5, perdiendo 14,3/10,9\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,9, encajados −0,7 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Elche\n- **Ataque organizado**: posesión 54 % (alto); precisión de pase 85 % (alto); juego directo (balón largo) 12 % (medio); centros por partido 17,3 (medio); tiros por partido 11,4 (medio); xG por partido 1,16 (bajo); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 59 % (bajo); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 2 % (bajo); tiros desde fuera 41 % (alto)\n- **Defensa organizada**: tiros que concede 13,7 (medio); xG que concede 1,63 (alto); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 2,0 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,3 (medio); faltas en campo rival (presión alta) 76 % (medio); fueras de juego que provoca (línea alta) 3,5 (muy alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,5 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (bajo)\n- **Balón parado**: tiros a balón parado 1,7 (medio); xG a balón parado 0,18 (bajo); tiros a balón parado que concede 1,8 (medio); córners a favor 5,1 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 9,0/15,8, empatando 9,1/13,8, perdiendo 13,2/10,4\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,3, encajados −2,9 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Ataque organizado] El Elche tendrá el balón (54 % de media) y tira mucho de lejos: solo el 59 % de sus tiros salen de dentro del área. Contra un rival que se repliega como el Alavés, pasará mucho rato cerca del área y puede pisarla más de lo que dice su media. (fuerza 0,77)\n- [Defensa organizada] El Elche presiona arriba: el 76 % de sus faltas las hace en campo rival. Y al Alavés le cuesta sacar el balón jugado: acierta el 77 % de sus pases, de los porcentajes más bajos de la liga. (fuerza 0,68)\n### Guion\n- Arranque: posesión esperada de Alavés ~42 %; tiros esperados Alavés 15,9 · Elche 10,2.\n- Marca primero el Alavés (62 %): Lo normal es que lo cierre: el Alavés gana 8 de cada 10 veces que se adelanta. Por delante, el Alavés suele echarse atrás y genera un 23 % menos de peligro. El Elche aprieta cuando pierde y genera un 18 % más de peligro.\n- Marca primero el Elche (32 %): Ni con el gol a favor sería favorito: el Alavés empata o remonta en el 58 % de los casos. El Alavés aprieta cuando pierde y genera un 24 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.\n- Qué vigilar: Tiros del Elche desde dentro del área; Faltas del Elche en campo rival.\n- Once de Elche: sin Gonzalo Villar (2 % del xG); xG esperado de 1,09 a 1,09.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Alavés: tiros_cabeza_local: media 2,6 · ≥1: 88 % · ≥2: 68 % · ≥3: 45 % | tiros_balon_parado_local: media 1,7 · ≥1: 80 % · ≥2: 50 % · ≥3: 26 % | tiros_contraataque_local: media 0,7 · ≥1: 50 % · ≥2: 16 % · ≥3: 3 % | corners_local: media 5,1 · ≥3: 83 % · ≥5: 54 % · ≥7: 27 % | tiros_local: media 15,9 · ≥13: 71 % · ≥15: 56 % · ≥17: 42 % | xg_local: 1,93\n- Elche: tiros_cabeza_visitante: media 1,5 · ≥1: 75 % · ≥2: 44 % · ≥3: 21 % | tiros_balon_parado_visitante: media 1,5 · ≥1: 75 % · ≥2: 43 % · ≥3: 19 % | tiros_contraataque_visitante: media 0,4 · ≥1: 31 % · ≥2: 6 % · ≥3: 1 % | corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 10,2 · ≥8: 73 % · ≥10: 53 % · ≥12: 35 % | xg_visitante: 1,09\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
-  "oficial": {},
+  "oficial": {
+   "Alavés": {
+    "once": [
+     "Adrián Rodríguez",
+     "Nahuel Tenaglia",
+     "Jonny",
+     "Ville Koski",
+     "Abde Rebbach",
+     "Antonio Blanco",
+     "Ángel Pérez",
+     "Denis Suárez",
+     "Pablo Ibáñez",
+     "Toni Martínez",
+     "Lucas Boyé"
+    ],
+    "banquillo": [
+     "Aitor Mañas",
+     "Rúben Montero",
+     "Grégoire Swiderski",
+     "Miguel Rodríguez",
+     "Carlos Protesoni",
+     "Carles Aleñá",
+     "Nicolás Valentini",
+     "Mariano Díaz",
+     "Youssef Lekhedim",
+     "Xanet Oláiz",
+     "Selu Diallo"
+    ]
+   },
+   "Elche": {
+    "once": [
+     "Matías Dituro",
+     "Víctor Chust",
+     "Buba Sangaré",
+     "Pedro Bigas",
+     "Roy Revivo",
+     "Martim Neto",
+     "Marc Aguado",
+     "Javier Morcillo",
+     "Fer Niño",
+     "José Antonio Morente",
+     "Germán Valera"
+    ],
+    "banquillo": [
+     "Grady Diangana",
+     "Ali Houary",
+     "Alejandro Iturbe",
+     "Ezequiel Ponce",
+     "Abiel Osorio",
+     "Josan",
+     "Matia Barzic",
+     "Adam Boayar",
+     "Rubén Sánchez",
+     "Kevin Lomónaco",
+     "Gonzalo Villar",
+     "Bambo Diaby"
+    ]
+   }
+  },
   "registradas": {
    "Alavés": [
     {
@@ -1163,19 +1245,24 @@
      "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf",
      "motivo": "Sancionado por roja directa",
      "hasta": "2026-12-20"
+    },
+    {
+     "equipo": "Alavés",
+     "jugador": "Hugo Novoa",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-18",
+     "fuente": "https://www.elcorreo.com/alaves/novoa-sufre-rotura-ligamento-lateral-rodilla-20261217163300-nt.html",
+     "fuentes": [
+      "https://www.elcorreo.com/alaves/novoa-sufre-rotura-ligamento-lateral-rodilla-20261217163300-nt.html",
+      "https://as.com/futbol/hugo-novoa-tiene-roto-el-ligamento-colateral-medial-f202612-n/",
+      "https://www.marca.com/futbol/alaves/2026/12/17/novoa-sufre-rotura-ligamento-colateral-medial.html"
+     ],
+     "motivo": "Rotura del ligamento colateral medial de la rodilla izquierda",
+     "hasta": "2027-01-27"
     }
    ],
    "Elche": [
-    {
-     "equipo": "Elche",
-     "jugador": "Rubén Sánchez",
-     "pos": "DEF",
-     "importancia": "rotacion",
-     "desde": "2026-12-10",
-     "fuente": "https://www.mundodeportivo.com/futbol/elche-cf/20261209/1004260941/dituro-ausenta-proceso-gripal.html",
-     "motivo": "Lesión muscular; unas dos semanas fuera",
-     "hasta": "2026-12-22"
-    },
     {
      "equipo": "Elche",
      "jugador": "Facundo Buonanotte",
@@ -1201,31 +1288,73 @@
   "prensa": {
    "Alavés": [
     {
-     "fecha": "2026-12-16T22:02",
+     "fecha": "2026-12-20T16:38",
      "medio": "El Correo",
-     "titular": "Hugo Novoa se lesiona en la rodilla izquierda: «Ha sentido un chasquido»",
-     "enlace": "https://www.elcorreo.com/alaves/hugo-novoa-marcha-llorando-tras-caer-lesionado-20261216194850-nt.html"
+     "titular": "Boyé regresa a un once albiazul con Adrián de portero",
+     "enlace": "https://www.elcorreo.com/alaves/boye-regresa-once-albiazul-adrian-portero-20261220172419-nt.html"
     },
     {
-     "fecha": "2026-12-16T21:03",
-     "medio": "Marca",
-     "titular": "Novoa enciende las luces de alarma",
-     "enlace": "https://www.marca.com/futbol/copa-rey/2026/12/16/novoa-enciende-luces-alarma.html"
+     "fecha": "2026-12-20T10:45",
+     "medio": "El Correo",
+     "titular": "Boyé entra en la convocatoria para medirse el Elche",
+     "enlace": "https://www.elcorreo.com/alaves/boye-entra-convocatoria-medirse-elche-20261220114518-nt.html"
     },
     {
-     "fecha": "2026-12-16T20:23",
-     "medio": "El Correo",
-     "titular": "Hugo Novoa se marcha llorando tras caer lesionado en la rodilla izquierda: «Ha sentido un chasquido»",
-     "enlace": "https://www.elcorreo.com/alaves/hugo-novoa-marcha-llorando-tras-caer-lesionado-20261216194850-nt.html"
+     "fecha": "2026-12-19T23:57",
+     "medio": "AS",
+     "titular": "Alineación posible del Elche ante el Alavés en LaLiga EA Sports",
+     "enlace": "https://as.com/futbol/primera/alineacion-posible-del-elche-ante-el-alaves-en-laliga-ea-sports-f202612-n/"
     },
     {
-     "fecha": "2026-12-16T16:59",
+     "fecha": "2026-12-19T23:56",
+     "medio": "AS",
+     "titular": "Alineación posible del Alavés ante el Elche en LaLiga EA Sports",
+     "enlace": "https://as.com/futbol/alineacion-posible-del-alaves-ante-el-elche-en-laliga-ea-sports-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-19T16:10",
+     "medio": "AS",
+     "titular": "Las polémicas de la jornada 17 de LaLiga EA Sports: penaltis, expulsiones y jugadas controvertidas",
+     "enlace": "https://as.com/futbol/primera/las-polemicas-de-la-jornada-17-de-laliga-ea-sports-penaltis-expulsiones-y-jugadas-controvertidas-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-19T15:22",
+     "medio": "AS",
+     "titular": "La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 17 en LaLiga EA Sports",
+     "enlace": "https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-17-en-laliga-ea-sports-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-18T23:39",
      "medio": "El Correo",
-     "titular": "Boyé se cae de la convocatoria en la Copa",
-     "enlace": "https://www.elcorreo.com/alaves/alaves-girona-boye-cae-convocatoria-copa-20261216121632-nt.html"
+     "titular": "El «carácter» de Miguel Rodríguez para «abrirse camino» en la pizarra albiazul",
+     "enlace": "https://www.elcorreo.com/alaves/caracter-miguel-rodriguez-abrirse-camino-pizarra-albiazul-20261219003730-nt.html"
+    },
+    {
+     "fecha": "2026-12-18T15:45",
+     "medio": "El Correo",
+     "titular": "Sánchez Flores: «El partido del Elche es muy clave para el resto de la temporada»",
+     "enlace": "https://www.elcorreo.com/alaves/sanchez-flores-partido-elche-clave-resto-temporada-20261218133225-nt.html"
     }
    ],
    "Elche": [
+    {
+     "fecha": "2026-12-19T23:57",
+     "medio": "AS",
+     "titular": "Alineación posible del Elche ante el Alavés en LaLiga EA Sports",
+     "enlace": "https://as.com/futbol/primera/alineacion-posible-del-elche-ante-el-alaves-en-laliga-ea-sports-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-19T23:56",
+     "medio": "AS",
+     "titular": "Alineación posible del Alavés ante el Elche en LaLiga EA Sports",
+     "enlace": "https://as.com/futbol/alineacion-posible-del-alaves-ante-el-elche-en-laliga-ea-sports-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-19T15:22",
+     "medio": "AS",
+     "titular": "La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 17 en LaLiga EA Sports",
+     "enlace": "https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-17-en-laliga-ea-sports-f202612-n/"
+    },
     {
      "fecha": "2026-12-16T11:27",
      "medio": "Mundo Deportivo",
