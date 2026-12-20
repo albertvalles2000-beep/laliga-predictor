@@ -272,6 +272,19 @@ def _etapas_equipo(team: str) -> list[dict]:
                     prev[-1]["fijo"] = True
         else:
             W = [x for x in W if x["fin"] is not None]   # no sabemos desde cuándo está el de ahora: lo abierto de Wikidata no vale
+    # etapas anteriores que solo están en la corrección (`previas`: el interino de antes del entrenador nuevo, 20/12/2026):
+    # lo de Wikidata sobre esa misma persona que se solape con ellas se quita
+    for pv in d.get("previas") or []:
+        a_, b_ = _ts(pv.get("ini")), _ts(pv.get("fin"))
+        if a_ is None or not pv.get("entrenador"):
+            continue
+        W = [x for x in W if not (_misma_persona(x["entrenador"], pv["entrenador"])
+                                  and x["ini"] <= (b_ if b_ is not None else pd.Timestamp.max)
+                                  and (x["fin"] is None or x["fin"] >= a_))]
+        W.append({"entrenador": pv["entrenador"], "q": next((x.get("q") for x in (_hist().get("equipos") or {}).get(team, {}).get("etapas", [])
+                                                           if _misma_persona(x["entrenador"], pv["entrenador"])), None),
+                  "ini": a_, "fin": b_, "rol": ["interino"] if pv.get("interino") else [], "ini_mes": False, "fin_mes": False,
+                  "fijo": True, "paises": []})
     if ahora:
         W.append(ahora)
     W.sort(key=lambda x: (x["ini"], x["fin"] if x["fin"] is not None else pd.Timestamp.max))
@@ -319,8 +332,8 @@ def etapas(team: str) -> list[dict]:
             for r in sel.itertuples():
                 casa = r.home in ns
                 filas.append([r.fthg if casa else r.ftag, r.ftag if casa else r.fthg, r.date, r.season])
-        if not filas:
-            continue
+        if not filas and not x.get("ahora"):
+            continue            # sin partidos no sale, salvo el de ahora (el recién llegado que aún no ha debutado, 20/12/2026)
         # ¿están todos sus partidos? Un hueco largo antes del primero que tenemos (la etapa empezó antes de nuestros datos, o el club
         # jugaba en otra categoría) o a mitad de la etapa deja la cuenta corta: se dice desde cuándo vale
         filas.sort(key=lambda f: f[2])
@@ -347,6 +360,32 @@ def etapas(team: str) -> list[dict]:
             break
     _C[("e", team)] = out
     return out
+
+
+def entrenador_en(team: str, fecha) -> dict | None:
+    """Quién entrenaba a `team` el día `fecha` (partidos jugados, 20/12/2026): {nom, ahora} con el nombre como se habla y si es el
+    de ahora (el único con ficha). `None` si no se sabe con día: sin etapa que lo cubra o con el día en el mes de un cambio que
+    Wikidata solo da por mes. Quien llama se queda entonces con el de ahora."""
+    from .equipos import nombre_entrenador
+    k = ("ee", team)
+    if k not in _C:
+        try:
+            _C[k] = _etapas_equipo(team)
+        except Exception:
+            _C[k] = []
+    t = _ts(str(fecha)[:10])
+    if t is None:
+        return None
+    for x in _C[k]:
+        fin = x["fin"] if x["fin"] is not None else pd.Timestamp.max
+        if not (x["ini"] <= t <= fin):
+            continue
+        if (x.get("ini_mes") and (t.year, t.month) == (x["ini"].year, x["ini"].month)) or \
+           (x.get("fin_mes") and x["fin"] is not None and (t.year, t.month) == (x["fin"].year, x["fin"].month)):
+            return None
+        ah = bool(x.get("ahora"))
+        return {"nom": nombre_entrenador(x["entrenador"]) if ah else corto(x["entrenador"]), "ahora": ah}
+    return None
 
 
 # ---------------------------------------------------------------------------------------------------------- el bloque
@@ -405,6 +444,12 @@ def resumen(es: list[dict]) -> str:
     elig = [x for x in es if x["n"] >= 10]
     mejor = max(elig, key=lambda x: (x["pts"] / x["n"], x["n"])) if elig else None
     ya = next((x for x in es if x.get("ahora")), None)
+    if ya is not None and not ya["n"]:
+        if mejor is not None:
+            s += f" El que más puntos sacó por partido, {mejor['nom']} ({_f(mejor['pts'] / mejor['n'])}); el de ahora, {ya['nom']}, aún no ha debutado."
+        else:
+            s += f" El de ahora, {ya['nom']}, aún no ha debutado."
+        return s
     if mejor is not None and ya is not None and mejor is ya:
         s += f" El que más puntos sacó por partido es el de ahora, {ya['nom']} ({_f(ya['pts'] / ya['n'])})."
     else:
@@ -428,7 +473,11 @@ def _fila(x: dict, team: str, i: int) -> str:
     tag = ("<em class='ho-g now'>Ahora</em>" if x.get("ahora") else "") + ("<em class='ho-g int'>Interino</em>" if x["interino"] else "")
     fin = x["fin"] or pd.Timestamp.today()
     sub = _periodo(x) + (f" · solo desde {x['parcial']}" if x["parcial"] else "")
-    p = x["pts"] / x["n"]
+    p = x["pts"] / x["n"] if x["n"] else 0
+    if not x["n"]:      # el recién llegado, aún sin partidos con nosotros
+        return (f"<div class='ho-r ho-now' data-i='{x['ini']:%Y%m%d}' data-p='0' data-n='0' data-t='{_temporada(fin)}' data-x='0' style='--i:{min(i, 12)}'>"
+                f"<div class='ho-n'>{nombre}{tag}<small>{e(sub)}</small></div>"
+                f"<div class='ho-c ho-0'><span class='ho-pj'><b>0</b><small>partidos</small></span><span class='ho-sd'>Aún no ha debutado</span></div></div>")
     return (f"<div class='ho-r{' ho-now' if x.get('ahora') else ''}' data-i='{x['ini']:%Y%m%d}' data-p='{round(p * 100)}' data-n='{x['n']}' "
             f"data-t='{_temporada(fin)}' data-x='{int(x['interino'])}' style='--i:{min(i, 12)}'>"
             f"<div class='ho-n'>{nombre}{tag}<small>{e(sub)}</small></div>"
@@ -493,6 +542,7 @@ CSS = """
 .ho-v b.cV { color: #2e7d4f; } .ho-v b.cE { color: #5d6975; } .ho-v b.cD { color: #b3362b; }
 .ho-pp { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: center; } .ho-pp small { grid-column: 1 / -1; }
 .ho-pp i { display: block; height: 6px; background: #eef1f4; } .ho-pp u { display: block; height: 100%; background: #12263a; text-decoration: none; }
+.ho-c.ho-0 { grid-template-columns: 64px minmax(0, 1fr); } .ho-sd { font: 700 13px var(--display, sans-serif); color: var(--muted, #5a6673); }
 .ho-vac { margin: 10px 0 0; color: var(--muted, #5a6673); font: 600 14px var(--display, sans-serif); }
 details.ho-dd[open] .ho-r { animation: ho-in .3s ease backwards; animation-delay: calc(var(--i, 0) * 28ms); }
 @keyframes ho-in { from { opacity: 0; transform: translateY(6px); } }

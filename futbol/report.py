@@ -5644,7 +5644,17 @@ def ficha_header(r, dia: str, *, hora: str = "", ko=None, score=None, estado: st
             co = _nombre_ent(co) if co else co      # «García Pimienta», no «Francisco Javier García Pimienta»
         except Exception:
             co = None
-        coach = f"<small class='fh-co'>Entrenador: <a class='en-a' href='#ent-{tslug(t)}'><b>{e(co)}</b></a></small>" if co else ""
+        ahora_ = True
+        if score is not None and co:      # partido jugado: el entrenador que tenía ese día (20/12/2026); si no se sabe, el de ahora
+            try:
+                from . import entrenadores_historial as _eh
+                en_ = _eh.entrenador_en(t, r.date)
+                if en_:
+                    co, ahora_ = en_["nom"], en_["ahora"]
+            except Exception:
+                pass
+        coach = (f"<small class='fh-co'>Entrenador: " + (f"<a class='en-a' href='#ent-{tslug(t)}'><b>{e(co)}</b></a>" if ahora_ else f"<b>{e(co)}</b>")
+                 + "</small>") if co else ""
         # 13/12/2026: en un partido ya jugado, el puesto y los puntos son los de antes del partido; se dice
         ps = (f"<small class='fh-ps'><em>{S['pos']}.º</em> {S['pts']} pts{' antes del partido' if score is not None else ''}</small>"
               if S else "")

@@ -1,14 +1,28 @@
 {
  "Elche": {
-  "entrenador": "Pepe Contreras",
-  "desde": "2026-12-06",
+  "entrenador": "Eduardo Coudet",
+  "qid_persona": "Q2547652",
+  "desde": "2026-12-21",
   "estado": "corregido",
-  "interino": true,
-  "antes": "Martín Anselmi",
-  "motivo": "El club cesó a Martín Anselmi el 6/12/2026; Pepe Contreras dirige al equipo como interino.",
-  "fuente": "https://as.com/futbol/primera/asi-es-pepe-contreras-el-tecnico-interino-del-elche-f202612-n/",
-  "fuente2": "https://www.marca.com/futbol/elche/2026/12/06/elche-prescinde-tecnico-martin-anselmi.html",
-  "visto": "2026-12-07"
+  "interino": false,
+  "antes": "Pepe Contreras",
+  "antes_hasta": "2026-12-20",
+  "motivo": "El club anunció a Eduardo Coudet el 19/12/2026 hasta junio de 2028; se hace cargo tras el Alavés-Elche del 20/12, que dirige todavía Pepe Contreras, y debuta contra el Málaga.",
+  "fuente": "https://as.com/futbol/primera/coudet-nuevo-entrenador-del-elche-f202612-n/",
+  "fuente2": "https://www.mundodeportivo.com/futbol/elche-cf/20261219/1004265092/chacho-coudet-nuevo-entrenador-elche.html",
+  "fuente3": "https://www.elcorreo.com/alaves/elche-anuncia-fichaje-coudet-20261219224713-nt.html",
+  "fuente4": "https://www.diariosur.es/malagacf/elche-anuncia-coudet-estrenara-malaga-20261220130516-nt.html",
+  "visto": "2026-12-20",
+  "previas": [
+   {
+    "entrenador": "Pepe Contreras",
+    "ini": "2026-12-06",
+    "fin": "2026-12-20",
+    "interino": true,
+    "fuente": "https://as.com/futbol/primera/asi-es-pepe-contreras-el-tecnico-interino-del-elche-f202612-n/",
+    "fuente2": "https://www.marca.com/futbol/elche/2026/12/06/elche-prescinde-tecnico-martin-anselmi.html"
+   }
+  ]
  },
  "Eldense": {
   "entrenador": "Javi Calleja",

@@ -1045,5 +1045,48 @@
   "img": "Ion-Ansotegi.jpg",
   "clubes": [],
   "por_nombre": true
+ },
+ "Elche": {
+  "qid": "Q2547652",
+  "nombre": "Eduardo Coudet",
+  "nac": "1974-09-12",
+  "lugar": "Buenos Aires",
+  "paises": [
+   "Argentina"
+  ],
+  "img": "Coudet en México (4003259506).jpg",
+  "clubes": [
+   {
+    "club": "Club Atlético River Plate",
+    "ini": "2026-03-12",
+    "fin": "2026-08-27"
+   },
+   {
+    "club": "Deportivo Alavés",
+    "ini": "2024-12-02",
+    "fin": "2026-03-03"
+   },
+   {
+    "club": "Sport Club Internacional",
+    "ini": "2023-07-20",
+    "fin": "2024-07-11"
+   },
+   {
+    "club": "Clube Atlético Mineiro",
+    "ini": "2023-01-01",
+    "fin": "2023-06-16"
+   },
+   {
+    "club": "Real Club Celta de Vigo",
+    "ini": "2020-11-12",
+    "fin": "2022-11-03"
+   },
+   {
+    "club": "Sport Club Internacional",
+    "ini": "2019-01-01",
+    "fin": "2020-11-09"
+   }
+  ],
+  "por_nombre": false
  }
 }
