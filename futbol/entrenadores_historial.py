@@ -240,6 +240,15 @@ def _interino(x: dict) -> bool:
     return x.get("q") in INTERINOS_Q or any(re.search(r"interin|caretaker", r, re.I) for r in x.get("rol") or [])
 
 
+def _paises_bio(team: str) -> list:
+    """Países del entrenador de ahora según su biografía (para el recién llegado que Wikidata aún no tiene en el club)."""
+    try:
+        from . import entrenadores
+        return list(((entrenadores.ficha(team) or {}).get("bio") or {}).get("paises") or [])
+    except Exception:
+        return []
+
+
 def _etapas_equipo(team: str) -> list[dict]:
     """Las etapas de `team` con fechas buenas, cortadas una detrás de otra y con lo de esta temporada de las correcciones
     encima. Cada una: {nom, q, ini, fin (None = hoy), ahora, interino, ini_mes, fin_mes}. Sin partidos todavía."""
@@ -261,7 +270,7 @@ def _etapas_equipo(team: str) -> list[dict]:
             q = next((x["q"] for x in mismos), None)
             ahora = {"entrenador": C, "q": q, "ini": ini, "fin": None, "rol": ["interino"] if d.get("interino") else [],
                      "ini_mes": prec == "mes", "fin_mes": False, "ahora": True,
-                     "paises": next((x.get("paises") for x in mismos if x.get("paises")), [])}
+                     "paises": next((x.get("paises") for x in mismos if x.get("paises")), None) or _paises_bio(team)}
             # lo de Wikidata sobre él, o sobre quien venga después, lo sustituye lo nuestro
             W = [x for x in W if not _misma_persona(x["entrenador"], C) and x["ini"] < ini]
             if d.get("antes") and d.get("antes_hasta"):
