@@ -45,6 +45,25 @@ STATS = {
     "hposs": lambda d: d.hposs if "hposs" in d else np.nan,
 }
 CONTINUOUS = {"hposs"}   # media y desviación típica (normal), no binomial negativa
+
+# Derbi clásico y tarjetas (experimento del 20/12/2026, sección 6 del manual; protocolo experimento-motor): en los 157
+# derbis de 2015-27 se ven más tarjetas de las que espera el modelo (real/esperado 1,19; f ajustado 1,17 y 1,22 en los dos
+# periodos); aplicar ×1,20 baja el ECM de los derbis un 17,9 % (2024-26) y un 4,3 % (2022-24), sube la log-verosimilitud
+# +3,7 y +2,3 %, mejora en 9 de 12 temporadas y más/menos de tarjetas en derbis -11,7 y -5,9 % de log-loss. Se multiplican
+# las tarjetas esperadas de los dos equipos; las faltas NO cambian. Los filiales (Real Sociedad B, Celta B...) no cuentan.
+DERBI_TARJETAS = 1.20
+DERBIS_CLASICOS = {frozenset(p) for p in (
+    ("Real Madrid", "Atlético de Madrid"), ("Barcelona", "Espanyol"), ("Sevilla", "Real Betis"),
+    ("Athletic Club", "Real Sociedad"), ("Valencia", "Levante"), ("Valencia", "Villarreal"),
+    ("Celta de Vigo", "Deportivo"), ("Sporting Gijón", "Real Oviedo"), ("Las Palmas", "Tenerife"),
+    ("Zaragoza", "Huesca"), ("Málaga", "Granada"))}
+
+
+def es_derbi(local: str, visitante: str) -> bool:
+    """¿Es uno de los derbis clásicos (en cualquier orden y en cualquiera de las dos ligas)?"""
+    return frozenset((local, visitante)) in DERBIS_CLASICOS
+
+
 ARBITRO_HUECO_MAX = 0.02   # por encima, el modelo ya aprendió partidos sin árbitro (Segunda) y se le deja el hueco
 
 
@@ -155,10 +174,13 @@ class MLModels:
             p = self.models[name].predict_proba(Xc(name))[:, 1]
             out.append(pd.DataFrame({"match_id": ids, "market": mk, "outcome": pos, "value": p}))
             out.append(pd.DataFrame({"match_id": ids, "market": mk, "outcome": neg, "value": 1 - p}))
+        derbi = np.array([es_derbi(h, a) for h, a in zip(df.home, df.away)]) if "home" in df else np.zeros(len(df), bool)
         for name in STATS:
             if name in self.models:
-                out.append(pd.DataFrame({"match_id": ids, "market": "EXP", "outcome": name,
-                                         "value": self.models[name].predict(Xc(name))}))
+                mu = self.models[name].predict(Xc(name))
+                if name in ("hcards", "acards"):   # único sitio: de aquí salen todos los mercados de tarjetas
+                    mu = np.where(derbi, mu * DERBI_TARJETAS, mu)
+                out.append(pd.DataFrame({"match_id": ids, "market": "EXP", "outcome": name, "value": mu}))
                 out.append(pd.DataFrame({"match_id": ids, "market": "DISP", "outcome": name,
                                          "value": self.alpha[name]}))
         return pd.concat(out, ignore_index=True)

@@ -840,6 +840,17 @@ def _razon_nivel(ctx: _Ctx, buen: int, grupo: str, clave: str):
                 dato=dict(tipo="nivel", h=ctx.h, a=ctx.a, d=round(d, 3)))
 
 
+def _razon_derbi(ctx: _Ctx, mas: bool, grupo: str):
+    """Derbi clásico y tarjetas (20/12/2026, `ml.DERBI_TARJETAS`): a favor de «más» tarjetas, en contra de «menos»."""
+    from .ml import DERBI_TARJETAS, es_derbi
+    if not es_derbi(ctx.h, ctx.a):
+        return None
+    x = "1,2"
+    return dict(clave="derbi:tarjetas", grupo=f"{grupo}:derbi", signo=1 if mas else -1, peso=1.5, titulo="Es un derbi", cifra=f"×{x}",
+                viz=None, frase=f"Es un derbi: en los clásicos se ven unas {x} veces más tarjetas de lo normal.",
+                hecho="", suj="", pred="", dato=dict(tipo="derbi", h=ctx.h, a=ctx.a, factor=DERBI_TARJETAS))
+
+
 _ACC: dict = {}
 
 
@@ -1050,6 +1061,8 @@ def _unidad(ctx: _Ctx, u: dict, pre: str) -> list[dict]:
             freq(T, "t", ev, f"f6{cnd(T)}")
         freq(h, "x", ev, "h2h", 0.8, h2h_S=h)
         b = 1 if mas else -1
+        if st == "tarjetas":
+            add(_razon_derbi(ctx, mas, pre))
         if st in ("goles", "corners", "tiros", "apuerta", "faltas", "tarjetas", "fj", "paradas"):
             for T in (h, a):
                 for lado in ("f", "c"):
@@ -1063,6 +1076,8 @@ def _unidad(ctx: _Ctx, u: dict, pre: str) -> list[dict]:
             return out
         R = a if Q == h else h
         b = 1 if mas else -1
+        if st == "tarjetas":
+            add(_razon_derbi(ctx, mas, pre))
         freq(Q, cnd(Q), ev_eq(st, L, mas, "f"), "q")
         freq(Q, "t", ev_eq(st, L, mas, "f"), "q6")
         if STATS[st]["c"]:
