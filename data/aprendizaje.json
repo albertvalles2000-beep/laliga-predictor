@@ -384,6 +384,13 @@
    "estado": "adoptado",
    "nota": "Primera, faltas × hora y día (ECM del grupo, prueba 2024-26 / 2022-24): 14:00 ×1,034 (−3,31 / −3,18 %), noche ×0,975 (−2,25 / −1,38 %), entre semana ×0,985 (−1,43 / −2,90 %); las tres a la vez −1,29 / −1,06 % en todos los partidos y −4,0 % en 2026-27. Frenadas: tarjetas entre semana y córners de las 14:00 en Primera (empeoran en 2026-27) y tiros de noche en Segunda (nivel del azar). Goles, más/menos y factor campo: no.",
    "probado": "2026-12-20"
+  },
+  "arranque|1X2": {
+   "primera_vez": "2026-12-20",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Jornadas 1-4 (prueba 2024-26 / 2022-24). Primera: el favorito gana más de lo previsto también al arrancar (54,4 % con 51,7 %; 59,5 % con 50,6 %); 1X2 con temperatura τ 1,43 y 1,05, log-loss +1,24 / −0,29 %; más/menos 2,5 +0,84 / 0,00 %; mezcla con bet365 −0,21 / −0,06 %. Segunda: τ 1,01 y 0,30, +0,08 / +2,49 %; más/menos +2,18 / +5,74 %. Recuentos × f: cambian de sentido entre periodos (tarjetas del visitante en Primera 1,17 / 0,85, ECM +24,6 / +12,2 %). Casi pasan en Primera tiros del visitante ×1,03 (−0,96 / −0,71 %, log-verosimilitud peor en 2024-26) y córners del local ×0,95 (−0,44 / −0,65 %): pista para el arranque de 2027-28.",
+   "probado": "2026-12-20"
   }
  },
  "semanas": [
