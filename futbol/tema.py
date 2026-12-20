@@ -219,10 +219,10 @@ html body :is(footer.sitef p, .lg-anx p) { font-size: 13px !important; line-heig
 html body :is(.nw-b b, .nwm-b b) { font-family: var(--body) !important; font-weight: 700 !important; font-size: 16px !important; line-height: 1.3 !important; text-align: left !important; }
 html body .nwm-b b { font-size: 15px !important; font-weight: 600 !important; }
 /* los nombres que se citan en un texto se pulsan: en negrita, con subrayado ámbar, y se sombrean al pasar (13/12/2026) */
-:is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p) :is(a.pl, a.en-a), .vst-n a.vst-a { font-family: var(--body); font-size: .92em; font-weight: 700; color: var(--navy, #12263a);
+:is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p, .plan > p, .plan .pl-k li) :is(a.pl, a.en-a), .vst-n a.vst-a { font-family: var(--body); font-size: .92em; font-weight: 700; color: var(--navy, #12263a);
   text-decoration: underline; text-decoration-color: var(--ambar, #f0b23e); text-decoration-thickness: 2px; text-underline-offset: 3px;
   border-radius: 3px; transition: background .15s; }
-:is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p) :is(a.pl, a.en-a):hover { background: #fdf0d3; text-decoration-color: var(--ambar, #f0b23e); }
+:is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p, .plan > p, .plan .pl-k li) :is(a.pl, a.en-a):hover { background: #fdf0d3; text-decoration-color: var(--ambar, #f0b23e); }
 .dd-t p :is(a.pl, a.en-a) { color: #fff; }
 /* cifras de las cabeceras: número y texto en la misma letra y en la misma línea */
 .vst-n b { font-family: var(--body) !important; font-weight: 700 !important; letter-spacing: -.02em !important; }
@@ -1038,6 +1038,27 @@ html body .arb-px > span:first-child { color: #12263a; }
   .detail .fh a.fh-n { padding-block: 12px; margin-block: -12px; }
   .detail .fh a.en-a, .detail .fe-tira a.en-a { padding-block: 15px; }
 }
+/* orden nuevo de la ficha del partido sin jugar (20/12/2026, aprobado por el usuario) */
+/* La actualidad: árbitro, descanso y viaje en blanco con raya ámbar a la izquierda y sombra suave, no en pastel */
+.axc ul.ctx > li { background: #fff !important; border-radius: 0; border-left: 3px solid #f0b23e; box-shadow: 0 1px 3px rgba(19,35,58,.12); }
+.axc .ax-claves { max-width: 90ch; }
+/* Apuestas · «Lo más seguro»: como el resto de apuestas, raya ámbar a la izquierda, sombra suave y la apuesta en Anton */
+.ftab[data-ft="apuestas"] .sc-card { border: 0 !important; border-left: 3px solid #f0b23e !important; border-radius: 0; background: #fff;
+  box-shadow: 0 1px 4px rgba(19,35,58,.14); }
+.ftab[data-ft="apuestas"] .sc-sel { font: 400 21px/1.15 "Anton", Impact, var(--display, sans-serif); letter-spacing: .2px; }
+/* Apuestas · Jugadores: los tres primeros a la vista y el resto en el desplegable */
+.pj-top { margin: 6px 0 4px; } .pj-top > .pj-lab { font: 700 11px/1.2 var(--display, sans-serif); letter-spacing: .08em; text-transform: uppercase; color: #12263a;
+  margin-bottom: 6px; box-shadow: inset 0 -2px 0 #f0b23e; display: inline-block; padding-bottom: 2px; }
+/* duelos por banda: el nombre del jugador en una sola línea, con puntos suspensivos si no cabe */
+.dl-b li { grid-template-columns: minmax(0, 1fr) 54px 28px; }
+.dl-n { min-width: 0; } .dl-n > a, .dl-n > .pl { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dl-n small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 560px) { .dl-b li { grid-template-columns: minmax(0, 1fr) 40px 26px; gap: 6px; } .dl-b li .dl-n { font-size: 13px; } }
+/* «El cruce» de Todos los mercados: las frases y el enlace de paso a Análisis */
+.af-go { display: inline-flex; justify-self: start; width: fit-content; align-items: center; min-height: 32px; margin-top: 12px; padding: 0 0 2px; border: 0; border-radius: 0; background: none; cursor: pointer;
+  color: #12263a; font: 700 12px var(--display, sans-serif); text-transform: uppercase; letter-spacing: .07em; box-shadow: inset 0 -2px 0 #f0b23e; }
+.af-go:hover { background: rgba(18,38,58,.07); }
+@media (max-width: 560px) { .af-go { min-height: 44px; } }
 """
 
 CSS_DD = """

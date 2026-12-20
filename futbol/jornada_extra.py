@@ -162,7 +162,7 @@ def _motivo(b: dict) -> str:
 
 
 def duelo_html(r, matches: pd.DataFrame, bj: list) -> str:
-    """«El duelo»: desplegable con los dos máximos goleadores y el portero que se encuentra cada uno."""
+    """«El duelo»: bloque con los dos máximos goleadores y el portero que se encuentra cada uno."""
     try:
         P = _prep(matches)
         gh, oh = _goleador(P, r.home, bj)
@@ -184,7 +184,6 @@ def duelo_html(r, matches: pd.DataFrame, bj: list) -> str:
     def gl(n: float) -> str:
         n = int(n)
         return f"{n} {'gol' if n == 1 else 'goles'}"
-    titulo = f"El duelo: {_apellido(fh.player)} · {gl(fh.goles)} frente a {_apellido(fa.player)} · {int(fa.goles)}"
 
     def pq(f):
         return 100 * f.puerta / f.tiros if f.tiros else None
@@ -235,8 +234,8 @@ def duelo_html(r, matches: pd.DataFrame, bj: list) -> str:
     gks = (f"<div class='jx-gks'>{porteros(gk_h, ogk_h, r.away, fh)}{porteros(gk_a, ogk_a, r.home, fa)}</div>"
            if (gk_h or gk_a) else "")
     nota = "".join(f"<p class='jx-nota'>{n}</p>" for n in notas)
-    cuerpo = f"<div class='panel jx-p'>{nota}{head}<div class='cmp'>{cmp_}</div>{gks}</div>"
-    return f"<div class='jx-w'><details class='pl-dd jx-du'><summary>{e(titulo)}</summary>{cuerpo}</details></div>"
+    # 20/12/2026, orden nuevo de la ficha, aprobado por el usuario: «El duelo» es un bloque normal y abierto, con su título
+    return f"<div class='panel jx-p'><h3>El duelo</h3>{nota}{head}<div class='cmp'>{cmp_}</div>{gks}</div>"
 
 
 # ------------------------------------------------------------------------------------------------- el derbi

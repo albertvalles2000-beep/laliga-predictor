@@ -2330,11 +2330,12 @@ JS = r"""<script>
 # El usuario eligió el 13/12/2026 los textos largos a unas 80 letras por línea con una columna al lado (B) y, para la
 # columna, «la 3 me mola pero de la primera me molaría lo del estadio»: la cabecera del estadio de la opción 1 y debajo
 # lo que acompaña a la parte de la previa que se está leyendo (opción 3). Solo en ordenador; en el móvil no sale.
-COL_SECC = ("El partido en 30 segundos", "Cómo juega cada uno", "Los onces", "Dónde se decide", "Cómo puede ir",
-            "Lo que esperamos", "El contexto")
-_COL_CORTO = {"El partido en 30 segundos": "En 30 segundos", "Cómo juega cada uno": "Cómo juegan", "Los onces": "Los onces",
-              "Dónde se decide": "Dónde se decide", "Cómo puede ir": "Cómo puede ir", "Lo que esperamos": "Lo que esperamos",
-              "El contexto": "El contexto"}
+# 20/12/2026, orden nuevo de la ficha, aprobado por el usuario: las etiquetas siguen el orden de las secciones de Análisis
+COL_SECC = ("La actualidad", "Dónde se decide", "Cómo puede ir", "Dónde puede fallar", "Lo que esperamos", "Cómo juega cada uno",
+            "Los onces", "A favor y en contra")
+_COL_CORTO = {"La actualidad": "La actualidad", "Dónde se decide": "Dónde se decide", "Cómo puede ir": "Cómo puede ir",
+              "Dónde puede fallar": "Dónde puede fallar", "Lo que esperamos": "Lo que esperamos", "Cómo juega cada uno": "Cómo juegan",
+              "Los onces": "Los onces", "A favor y en contra": "A favor y en contra"}
 
 
 def _lc_ring(v: float, lab: str) -> str:
@@ -2388,8 +2389,7 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
     if ok(lh) and ok(la):
         h30 += (f"<h5>Goles previstos</h5><div class='lc-gp'><div>{crests.img(home, 26)}{_lc_n(lh, 1)}</div><span>–</span>"
                 f"<div>{_lc_n(la, 1)}{crests.img(away, 26)}</div></div>")
-    if h30:
-        P["El partido en 30 segundos"] = h30
+    # (lo de «El partido en 30 segundos» pasa a «Lo que esperamos», más abajo)
     # cómo juegan: cómo llegan
     fh, fa = _forma(home, r.date, m), _forma(away, r.date, m)
     if fh or fa:
@@ -2459,8 +2459,8 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
     # lo que esperamos: tres anillos
     rg = [(x.get(k), lab) for k, lab in (("o25", "Más de 2,5 goles"), ("btts", "Ambos marcan"), ("t45", "Más de 4,5 tarjetas"))]
     rg = [(v, lab) for v, lab in rg if ok(v)]
-    if rg:
-        P["Lo que esperamos"] = "<h5>De un vistazo</h5><div class='lc-rgs'>" + "".join(_lc_ring(v, lab) for v, lab in rg) + "</div>"
+    if rg or h30:
+        P["Lo que esperamos"] = h30 + ("<h5>De un vistazo</h5><div class='lc-rgs'>" + "".join(_lc_ring(v, lab) for v, lab in rg) + "</div>" if rg else "")
     # el contexto: descanso, viaje y árbitro
     c = _contexto(r)
     cx = ""
@@ -2474,7 +2474,26 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
         cx += (f"<h5>Viaje {e(N.del_(away))}</h5><div class='lc-vj'>{crests.img(away, 24)}<svg viewBox='0 0 160 40' preserveAspectRatio='none' aria-hidden='true'>"
                f"<path d='M4 32 Q 80 -6 156 32'/></svg>{crests.img(home, 24)}</div><div class='lc-big'><b>{_mil(c['viaje'])}</b><span>km</span></div>")
     cx += f"<h5>Árbitro</h5><p class='lc-arb'>{_arb_a(c['arbitro']) if c['arbitro'] else 'Por designar'}</p>"
-    P["El contexto"] = cx
+    P["La actualidad"] = cx
+    # dónde puede fallar: la primera frase de cada punto que la previa da como riesgo
+    import re as _re
+    fl = []
+    for ln in str(x.get("fallar") or "").splitlines():
+        t_ = _re.sub(r"\*\*|^\s*(\d+\.|[-*])\s*", "", ln).strip()
+        t_ = _re.split(r"(?<=[.!?])\s", t_, maxsplit=1)[0] if t_ else ""
+        if len(t_) > 25:
+            fl.append(t_ if len(t_) <= 140 else t_[:137].rsplit(" ", 1)[0] + "…")
+    if fl:
+        P["Dónde puede fallar"] = "<h5>Lo que puede torcerla</h5>" + "".join(f"<p class='lc-fl'>{e(t_)}</p>" for t_ in fl[:3])
+    # a favor y en contra: lo que más destaca del cruce
+    try:
+        from . import afavor as _afv
+        if not _afv._vacio(_afv.ACTUAL) and _afv._ctx_valido(_afv.ACTUAL, home, away):
+            dst = _afv.destacados(_afv.ACTUAL, home, away, 2)
+            if dst:
+                P["A favor y en contra"] = "<h5>Lo que más destaca</h5>" + "".join(f"<p class='lc-fl'>{t_}</p>" for t_ in dst)
+    except Exception:
+        pass
     # abajo, siempre: la recomendada (o lo más seguro)
     recs, seg = x.get("recs") or [], x.get("seg") or []
     rec = next((z for z in recs if z["tipo"] == "La recomendada"), None)
@@ -2689,6 +2708,7 @@ COL_CSS = """
 .lc-col .lc-m small { font-size: 12px; opacity: .88; }
 .lc-col .lc-m em { font: 400 15px Anton, sans-serif; color: #f0b23e; font-style: normal; }
 .lc-t { display: inline-block; transition: transform .25s; } .lc-t:hover { transform: scale(1.1); }
+.lc-fl { margin: 0 0 8px; font-size: 13px; line-height: 1.45; color: #14202b; text-align: justify; }
 .lc-ch { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 12px 0; }
 .lc-ch button { font: 600 10.5px var(--ui, 'Libre Franklin', sans-serif); letter-spacing: .05em; text-transform: uppercase; border: 0; padding: 5px 9px;
   border-radius: 20px; background: #eef2f6; color: #4a5866; cursor: pointer; transition: background .3s, color .3s; }
@@ -2948,7 +2968,7 @@ DEST_JS = r"""<script>
   };
   const prepara = root => {
     // en la previa plegada de un partido jugado no: la frase va en la crónica, que es lo que se lee
-    root.querySelectorAll('.ax').forEach(c => { if (!c.closest('details.lx-prev')) destaca(c, '.axc ul.an-ul > li, .axc p.an-p'); });
+    root.querySelectorAll('.ax').forEach(c => { if (!c.closest('details.lx-prev')) destaca(c, c.querySelector('.ax-claves') ? '.axc .ax-claves ul.an-ul > li, .axc .ax-claves p.an-p' : '.axc ul.an-ul > li, .axc p.an-p'); });   // orden nuevo (20/12/2026): la frase sale del texto de «Dónde se decide» o «Cómo puede ir'
     root.querySelectorAll('.cronica').forEach(c => destaca(c, ':scope > p:not(.verdict):not(.note)', 3));
   };
   prepara(document); (window.__secIni = window.__secIni || []).push(prepara);

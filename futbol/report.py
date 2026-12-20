@@ -2332,8 +2332,7 @@ def ranges_html(ps: list[dict]) -> str:
         cards.append(f"<div class='rg-card'><h4 class='an-h'>{e(gname)}</h4>{''.join(rows)}</div>")
     return (f"<div class='rg-grid'>{''.join(cards)}</div>"
             "<p class='note rg-leg'><i class='lg-m'></i>lo más probable · <i class='lg-c'></i>lo habitual · "
-            "<i class='lg-w'></i>lo posible. El número de la derecha es lo más probable; la media esperada, que sale en «El cruce», "
-            "puede ser algo mayor.</p>")
+            "<i class='lg-w'></i>lo posible. El número de la derecha es lo más probable.</p>")
 
 
 def _nm_mk(n: str) -> str:
@@ -2555,7 +2554,7 @@ def news_html(r) -> str:
         parts.append(f"<div class='mk-group'><h4>{e(team)}</h4><ul class='news'>{lis}</ul></div>")
     if not parts:
         return ""
-    return f"<details class='pl-dd'><summary>Noticias de la semana</summary>{''.join(parts)}</details>"
+    return _pleg("Ver todas las noticias de la semana", "".join(parts))
 
 
 def slug(match_id: str) -> str:
@@ -2828,7 +2827,7 @@ def bar_html(h: float, dr: float, a: float, home: str = "", away: str = "", mini
 
 
 def gen_html(data: list, gid: str, multi: bool = False, mid: str = "varios", home: str = "", away: str = "",
-             pares=None) -> str:
+             pares=None, sin_titulo: bool = False) -> str:
     """Generador «a la carta»: más / menos riesgo o cuota objetivo, con combinadas ya calculadas.
     Cada selección va como [clave, probabilidad, texto]: la clave es la etiqueta del mercado tal cual (la misma que
     llevan los botones de quitar de las combinadas recomendadas) y el texto, lo que se enseña, con el vocabulario de
@@ -2851,7 +2850,7 @@ def gen_html(data: list, gid: str, multi: bool = False, mid: str = "varios", hom
     js = _json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     what = "de varios partidos" if multi else "de este partido"
     return f"""<div class="gen" data-gen="{gid}" data-mid="{e(mid)}" data-fam="{'multi' if multi else 'crear_apuesta'}">
-  <h4 class="an-h">Combinada a la carta</h4>
+  {'' if sin_titulo else '<h4 class="an-h">Combinada a la carta</h4>'}
   <p class="note">Elige el riesgo o escribe una cuota y verás la combinada {what} más probable que la paga.</p>
   <div class="gen-ctl">
     <button type="button" data-act="down" aria-label="Menos riesgo">− Menos riesgo</button>
@@ -4886,11 +4885,11 @@ def bajas_equipos(bj: list, equipos: list, vacio: bool = True, aperc: dict | Non
     return out
 
 
-def bajas_cols(bj: list, home: str, away: str, aperc: dict | None = None) -> str:
+def bajas_cols(bj: list, home: str, away: str, aperc: dict | None = None, titulo: bool = True) -> str:
     """Bajas confirmadas en dos columnas, una por equipo, y los apercibidos al pie de cada una."""
     if not bj and not aperc:
         return ""
-    return (f"<div class='bj2'><h4 class='an-h'>Bajas</h4>"
+    return (f"<div class='bj2'>{'<h4 class=an-h>Bajas</h4>' if titulo else ''}"
             f"<div class='bj2-g'>{bajas_equipos(bj, [home, away], aperc=aperc)}</div></div>")
 
 
@@ -4974,7 +4973,7 @@ def _league_teams() -> list[str]:
     return sorted(set(cur.home) | set(cur.away))
 
 
-def press_html(home: str, away: str, n: int = 6, por_equipo: bool = False) -> str:
+def press_html(home: str, away: str, n: int = 6, por_equipo: bool = False, mas: str = "") -> str:
     """Las noticias más relevantes de la semana de los dos equipos, con enlace. Se reparten entre los dos equipos (la mitad
     de cada uno si las hay). Con `por_equipo`, en dos columnas, una por equipo, como el bloque «Cómo llegaban»."""
     import json as _json
@@ -5018,8 +5017,9 @@ def press_html(home: str, away: str, n: int = 6, por_equipo: bool = False) -> st
         cols = "".join(f"<ul>{''.join(li(x) for x in elegidas if x['team'] == t)}</ul>" for t in (home, away))
         # dentro de «Cómo llegaban», un subtítulo (el título de bloque ya lo pone el capítulo)
         return f"<div class='panel press press2'><h4 class='an-h'>En la prensa esa semana</h4><div class='pr2'>{cols}</div></div>"
+    # 20/12/2026, orden nuevo de la ficha, aprobado por el usuario: abierto, y al final el desplegable con todas las noticias (`mas`)
     return (f"<div class='panel press'><h3>En la prensa esta semana</h3>"
-            f"{_pleg('Ver las noticias de la semana', '<ul>' + ''.join(li(x) for x in elegidas) + '</ul>')}</div>")
+            f"<ul>{''.join(li(x) for x in elegidas)}</ul>{mas}</div>")
 
 
 def surprises_html(mid: str, d: dict | None, home: str, away: str, score) -> str:
@@ -5470,21 +5470,25 @@ def _sections(md: str) -> dict:
 
 
 def plan_html(doc: dict | None, an, home: str, away: str) -> str:
-    """El planteamiento: lo esencial de la previa (cómo se espera el partido y sus claves), con enlace a la previa entera."""
+    """«El partido en 30 segundos» (antes «El planteamiento»): lo esencial de la previa (cómo se espera el partido y sus claves),
+    con enlace a la previa entera. 20/12/2026, orden nuevo de la ficha, aprobado por el usuario: va abierto y con los nombres
+    de jugadores y entrenadores pulsables (el mismo enlazador que los textos de la previa en Análisis)."""
     import re as _re
+    nom = lambda t: _enlaza_nombres(t, (home, away))
     body = ""
     if doc and doc.get("previa"):
         S = _sections(doc["previa"])
         # las previas nuevas llaman a estos apartados «La lectura en tres frases» y «Dónde se decide»
         intro = " ".join((S.get("planteamiento esperado") or S.get("la lectura en tres frases") or [])[:2])
+        intro = _re.sub(r"\*\*(.+?)\*\*", r"\1", intro)
         claves = []
         for l in (S.get("claves") or S.get("dónde se decide") or [])[:3]:
             m_ = _re.search(r"\*\*(.+?)\*\*\s*(.*)", l)
             if m_:
                 first = _re.split(r"(?<=[.!?])\s", m_.group(2).strip(), maxsplit=1)[0]
-                claves.append(f"<li><b>{e(m_.group(1).rstrip('.'))}.</b> {e(first)}</li>")
-        bajas = [e(_re.sub(r"^- ", "", l)) for l in S.get("bajas", [])[:2]]
-        body = (f"<p>{e(intro)}</p>" if intro else "") + (f"<ul class='pl-k'>{''.join(claves)}</ul>" if claves else "")
+                claves.append(f"<li><b>{e(m_.group(1).rstrip('.'))}.</b> {nom(first)}</li>")
+        bajas = [nom(_re.sub(r"^- ", "", l)) for l in S.get("bajas", [])[:2]]
+        body = (f"<p>{nom(intro)}</p>" if intro else "") + (f"<ul class='pl-k'>{''.join(claves)}</ul>" if claves else "")
         if bajas:
             body += "<p class='pl-b'><b>Bajas.</b> " + " ".join(bajas) + "</p>"
         body += "<button type='button' class='go-tab' data-go='analisis'>Leer la previa completa →</button>"
@@ -5496,7 +5500,7 @@ def plan_html(doc: dict | None, an, home: str, away: str) -> str:
             from . import nombres as _nm
             body = (f"<p>{e(_nm.el(quien, True))} es el que más suele tener el balón ({max(ph, pa):.0f} % de media frente a {min(ph, pa):.0f} %). "
                     f"La previa se publica antes del partido.</p>")
-    return f"<div class='panel plan'><h3>El planteamiento</h3>{_pleg('Ver el planteamiento', body or '<p class=note>La previa se publica antes del partido.</p>')}</div>"
+    return f"<div class='panel plan'><h3>El partido en 30 segundos</h3>{body or '<p class=note>La previa se publica antes del partido.</p>'}</div>"
 
 
 def llegan_html(home: str, away: str, before, n: int = 3, bare: bool = False) -> str:
@@ -7337,9 +7341,9 @@ def match_views(res) -> tuple[str, str]:
             fm_xi = {}
         au = res.get("autopsy")
         au = au[au.match_id == r.match_id] if au is not None and not au.empty else None
-        bj_html = (f"<p class='note'>Alineaciones: {e(lu_status)}.</p>" if lu_status else "") + bajas_cols(bj, r.home, r.away, apercibidos(MATCHES_REF.get("m"), r.match_id, r.home, r.away))
+        bj_html = (f"<p class='note'>Alineaciones: {e(lu_status)}.</p>" if lu_status else "") + bajas_cols(bj, r.home, r.away, apercibidos(MATCHES_REF.get("m"), r.match_id, r.home, r.away), titulo=False)
         picks_html = "".join(safe_card(x, r.home, r.away, r.match_id) for x in sp.itertuples())
-        ph = players_html(res.get("players"), r.match_id, r.home, r.away)
+        ph, ph_full = players_html(res.get("players"), r.match_id, r.home, r.away, partes=True) or ("", "")
         rws = res.get("rows")
         ps_ = pron_summary(cm, rws[rws.match_id == r.match_id] if rws is not None else None)
         _E = {}
@@ -7369,6 +7373,18 @@ def match_views(res) -> tuple[str, str]:
                           slug(r.match_id)[2:])
         _quini = (f'<p class="verdict v2"><b>Quiniela: {quiniela_sign(h, dr, a)[0]}</b> · {pct(quiniela_sign(h, dr, a)[1])} de acertar</p>'
                   if config.SEGUNDA and h == h else "")
+        # 20/12/2026, orden nuevo de la ficha, aprobado por el usuario: el Resumen va en filas de dos bloques (ordenador) que se apilan
+        # en el móvil; si un bloque no existe, su pareja ocupa todo el ancho
+        _fr = lambda l, rr: (f'<div class="fr-grid"><div class="fr-l">{l}</div><div class="fr-r">{rr}</div></div>' if l and rr else (l or rr))
+        _m_ = MATCHES_REF.get("m")
+        _r_claves = (f'<div class="panel claves"><h3>Claves en números</h3>{prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None), bar=False)}{_quini}</div>')
+        _r_bajas = f'<div class="panel bj2-p"><h3>Bajas</h3>{bj_html}</div>' if bj_html else ""
+        _r_h2x = (form_html(_m_, r, solo_h2h=True) + _je.derbi_html(r, _m_)) if _m_ is not None else ""
+        _r_ejh = _ej.html_(r, _m_, jl) if _m_ is not None else ""
+        _r_duelo = _je.duelo_html(r, _m_, bj) if _m_ is not None else ""
+        _resumen = (_fr(plan_html(doc, an, r.home, r.away), _r_claves) + _fr(_lu, _r_bajas) + estado_html(r.home, r.away, r.date)
+                    + _fr(_r_h2x, _r_ejh) + _r_duelo + press_html(r.home, r.away, 3, mas=news_html(r))
+                    + f'<div class="panel pp-panel"><div class="pp"><span class="pp-state{" ok" if confirmed else ""}"><span>{e(pp_state)}{pp_auto}</span></span></div></div>')
         details.append(named_html(f"""<section class="detail" id="{sid}" style="{cc_style(r.home, r.away)}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
   {_head}
@@ -7381,23 +7397,19 @@ def match_views(res) -> tuple[str, str]:
   </nav>
   <div class="ftab" data-ft="clasif" hidden>{clasif_tab(r.home, r.away)}</div>
   <div class="ftab" data-ft="resumen">
-    <div class="fr-grid"><div class="fr-l">{_lu}<div class="panel claves"><h3>Claves en números</h3>{prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None), bar=False)}{_quini}{bj_html}</div></div><div class="fr-r">{plan_html(doc, an, r.home, r.away)}{press_html(r.home, r.away, 3)}{form_html(MATCHES_REF.get("m"), r, solo_h2h=True) if MATCHES_REF.get("m") is not None else ''}{_je.derbi_html(r, MATCHES_REF["m"]) if MATCHES_REF.get("m") is not None else ''}</div></div>
-    {estado_html(r.home, r.away, r.date)}
-    {_je.duelo_html(r, MATCHES_REF["m"], bj) if MATCHES_REF.get("m") is not None else ""}
-    {_ej.html_(r, MATCHES_REF["m"], jl) if MATCHES_REF.get("m") is not None else ""}
-    <div class="panel pp-panel"><div class="pp"><span class="pp-state{' ok' if confirmed else ''}"><span>{e(pp_state)}{pp_auto}</span></span></div></div>
+    {_resumen}
   </div>
   <div class="ftab" data-ft="analisis" hidden>
-    {(lambda _col, _ax: f"<div class='lc-wrap'>{_ax}{_col}</div>" if _col else _ax)(_fx_col(r, hour, {**_hx, "ko": k if hour else None, "pg": (g('PG', '1'), g('PG', '2'), g('PG', '0')), "scores": scores, "btts": g('BTTS', 'sí'), "t45": g('T_TOT4.5', 'más')}), analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bj, pg=(g('PG', '1'), g('PG', '2'), g('PG', '0'))))}
+    {(lambda _col, _ax: f"<div class='lc-wrap'>{_ax}{_col}</div>" if _col else _ax)(_fx_col(r, hour, {**_hx, "ko": k if hour else None, "pg": (g('PG', '1'), g('PG', '2'), g('PG', '0')), "scores": scores, "btts": g('BTTS', 'sí'), "t45": g('T_TOT4.5', 'más'), "fallar": _previa_secciones((doc or {}).get("previa", "")).get("fallar", "")}), analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bj, pg=(g('PG', '1'), g('PG', '2'), g('PG', '0'))))}
   </div>
   {f"""<div class="ftab" data-ft="apuestas" hidden>
     <div class="panel apm-pn"><h3 class="apm-ft">Nuestra recomendación</h3>{billete_html(r.match_id, r.home, r.away, f"{fdate(k)} · {hour}" if hour else fdate(r.date), cls=" apm-f")}</div></div>
     <p class="note">{REC_NOTA}</p>
   </div>""" if _sin_mercados() else f"""<div class="ftab" data-ft="apuestas" hidden>
     <div class="panel apm-pn"><h3 class="apm-ft">Nuestra recomendación</h3>{billete_html(r.match_id, r.home, r.away, f"{fdate(k)} · {hour}" if hour else fdate(r.date), cls=" apm-f")}</div></div>
-    <div class="panel"><h3>Otras opciones probables</h3><div class="sc-grid">{picks_html or "<p class=note>Ninguna otra apuesta es lo bastante probable.</p>"}</div></div>
-    <div class="panel"><h3>Combinadas del partido, de menos a más riesgo</h3>{_pleg("Ver las combinadas del partido", sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id, r.home, r.away) + gen_html(lad.get(r.match_id), sid + "-gen", mid=r.match_id, home=r.home, away=r.away, pares=list(zip(cm.market, cm.outcome))))}</div>
-    {f'<div class="panel"><h3>Jugadores</h3>{_pleg("Ver los jugadores", ph)}</div>' if ph else ''}
+    <div class="panel"><h3>Lo más seguro</h3><div class="sc-grid">{picks_html or "<p class=note>Ninguna otra apuesta es lo bastante probable.</p>"}</div></div>
+    <div class="panel"><h3>Combinadas del partido, de menos a más riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id, r.home, r.away)}{_pleg("Combinada a la carta", gen_html(lad.get(r.match_id), sid + "-gen", mid=r.match_id, home=r.home, away=r.away, pares=list(zip(cm.market, cm.outcome)), sin_titulo=True))}</div>
+    {f'<div class="panel"><h3>Jugadores</h3>{ph}{_pleg("Ver todos los jugadores", ph_full)}</div>' if ph_full else ''}
   </div>
   <div class="ftab" data-ft="mercados" hidden>
     {f'<div class="panel"><h3>Estadísticas previstas</h3>{ranges_html(ps_)}</div>' if ranges_html(ps_) else ''}
@@ -7844,13 +7856,16 @@ def lectura_html(match_id: str, played: bool = False, partes: bool = False, pg=N
     P["momentos_body"] = (f"<div class='lx'><div class='lx-hd'><b>{e(na)}</b><span>comparado con la liga</span><b>{e(nb)}</b></div>"
                           "<p class='lx-ley'><span class='lx-k'><i class='good'></i>Mejor que la media de la liga</span><span class='lx-k'><i class='mid'></i>En la media</span><span class='lx-k'><i class='bad'></i>Peor</span></p>"   # leyenda (14/12/2026)
                           f"{''.join(blocks)}</div>" + (f"<div class='axc-st'><h4 class='an-h'>Según el marcador</h4>{est}</div>" if est else ""))
-    P["cruces_cards"] = "".join(
-        f"<div class='cx-c'><span class='lx-tag'>{e(LE.MOMENTOS[c['momento']])}</span><p>{e(c.get('pub') or c['texto'])}</p>"
-        f"<span class='cx-f' title='Fuerza del choque'><i style='width:{100 * min(1, c.get('fuerza', 0)):.0f}%'></i></span>"
-        + (f"<small>Atento a: <b>{e(c['vigilar'])}</b></small>" if c.get("vigilar") else "") + "</div>" for c in L["cruces"])
-    P["escenarios_cards"] = "".join(
-        f"<div class='es-c'><b class='es-p'>{100 * _pesc(x):.0f} %</b><h4>{e(x['k'])}</h4>{cond_bar(x)}<p>{e(x.get('pub') or x['texto'])}</p></div>"
-        for x in g["escenarios"])
+    # 20/12/2026, orden nuevo de la ficha, aprobado por el usuario: las tarjetas pueden salir cortas (sin el párrafo), porque el
+    # texto de la previa va debajo de cada sección
+    for _sf, _corto in (("", False), ("_corto", True)):
+        P["cruces_cards" + _sf] = "".join(
+            f"<div class='cx-c'><span class='lx-tag'>{e(LE.MOMENTOS[c['momento']])}</span>{'' if _corto else '<p>' + e(c.get('pub') or c['texto']) + '</p>'}"
+            f"<span class='cx-f' title='Fuerza del choque'><i style='width:{100 * min(1, c.get('fuerza', 0)):.0f}%'></i></span>"
+            + (f"<small>Atento a: <b>{e(c['vigilar'])}</b></small>" if c.get("vigilar") else "") + "</div>" for c in L["cruces"])
+        P["escenarios_cards" + _sf] = "".join(
+            f"<div class='es-c'><b class='es-p'>{100 * _pesc(x):.0f} %</b><h4>{e(x['k'])}</h4>{cond_bar(x)}{'' if _corto else '<p>' + e(x.get('pub') or x['texto']) + '</p>'}</div>"
+            for x in g["escenarios"])
     P["vigilar"] = vig
     if partes:
         return P
@@ -8030,8 +8045,8 @@ def _fx_col(r, hour, x) -> str:
 
 
 def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = None, pg=None) -> str:
-    """Pestaña Análisis de un partido por jugar, contada de arriba abajo: el partido en 30 segundos → cómo juega cada
-    uno → los onces → dónde se decide → cómo puede ir → lo que esperamos → el contexto."""
+    """Pestaña Análisis de un partido por jugar, contada de arriba abajo (orden del 20/12/2026): la actualidad → dónde se decide →
+    cómo puede ir → dónde puede fallar → lo que esperamos → cómo juega cada uno → los onces → a favor y en contra."""
     LX = lectura_html(r.match_id, partes=True, pg=pg)
     L = LX.get("L")
     S = _previa_secciones((doc or {}).get("previa", ""))
@@ -8040,7 +8055,9 @@ def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = N
     f2 = lambda v: f"{v:.2f}".replace(".", ",")
     cap = lambda n, t, q, body, cls="": _cap(n, t, body, cls)
     out = []
-    # 0 · el partido en 30 segundos
+    # 20/12/2026, orden nuevo de la ficha, aprobado por el usuario: La actualidad → Dónde se decide → Cómo puede ir → Dónde puede
+    # fallar → Lo que esperamos → Cómo juega cada uno → Los onces → A favor y en contra. Todo abierto; las cifras de «El partido
+    # en 30 segundos» pasan a «Lo que esperamos» y sus tres frases y las noticias, al Resumen.
     kp = ""
     if L:
         g = L["guion"]; E = g.get("esperado", {}); F = (g.get("flujo") or {}).get("S", {})
@@ -8057,42 +8074,39 @@ def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = N
                        f"Sin goles: {100 * F.get('sin_goles', 0):.0f} %")
     from . import lectura as _LE
     frases = _LE.resumen(L, pg=pg) if L else []
-    # la lectura en tres frases: la del analista si la escribió; si no, la del motor
-    plan = (_vinetas(_frases(S["lectura"])) if S["lectura"] else _vinetas(frases) if frases
-            else (_vinetas(_frases(S["plan"])) if S["plan"] else ""))
-    if plan or kp:
-        out.append(_cap("›", "El partido en 30 segundos", (f"<div class='ax-plan'>{plan}</div>" if plan else "")
-                        + (f"<div class='kp-row'>{kp}</div>" if kp else ""), "ax-hero"))
-    n = 1
-    # 1 · cómo juega cada uno
+    # el texto de la previa de «Dónde se decide» y de «Cómo puede ir», que antes iba junto en «Lo importante»
+    import re as _re
+    partes, cur = {}, None
+    for ln in (S["claves"] or "").splitlines():
+        m_ = _re.match(r"^##\s+(.+)$", ln.strip())
+        if m_:
+            cur = m_.group(1).strip().lower(); partes[cur] = ""
+        elif cur is not None:
+            partes[cur] += ln + "\n"
+    pt = lambda ini: next((v for k_, v in partes.items() if k_.startswith(ini) and v.strip()), "")
+    t_dec, t_ir = pt("dónde se decide"), pt("cómo puede ir")
+    claves_t = lambda t: f"<div class='ax-claves' style='margin-top:18px'>{_md(t, (home, away))}</div>" if t else ""
+    n = 0
+    # 1 · la actualidad
+    act = (f"<div class='ax-plan'>{_md(S['plan'], (home, away))}</div>" if S["plan"] and (S["lectura"] or frases) else "")
+    n += 1
+    out.append(cap(n, "La actualidad", "", f"{act}{context_html(r)}", "ax-act"))
+    # 2 · dónde se decide
     if L:
-        out.append(cap(n, "Cómo juega cada uno", "Qué hace cada equipo en cada momento del partido, comparado con el resto de la liga.",
-                       _pleg("Ver cómo juega cada uno", LX["momentos_body"]))); n += 1
-    _ea = _af.espejo_html(home, away)   # A «Espejo» (19/12/2026): lo que hace y lo que concede cada uno
-    if _ea:
-        out.append(cap(n, "A favor y en contra", "", _pleg("Ver a favor y en contra", _ea))); n += 1
-    # 2 · los onces
-    baj = _md(S["bajas"], (home, away)) if S["bajas"] else ""
-    if not baj and bajas:
-        baj = f"<div class='bj-a'>{bajas_equipos(bajas, [home, away], vacio=False)}</div>"
-    if xi or baj:
-        left = f"<div class='ax-pitch'><h4 class='an-h'>{e(src)}</h4>{pitch_svg(an, xi, home, away, fm_xi)}</div>" if xi else ""
-        right = (f"{f'<div class=ax-bajas><h4 class=an-h>Bajas</h4>{baj}</div>' if baj else ''}"
-                 f"{f'<h4 class=an-h>Duelos por banda</h4>{duels_html(an, xi, home, away)}' if xi else ''}")
-        out.append(cap(n, "Los onces", "Quién juega, quién falta y en qué banda chocan.",
-                       _pleg("Ver los onces y los duelos por banda",
-                             f"<div class='ax-xi{' solo' if not left else ''}'>{left}<div class='ax-duel'>{right}</div></div>"))); n += 1
-    # 3 · dónde se decide
-    if L:
-        body = (f"<div class='cx-grid'>{LX['cruces_cards']}</div>" if LX.get("cruces_cards") else
-                "<p class='note'>Ninguno ataca justo por donde sufre el otro.</p>")
-        out.append(cap(n, "Dónde se decide", "Lo fuerte de uno contra lo débil del otro, con el número que lo sostiene.", body)); n += 1
-    # 4 · cómo puede ir
+        cards = LX.get("cruces_cards_corto" if t_dec else "cruces_cards")
+        body = (f"<div class='cx-grid'>{cards}</div>" if cards else "<p class='note'>Ninguno ataca justo por donde sufre el otro.</p>")
+        n += 1
+        out.append(cap(n, "Dónde se decide", "", body + claves_t(t_dec)))
+    # 3 · cómo puede ir
     if L and LX.get("escenarios_cards"):
         vig = f"<div class='lx-vg'><b>Qué vigilar en directo</b>{LX['vigilar']}</div>" if LX.get("vigilar") else ""
-        out.append(cap(n, "Cómo puede ir", "Qué pasa según quién marque primero.",
-                       f"<div class='es-grid'>{LX['escenarios_cards']}</div>{vig}")); n += 1
-    # 5 · lo que esperamos
+        n += 1
+        out.append(cap(n, "Cómo puede ir", "", f"<div class='es-grid'>{LX['escenarios_cards_corto' if t_ir else 'escenarios_cards']}</div>{vig}{claves_t(t_ir)}"))
+    # 4 · dónde puede fallar
+    if doc and S["fallar"]:
+        n += 1
+        out.append(cap(n, "Dónde puede fallar", "", f"<div class='ax-fallar'>{_md(S['fallar'], (home, away))}</div>"))
+    # 5 · lo que esperamos: las cinco cifras y, debajo, las tesis
     if doc:
         res_ = {int(x.n): x for x in au.itertuples()} if au is not None and not au.empty else {}
         tes = ""
@@ -8102,18 +8116,28 @@ def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = N
             mark = {"acierto": "✓", "fallo": "✗", "anulada": "↺"}.get(st, "")
             tes += (f"<div class='ts-c {st}'><span class='ts-p'>{pct(t['confianza'])}</span><span class='ts-b'><i style='width:{100 * t['confianza']:.0f}%'></i></span>"
                     f"<p>{e(t['texto'])}{f' <b>{mark}</b>' if mark else ''}</p></div>")
-        body = ((f"<div class='ts-grid'>{tes}</div>" if tes else "")
-                + (f"<div class='ax-claves'><h4 class='an-h'>Lo importante</h4>{_md(S['claves'], (home, away))}</div>" if S["claves"] else "")
-                + (f"<div class='ax-fallar'><h4 class='an-h'>Dónde puede fallar</h4>{_md(S['fallar'], (home, away))}</div>" if S["fallar"] else ""))
-        out.append(cap(n, "Lo que esperamos", "Lo que dijimos, con su porcentaje. Se comprueba al final del partido.", body)); n += 1
+        body = (f"<div class='kp-row' style='margin-bottom:18px'>{kp}</div>" if kp else "") + (f"<div class='ts-grid'>{tes}</div>" if tes else "")
+        n += 1
+        out.append(cap(n, "Lo que esperamos", "", body))
     else:
-        out.append(cap(n, "Lo que esperamos", "Lo que dijimos, con su porcentaje.", "<p class='note'>La previa sale la semana del partido.</p>")); n += 1
-    # 6 · contexto: la actualidad (de la previa), cómo llegan, árbitro, tiempo y prensa
-    cmp_ = compare_html(home, away, r.date, lh, la, bare=True)
-    act = (f"<div class='ax-plan'><h4 class='an-h'>La actualidad</h4>{_md(S['plan'], (home, away))}</div>"
-           if S["plan"] and (S["lectura"] or frases) else "")
-    out.append(cap(n, "El contexto", "", _pleg("Ver el contexto",
-                   f"{act}{context_html(r)}{f'<div class=cmp-grid>{cmp_head(home, away)}{cmp_}</div>' if cmp_ else ''}{news_html(r)}")))
+        n += 1
+        out.append(cap(n, "Lo que esperamos", "", (f"<div class='kp-row' style='margin-bottom:18px'>{kp}</div>" if kp else "")
+                       + "<p class='note'>La previa sale la semana del partido.</p>"))
+    # 6 · cómo juega cada uno
+    if L:
+        n += 1
+        out.append(cap(n, "Cómo juega cada uno", "", LX["momentos_body"]))
+    # 7 · los onces (las bajas ya están en el Resumen)
+    if xi:
+        left = f"<div class='ax-pitch'><h4 class='an-h'>{e(src)}</h4>{pitch_svg(an, xi, home, away, fm_xi)}</div>"
+        right = f"<h4 class='an-h'>Duelos por banda</h4>{duels_html(an, xi, home, away)}"
+        n += 1
+        out.append(cap(n, "Los onces", "", f"<div class='ax-xi'>{left}<div class='ax-duel'>{right}</div></div>", "ax-lu"))
+    # 8 · a favor y en contra
+    _ea = _af.espejo_html(home, away)   # A «Espejo» (19/12/2026): lo que hace y lo que concede cada uno
+    if _ea:
+        n += 1
+        out.append(cap(n, "A favor y en contra", "", _ea, "ax-af"))
     return "<div class='ax'>" + "".join(out) + "</div>"
 
 
@@ -8642,7 +8666,16 @@ document.addEventListener("click", ev => {
 document.addEventListener("click", ev => {
   const go = ev.target.closest(".go-tab"); if (!go) return;
   const d = go.closest(".detail"); const t = d && d.querySelector('.fnav button[data-ft="' + go.dataset.go + '"]');
-  if (t) { t.click(); window.LabFtTop(d, true); }
+  if (t) {
+    t.click(); window.LabFtTop(d, true);
+    // con data-sec (orden nuevo de la ficha, 20/12/2026): baja arriba del todo de esa sección de la pestaña
+    const sec = go.dataset.sec && d.querySelector('.ftab:not([hidden]) ' + go.dataset.sec);
+    if (sec) {
+      const abh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ab-h")) || 0, nav = d.querySelector(".fnav");
+      const y = scrollY + sec.getBoundingClientRect().top - abh - (nav ? nav.offsetHeight : 0) - 8;
+      setTimeout(() => scrollTo({top: Math.max(0, y), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}), 30);
+    }
+  }
 });
 // la barra de secciones se queda fija al bajar y enseña los dos escudos, los nombres y la hora o el marcador
 window.LabFtTop = (d, force) => {
@@ -9717,8 +9750,9 @@ def duels_html(an, xi: dict, home: str, away: str) -> str:
     return "<div class='dl-grid'>" + "".join(items) + "</div><p class='note'>Media de faltas por partido de cada jugador hasta este encuentro.</p>"
 
 
-def players_html(pt: pd.DataFrame, match_id: str, home: str, away: str) -> str:
-    """Mercados de jugador: un selector por mercado y una lista con barras (probabilidad y cuota mínima)."""
+def players_html(pt: pd.DataFrame, match_id: str, home: str, away: str, partes: bool = False):
+    """Mercados de jugador: un selector por mercado y una lista con barras (probabilidad y cuota mínima). Con `partes`
+    (20/12/2026, orden nuevo de la ficha): (la etiqueta y los tres primeros de la primera lista, el selector entero)."""
     from . import crests
     from .player_markets import MARKETS as _PM, NOT_IN_BET365 as _NB
     if pt is None or pt.empty:
@@ -9726,7 +9760,7 @@ def players_html(pt: pd.DataFrame, match_id: str, home: str, away: str) -> str:
     g = pt[pt.match_id == match_id]
     if g.empty:
         return ""
-    tabs, panes = [], []
+    tabs, panes, tres = [], [], ("", "")
     for i, (k, (lab, _, _)) in enumerate((k, v) for k, v in _PM.items() if k in g):
         top = g.sort_values(k, ascending=False).head(8)
         rows = "".join(
@@ -9734,11 +9768,19 @@ def players_html(pt: pd.DataFrame, match_id: str, home: str, away: str) -> str:
             f"<span class='pm-n'><b>{jl(r.jugador, home if r.side == 'home' else away)}</b><small>{e(home if r.side == 'home' else away)}</small></span>"
             f"<span class='pm-bar'><i style='width:{100 * getattr(r, k):.0f}%'></i></span><b class='pm-p'>{pct(getattr(r, k))}</b>"
             f"<small class='pm-q'>desde {_c(1 / max(getattr(r, k), 1e-6))}</small></li>" for j, r in enumerate(top.itertuples(), 1))
+        if i == 0:
+            tres = (lab, rows.split("</li>")[:3])
         tabs.append(f"<button type='button' data-k='{k}' aria-pressed='{'true' if i == 0 else 'false'}'>{e(lab)}</button>")
         note = "<p class='note'>Las casas no suelen ofrecer este mercado.</p>" if k in _NB else ""
         panes.append(f"<div class='seg-p' data-k='{k}'{'' if i == 0 else ' hidden'}><ul class='pm-list'>{rows}</ul>{note}</div>")
-    return (f"<div class='seg'><div class='seg-tabs'>{''.join(tabs)}</div>{''.join(panes)}</div>"
+    full = (f"<div class='seg'><div class='seg-tabs'>{''.join(tabs)}</div>{''.join(panes)}</div>"
             "<p class='note'>Para titulares (once confirmado o probable). Si el jugador no juega, la apuesta se anula. «Desde» es la cuota mínima para que compense.</p>")
+    if not partes:
+        return full
+    lab, lis = tres
+    top3 = (f"<div class='pj-top'><div class='pj-lab'>{e(lab)}</div><div class='seg'><div class='seg-p'><ul class='pm-list'>"
+            f"{''.join(x + '</li>' for x in lis if x.strip())}</ul></div></div></div>") if lis else ""
+    return top3, full
 
 
 def _re0(v) -> str:

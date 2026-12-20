@@ -586,9 +586,12 @@ def cruce_html(home: str, away: str, E: dict | None = None, D: Datos | None = No
     box = f"<div class='af-box af-b' style='--ch:{ch};--ca:{ca}'>{sub}{cuerpo}{leg}</div>"
     if not panel:
         return box
-    from .tema import pleg
-    dest = destacados(D, home, away, 1)
-    return f"<div class='panel'><h3>El cruce</h3>{pleg('Ver el cruce completo', box, resumen=dest[0] if dest else '')}</div>"
+    # 20/12/2026, orden nuevo de la ficha, aprobado por el usuario: «El cruce» se queda con las frases de «Lo que más destaca» y un
+    # enlace a «A favor y en contra» de Análisis, donde está la tabla completa (la misma, una sola vez)
+    dest = destacados(D, home, away)
+    lead = ("<div class='af-lead'><h4>Lo que más destaca</h4>" + "".join(f"<p>{x}</p>" for x in dest) + "</div>") if dest else ""
+    go = "<button type='button' class='go-tab af-go' data-go='analisis' data-sec='.ax-af'>Ver a favor y en contra</button>"
+    return f"<div class='panel'><h3>El cruce</h3>{lead}{go}</div>"
 
 
 # ------------------------------------------------------------------------------------------------ C · Ficha de equipo
