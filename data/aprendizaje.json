@@ -314,6 +314,13 @@
    "estado": "descartado",
    "nota": "Restar d al visitante en partidos con recién llegado: Primera -0,96/-0,69 % pero Segunda +0,00/-0,39 % y Primera 2015-22 +0,96/+2,03 %. Pista solo en Primera desde 2020-21.",
    "probado": "2026-12-19"
+  },
+  "sgp|calibracion-combinadas": {
+   "primera_vez": "2026-12-20",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Ajustar sgp_cal sobre la prob sin corregir: Primera mejora en 24-26 y 22-24 pero 2026-27 +0,0001 y Con más cuota a 2,1 puntos (135 partidos). No cambia elecciones, solo el %. El fallo de código (oscilación) se arregla aparte.",
+   "probado": "2026-12-20"
   }
  },
  "semanas": [
