@@ -240,9 +240,9 @@ def _fuera_md() -> list[str]:
         lin += ["## Por qué fallamos (causas apuntadas tras leer crónicas)", "",
                 f"{C['n']} fallos explicados ({C['recientes']} en las últimas cuatro semanas); "
                 f"{100 * C['previsibles']:.0f} % se podían haber visto con lo que se sabía antes del partido.", "",
-                "| Causa | Total | Últimas 4 semanas | ¿Previsible? |", "|---|---|---|---|"]
+                "| Causa | Total | Partidos | Últimas 4 semanas | ¿Previsible? |", "|---|---|---|---|---|"]
         for t in C["tabla"]:
-            lin.append(f"| {t['descripcion'].split(':')[0]} | {t['total']} | {t['recientes']} | {'sí' if t['previsible'] else 'no'} |")
+            lin.append(f"| {t['descripcion'].split(':')[0]} | {t['total']} | {t['partidos']} | {t['recientes']} | {'sí' if t['previsible'] else 'no'} |")
         if C.get("lectura"):
             lin += ["", "Fallos de **lectura** (lo nuestro; candidatos a probar con experimento-motor):"]
             lin += [f"- {x['fecha']} {x['partido']}: {x['causa']}" for x in C["lectura"]]

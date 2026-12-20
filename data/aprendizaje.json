@@ -19,42 +19,42 @@
   },
   "causa|Primera|lectura": {
    "primera_vez": "2026-12-07",
-   "semanas": 3,
+   "semanas": 4,
    "estado": "para probar",
-   "ultima_vez": "2026-12-14",
-   "texto": "Primera · fallos por lectura (nuestra lectura de los datos falló): 10 en las últimas 4 semanas. Ejemplo: Atlético de Madrid - Valencia, El Atlético remató 12 veces, lejos de las 21 esperadas: solo tres en una primera parte que acabó 2-2 y nueve en la segunda. El Valencia cerró el área y el Atlético no encontró volumen ni con el empate.",
-   "z": 10.0,
-   "n": 10,
+   "ultima_vez": "2026-12-20",
+   "texto": "Primera · fallos por lectura (nuestra lectura de los datos falló): 10 fallos en 6 partidos en las últimas 4 semanas. Ejemplo: Atlético de Madrid - Valencia, El Atlético remató 12 veces, lejos de las 21 esperadas: solo tres en una primera parte que acabó 2-2 y nueve en la segunda. El Valencia cerró el área y el Atlético no encontró volumen ni con el empate.",
+   "z": 6.0,
+   "n": 6,
    "tipo": "causa"
   },
   "causa|Primera|planteamiento": {
    "primera_vez": "2026-12-07",
-   "semanas": 3,
+   "semanas": 4,
    "estado": "para probar",
-   "ultima_vez": "2026-12-14",
-   "texto": "Primera · fallos por planteamiento (el entrenador cambió el plan): 7 en las últimas 4 semanas. Ejemplo: Real Madrid - Osasuna, Osasuna salió con cinco defensas (Herrando de tercer central, 5-3-2) y se encerró en su área: 23 despejes. El Madrid sacó nueve córners antes del descanso (10 en total); de sus cinco remates a balón parado, cuatro fueron tras córner y desde fuera del área, tres con pase de Güler (Valverde en el 39', 43' y 55', Bellingham en el 10'), y solo el cabezazo de Rüdiger (29') salió desde dentro. Ninguno fue a puerta. La dirección (más de lo normal) era la esperada; el volumen se quedó corto.",
-   "z": 7.0,
-   "n": 7,
+   "ultima_vez": "2026-12-20",
+   "texto": "Primera · fallos por planteamiento (el entrenador cambió el plan): 7 fallos en 4 partidos en las últimas 4 semanas. Ejemplo: Real Madrid - Osasuna, Osasuna salió con cinco defensas (Herrando de tercer central, 5-3-2) y se encerró en su área: 23 despejes. El Madrid sacó nueve córners antes del descanso (10 en total); de sus cinco remates a balón parado, cuatro fueron tras córner y desde fuera del área, tres con pase de Güler (Valverde en el 39', 43' y 55', Bellingham en el 10'), y solo el cabezazo de Rüdiger (29') salió desde dentro. Ninguno fue a puerta. La dirección (más de lo normal) era la esperada; el volumen se quedó corto.",
+   "z": 4.0,
+   "n": 4,
    "tipo": "causa"
   },
   "causa|Segunda|lectura": {
    "primera_vez": "2026-12-07",
-   "semanas": 3,
+   "semanas": 4,
    "estado": "para probar",
-   "ultima_vez": "2026-12-14",
-   "texto": "Segunda · fallos por lectura (nuestra lectura de los datos falló): 14 en las últimas 4 semanas. Ejemplo: Valladolid - Tenerife, El Tenerife remató ocho veces (tres bloqueadas) y su único tiro entre palos fue el penalti de Gomis en el 59'. En la primera parte apenas llegó dos veces y, con uno más desde el 58', no encontró huecos ante la defensa replegada del Valladolid, que concedía más de 14 remates por partido. Sin marcador ni expulsión que lo explique: con superioridad debía tirar más a puerta.",
-   "z": 14.0,
-   "n": 14,
+   "ultima_vez": "2026-12-20",
+   "texto": "Segunda · fallos por lectura (nuestra lectura de los datos falló): 16 fallos en 8 partidos en las últimas 4 semanas. Ejemplo: Real Sociedad B - Córdoba, El Córdoba tuvo el 64 % del balón y dominó con posesiones largas; el Sanse, por detrás desde el 39', no se volcó y desde el 60' jugó con diez por la roja a Fraga: seis remates",
+   "z": 8.0,
+   "n": 8,
    "tipo": "causa"
   },
   "causa|Segunda|planteamiento": {
    "primera_vez": "2026-12-07",
-   "semanas": 3,
+   "semanas": 4,
    "estado": "para probar",
-   "ultima_vez": "2026-12-14",
-   "texto": "Segunda · fallos por planteamiento (el entrenador cambió el plan): 9 en las últimas 4 semanas. Ejemplo: Córdoba - Castellón, El Córdoba presionó arriba desde el inicio y obligó a Matthys a jugar en largo; el Castellón perdió a Orozco por lesión en el 24' (entró Suero, de menos toque según Ania) y acertó solo el 73 % de sus pases (216 de 297) frente a su 87 % reciente. Desde el 1-2 del 52' jugó con el marcador a favor. Posesión final del Córdoba: 56,4 %.",
-   "z": 9.0,
-   "n": 9,
+   "ultima_vez": "2026-12-20",
+   "texto": "Segunda · fallos por planteamiento (el entrenador cambió el plan): 9 fallos en 4 partidos en las últimas 4 semanas. Ejemplo: Córdoba - Castellón, El Córdoba presionó arriba desde el inicio y obligó a Matthys a jugar en largo; el Castellón perdió a Orozco por lesión en el 24' (entró Suero, de menos toque según Ania) y acertó solo el 73 % de sus pases (216 de 297) frente a su 87 % reciente. Desde el 1-2 del 52' jugó con el marcador a favor. Posesión final del Córdoba: 56,4 %.",
+   "z": 4.0,
+   "n": 4,
    "tipo": "causa"
   },
   "lectura|estirar-tiros": {
@@ -221,7 +221,7 @@
   "equipo|Segunda|Burgos": {
    "primera_vez": "2026-12-14",
    "semanas": 1,
-   "estado": "vigilar",
+   "estado": "desaparecido",
    "ultima_vez": "2026-12-14",
    "texto": "Segunda · partidos del Burgos: la lectura se cumple un 64 % (prometía 79 %, 72 puntos)",
    "z": -3.2,
@@ -231,7 +231,7 @@
   "causa|Primera|contexto": {
    "primera_vez": "2026-12-14",
    "semanas": 1,
-   "estado": "nuevo",
+   "estado": "desaparecido",
    "ultima_vez": "2026-12-14",
    "texto": "Primera · fallos por contexto (motivación y entorno): 4 en las últimas 4 semanas. Ejemplo: Elche - Sevilla, En el debut de Pepe Contreras, el Elche tuvo el 61 % del balón y tiró 14 veces por 9 del Sevilla, que se quedó en 3 a puerta; 0-0 todo el partido",
    "z": 4.0,
@@ -406,6 +406,28 @@
     "confianza": 0.7227988338192418
    },
    "patrones": 6
+  },
+  {
+   "fecha": "2026-12-20",
+   "puntos": 1574,
+   "tesis": 419,
+   "lectura": {
+    "Primera": {
+     "n": 818,
+     "real": 0.80440097799511,
+     "prev": 0.8081674743105288
+    },
+    "Segunda": {
+     "n": 756,
+     "real": 0.7777777777777778,
+     "prev": 0.7934152158093927
+    }
+   },
+   "tesis_resumen": {
+    "acierto": 0.7780429594272077,
+    "confianza": 0.735489260143198
+   },
+   "patrones": 4
   }
  ]
 }

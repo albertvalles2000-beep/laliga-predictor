@@ -288,6 +288,13 @@ def comparar() -> dict:
     return {"fuentes": sorted(fuentes, key=lambda x: -x["n"]), "desacuerdos": ejemplos}
 
 
+def _una_por_partido(C: pd.DataFrame) -> pd.DataFrame:
+    """Una causa por (partido, categoría): si hay varias, la más larga (la que lleva más información)."""
+    C = C.assign(_len=C.causa.fillna("").str.len())
+    C = C.sort_values(["_len", "registrado"], ascending=[False, True], kind="stable")
+    return C.drop_duplicates(["match_id", "categoria"]).drop(columns="_len")
+
+
 def causas_resumen(dias: int = 28) -> dict:
     S = cargar()
     C = pd.DataFrame(S["causas"])
@@ -300,13 +307,15 @@ def causas_resumen(dias: int = 28) -> dict:
     for cat, (desc, prev) in CATEGORIAS.items():
         t, r_ = int((C.categoria == cat).sum()), int((rec.categoria == cat).sum())
         if t:
-            tabla.append({"categoria": cat, "descripcion": desc, "total": t, "recientes": r_, "previsible": prev})
+            tabla.append({"categoria": cat, "descripcion": desc, "total": t, "recientes": r_, "previsible": prev,
+                          "partidos": int(C[C.categoria == cat].match_id.nunique())})
+    U = _una_por_partido(C)
     return {"n": int(len(C)), "recientes": int(len(rec)), "previsibles": float((C.previsible != "no").mean()),
             "tabla": sorted(tabla, key=lambda x: -x["total"]),
             "lectura": [{"partido": r.partido, "fecha": str(r.fecha.date()), "causa": r.causa}
-                        for r in C[C.categoria == "lectura"].sort_values("fecha", ascending=False).head(10).itertuples()],
+                        for r in U[U.categoria == "lectura"].sort_values("fecha", ascending=False, kind="stable").head(10).itertuples()],
             "ultimas": [{"partido": r.partido, "fecha": str(r.fecha.date()), "categoria": r.categoria, "causa": r.causa}
-                        for r in C.sort_values(["fecha", "registrado"], ascending=False).head(12).itertuples()]}
+                        for r in U.sort_values(["fecha", "registrado"], ascending=False, kind="stable").head(12).itertuples()]}
 
 
 def patrones(dias: int = 28) -> list[dict]:
@@ -318,9 +327,11 @@ def patrones(dias: int = 28) -> list[dict]:
         C["fecha"] = pd.to_datetime(C.fecha)
         rec = C[(C.fecha >= pd.Timestamp.today().normalize() - pd.Timedelta(days=dias)) & (C.previsible != "no")]
         for (liga, cat), g in rec.groupby(["liga", "categoria"]):
-            if len(g) >= 4:
-                out.append({"clave": f"causa|{liga}|{cat}", "tipo": "causa", "n": int(len(g)), "z": float(len(g)),
-                            "texto": f"{liga} · fallos por {cat} ({CATEGORIAS[cat][0].split(':')[0].lower()}): {len(g)} en "
+            m = int(g.match_id.nunique())
+            if m >= 4:
+                cuenta = f"{m} partidos" if len(g) == m else f"{len(g)} fallos en {m} partidos"
+                out.append({"clave": f"causa|{liga}|{cat}", "tipo": "causa", "n": m, "z": float(m),
+                            "texto": f"{liga} · fallos por {cat} ({CATEGORIAS[cat][0].split(':')[0].lower()}): {cuenta} en "
                                      f"las últimas {dias // 7} semanas. Ejemplo: {g.iloc[-1].partido}, {g.iloc[-1].causa}",
                             "sentido": "previsible"})
     for f in comparar()["fuentes"]:
