@@ -360,3 +360,11 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
     prueba con el histórico antes de cambiarlo.
   - Quiniela: el marcador «en juego» es una foto fija; lleva la hora a la que se tomó. La lectura de boletos sigue a mano
     hasta la web propia (no quiere tarea programada).
+- Ideas del 20/12/2026 (página de 17 bocetos): **sí** a Goles evitados (porteros), Lo que le queda (calendario),
+  Contra los de arriba y los de abajo, El duelo (goleadores frente a frente), En forma (notas recientes), Momentos de la
+  temporada, Comparador de equipos, Récords de la temporada, El derbi, A estas alturas (frente a hace un año), Con el
+  entrenador nuevo, La jornada en extremos y Los árbitros de la jornada. **No** (no se vuelven a proponer): la tabla de lo
+  que merecían (puntos por xG), quién remata mejor de lo esperado (goles frente a xG), con el marcador en contra y partidos
+  parecidos. Y una regla para todo lo nuevo y lo que ya hay: **lo secundario va plegado** («muchas cosas son secundarias y
+  tienen que estar en modo desplegable, un poco más ocultas; toma tú la decisión»): a la vista, lo principal en poco
+  espacio (una línea, el primero o tres casillas); el resto, en desplegables cerrados con el formato de siempre.
