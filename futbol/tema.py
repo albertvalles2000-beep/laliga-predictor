@@ -328,12 +328,16 @@ html.lb-pt.lb-on .appbar { transform: none; box-shadow: 0 10px 22px -16px rgba(8
   html.lb-pt .ab-top .ab-in { flex-wrap: nowrap !important; align-items: center; min-height: 50px !important; }
   html.lb-pt .appbar .lg-switch { flex-basis: auto !important; margin: 0 -16px 0 auto !important; padding-right: 16px; }
   html.lb-pt .appbar .lg-switch:has(+ .sb-b) { flex: 0 1 auto !important; min-width: 0; margin-right: 0 !important; padding-right: 0; }   /* con la lupa al lado, las ligas se desplazan sin taparla */
-  html.lb-pt .appbar .lg-switch:has(+ .sb-b) { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
+  html.lb-pt .appbar .lg-switch.lg-mas:has(+ .sb-b) { -webkit-mask-image: linear-gradient(90deg, #000 84%, transparent); mask-image: linear-gradient(90deg, #000 84%, transparent); }   /* el degradado solo cuando de verdad hay más a la derecha (JS_BARRA) */
   html.lb-pt .appbar .lg-switch + .sb-b { margin-left: 2px; min-width: 44px; min-height: 44px; justify-content: center; border: 0; }
   html.lb-pt .appbar .lg-switch a, html.lb-pt .appbar .lg-switch span { padding: 0 10px !important; font-size: 11.5px !important; min-height: 50px; }
   html.lb-pt .appbar .lg-switch a::after { bottom: 10px; left: 10px; right: 10px; }
+  @media (max-width: 420px) {   /* a 390 px caben las cuatro ligas: letra un punto menor y menos aire entre ellas (20/12/2026) */
+    html.lb-pt .appbar .lg-switch a, html.lb-pt .appbar .lg-switch span { padding: 0 6px !important; font-size: 10.5px !important; letter-spacing: .04em !important; }
+    html.lb-pt .appbar .lg-switch a::after { left: 6px; right: 6px; }
+  }
   html.lb-pt .appbar .lg-switch .lg-on { display: none !important; }
-  .brand-pt { font-size: 16px !important; min-height: 0 !important; } .brand-pt .brand-i { display: none; }
+  .brand-pt { font-size: 16px !important; min-height: 0 !important; margin-right: 6px !important; } .brand-pt .brand-i { display: none; }
   /* cabecera más corta en el móvil (x4, 18/12/2026): la lupa sube a la fila de la marca y la franja de abajo solo
      aparece, fija, al bajar (con la marca pequeña); antes era una fila azul vacía de 50 px */
   html:not(.lb-pt) .ab-sub { position: fixed !important; left: 0; right: 0; top: env(safe-area-inset-top, 0px); z-index: 31;
@@ -415,6 +419,11 @@ JS_BARRA = """<script>(() => {      // barra que se comprime al bajar y barra de
     const hero = document.querySelector(".pf-dn").parentElement;
     const mira = () => { root.classList.toggle("lb-on", hero.getBoundingClientRect().bottom < 90); setH(); };
     addEventListener("scroll", mira, {passive: true}); addEventListener("resize", mira); mira();
+    const ls = bar.querySelector(".lg-switch");      // si las ligas no caben, un degradado al borde derecho avisa de que hay más
+    if (ls) {
+      const mas = () => ls.classList.toggle("lg-mas", ls.scrollWidth > ls.clientWidth + 1 && ls.scrollLeft + ls.clientWidth < ls.scrollWidth - 2);
+      ls.addEventListener("scroll", mas, {passive: true}); addEventListener("resize", mas); addEventListener("load", mas); mas();
+    }
     return;
   }
   const marca = top && top.querySelector(".brand");

@@ -200,6 +200,22 @@ def _es_final(txt: str, nom, equipos, md) -> bool:
                for x in _jugados(equipos) if x[0] == x[0] and x[0] is not None and int(x[0]) == int(md))
 
 
+def _puestos(nom, equipos, md) -> list[tuple]:
+    """(equipo, puesto antes, puesto después) de los equipos nombrados que cambiaron de puesto en la jornada `md`, los que
+    más se movieron primero (máximo dos)."""
+    if md is None:
+        return []
+    J = _jugados(equipos)
+    if not J:
+        return []
+    df = pd.DataFrame([{"home": x[2], "away": x[3], "fthg": x[4], "ftag": x[5], "md": x[0]} for x in J])
+    ahora = _tabla(df)
+    antes = _tabla(df[df.md.astype(float) != float(md)])
+    mov = [(t, antes[t][0], ahora[t][0]) for t in nom if t in antes and t in ahora and antes[t][0] != ahora[t][0]]
+    mov.sort(key=lambda x: -abs(x[1] - x[2]))
+    return mov[:2]
+
+
 def tarjetas_html(lineas, equipos, img, esc, md: int | None = None, enlaza=None, linea=None) -> str:
     """Las líneas del resumen, una tarjeta por línea: escudos de los equipos que nombra, la cifra en grande y la frase.
     `img(equipo)` pinta el escudo y `esc` escapa el texto (cada página tiene los suyos); `enlaza`, si se da, pinta la
@@ -207,10 +223,22 @@ def tarjetas_html(lineas, equipos, img, esc, md: int | None = None, enlaza=None,
     orden del partido (local y visitante) y un tercer equipo que nombre la frase va aparte y más pequeño (11/12/2026:
     «Valencia, Getafe y Levante · 0-3» se leía como si el Valencia hubiera perdido 0-3)."""
     out = ""
+    vistos: set = set()
     for i, l in enumerate(lineas, 1):
         nom = equipos_en(l, equipos)
         p = partido_de(l, equipos, md)
-        if p:
+        mov = None
+        if p and (p[0], p[1]) in vistos:
+            # 20/12/2026: el mismo partido ya salió en otra tarjeta con su marcador grande; esta historia es de la tabla y
+            # lleva su propia cifra (los puestos de quien sube o baja, con sus escudos), no el marcador repetido
+            mov = _puestos(nom, equipos, md)
+            if mov:
+                cr = "".join(img(t) for t, _, _ in mov)
+                dato = f"<b class='j5k-d'>{mov[0][1]}.º<i>→</i>{mov[0][2]}.º<small>{esc(mov[0][0])}</small></b>"
+            else:
+                cr, dato = "".join(img(t) for t in nom[:3]), dato_html(l, marcador=False)
+        elif p:
+            vistos.add((p[0], p[1]))
             otros = [t for t in nom if t not in p[:2]][:1]
             cr = (img(p[0]) + img(p[1]) + (f"<span class='j5k-x' title='También sale: {esc(otros[0])}'>{img(otros[0])}</span>" if otros else ""))
             dato = f"<b class='j5k-d'>{p[2]}<i>-</i>{p[3]}</b>"

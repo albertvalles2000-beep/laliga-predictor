@@ -36,22 +36,23 @@
       const rows = D.rows.slice(0, 14), filled = sel.filter(s => s.size).length;
       const ps = rows.map((r, i) => r.p && sel[i].size ? [...sel[i]].reduce((t, k) => t + r.p["1X2".indexOf(k)], 0) : null);
       const valid = ps.filter(p => p != null), exp = valid.reduce((a, b) => a + b, 0);
-      const bets = sel.reduce((t, s) => t * Math.max(1, s.size), 1);
+      const bets = filled ? sel.reduce((t, s) => t * Math.max(1, s.size), 1) : 0;
       const contra = rows.map((r, i) => ({r, i, p: ps[i]})).filter(x => x.p != null && x.p < 0.30);
       const dist = valid.length === 14 ? pois(valid) : null;
       const played = rows.filter(r => r.real).length;
+      if (!filled) { out.innerHTML = `<p class="an-p">Marca tus signos y aquí verás cuántas apuestas son y cómo va.</p>`; return; }
       let html = `<div class="stat-row mini">
         <div class="stat"><span class="v">${filled}/14</span><span class="l">partidos marcados · ${bets} apuesta${bets !== 1 ? "s" : ""}</span></div>
         <div class="stat"><span class="v">${dec1(exp)}</span><span class="l">aciertos esperados según el análisis</span></div>
         <div class="stat"><span class="v">${dist ? P14(dist[14]) : "–"}</span><span class="l">probabilidad de 14</span></div></div>`;
       html += contra.length ? `<p class="an-p"><b>Contra el análisis</b> (tu signo tiene menos de un 30 %): ${contra.map(x => `${x.r.n} ${esc(x.r.local)} (${[...sel[x.i]].join("")}: ${pct(x.p)})`).join(" · ")}.</p>`
         : (filled ? "<p class='an-p'>Ningún signo va claramente contra el análisis.</p>" : "");
-      if (played) {
+      if (played && filled > 0) {
         const res = rows.map((r, i) => ({r, i, hit: r.real && sel[i].size ? sel[i].has(r.real) : null, preal: r.p && r.real ? r.p["1X2".indexOf(r.real)] : null}));
         const hits = res.filter(x => x.hit).length, judged = res.filter(x => x.hit !== null).length;
         const evit = res.filter(x => x.hit === false && x.preal >= 0.40), sorp = res.filter(x => x.hit === false && x.preal != null && x.preal < 0.20);
         const away = res.filter(x => x.hit !== null && ps[x.i] != null && ps[x.i] < 0.35);
-        html += `<p class="an-p"><b>${hits} aciertos de ${judged}</b> partidos jugados (esperábamos ${dec1(res.filter(x => x.hit !== null).reduce((t, x) => t + (ps[x.i] || 0), 0))} en esos partidos).</p>
+        html += `<p class="an-p"><b>${hits} acierto${hits !== 1 ? "s" : ""} de ${judged}</b> partido${judged !== 1 ? "s" : ""} jugado${judged !== 1 ? "s" : ""} (esperábamos ${dec1(res.filter(x => x.hit !== null).reduce((t, x) => t + (ps[x.i] || 0), 0))} en esos partidos).</p>
           <p class="an-p">Fallos evitables (el resultado tenía un 40 % o más y no lo cubriste): ${evit.map(x => `${x.r.n} ${esc(x.r.local)} (salió ${x.r.real}, ${pct(x.preal)})`).join(" · ") || "ninguno"}.</p>
           <p class="an-p">Sorpresas (el resultado tenía menos de un 20 %): ${sorp.map(x => `${x.r.n} (${x.r.real}, ${pct(x.preal)})`).join(" · ") || "ninguna"}.</p>
           <p class="an-p">Te separaste del análisis (signo con menos de un 35 %) en ${away.length} partido${away.length !== 1 ? "s" : ""}${away.length ? `: acertaste ${away.filter(x => x.hit).length}` : ""}.</p>`;

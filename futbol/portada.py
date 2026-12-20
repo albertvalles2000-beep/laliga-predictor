@@ -24,7 +24,10 @@ e = html.escape
 TZ = "Europe/Madrid"
 def _nc(t: str, lg: str) -> str:
     """Nombre corto en listados y marcadores (Barça, Atlético); Liga F, sin «Femenino» (11/12/2026)."""
-    return nombres.corto(t) if lg in ("1", "2", "q") else str(t).replace(" Femenino", "")
+    if lg in ("1", "2", "q"):
+        return nombres.corto(t)
+    from .ligaf_panel import _corto as _lfc      # Liga F: los mismos cortos que su panel (Barça, Atlético, Logroño, Dépor…)
+    return _lfc(str(t).replace(" Femenino", ""))
 
 
 LG = {"1": ("Primera", "#12263a"), "2": ("Segunda", "#0d3a4a"), "f": ("Liga F", "#5b3a8c"), "q": ("Quiniela", "#d50f25")}
@@ -145,11 +148,13 @@ def build() -> str:
             done.append({"lg": lg, "mid": r.match_id, "home": r.home, "away": r.away, "ko": ko, "score": [int(r.fthg), int(r.ftag)], "p": None,
                          "href": _url(lg, slug(r.match_id) + "-final") if r.match_id in ficha
                          else _url(lg, "a/" + urllib.parse.quote(r.match_id))})
+    from .ligaf_panel import por_confirmar as _pc_f
+    fdf["pc"] = _pc_f(fdf)      # misma regla que el panel de Liga F: cuatro o más a la misma hora = día y hora por confirmar
     for x in fdf[fdf.date >= now - pd.Timedelta(hours=2)].head(10).itertuples():
         if not x.played:
             M = LF.model(fdf, x.date)
             p = list(LF.probs(M, x.home, x.away)[:3]) if M else None
-            up.append({"lg": "f", "home": x.home, "away": x.away, "ko": x.date, "score": None, "p": p, "href": _url("f", f"f-{x.id}")})
+            up.append({"lg": "f", "home": x.home, "away": x.away, "ko": x.date, "score": None, "p": p, "pc": bool(x.pc), "href": _url("f", f"f-{x.id}")})
     for x in fdf[fdf.played].tail(8).itertuples():
         try:
             M = LF.model(fdf, x.date)
@@ -158,7 +163,7 @@ def build() -> str:
             p = None
         done.append({"lg": "f", "home": x.home, "away": x.away, "ko": x.date, "score": [int(x.hg), int(x.ag)], "p": p, "href": _url("f", f"f-{x.id}")})
     up_todos = list(up)
-    up = sorted([x for x in up if x["ko"] >= now - pd.Timedelta(hours=2)], key=lambda x: x["ko"])
+    up = sorted([x for x in up if x["ko"] >= now - pd.Timedelta(hours=2)], key=lambda x: (bool(x.get("pc")), x["ko"]))
     done = sorted(done, key=lambda x: x["ko"], reverse=True)
     up_lg = {lg: [x for x in up if x["lg"] == lg][:8] for lg in ("1", "2", "f")}
     done_lg = {lg: [x for x in done if x["lg"] == lg][:6] for lg in ("1", "2", "f")}
@@ -175,16 +180,20 @@ def build() -> str:
 
     def card_up(x):
         k = x["ko"]
-        _lejos = (pd.Timestamp(k).tz_localize(None).normalize() - pd.Timestamp.today().normalize()).days > 6 if k is not None else False
-        _dia = _day_label(k) if _lejos else _day_label(k).split(' de ')[0]      # «Domingo 10» a un mes vista confunde
-        when = (f"<span class='dl'>{e(_dia)}</span>" + (f" · {k:%H:%M}" if k.hour or k.minute else ""))
+        if x.get("pc"):      # día y hora por confirmar (Liga F): ni día inventado ni «21:00»
+            when, dd = "<span class='dl'>Por confirmar</span>", ""
+        else:
+            _lejos = (pd.Timestamp(k).tz_localize(None).normalize() - pd.Timestamp.today().normalize()).days > 6 if k is not None else False
+            _dia = _day_label(k) if _lejos else _day_label(k).split(' de ')[0]      # «Domingo 10» a un mes vista confunde
+            when = (f"<span class='dl'>{e(_dia)}</span>" + (f" · {k:%H:%M}" if k.hour or k.minute else ""))
+            dd = f" data-day='{k:%Y-%m-%d}'"
         p = x.get("p")
         fav = int(np.argmax(p)) if p else -1
         q3 = _pct3(p) if p else None      # los tres suman 100
         pc = lambda i: (f"<em class='pc{' fav' if i == fav else ''}'>{q3[i]}%</em>" if p else "")
         otra = f"<span class='mc-o'>Jornada {x['otra']}</span>" if x.get("otra") else ""
         probs = (f"<div class='mc-p'><span>{pc(0)}</span><span><small>Empate</small>{pc(1)}</span><span>{pc(2)}</span></div>" if p else "")
-        return (f"<a class='mc' href='{e(x['href'])}' target='_top'><div class='mc-top'><span data-day='{k:%Y-%m-%d}'>{when}</span>{otra}</div>"
+        return (f"<a class='mc' href='{e(x['href'])}' target='_top'><div class='mc-top'><span{dd}>{when}</span>{otra}</div>"
                 f"<div class='mc-t'><span>{img(x['home'], 44, x['lg'])}<b>{e(_nc(x['home'], x['lg']))}</b></span><em>vs</em>"
                 f"<span>{img(x['away'], 44, x['lg'])}<b>{e(_nc(x['away'], x['lg']))}</b></span></div>{probs}</a>")
 
@@ -284,7 +293,7 @@ def build() -> str:
         bal = ""   # el recuento de apuestas no va en las páginas públicas (6/12/2026); se sigue en Interno
         tiles.append(f"<a class='tile' style='--c:{LG[lg][1]}' href='{e(_url(lg))}' target='_top'>{wm}<span class='tl-n'>{LG[lg][0]}</span>"
                      f"<span class='tl-b'>{e(big)}</span><span class='tl-s'>{e(sub)}</span>{bal}"
-                     + (f"<span class='tl-l'>{crests.img(t['team'], 20)}Líder: <b>{e(t['team'])}</b> · {t['pts']} pts</span>" if t else "")
+                     + (f"<span class='tl-l'>{crests.img(t['team'], 20)}Líder: <b>{e(nombres.corto(t['team']))}</b> · {t['pts']} pts</span>" if t else "")
                      + "<span class='tl-go' aria-hidden='true'>→</span></a>")
     fl = sorted(fst, key=lambda x: int(next((s["displayValue"] for s in x["stats"] if s["name"] == "rank"), 99)))
     ftop = fl[0]["team"]["displayName"] if fl else ""
@@ -293,7 +302,7 @@ def build() -> str:
     wmf = "<span class='wm wq'>F</span>"
     tiles.append(f"<a class='tile' style='--c:{LG['f'][1]}' href='{e(_url('f'))}' target='_top'>{wmf}<span class='tl-n'>Liga F</span>"
                  f"<span class='tl-b'>{fpend} por jugar</span><span class='tl-s'>Quién llega mejor a cada partido</span>"
-                 + (f"<span class='tl-l'>{img(ftop, 20, 'f')}Líder: <b>{e(ftop)}</b> · {fpts} pts</span>" if ftop else "")
+                 + (f"<span class='tl-l'>{img(ftop, 20, 'f')}Líder: <b>{e(_nc(ftop, 'f'))}</b> · {fpts} pts</span>" if ftop else "")
                  + "<span class='tl-go' aria-hidden='true'>→</span></a>")
     tiles.append(f"<a class='tile' style='--c:{LG['q'][1]}' href='{e(_url('q'))}' target='_top'><span class='wm wq'>1X2</span><span class='tl-n'>Quiniela</span>"
                  f"<span class='tl-b'>Los 15 de la semana</span><span class='tl-s'>Sigue la jornada y marca tu quiniela</span>"
@@ -484,7 +493,9 @@ def build() -> str:
             _TV[ruta] = (_load(ruta) or {}).get("partidos", {})
         return list((_TV[ruta].get(mid) or {}).get("canales") or [])
     tele_html = ""
-    semana = [x for x in up if x["ko"] <= now + pd.Timedelta(days=7)]
+    semana = [x for x in up if x["ko"] <= now + pd.Timedelta(days=7) and not x.get("pc")]
+    if semana and not any(_canales_tv(x["lg"], x.get("mid")) for x in semana):
+        semana = []      # ni un canal en toda la semana: mejor nada que doce «Canal por confirmar»
     if semana:
         dias = {}
         for x in semana:
@@ -517,7 +528,7 @@ def build() -> str:
                 f"<span class='cd-t' aria-hidden='true'>{caja('d', 'días')}{caja('h', 'horas')}{caja('m', 'min')}{caja('s', 'seg')}</span></a>")
     cd_html = "".join(
         f"<div class='cdw' data-lg='{lg}' style='--c:{LG[lg][1]}'>{''.join(cd_item(x) for x in xs)}</div>"
-        for lg in ("1", "2", "f") for xs in [[x for x in (up_lg.get(lg) or []) if x["ko"].hour or x["ko"].minute]] if xs)
+        for lg in ("1", "2", "f") for xs in [[x for x in (up_lg.get(lg) or []) if (x["ko"].hour or x["ko"].minute) and not x.get("pc")]] if xs)
 
     # ---------- la jornada en historias (aprobada el 11/12/2026; estilo B «Cartel con foto», aprobado el 17/12/2026): la foto
     # del estadio arriba con la cifra o el marcador en grande y, debajo, en blanco, el gráfico y una frase; las pantallas sin
@@ -1270,6 +1281,11 @@ def busca_tres() -> tuple[str, str]:
     from .report import BUSCA_JS
     R = config.ROOT / "reports"
     idx, css, ya = [], [], set()
+    def _oficial_de(q: str, k: str) -> str:
+        if k == "f":      # Liga F: el buscador de su panel ya pone el club con su nombre corto
+            return q
+        inv = {v: c for c, v in nombres.CORTO.items()}
+        return nombres.oficial(inv.get(q, q))
     for liga, path, k in (("Primera", R / "panel.html", "1"), ("Segunda", R / "segunda" / "panel.html", "2"),
                           ("Liga F", R / "ligaf" / "panel.html", "f")):
         url = config.PANEL_URLS.get(k, "")
@@ -1288,7 +1304,8 @@ def busca_tres() -> tuple[str, str]:
             cid = x[3] if len(x) > 3 else ""
             if cid and cid in reglas and cid not in ya:
                 ya.add(cid); css.append(f".crx-{cid}{{background-image:url({reglas[cid]})}}")
-            idx.append([x[0], f"{x[1]} · {liga}", f"{url}#{dest}", cid, (x[4] if len(x) > 4 else "") or x[0],
+            sub = " · ".join(_oficial_de(q, k) for q in str(x[1]).split(" · "))     # el club con el nombre de LaLiga, como en los paneles
+            idx.append([x[0], f"{sub} · {liga}", f"{url}#{dest}", cid, (x[4] if len(x) > 4 else "") or x[0],
                         x[5] if len(x) > 5 else {}, t])
     if not idx:
         return "", ""
@@ -1380,7 +1397,13 @@ document.addEventListener("click", ev => {
 (() => {
   const sel = document.getElementById("lgsel"); if (!sel) return;
   const ab = document.querySelector(".appbar");
-  const alto = () => sel.style.setProperty("--ab", (ab && getComputedStyle(ab).position === "sticky" ? ab.offsetHeight : 0) + "px");
+  // la barra de la Portada es fija y solo se ve al pasar la pantalla de inicio (html.lb-on): el selector queda justo debajo
+  const alto = () => {
+    const pos = ab ? getComputedStyle(ab).position : "";
+    const h = pos === "sticky" ? ab.offsetHeight : pos === "fixed" && document.documentElement.classList.contains("lb-on") ? ab.offsetHeight : 0;
+    sel.style.setProperty("--ab", h + "px");
+  };
+  if (ab) new MutationObserver(() => { alto(); pega(); }).observe(document.documentElement, {attributes: true, attributeFilter: ["class"]});
   const poner = (lg, guardar) => {
     document.body.dataset.lg = lg;
     sel.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lg === lg)));
@@ -1395,7 +1418,7 @@ document.addEventListener("click", ev => {
   let ini = "1"; try { ini = localStorage.getItem("lab-liga") || "1"; } catch (e) {}
   if (!["1", "2", "f"].includes(ini)) ini = "1";
   sel.addEventListener("click", ev => { const b = ev.target.closest("button[data-lg]"); if (b) poner(b.dataset.lg, true); });
-  const pega = () => { const t = parseFloat(sel.style.getPropertyValue("--ab")) || 0; sel.classList.toggle("pegado", sel.getBoundingClientRect().top <= t + 1 && scrollY > 0); };
+  function pega() { const t = parseFloat(sel.style.getPropertyValue("--ab")) || 0; sel.classList.toggle("pegado", sel.getBoundingClientRect().top <= t + 1 && scrollY > 0); }
   addEventListener("scroll", pega, {passive: true});
   alto(); window.addEventListener("resize", alto); poner(ini, false); pega();
 })();

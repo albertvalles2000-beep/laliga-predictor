@@ -1913,7 +1913,7 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-20T01:45:50.994323+01:00",
+ "updated": "2026-12-20T02:35:41.729448+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -1927,23 +1927,23 @@
   },
   {
    "t": "Rayo Vallecano",
-   "k": "30,3 años",
-   "txt": "de media entre los que juegan: el equipo más veterano de Primera."
+   "k": "30,3 años de media",
+   "txt": "entre los que juegan: el equipo más veterano de Primera."
   },
   {
    "t": "Barcelona",
-   "k": "27 puntos",
-   "txt": "en casa: nadie ha sumado tantos en su estadio."
+   "k": "27 puntos en casa",
+   "txt": "nadie ha sumado tantos en su estadio."
   },
   {
    "t": "Barcelona",
-   "k": "24 puntos",
-   "txt": "lejos de casa: el mejor visitante de Primera."
+   "k": "24 puntos fuera de casa",
+   "txt": "el mejor visitante de Primera."
   },
   {
    "t": "Barcelona",
-   "k": "71 goles",
-   "txt": "marcados: el equipo más goleador de Primera."
+   "k": "71 goles marcados",
+   "txt": "el equipo más goleador de Primera."
   },
   {
    "t": "Real Madrid",
@@ -1952,23 +1952,23 @@
   },
   {
    "t": "Málaga",
-   "k": "16 partidos",
-   "txt": "sin ganar: todavía no conoce la victoria esta temporada."
+   "k": "16 partidos sin ganar",
+   "txt": "todavía no conoce la victoria esta temporada."
   },
   {
    "t": "Celta de Vigo",
    "k": "8 empates",
-   "txt": "en lo que va de temporada: nadie ha empatado tantas veces."
+   "txt": "nadie ha empatado tantas veces esta temporada."
   },
   {
    "t": "Real Madrid",
-   "k": "7,2 córneres",
-   "txt": "a favor por partido: nadie bota tantos."
+   "k": "7,2 córneres por partido",
+   "txt": "nadie bota tantos."
   },
   {
    "t": "Real Madrid",
-   "k": "0,96",
-   "txt": "goles esperados en contra por partido: nadie deja tan poco a sus rivales."
+   "k": "0,96 goles esperados",
+   "txt": "en contra por partido: nadie deja tan poco a sus rivales."
   },
   {
    "t": "Getafe",
@@ -1977,18 +1977,18 @@
   },
   {
    "t": "Sevilla",
-   "k": "17 goleadores",
-   "txt": "distintos: nadie reparte tanto el gol."
+   "k": "17 goleadores distintos",
+   "txt": "nadie reparte tanto el gol."
   },
   {
    "t": "Alavés",
-   "k": "23 jugadores",
-   "txt": "ha usado en toda la temporada: nadie repite tanto el equipo."
+   "k": "23 jugadores usados",
+   "txt": "en toda la temporada: nadie repite tanto el equipo."
   },
   {
    "t": "Racing",
    "k": "69 paradas",
-   "txt": "de sus porteros: nadie ha tenido que parar tanto."
+   "txt": "nadie ha tenido que parar tanto como sus porteros."
   }
  ],
  "cifras": {

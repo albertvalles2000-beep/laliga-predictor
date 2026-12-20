@@ -2341,7 +2341,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-20T01:50:26.261596+01:00",
+ "updated": "2026-12-20T02:40:11.821455+01:00",
  "datos": [
   {
    "t": "Castellón",
@@ -2355,23 +2355,23 @@
   },
   {
    "t": "Albacete",
-   "k": "29,0 años",
-   "txt": "de media entre los que juegan: el equipo más veterano de Segunda."
+   "k": "29,0 años de media",
+   "txt": "entre los que juegan: el equipo más veterano de Segunda."
   },
   {
    "t": "Burgos",
-   "k": "26 puntos",
-   "txt": "en casa: nadie ha sumado tantos en su estadio."
+   "k": "26 puntos en casa",
+   "txt": "nadie ha sumado tantos en su estadio."
   },
   {
    "t": "Castellón",
-   "k": "23 puntos",
-   "txt": "lejos de casa: el mejor visitante de Segunda."
+   "k": "23 puntos fuera de casa",
+   "txt": "el mejor visitante de Segunda."
   },
   {
    "t": "Córdoba",
-   "k": "38 goles",
-   "txt": "marcados: el equipo más goleador de Segunda."
+   "k": "38 goles marcados",
+   "txt": "el equipo más goleador de Segunda."
   },
   {
    "t": "Castellón",
@@ -2380,28 +2380,28 @@
   },
   {
    "t": "Ceuta",
-   "k": "12 partidos",
-   "txt": "seguidos sin ganar: la racha más larga que hay ahora en Segunda."
+   "k": "12 partidos sin ganar",
+   "txt": "la racha más larga que hay ahora en Segunda."
   },
   {
    "t": "Castellón",
-   "k": "13 de 15",
-   "txt": "puntos en los últimos cinco partidos: nadie llega tan en forma."
+   "k": "13 de 15 puntos",
+   "txt": "en los últimos cinco partidos: nadie llega tan en forma."
   },
   {
    "t": "Sabadell",
    "k": "10 empates",
-   "txt": "en lo que va de temporada: nadie ha empatado tantas veces."
+   "txt": "nadie ha empatado tantas veces esta temporada."
   },
   {
    "t": "Córdoba",
-   "k": "15,9 tiros",
-   "txt": "por partido: nadie remata tanto."
+   "k": "15,9 tiros por partido",
+   "txt": "nadie remata tanto."
   },
   {
    "t": "Córdoba",
-   "k": "1,81",
-   "txt": "goles esperados por partido: nadie genera tantas ocasiones."
+   "k": "1,81 goles esperados",
+   "txt": "por partido: nadie genera tantas ocasiones."
   },
   {
    "t": "Córdoba",
@@ -2415,13 +2415,13 @@
   },
   {
    "t": "Almería",
-   "k": "23 jugadores",
-   "txt": "ha usado en toda la temporada: nadie repite tanto el equipo."
+   "k": "23 jugadores usados",
+   "txt": "en toda la temporada: nadie repite tanto el equipo."
   },
   {
    "t": "Granada",
    "k": "76 paradas",
-   "txt": "de sus porteros: nadie ha tenido que parar tanto."
+   "txt": "nadie ha tenido que parar tanto como sus porteros."
   },
   {
    "t": "Almería",

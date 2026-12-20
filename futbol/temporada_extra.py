@@ -1060,8 +1060,8 @@ def datos_del_dia(matches: pd.DataFrame) -> list[dict]:
             t = max(R, key=lambda k: (R[k]["g"], -R[k]["sin"]))
             otros = max((R[k]["g"] + 3 * R[k]["sin"] for k in R if k != t), default=0)
             if R[t]["g"] >= 3 and R[t]["sin"] == 0 and R[t]["g"] > otros:
-                out.append({"t": t, "k": _pl(R[t]["g"], "punto", "puntos"),
-                            "txt": "sumados en partidos en los que fue por detrás en el marcador: nadie ha remontado tantos."})
+                out.append({"t": t, "k": _pl(R[t]["g"], "punto", "puntos") + " sumados",
+                            "txt": "en partidos en los que fue por detrás en el marcador: nadie ha remontado tantos."})
                 usados.add(t)
     except Exception as ex:
         print(f"[aviso] dato del día (remontadas): {ex}")
@@ -1076,7 +1076,7 @@ def datos_del_dia(matches: pd.DataFrame) -> list[dict]:
             t = next((k for k in cand if k not in usados), cand[0])
             d = X[t][0] - X[t][1]
             if d >= 1:
-                out.append({"t": t, "k": f"+{_coma(d)}", "txt": f"goles por encima de lo que daban sus ocasiones: {X[t][0]} marcados con {_coma(X[t][1])} esperados."})
+                out.append({"t": t, "k": f"+{_coma(d)} goles", "txt": f"más de lo que daban sus ocasiones: {X[t][0]} marcados con {_coma(X[t][1])} esperados."})
                 usados.add(t)
     except Exception as ex:
         print(f"[aviso] dato del día (xG): {ex}")
@@ -1111,7 +1111,7 @@ def datos_del_dia(matches: pd.DataFrame) -> list[dict]:
                 g = E[k][2]
                 return (g.edad.fillna(40 if alto else 16) * g.m).sum() / g.m.sum()
             if cob >= .95 and tope(t, False) > max(tope(k, True) for k in E if k != t):
-                out.append({"t": t, "k": f"{_coma(E[t][0])} años", "txt": f"de media entre los que juegan: el equipo más veterano de {liga}."})
+                out.append({"t": t, "k": f"{_coma(E[t][0])} años de media", "txt": f"entre los que juegan: el equipo más veterano de {liga}."})
     except Exception as ex:
         print(f"[aviso] dato del día (edad): {ex}")
     # de reserva, si faltan datos para llegar a cuatro: la racha sin perder en curso y las porterías a cero (solo si nadie empata)
@@ -1131,7 +1131,7 @@ def datos_del_dia(matches: pd.DataFrame) -> list[dict]:
         top = sorted(run.values(), reverse=True)
         t = max(run, key=run.get)
         if top[0] >= 5 and (len(top) < 2 or top[0] > top[1]) and t not in usados:
-            out.append({"t": t, "k": _pl(top[0], "partido", "partidos"), "txt": f"seguidos sin perder: la racha más larga que hay ahora en {liga}."})
+            out.append({"t": t, "k": _pl(top[0], "partido", "partidos") + " seguidos sin perder", "txt": f"la racha más larga que hay ahora en {liga}."})
             usados.add(t)
     if len(out) < 4:
         cero = {}
@@ -1190,20 +1190,20 @@ def _datos_extra(p: pd.DataFrame, eqs, liga: str, st: dict) -> list[dict]:
         return out
 
     def casa_fuera():
-        for es_casa, txt in ((True, "en casa: nadie ha sumado tantos en su estadio."),
-                             (False, f"lejos de casa: el mejor visitante de {liga}.")):
+        for es_casa, sufijo, txt in ((True, " en casa", "nadie ha sumado tantos en su estadio."),
+                                     (False, " fuera de casa", f"el mejor visitante de {liga}.")):
             v = {}
             for t, c, a, b, _ in filas:
                 if c == es_casa:
                     v[t] = v.get(t, 0) + _pts(a, b)
             u = _unico(v)
             if u and u[1] >= 6:
-                mete(u[0], _pl(u[1], "punto", "puntos"), txt)
+                mete(u[0], _pl(u[1], "punto", "puntos") + sufijo, txt)
 
     def goles():
         u = _unico({t: st[t]["gf"] for t in st})
         if u:
-            mete(u[0], _pl(u[1], "gol", "goles"), f"marcados: el equipo más goleador de {liga}.")
+            mete(u[0], _pl(u[1], "gol", "goles") + " marcados", f"el equipo más goleador de {liga}.")
         u = _unico({t: st[t]["gc"] for t in st}, alto=False)
         if u:
             mete(u[0], _pl(u[1], "gol encajado", "goles encajados"), f"en {st[u[0]]['pj']} partidos: la defensa menos goleada de {liga}.")
@@ -1229,15 +1229,15 @@ def _datos_extra(p: pd.DataFrame, eqs, liga: str, st: dict) -> list[dict]:
             sin[t] = n
         u = _unico(gan)
         if u and u[1] >= 3:
-            mete(u[0], _pl(u[1], "victoria", "victorias"), f"seguidas: la mejor racha que hay ahora en {liga}.")
+            mete(u[0], _pl(u[1], "victoria", "victorias") + " seguidas", f"la mejor racha que hay ahora en {liga}.")
         u = _unico(sin)
         if u and u[1] >= 5:
-            mete(u[0], _pl(u[1], "partido", "partidos"), "sin ganar: todavía no conoce la victoria esta temporada." if u[1] == pj[u[0]]
-                 else f"seguidos sin ganar: la racha más larga que hay ahora en {liga}.")
+            mete(u[0], _pl(u[1], "partido", "partidos") + " sin ganar", "todavía no conoce la victoria esta temporada." if u[1] == pj[u[0]]
+                 else f"la racha más larga que hay ahora en {liga}.")
         forma = {t: sum(_pts(a, b) for _, a, b in sorted(L, key=lambda x: x[0])[-5:]) for t, L in res.items()}
         u = _unico(forma)
         if u and u[1] >= 10:
-            mete(u[0], f"{u[1]} de 15", f"puntos en los últimos cinco partidos: nadie llega tan en forma.")
+            mete(u[0], f"{u[1]} de 15 puntos", "en los últimos cinco partidos: nadie llega tan en forma.")
 
     def empates():
         v = {}
@@ -1245,7 +1245,7 @@ def _datos_extra(p: pd.DataFrame, eqs, liga: str, st: dict) -> list[dict]:
             v[t] = v.get(t, 0) + (a == b)
         u = _unico(v)
         if u and u[1] >= 5:
-            mete(u[0], _pl(int(u[1]), "empate", "empates"), "en lo que va de temporada: nadie ha empatado tantas veces.")
+            mete(u[0], _pl(int(u[1]), "empate", "empates"), "nadie ha empatado tantas veces esta temporada.")
 
     def goleada():
         mejor = sorted(((a - b, a, t, r) for t, c, a, b, r in filas if a > b), key=lambda x: (-x[0], -x[1]))
@@ -1256,7 +1256,7 @@ def _datos_extra(p: pd.DataFrame, eqs, liga: str, st: dict) -> list[dict]:
             mete(t, f"{a}-{a - d}", f"ante {nombres.el(riv)}" + (f" en la jornada {int(j)}" if j == j else "")
                  + ": la goleada más amplia de la temporada.")
 
-    def por_partido(col_f, col_c, nombre, txt_f, txt_c, dec=1, minimo=None):
+    def por_partido(col_f, col_c, nombre, txt_f, txt_c, dec=1, minimo=None, nombre_c=None):
         """Media por partido con los partidos que tienen la cifra; solo si cada equipo la tiene en el 80 % de los suyos."""
         f, c, n = {}, {}, {}
         for t, es_casa, _, _, r in filas:
@@ -1273,17 +1273,17 @@ def _datos_extra(p: pd.DataFrame, eqs, liga: str, st: dict) -> list[dict]:
             mete(u[0], f"{_coma(u[1], dec)}{nombre}", txt_f)
         u = _unico(C, alto=False)
         if u and txt_c:
-            mete(u[0], f"{_coma(u[1], dec)}{nombre}", txt_c)
+            mete(u[0], f"{_coma(u[1], dec)}{nombre_c or nombre}", txt_c)
 
     def tiros():
-        por_partido("hs", "as_", " tiros", "por partido: nadie remata tanto.", "por partido le hacen sus rivales: nadie concede tan pocos.")
+        por_partido("hs", "as_", " tiros por partido", "nadie remata tanto.", "nadie concede tan pocos.", nombre_c=" tiros recibidos por partido")
 
     def corners():
-        por_partido("hc", "ac", " córneres", "a favor por partido: nadie bota tantos.", "")
+        por_partido("hc", "ac", " córneres por partido", "nadie bota tantos.", "")
 
     def xg():
-        por_partido("hxg", "axg", "", "goles esperados por partido: nadie genera tantas ocasiones.",
-                    "goles esperados en contra por partido: nadie deja tan poco a sus rivales.", dec=2)
+        por_partido("hxg", "axg", " goles esperados", "por partido: nadie genera tantas ocasiones.",
+                    "en contra por partido: nadie deja tan poco a sus rivales.", dec=2)
 
     def posesion():
         v, n = {}, {}
@@ -1318,16 +1318,16 @@ def _datos_extra(p: pd.DataFrame, eqs, liga: str, st: dict) -> list[dict]:
         marc = jug[jug.totalGoals.fillna(0) > 0].groupby("team").pid.nunique().to_dict()
         u = _unico(marc)
         if u and u[1] >= 8:
-            mete(u[0], _pl(int(u[1]), "goleador", "goleadores"), "distintos: nadie reparte tanto el gol.")
+            mete(u[0], _pl(int(u[1]), "goleador", "goleadores") + " distintos", "nadie reparte tanto el gol.")
         usados = jug.groupby("team").pid.nunique().to_dict()
         u = _unico(usados, alto=False)
         if u:
-            mete(u[0], _pl(int(u[1]), "jugador", "jugadores"), "ha usado en toda la temporada: nadie repite tanto el equipo.")
+            mete(u[0], _pl(int(u[1]), "jugador usado", "jugadores usados"), "en toda la temporada: nadie repite tanto el equipo.")
         par = ps.groupby("team").saves.sum().to_dict()
         if not ps.saves.isna().all():
             u = _unico({t: int(v) for t, v in par.items()})
             if u and u[1] >= 30:
-                mete(u[0], _pl(u[1], "parada", "paradas"), "de sus porteros: nadie ha tenido que parar tanto.")
+                mete(u[0], _pl(u[1], "parada", "paradas"), "nadie ha tenido que parar tanto como sus porteros.")
 
     def finales():
         G = _goles(p)
@@ -1341,7 +1341,7 @@ def _datos_extra(p: pd.DataFrame, eqs, liga: str, st: dict) -> list[dict]:
                     v[r.home if lado == "home" else r.away] += 1
         u = _unico(v)
         if u and u[1] >= 4:
-            mete(u[0], _pl(u[1], "gol", "goles"), "a partir del minuto 80: nadie marca tanto en el tramo final.")
+            mete(u[0], _pl(u[1], "gol", "goles") + " tras el minuto 80", "nadie marca tanto en el tramo final.")
 
     def descanso():
         if p.hthg.isna().any() or p.htag.isna().any():
@@ -1356,7 +1356,7 @@ def _datos_extra(p: pd.DataFrame, eqs, liga: str, st: dict) -> list[dict]:
             mete(u[0], _pl(u[1], "punto", "puntos"), "si los partidos acabaran en el descanso: sería el líder.")
         u = _unico(seg)
         if u and u[1] >= 10:
-            mete(u[0], _pl(u[1], "gol", "goles"), "en las segundas partes: nadie marca tanto después del descanso.")
+            mete(u[0], _pl(u[1], "gol", "goles") + " en las segundas partes", "nadie marca tanto después del descanso.")
 
     def rachas_gol():
         res = {}
@@ -1369,15 +1369,15 @@ def _datos_extra(p: pd.DataFrame, eqs, liga: str, st: dict) -> list[dict]:
             cero[t] = next((i for i, (_, b) in enumerate(reversed(L)) if b > 0), len(L))
         u = _unico(marca)
         if u and u[1] >= 6:
-            mete(u[0], _pl(u[1], "partido", "partidos"), f"seguidos marcando: la racha más larga que hay ahora en {liga}.")
+            mete(u[0], _pl(u[1], "partido", "partidos") + " seguidos marcando", f"la racha más larga que hay ahora en {liga}.")
         u = _unico(cero)
         if u and u[1] >= 3:
-            mete(u[0], _pl(u[1], "partido", "partidos"), "seguidos sin encajar: nadie lleva tanto con la portería a cero.")
+            mete(u[0], _pl(u[1], "partido", "partidos") + " seguidos sin encajar", "nadie lleva tanto con la portería a cero.")
 
     def diferencia():
         u = _unico({t: st[t]["gf"] - st[t]["gc"] for t in st})
         if u and u[1] > 0:
-            mete(u[0], f"+{u[1]}", f"de diferencia de goles: la mejor de {liga}.")
+            mete(u[0], f"+{u[1]} de diferencia de goles", f"la mejor de {liga}.")
 
     for f in (casa_fuera, goles, rachas, empates, goleada, tiros, corners, xg, posesion, tarjetas, plantilla, finales,
               descanso, rachas_gol, diferencia):

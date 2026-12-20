@@ -109,11 +109,20 @@ def cargar() -> tuple[pd.DataFrame, dict]:
     M["hthg"], M["htag"] = hh, ha
     # 17/12/2026: ESPN pone a toda una jornada sin fijar el mismo día y la misma hora (domingo a las 21:00): con cuatro o
     # más partidos por jugar a la misma hora, día y hora están por confirmar (como las jornadas sin hora de Primera).
-    k = ~M.played
-    n = M[k].groupby([M.date.dt.date, M.time]).match_id.transform("size")
-    M["pc"] = False
-    M.loc[n.index, "pc"] = n >= 4
+    M["pc"] = por_confirmar(M)
     return M.sort_values("date").reset_index(drop=True), R
+
+
+def por_confirmar(M: pd.DataFrame) -> pd.Series:
+    """True en los partidos por jugar cuyo día y hora están por confirmar: cuatro o más a la misma hora el mismo día
+    (misma regla en el panel de Liga F y en la Portada). `M` lleva `date` (con o sin zona) y `played`."""
+    hora = M.date.dt.strftime("%H:%M")
+    out = pd.Series(False, index=M.index)
+    k = ~M.played.astype(bool)
+    if k.any():
+        n = M[k].groupby([M.date[k].dt.date, hora[k]]).date.transform("size")
+        out.loc[n.index] = n >= 4
+    return out
 
 
 def player_stats(M: pd.DataFrame, R: dict) -> pd.DataFrame:
@@ -1004,6 +1013,9 @@ JUG_JS = r"""<script>
 
 # --------------------------------------------------------------------------------------------------- CSS propio
 CSS_LF = """
+.jmain .apc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
+.jmain .apc > h4, .jmain .apc > .apc-n { grid-column: 1 / -1; }
+@media (max-width: 700px) { .jmain .apc { grid-template-columns: minmax(0, 1fr); } }
 /* Liga F (17/12/2026): «Partido de la jornada» con los colores de los dos clubes, sin foto */
 /* «Partido de la jornada» en el bloque «Estadio» de Primera (18/12/2026): enlace entero, sin subrayado */
 /* cabecera de equipo con el color del club (no hay fotos de sus campos), como la de Primera con foto (18/12/2026) */
@@ -1043,7 +1055,7 @@ a.lh-cc:hover { background: #f2f6fa; }
 .jd > a.lh { margin-top: 0; }
 /* cabecera de la ficha sin foto: los colores de los dos clubes a los lados */
 .fh-ph.lf::before { background: linear-gradient(105deg, var(--ch) 0 22%, transparent 22.2%), linear-gradient(105deg, transparent 77.8%, var(--ca) 78%) !important; opacity: .55 !important; }
-.lf-vid .vcard { max-width: 560px; }
+.lf-vid .vcard { max-width: 760px; margin: 0 auto; }   /* sin texto al lado, el vídeo ocupa el ancho y va centrado (20/12/2026) */
 .lf-fo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .lf-fo h4, .lf-xis h4 { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; font: 700 14px var(--display); text-transform: uppercase; color: var(--navy); }
 .lf-r { list-style: none; margin: 0; padding: 0; }
@@ -1114,7 +1126,26 @@ FEMENINO_TODO = [("Jugadores habituales a los que una amarilla más les cuesta",
                  ("${fx.k ? 'portero' : 'jugador'}", "${fx.k ? 'portera' : 'jugadora'}"), ("Busca un ${fx.k", "Busca una ${fx.k"),
                  ('aria-label="Jugador con el que com', 'aria-label="Jugadora con la que com'), ("'Ningún portero'", "'Ninguna portera'"),
                  ("la tabla con todos los porteros", "la tabla con todas las porteras"), (">Goleadores<", ">Goleadoras<"),
-                 ("POR: 'Portero'", "POR: 'Portera'"), ("DEL: 'Delantero'", "DEL: 'Delantera'")]
+                 ("POR: 'Portero'", "POR: 'Portera'"), ("DEL: 'Delantero'", "DEL: 'Delantera'"),
+                 ("← Volver al jugador", "← Volver a la jugadora")]
+# 20/12/2026: posiciones en femenino (el globo de las jugadoras en los onces sale de jugadores.POS, en masculino); con límite
+# de palabra para no tocar otras palabras, y solo las posiciones con la inicial en mayúscula (son rótulos, no frases)
+POS_FEM = [(re.compile(r"\bPorteros\b"), "Porteras"), (re.compile(r"\bPortero\b"), "Portera"),
+           (re.compile(r"\bDelantero centro\b"), "Delantera centro"), (re.compile(r"\bDelanteros\b"), "Delanteras"),
+           (re.compile(r"\bDelantero\b"), "Delantera"),
+           (re.compile(r"\b(Lateral|Carrilero|Interior) izquierdo\b"), r"\1 izquierda"),
+           (re.compile(r"\b(Lateral|Carrilero|Interior) derecho\b"), r"\1 derecha"),
+           (re.compile(r"\bExtremo (izquierdo|derecho)\b"), lambda m: "Extrema " + ("izquierda" if m.group(1) == "izquierdo" else "derecha")),
+           (re.compile(r"\bExtremo\b"), "Extrema"), (re.compile(r"\bMediocentro defensivo\b"), "Mediocentro defensiva"),
+           (re.compile(r"\bapercibidos\b"), "apercibidas")]
+
+
+def _posiciones_fem(h: str) -> str:
+    for rx, rep in POS_FEM:
+        h = rx.sub(rep, h)
+    return h
+
+
 LIGAF_TEMP = [("Campeón ", "Campeona "), ("Top 4 ", "Champions "), ("de ser campeón", "de ser campeona"),
               ("quedar entre los cuatro primeros", "quedar entre los tres primeros (las plazas de la Champions)")]
 
@@ -1188,7 +1219,12 @@ def build() -> str:
         c_j.append((f"{LC['jugados']}<small>/{LC['total']}</small>", "partidos jugados"))
         st_jornada = R.vstage(temp_n, f"Jornada <b>{md_def}</b>", c_j, extra=nav, tid="jtitle")
         lado = _ley_lf(R.standings_html(M)) + R.leaders_html(M)
-        lado = lado.replace("<h5>Ganando<small>victorias seguidas</small>", "<h5>Ganando<small>victorias seguidas</small>")
+        # 20/12/2026: «A una amarilla» (con su estilo) pasa debajo de la lista de partidos: la columna de la derecha se quedaba
+        # 1.500 px más larga que la de la izquierda
+        _i = lado.find("<div class='box ldr apc'>")
+        debajo = ""
+        if _i >= 0:
+            lado, debajo = lado[:_i], lado[_i:]
         # Temporada
         c_t = []
         if not sim.empty:
@@ -1271,6 +1307,7 @@ def build() -> str:
   <div class="jgrid"><div class="jmain">
   <section id="jornadas">{blocks}</section>
   <p class="note">Las probabilidades salen de los goles que marca y encaja cada equipo en sus últimos partidos y de la ventaja de jugar en casa.</p>
+  {debajo}
   </div>
   <aside class="jside">{lado}</aside></div>
 </div>
@@ -1296,6 +1333,7 @@ def build() -> str:
 {JUG_JS}{js_nav}{busca_js}{TX.JS}{FX.JS}{NAV.JS}{pildora}{NAV.JS_PILDORA}"""
         page = R.es_texto(R.es_decimals(page), flechas=False)
         page = _cambia(page, FEMENINO_TODO)   # 18/12/2026: textos comunes con Primera que aquí van en femenino
+        page = _posiciones_fem(page)
         page = crests.with_crests(page)
     from . import fotos
     page = fotos.solo_usadas(page)
