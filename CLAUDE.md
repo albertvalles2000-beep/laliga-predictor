@@ -373,3 +373,15 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   entrenadores»** (el historial que el 9/12 no quería, ahora sí): formato **A «Tabla de pizarra»** con V, E y D **solo en
   número** (sin barras ni cuadritos), en **listado que se puede filtrar** (periodo, orden, sin interinos), plegado con una
   frase a la vista. No eligió la tira por temporadas (B), «Recorrido» con cuadritos (C), cromos (D) ni el ranking (E).
+- Ficha del partido sin jugar, **orden nuevo** (20/12/2026, boceto aprobado: «que no sea todo plegado, que tenga un orden y
+  un patrón»). Patrón: cada bloque con su título y lo principal a la vista (**ningún bloque es solo un botón**); solo se
+  pliega el detalle largo dentro de un bloque; cada dato, una vez por pestaña; mismas piezas para lo mismo; todo nombre
+  pulsable. **Resumen**: «El partido en 30 segundos» (lo que se llamaba «El planteamiento»; el nombre lo pidió él),
+  abierto y con nombres pulsables, junto a Claves en números · Once probable y Bajas (con título) · Cómo llegan · Cara a
+  cara y En juego hoy · El duelo (bloque normal, abierto) · En la prensa (abierto, abajo, con todas las noticias plegadas)
+  · la nota del once. **Análisis**: La actualidad (antes «El contexto», arriba y abierta, sin cajas pastel) · Dónde se
+  decide y Cómo puede ir (tarjetas cortas y el texto de la previa debajo, una sola vez) · Dónde puede fallar · Lo que
+  esperamos (cinco cifras y tesis) · Cómo juega cada uno · Los onces (sin bajas) · A favor y en contra, todo abierto.
+  **Apuestas**: billete · «Lo más seguro» (antes «Otras opciones probables», con raya ámbar y Anton) · Combinadas
+  abiertas (la combinada a la carta, plegada) · Jugadores con los tres primeros a la vista. En Todos los mercados, «El
+  cruce» deja solo «Lo que más destaca» y un enlace a «A favor y en contra». Después, el mismo patrón en la ficha jugada.
