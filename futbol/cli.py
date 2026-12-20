@@ -482,10 +482,6 @@ def cmd_refrescar(args):
     import sys
     from . import prepartidos
     k = prepartidos.cerca()
-    if k:
-        print(f"Refresco aplazado: el prepartido automático del turno de las {prepartidos.madrid(k)} está al caer o en marcha "
-              "y republica él los paneles. No se refresca ni se publica nada en esta pasada.")
-        return
     t0 = time.time()
     py = [sys.executable, "-m", "futbol"]
     steps = [("Resultados, calendario, cuotas y noticias de Primera", py + ["ingest-rapido"]),
@@ -501,6 +497,11 @@ def cmd_refrescar(args):
              ("Quiniela", py + ["quiniela-panel"]),
              ("Liga F", py + ["ligaf"]),
              ("Portada", py + ["portada"])]
+    if k:
+        print(f"Refresco de Primera, Segunda y la Portada aplazado: el prepartido automático del turno de las {prepartidos.madrid(k)} "
+              "está al caer o en marcha y republica él Primera y Segunda. Se refrescan solo Liga F y la Quiniela, que él no toca.")
+        steps = [("Quiniela", py + ["quiniela-panel"]),
+                 ("Liga F", py + ["ligaf"])]
     fallos = []
     for name, cmd in steps:
         t = time.time()

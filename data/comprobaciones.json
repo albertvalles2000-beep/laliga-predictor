@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-20T16:08:05.241041+01:00",
+ "hecho": "2026-12-20T16:19:33.507003+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -20,16 +20,6 @@
    "nivel": "ok",
    "donde": "Segunda",
    "texto": "Probabilidades coherentes en 5 partidos (última predicción)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Liga F",
-   "texto": "Datos de hace 17 h (límite 12 h)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Lista de la quiniela",
-   "texto": "Datos de hace 13 h (límite 12 h)."
   },
   {
    "nivel": "ok",
