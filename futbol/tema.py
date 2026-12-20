@@ -838,8 +838,10 @@ CSS_RACHA = """
 .rcg-pop .rcg-k.fG { background: #2e7d4f; } .rcg-pop .rcg-k.fE { background: #7c8894; } .rcg-pop .rcg-k.fP { background: #c0392b; }
 .rcg-pop .rcg-t { min-width: 0; display: flex; align-items: center; gap: 8px; }
 .rcg-pop .rcg-tn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rcg-pop .rcg-e { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; }
-.rcg-pop .rcg-t small { display: block; font-size: 11px; color: #c9d6e2; }
+.rcg-pop .rcg-e { flex: none; display: grid; place-items: center; width: 28px; height: 28px; }
+.rcg-pop .rcg-t small { display: flex; align-items: center; gap: 0; font-size: 11px; color: #c9d6e2; }
+.rcg-pop .rcg-lg { display: inline-flex; width: 14px; height: 14px; color: #c9d6e2; }
+.rcg-pop .rcg-lg svg { width: 14px; height: 14px; display: block; }
 .rcg-pop .rcg-s { font: 400 18px/1 'Anton', var(--titular, sans-serif); letter-spacing: .02em; }
 .rcg-pop .rcg-d { font-size: 11.5px; color: #c9d6e2; text-align: right; }
 .rcg-pop .rcg-u { margin-left: 6px; padding: 1px 5px; background: #f0b23e; color: #12263a; font: 700 9.5px 'Roboto Condensed', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
@@ -849,6 +851,8 @@ CSS_RACHA = """
 JS_RACHA = """<script>(() => {
   // la racha en globo: al pulsar un cuadrito, los cinco partidos con su rival, marcador, fecha y la ficha (18/12/2026)
   let pop = null, de = null;
+  const ICO_C = '<span class="rcg-lg" title="En casa" aria-label="En casa" role="img"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5V14H10v-4H6v4H2z" fill="currentColor"/></svg></span>';
+  const ICO_F = '<span class="rcg-lg" title="Fuera" aria-label="Fuera" role="img"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15 8.6v-1.3L9.4 4.2V1.6C9.4.9 8.8.4 8 .4s-1.4.5-1.4 1.2v2.6L1 7.3v1.3l5.6-1.6v3.5L5 11.6v1.1l3-.8 3 .8v-1.1l-1.6-1.1V7z" fill="currentColor"/></svg></span>';
   const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
   const cierra = () => { if (pop) { pop.remove(); pop = null; de = null; } };
   function abre(fm) {
@@ -858,7 +862,7 @@ JS_RACHA = """<script>(() => {
     if (!is.length) return;
     const fila = i => {
       const d = i.dataset, dentro = `<span class="rcg-k f${d.l === "V" ? "G" : d.l === "E" ? "E" : "P"}">${esc(d.l)}</span>` +
-        `<span class="rcg-t">${d.k ? `<span class="rcg-e"><i class="crx crx-${esc(d.k)}" style="--s:20px" aria-hidden="true"></i></span>` : ""}<span class="rcg-tn">${esc(d.r)}<small>${d.c === "c" ? "En casa" : "Fuera"}${+d.n === 0 ? '<span class="rcg-u">Último</span>' : ""}</small></span></span>` +
+        `<span class="rcg-t">${d.k ? `<span class="rcg-e"><i class="crx crx-${esc(d.k)}" style="--s:26px" aria-hidden="true"></i></span>` : ""}<span class="rcg-tn">${esc(d.r)}<small>${d.c === "c" ? ICO_C : ICO_F}${+d.n === 0 ? '<span class="rcg-u">Último</span>' : ""}</small></span></span>` +
         `<span class="rcg-s">${esc(d.s)}</span><span class="rcg-d">${esc(d.d)}</span>`;
       return d.p ? `<a href="#${esc(d.p)}">${dentro}</a>` : `<div class="rcg-r">${dentro}</div>`;
     };
