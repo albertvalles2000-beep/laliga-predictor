@@ -13,6 +13,7 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
+from .config import SEGUNDA
 from .features import feature_columns
 
 warnings.filterwarnings("ignore", category=UserWarning)
@@ -52,6 +53,37 @@ CONTINUOUS = {"hposs"}   # media y desviación típica (normal), no binomial neg
 # +3,7 y +2,3 %, mejora en 9 de 12 temporadas y más/menos de tarjetas en derbis -11,7 y -5,9 % de log-loss. Se multiplican
 # las tarjetas esperadas de los dos equipos; las faltas NO cambian. Los filiales (Real Sociedad B, Celta B...) no cuentan.
 DERBI_TARJETAS = 1.20
+
+# Hora y día del partido (20/12/2026): faltas del partido en Primera × factor; ECM de los partidos afectados −2,13 / −1,81 %
+# (prueba 2024-26 / 2022-24), −1,29 / −1,06 % en todos, −4,0 % en 2026-27. Tarjetas, córners y Segunda, no.
+HORA_FALTAS = {"temprano": 1.034, "noche": 0.975, "entre": 0.985}
+
+
+def franja_dia(df: pd.DataFrame):
+    """(temprano, noche, entre): booleanos por partido. Hora de Madrid: antes de las 16:00, desde las 20:00, lunes a jueves.
+    Sin hora conocida no hay factor; si algo falla, todo False."""
+    n = len(df)
+    nada = (np.zeros(n, bool), np.zeros(n, bool), np.zeros(n, bool))
+    try:
+        from . import db
+        from .recap import kickoff_utc
+        d = df
+        if "date" not in d or "time" not in d:
+            m = db.load_matches()[["match_id", "date", "time"]].drop_duplicates("match_id").set_index("match_id")
+            d = pd.DataFrame({"date": df.match_id.map(m.date).to_numpy(), "time": df.match_id.map(m.time).to_numpy()})
+        d = pd.DataFrame({"date": pd.to_datetime(d["date"]).to_numpy(), "time": d["time"].to_numpy()})
+        t = d["time"].astype(object)
+        conocida = (t.notna() & t.astype(str).str.strip().ne("") & t.astype(str).str.lower().ne("nan")
+                    & t.astype(str).str.lower().ne("none")).to_numpy()
+        ko = kickoff_utc(d).dt.tz_convert("Europe/Madrid")
+        ok = conocida & ko.notna().to_numpy()
+        h = (ko.dt.hour + ko.dt.minute / 60).to_numpy(float)
+        dow = ko.dt.dayofweek.to_numpy(float)
+        return (ok & (h < 16), ok & (h >= 20), ok & (dow <= 3))
+    except Exception:
+        return nada
+
+
 DERBIS_CLASICOS = {frozenset(p) for p in (
     ("Real Madrid", "Atlético de Madrid"), ("Barcelona", "Espanyol"), ("Sevilla", "Real Betis"),
     ("Athletic Club", "Real Sociedad"), ("Valencia", "Levante"), ("Valencia", "Villarreal"),
@@ -175,11 +207,15 @@ class MLModels:
             out.append(pd.DataFrame({"match_id": ids, "market": mk, "outcome": pos, "value": p}))
             out.append(pd.DataFrame({"match_id": ids, "market": mk, "outcome": neg, "value": 1 - p}))
         derbi = np.array([es_derbi(h, a) for h, a in zip(df.home, df.away)]) if "home" in df else np.zeros(len(df), bool)
+        temprano, noche, entre = franja_dia(df) if "fouls" in self.models and not SEGUNDA else (None,) * 3
         for name in STATS:
             if name in self.models:
                 mu = self.models[name].predict(Xc(name))
                 if name in ("hcards", "acards"):   # único sitio: de aquí salen todos los mercados de tarjetas
                     mu = np.where(derbi, mu * DERBI_TARJETAS, mu)
+                if name == "fouls" and not SEGUNDA:   # solo el total de faltas del partido, solo Primera
+                    mu = (mu * np.where(temprano, HORA_FALTAS["temprano"], 1) * np.where(noche, HORA_FALTAS["noche"], 1)
+                          * np.where(entre, HORA_FALTAS["entre"], 1))
                 out.append(pd.DataFrame({"match_id": ids, "market": "EXP", "outcome": name, "value": mu}))
                 out.append(pd.DataFrame({"match_id": ids, "market": "DISP", "outcome": name,
                                          "value": self.alpha[name]}))
