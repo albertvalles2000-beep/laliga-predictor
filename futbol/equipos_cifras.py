@@ -146,6 +146,7 @@ def seccion(pl: pd.DataFrame, tb: pd.DataFrame) -> str:
 CSS = """
 /* Equipos en cifras (20/12/2026, boceto A): ranking por cifra a la vista y la tabla completa plegada debajo */
 .eqc > *, .eqc details.pl-dd, .eqc .pl-in { min-width: 0; max-width: 100%; }   /* la sección es una rejilla: sin esto la tabla ancha la ensancha */
+.eqc .nu { text-transform: none; }   /* «xG» se escribe así, no «XG» */
 .eqc .eqc-intro { margin: 0 0 12px; }
 .eqc .eqc-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
 .eqc .eqc-chips button { flex: none; min-height: 40px; padding: 0 12px; border: 0; background: #f1f4f8; color: #12263a; cursor: pointer;
@@ -226,7 +227,7 @@ CSS = """
 @media (max-width: 460px) {
   .eqc .eqc-ctrls { gap: 8px; }
   .eqc .eqc-seg button { padding: 0 9px; font-size: 11.5px; letter-spacing: .04em; }
-  .eqc .eqc-row { grid-template-columns: 24px 20px minmax(64px, 92px) minmax(0, 1fr) 52px; gap: 6px; }
+  .eqc .eqc-row { grid-template-columns: 24px 20px minmax(64px, 106px) minmax(0, 1fr) 52px; gap: 6px; }
   .eqc .eqc-row .v { font-size: 14px; }
 }
 """
@@ -244,6 +245,7 @@ JS = r"""<script>
     const p = Number(v).toFixed(d).split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     return p.join(',') + (pct ? ' %' : '');
   };
+  const nm = cf => cf.k === 'xg' ? '<span class="nu">xG</span>' : esc(cf.n);
   const cifra = k => CF.find(c => c.k === k);
   const st = {cifra: CF.some(c => c.k === 'c') ? 'c' : CF[0].k, lado: 'f', modo: 'm', sitio: 'todos', orden: 'desc'};
   const stB = {lado: 'f', modo: 'm', col: 'pts', asc: false};
@@ -262,7 +264,7 @@ JS = r"""<script>
     let h = '';
     CF.forEach(cf => {
       if (cf.g) h += `<span class="grp">${esc(cf.g)}</span>`;
-      h += `<button type="button" data-k="${cf.k}" aria-pressed="${cf.k === st.cifra}">${esc(cf.n)}</button>`;
+      h += `<button type="button" data-k="${cf.k}" aria-pressed="${cf.k === st.cifra}">${nm(cf)}</button>`;
     });
     q('eqc-chips').innerHTML = h;
   }
@@ -323,7 +325,7 @@ JS = r"""<script>
     let h = `<div class="eqc-ctrls"><div class="eqc-seg" id="eqc-ladoB" role="group" aria-label="Lado"><button type="button" data-v="f" aria-pressed="${stB.lado === 'f'}">Lo que hace</button><button type="button" data-v="c" aria-pressed="${stB.lado === 'c'}">Lo que le hacen</button></div>`
       + `<div class="eqc-seg" id="eqc-modoB" role="group" aria-label="Por partido o total"><button type="button" data-v="m" aria-pressed="${stB.modo === 'm'}">Por partido</button><button type="button" data-v="t" aria-pressed="${stB.modo === 't'}">Total</button></div></div>`
       + `<div class="eqc-tw"><table class="eqc-t"><thead><tr><th class="l">#</th><th class="l eq">Equipo</th><th${th('pj')}>PJ</th><th${th('pts')}>Pts</th>`
-      + CF.map(cf => `<th${th(cf.k)}>${esc(J.cfg.colN[cf.k])}<small>${esc(sub(cf))}</small></th>`).join('') + `<th${th('cs')}>Porterías<small>a cero</small></th></tr></thead><tbody>`;
+      + CF.map(cf => `<th${th(cf.k)}>${cf.k === 'xg' ? '<span class="nu">xG</span>' : esc(J.cfg.colN[cf.k])}<small>${esc(sub(cf))}</small></th>`).join('') + `<th${th('cs')}>Porterías<small>a cero</small></th></tr></thead><tbody>`;
     L.forEach((x, i) => {
       const cl = c => stB.col === c ? (i < 3 ? ' class="p' + (i + 1) + '"' : ' class="on"') : '';
       h += `<tr style="--i:${i}"><td class="rk">${i + 1}</td><td class="l eq"><span>${escudo(x.t)}<a class="eq-lk" href="${esc(rows[x.t].querySelector('a').getAttribute('href'))}">${esc(CORTO[x.t])}</a></span></td>`
