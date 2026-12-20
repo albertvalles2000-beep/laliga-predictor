@@ -231,8 +231,13 @@ def _ts(s: str | None) -> pd.Timestamp | None:
         return None
 
 
+# Interinos que Wikidata no marca como tales (pedido por el usuario el 20/12/2026): por Q del entrenador.
+# Voro (Salvador González Marco) siempre fue interino en el Valencia.
+INTERINOS_Q = {"Q460497"}
+
+
 def _interino(x: dict) -> bool:
-    return any(re.search(r"interin|caretaker", r, re.I) for r in x.get("rol") or [])
+    return x.get("q") in INTERINOS_Q or any(re.search(r"interin|caretaker", r, re.I) for r in x.get("rol") or [])
 
 
 def _etapas_equipo(team: str) -> list[dict]:
