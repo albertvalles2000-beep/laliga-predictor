@@ -1,6 +1,16 @@
 {
- "hecho": "2026-12-20T13:31:55.316687+01:00",
+ "hecho": "2026-12-20T15:40:52.046797+01:00",
  "resultados": [
+  {
+   "nivel": "error",
+   "donde": "Primera",
+   "texto": "Sin resultado cargado: Rayo Vallecano-Málaga"
+  },
+  {
+   "nivel": "error",
+   "donde": "Segunda",
+   "texto": "Sin resultado cargado: Albacete-Mallorca"
+  },
   {
    "nivel": "ok",
    "donde": "Primera",
@@ -14,17 +24,22 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Probabilidades coherentes en 6 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 5 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Probabilidades coherentes en 6 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 5 partidos (última predicción)."
   },
   {
    "nivel": "aviso",
    "donde": "Liga F",
-   "texto": "Datos de hace 14 h (límite 12 h)."
+   "texto": "Datos de hace 16 h (límite 12 h)."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Lista de la quiniela",
+   "texto": "Datos de hace 13 h (límite 12 h)."
   },
   {
    "nivel": "ok",
@@ -63,18 +78,18 @@
   },
   {
    "nivel": "ok",
-   "donde": "Primera · Rayo Vallecano - Málaga",
+   "donde": "Primera · Celta de Vigo - Atlético de Madrid",
    "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   },
   {
    "nivel": "ok",
-   "donde": "Segunda · Albacete - Mallorca",
+   "donde": "Segunda · Tenerife - Real Oviedo",
    "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   },
   {
    "nivel": "ok",
    "donde": "Prepartidos",
-   "texto": "6 turnos programados en las próximas 72 horas."
+   "texto": "5 turnos programados en las próximas 72 horas."
   },
   {
    "nivel": "ok",

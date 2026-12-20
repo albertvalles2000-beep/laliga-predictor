@@ -46,19 +46,6 @@
  },
  "rows": [
   {
-   "home": "Rayo Vallecano",
-   "away": "Málaga",
-   "mid": "2026-27_RayoVallecano_Málaga",
-   "sid": "p-2026-27-rayovallecano-malaga",
-   "ko": "2026-12-20 14:00:00+01:00",
-   "score": null,
-   "p": [
-    0.618639091535782,
-    0.21189618651994432,
-    0.16946472194427362
-   ]
-  },
-  {
    "home": "Celta de Vigo",
    "away": "Atlético de Madrid",
    "mid": "2026-27_CeltadeVigo_AtléticodeMadrid",
@@ -66,9 +53,9 @@
    "ko": "2026-12-20 16:15:00+01:00",
    "score": null,
    "p": [
-    0.2309641299041084,
-    0.2671302243307146,
-    0.501905645765177
+    0.2507362188595101,
+    0.27573334938007804,
+    0.47353043176041193
    ]
   },
   {
@@ -122,6 +109,15 @@
     0.25244580156093177,
     0.24306801856096477
    ]
+  },
+  {
+   "home": "Rayo Vallecano",
+   "away": "Málaga",
+   "mid": "2026-27_RayoVallecano_Málaga",
+   "sid": "p-2026-27-rayovallecano-malaga-final",
+   "ko": "2026-12-20 14:00:00+01:00",
+   "score": null,
+   "p": null
   },
   {
    "home": "Barcelona",
@@ -780,17 +776,17 @@
   }
  ],
  "pick": {
-  "mid": "2026-27_RayoVallecano_Málaga",
-  "home": "Rayo Vallecano",
-  "away": "Málaga",
-  "label": "Hándicap asiático: Málaga +1,5",
-  "prob": 0.6388060063711215,
-  "fair": 1.5654204719844773,
-  "odds": 1.5160683568262339,
+  "mid": "2026-27_Deportivo_RealMadrid",
+  "home": "Deportivo",
+  "away": "Real Madrid",
+  "label": "Hándicap asiático: Deportivo +2,5",
+  "prob": 0.6338282626478107,
+  "fair": 1.577714436119511,
+  "odds": 1.5274067204714337,
   "real": false,
   "value": false,
-  "sid": "p-2026-27-rayovallecano-malaga",
-  "porque": "El Málaga no pierde por más de un gol algo más de seis de cada diez veces.",
+  "sid": "p-2026-27-deportivo-realmadrid",
+  "porque": "El Dépor no pierde por más de dos goles algo más de seis de cada diez veces.",
   "nivel": ""
  },
  "apuestas": {
@@ -1913,7 +1909,7 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-20T13:30:43.408365+01:00",
+ "updated": "2026-12-20T15:33:45.741533+01:00",
  "datos": [
   {
    "t": "Barcelona",

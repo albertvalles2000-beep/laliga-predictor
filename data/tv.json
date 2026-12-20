@@ -210,6 +210,14 @@
     "Cómo ver en TV El partido se podrá ver por DAZN y LaLiga TV Bar."
    ],
    "error": null
+  },
+  "https://as.com/futbol/primera/a-que-hora-es-el-deportivo-real-madrid-horario-tv-donde-y-como-ver-laliga-ea-sports-f202612-n/": {
+   "src": "AS",
+   "fecha": "2026-12-20T12:12",
+   "titulo": "¿A qué hora es el Deportivo - Real Madrid? Horario, TV, dónde y cómo ver LaLiga EA Sports",
+   "canales": [],
+   "frases": [],
+   "error": "el medio responde 403 (no se insiste ni se falsea el navegador)"
   }
  },
  "partidos": {
@@ -255,7 +263,7 @@
      ]
     ]
    },
-   "visto": "2026-12-20T12:25"
+   "visto": "2026-12-20T14:26"
   }
  }
 }
