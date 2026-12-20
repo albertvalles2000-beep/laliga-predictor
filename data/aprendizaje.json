@@ -370,6 +370,13 @@
    "estado": "descartado",
    "nota": "Derbi clásico (11 pares, ligas juntas, 30 / 32 derbis por periodo) en córners, tiros, posesión del local, empate del 1X2 y más/menos 2,5: ninguna medida cumple el umbral. Córners: real/esperado 0,95, f 1,01 y 0,89 (cambia de signo), ECM +1,6 / +10,4 %. Tiros: real/esperado 0,95 (−1,36 ±0,43 frente al resto), f 0,92 y 0,95, ECM −4,3 / −11,4 % pero mejor solo en 6 de 12 temporadas. Posesión: δ +0,4-0,6 puntos, error absoluto −0,31 / −0,51 %. Empate: 33,8 % real frente a 26,2 % prometido, θ +0,69 y +0,72, log-loss del 1X2 −3,2 / −3,0 % pero 5 de 12 temporadas. Más de 2,5: 39,5 % frente a 49,4 %, log-loss −0,8 / +5,2 %. Pistas: menos tiros, más empates y menos goles en el clásico, estables por periodo pero no por temporada; volver a mirar el empate con θ fijo al cerrar 2026-27.",
    "probado": "2026-12-20"
+  },
+  "paron|1X2, más/menos 2,5 y recuentos": {
+   "primera_vez": "2026-12-20",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Primera, todos los parones (71/92 partidos): 1X2 −0,05/+0,01 %, más/menos 2,5 +5,0/+4,7 %, tiros, faltas y tarjetas cambian de signo o empeoran; córners del visitante ×0,97/0,94, −0,89/−0,51 % pero +0,26 % en 2015-22; 1X2 de Navidad θ −0,27/−0,35, −1,23/−0,69 % con 14 y 10 partidos. Segunda (solo Navidad, 22 partidos por periodo): nada pasa. 4 de 63 combinaciones pasan solo en Primera: azar",
+   "probado": "2026-12-20"
   }
  },
  "semanas": [
