@@ -134,8 +134,18 @@ def build(matches: pd.DataFrame, fichas: set) -> str:
             if v.strip() == nombre and k in set(futuros.match_id):
                 f = futuros[futuros.match_id == k].iloc[0]
                 hr = f"#{R.slug(k)}" if R.slug(k) in fichas else ""
-                txt = (f"{crests.img(f.home, 26)}<b>{e(N.corto(f.home))} – {e(N.corto(f.away))}</b>{crests.img(f.away, 26)}"
-                       f"<small>{e(R.fdate(pd.Timestamp(f.date)))}</small>")
+                # la hora, junto a la fecha, solo si el partido la tiene confirmada (la tabla rellena con 21:00 lo que no sabe)
+                hora = ""
+                try:
+                    if pd.notna(f.get("time")) and str(f.get("time")).strip():
+                        from .recap import kickoff_utc
+                        ko = kickoff_utc(futuros[futuros.match_id == k]).iloc[0]
+                        if pd.notna(ko):
+                            hora = f" · {ko.tz_convert('Europe/Madrid'):%H:%M}"
+                except Exception:
+                    hora = ""
+                txt = (f"<div class='arb-pm'>{crests.img(f.home, 26)}<b>{e(N.corto(f.home))} – {e(N.corto(f.away))}</b>{crests.img(f.away, 26)}</div>"
+                       f"<small>{e(R.fdate(pd.Timestamp(f.date)))}{hora}</small>")
                 prox = (f"<a class='arb-px' href='{hr}'><span>Su próximo partido</span>{txt}</a>" if hr
                         else f"<div class='arb-px'><span>Su próximo partido</span>{txt}</div>")
                 break
@@ -173,9 +183,10 @@ CSS = """
 .arb-f b { font: 400 30px/1 var(--titular, "Anton"), sans-serif; color: #12263a; } .arb-f span { font: 600 13.5px/1.3 var(--body); color: #12263a; }
 .arb-f small { font: 500 12px var(--body); color: var(--muted); }
 .arb-l { margin: 12px 0 0; font: 400 15px/1.5 var(--body); }
-.arb-px { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 12px 16px; background: #fff7e6;
+.arb-px { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px 18px; padding: 12px 16px; background: #fff;
   border-left: 4px solid #f0b23e; text-decoration: none; color: #12263a; transition: background-color .15s, box-shadow .15s; }
-a.arb-px:hover { background: #ffefcc; box-shadow: 0 8px 18px -12px rgba(18,38,58,.5); }
+.arb-pm { display: flex; align-items: center; gap: 10px; min-width: 0; } .arb-pm b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+a.arb-px:hover { background: #fbfcfd; box-shadow: 0 8px 18px -12px rgba(18,38,58,.5); }
 .arb-px > span { font: 700 11px var(--display); letter-spacing: .1em; text-transform: uppercase; color: #8a5a00; }
 .arb-px b { font: 700 15px var(--display); text-transform: uppercase; } .arb-px small { font: 500 12.5px var(--body); color: var(--muted); justify-self: end; }
 .arb-ps { display: grid; }
@@ -187,7 +198,7 @@ a.arb-px:hover { background: #ffefcc; box-shadow: 0 8px 18px -12px rgba(18,38,58
 .arb-e:not(.v) { justify-content: flex-end; text-align: right; }
 .arb-t { display: flex; align-items: center; gap: 4px; justify-content: flex-end; font: 700 13px var(--display); }
 .arb-t i { display: inline-block; width: 9px; height: 13px; border-radius: 1px; } .arb-t i.am { background: #f2c230; } .arb-t i.ro { background: #c8102e; margin-left: 4px; }
-@media (max-width: 560px) { .arb-px { grid-template-columns: auto minmax(0, 1fr) auto; } .arb-px > span, .arb-px small { grid-column: 1 / -1; justify-self: start; }
+@media (max-width: 560px) { .arb-px { grid-template-columns: minmax(0, 1fr); } .arb-px > span, .arb-px small { justify-self: start; }
   .arb-p { grid-template-columns: 28px minmax(0, 1fr) 40px minmax(0, 1fr) 44px; gap: 5px; } .arb-e .cr { display: none; } }
 @media (prefers-reduced-motion: no-preference) { .arb-f { animation: mv-up .45s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--i, 0) * 60ms); } }
 """

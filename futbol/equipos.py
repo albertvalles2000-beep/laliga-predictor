@@ -134,14 +134,14 @@ def _resumen(team: str, st: dict, P: dict, tab: pd.DataFrame, form5: int | None)
         d = P.get("goles_vs_xg")
         if d is not None and d == d and abs(d) >= 3:
             out.append(f"Está marcando {'más' if d > 0 else 'menos'} de lo que genera ({'+' if d > 0 else '−'}{abs(d):.0f} goles "
-                       f"sobre su xG en los últimos {P.get('n', 19)} partidos), y eso suele {'corregirse' if d > 0 else 'acabar llegando'}.")
+                       f"sobre su xG en lo que va de temporada), y eso suele {'corregirse' if d > 0 else 'acabar llegando'}.")
         d = P.get("goles_c_vs_xg")
         if d is not None and d == d and abs(d) >= 3:
             # «Atrás concede poco» y luego «encaja más»: no se contradicen, pero hay que decirlo así («aun así»)
             giro = atras and atras[1] == ("poco" if d > 0 else "mucho")
             frase = (f"{'Aun así, encaja' if giro else 'Encaja'} {'más' if d > 0 else 'menos'} de lo que dicen "
                      f"{'esas ocasiones' if giro else 'las ocasiones que concede'}: {abs(d):.0f} goles "
-                     f"{'por encima' if d > 0 else 'por debajo'} de su xG en contra.")
+                     f"{'por encima' if d > 0 else 'por debajo'} de su xG en contra en lo que va de temporada.")
             if atras:
                 out.insert(atras[0], frase)
             else:
@@ -237,6 +237,26 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
     P = {k: (v if (k not in dict((c, 1) for c, *_ in PERFIL) or k in tab.columns) else np.nan) for k, v in P.items()}
     if not (P.get("xg") == P.get("xg") and (P.get("xg") or 0) > 0.3):   # sin xG no hay «marca más de lo que genera»
         P.pop("goles_vs_xg", None); P.pop("goles_c_vs_xg", None)
+    if "goles_vs_xg" in P:
+        # 19/12/2026: la misma base que las casillas de «El equipo en 30 segundos» (la temporada entera, con el xG de la tabla), no
+        # los últimos 19 partidos del perfil: «+18 goles sobre su xG» no cuadraba con 3,26 de xG por partido
+        sv = None
+        if _XG_PARTIDO and {"hxg", "axg"} <= set(pl.columns):
+            mm_ = pl[pl.hxg.notna() & pl.axg.notna()]
+            if len(mm_) >= 5:
+                casa_ = (mm_.home == team).to_numpy()
+                xf, xc = np.where(casa_, mm_.hxg, mm_.axg), np.where(casa_, mm_.axg, mm_.hxg)
+                gf_, gc_ = np.where(casa_, mm_.fthg, mm_.ftag), np.where(casa_, mm_.ftag, mm_.fthg)
+                sv = (float(gf_.sum() - xf.sum()), float(gc_.sum() - xc.sum()), len(mm_))
+        elif not _XG_PARTIDO:
+            tt_ = T[(T.team == team) & (T.season == season)]
+            ok_ = tt_.xg.notna() & tt_.xg_c.notna()
+            if ok_.sum() >= 5:
+                sv = (float(tt_.goles[ok_].sum() - tt_.xg[ok_].sum()), float(tt_.goles_c[ok_].sum() - tt_.xg_c[ok_].sum()), int(ok_.sum()))
+        if sv:
+            P["goles_vs_xg"], P["goles_c_vs_xg"], P["n_suerte"] = sv
+        else:
+            P.pop("goles_vs_xg", None); P.pop("goles_c_vs_xg", None)
     # cabecera
     nxt = m[~m.played & (m.date >= today)].head(1)
     nx_html = ""
@@ -973,16 +993,16 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
   .jp-rc-c { padding: 9px 10px; gap: 10px; } .jp-rc-ces .jp-rc-c { margin-left: 12px; } .jp-rc-hoy .jp-rc-n b { font-size: 21px; } }
 .jp-ss { list-style: none; margin: 0 0 8px; padding: 0; display: grid; }
 /* columnas fijas: todas las filas iguales, sin que el contenido de una mueva las demás */
-.jp-s { display: grid; grid-template-columns: 64px minmax(0, 1.25fr) 70px minmax(48px, 1fr) 342px; gap: 6px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-.jp-ss-gk .jp-s { grid-template-columns: 64px minmax(0, 1.25fr) 70px minmax(48px, 1fr) 440px; }
+.jp-s { display: grid; grid-template-columns: 64px minmax(0, 1.25fr) 70px minmax(48px, 1fr) 390px; gap: 6px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.jp-ss-gk .jp-s { grid-template-columns: 64px minmax(0, 1.25fr) 70px minmax(48px, 1fr) 503px; }
 .jp-st { font: 700 14px var(--display); color: var(--muted); } .jp-s .jp-tl { font: 700 15px var(--display); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .jp-lg { font-size: 12.5px; color: var(--muted); }
-.jp-nums { display: grid; grid-template-columns: 42px 74px 62px 64px 64px; gap: 4px 9px; font-size: 13px; color: var(--muted); white-space: nowrap; } .jp-nums b { color: var(--fg); font: 700 14.5px var(--display); }
-.jp-ss-gk .jp-nums { grid-template-columns: 42px 74px 84px 94px 66px 50px; }
+.jp-nums { display: grid; grid-template-columns: 42px 120px 62px 64px 64px; gap: 4px 9px; font-size: 13px; color: var(--muted); white-space: nowrap; } .jp-nums b { color: var(--fg); font: 700 14.5px var(--display); }
+.jp-ss-gk .jp-nums { grid-template-columns: 42px 120px 84px 94px 66px 50px; }
 @media (max-width: 760px) { .jp-h { grid-template-columns: 1fr; justify-items: start; padding: 20px 18px; gap: 14px; } .jp-ph { width: 104px; height: 104px; } .jp-ring { width: auto; grid-template-columns: auto 1fr; align-items: center; text-align: left; gap: 12px; }
   .jp-ring svg { width: 84px; height: 84px; } .jp-ring b { top: 28px; left: 0; right: auto; width: 84px; text-align: center; font-size: 25px; } .jp-kp { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .jp-k1 { padding: 10px; }
   .jp-ms-g { grid-template-columns: 1fr 1fr; gap: 8px; } .jp-m { padding: 10px; } .jp-ms { font-size: 24px; }
   .jp-s, .jp-ss-gk .jp-s { grid-template-columns: 62px minmax(0, 1fr) 64px; } .jp-s .jp-bar, .jp-s .jp-nums { grid-column: 1 / -1; }
-  .jp-nums { grid-template-columns: 40px 72px repeat(3, minmax(0, 1fr)); gap: 4px 8px; } .jp-ss-gk .jp-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .jp-nums { grid-template-columns: 40px 118px repeat(3, minmax(0, 1fr)); gap: 4px 8px; } .jp-ss-gk .jp-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .jp-r1 { animation: none; } }
 .jv-f { width: 72px; height: 72px; border-radius: 50% !important; border: 3px solid rgba(255,255,255,.85); object-fit: cover; flex: none; }
 .kp1 { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); display: grid; gap: 4px; }
@@ -1035,7 +1055,7 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
   display: flex; flex-direction: column; justify-content: flex-end; }
 .jp-esc li b { font: 400 16px "Anton", var(--display); text-transform: uppercase; letter-spacing: .03em; color: #fff; }
 .jp-esc li span { font-size: 11.5px; color: #c9d6e2; overflow-wrap: anywhere; }
-.jp-esc li.jp-esc-a { background: var(--ambar, #f0b23e); color: #12263a; } .jp-esc li.jp-esc-a span { color: #12263a; }
+.jp-esc li.jp-esc-a { background: var(--ambar, #f0b23e); color: #12263a; } .jp-esc li.jp-esc-a span, .jp-esc li.jp-esc-a b { color: #12263a; }
 .jp-sx-o { grid-column: 1 / -1; color: #c9d6e2; margin: 0; font-size: 13.5px; }
 @media (max-width: 760px) {
   .jp-sx { grid-template-columns: minmax(0, 1fr); padding: 16px; } .jp-sx-k { justify-content: flex-start; } .jp-sx-k b { font-size: 44px; }
@@ -1067,6 +1087,7 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
 .j30-fila { display: flex; flex-wrap: wrap; gap: 8px 4px; align-items: flex-start; }
 .j30-k { display: grid; justify-items: center; align-content: start; gap: 5px; width: 84px; text-align: center; }
 .j30-k > span { font: 600 12px/1.15 "Roboto Condensed", var(--display), sans-serif; color: #14202b; overflow-wrap: anywhere; }
+.j30-k .jp-tag { margin: 0; vertical-align: baseline; }
 .j30-k small { font: 500 11px "Roboto Condensed", var(--display), sans-serif; color: var(--muted); }
 .j30-ar { align-self: flex-start; margin: 10px -2px 0; color: #f0b23e; font: 400 18px "Anton", var(--display), sans-serif; }
 @media (max-width: 560px) {

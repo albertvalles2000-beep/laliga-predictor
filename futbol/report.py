@@ -4,6 +4,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import unicodedata
 
 import numpy as np
 import pandas as pd
@@ -2036,7 +2037,7 @@ def team_named(t: str, home: str, away: str) -> str:
     return (t[:1].upper() + t[1:]) if t[:3] in ("el ", "la ") else t
 
 
-_ADJ_LV = {"gol", "goles", "volumen", "equipo", "acierto", "público", "afición", "campo", "conjunto", "bloque", "juego",
+_ADJ_LV = {"como", "gol", "goles", "volumen", "equipo", "acierto", "público", "afición", "campo", "conjunto", "bloque", "juego",
            "plan", "técnico", "entrenador", "banquillo", "estadio", "grada", "once", "dominio", "peligro", "ataque",
            "presión", "empuje", "ritmo", "ventaja", "tanto", "tantos", "remate", "remates", "tiro", "tiros", "portero",
            "defensa", "afición", "hinchada", "club", "vestuario", "lateral", "central", "delantero", "extremo"}
@@ -3591,7 +3592,8 @@ def estados_css(matches: pd.DataFrame) -> str:
                     f"background:{c};vertical-align:-1px}}")
     if not css:
         return ""
-    return ("<style>" + css + ":is(.bjc,.bjap,.apc,.fe-st-s) a.pl::after,:is(.bjc,.bjap,.apc,.fe-st-s) a.pj .pj-t>b::after{display:none!important}</style>")
+    return ("<style>" + css + ":is(.bjc,.bjap,.apc,.fe-st-s,section.detail[id$='-final'],section.detail[id^='cr-']) a.pl::after,"
+            ":is(.bjc,.bjap,.apc,.fe-st-s,section.detail[id$='-final'],section.detail[id^='cr-']) a.pj .pj-t>b::after{display:none!important}</style>")
 
 
 def apercibidos_liga_html(matches: pd.DataFrame) -> str:
@@ -4829,7 +4831,11 @@ def bajas_equipos(bj: list, equipos: list, vacio: bool = True, aperc: dict | Non
             if b.get("equipo") == t and b["jugador"] not in vistos:
                 vistos.add(b["jugador"])
                 L.append(b)
-        if not L and not vacio and not aperc.get(t):
+        # quien ya está de baja (sancionado o lesionado) no sale también «a una amarilla»
+        _nm = lambda x: re.sub(r"[^a-z ]", "", unicodedata.normalize("NFD", str(x)).lower())
+        _baja = {_nm(j) for j in vistos}
+        ap_t = [j for j in aperc.get(t, []) if _nm(j) not in _baja]
+        if not L and not vacio and not ap_t:
             continue
         body = ""
         for i, b in enumerate(L):     # 14/12/2026 («lo de bajas es muy cutre»): una tarjeta por jugador con el icono de lo que
@@ -4848,9 +4854,9 @@ def bajas_equipos(bj: list, equipos: list, vacio: bool = True, aperc: dict | Non
                      f"<span class='bjc-t'><b>{jl(b['jugador'], t)}</b><span>{e(mo)}</span></span>{vt}</li>")
         n = f"<em class='bjn'>{len(L)}</em>" if L else ""
         ap = ""
-        if aperc.get(t):
+        if ap_t:
             ap = ("<p class='bjap'><i aria-hidden='true'></i><small>A una amarilla</small><span>"
-                  + ", ".join(f"<b>{jl(j, t)}</b>" for j in aperc[t]) + "</span></p>")
+                  + ", ".join(f"<b>{jl(j, t)}</b>" for j in ap_t) + "</span></p>")
         sin = "<p class=bjt-0>Sin bajas confirmadas</p>" if (vacio or not ap) else ""
         out += (f"<div class='bjt'><h5>{crests.img(t, 22)}<span>{e(nombres.corto(t))}</span>{n}</h5>"
                 f"{f'<ul>{body}</ul>' if body else sin}{ap}</div>")
@@ -7308,10 +7314,10 @@ def match_views(res) -> tuple[str, str]:
     {(lambda _col, _ax: f"<div class='lc-wrap'>{_ax}{_col}</div>" if _col else _ax)(_fx_col(r, hour, {**_hx, "ko": k if hour else None, "pg": (g('PG', '1'), g('PG', '2'), g('PG', '0')), "scores": scores, "btts": g('BTTS', 'sí'), "t45": g('T_TOT4.5', 'más')}), analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bj, pg=(g('PG', '1'), g('PG', '2'), g('PG', '0'))))}
   </div>
   {f"""<div class="ftab" data-ft="apuestas" hidden>
-    <h3 class="apm-ft">Nuestra recomendación</h3>{billete_html(r.match_id, r.home, r.away, f"{fdate(k)} · {hour}" if hour else fdate(r.date), cls=" apm-f")}</div>
+    <div class="panel apm-pn"><h3 class="apm-ft">Nuestra recomendación</h3>{billete_html(r.match_id, r.home, r.away, f"{fdate(k)} · {hour}" if hour else fdate(r.date), cls=" apm-f")}</div></div>
     <p class="note">{REC_NOTA}</p>
   </div>""" if _sin_mercados() else f"""<div class="ftab" data-ft="apuestas" hidden>
-    <h3 class="apm-ft">Nuestra recomendación</h3>{billete_html(r.match_id, r.home, r.away, f"{fdate(k)} · {hour}" if hour else fdate(r.date), cls=" apm-f")}</div>
+    <div class="panel apm-pn"><h3 class="apm-ft">Nuestra recomendación</h3>{billete_html(r.match_id, r.home, r.away, f"{fdate(k)} · {hour}" if hour else fdate(r.date), cls=" apm-f")}</div></div>
     <div class="panel"><h3>Otras opciones probables</h3><div class="sc-grid">{picks_html or "<p class=note>Ninguna otra apuesta es lo bastante probable.</p>"}</div></div>
     <div class="panel"><h3>Combinadas del partido, de menos a más riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id, r.home, r.away)}{gen_html(lad.get(r.match_id), sid + "-gen", mid=r.match_id, home=r.home, away=r.away, pares=list(zip(cm.market, cm.outcome)))}</div>
     {f'<div class="panel"><h3>Jugadores</h3>{ph}</div>' if ph else ''}
@@ -7634,12 +7640,26 @@ def cronica_html(r) -> str:
 </div>"""
 
 
-def lectura_html(match_id: str, played: bool = False, partes: bool = False):
+_LECT_MEMO: dict = {}
+
+
+def lectura_memo(match_id: str):
+    """La lectura del último partido pedido: la ficha la usa en su columna, en «El partido en 30 segundos» y en «Cómo puede ir»,
+    y las tres tienen que enseñar las mismas cifras (y calcularla una vez)."""
+    from . import lectura as LE
+    if _LECT_MEMO.get("id") != match_id:
+        _LECT_MEMO.clear()
+        _LECT_MEMO["L"] = LE.lectura(match_id)
+        _LECT_MEMO["id"] = match_id
+    return _LECT_MEMO["L"]
+
+
+def lectura_html(match_id: str, played: bool = False, partes: bool = False, pg=None):
     """Pestaña «Lectura»: los dos equipos por momentos del juego frente a la liga, dónde se decide, guion y qué
     vigilar (motor futbol/lectura.py). En los jugados, además, la lectura frente a lo que pasó."""
     from . import lectura as LE
     try:
-        L = LE.lectura(match_id)
+        L = lectura_memo(match_id)
     except Exception as ex:
         return f"<p class='note'>Lectura no disponible ({e(str(ex))}).</p>"
     if not L:
@@ -7701,7 +7721,15 @@ def lectura_html(match_id: str, played: bool = False, partes: bool = False):
                 ("remonta " + (nb if h else na), c["2"] if h else c["1"], "l")]
         return ("<span class='lx-cb'>" + "".join(f"<i class='{k}' style='width:{100 * v:.1f}%' title='{e(t)}: {100 * v:.0f} %'>"
                                                   f"{f'{100 * v:.0f}%' if v >= .12 else ''}</i>" for t, v, k in segs) + "</span>")
-    esc = "".join(f"<div class='lx-e'><span class='lx-ep'><i style='width:{100 * x['p']:.0f}%'></i></span><b>{e(x['k'])} · {100 * x['p']:.0f} %</b>"
+    # «Marca primero» y «Sin goles» con las cifras del mercado «Primer gol» cuando se conocen (las mismas que «El partido en 30 segundos»)
+    def _pesc(x):
+        if pg and all(v == v for v in pg):
+            if x["k"].startswith("Marca primero") and x.get("lado") in ("h", "a"):
+                return pg[0] if x["lado"] == "h" else pg[1]
+            if x["k"] == "Sin goles":
+                return pg[2]
+        return x["p"]
+    esc = "".join(f"<div class='lx-e'><span class='lx-ep'><i style='width:{100 * _pesc(x):.0f}%'></i></span><b>{e(x['k'])} · {100 * _pesc(x):.0f} %</b>"
                   f"<small>{e(x.get('pub') or x['texto'])}</small>{cond_bar(x)}</div>" for x in g["escenarios"])
     _t1 = lambda v: f"{v:.1f}".replace(".", ",")
     arr = (f"<p class='lx-a'>Posesión esperada {e(nombres.del_(na))}: <b>{g['posesion_a']:.0f} %</b> · tiros esperados: "
@@ -7740,7 +7768,7 @@ def lectura_html(match_id: str, played: bool = False, partes: bool = False):
         f"<span class='cx-f' title='Fuerza del choque'><i style='width:{100 * min(1, c.get('fuerza', 0)):.0f}%'></i></span>"
         + (f"<small>Atento a: <b>{e(c['vigilar'])}</b></small>" if c.get("vigilar") else "") + "</div>" for c in L["cruces"])
     P["escenarios_cards"] = "".join(
-        f"<div class='es-c'><b class='es-p'>{100 * x['p']:.0f} %</b><h4>{e(x['k'])}</h4>{cond_bar(x)}<p>{e(x.get('pub') or x['texto'])}</p></div>"
+        f"<div class='es-c'><b class='es-p'>{100 * _pesc(x):.0f} %</b><h4>{e(x['k'])}</h4>{cond_bar(x)}<p>{e(x.get('pub') or x['texto'])}</p></div>"
         for x in g["escenarios"])
     P["vigilar"] = vig
     if partes:
@@ -7923,7 +7951,7 @@ def _fx_col(r, hour, x) -> str:
 def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = None, pg=None) -> str:
     """Pestaña Análisis de un partido por jugar, contada de arriba abajo: el partido en 30 segundos → cómo juega cada
     uno → los onces → dónde se decide → cómo puede ir → lo que esperamos → el contexto."""
-    LX = lectura_html(r.match_id, partes=True)
+    LX = lectura_html(r.match_id, partes=True, pg=pg)
     L = LX.get("L")
     S = _previa_secciones((doc or {}).get("previa", ""))
     home, away = r.home, r.away
@@ -7947,7 +7975,7 @@ def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = N
             kp += _kpi("Marca primero", F.get("primero_h"), F.get("primero_a"), lambda v: f"{100 * v:.0f} %", home, away,
                        f"Sin goles: {100 * F.get('sin_goles', 0):.0f} %")
     from . import lectura as _LE
-    frases = _LE.resumen(L) if L else []
+    frases = _LE.resumen(L, pg=pg) if L else []
     # la lectura en tres frases: la del analista si la escribió; si no, la del motor
     plan = (_vinetas(_frases(S["lectura"])) if S["lectura"] else _vinetas(frases) if frases
             else (_vinetas(_frases(S["plan"])) if S["plan"] else ""))
@@ -9488,13 +9516,13 @@ def pitch_svg(an, xi: dict, home: str, away: str, formation: dict | None = None,
             # en el móvil los nombres de una misma línea tampoco se pisan: primero el apellido y, si aún chocan, uno baja
             fila.sort(key=lambda q: q["x"])
             for a, b in zip(fila, fila[1:]):
-                w_ = lambda q: len(q["short"]) * 7.4
-                if b["x"] - a["x"] < (w_(a) + w_(b)) / 2 + 4:
+                w_ = lambda q: len(q["short"]) * 7.6      # los nombres reales miden de 6,3 a 8,6 por letra a 13 px («Hernández» y «Marc Casadó» se tocaban)
+                if b["x"] - a["x"] < (w_(a) + w_(b)) / 2 + 10:
                     for q in (a, b):
                         ps = q["name"].split()
                         if len(ps) >= 2 and q["short"] == q["name"]:
                             q["short"] = ps[-1] if ps[-2].lower() not in _PARTICULAS else " ".join(ps[-2:])
-                    if b["x"] - a["x"] < (w_(a) + w_(b)) / 2 + 4 and a["dy"] == 25:
+                    if b["x"] - a["x"] < (w_(a) + w_(b)) / 2 + 10 and a["dy"] == 25:
                         b["dy"] = 39
             for q in fila:
                 pid, pos, x, name, short = q["pid"], q["pos"], q["x"], q["name"], q["short"]

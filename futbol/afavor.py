@@ -64,6 +64,50 @@ _PESO_DEST = {"gol": 1.8, "sho": 1.5, "sot": 1.5, "par": 0.8, "cor": 0.75, "cen"
               "pas": 0.8, "lar": 0.7, "ent": 0.8, "int": 0.7, "des": 0.6, "blo": 0.7, "fal": 0.8, "tar": 0.9}
 
 
+# «Lo que más destaca» (19/12/2026): frases a mano para cada cifra y lado, para que se lean como se habla («al que más tiros le paran»,
+# no «al que más paradas le paran»). REL: lo que va detrás de «es el equipo …» con «más» y con «menos»; PRED: lo que hace el otro,
+# con la cifra en {n}.
+_REL = {
+    ("gol", "f"): "que {m} goles marca", ("gol", "c"): "que {m} goles encaja",
+    ("sho", "f"): "que {m} tiros hace", ("sho", "c"): "al que {m} tiros le hacen",
+    ("sot", "f"): "que {m} tiros a puerta hace", ("sot", "c"): "al que {m} tiros a puerta le hacen",
+    ("cor", "f"): "que {m} córners saca", ("cor", "c"): "que {m} córners concede",
+    ("cen", "f"): "que {m} centros hace", ("cen", "c"): "al que {m} centros le hacen",
+    ("off", "f"): "al que {m} fueras de juego le pitan", ("off", "c"): "que {m} fueras de juego provoca",
+    ("pos", "f"): "que {m} posesión tiene",
+    ("pas", "f"): "que {m} pases da", ("pas", "c"): "al que {m} pases le dan",
+    ("pre", "f"): "con {M} precisión en el pase", ("pre", "c"): "cuyos rivales pasan con {M} precisión",
+    ("lar", "f"): "que {m} balones largos juega", ("lar", "c"): "al que {m} balones largos le juegan",
+    ("par", "f"): "que {m} paradas hace", ("par", "c"): "al que {m} tiros le paran",
+    ("ent", "f"): "que {m} entradas gana", ("ent", "c"): "al que {m} entradas le ganan",
+    ("int", "f"): "que {m} intercepciones hace", ("int", "c"): "al que {m} intercepciones le hacen",
+    ("des", "f"): "que {m} despejes hace", ("des", "c"): "al que {m} despejes le hacen",
+    ("blo", "f"): "que {m} tiros bloquea", ("blo", "c"): "al que {m} tiros le bloquean",
+    ("fal", "f"): "que {m} faltas hace", ("fal", "c"): "que {m} faltas recibe",
+    ("tar", "f"): "que {m} tarjetas ve", ("tar", "c"): "contra el que {m} tarjetas ven los rivales",
+}
+_PRED = {
+    ("gol", "f"): "marca {n} goles", ("gol", "c"): "encaja {n} goles",
+    ("sho", "f"): "hace {n} tiros", ("sho", "c"): "recibe {n} tiros",
+    ("sot", "f"): "hace {n} tiros a puerta", ("sot", "c"): "recibe {n} tiros a puerta",
+    ("cor", "f"): "saca {n} córners", ("cor", "c"): "concede {n} córners",
+    ("cen", "f"): "hace {n} centros", ("cen", "c"): "recibe {n} centros",
+    ("off", "f"): "ve pitados {n} fueras de juego", ("off", "c"): "provoca {n} fueras de juego",
+    ("pos", "f"): "tiene {n} de posesión",
+    ("pas", "f"): "da {n} pases", ("pas", "c"): "deja dar {n} pases",
+    ("pre", "f"): "acierta el {n} de sus pases", ("pre", "c"): "deja que sus rivales acierten el {n} de sus pases",
+    ("lar", "f"): "juega {n} balones largos", ("lar", "c"): "recibe {n} balones largos",
+    ("par", "f"): "hace {n} paradas", ("par", "c"): "ve parados {n} tiros",
+    ("ent", "f"): "gana {n} entradas", ("ent", "c"): "pierde {n} entradas",
+    ("int", "f"): "hace {n} intercepciones", ("int", "c"): "sufre {n} intercepciones",
+    ("des", "f"): "hace {n} despejes", ("des", "c"): "obliga al rival a {n} despejes",
+    ("blo", "f"): "bloquea {n} tiros", ("blo", "c"): "ve bloqueados {n} tiros",
+    ("fal", "f"): "hace {n} faltas", ("fal", "c"): "recibe {n} faltas",
+    ("tar", "f"): "ve {n} tarjetas", ("tar", "c"): "provoca {n} tarjetas a sus rivales",
+}
+_COMO = {"h": "Como local", "a": "Como visitante"}
+
+
 # ------------------------------------------------------------------------------------------------ cálculo
 class Datos:
     """Medias y puestos de la temporada. ctx: 'tot' (todos), 'h' (en casa) y 'a' (fuera). Columnas «<clave>_f» y «<clave>_c»."""
@@ -344,6 +388,12 @@ def _ctx_valido(D: Datos, h: str, a: str) -> bool:
     return (h, "h") in D.media and (a, "a") in D.media
 
 
+def _nt(v, dec: int, pct: bool = False) -> str:
+    """Como `_n`, pero en una frase «5,0» se dice «5» (las frases no llevan decimales en cero)."""
+    t = _n(v, dec, pct)
+    return t.replace(",0", "", 1) if dec == 1 and ",0" in t and not t.split(",0")[1][:1].isdigit() else t
+
+
 def destacados(D: Datos, h: str, a: str, maximo: int = 3) -> list[str]:
     """«Lo que más destaca»: las frases de los cruces más claros. Cada una dice dónde está un equipo en una cifra (en su
     situación: el local en casa, el visitante fuera) y, detrás, qué hace el otro en esa misma cifra."""
@@ -364,27 +414,23 @@ def destacados(D: Datos, h: str, a: str, maximo: int = 3) -> list[str]:
     cand.sort(key=lambda x: -x[0])
     usadas, out, elegidas = set(), [], []
     for _, k, lado, t, ctx, o, octx, r, N, v, m in cand:
-        if k in usadas:
+        rel = _REL.get((k, lado))
+        if k in usadas or not rel:
             continue
         usadas.add(k)
         elegidas.append(k)
         f = FIG[k]
-        verbo = f[5][0 if lado == "f" else 1]
-        pre = "al que" if verbo.startswith("le ") else "que"
         mas = r <= 3
         pos = r if mas else N - r + 1
-        sust = "entradas ganadas" if k == "ent" else f[6]
-        sust = (sust + " ") if not (k == "cen" and lado == "c") else ""   # «al que más le centran», sin repetir «centros»
-        mm = "más" if mas else "menos"
-        cuerpo = (f"es el equipo {pre} {mm} {sust}{verbo}" if pos == 1 else f"es el {_ORD[pos]} equipo {pre} {mm} {sust}{verbo}")
-        txt = (f"{_el(t, True)} {cuerpo} {_donde(ctx)}: <b>{_n(v, f[3], f[4])}</b> por partido "
-               f"(la media es {_n(m, f[3], f[4])}).")
+        rel = rel.format(m="más" if mas else "menos", M="más" if mas else "menos")
+        cuerpo = f"es el equipo {rel}" if pos == 1 else f"es el {_ORD[pos]} equipo {rel}"
+        txt = (f"{_COMO[ctx]}, {_el(t)} {cuerpo}: <b>{_nt(v, f[3], f[4])}</b> por partido "
+               f"(la media es {_nt(m, f[3], f[4])}).")
         ol = "c" if lado == "f" else "f"
         vo = D.v(o, octx, f"{k}_{ol}")
-        if vo is not None:
-            vb = f[5][0 if ol == "f" else 1]
-            sujeto = _el(o, True, "a") if vb.startswith("le ") else _el(o, True)
-            txt += f" {sujeto} {vb} <b>{_n(vo, f[3], f[4])}</b> {_donde(octx)}."
+        pr = _PRED.get((k, ol))
+        if vo is not None and pr:
+            txt += f" {_COMO[octx]}, {_el(o)} {pr.format(n='<b>' + _nt(vo, f[3], f[4]) + '</b>')} por partido."
         out.append(txt)
         if len(out) >= maximo:
             break

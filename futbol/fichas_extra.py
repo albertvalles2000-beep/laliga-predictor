@@ -2396,8 +2396,16 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
     E = x.get("E") or {}
     if ok(lh) and ok(la):
         filas = [("Goles", lh, la, 1)]
-        for lab, a, b, d in (("Tiros", "hs", "as", 0), ("Córners", "hc", "ac", 0), ("Tarjetas", "hcards", "acards", 1)):
-            if ok(E.get(a)) and ok(E.get(b)):
+        # 19/12/2026: tiros y córners, los mismos (y con el mismo redondeo) que «El partido en 30 segundos» de la pestaña Análisis
+        try:
+            EG = (R.lectura_memo(r.match_id) or {}).get("guion", {}).get("esperado", {})
+        except Exception:
+            EG = {}
+        for lab, a, b, d, col in (("Tiros", "hs", "as", 0, "tiros"), ("Córners", "hc", "ac", 0, "corners"), ("Tarjetas", "hcards", "acards", 1, None)):
+            eh, ea = (EG.get(home, {}).get(col), EG.get(away, {}).get(col)) if col else (None, None)
+            if col and ok(eh) and ok(ea):
+                filas.append((lab, float(eh), float(ea), 1))
+            elif ok(E.get(a)) and ok(E.get(b)):
                 filas.append((lab, float(E[a]), float(E[b]), d))
         mir = ""
         for i, (lab, a, b, d) in enumerate(filas):

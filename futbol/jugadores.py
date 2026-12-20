@@ -849,7 +849,7 @@ VISOR_JS = r"""
     const act = J.tr.filter(r => r.t === J.tr[0].t);
     const K = ["pj", "ti", "min", "gol", "asi", "tir", "am", "ro", "sv", "gc", "cs"];
     const GK = J.p === "Portero" && J.tr.some(r => "sv" in r);
-    J.tr.forEach(r => { r.nosv = GK && r.sv == null; K.forEach(k => { r[k] = r[k] || 0; }); });   // sin paradas en la base: «—», no 0
+    J.tr.forEach(r => { if (!("nosv" in r)) r.nosv = GK && r.sv == null; K.forEach(k => { r[k] = r[k] || 0; }); });   // sin paradas en la base: «—», no 0
     const LIGA = {P: "Primera", S: "Segunda"};
     const s = act.reduce((a, r) => { for (const k of K) a[k] = (a[k] || 0) + r[k]; return a; }, {});
     s.nosv = act.some(r => r.nosv);
@@ -887,8 +887,11 @@ VISOR_JS = r"""
     const hoyR = RC.find(x => x.t === "hoy") || {};
     const plano = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\b(fc|cf|sad|club|de|b)\b/g, "").replace(/\s+/g, " ").trim();
     const yaE = new Set([plano(J.e), plano(J.ek), plano(hoyR.n), plano(hoyR.nh)].filter(Boolean));
-    const antes = [...new Map(RC.filter(x => x.t !== "hoy" && x.t !== "fil" && x.t !== "can" && !yaE.has(plano(x.nh || x.n)) && !yaE.has(plano(x.n)))
-      .map(x => [x.n, x])).values()];
+    // RC va de la etapa más antigua a la de ahora: se respeta ese orden (por año de inicio). Un club que se repite en etapas no seguidas sale
+    // otra vez; el mismo club en etapas seguidas, una sola vez
+    const antes = RC.filter(x => x.t !== "hoy" && x.t !== "fil" && x.t !== "can" && !yaE.has(plano(x.nh || x.n)) && !yaE.has(plano(x.n)))
+      .sort((a, b) => (a.d ?? 0) - (b.d ?? 0) || (a.h ?? 9999) - (b.h ?? 9999))
+      .filter((x, i, v) => !i || plano(x.nh || x.n) !== plano(v[i - 1].nh || v[i - 1].n));
     const cifras = (pj, gol) => [pj ? pn(pj, "partido", "partidos") : "", !GK && gol ? pn(gol, "gol", "goles") : ""].filter(Boolean).join(" y ");
     const minE = act.filter(r => r.e === J.e).reduce((a, r) => a + r.min, 0);   // solo los de su equipo (no los del filial o el primer equipo)
     const pct = J.tm ? Math.min(100, Math.round(100 * minE / (J.tm * 90))) : null;
@@ -902,7 +905,7 @@ VISOR_JS = r"""
     const pcT = r => Math.min(100, 100 * r.min / (r.tm * 90));   // la parte de los minutos de su equipo que jugó esa temporada
     const temporadas = J.tr.map(r => `<li class="jp-s"><span class="jp-st">${esc(r.t)}</span>${tl(r.e, r.s, r.c, 20)}<span class="jp-lg">${esc(LIGA[r.l] || r.l)}</span>
       <span class="jp-bar" title="${r.tm ? `${mil(r.min)} de ${mil(r.tm * 90)} minutos posibles con su equipo` : `${mil(r.min)} minutos`}"><i style="width:${Math.max(2, r.tm ? pcT(r) : 100 * r.min / maxMin).toFixed(0)}%"></i></span>
-      <span class="jp-nums"><span><b>${r.pj}</b> PJ</span><span><b>${mil(r.min)}</b> min${r.tm ? ` · ${Math.round(pcT(r))}&#8239;%` : ""}</span>${GK ? `${r.nosv ? "" : `<span><b>${sv(r)}</b> ${r.sv === 1 ? "parada" : "paradas"}</span>`}<span><b>${r.gc}</b> ${r.gc === 1 ? "encajado" : "encajados"}</span><span><b>${r.cs}</b> a cero</span>` : `<span><b>${r.gol}</b> ${r.gol === 1 ? "gol" : "goles"}</span><span><b>${r.asi}</b> asist.</span>`}<span><b>${r.am}</b> <i class="lu-ta" title="Amarillas"></i>${r.ro ? ` <b>${r.ro}</b> <i class="lu-tr" title="Rojas"></i>` : ""}</span></span></li>`).join("");
+      <span class="jp-nums"><span><b>${r.pj}</b> PJ</span><span><b>${mil(r.min)}</b> min${r.tm ? ` · ${Math.round(pcT(r))}&#8239;%` : ""}</span>${GK ? `${r.nosv ? "<span></span>" : `<span><b>${sv(r)}</b> ${r.sv === 1 ? "parada" : "paradas"}</span>`}<span><b>${r.gc}</b> ${r.gc === 1 ? "encajado" : "encajados"}</span><span><b>${r.cs}</b> a cero</span>` : `<span><b>${r.gol}</b> ${r.gol === 1 ? "gol" : "goles"}</span><span><b>${r.asi}</b> asist.</span>`}<span><b>${r.am}</b> <i class="lu-ta" title="Amarillas"></i>${r.ro ? ` <b>${r.ro}</b> <i class="lu-tr" title="Rojas"></i>` : ""}</span></span></li>`).join("");
     const partidos = J.ul.map(u => { const [gf, gc] = String(u.res).split("-").map(Number); const g = gf > gc ? "g" : gf < gc ? "p" : "e";
       return `<article class="jp-m jp-m-${g}"><a class="jp-mgo" href="#${u.fi || "a/" + encodeURIComponent(u.m)}" aria-label="Ver el partido contra ${esc(u.r)}: ${esc(u.res)}"></a><span class="jp-mf">${fd(u.f)} · ${u.cs ? "en casa" : "fuera"}</span>
       <span class="jp-mr">${u.s ? `<a class="jp-tl" href="#${u.s}" title="Ver ${esc(u.r)}">${cr(u.c, 30)}<b>${esc(u.r)}</b></a>` : `${cr(u.c, 30)}<b>${esc(u.r)}</b>`}</span><span class="jp-ms">${esc(u.res)}</span>
@@ -945,7 +948,7 @@ VISOR_JS = r"""
       casilla("j30-w", "Esta temporada", "temp", tri(tres(s))),
       J.tr.length > act.length ? casilla("j30-w", `Desde ${esc(J.tr[J.tr.length - 1].t)}`, "desde", tri(tres(tot)), "en Primera y Segunda") : "",
     ].filter(Boolean);
-    const kAnt = (x, px) => `<div class="j30-k">${escR(x, px)}<span>${x.s ? `<a class="jp-tl" href="#${esc(x.s)}">${esc(x.nh || x.n)}</a>` : esc(x.nh || x.n)}</span>${x.d ? `<small>${x.d}</small>` : ""}</div>`;
+    const kAnt = (x, px) => `<div class="j30-k">${escR(x, px)}<span>${x.s ? `<a class="jp-tl" href="#${esc(x.s)}">${esc(x.nh || x.n)}</a>` : esc(x.nh || x.n)}</span>${x.t === "hoy" ? `<small><em class="jp-tag jp-tag-hoy">Ahora</em></small>` : x.d ? `<small>${x.d}</small>` : ""}</div>`;
     const carrera = antes.length ? `<div class="j30-ante"><span class="j30-lab">Antes jugó en</span><div class="j30-fila">${[...antes.slice(-5).map(x => kAnt(x, 40)), hoyR.n ? kAnt(hoyR, 40) : ""].filter(Boolean).join('<span class="j30-ar" aria-hidden="true">&#8250;</span>')}</div></div>` : "";
     const resumen30 = `<div class="j30-g">${casillas.join("")}</div>${carrera}`;
     // «Con la selección»: bloque azul marino con la bandera, partidos y goles en grande y la escalera de las inferiores

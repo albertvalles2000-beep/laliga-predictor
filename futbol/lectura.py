@@ -668,7 +668,7 @@ def guion(A: dict, B: dict, na: str, nb: str, lam: tuple | None, lm: dict | None
     return {"posesion_a": pos_a, "tiros_a": tir_a, "tiros_b": tir_b, "escenarios": esc, "flujo": flujo_info}
 
 
-def resumen(L: dict) -> list[str]:
+def resumen(L: dict, pg=None) -> list[str]:
     """El partido en tres o cuatro frases, con los números del motor: quién tendrá el balón, quién generará más,
     dónde se puede decidir y cuánto pesa el primer gol."""
     h, a = L["home"], L["away"]
@@ -730,6 +730,8 @@ def resumen(L: dict) -> list[str]:
     if S:
         ph, pa_ = S.get("primero_h", 0), S.get("primero_a", 0)
         k, q, p_ = ("h", h, ph) if ph >= pa_ else ("a", a, pa_)
+        if pg and all(v == v for v in pg):      # las cifras del mercado «Primer gol», las mismas que ve quien lee la ficha
+            p_ = pg[0] if k == "h" else pg[1]
         c = S.get(f"si_{k}_primero") or {}
         gana = c.get("1" if k == "h" else "2", 0)
         if gana >= 0.75:

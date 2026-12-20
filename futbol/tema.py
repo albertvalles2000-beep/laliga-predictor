@@ -972,6 +972,11 @@ html body .apm .rc-r.a > b > i { color: #f0b23e !important; font: 400 22px/1 "An
 html body .apm .apm-s li { background: #fff !important; border: 0 !important; box-shadow: 0 1px 3px rgba(18,38,58,.14), 0 1px 1px rgba(18,38,58,.06) !important; border-radius: 3px !important; }
 html body .apm .apm-s li em { background: #fde9c2 !important; color: #12263a !important; font-weight: 700 !important; }
 @media (max-width: 500px) { html body .apm .rc-r > b { font-size: 25px !important; } html body .apm .rc-r.a > b, html body .apm .rc-r.a > b > i { font-size: 19px !important; } }
+/* ficha del árbitro, «Su próximo partido» (19/12/2026): blanco con raya ámbar a la izquierda, no el recuadro crema */
+html body .arb-px { background: #fff !important; border: 0 !important; border-left: 4px solid #f0b23e !important; border-radius: 0 !important;
+  box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 10px 24px -20px rgba(18,38,58,.45); }
+html body a.arb-px:hover { background: #fbfcfd !important; box-shadow: 0 1px 2px rgba(18,38,58,.1), 0 14px 26px -18px rgba(18,38,58,.55); }
+html body .arb-px > span:first-child { color: #12263a; }
 """
 
 CSS_DD = """
