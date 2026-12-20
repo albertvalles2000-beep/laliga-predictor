@@ -4973,9 +4973,10 @@ def _league_teams() -> list[str]:
     return sorted(set(cur.home) | set(cur.away))
 
 
-def press_html(home: str, away: str, n: int = 6, por_equipo: bool = False, mas: str = "") -> str:
+def press_html(home: str, away: str, n: int = 6, por_equipo: bool = False, mas: str = "", bare: bool = False) -> str:
     """Las noticias más relevantes de la semana de los dos equipos, con enlace. Se reparten entre los dos equipos (la mitad
-    de cada uno si las hay). Con `por_equipo`, en dos columnas, una por equipo, como el bloque «Cómo llegaban»."""
+    de cada uno si las hay). Con `por_equipo`, en dos columnas, una por equipo, como el bloque «Cómo llegaban». Con `bare`, sin panel
+    ni título (lo pone el capítulo que lo envuelve, como en la ficha jugada) y con `mas` debajo."""
     import json as _json
     from . import crests
     try:
@@ -5015,7 +5016,9 @@ def press_html(home: str, away: str, n: int = 6, por_equipo: bool = False, mas: 
         return ""
     if por_equipo:
         cols = "".join(f"<ul>{''.join(li(x) for x in elegidas if x['team'] == t)}</ul>" for t in (home, away))
-        # dentro de «Cómo llegaban», un subtítulo (el título de bloque ya lo pone el capítulo)
+        if bare:   # 20/12/2026, ficha jugada: el título lo pone el capítulo «En la prensa esa semana»
+            return f"<div class='press press2'><div class='pr2'>{cols}</div>{mas}</div>"
+        # un subtítulo (el título de bloque ya lo pone el capítulo)
         return f"<div class='panel press press2'><h4 class='an-h'>En la prensa esa semana</h4><div class='pr2'>{cols}</div></div>"
     # 20/12/2026, orden nuevo de la ficha, aprobado por el usuario: abierto, y al final el desplegable con todas las noticias (`mas`)
     return (f"<div class='panel press'><h3>En la prensa esta semana</h3>"
@@ -8017,10 +8020,14 @@ def resumen_jugado_html(r, d, sc_, lu: str, rec: str = "") -> str:
     if ms:
         out.append(_cap(n, "El partido en cifras", f"<div class='cmp-grid'>{cmp_head(r.home, r.away)}{ms}</div>")); n += 1
     out.append(_cap(n, "Los onces", lu, "ax-lu")); n += 1
+    # 20/12/2026, mismo patrón que la ficha sin jugar: «Cómo llegaban» a la vista y la prensa en su propio bloque, al final,
+    # con las primeras noticias abiertas y «Ver todas las noticias de la semana» plegado
     lg = llegan_html(r.home, r.away, r.date, bare=True)
-    pr = press_html(r.home, r.away, 4, por_equipo=True)
-    if lg or pr:
-        out.append(_cap(n, "Cómo llegaban", _pleg("Ver cómo llegaban", f"{lg}{pr}")))
+    if lg:
+        out.append(_cap(n, "Cómo llegaban", lg)); n += 1
+    pr = press_html(r.home, r.away, 4, por_equipo=True, mas=news_html(r), bare=True)
+    if pr:
+        out.append(_cap(n, "En la prensa esa semana", pr))
     return "<div class='ax'>" + "".join(out) + "</div>"
 
 
@@ -8270,9 +8277,9 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
             _marc = ("" if not _mm else f" El {_fin} final era el marcador que más esperábamos ({_pmt})." if _fin == _mm and _pmt
                      else f" El marcador más probable era el {e(_mm)}" + (f"; al {_fin} final le dábamos un {_pmt}." if _fin and _pmt else "."))
             _q3 = pct3(p1)   # el mismo redondeo que las cajas de la cabecera (suman 100)
-            body.append(f"<p class='an-p'>Antes del partido dábamos un {_q3[0]}% {e(nombres.al(r.home))}, un {_q3[1]}% al empate "
-                        f"y un {_q3[2]}% {e(nombres.al(r.away))}.{_marc}</p>"
-                        f"<!--INT--><p class='an-p'>De las <b>{d['seguros_total']}</b> opciones que veíamos probables (entre el 60 y el 95 %), se cumplieron "
+            # 20/12/2026: el 1 X 2 ya está en las casillas de la cabecera («Nuestro pronóstico»); aquí solo el marcador más esperado
+            body.append((f"<p class='an-p'>{_marc.strip()}</p>" if _marc.strip() else "")
+                        + f"<!--INT--><p class='an-p'>De las <b>{d['seguros_total']}</b> opciones que veíamos probables (entre el 60 y el 95 %), se cumplieron "
                         f"<b>{d['seguros_cumplidos']}</b>; esperábamos unas {round(d['seguros_esperado'])}.</p><!--/INT-->")
             li_ = lambda l: (f"<li><span class='{ {'win': 'res-win', 'lose': 'res-lose'}.get(l['resultado'], 'nd') }'>"
                              f"{ {'win': '✓', 'lose': '✗', 'void': '↺'}.get(l['resultado'], '·') }</span> {e(team_named(_sel_vis(l['seleccion']), r.home, r.away))} "
@@ -8369,10 +8376,9 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
   <div class="ftab" data-ft="cronica" hidden>
     {'<div class="lc-wrap" data-sec=".lc-main > .panel, .lc-main > .dgrid > .dcol > .panel, .lc-main > details.panel"><div class="lc-main">' if _colj else ''}
     {cronica_html(r)}
-    {(lambda LX, pv, ls: LX["ev"] + (  # la previa, una sola vez y plegada (14/12/2026): el texto y, debajo, cómo veíamos cada momento
-        f"<details class='panel lx-prev'><summary><h3>La previa</h3><span class='lx-ver'>Ver entera</span></summary>{pv}"
-        f"{LX['cruces']}{LX['guion']}{LX['momentos']}</details>" if (pv.strip() or LX["momentos"]) else "") + ls)(
-        lectura_html(r.match_id, played=bool(r.played), partes=True, tiros=((E.get('hs'), E.get('as')) if r.played else None)), analyst_html(doc, aum, (r.home, r.away)), lessons_html(r))}
+    {(lambda LX, pv, ls: LX["ev"] + _previa_jugada_html(pv, LX) + ls)(
+        lectura_html(r.match_id, played=bool(r.played), partes=True, tiros=((E.get('hs'), E.get('as')) if r.played else None)),
+        analyst_html(doc, aum, (r.home, r.away), sin_tesis=_cronica_con_listas(r), partes=True), lessons_html(r))}
     {('</div>' + _colj + '</div>') if _colj else ''}
   </div>
   <div class="ftab" data-ft="datos" hidden>
@@ -9818,9 +9824,49 @@ def _real_txt(stat, v) -> str:
     return f"{f:.2f}".replace(".", ",")      # 2.2469304478386793 → 2,25
 
 
-def analyst_html(doc: dict | None, results: pd.DataFrame | None, equipos=None) -> str:
+def _cronica_con_listas(r) -> bool:
+    """¿La crónica del partido ya pinta «Se cumplió / No se cumplió»? (entonces «Lo que dijimos» de la previa sobra)."""
+    try:
+        from . import analyst
+        c = analyst.load_cronica(r.match_id)
+    except Exception:
+        return False
+    return bool(c and (c.get("acertamos") or c.get("fallamos")))
+
+
+def _previa_corta(md: str, equipos=None) -> tuple[str, str]:
+    """La previa de un partido jugado partida en (lo que va a la vista, el resto en Markdown): la sección «La lectura en tres
+    frases» o, si no la tiene, el primer párrafo del texto. Con nombres pulsables, como «El partido en 30 segundos»."""
+    import re as _re
+    lines = (md or "").splitlines()
+    ini = next((i for i, l in enumerate(lines) if _re.match(r"^##\s+la lectura en tres frases\b", l.strip().lower())), None)
+    if ini is not None:
+        fin = next((j for j in range(ini + 1, len(lines)) if lines[j].strip().startswith("## ")), len(lines))
+        corto = "\n".join(lines[ini + 1:fin]).strip()
+        if corto:
+            return _md(corto, equipos), "\n".join(lines[:ini] + lines[fin:])
+    k = next((i for i, l in enumerate(lines) if l.strip() and not l.strip().startswith(("#", "-", "*")) and not _re.match(r"^\d+\.", l.strip())), None)
+    if k is None:
+        return "", md or ""
+    return _md(lines[k], equipos), "\n".join(lines[:k] + lines[k + 1:])
+
+
+def _previa_jugada_html(pv, LX: dict) -> str:
+    """El bloque «La previa» de la ficha jugada (20/12/2026, mismo patrón que la ficha sin jugar): la lectura en tres frases a la
+    vista y, plegado, «Leer la previa entera» con el resto del texto, dónde se decide, cómo puede ir y los dos equipos momento a momento."""
+    corto, resto = pv
+    detalle = f"{resto}{LX['cruces']}{LX['guion']}{LX['momentos']}"
+    if not (corto.strip() or detalle.strip()):
+        return ""
+    return f"<div class='panel lx-prev'><h3>La previa</h3>{corto}{_pleg('Leer la previa entera', detalle)}</div>"
+
+
+def analyst_html(doc: dict | None, results: pd.DataFrame | None, equipos=None, sin_tesis: bool = False, partes: bool = False):
+    """La previa del analista con «Lo que dijimos» (las tesis con su ✓/✗). `sin_tesis` quita esa lista (la ficha jugada ya la
+    tiene en «Se cumplió / No se cumplió»). Con `partes`, devuelve (lo que va a la vista, el resto) para el bloque «La previa»."""
     if not doc:
-        return "<p class='note'>La previa sale la semana del partido.</p>"
+        n_ = "<p class='note'>La previa sale la semana del partido.</p>"
+        return (n_, "") if partes else n_
     res = {}
     if results is not None and not results.empty:
         res = {int(r.n): r for r in results.itertuples()}
@@ -9832,7 +9878,11 @@ def analyst_html(doc: dict | None, results: pd.DataFrame | None, equipos=None) -
         rv = _real_txt(getattr(r, "stat", ""), r.real) if r is not None else None
         real = f" <span class='nd'>(real: {e(rv)})</span>" if rv else ""
         lis.append(f"<li><span class='{cls}'>{mark}</span> {e(t['texto'])} <span class='nd'>· {pct(t['confianza'])}</span>{real}</li>")
-    return f"{_md(doc.get('previa', ''), equipos)}<h4 class='an-h'>Lo que dijimos</h4><ul class='news'>{''.join(lis)}</ul>"
+    tes = "" if sin_tesis else f"<h4 class='an-h'>Lo que dijimos</h4><ul class='news'>{''.join(lis)}</ul>"
+    if partes:
+        corto, resto = _previa_corta(doc.get("previa", ""), equipos)
+        return corto, _md(resto, equipos) + tes
+    return f"{_md(doc.get('previa', ''), equipos)}{tes}"
 
 
 def analyst_record_html(au) -> str:

@@ -2968,7 +2968,7 @@ DEST_JS = r"""<script>
   };
   const prepara = root => {
     // en la previa plegada de un partido jugado no: la frase va en la crónica, que es lo que se lee
-    root.querySelectorAll('.ax').forEach(c => { if (!c.closest('details.lx-prev')) destaca(c, c.querySelector('.ax-claves') ? '.axc .ax-claves ul.an-ul > li, .axc .ax-claves p.an-p' : '.axc ul.an-ul > li, .axc p.an-p'); });   // orden nuevo (20/12/2026): la frase sale del texto de «Dónde se decide» o «Cómo puede ir'
+    root.querySelectorAll('.ax').forEach(c => { if (!c.closest('.lx-prev')) destaca(c, c.querySelector('.ax-claves') ? '.axc .ax-claves ul.an-ul > li, .axc .ax-claves p.an-p' : '.axc ul.an-ul > li, .axc p.an-p'); });   // orden nuevo (20/12/2026): la frase sale del texto de «Dónde se decide» o «Cómo puede ir'
     root.querySelectorAll('.cronica').forEach(c => destaca(c, ':scope > p:not(.verdict):not(.note)', 3));
   };
   prepara(document); (window.__secIni = window.__secIni || []).push(prepara);
