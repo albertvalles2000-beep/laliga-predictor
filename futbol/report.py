@@ -4296,52 +4296,13 @@ def estadisticas_html(matches: pd.DataFrame) -> str:
 <th data-k="7">% paradas</th><th data-k="8">Porterías a cero</th></tr></thead><tbody>{gr}</tbody></table></div></section>"""
     except Exception:
         pass
-    # equipos
-    T = {}
-    for r in pl.itertuples():
-        for side, t in (("h", r.home), ("a", r.away)):
-            o = "a" if side == "h" else "h"
-            gf, gc = (r.fthg, r.ftag) if side == "h" else (r.ftag, r.fthg)
-            d = T.setdefault(t, {k: 0.0 for k in ("pj", "pts", "gf", "gc", "xg", "xga", "nxg", "sh", "st", "c", "cards", "f", "poss", "nposs", "cs", "w")})
-            d["pj"] += 1; d["gf"] += gf; d["gc"] += gc; d["w"] += gf > gc
-            d["pts"] += 3 if gf > gc else (1 if gf == gc else 0)
-            d["cs"] += gc == 0
-            g = lambda c: getattr(r, c, np.nan)
-            sx = "as_" if side == "a" else "hs"
-            if g(f"{side}xg") == g(f"{side}xg"):
-                d["xg"] += g(f"{side}xg"); d["xga"] += g(f"{o}xg"); d["nxg"] += 1
-            d["sh"] += np.nan_to_num(g(sx)); d["st"] += np.nan_to_num(g(f"{side}st")); d["c"] += np.nan_to_num(g(f"{side}c"))
-            d["cards"] += np.nan_to_num(g(f"{side}y")) + np.nan_to_num(g(f"{side}r")); d["f"] += np.nan_to_num(g(f"{side}f"))
-            hp = g("hposs")
-            if hp == hp and hp:
-                d["poss"] += hp if side == "h" else 100 - hp; d["nposs"] += 1
-    tcols = [("PJ", lambda d: d["pj"], 0), ("Pts", lambda d: d["pts"], 0), ("GF", lambda d: d["gf"], 0), ("GC", lambda d: -d["gc"], 0),
-             ("xG", lambda d: d["xg"] / d["nxg"] if d["nxg"] else np.nan, 2), ("xG en contra", lambda d: -(d["xga"] / d["nxg"]) if d["nxg"] else np.nan, 2),
-             ("Tiros", lambda d: d["sh"] / d["pj"], 1), ("A puerta", lambda d: d["st"] / d["pj"], 1), ("Córners", lambda d: d["c"] / d["pj"], 1),
-             ("Posesión", lambda d: d["poss"] / d["nposs"] if d["nposs"] else np.nan, 0), ("Tarjetas", lambda d: d["cards"] / d["pj"], 1),
-             ("Faltas", lambda d: d["f"] / d["pj"], 1), ("Porterías a cero", lambda d: d["cs"], 0)]
-    best = {}
-    for i, (_, f, _) in enumerate(tcols):
-        vals = [f(d) for d in T.values()]
-        vals = [v for v in vals if v == v]
-        best[i] = max(vals) if vals else None
-    trs = []
-    for t, d in sorted(T.items(), key=lambda kv: (-kv[1]["pts"], -(kv[1]["gf"] - kv[1]["gc"]), -kv[1]["gf"], kv[0])):
-        tds = []
-        for i, (lab, f, dg) in enumerate(tcols):
-            v = f(d)
-            shown = abs(v) if v == v else v
-            txt = num(shown, dg) + ("%" if lab == "Posesión" and v == v else "")
-            tds.append(f"<td data-v='{(v if v == v else -1e9):.4f}'{' class=\"bst\"' if best[i] is not None and v == best[i] and i > 1 and lab not in ('Tarjetas', 'Faltas') else ''}>{txt}</td>")
-        trs.append(f"<tr><td class='rk'></td><td class='l pn'><span class='pn-in'>{crests.img(t, 18)}<span>{e(nombres.corto(t))}</span></span></td>{''.join(tds)}</tr>")
-    # 18/12/2026: que se vea en la cabecera qué columnas son medias por partido («Tarjetas» no se entendía)
-    pp = {"xG": "por partido", "xG en contra": "por partido", "Tiros": "por partido", "A puerta": "por partido", "Córners": "por partido",
-          "Posesión": "media", "Tarjetas": "por partido", "Faltas": "por partido", "GF": "a favor", "GC": "en contra"}
-    tth = "".join(f"<th data-k='{i + 2}'{' aria-sort=\"descending\"' if i == 1 else ''}" + (f" title='{ {'GF': 'Goles a favor', 'GC': 'Goles en contra'}.get(lab, lab + ' ' + pp[lab])}'" if lab in pp else "") + f">{lab}" + (f"<small class='st-pp'>{pp[lab]}</small>" if lab in pp else "") + "</th>"
-                  for i, (lab, _, _) in enumerate(tcols))
-    ttab = f"""<section class="panel st-sec" id="est-equipos"><h2>Equipos</h2>
-<details class="pl-dd pl-s"><summary>Ver la tabla de equipos</summary><div class="pl-in"><div class="tblw"><table class="sortt" data-limit="0" data-key="3"><thead><tr><th>#</th><th class="l">Equipo</th>{tth}</tr></thead><tbody>{''.join(trs)}</tbody></table></div>
-<p class="note">GF y GC son los goles a favor y en contra de toda la temporada; el resto, salvo las porterías a cero, son medias por partido. Tarjetas: amarillas y rojas. En «GC» y «xG en contra», ordenar pone primero a quien menos concede. Marcado en ámbar, el mejor de cada columna (salvo tarjetas y faltas). La barra de cada celda compara ese dato con el mayor de su columna.</p></div></details></section>"""
+    # equipos: «Equipos en cifras» (20/12/2026, boceto A): ranking por cifra a la vista y la tabla completa plegada
+    from . import equipos_cifras as _ec
+    try:
+        tbx = db.load_table("team_box")
+    except Exception:
+        tbx = None
+    ttab = _ec.seccion(pl, tbx)
     nav = "<nav class='st-nav'><a href='#est-jugadores'>Jugadores</a><a href='#est-porteros'>Porteros</a><a href='#est-equipos'>Equipos</a></nav>"
     out_st = _tx.estadisticas(f"{nav}{ptab}{gtab}{ttab}", matches)
     try:   # el mapa de tiros C (17/12/2026), entre los jugadores y los porteros (solo Primera, que tiene dónde fue cada tiro)
@@ -9429,6 +9390,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     switch = league_switch(config.LIGA)
     from .equipos import CSS as _eq_css
     from .mapa_tiros import CSS as _mt_css, JS as _mt_js   # el mapa de tiros C (17/12/2026)
+    from .equipos_cifras import CSS as _ec_css, JS as _ec_js   # «Equipos en cifras» (20/12/2026)
     # cabeceras de las pestañas
     LC = liga_cifras(matches)
     liga_n = "Segunda División" if config.SEGUNDA else "Primera División"
@@ -9493,7 +9455,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700&display=swap">
-<style>{_bd_css}{CSS}{_arb.CSS}{_ej.CSS}{_je.CSS}{_pn.CSS}{_qt.CSS}{_evo_css()}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_mt_css}{_fx.CSS}{_fx.COL_CSS}{_fx.DEST_CSS}{_mkui.CSS}{_pq.CSS_PORQUE}
+<style>{_bd_css}{CSS}{_arb.CSS}{_ej.CSS}{_je.CSS}{_pn.CSS}{_qt.CSS}{_evo_css()}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_mt_css}{_ec_css}{_fx.CSS}{_fx.COL_CSS}{_fx.DEST_CSS}{_mkui.CSS}{_pq.CSS_PORQUE}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }}</style>
 {appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + '<!--INT--><a href="#v-interno" data-view="interno" class="tab-int">Interno</a><!--/INT-->', buscar=True)}
@@ -9565,7 +9527,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
               "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
-""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {_web.lab_url_js(config.LIGA)};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _mt_js + _fx.COL_JS + _fx.DEST_JS + _fx.EQ_JS + _mkui.JS + _qt.JS + BUSCA_JS + _evo_js() + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
+""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {_web.lab_url_js(config.LIGA)};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _mt_js + _ec_js + _fx.COL_JS + _fx.DEST_JS + _fx.EQ_JS + _mkui.JS + _qt.JS + BUSCA_JS + _evo_js() + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     try:   # los onces dibujados de las fichas cortas, aparte (se cargan al abrir una)

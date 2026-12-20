@@ -1150,36 +1150,13 @@ LIGAF_TEMP = [("Campeón ", "Campeona "), ("Top 4 ", "Champions "), ("de ser cam
               ("quedar entre los cuatro primeros", "quedar entre los tres primeros (las plazas de la Champions)")]
 
 
-def _sin_xg(h: str) -> str:
-    """La tabla de equipos de Estadísticas sin las columnas de goles esperados (Liga F no los tiene)."""
-    i = h.find("<section class=\"panel st-sec\" id=\"est-equipos\">")
-    if i < 0:
-        return h
-    j = h.find("</section>", i)
-    sec = h[i:j]
-    celda = re.compile(r"<t[hd][^>]*>.*?</t[hd]>", re.S)
-
-    def fila(m):
-        tr = m.group(0)
-        cs = celda.findall(tr)
-        if len(cs) < 9:
-            return tr
-        cs = cs[:6] + cs[8:]
-        out = []
-        for k, c in enumerate(cs):
-            out.append(re.sub(r"data-k='\d+'", f"data-k='{k}'", c) if c.startswith("<th") and "data-k=" in c else c)
-        return re.sub(r"<tr([^>]*)>.*</tr>", lambda mm: f"<tr{mm.group(1)}>" + "".join(out) + "</tr>", tr, flags=re.S)
-    sec = re.sub(r"<tr[^>]*>.*?</tr>", fila, sec, flags=re.S)
-    sec = sec.replace("En «GC» y «xG en contra», ordenar pone primero a quien menos concede.", "En «GC», ordenar pone primero a quien menos concede.")
-    return h[:i] + sec + h[j:]
-
-
 def build() -> str:
     from . import report as R
     from . import temporada_extra as TX
     from . import fichas_extra as FX
     from . import navegacion as NAV
     from . import equipos as EQ
+    from . import equipos_cifras as ECC
     from . import tema, ligaf_videos
     _LFCR.clear()
     try:
@@ -1240,7 +1217,7 @@ def build() -> str:
         st_temp = R.vstage(temp_n, "La <b>temporada</b>", c_t)
         # Estadísticas
         st_est = R.vstage(temp_n, "Las <b>estadísticas</b>", R.est_cifras(M), wide=True)
-        est = _sin_xg(_cambia(R.estadisticas_html(M), FEMENINO_EST))
+        est = _cambia(R.estadisticas_html(M), FEMENINO_EST)   # «Equipos en cifras» sale con lo que haya (sin xG ni centros: no hay dato)
         # Equipos
         usadas = int(ps[ps.minutes > 0].player_id.nunique()) if len(ps) else 0
         at = max(tab, key=lambda t: tab[t][3])
@@ -1295,7 +1272,7 @@ def build() -> str:
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700&display=swap">
-<style>{R.CSS}{EQ.CSS}{NAV.CSS}{NAV.CSS_PILDORA}{TX.CSS}{FX.CSS}{CSS_LF}
+<style>{R.CSS}{EQ.CSS}{NAV.CSS}{NAV.CSS_PILDORA}{TX.CSS}{ECC.CSS}{FX.CSS}{CSS_LF}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }}
 .fh-n {{ color: inherit; text-decoration: none; }}</style>
 {appbar}
@@ -1330,7 +1307,7 @@ def build() -> str:
 {foot}
 </div>
 {busca}{R.JORNADAS_JS}<script>window.LAB_URL = {_web.lab_url_js("f")};</script>
-{JUG_JS}{js_nav}{busca_js}{TX.JS}{FX.JS}{NAV.JS}{pildora}{NAV.JS_PILDORA}"""
+{JUG_JS}{js_nav}{busca_js}{TX.JS}{ECC.JS}{FX.JS}{NAV.JS}{pildora}{NAV.JS_PILDORA}"""
         page = R.es_texto(R.es_decimals(page), flechas=False)
         page = _cambia(page, FEMENINO_TODO)   # 18/12/2026: textos comunes con Primera que aquí van en femenino
         page = _posiciones_fem(page)
