@@ -209,7 +209,7 @@ html body :is(p, li, .just) { overflow-wrap: break-word; hyphens: auto; -webkit-
 html body :is(p, li, .just) :is(a.pl, a.en-a, a.tm, .nw, b, strong) { hyphens: manual; -webkit-hyphens: manual; }   /* nombres y cifras enteros */
 /* listas de datos, escenarios, notas y textos pequeños: nada por debajo de 13 px */
 html body ul.news { gap: 8px; } html body ul.news li { font-size: 14px !important; line-height: 1.5 !important; }
-html body .lx-e small { font-size: 14px !important; line-height: 1.5 !important; color: var(--fg) !important; }
+html body .lx-e small { font-size: 14px !important; line-height: 1.5 !important; color: var(--fg) !important; text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
 html body :is(p.note, p.tx-nota) { font-size: 13.5px !important; line-height: 1.5 !important; }
 html body .rc-r > b { font-family: var(--body) !important; font-weight: 600 !important; font-size: 15px !important; }
 html body .mk-row span { font-size: 13.5px !important; }
@@ -993,6 +993,15 @@ html body .arb-px > span:first-child { color: #12263a; }
   a.cpa-go { min-height: 44px !important; }
   :is(.cl-tabs, .seg-tabs, .st-q, .cpa-b) button { min-height: 44px !important; }
   .mtc .mtc-foco button, .mtc .mtc-seg button { min-height: 44px !important; }
+}
+/* ficha del partido en el móvil (repaso 20/12/2026): pestañas y botones a 44 px y los nombres de la cabecera con zona de 44 sin
+   moverse (relleno y margen negativo del mismo tamaño) */
+@media (max-width: 560px) {
+  .detail .fnav button { min-height: 44px; box-sizing: border-box; }
+  .detail .fe-st-btn { min-height: 44px; box-sizing: border-box; }
+  .detail .go-tab { padding-block: 15px; margin-block: -15px; }
+  .detail .fh a.fh-n { padding-block: 12px; margin-block: -12px; }
+  .detail .fh a.en-a, .detail .fe-tira a.en-a { padding-block: 15px; }
 }
 """
 

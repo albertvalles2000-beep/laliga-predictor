@@ -451,9 +451,9 @@ def _pred_res(ev: _Ev, T: str, cond: str, k: int, n: int, cc: str, R: str = "") 
         if t == "gana" and k >= 2:
             return f"llega con {_n(k, True)} victorias en sus {_nl(n)} últimos partidos"
         if t == "no_gana" and k == n:
-            return f"lleva {_nl(n)} jornadas sin ganar"
+            return f"lleva al menos {_nl(n)} jornadas sin ganar"   # solo se miran los últimos seis: la racha puede ser mayor
         if t == "no_pierde" and k == n:
-            return f"lleva {_nl(n)} jornadas sin perder"
+            return f"lleva al menos {_nl(n)} jornadas sin perder"
     return ""
 
 
@@ -906,7 +906,7 @@ def _razones_bajas(ctx: _Ctx, reglas: dict, grupo: str):
             frase = f"{_El(team)} no cuenta con {lista}{mot}."
             out.append(dict(clave=f"bajas:{team}:{','.join(sorted(nm))}", grupo=f"{grupo}:bajas:{team}:{tag}", signo=int(s), peso=peso,
                             titulo=f"Bajas {tag} {_del(team)}".replace("  ", " "),
-                            cifra=f"{len(xs)} baja" + ("" if len(xs) == 1 else "s"), viz=None, frase=frase,
+                            cifra=f"{len(xs)} titular" + ("" if len(xs) == 1 else "es") + " de baja", viz=None, frase=frase,
                             hecho=f"{_el(team)} llega sin {lista}" if s > 0 else "", suj=_el(team) if s > 0 else "",
                             pred=f"llega sin {lista}" if s > 0 else "",
                             dato=dict(tipo="bajas", equipo=team, n=len(xs), jugadores=nm)))
@@ -1325,7 +1325,9 @@ def _txt(t: str, equipos) -> str:
     """Frase plana a HTML escapado, con los jugadores (y entrenadores) como enlace a su ficha (#j/<id>)."""
     try:
         from . import report
-        return report._enlaza_nombres(t, equipos)
+        h = report._enlaza_nombres(t, equipos)
+        # el punto final no puede caer solo en otra línea tras el icono del último nombre (móvil)
+        return re.sub(r"(<a [^>]*>[^<]*</a>)([.,;:]+)$", r"<span style='white-space:nowrap'>\1\2</span>", h)
     except Exception:
         return e(t)
 

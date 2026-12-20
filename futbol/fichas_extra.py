@@ -546,6 +546,8 @@ def _arb_a(n):
 
 IC = {
     "sol": "<svg class='fe-ic' viewBox='0 0 30 30' aria-hidden='true'><circle cx='15' cy='15' r='5.5'/><path d='M15 3v3M15 24v3M3 15h3M24 15h3M6.5 6.5l2 2M21.5 21.5l2 2M6.5 23.5l2-2M21.5 8.5l2-2'/></svg>",
+    "lluvia": "<svg class='fe-ic' viewBox='0 0 30 30' aria-hidden='true'><path d='M9 17a5 5 0 0 1 .6-9.9A6.5 6.5 0 0 1 22 8.4 4.4 4.4 0 0 1 21.5 17z'/><path d='M10 20.5l-1.4 3M15 20.5l-1.4 3M20 20.5l-1.4 3'/></svg>",
+    "nubes": "<svg class='fe-ic' viewBox='0 0 30 30' aria-hidden='true'><path d='M8.5 22a5.5 5.5 0 0 1 .5-11 7 7 0 0 1 13.4 1.6A4.7 4.7 0 0 1 22 22z'/></svg>",
     "cama": "<svg class='fe-ic' viewBox='0 0 30 30' aria-hidden='true'><path d='M3 23V8M3 17h24v6M27 17v-3a4 4 0 0 0-4-4h-9v7'/><circle cx='8.5' cy='13' r='2.5'/></svg>",
     "ruta": "<svg class='fe-ic' viewBox='0 0 30 30' aria-hidden='true'><circle cx='7' cy='22' r='3'/><circle cx='23' cy='8' r='3'/><path d='M9.5 20.5c4-1 3-7 7-8.5s4.5-1.5 4.5-1.5' stroke-dasharray='2 3'/></svg>",
     "pito": "<svg class='fe-ic' viewBox='0 0 30 30' aria-hidden='true'><path d='M4 13h13a7 7 0 1 1-6.6 9.4L4 19z'/><circle cx='17' cy='20' r='2'/><path d='M14 9V5M19 10l2-3M10 10L8 7'/></svg>",
@@ -557,7 +559,7 @@ def _contexto(r) -> dict:
     out = {}
     t, rain, wind = _v(r, "wx_temp"), _v(r, "wx_rain"), _v(r, "wx_wind")
     if t is not None:
-        lluvia = "sin lluvia" if not rain or rain < 0.1 else f"lluvia de {_coma(rain)} mm"
+        lluvia = "sin lluvia" if not rain or rain < 0.1 else f"lluvia de {_coma(rain)}\u00a0mm"
         out["clima"] = (f"{t:.0f} °C", lluvia, wind)
     dh, da = _v(r, "h_rest_all"), _v(r, "a_rest_all")
     if dh is not None and da is not None:
@@ -579,17 +581,23 @@ def _contexto(r) -> dict:
 ARB_PEND = "Árbitro: por designar"     # sin árbitro: va en pequeño, sin dato grande (10/12/2026)
 
 
+def _ic_clima(r) -> str:
+    """El icono del tiempo según la lluvia prevista: gotas desde 1 mm, nube si es poca y sol si no llueve."""
+    rain = _v(r, "wx_rain")
+    return IC["sol"] if not rain or rain < 0.1 else IC["nubes"] if rain < 1 else IC["lluvia"]
+
+
 def tira_items(r) -> list[tuple[str, str, str]]:
     """Lo que enseña la tira del contexto: (icono, dato, explicación). Va en la cabecera del partido desde el 10/12/2026."""
     c = _contexto(r)
     it = []
     if "clima" in c:
-        it.append((IC["sol"], c["clima"][0], c["clima"][1]))
+        it.append((_ic_clima(r), c["clima"][0], c["clima"][1]))
     if "descanso" in c:
         a, b = c["descanso"]
-        it.append((IC["cama"], f"{a} y {b} días", "de descanso"))
+        it.append((IC["cama"], f"{a} y {b}\u00a0días", "de descanso"))
     if "viaje" in c:
-        it.append((IC["ruta"], f"{_mil(c['viaje'])} km", f"viaje {N.del_(r.away)}"))
+        it.append((IC["ruta"], f"{_mil(c['viaje'])}\u00a0km", f"viaje {N.del_(r.away)}"))
     it.append((IC["pito"], c["arbitro"], "árbitro") if c["arbitro"] else (IC["pito"], "", ARB_PEND))
     return it
 
@@ -1149,7 +1157,7 @@ def historias_html(r, hour: str = "", x: dict | None = None) -> str:
                f"{crests.img(home, 26)}</div><b class='big'>{_mil(c['viaje'])} km</b></div></div>")
     if "clima" in c:
         t_, ll, w = c["clima"]
-        cx += (f"<div class='hs-cx'>{IC['sol']}<div class='hs-cx-d'><small>El tiempo</small><b>{e(t_)}, {e(ll)}"
+        cx += (f"<div class='hs-cx'>{_ic_clima(r)}<div class='hs-cx-d'><small>El tiempo</small><b>{e(t_)}, {e(ll)}"
                + (f", viento de {w:.0f} km/h" if w is not None else "") + "</b></div></div>")
     cx += (f"<div class='hs-cx'>{IC['pito']}<div class='hs-cx-d'><small>Árbitro</small><b>{_arb_a(c['arbitro']) if c['arbitro'] else 'Por designar'}</b></div></div>")
     S.append(("El contexto", "Antes de|empezar", f"<div class='hs-cxs'>{cx}</div>", "", ""))
@@ -2879,7 +2887,7 @@ COL_JS = r"""<script>
 # ---------------------------------------------------------------------------------------------------------------------
 DEST_CSS = """
 blockquote.fr-dest { margin: 20px 0 22px; padding: 6px 0 6px 18px; border-left: 5px solid #f0b23e; color: #12263a; quotes: none;
-  font: 400 23px/1.22 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; text-align: left !important; hyphens: manual; }
+  font: 400 23px/1.22 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; text-align: justify !important; hyphens: manual; }
 blockquote.fr-dest::before { content: "«"; color: #f0b23e; margin-right: 2px; } blockquote.fr-dest::after { content: "»"; color: #f0b23e; margin-left: 2px; }
 @media (max-width: 700px) { blockquote.fr-dest { font-size: 19px; margin: 16px 0 18px; padding-left: 14px; } }
 @media (prefers-reduced-motion: no-preference) { blockquote.fr-dest.vis { animation: fr-in .7s ease-out backwards; } }
@@ -2929,7 +2937,7 @@ DEST_JS = r"""<script>
       if (sc > bs) { bs = sc; best = { el, f }; }
     }));
     if (!best) return;
-    const q = document.createElement('blockquote'); q.className = 'fr-dest';
+    const q = document.createElement('blockquote'); q.className = 'fr-dest just';
     q.textContent = best.f.replace(/[.]$/, '');
     (best.el.tagName === 'LI' ? best.el.closest('ul, ol') : best.el).after(q);
     if ('IntersectionObserver' in window) {

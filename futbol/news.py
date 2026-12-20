@@ -70,10 +70,10 @@ _NO_NOTICIA = re.compile(
     r"|^portada de\b|\ben im[aá]genes\b|\blas (?:mejores )?im[aá]genes\b|\bcompra tus entradas\b", re.I)
 # Otras secciones del club (no el primer equipo masculino)
 _OTRA = re.compile(r"\bf[uú]tbol sala\b|\bfutsal\b|\bbalonmano\b|\bbaloncesto\b|\bbasket\b|\bhockey\b|\bfemenin[oa]s?\b|\bfemen[ií]\b"
-                   r"|\bLiga F\b|\bjuvenil(?:es)?\b|\bcadetes?\b", re.I)
+                   r"|\bLiga F\b|\bCopa de la Reina\b|\bjuvenil(?:es)?\b|\bcadetes?\b", re.I)
 # El equipo femenino contado sin la palabra (11/12/2026: «La Real reacciona a tiempo… en Abegondo», de Liga F, salía en la
 # ficha de la Real Sociedad): se mira también la entradilla, pero solo con señales claras del equipo femenino
-_ELLAS = re.compile(r"\bequipo femenino\b|\bsecci[oó]n femenina\b|\bf[uú]tbol femenino\b|\bLiga F\b|\bjugadoras\b"
+_ELLAS = re.compile(r"\bCopa de la Reina\b|\bequipo femenino\b|\bsecci[oó]n femenina\b|\bf[uú]tbol femenino\b|\bLiga F\b|\bjugadoras\b"
                     r"|\blas (?:locales|visitantes|futbolistas)\b", re.I)
 # Filiales con nombre propio: un titular del filial no es noticia del primer equipo (el «… B» se resuelve en `_rx_equipo`)
 _FILIAL = {"Real Madrid": r"\bCastilla\b(?! y Le[oó]n|[- ]La Mancha)", "Barcelona": r"\bBar[çc]a Atl[eè]tic\b|\bBarcelona Atl[eè]tic\b",
@@ -154,7 +154,15 @@ def mostrable(x: dict) -> bool:
         return False
     if x.get("source") in PROPIAS:      # del canal del equipo solo se quita lo que habla de su filial
         return not (team in _FILIAL and re.search(_FILIAL[team], t) and not nombra(team, t))
-    return nombra(team, t)
+    # 20/12/2026: si el equipo solo sale como rival («… baja ante el Real Madrid», del Dépor), el titular es del otro, no suyo
+    return nombra(team, t) and nombra(team, _sin_rival(team, t))
+
+
+def _sin_rival(team: str, t: str) -> str:
+    """El titular sin las menciones del equipo como rival («ante el Madrid», «contra el Dépor»)."""
+    al = sorted(set(NOMBRES.get(team, [team])) | set(_aliases(team)), key=len, reverse=True)
+    al = [re.sub(r"^(?:el|El|al|del|un|Un|la|La) ", "", a) for a in al]
+    return re.sub(_PREP + r"(?:" + "|".join(re.escape(a) for a in al) + r")(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])", " ·· ", t, flags=re.I)
 
 
 def _get(url: str) -> str | None:

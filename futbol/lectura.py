@@ -808,6 +808,11 @@ def _mezcla(lect, mod, col):
 PRIMERA_PARTE = {"tiros": 0.451, "corners": 0.477, "tiros_cabeza": 0.441, "tiros_abp": 0.449, "tiros_contra": 0.45}
 
 
+def _n9(k: int) -> str:
+    """Del uno al nueve en letra, en una frase («tres o más»); «uno» porque no lleva nombre detrás."""
+    return "uno" if k == 1 else N.letra9(str(k))
+
+
 def _vigilar(c: dict) -> str:
     """Señal para el directo con su umbral al descanso: lo normal si la lectura va bien (≥ 50 % de que pase)."""
     ck = c.get("check") or ()
@@ -815,10 +820,10 @@ def _vigilar(c: dict) -> str:
         umbral = lambda D: max((k for k in range(0, 30) if D.sf(k - 1) >= 0.5), default=0)
         k = umbral(_dist(ck[3] * PRIMERA_PARTE[ck[1]], ck[1]))
         if k >= 1:
-            return f"{c['vigilar']}: {k} o más al descanso"
+            return f"{c['vigilar']}: {_n9(k)} o más al descanso"
         k = umbral(_dist(ck[3], ck[1]))   # tan pocos que al descanso no dicen nada: en el partido
         if k >= 1:
-            return f"{c['vigilar']}: {k} o más en el partido"
+            return f"{c['vigilar']}: {_n9(k)} o más en el partido"
     return c["vigilar"]
 
 

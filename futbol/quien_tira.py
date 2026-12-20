@@ -203,12 +203,12 @@ def _card(team: str, kind: str, R: dict, jl) -> str:
         ties = [o for o in L if o["tot"] == top["tot"]]
         if len(ties) >= 2:
             if kind == "pen":
-                frase = (f'Solo {_w(len(ties))} jugadores de la plantilla han tirado {_w(top["tot"], True)} penalti cada uno de los '
+                frase = (f'Solo {_w(len(ties))} jugadores de la plantilla han tirado {_w(top["tot"], True)} penalti{"" if top["tot"] == 1 else "s"} cada uno de los '
                          f'{_w(suma)} que se conocen: {_lista(ties, team, jl)}.')
             else:
                 nm = "las" if kind == "fal" else "los"
                 frase = (f'{_W(len(ties))} jugadores {"han tirado o servido" if kind == "fal" else "han puesto"} {_w(top["tot"])} cada uno '
-                         f'de {nm} {suma} {"faltas" if kind == "fal" else "córners"} con remate: {_lista(ties, team, jl)}.')
+                         f'de {nm} {_w(suma)} {"faltas" if kind == "fal" else "córners"} con remate: {_lista(ties, team, jl)}.')
             return (f'<div class="qt-card sin">{head}<div class="qt-k">Sin lanzador claro</div><div class="qt-n mut">Se reparten</div>'
                     f'<p class="qt-t">{frase}</p></div>')
     p = _pct(top["tot"], suma)
@@ -233,13 +233,13 @@ def _card(team: str, kind: str, R: dict, jl) -> str:
         extra = (f'<div class="qt-b{" m" if len(top["seq"]) > 8 else ""}"><span class="lg">Del más antiguo al último</span>'
                  f'<span class="qt-bs">{_balls(top)}</span></div>')
     elif kind == "cor":
-        t = f'Pone el {p}&nbsp;% de los córners que acaban en remate: {_w(top["tot"])} de {suma} en dos temporadas.'
+        t = f'Pone el {p}&nbsp;% de los córners que acaban en remate: {_w(top["tot"])} de {_w(suma)} en dos temporadas.'
         if R["suma_este"]:
             t += f' Este año, {_w(top["este"])} de {_w(R["suma_este"])}.'
         t += (f' {_W(top["g"])} de esos remates {"acabó" if top["g"] == 1 else "acabaron"} en gol.' if top["g"] else " Ninguno de esos remates acabó en gol.")
         extra = ""
     else:
-        t = (f'Tira o sirve el {p}&nbsp;% de las faltas que acaban en remate: {_w(top["tot"])} de {suma} en dos temporadas '
+        t = (f'Tira o sirve el {p}&nbsp;% de las faltas que acaban en remate: {_w(top["tot"])} de {_w(suma)} en dos temporadas '
              f'({_w(top["dir"])} con tiro directo y {_w(top["tot"] - top["dir"])} con pase al área).')
         if R["suma_este"]:
             t += f' Este año, {_w(top["este"])} de {_w(R["suma_este"])}.'
