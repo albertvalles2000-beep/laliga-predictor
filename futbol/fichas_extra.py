@@ -2534,7 +2534,7 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
     # lo que esperamos: tres anillos
     rg = [(x.get(k), lab) for k, lab in (("o25", "Más de 2,5 goles"), ("btts", "Ambos marcan"), ("t45", "Más de 4,5 tarjetas"))]
     rg = [(v, lab) for v, lab in rg if ok(v)]
-    if rg:
+    if rg and not x.get("sin_juego"):      # sin el bloque «Cómo juega cada uno» en el Análisis, tampoco su etiqueta aquí
         P["Cómo juega cada uno"] = "<h5>De un vistazo</h5><div class='lc-rgs'>" + "".join(_lc_ring(v, lab) for v, lab in rg) + "</div>"
     # el contexto: descanso, viaje y árbitro
     c = _contexto(r)

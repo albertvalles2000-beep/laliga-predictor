@@ -2253,7 +2253,8 @@ def _casa_parts(market, outcome, home: str, away: str) -> tuple[str, str]:
     las apuestas sean con vocabulario de las casas de apuestas, tipo “ambos marcan” y no “marcan los dos”»). El mercado va
     vacío cuando la selección se lee sola («Más de 2,5 goles»)."""
     import re as _re
-    H, A = home or "Local", away or "Visitante"
+    # 21/12/2026: en las apuestas va el nombre corto, el de las listas («Sanse», «Sporting»), no el oficial
+    H, A = (nombres.corto(home) if home else "Local"), (nombres.corto(away) if away else "Visitante")
     k, o = str(market), str(outcome)
     eq = lambda c: {"1": H, "2": A, "X": "Empate", "L": H, "V": A}.get(c, c)
     sino = lambda: "Sí" if o in ("sí", "si", "Sí") else "No"
@@ -4508,6 +4509,7 @@ def liga_cifras(matches: pd.DataFrame) -> dict:
         if len(g) and g.v.iloc[0] > 0:
             out["pichichi"] = (_acentos(g.player.iloc[0], g.index[0]), int(g.v.iloc[0]), _pid(g.index[0]))
             out["pichichi_emp"] = int((g.v == g.v.iloc[0]).sum()) - 1   # cuántos más tienen los mismos goles
+            out["pichichi_con"] = [(_acentos(g.player.iloc[k], g.index[k]), _pid(g.index[k])) for k in range(1, 1 + out["pichichi_emp"])]
     except Exception:
         pass
     return out
@@ -5050,7 +5052,8 @@ def estado_frases(team: str, T: dict, venue: str) -> list[str]:
     out = []
     pl = lambda n, a, b: f"{n} {a if n == 1 else b}"
     n = len(T["general"])
-    if c and c["pj"] >= 3:
+    # 21/12/2026: cada equipo, lo suyo: el local, su registro en casa; el visitante, el de fuera (antes el local contaba sus salidas)
+    if c and c["pj"] >= 3 and venue != "away":
         if c["p"] == 0:
             out.append((3 if venue == "home" else 1, f"Invicto en casa: {pl(c['g'], 'victoria', 'victorias')} y {pl(c['e'], 'empate', 'empates')} en {c['pj']} partidos"))
         elif c["g"] / c["pj"] >= 0.6:
@@ -5058,7 +5061,7 @@ def estado_frases(team: str, T: dict, venue: str) -> list[str]:
         elif c["g"] <= 1 and c["pj"] >= 4:
             out.append((2.5 if venue == "home" else 1, (f"Sin ganar en casa en {c['pj']} partidos" if c['g'] == 0 else f"Solo una victoria en {c['pj']} partidos en casa")))
         # (20/12/2026, C6: el puesto en casa ya está en su casilla; una viñeta que repite una casilla del bloque no sale)
-    if f and f["pj"] >= 3:
+    if f and f["pj"] >= 3 and venue != "home":
         if f["g"] == 0:
             out.append((3 if venue == "away" else 1, f"No ha ganado fuera: {pl(f['e'], 'empate', 'empates')} y {pl(f['p'], 'derrota', 'derrotas')} en {f['pj']} partidos"))
         elif f["p"] == 0:
@@ -5074,7 +5077,8 @@ def estado_frases(team: str, T: dict, venue: str) -> list[str]:
         out.append((1.4, f"Sus partidos dan {gtx} goles de media"))
     elif gpp <= 2.0:
         out.append((1.4, f"Sus partidos dan solo {gtx} goles de media"))
-    return [nombres.letra9(t) for _, t in sorted(out, key=lambda x: -x[0])[:4]]   # del uno al nueve en letra (20/12/2026)
+    letra = lambda t: (lambda u: u[:1].upper() + u[1:])(nombres.letra9(t))     # del uno al nueve en letra (20/12/2026) y con mayúscula inicial
+    return [letra(t) for _, t in sorted(out, key=lambda x: -x[0])[:4]]
 
 
 def _ultimos_todas(team: str, before, n: int = 6) -> list[dict]:
@@ -7383,6 +7387,9 @@ def _pid(x) -> str:
         return str(x)
 
 
+_ENL_CACHE: dict = {}
+
+
 def _enlaza_nombres(t: str, equipos) -> str:
     """Texto escapado con la primera mención de cada jugador de esos equipos enlazada a su ficha: por el nombre completo
     o, si no se confunde con otro de esos equipos, solo por el apellido («Karrikaburu»). Sin distinguir tildes, porque
@@ -7442,18 +7449,80 @@ def _enlaza_nombres(t: str, equipos) -> str:
     plano = base(t)
     if len(plano) != len(t):
         return e(t)
+    # 21/12/2026: jugadores de otros equipos de la liga, solo por el nombre completo y si no hay dos iguales («Hugo López», del
+    # Andorra, en una frase sobre el Eldense); y los árbitros con ficha («Gorka Etayo» → «Gorka Etayo Herrera»). Se calcula una vez
+    # por pareja de equipos (esta función se llama por cada párrafo)
+    try:
+        from . import arbitro as _arb_
+        _nref = len(_arb_.NOMBRES)
+    except Exception:
+        _arb_, _nref = None, 0
+    kc = (frozenset(eqs), len(_PIDS), _nref)
+    if kc not in _ENL_CACHE:
+        ajenos_, por_nombre_ = {}, {}
+        for (tm, n), pid in _PIDS.items():
+            if n and pid:
+                por_nombre_.setdefault(base(n), set()).add(f"#j/{pid}")
+                if tm not in eqs and len(n.split()) >= 2:
+                    ajenos_.setdefault(base(n), set()).add(f"#j/{pid}")
+        refs_ = {}
+        if _arb_ is not None:
+            for n_ in _arb_.NOMBRES:
+                ps_ = base(n_).split()
+                for k_ in {" ".join(ps_), " ".join(ps_[:2]) if len(ps_) >= 3 else ""}:
+                    if k_ and len(k_.split()) >= 2:
+                        refs_.setdefault(k_, set()).add("#" + _arb_.aid(n_))
+        de_pila_ = {n.split()[0] for n in por_nombre_ if len(n.split()[0]) >= 3 and n.split()[0].lower() not in PART}
+        _ENL_CACHE.clear() if len(_ENL_CACHE) > 400 else None
+        rev_ = {}
+        for n, pids in ajenos_.items():
+            if len(pids) == 1:
+                rev_.setdefault(next(iter(pids)), set()).update(n.split())
+        _ENL_CACHE[kc] = (ajenos_, por_nombre_, refs_, de_pila_, rev_)
+    ajenos, por_nombre, refs, de_pila, rev = _ENL_CACHE[kc]
+    ext = set()
+    for n, pids in ajenos.items():
+        if n in plano and len(pids) == 1 and n not in cand and len(por_nombre.get(n, ())) == 1:
+            cand[n] = next(iter(pids)); ext.add(n)
+    for k_, pids in refs.items():
+        if k_ in plano and len(pids) == 1 and k_ not in cand:
+            cand[k_] = next(iter(pids))
+    _cv = set(cand.values())
+    nombres_de = {k_: set(v_) for k_, v_ in rev.items() if k_ in _cv}
+    for n, pid in full.items():
+        nombres_de.setdefault(pid, set()).update(n.split())
     todos = []      # todas las menciones, sin pisarse (los nombres largos primero); luego, la primera de cada jugador
     for k in sorted(cand, key=len, reverse=True):
         for m_ in re.finditer(rf"(?<![\w]){re.escape(k)}(?![\w])", plano):
-            if not any(a < m_.end() and m_.start() < b for a, b, _ in todos):
-                todos.append((m_.start(), m_.end(), cand[k]))
+            if any(a < m_.end() and m_.start() < b for a, b, _ in todos):
+                continue
+            if k not in full and k not in ext and not cand[k].startswith("#ar-"):
+                # un nombre de pila delante que no es el suyo («Hugo López» no es Roberto López): no se enlaza
+                pv = re.search(r"([A-ZÁÉÍÓÚÑ][\w]+)\s+$", plano[:m_.start()])
+                if pv and pv.group(1) in de_pila and not any(x.startswith(pv.group(1)) or pv.group(1).startswith(x)
+                                                           for x in nombres_de.get(cand[k], ())):
+                    continue
+            todos.append((m_.start(), m_.end(), cand[k]))
+    if any(x[2] in {cand[n] for n in ext} for x in todos):      # una frase sobre otro equipo: sus apellidos sueltos, si no hay duda
+        ap2 = {}
+        for n, pids in ajenos.items():
+            ps = n.split()
+            if len(ps[-1]) >= 5 and ps[-1][0].isupper():
+                ap2.setdefault(ps[-1], set()).update(pids)
+        usados_ap = {w for w in cand}
+        for ap, pids in ap2.items():
+            if ap in plano and len(pids) == 1 and ap not in usados_ap and not any(ap in c for c in clubes) \
+                    and not any(w.split()[-1] == ap for w in full):
+                for m_ in re.finditer(rf"(?<![\w]){re.escape(ap)}(?![\w])", plano):
+                    if not any(a < m_.end() and m_.start() < b for a, b, _ in todos):
+                        todos.append((m_.start(), m_.end(), next(iter(pids))))
     usados, tramos = set(), []
     for a, b, pid in sorted(todos):
         if pid not in usados:
             usados.add(pid); tramos.append((a, b, pid))
     out, i = "", 0
     for a, b, pid in tramos:
-        out += e(t[i:a]) + (f"<a class='en-a' href='{pid}'>{e(t[a:b])}</a>" if pid.startswith("#ent-")
+        out += e(t[i:a]) + (f"<a class='en-a' href='{pid}'>{e(t[a:b])}</a>" if pid.startswith(("#ent-", "#ar-"))
                             else f"<a class='pl' href='{pid}'>{e(t[a:b])}</a>")
         i = b
     return out + e(t[i:])
@@ -8412,6 +8481,9 @@ def lectura_html(match_id: str, played: bool = False, partes: bool = False, pg=N
     _cjb = _cj.html_bloque(L, na, nb)   # 21/12/2026 (opción C): dos bloques y un selector común; con menos de tres aspectos, como antes
     if _cjb:
         P["momentos_body"] = f"{_base}{_cjb}"
+    elif not blocks:      # 21/12/2026: sin cifras que comparar (Segunda sin narración), el bloque no sale: ni vacío ni con su etiqueta
+        P["momentos_body"] = ""
+        P["momentos"] = ""
     else:
         P["momentos_body"] = (f"{_base}<div class='lx'><div class='lx-hd'><b>{e(na)}</b><span>comparado con la liga</span><b>{e(nb)}</b></div>"
                               "<p class='lx-ley'><span class='lx-k'><i class='good'></i>Mejor que la media de la liga</span><span class='lx-k'><i class='mid'></i>En la media</span><span class='lx-k'><i class='bad'></i>Peor</span></p>"   # leyenda (14/12/2026)
@@ -8599,9 +8671,23 @@ def _kpi(lab: str, a, b, fmt, home: str, away: str, nota: str = "") -> str:
             f"<div class='kp-t'><span>{e(home)}</span><span>{e(away)}</span></div>{f'<small>{e(nota)}</small>' if nota else ''}</div>")
 
 
+def _hay_momentos(match_id: str) -> bool:
+    """¿Sale el bloque «Cómo juega cada uno» de este partido? (si no, tampoco su etiqueta en la columna)"""
+    try:
+        L = lectura_memo(match_id)
+        if not L:
+            return False
+        if _cj.html_bloque(L, L["home"], L["away"]):
+            return True
+        return bool((lectura_html(match_id, partes=True) or {}).get("momentos_body"))
+    except Exception:
+        return True
+
+
 def _fx_col(r, hour, x) -> str:
     """La columna de la lectura junto al Análisis (13/12/2026); si falla, el Análisis sale como antes."""
     from . import fichas_extra as _fx
+    x = {**x, "sin_juego": not _hay_momentos(r.match_id)}
     try:
         return _fx.columna_html(r, hour, x)
     except Exception as ex:
@@ -8690,7 +8776,7 @@ def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = N
         out.append(cap(n, "Lo que esperamos", "", (f"<div class='kp-row' style='margin-bottom:18px'>{kp}</div>" if kp else "")
                        + "<p class='note'>La previa sale la semana del partido.</p>"))
     # 5 · cómo juega cada uno
-    if L:
+    if L and LX.get("momentos_body"):
         n += 1
         out.append(cap(n, "Cómo juega cada uno", "", LX["momentos_body"]))
     # 6 · los onces (las bajas ya están en el Resumen)
@@ -9931,8 +10017,15 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         _pi = LC["pichichi"]
         _em = LC.get("pichichi_emp", 0)   # 14/12/2026: con cuatro empatados a 9 no se puede decir «máximo goleador» de uno solo
         _cola = "máximo goleador" if not _em else ("empatado arriba con otro" if _em == 1 else f"empatado arriba con {_em} más")
+        _cola_h = e(_cola)
+        if _em == 1 and LC.get("pichichi_con"):     # 21/12/2026: dice con quién (con varios, cuántos, como en Primera)
+            _c0 = LC["pichichi_con"][0]
+            _cola = f"empatado arriba con {_c0[0]}"
+            _cola_h = f"empatado arriba con <a class='pl vst-a' href='#j/{_c0[1]}'>{e(_c0[0])}</a>"
+        elif 2 <= _em <= 4:
+            _cola = _cola_h = f"empatado arriba con otros {('dos', 'tres', 'cuatro')[_em - 2]}"
         c_j.append((f"{_pi[1]}<small>goles</small>", f"{_pi[0]}, {_cola}",
-                    f"<a class='pl vst-a' href='#j/{_pi[2]}'>{e(_pi[0])}</a>, {_cola}" if len(_pi) > 2 else e(f"{_pi[0]}, {_cola}")))
+                    f"<a class='pl vst-a' href='#j/{_pi[2]}'>{e(_pi[0])}</a>, {_cola_h}" if len(_pi) > 2 else e(f"{_pi[0]}, {_cola}")))
     if LC.get("total"):
         c_j.append((f"{LC['jugados']}<small>/{LC['total']}</small>", "partidos jugados"))
     jn = jnav_html.split("<!--JBLOCKS-->")[0] if "<!--JBLOCKS-->" in jnav_html else ""

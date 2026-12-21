@@ -267,7 +267,7 @@ def bloque_html(R, *, home: str, away: str, score, xi: dict, names: dict, fm: di
     ley = ("<p class='pc-leg'><span><i class='pc-bl'></i>Gol</span><span><i class='pc-cd y'></i>Amarilla</span><span><i class='pc-cd r'></i>Roja</span>"
            "<span><b class='pc-n md'>7</b>Nota</span><span><i class='pc-en'>▲</i>Entra (minuto)</span></p>")
     campo = (f"<div class='pc-pw'>{cab}{tv(away, 'a')}<div class='pc-pitch' role='group' aria-label='Los dos onces en el campo'><div class='pc-fi'>{jug}</div></div>{tv(home, 'h')}</div>")
-    cif = (f"<aside class='pc-st' aria-label='Cifras del partido'><div class='pc-sth'><span class='h'>{crests.img(home, 22)}<b>{e(R.nombres.corto(home))}</b></span>"
+    cif = (f"<aside class='pc-st' aria-label='Cifras del partido'><small class='pc-fin'>Al final del partido</small><div class='pc-sth'><span class='h'>{crests.img(home, 22)}<b>{e(R.nombres.corto(home))}</b></span>"
            f"<span class='a'><b>{e(R.nombres.corto(away))}</b>{crests.img(away, 22)}</span></div>{_stats_html(stats)}</aside>" if stats else "")
     # el reloj
     filas = {"h": [], "a": []}
@@ -408,7 +408,7 @@ CSS = """
 .pc-n { position: absolute; right: calc(var(--s) * -.38); bottom: calc(var(--s) * .08); min-width: calc(var(--s) * .56); height: calc(var(--s) * .46); padding: 0 calc(var(--s) * .08); box-sizing: border-box; display: grid; place-items: center; border-radius: calc(var(--s) * .24);
   background: #33415c; border: 1px solid #fff; font: 700 max(calc(var(--s) * .3), 9px)/1 var(--display); font-style: normal; color: #fff; }
 .pc-n.hi { background: #1b7f45; } .pc-n.lo { background: #b3261e; }
-.pc-p > .pc-ig { position: absolute; right: 28%; bottom: 100%; margin-bottom: .08em; display: flex; align-items: center; gap: .2em; padding: .14em .3em .14em .24em; white-space: nowrap; background: #fff; border-radius: .4em;
+.pc-p > .pc-ig { position: absolute; right: 52%; top: -.16em; display: flex; align-items: center; gap: .2em; padding: .14em .3em .14em .24em; white-space: nowrap; background: #fff; border-radius: .4em;
   font: 700 max(.31em, 9.5px)/1 var(--display); color: var(--pc-navy); box-shadow: 0 1px 3px rgba(0,0,0,.35); }
 .pc-p > .pc-ig i { font-style: normal; color: #1e7a3c; font-size: .8em; }
 .pc-bl { display: inline-block; border-radius: 50%; background: radial-gradient(circle, var(--pc-navy) 0 27%, #fff 30%); box-shadow: inset 0 0 0 1.5px var(--pc-navy); }
@@ -432,6 +432,7 @@ CSS = """
 
 /* cifras */
 .pc-st { background: #fff; padding: 6px 14px 8px; box-shadow: var(--shadow, 0 1px 0 rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45)); min-width: 0; }
+.pc-fin { display: block; margin: 8px 0 0; font: 700 10.5px var(--etiqueta, var(--display)); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: left; }
 .pc-sth { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0 2px; }
 .pc-sth span { display: inline-flex; align-items: center; gap: 6px; min-width: 0; padding-top: 6px; border-top: 3px solid var(--pc-h); } .pc-sth span.a { border-top-color: var(--pc-a); flex-direction: row; justify-content: flex-end; }
 .pc-sth b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 12px var(--display); color: var(--pc-navy); }
@@ -450,7 +451,7 @@ CSS = """
 .pc-cap { flex: 1; min-width: 0; margin: 0; font: 600 15.5px/1.35 var(--display); color: var(--pc-navy); text-align: left; }
 .pc-cap small { display: block; font: 700 10.5px var(--etiqueta, var(--display)); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .pc-ct { display: block; font: 400 24px/1.1 var(--titular, var(--display)); letter-spacing: .02em; color: var(--pc-navy); }
-.pc-ce { display: block; min-height: 1.35em; font: 500 13.5px/1.35 var(--display); color: var(--muted); }
+.pc-ce { display: block; white-space: pre-line; min-height: 1.35em; font: 500 13.5px/1.35 var(--display); color: var(--muted); }
 .pc-key { display: flex; justify-content: space-between; gap: 10px; margin: 8px 0 0; font: 700 10.5px var(--etiqueta, var(--display)); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: left; }
 .pc-key span { display: inline-flex; align-items: center; gap: 6px; } .pc-key img { width: 18px; height: 18px; object-fit: contain; }
 .pc-trk { position: relative; margin-top: 4px; --pad: 14px; padding: 0 4px; }
@@ -543,7 +544,7 @@ JS = r"""<script>
     s.cc.forEach(c => c.classList.toggle("on", m >= +c.dataset.at));
     s.rk.forEach(k => k.classList.toggle("past", m >= +k.dataset.at));
     let ult = null; s.rk.forEach(k => { if (+k.dataset.at <= m && (ult === null || +k.dataset.at >= ult)) ult = +k.dataset.at; });
-    s.ce.textContent = ult === null ? "Salen los onces iniciales" : s.rk.filter(k => +k.dataset.at === ult).map(k => k.dataset.tip).join("  ·  ");
+    s.ce.textContent = ult === null ? "Salen los onces iniciales" : s.rk.filter(k => +k.dataset.at === ult).map(k => k.dataset.tip).join("\n");
     s.inp.value = m; s.inp.style.setProperty("--f", (m / D.T * 100) + "%");
     s.inp.setAttribute("aria-valuetext", (m >= D.T ? "Final" : "Minuto " + m) + (D.ok || m >= D.T ? ", marcador " + sc : ""));
   }

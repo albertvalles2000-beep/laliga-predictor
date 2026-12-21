@@ -445,8 +445,14 @@ def _ancla(nombre: str, team: str, ahora: bool) -> str | None:
     return next(iter(cand)) if len(cand) == 1 else None
 
 
-def resumen(es: list[dict]) -> str:
-    """La frase de la vista: cuántos, desde cuándo, cuántos interinos, el mejor por puntos y el de ahora."""
+def _lk(x: dict, team: str) -> str:
+    """El nombre del entrenador, pulsable si tiene ficha (21/12/2026: «el de ahora, Pablo Hernández» no se podía pulsar)."""
+    an = _ancla(x["entrenador"], team, bool(x.get("ahora")))
+    return f"<a class='en-a' href='#{an}'>{e(x['nom'])}</a>" if an else e(x["nom"])
+
+
+def resumen(es: list[dict], team: str = "") -> str:
+    """La frase de la vista, ya en HTML: cuántos, desde cuándo, cuántos interinos, el mejor por puntos y el de ahora."""
     ps = {}
     for x in es:
         ps.setdefault(x["q"] or _plano(x["nom"]), []).append(x)
@@ -460,19 +466,19 @@ def resumen(es: list[dict]) -> str:
     ya = next((x for x in es if x.get("ahora")), None)
     if ya is not None and not ya["n"]:
         if mejor is not None:
-            s += f" El que más puntos sacó por partido, {mejor['nom']} ({_f(mejor['pts'] / mejor['n'])}); el de ahora, {ya['nom']}, aún no ha debutado."
+            s += f" El que más puntos sacó por partido, {_lk(mejor, team)} ({_f(mejor['pts'] / mejor['n'])}); el de ahora, {_lk(ya, team)}, aún no ha debutado."
         else:
-            s += f" El de ahora, {ya['nom']}, aún no ha debutado."
+            s += f" El de ahora, {_lk(ya, team)}, aún no ha debutado."
         return s
     if mejor is not None and ya is not None and mejor is ya:
-        s += f" El que más puntos sacó por partido es el de ahora, {ya['nom']} ({_f(ya['pts'] / ya['n'])})."
+        s += f" El que más puntos sacó por partido es el de ahora, {_lk(ya, team)} ({_f(ya['pts'] / ya['n'])})."
     else:
         if mejor is not None:
-            s += f" El que más puntos sacó por partido, {mejor['nom']} ({_f(mejor['pts'] / mejor['n'])})"
+            s += f" El que más puntos sacó por partido, {_lk(mejor, team)} ({_f(mejor['pts'] / mejor['n'])})"
             s += ";" if ya is not None else "."
         if ya is not None:
-            s += (f" el de ahora, {ya['nom']}, lleva {_f(ya['pts'] / ya['n'])}." if mejor is not None
-                  else f" El de ahora, {ya['nom']}, lleva {_f(ya['pts'] / ya['n'])} puntos por partido.")
+            s += (f" el de ahora, {_lk(ya, team)}, lleva {_f(ya['pts'] / ya['n'])}." if mejor is not None
+                  else f" El de ahora, {_lk(ya, team)}, lleva {_f(ya['pts'] / ya['n'])} puntos por partido.")
     return s
 
 
@@ -510,8 +516,8 @@ def bloque_html(team: str, matches: pd.DataFrame) -> str:
         # un solo entrenador con muchos partidos (el Betis de Pellegrini): Wikidata no trae fechas de los de antes, pero «solo ha tenido
         # uno desde 2020» es cierto. Sin listado ni filtros: su fila, a la vista (20/12/2026)
         x = es[0]
-        frase = f"Un solo entrenador desde {x['ini'].year}, {x['nom']}, con {_f(x['pts'] / x['n'])} puntos por partido en {x['n']} partidos de liga."
-        return R._cap("", "Sus entrenadores", f"<div class='ho-w'><p class='pl-res'>{e(frase)}</p><div class='ho-b ho-uno'><div class='ho-l'>{_fila(x, team, 0)}</div></div></div>", "ho-s")
+        frase = f"Un solo entrenador desde {x['ini'].year}, {_lk(x, team)}, con {_f(x['pts'] / x['n'])} puntos por partido en {x['n']} partidos de liga."
+        return R._cap("", "Sus entrenadores", f"<div class='ho-w'><p class='pl-res'>{frase}</p><div class='ho-b ho-uno'><div class='ho-l'>{_fila(x, team, 0)}</div></div></div>", "ho-s")
     if len(es) < 2:
         return ""
     cur = _temporada(pd.Timestamp.today())
@@ -533,7 +539,7 @@ def bloque_html(team: str, matches: pd.DataFrame) -> str:
               "<p class='ho-vac' hidden>Ningún entrenador con estos filtros.</p>"
               "<p class='note'>Solo partidos de liga: Primera desde el año 2000 y Segunda desde la temporada 2021-22.</p></div>")
     boton = N.letra9(f"Ver sus {personas} entrenadores")
-    pl = tema.pleg(boton, cuerpo, e(resumen(es)), "ho-dd")
+    pl = tema.pleg(boton, cuerpo, resumen(es, team), "ho-dd")
     return R._cap("", "Sus entrenadores", f"<div class='ho-w'>{pl}</div>", "ho-s")
 
 

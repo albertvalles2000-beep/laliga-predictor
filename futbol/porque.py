@@ -451,9 +451,9 @@ def _pred_res(ev: _Ev, T: str, cond: str, k: int, n: int, cc: str, R: str = "") 
         if t == "gana" and k >= 2:
             return f"llega con {_n(k, True)} victorias en sus {_nl(n)} últimos partidos"
         if t == "no_gana" and k == n:
-            return f"lleva al menos {_nl(n)} jornadas sin ganar"   # solo se miran los últimos seis: la racha puede ser mayor
+            return f"lleva {_nl(n)} jornadas sin ganar"   # n es la racha entera (`_razon_freq` la alarga más allá de seis)
         if t == "no_pierde" and k == n:
-            return f"lleva al menos {_nl(n)} jornadas sin perder"
+            return f"lleva {_nl(n)} jornadas sin perder"
     return ""
 
 
@@ -666,6 +666,18 @@ def _razon_freq(ctx: _Ctx, ev: _Ev, T: str, cond: str, grupo: str, clave: str, e
     if n < (2 if cond == "x" else MIN_PART):
         return None
     k = int(hit[ok].sum())
+    if cond == "t" and ev.tipo == "res" and ev.rt in ("no_gana", "no_pierde") and k == n:
+        # 21/12/2026: una racha que llena la ventana de seis se cuenta entera (la de verdad, la misma de «Rachas»), no «al menos seis»
+        d = ctx.T[(ctx.T.home == T) | (ctx.T.away == T)].sort_values("date", kind="stable")
+        P2 = _P(d, (d.home == T).to_numpy())
+        ok2, hit2 = ev.calc(P2)
+        racha = 0
+        for v_, o_ in zip(hit2[::-1], ok2[::-1]):
+            if not o_ or not v_:
+                break
+            racha += 1
+        if racha > n:
+            P, n, k = _P(d.tail(racha), (d.tail(racha).home == T).to_numpy()), racha, racha
     p0 = ctx.p0(ev, pb)
     if p0 is None:
         return None

@@ -3,7 +3,8 @@
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   // Un solo formato de cifras en toda la página: coma decimal y «37 %» con espacio.
   const pct = p => p == null ? "–" : Math.round(100 * p) + " %";
-  const dec1 = v => v.toFixed(1).replace(".", ",");
+  const L9 = (n, uno = "un") => n >= 1 && n <= 9 ? [uno, uno, "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"][n] : n;   // del uno al nueve, en letra
+      const dec1 = v => v.toFixed(1).replace(".", ",");
   const P14 = p => p >= 0.01 ? dec1(100 * p) + " %" : p >= 0.0001 ? (100 * p).toFixed(2).replace(".", ",") + " %" : "menos del 0,01 %";
   const dataEl = document.getElementById("q-data");
   const D = dataEl ? JSON.parse(dataEl.textContent) : null;
@@ -108,7 +109,7 @@
         html += `<p class="an-p"><b>${hits} acierto${hits !== 1 ? "s" : ""} de ${judged}</b> partido${judged !== 1 ? "s" : ""} jugado${judged !== 1 ? "s" : ""} (esperábamos ${dec1(res.filter(x => x.hit !== null).reduce((t, x) => t + (ps[x.i] || 0), 0))} en esos partidos).</p>
           <p class="an-p">Fallos evitables (el resultado tenía un 40 % o más y no lo cubriste): ${evit.map(x => `${x.r.n} ${esc(x.r.local)} (salió ${x.r.real}, ${pct(x.preal)})`).join(" · ") || "ninguno"}.</p>
           <p class="an-p">Sorpresas (el resultado tenía menos de un 20 %): ${sorp.map(x => `${x.r.n} (${x.r.real}, ${pct(x.preal)})`).join(" · ") || "ninguna"}.</p>
-          <p class="an-p">Te separaste del análisis (signo con menos de un 35 %) en ${away.length} partido${away.length !== 1 ? "s" : ""}${away.length ? `: acertaste ${away.filter(x => x.hit).length}` : ""}.</p>`;
+          <p class="an-p">Te separaste del análisis (signo con menos de un 35 %) en ${L9(away.length)} partido${away.length !== 1 ? "s" : ""}${away.length ? `: acertaste ${L9(away.filter(x => x.hit).length, "uno")}` : ""}.</p>`;
         list.querySelectorAll(".qres").forEach(td => { const x = res[+td.closest(".qp-r").dataset.i];
           td.innerHTML = x.r.real ? `<span class="${x.hit ? "res-win" : x.hit === false ? "res-lose" : "nd"}">${x.r.real}</span>` : ""; });
         if (D.pleno_real) html += `<p class="an-p">Pleno al 15: salió <b>${esc(D.pleno_real)}</b>${pleno.h && pleno.a ? ` · tú: ${pleno.h}-${pleno.a} ${D.pleno_real === pleno.h + "-" + pleno.a ? "✓" : "✗"}` : ""}.</p>`;
@@ -226,7 +227,7 @@
         rows.forEach((_, i) => { if (opt[i]) sel[i] = new Set(opt[i][cur.pick[i]].s.split("")); });
         pintaLista();
         // el pronóstico del boleto de la jornada sigue al reparto elegido
-        if (jd) {
+        if (jd && !D.cerrada) {      // una jornada empezada o jugada no se reescribe nunca (21/12/2026)
           jd.querySelectorAll(".pr[data-n]").forEach(el => { const i = Number(el.dataset.n) - 1; const o = opt[i]; if (!o) return;
             const x = o[cur.pick[i]]; el.querySelector("b").textContent = x.s; el.querySelector("small").textContent = pct(x.p);
             el.title = `Pronóstico: ${pct(x.p)} de acertarlo`; });
