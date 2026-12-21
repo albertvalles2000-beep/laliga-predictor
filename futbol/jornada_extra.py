@@ -447,53 +447,44 @@ def arbitros_html(infos: list, matches: pd.DataFrame) -> str:
     for x in sorted(infos, key=lambda x: pd.Timestamp(x["ko"]).tz_localize(None) if pd.Timestamp(x["ko"]).tzinfo is None else pd.Timestamp(x["ko"]).tz_convert("Europe/Madrid").tz_localize(None)):
         nom = ref.get(x["mid"])
         nom = nom.strip() if isinstance(nom, str) and nom.strip() else (desig.get(x["mid"]) or "").strip()
-        if not nom:
-            continue
-        pf = _arb.perfil(mc[mc.referee.astype(str).str.strip() == nom], pen, pen_ok)
+        pf = _arb.perfil(mc[mc.referee.astype(str).str.strip() == nom], pen, pen_ok) if nom else None
         filas.append((x, nom, pf))
-    if not filas:
+    if not any(n for _, n, _ in filas):
         return ""
     avg = liga["am"]
-    con = [(x, n, p) for x, n, p in filas if p["n"] >= 3 and _fin(p["am"])]
-    esc = max([p["am"] for _, _, p in filas if _fin(p["am"])] + [avg]) * 1.12
-    quita_pen = config.SEGUNDA or not any(p["pen"] is not None for _, _, p in filas)
+    esc = max([p["am"] for _, n, p in filas if n and _fin(p["am"])] + [avg]) * 1.12
+    quita_pen = config.SEGUNDA or not any(p is not None and p["pen"] is not None for _, _, p in filas)
     li = ""
     for i, (x, nom, p) in enumerate(filas):
-        n = p["n"]
-        if n and _fin(p["am"]):
+        n = p["n"] if p else 0
+        if not nom:   # sin árbitro conocido: «—»
+            barra = "<span class='jx-ab'><span class='jx-k2'>Amarillas por partido</span><i class='jx-sin'>—</i></span>"
+            rojas = pens = ""
+            pl = "Árbitro sin designar"
+            anom = "<b class='jx-nd'>—</b>"
+        elif n and _fin(p["am"]):
             barra = (f"<span class='jx-ab'><span class='jx-k2'>Amarillas por partido</span><b>{_coma(p['am'])}</b>"
                      f"<span class='jx-b'><u style='width:{100 * p['am'] / esc:.1f}%'></u><i style='left:{100 * avg / esc:.1f}%'></i></span>"
                      f"<em class='jx-d'>{_dif(p['am'], avg)}</em></span>")
             rojas = f"<span class='jx-c'><span class='jx-k2'>Rojas</span><b>{p['ro']}</b></span>"
             pens = "" if quita_pen else (f"<span class='jx-c'><span class='jx-k2'>Penaltis</span><b>{p['pen'] if p['pen'] is not None else '–'}</b></span>")
             pl = f"{n} {'partido' if n == 1 else 'partidos'} esta temporada"
+            anom = _arb.arb_a(nom)
         else:
             barra = "<span class='jx-ab'><span class='jx-k2'>Amarillas por partido</span><i class='jx-sin'>Sin partidos dirigidos esta temporada</i></span>"
             rojas = pens = ""
             pl = "Sin partidos esta temporada"
+            anom = _arb.arb_a(nom)
         li += (f"<li class='jx-ar' style='--i:{i}'><a class='jx-pt' href='#{x['sid']}'>{crests.img(x['home'], 22)}{crests.img(x['away'], 22)}"
                f"<span><b>{e(N.corto(x['home']))} – {e(N.corto(x['away']))}</b><small>{e(_hora(x['ko']))}</small></span></a>"
-               f"<span class='jx-an'>{_arb.arb_a(nom)}<small>{e(pl)}</small></span>{barra}{rojas}{pens}</li>")
-    k = len(filas)
-    cuantos = ("Un partido con árbitro designado" if k == 1 else f"{_n9(k).capitalize()} partidos con árbitro designado" if k < 10 else f"{k} partidos con árbitro designado")
-    linea = e(cuantos)
-    if k == 1:   # B3 (20/12/2026): con uno solo, el partido y su árbitro a la vista
-        _x, _n1, _ = filas[0]
-        linea = f"{e(N.corto(_x['home']))} – {e(N.corto(_x['away']))}: {_arb.arb_a(_n1)}"
-    elif k <= 3:
-        linea = " · ".join(f"{e(N.corto(_x['home']))} – {e(N.corto(_x['away']))}: {_arb.arb_a(_n1)}" for _x, _n1, _ in filas)
-    elif len(con) >= 2:
-        top = max(con, key=lambda t: t[2]["am"])
-        linea += f" · Más amarillas por partido: {_arb.arb_a(top[1])} ({_coma(top[2]['am'])})"
+               f"<span class='jx-an'>{anom}<small>{e(pl)}</small></span>{barra}{rojas}{pens}</li>")
     pie = f"<p class='jx-ley'><i></i><span>Media de la liga: <b>{_coma(avg)}</b> amarillas por partido</span></p>"
     sp = " jx-sp" if quita_pen else ""
     return (f"<div class='panel jx-arb{sp}'><h3>Designaciones arbitrales</h3>"
-            f"<p class='jx-l'>{linea}</p>"
-            "<details class='pl-dd'><summary>Ver las designaciones</summary>"
-            "<p class='jx-fr'>Árbitro de cada partido y sus cifras esta temporada. El nombre abre su ficha.</p>"
+            "<p class='jx-fr'>Árbitro de cada partido de la jornada, los jugados y los que faltan, y sus cifras esta temporada. El nombre abre su ficha.</p>"
             f"<div class='jx-hd' aria-hidden='true'><span>Partido</span><span>Árbitro</span><span>Amarillas por partido</span><span>Rojas</span>"
             f"{'' if quita_pen else '<span>Penaltis</span>'}</div>"
-            f"<ol class='jx-al{' jx-sp' if quita_pen else ''}'>{li}</ol>{pie}</details></div>")
+            f"<ol class='jx-al{' jx-sp' if quita_pen else ''}'>{li}</ol>{pie}</div>")
 
 
 def _infos(J: dict, matches) -> list:
@@ -519,8 +510,17 @@ def previsiones_html(J: dict, matches: pd.DataFrame | None) -> str:
 
 
 def designaciones_html(J: dict, matches: pd.DataFrame | None) -> str:
-    """«Designaciones arbitrales»: para los partidos que quedan por jugar. Vacío si no queda ninguno."""
-    return _seguro(arbitros_html, J, matches)
+    """«Designaciones arbitrales»: todos los partidos de la jornada (21/12/2026: abierto y con los jugados, con el árbitro que los pitó)."""
+    if matches is None:
+        return ""
+    infos = [x["info"] for x in J.get("up", []) + J.get("done", []) if x.get("info")]
+    if not infos:
+        return ""
+    try:
+        return arbitros_html(infos, matches)
+    except Exception as ex:
+        print(f"[aviso] arbitros_html: {ex}")
+        return ""
 
 
 def jornada_html(J: dict, matches: pd.DataFrame | None) -> str:
@@ -590,6 +590,7 @@ CSS = """
 .jx-pt { display: flex; align-items: center; gap: 5px; min-width: 0; color: var(--fg); text-decoration: none; }
 .jx-pt > span { display: grid; gap: 1px; margin-left: 6px; min-width: 0; } .jx-pt b { font: 700 14px/1.2 var(--display); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .jx-pt:hover b { box-shadow: 0 2px 0 #f0b23e; } .jx-pt small, .jx-an small { font: 600 11.5px var(--display); color: var(--muted); }
+.jx-an b.jx-nd { font: 600 15px/1.25 var(--body); color: var(--muted); }
 .jx-an { display: grid; gap: 1px; min-width: 0; } .jx-an .en-a { justify-self: start; font: 600 15px/1.25 var(--body); }
 .jx-ab { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k n" "r d"; gap: 4px 10px; align-items: center; }
 .jx-ab .jx-k2 { grid-area: k; } .jx-ab > b { grid-area: n; font: 400 24px/1 var(--titular, "Anton"), sans-serif; color: #12263a; text-align: right; font-weight: 400; }
