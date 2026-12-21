@@ -108,8 +108,6 @@ def _jugadores(R, xi, names, fm, inc, pids, etq) -> list:
     sitios = _sitios(R, xi, fm)
     pk = {_k(n): v for n, v in (pids or {}).items() if isinstance(n, str)}
     pks = {(n[0], _k(n[1])): v for n, v in (pids or {}).items() if isinstance(n, tuple)}   # (lado, nombre): homónimos
-    gol = inc.get("gol") or {}
-    tj = inc.get("tj") or {}
     nota = inc.get("nota") or {}
     P: list[dict] = []
     slot: dict = {}      # clave del nombre → el jugador que ocupa ahora ese sitio
@@ -132,8 +130,8 @@ def _jugadores(R, xi, names, fm, inc, pids, etq) -> list:
         n = p["name"]
         p["short"] = etq.get(n, n)
         p["nota"] = nota.get(n)
-        p["gol"] = [(_min(m), t) for m, t in gol.get(n, [])]
-        p["tj"] = [(c, _min(m)) for c, m in tj.get(n, [])]
+        p["gol"] = [(_min(m), t) for m, t in R.inc_de(inc, "gol", p["sd"], n, [])]
+        p["tj"] = [(c, _min(m)) for c, m in R.inc_de(inc, "tj", p["sd"], n, [])]
     return P
 
 

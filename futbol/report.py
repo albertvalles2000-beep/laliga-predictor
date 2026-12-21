@@ -6094,18 +6094,19 @@ def _goles_cabecera(mid: str, home: str, away: str, score) -> tuple[list[str], l
     """Quién marcó cada gol, para la cabecera: de la narración jugada a jugada (minuto, penalti, en propia puerta) y,
     si no la hay o no cuadra con el marcador, de las cifras de cada jugador (sin minuto)."""
     try:    # el añadido («90+1'») sale del resumen de ESPN, como en la línea del partido (20/12/2026)
-        _gl = {n: [mn for mn, tp in v if tp == "g"] for n, v in (incidencias(mid).get("gol") or {}).items()}
+        _gl = {n: [mn for mn, tp in v if tp == "g"] for n, v in (incidencias(mid).get("gol_l") or {}).items()}   # «lado|nombre»
     except Exception:
         _gl = {}
 
-    def minuto(m, parte=None, quien=None):
+    def minuto(m, parte=None, quien=None, sd=None):
         k = int(float(m)) + 1
         tope = 45 if parte == 1 else 90
         if k >= tope and quien:        # el descuento llega como 45 o 90 justos: con el resumen se sabe el añadido
-            for i_, mn in enumerate(_gl.get(quien, [])):
+            kq = f"{sd}|{quien}" if f"{sd}|{quien}" in _gl else f"|{quien}"
+            for i_, mn in enumerate(_gl.get(kq, [])):
                 mm = re.match(r"(\d+)'?\s*\+\s*(\d+)", mn or "")
                 if mm and int(mm.group(1)) == tope:
-                    _gl[quien].pop(i_)
+                    _gl[kq].pop(i_)
                     return f"{tope}+{mm.group(2)}'"
         return f"{min(k, tope)}'"
     def _key(mn):          # «45+2'» va antes que el 46'
@@ -6121,7 +6122,7 @@ def _goles_cabecera(mid: str, home: str, away: str, score) -> tuple[list[str], l
         for sd, t in (("home", home), ("away", away)):
             por: dict = {}
             for x in sh[sh.side == sd].sort_values("minuto").itertuples():
-                por.setdefault(x.jugador, []).append(minuto(x.minuto, x.parte, x.jugador) + (" (p.)" if x.situacion == "penalti" else ""))
+                por.setdefault(x.jugador, []).append(minuto(x.minuto, x.parte, x.jugador, sd) + (" (p.)" if x.situacion == "penalti" else ""))
             # el minuto no se separa del nombre al partir la línea en el móvil (10/12/2026)
             L = [(min(_key(m) for m in v), f"{jl(n, t)}\u00a0<span class='nw'>{', '.join(e(m) for m in v)}</span>") for n, v in por.items()]
             L += [(float(x.minuto), f"En propia puerta\u00a0<span class='nw'>{e(minuto(x.minuto))}</span>") for x in og[og.side == sd].itertuples()]
@@ -6364,12 +6365,12 @@ def lineup_stadium_svg(home: str, away: str, xi: dict, names: dict, formation: d
                 y = y0 + H * (fy if sd == "home" else 1 - fy)
                 name = names.get(pid, "") or ""
                 fill_ = gk[sd] if (pos or "") == "G" else f"url(#lk-{sd}-{uid})"
-                P.append({"pid": pid, "x": x, "y": y, "name": name, "short": etq.get(name, name), "fill": fill_, "dy": 37})
+                P.append({"pid": pid, "x": x, "y": y, "name": name, "short": etq.get(name, name), "fill": fill_, "dy": 37, "sd": sd})
     _sin_choques(P)
     for q in P:
         x, y, short = q["x"], q["y"], q["short"]
-        g.append(f"<a href='#j/{_pid(q['pid'])}' class='lu-a'><g><title>{e(q['name'] + lu_titulo(q['name'], inc))} · ver su ficha</title><path d='{shirt}' transform='translate({x:.0f} {y:.0f}) scale(1.25)' fill='{q['fill']}' "
-                 f"stroke='rgba(0,0,0,.55)' stroke-width='1'/>{lu_marcas(q['name'], x, y, inc, 1.25)}<text x='{x:.0f}' y='{y + q['dy']:.0f}' text-anchor='middle' class='lu-n{' sm' if len(short) > 9 else ''}'>{e(short)}</text></g></a>")
+        g.append(f"<a href='#j/{_pid(q['pid'])}' class='lu-a'><g><title>{e(q['name'] + lu_titulo(q['name'], inc, q['sd']))} · ver su ficha</title><path d='{shirt}' transform='translate({x:.0f} {y:.0f}) scale(1.25)' fill='{q['fill']}' "
+                 f"stroke='rgba(0,0,0,.55)' stroke-width='1'/>{lu_marcas(q['name'], x, y, inc, 1.25, q['sd'])}<text x='{x:.0f}' y='{y + q['dy']:.0f}' text-anchor='middle' class='lu-n{' sm' if len(short) > 9 else ''}'>{e(short)}</text></g></a>")
     # solo el césped (sin gradas): ocupa menos y los nombres se leen mejor
     return base.replace('viewBox="0 0 1000 600"', 'viewBox="146 66 708 468"').replace("</svg>", "".join(g) + "</svg>")
 
@@ -6425,7 +6426,8 @@ def incidencias(mid: str) -> dict:
     {"sub": [(minuto, lado, entra, sale)], "tj": {nombre: [("A"|"R", minuto)]}, "gol": {nombre: [(minuto, "g"|"pp")]},
      "sale": {nombre: minuto}}; vacío si no hay resumen."""
     import json as _json
-    out = {"sub": [], "tj": {}, "gol": {}, "sale": {}, "ev": []}   # ev: todo en orden, con el lado (la línea del partido)
+    out = {"sub": [], "tj": {}, "gol": {}, "sale": {}, "ev": [],   # ev: todo en orden, con el lado (la línea del partido)
+           "tj_l": {}, "gol_l": {}, "sale_l": {}}      # lo mismo por lado: clave «lado|nombre» (dos jugadores con el mismo nombre)
     out["nota"] = _notas_mid(mid)      # W7 (aprobado el 18/12/2026): la nota de cada jugador, en el once jugado
     try:
         ev = db.query("SELECT event_id FROM espn_events WHERE match_id=?", (mid,))
@@ -6456,18 +6458,22 @@ def incidencias(mid: str) -> dict:
             de = de_eq or lado.get(ps[0]) or lado.get(ps[1]) or ""
             out["sub"].append((mn, de, ps[0], ps[1]))
             out["sale"][ps[1]] = mn
+            out["sale_l"][f"{de}|{ps[1]}"] = mn
             out["ev"].append({"min": mn, "tipo": "sub", "lado": de, "para": de, "quien": ps[0], "otro": ps[1]})
         elif t in ("Yellow Card", "Red Card"):
-            doble = t == "Red Card" and any(c == "A" for c, _ in out["tj"].get(ps[0], []))
+            doble = t == "Red Card" and any(c == "A" for c, _ in out["tj_l"].get(f"{de}|{ps[0]}", []))
             out["tj"].setdefault(ps[0], []).append(("A" if t.startswith("Yellow") else "R", mn))
+            out["tj_l"].setdefault(f"{de}|{ps[0]}", []).append(("A" if t.startswith("Yellow") else "R", mn))
             out["ev"].append({"min": mn, "tipo": "R" if t == "Red Card" else "A", "lado": de, "para": de, "quien": ps[0], "doble": doble})
         elif t == "Own Goal":
             out["gol"].setdefault(ps[0], []).append((mn, "pp"))
             # en propia puerta el equipo del evento es el del beneficiado (así lo da ESPN): el autor es el otro lado
             ld = otro.get(de_eq) or lado.get(ps[0], "")
+            out["gol_l"].setdefault(f"{ld}|{ps[0]}", []).append((mn, "pp"))
             out["ev"].append({"min": mn, "tipo": "pp", "lado": ld, "quien": ps[0], "para": otro.get(ld, "")})
         elif t.startswith("Goal") or t == "Penalty - Scored":
             out["gol"].setdefault(ps[0], []).append((mn, "g"))
+            out["gol_l"].setdefault(f"{de}|{ps[0]}", []).append((mn, "g"))
             out["ev"].append({"min": mn, "tipo": "g", "lado": de, "para": de, "quien": ps[0], "pen": t.startswith("Penalty")})
     return out
 
@@ -6479,13 +6485,23 @@ def _min_n(m: str) -> int:
     return sum(n[:2]) if n else 999
 
 
-def lu_marcas(name: str, x: float, y: float, inc: dict | None, k: float = 1.0) -> str:
+def inc_de(inc: dict, clave: str, lado: str, nombre: str, defecto=None):
+    """Lo que `incidencias()` guarda de un jugador (`clave`: «tj», «gol» o «sale»), mirando su lado primero para que dos
+    jugadores con el mismo nombre en los dos equipos no se mezclen. Sin lado, o sin las claves por lado (el formato de
+    antes), por nombre."""
+    d = inc.get(clave + "_l")
+    if d is None or not lado:
+        return (inc.get(clave) or {}).get(nombre, defecto)
+    return d.get(f"{lado}|{nombre}", d.get(f"|{nombre}", defecto))
+
+
+def lu_marcas(name: str, x: float, y: float, inc: dict | None, k: float = 1.0, lado: str = "") -> str:
     """Las marcas de un jugador en el campo dibujado: tarjeta arriba a la derecha de la camiseta, flecha roja con el minuto
     arriba a la izquierda si lo cambiaron y un balón abajo a la izquierda por cada gol."""
     if not inc:
         return ""
     g = []
-    tj = inc["tj"].get(name) or []
+    tj = inc_de(inc, "tj", lado, name) or []
     tipos = [t for t, _ in tj]
     if tipos:
         if "R" in tipos and "A" in tipos:      # segunda amarilla: la amarilla asoma detrás de la roja
@@ -6493,13 +6509,13 @@ def lu_marcas(name: str, x: float, y: float, inc: dict | None, k: float = 1.0) -
                      f"<rect x='{x + 11 * k:.1f}' y='{y - 12 * k:.1f}' width='{7 * k:.1f}' height='{10 * k:.1f}' rx='1.2' class='lu-tr'/>")
         else:
             g.append(f"<rect x='{x + 9 * k:.1f}' y='{y - 14 * k:.1f}' width='{7 * k:.1f}' height='{10 * k:.1f}' rx='1.2' class='{'lu-tr' if 'R' in tipos else 'lu-ta'}'/>")
-    sale = inc["sale"].get(name)
+    sale = inc_de(inc, "sale", lado, name)
     if sale:
         cx, cy = x - 14 * k, y - 11 * k
         g.append(f"<g class='lu-sb'><circle cx='{cx:.1f}' cy='{cy:.1f}' r='{6.5 * k:.1f}'/><path d='M{cx - 3 * k:.1f},{cy - 1.5 * k:.1f} "
                  f"L{cx:.1f},{cy + 2.5 * k:.1f} L{cx + 3 * k:.1f},{cy - 1.5 * k:.1f}'/></g>"
                  f"<text x='{cx - 8.5 * k:.1f}' y='{cy + 3.5 * k:.1f}' text-anchor='end' class='lu-mn'>{e(sale.replace(chr(39), '') + chr(39))}</text>")
-    for i, (mn, tipo) in enumerate(inc["gol"].get(name) or []):
+    for i, (mn, tipo) in enumerate(inc_de(inc, "gol", lado, name) or []):
         cx, cy = x - 13 * k - i * 11 * k, y + 9 * k
         g.append(f"<g class='lu-gl{' pp' if tipo == 'pp' else ''}'><circle cx='{cx:.1f}' cy='{cy:.1f}' r='{5.6 * k:.1f}'/>"
                  f"<path d='M{cx:.1f},{cy - 2.6 * k:.1f} l{2.5 * k:.1f},{1.8 * k:.1f} l{-1 * k:.1f},{2.9 * k:.1f} h{-3 * k:.1f} l{-1 * k:.1f},{-2.9 * k:.1f} z'/></g>")
@@ -6512,18 +6528,18 @@ def lu_marcas(name: str, x: float, y: float, inc: dict | None, k: float = 1.0) -
     return "".join(g)
 
 
-def lu_titulo(name: str, inc: dict | None) -> str:
+def lu_titulo(name: str, inc: dict | None, lado: str = "") -> str:
     """Lo que dice el aviso al pasar el ratón por un jugador: goles, tarjetas y cambio."""
     if not inc:
         return ""
     x = []
-    for mn, tipo in inc["gol"].get(name) or []:
+    for mn, tipo in inc_de(inc, "gol", lado, name) or []:
         x.append(f"gol en propia puerta ({mn})" if tipo == "pp" else f"gol ({mn})")
-    for t, mn in inc["tj"].get(name) or []:
+    for t, mn in inc_de(inc, "tj", lado, name) or []:
         x.append(f"{'amarilla' if t == 'A' else 'roja'} ({mn})")
-    if inc["sale"].get(name):
-        entra = next((s[2] for s in inc["sub"] if s[3] == name), "")
-        x.append(f"cambiado en el {inc['sale'][name]}" + (f" por {entra}" if entra else ""))
+    if inc_de(inc, "sale", lado, name):
+        entra = next((s[2] for s in inc["sub"] if s[3] == name and (not lado or not s[1] or s[1] == lado)), "")
+        x.append(f"cambiado en el {inc_de(inc, 'sale', lado, name)}" + (f" por {entra}" if entra else ""))
     nt = (inc.get("nota") or {}).get(name)
     if nt is not None:
         x.insert(0, f"nota {f'{nt:.1f}'.replace('.', ',')}")
@@ -6535,10 +6551,10 @@ def lu_cambios(home: str, away: str, inc: dict | None) -> str:
     if not inc or not inc["sub"]:
         return ""
     from . import crests
-    def tarj(n):
-        return "".join(f"<i class='lu-t{'r' if t == 'R' else 'a'}' title='{'Amarilla' if t == 'A' else 'Roja'} ({e(mn)})'></i>" for t, mn in inc["tj"].get(n) or [])
-    def gol(n):
-        return "".join("<i class='lu-g' title='Gol'></i>" for _ in inc["gol"].get(n) or [])
+    def tarj(n, sd):
+        return "".join(f"<i class='lu-t{'r' if t == 'R' else 'a'}' title='{'Amarilla' if t == 'A' else 'Roja'} ({e(mn)})'></i>" for t, mn in inc_de(inc, "tj", sd, n) or [])
+    def gol(n, sd):
+        return "".join("<i class='lu-g' title='Gol'></i>" for _ in inc_de(inc, "gol", sd, n) or [])
     def nota(n):      # W7: la nota del que entró
         v = (inc.get("nota") or {}).get(n)
         return ("" if v is None else f"<i class='lu-nb {'hi' if v >= 7 else ('lo' if v < 6 else 'md')}' title='Nota'>{f'{v:.1f}'.replace('.', ',')}</i>")
@@ -6548,7 +6564,7 @@ def lu_cambios(home: str, away: str, inc: dict | None) -> str:
         if not fs:
             col.append("<div></div>")
             continue
-        filas = "".join(f"<li data-at='{_min_n(mn)}'><b>{e(mn.replace(chr(39), ''))}'</b><span class='in'><em aria-label='Entra'>▲</em>{jl(en)}{gol(en)}{tarj(en)}{nota(en)}</span>"
+        filas = "".join(f"<li data-at='{_min_n(mn)}'><b>{e(mn.replace(chr(39), ''))}'</b><span class='in'><em aria-label='Entra'>▲</em>{jl(en)}{gol(en, sd)}{tarj(en, sd)}{nota(en)}</span>"
                         f"<span class='out'><em aria-label='Sale'>▼</em>{jl(sa)}</span></li>" for mn, _, en, sa in fs)
         col.append(f"<div><h4>{crests.img(eq, 16)}{e(nombres.corto(eq))}</h4><ul>{filas}</ul></div>")
     return f"<div class='lu-cb'><h4 class='lu-cb-t'>Los cambios</h4><div class='lu-cb-c'>{''.join(col)}</div></div>"
@@ -10256,8 +10272,8 @@ def pitch_svg(an, xi: dict, home: str, away: str, formation: dict | None = None,
                         b["dy"] = 39
             for q in fila:
                 pid, pos, x, name, short = q["pid"], q["pos"], q["x"], q["name"], q["short"]
-                parts.append(f"<a href='#j/{_pid(pid)}' class='lu-a'><g><title>{e(name)}{' · ' + jugadores.POS[pos] if jugadores.POS.get(pos) else ''}{e(lu_titulo(name, inc))} · ver su ficha</title>"
-                             f"<path d='{shirt}' transform='translate({x:.0f} {y:.0f})' fill='{gk[sd] if (pos or '') == 'G' else f'url(#kit-{sd}-{uid})'}' stroke='rgba(0,0,0,.45)' stroke-width='1'/>{lu_marcas(name, x, y, inc, 1.0)}"
+                parts.append(f"<a href='#j/{_pid(pid)}' class='lu-a'><g><title>{e(name)}{' · ' + jugadores.POS[pos] if jugadores.POS.get(pos) else ''}{e(lu_titulo(name, inc, sd))} · ver su ficha</title>"
+                             f"<path d='{shirt}' transform='translate({x:.0f} {y:.0f})' fill='{gk[sd] if (pos or '') == 'G' else f'url(#kit-{sd}-{uid})'}' stroke='rgba(0,0,0,.45)' stroke-width='1'/>{lu_marcas(name, x, y, inc, 1.0, sd)}"
                              f"<text x='{x:.0f}' y='{y + q['dy']:.0f}' text-anchor='middle' class='pl'>{e(short)}</text></g></a>")
         fm = formation.get(sd) or "–"
         ty = H - 7 if sd == "home" else 17
