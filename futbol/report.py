@@ -1821,7 +1821,7 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 .bjt li.bjc b { font: 700 14.5px var(--display); color: var(--navy); }
 .bjt li.bjc .bjc-t > span { font-size: 12.5px; line-height: 1.35; color: #4f5b67; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .bji { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #e3e8ee; position: relative; }
-.bjc.ls .bji { background: #fde4e4; } .bjc.ls .bji::before, .bjc.ls .bji::after { content: ""; position: absolute; background: #d1293d; border-radius: 1px; }
+.bjc.ls .bji { background: #c0392b; border-radius: 50% !important; } .bjc.ls .bji::before, .bjc.ls .bji::after { content: ""; position: absolute; background: #fff; border-radius: 1px; }
 .bjc.ls .bji::before { width: 14px; height: 4px; } .bjc.ls .bji::after { width: 4px; height: 14px; }
 .bjc.rj .bji { background: #7d2318; border-radius: 50% !important; } .bjc.rj .bji::before { content: "S"; color: #fff; font: 700 15px/1 var(--display); }
 .bjc.rj.am .bji { background: #f0b23e; } .bjc.rj.am .bji::before { content: "!"; color: #12263a; font-size: 17px; }
