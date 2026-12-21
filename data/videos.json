@@ -4759,5 +4759,25 @@
   "hg": 1,
   "ag": 0,
   "lista": true
+ },
+ {
+  "id": "FmAEostCPEQ",
+  "liga": 1,
+  "title": "CELTA 0 - 2 ATLÉTICO DE MADRID | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-20T23:00:36+00:00",
+  "home": "Celta de Vigo",
+  "away": "Atlético de Madrid",
+  "hg": 0,
+  "ag": 2
+ },
+ {
+  "id": "k3wn3ls1-UQ",
+  "liga": 1,
+  "title": "RC DEPORTIVO 0 - 3 REAL MADRID | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-20T23:00:05+00:00",
+  "home": "Deportivo",
+  "away": "Real Madrid",
+  "hg": 0,
+  "ag": 3
  }
 ]
