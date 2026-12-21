@@ -52,6 +52,11 @@ def _w(n, un: bool = False) -> str:
     return _NLP[n] if 0 <= n <= 9 else str(n)
 
 
+def _wf(n) -> str:
+    """Del cero al nueve en letra, en femenino («una falta», «una con tiro directo»)."""
+    return "una" if int(n) == 1 else _w(n)
+
+
 def _W(n, un: bool = False) -> str:
     s = _w(n, un)
     return s[0].upper() + s[1:]
@@ -108,13 +113,15 @@ def calc(team: str, season: str, kind: str, fecha) -> dict:
     for r in x.itertuples():
         if r.quien not in pl:
             continue
-        o = out.setdefault(r.quien, {"n": r.quien, "tot": 0, "este": 0, "g": 0, "dir": 0, "seq": []})
+        o = out.setdefault(r.quien, {"n": r.quien, "tot": 0, "este": 0, "g": 0, "dir": 0, "seq": [], "peso": 0})
         o["tot"] += 1
         o["dir"] += int(bool(r.directa))
         o["g"] += r.resultado == "gol"
         o["este"] += r.season == season
         o["seq"].append(str(r.resultado))
-    L = sorted(out.values(), key=lambda o: (-o["tot"], -o["este"], o["n"]))
+    for o in out.values():       # 21/12/2026: lo de esta temporada pesa doble, para que el habitual no contradiga a la ficha del equipo («el último»)
+        o["peso"] = o["tot"] + 2 * o["este"]
+    L = sorted(out.values(), key=lambda o: (-o["peso"], -o["tot"], -o["este"], o["n"]))
     bj = _bajas_equipo(team, fecha)
     for o in L:
         o["baja"] = bj.get(o["n"])
@@ -161,9 +168,9 @@ def _clara(R: dict) -> bool:
     L = R["L"]
     if not L:
         return False
-    if len(L) > 1 and L[1]["tot"] == L[0]["tot"]:
+    if len(L) > 1 and L[1]["peso"] == L[0]["peso"]:
         return False
-    return L[0]["tot"] >= 2 and L[0]["tot"] / R["suma"] >= 0.30
+    return L[0]["tot"] >= 2 and L[0]["peso"] / (R["suma"] + 2 * R["suma_este"]) >= 0.30
 
 
 def _nom(o: dict, team: str, jl) -> str:
@@ -184,13 +191,14 @@ def _detras(R: dict, kind: str, top: dict, team: str, jl) -> str:
         if kind == "pen":
             if o["tot"] == 1:
                 d = "uno, " + ("marcado" if o["g"] == 1 else "fallado")
+            elif o["g"] == o["tot"]:
+                d = f'los {_w(o["tot"])}, marcados'
             else:
-                d = (f'{_w(o["tot"], True)}, ' + ("todos marcados" if o["g"] == o["tot"] else "ninguno marcado" if o["g"] == 0
-                                                  else f'{_w(o["g"])} marcado' + ("s" if o["g"] > 1 else "")))
+                d = f'{_w(o["tot"])}, ' + ("ninguno marcado" if o["g"] == 0 else f'{_w(o["g"])} marcado' + ("s" if o["g"] > 1 else ""))
         else:
             d = _w(o["tot"])
         xs.append(_unidad(o, team, jl, d))
-    return '<p class="qt-d"><b>Detrás</b> ' + " ".join(xs) + "</p>"
+    return '<p class="qt-d"><b>Detrás</b><span class="qt-dl">' + "".join(xs) + "</span></p>"
 
 
 def _card(team: str, kind: str, R: dict, jl) -> str:
@@ -200,7 +208,7 @@ def _card(team: str, kind: str, R: dict, jl) -> str:
         return (f'<div class="qt-card sin">{head}<p class="qt-t">No hay datos de {TIT[kind].lower()} de la plantilla actual.</p></div>')
     top = L[0]
     if not _clara(R):
-        ties = [o for o in L if o["tot"] == top["tot"]]
+        ties = [o for o in L if o["tot"] == top["tot"] and o["este"] == top["este"]]
         if len(ties) >= 2:
             if kind == "pen":
                 frase = (f'Solo {_w(len(ties))} jugadores de la plantilla han tirado {_w(top["tot"], True)} penalti{"" if top["tot"] == 1 else "s"} cada uno de los '
@@ -226,7 +234,7 @@ def _card(team: str, kind: str, R: dict, jl) -> str:
             elif g_este == 0:
                 t2 = "El de este año, fallo." if top["este"] == 1 else f'Los {_w(top["este"])} de este año, fallo.'
             else:
-                t2 = f'De {_w(top["este"])} este año, {_golt(g_este)}.'
+                t2 = f'Ha marcado {_w(g_este)} de {"los" if top["este"] > 1 else "el"} {_w(top["este"])} que ha tirado esta temporada.'
         else:
             t2 = "Este año aún no ha tirado ninguno."
         t = t1 + " " + t2
@@ -240,7 +248,7 @@ def _card(team: str, kind: str, R: dict, jl) -> str:
         extra = ""
     else:
         t = (f'Tira o sirve el {p}&nbsp;% de las faltas que acaban en remate: {_w(top["tot"])} de {_w(suma)} en dos temporadas '
-             f'({_w(top["dir"])} con tiro directo y {_w(top["tot"] - top["dir"])} con pase al área).')
+             f'({_wf(top["dir"])} con tiro directo y {_wf(top["tot"] - top["dir"])} con pase al área).')
         if R["suma_este"]:
             t += f' Este año, {_w(top["este"])} de {_w(R["suma_este"])}.'
         extra = ""
@@ -292,8 +300,8 @@ def html(r, jl) -> str:
         for i, k in enumerate(ks):
             Rh, Ra = datos[k]
             bodies += (f'<div class="qt-body" data-k="{k}"{"" if i == 0 else " hidden"}>'
-                       f'<p class="qt-s">{IC[k]}<span>{SUB[k]}</span></p>'
-                       f'<div class="qt-g">{_card(r.home, k, Rh, jl)}{_card(r.away, k, Ra, jl)}</div>'
+                       + (f'<p class="qt-s">{IC[k]}<span>{SUB[k]}</span></p>' if len(ks) > 1 else "")
+                       + f'<div class="qt-g">{_card(r.home, k, Rh, jl)}{_card(r.away, k, Ra, jl)}</div>'
                        f'{"<div class=qt-ver>" + _LEY_PEN + "</div>" if k == "pen" else ""}</div>')
         intro = INTRO if len(ks) > 1 else "Quién tira los penaltis de cada equipo. Cuenta las dos últimas temporadas y solo a quienes siguen en la plantilla."
         return (f'<div class="panel qt-x" id="{bid}"><h3>Quién los tira</h3><p class="qt-i">{intro}</p>{tabs}{bodies}{_LEYENDA if 'class="qt-bj"' in bodies else ""}</div>')
@@ -313,7 +321,7 @@ CSS = """
 .qt-s { display: flex; align-items: center; gap: 10px; margin: 0; padding: 8px 0 18px; font: 400 13px/1.4 var(--lectura, var(--body)); color: var(--muted); }
 .qt-s svg { flex: none; display: block; overflow: visible; }
 .qt-body[hidden] { display: none; }
-.qt-g { display: grid; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-bottom: 12px; }
+.qt-g { display: grid; align-items: stretch; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-bottom: 12px; }
 .qt-card { background: #fff; box-shadow: 0 1px 6px rgba(18, 38, 58, .10); border-left: 4px solid #f0b23e; padding: 12px 14px 14px; min-width: 0; display: flex; flex-direction: column; }
 .qt-card.sin { border-left-color: #aab6c3; }
 .qt-h { display: flex; align-items: center; gap: 8px; font: 700 12px var(--display, sans-serif); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
@@ -348,7 +356,8 @@ CSS = """
 .qt-u { display: inline-block; max-width: 100%; vertical-align: top; text-align: left; }
 .qt-d { text-align: left; }
 .qt-t .qt-u, .qt-heir .qt-u { display: inline; }
-.qt-d .qt-u { margin-right: 16px; }
+.qt-d { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; align-items: baseline; }
+.qt-d b { margin-right: 0; } .qt-dl { display: flex; flex-wrap: wrap; gap: 2px 16px; min-width: 0; }
 .qt-n .qt-u { display: inline; }
 /* un solo aviso por jugador: con la etiqueta BAJA no va el icono de lesión o apercibido, y en los títulos grandes tampoco */
 .qt-x a.pl[href]::after { content: none !important; display: none !important; }

@@ -219,10 +219,10 @@ html body :is(footer.sitef p, .lg-anx p) { font-size: 13px !important; line-heig
 html body :is(.nw-b b, .nwm-b b) { font-family: var(--body) !important; font-weight: 700 !important; font-size: 16px !important; line-height: 1.3 !important; text-align: left !important; }
 html body .nwm-b b { font-size: 15px !important; font-weight: 600 !important; }
 /* los nombres que se citan en un texto se pulsan: en negrita, con subrayado ámbar, y se sombrean al pasar (13/12/2026) */
-:is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p, .plan > p, .plan .pl-k li) :is(a.pl, a.en-a), .vst-n a.vst-a { font-family: var(--body); font-size: .92em; font-weight: 700; color: var(--navy, #12263a);
+:is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p, .plan > p, .plan .pl-k li, p.pl-res, .ee-ln) :is(a.pl, a.en-a), .vst-n a.vst-a { font-family: var(--body); font-size: .92em; font-weight: 700; color: var(--navy, #12263a);
   text-decoration: underline; text-decoration-color: var(--ambar, #f0b23e); text-decoration-thickness: 2px; text-underline-offset: 3px;
   border-radius: 3px; transition: background .15s; }
-:is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p, .plan > p, .plan .pl-k li) :is(a.pl, a.en-a):hover { background: #fdf0d3; text-decoration-color: var(--ambar, #f0b23e); }
+:is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p, .plan > p, .plan .pl-k li, p.pl-res, .ee-ln) :is(a.pl, a.en-a):hover { background: #fdf0d3; text-decoration-color: var(--ambar, #f0b23e); }
 .dd-t p :is(a.pl, a.en-a) { color: #fff; }
 /* cifras de las cabeceras: número y texto en la misma letra y en la misma línea */
 .vst-n b { font-family: var(--body) !important; font-weight: 700 !important; letter-spacing: -.02em !important; }
@@ -976,11 +976,9 @@ a.h2x-cr:hover, a.cpa-go:hover, a.j5-ir:hover, .cb-ctl button.cb-swap:hover { ba
 .rc-done .rc-cu b { font: 400 25px/1 "Anton", var(--display, sans-serif); color: #12263a; letter-spacing: 0; }
 .rc-done .rc-r.a .rc-cu { background: #12263a; color: #b3c1d0; } .rc-done .rc-r.a .rc-cu b { color: #fff; }
 .rc-pn > .af-go { margin-top: 14px; }
-/* el Resumen a dos columnas equilibradas: con la recomendación debajo de «El partido en 30 segundos», «Claves en números» ocupa toda la altura de la fila y reparte su contenido, sin hueco debajo */
+/* 21/12/2026: «Claves en números» ya no se estira hasta la altura de la columna de al lado (dejaba huecos grandes encima y debajo de los anillos): ocupa lo que necesita */
 @media (min-width: 961px) {
-  .fr-grid:has(.rc-pn) { align-items: stretch; } .fr-grid:has(.rc-pn) > .fr-r { grid-template-rows: minmax(0, 1fr); }
-  .fr-grid:has(.rc-pn) > .fr-r > .panel.claves { display: flex; flex-direction: column; }
-  .panel.claves > .pb { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
+  .fr-grid:has(.rc-pn) { align-items: start; }
 }
 /* «Cómo llegan»: el texto de la actualidad encima de las cifras de los dos equipos, a todo el ancho del bloque */
 .estado .es-act { margin: 0 0 22px; max-width: none; } .estado .es-act .an-p { margin: 0 0 10px; } .estado .es-act .an-p:last-child { margin-bottom: 0; }
@@ -1093,8 +1091,10 @@ html body .arb-px > span:first-child { color: #12263a; }
   margin-bottom: 6px; box-shadow: inset 0 -2px 0 #f0b23e; display: inline-block; padding-bottom: 2px; }
 /* duelos por banda: el nombre del jugador en una sola línea, con puntos suspensivos si no cabe */
 .dl-b li { grid-template-columns: minmax(0, 1fr) 54px 28px; }
-.dl-n { min-width: 0; } .dl-n > a, .dl-n > .pl { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dl-n small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 21/12/2026: el nombre y la amarilla se leen enteros (parten línea, no se cortan con «…»), también con la columna al lado */
+.dl-n { min-width: 0; } .dl-n > a, .dl-n > .pl { display: block; white-space: normal; overflow-wrap: anywhere; text-align: left; hyphens: manual; }
+.dl-n small { white-space: normal; overflow-wrap: anywhere; text-align: left; }
+.dl-b li { align-items: start; } .dl-bar { margin-top: 7px; } .dl-b li b { margin-top: 1px; }
 @media (max-width: 560px) { .dl-b li { grid-template-columns: minmax(0, 1fr) 40px 26px; gap: 6px; } .dl-b li .dl-n { font-size: 13px; } }
 /* «El cruce» de Todos los mercados: las frases y el enlace de paso a Análisis */
 .af-go { display: inline-flex; justify-self: start; width: fit-content; align-items: center; min-height: 32px; margin-top: 12px; padding: 0 0 2px; border: 0; border-radius: 0; background: none; cursor: pointer;

@@ -153,7 +153,7 @@ MAX_APUESTAS = 31104
 QJS = (config.ROOT / "futbol" / "quiniela_view.js").read_text(encoding="utf-8")
 
 
-def reparte_marca_html(B: dict, A: dict, fecha: str, n_p: int, abierta: bool, publica: bool = False) -> str:
+def reparte_marca_html(B: dict, A: dict, fecha: str, n_p: int, abierta: bool, publica: bool = False, filas: list | None = None) -> str:
     """«Reparte y marca» (21/12/2026): los mandos de dobles y triples y, en cada partido, los botones 1 X 2 ya marcados según el
     reparto (se pueden tocar), con la frase del reparto debajo y «Guardar» al final. Va dentro de la jornada, justo debajo del
     boleto: abierto con la quiniela sin empezar y plegado con ella empezada o jugada. La lista y los botones los pinta el
@@ -161,12 +161,15 @@ def reparte_marca_html(B: dict, A: dict, fecha: str, n_p: int, abierta: bool, pu
     En la web pública (`publica`) solo va el reparto, sin botones para marcar, sin Pleno y sin «Guardar»."""
     import json as _json
     rows = []
+    # 21/12/2026: las probabilidades son las del boleto y las del análisis (la última publicada antes del inicio, `_q_jornadas`),
+    # no las que se guardaron en el tablero: así no sale un porcentaje en la tabla y otro en el reparto
+    pf = {x["n"]: x["p"] for x in (filas or []) if x.get("p")}
     for i, r in enumerate(B["partidos"]):
         url = config.PANEL_URLS.get(r.get("liga") or "")
-        rows.append({"n": r["n"], "local": _nq(r["local"]), "visitante": _nq(r["visitante"]), "p": r.get("p"),   # solo para enseñar
+        rows.append({"n": r["n"], "local": _nq(r["local"]), "visitante": _nq(r["visitante"]), "p": pf.get(r["n"]) or r.get("p"),   # solo para enseñar
                      "real": A["real"][i] if i < len(A["real"]) else None,
                      "link": f"{url}#{slug(r['match_id'])}" if url and r.get("match_id") else None})
-    data = _json.dumps({"fecha": fecha, "rows": rows, "pleno_real": A.get("pleno_real")}, ensure_ascii=False).replace("<", "\\u003c")
+    data = _json.dumps({"fecha": fecha, "rows": rows, "pleno_real": A.get("pleno_real"), "cerrada": not abierta}, ensure_ascii=False).replace("<", "\\u003c")
     max_t = f"{MAX_APUESTAS:,}".replace(",", ".")
     if n_p >= 14:
         mandos = f"""<div class="qp-ctl">
@@ -465,6 +468,11 @@ def _lectura_partido(liga: str | None, mid: str | None) -> dict | None:
     return out or None
 
 
+def _l9(n: int, uno: str = "un") -> str:
+    """Del uno al nueve, en letra, dentro de una frase (regla de los textos)."""
+    return [uno, uno, "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"][n] if 1 <= n <= 9 else str(n)
+
+
 def mia_analisis(j: dict) -> str:
     """Análisis automático de la quiniela del usuario en una jornada (con los datos, sin opinión)."""
     mia = (j["mia"] or {}).get("columnas", [None])[0] if j.get("mia") else None
@@ -472,7 +480,7 @@ def mia_analisis(j: dict) -> str:
         return ""
     filas = [r for r in j["filas"] if r["n"] <= 14]
     pct_ = lambda v: f"{100 * v:.0f} %"
-    nom = lambda r: f"{r['n']}. {r['local']}–{r['visitante']}"
+    nom = lambda r: f"{r['n']}. {_nq(r['local'])}–{_nq(r['visitante'])}"
     jug = [r for r in filas if r.get("final") and r.get("real")]
     ok = [r for r in jug if r["real"] in mia[r["n"] - 1]]
     esp = sum(sum(r["p"]["1X2".index(c)] for c in mia[r["n"] - 1]) for r in jug if r.get("p"))
@@ -554,7 +562,7 @@ def mia_analisis(j: dict) -> str:
     sep = [r for r in jug if r.get("p") and "1X2"[int(np.argmax(r["p"]))] not in mia[r["n"] - 1]]
     if sep:
         okk = sum(1 for r in sep if r in ok)
-        tips.append(f"<b>Separarte del análisis</b>: lo hiciste en {len(sep)} partido{'s' if len(sep) != 1 else ''} y acertaste {okk}. "
+        tips.append(f"<b>Separarte del análisis</b>: lo hiciste en {_l9(len(sep))} partido{'s' if len(sep) != 1 else ''} y acertaste {_l9(okk, 'uno')}. "
                     + ("Te salió bien esta vez; mira si fue lectura o suerte en la crónica de esos partidos." if okk * 2 >= len(sep) else
                        "Cuando te separes, que sea por un motivo concreto (bajas, once, calendario) que el análisis no tenga."))
     sorp = [r for r in fallos if r.get("p") and r["p"]["1X2".index(r["real"])] < 0.20]
@@ -603,7 +611,32 @@ def siguiente_linea(fecha: str, fechas: list[str], cerrada: bool, ultima_cerrada
     if despues:
         d = _day_label(pd.Timestamp(despues[0]))
         return f"<p class='q-sig'>La siguiente quiniela es el {e(d[:1].lower() + d[1:])}.</p>"
+    d2 = _domingo_calendario(fecha)
+    if d2 is not None:
+        d = _day_label(d2)
+        return (f"<p class='q-sig'>La siguiente, el {e(d[:1].lower() + d[1:])}, según el calendario. "
+                "La publicamos en cuanto salga el boleto oficial.</p>")
     return "<p class='q-sig'>La publicamos en cuanto salga el boleto oficial.</p>"
+
+
+def _domingo_calendario(fecha: str):
+    """El domingo de la primera semana con jornada de liga (tres partidos o más entre Primera y Segunda) después de `fecha`."""
+    import sqlite3
+    cuenta: dict = {}
+    for path in quiniela.DBS.values():
+        if not path.exists():
+            continue
+        try:
+            with sqlite3.connect(path) as con:
+                for d, n in con.execute("SELECT date, COUNT(*) FROM matches WHERE played=0 AND date > ? GROUP BY date", (fecha,)):
+                    cuenta[d] = cuenta.get(d, 0) + n
+        except Exception:
+            continue
+    for d in sorted(cuenta):
+        if cuenta[d] >= 3 or sum(v for k, v in cuenta.items() if abs((pd.Timestamp(k) - pd.Timestamp(d)).days) <= 3) >= 6:
+            t = pd.Timestamp(d)
+            return t + pd.Timedelta(days=6 - t.weekday())
+    return None
 
 
 def jornadas_q_html(extra: dict | None = None) -> str:
@@ -706,7 +739,7 @@ def jornadas_q_html(extra: dict | None = None) -> str:
         jug14 = sum(1 for r in j["filas"] if r["n"] <= 14 and r.get("final"))
         foot = (f"<div class='tk-f'>Tu quiniela: <b>{my_ok}</b> aciertos de {jug14} jugados</div>" if mia else "")
 
-        reparto = extra[j["fecha"]](not cerr[j["fecha"]]) if extra and j["fecha"] in extra else ""
+        reparto = extra[j["fecha"]](not cerr[j["fecha"]], j["filas"]) if extra and j["fecha"] in extra else ""
         sig = siguiente_linea(j["fecha"], fechas, cerr[j["fecha"]], ult_cerrada)
         blocks.append(f"""<div class="jd" data-jd="{j['fecha']}"{'' if j['fecha'] == default else ' hidden'}>
 {sig}<div class="ticket">{head}{cuenta}{resumen_html}{colh}{rows}{foot}</div>{reparto}{mia_analisis(j)}</div>""")
@@ -777,7 +810,7 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
         B, A = cur["tablero"], cur["analisis"]
         # sin probabilidad de los 14 partidos (jornada con ligas que no seguimos) no hay probabilidad de acertar los 14
         n_p = sum(1 for r in B.get("partidos", []) if r.get("n", 99) <= 14 and r.get("p"))
-        extra = {cur["fecha"]: lambda abierta: reparte_marca_html(B, A, cur["fecha"], n_p, abierta, publica)}
+        extra = {cur["fecha"]: lambda abierta, filas=None: reparte_marca_html(B, A, cur["fecha"], n_p, abierta, publica, filas)}
     jhtml = jornadas_q_html(extra)
     suelto = ""      # sin jornada en el boleto para esa fecha, «Reparte y marca» va suelto debajo
     if extra and f'data-jd="{cur["fecha"]}"' not in jhtml:
@@ -958,7 +991,12 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
   .qbx {{ grid-column: auto; max-width: none; width: 100%; justify-self: stretch; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }}
   .qbx .bx {{ height: 30px; font-size: 13px; }}
   .qrow.pleno .qbx, .qbx.pl {{ grid-column: 2 / -1; display: grid; grid-template-columns: repeat(4, 1fr) 6px repeat(4, 1fr); max-width: 260px; justify-self: end; margin-top: 6px; }}
-  .me {{ grid-column: 2 / -1; justify-self: end; margin-top: 4px; }} .me.e {{ display: none; }} }}
+  .me {{ grid-column: 2 / -1; justify-self: end; margin-top: 4px; }} .me.e {{ display: none; }}
+  /* 21/12/2026: con tu quiniela, «Tú» es una columna más: un partido, una línea */
+  .qrow.mine {{ grid-template-columns: 16px minmax(0, 1fr) 28px minmax(0, 1fr) 32px 88px 30px; gap: 0 4px; }}
+  .qrow.mine .me {{ grid-column: auto; justify-self: stretch; margin-top: 0; }} .qrow.mine .me b {{ width: auto; padding: 3px 0; font-size: 13px; }}
+  .qrow.mine .me.e {{ display: block; visibility: hidden; }} .qrow.mine .qt b {{ font-size: 12.5px; }}
+  .qrow.mine.pleno .me {{ grid-column: 2 / -1; justify-self: center; margin-top: 6px; display: flex; gap: 8px; }} .qrow.mine.pleno .me b {{ width: 60px; }} .qrow.mine.pleno .me.e {{ display: none; }} }}
 @media (max-width: 600px) {{
   .q-pleno select {{ min-height: 40px; font-size: 15px; padding: 6px 26px 6px 10px !important; }}
   .q-pleno b {{ flex: 0 0 100%; margin: 0; }} .q-pn {{ flex: 1 1 100%; flex-wrap: nowrap; }}

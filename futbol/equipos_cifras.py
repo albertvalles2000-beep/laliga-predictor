@@ -168,7 +168,12 @@ CSS = """
 .eqc > *, .eqc details.pl-dd, .eqc .pl-in { min-width: 0; max-width: 100%; }   /* la sección es una rejilla: sin esto la tabla ancha la ensancha */
 .eqc .nu { text-transform: none; }   /* «xG» se escribe así, no «XG» */
 .eqc .eqc-intro { margin: 0 0 12px; }
-.eqc .eqc-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.eqc .eqc-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+/* 21/12/2026: como la fila de aspectos de «Cómo juega cada uno»: se desliza y el degradado del borde avisa de que hay más */
+.eqc .eqc-chips::-webkit-scrollbar { display: none; }
+.eqc .eqc-chips.mas { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); }
+.eqc .eqc-chips.mas-i { -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(270deg, #000 calc(100% - 44px), transparent); }
+.eqc .eqc-chips.mas.mas-i { -webkit-mask-image: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent); }
 .eqc .eqc-chips button { flex: none; min-height: 40px; padding: 0 12px; border: 0; background: #f1f4f8; color: #12263a; cursor: pointer;
   font: 600 13px var(--display, sans-serif); letter-spacing: .06em; text-transform: uppercase; transition: background-color .15s, color .15s; }
 .eqc .eqc-chips button:hover { background: #e2e8ef; }
@@ -286,7 +291,12 @@ JS = r"""<script>
       if (cf.g) h += `<span class="grp">${esc(cf.g)}</span>`;
       h += `<button type="button" data-k="${cf.k}" aria-pressed="${cf.k === st.cifra}">${nm(cf)}</button>`;
     });
-    q('eqc-chips').innerHTML = h;
+    const ch = q('eqc-chips'); ch.innerHTML = h;
+    const borde = () => { ch.classList.toggle('mas', ch.scrollLeft + ch.clientWidth < ch.scrollWidth - 4); ch.classList.toggle('mas-i', ch.scrollLeft > 4); };
+    if (!ch._b) { ch._b = 1; ch.addEventListener('scroll', borde, {passive: true}); addEventListener('resize', borde); }
+    const on = ch.querySelector('[aria-pressed="true"]');
+    if (on && ch.scrollWidth > ch.clientWidth) ch.scrollLeft = Math.max(0, on.offsetLeft - (ch.clientWidth - on.offsetWidth) / 2);
+    borde(); setTimeout(borde, 60);
   }
   function pintaControles() {
     const cf = cifra(st.cifra), el = q('eqc-lado');

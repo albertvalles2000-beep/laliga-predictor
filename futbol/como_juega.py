@@ -76,6 +76,51 @@ ASPECTOS = [
      "vc": "concede {v} tiros a balón parado por partido", "igual": "Los dos sufren lo mismo a balón parado",
      "fa": "sufre a balón parado", "fb": "casi no concede a balón parado"},
 ]
+# 21/12/2026: en Segunda no hay narración jugada a jugada (sin xG, contras, cabeza ni balón parado) y con las cifras de
+# `lectura.py` no salían tres aspectos. Se usan entonces las cifras de la estadística básica del partido (posesión, pase,
+# tiros, tiros a puerta, córners, faltas y amarillas), con la misma forma de ASPECTOS y la misma escala de la liga.
+ASPECTOS_BASE = [
+    {"k": "posesion", "etq": "Posesión", "col": "b_posesion", "tipo": "estilo", "f": "pct",
+     "s1": "Tiene el {v} de la posesión; la media de la liga, {liga}.",
+     "pl": "dominan el balón", "alto": "Tiene el balón más que la media.", "bajo": "Tiene el balón menos que la media.",
+     "mas": "tiene más el balón que", "igual": "Los dos tienen el balón casi lo mismo",
+     "fa": "domina el balón", "fb": "cede el balón"},
+    {"k": "pase", "etq": "Precisión de pase", "col": "b_precision", "tipo": "mas", "f": "pct",
+     "s1": "Acierta el {v} de sus pases; la media de la liga, {liga}.",
+     "pl": "aciertan en el pase", "alto": "Acierta en el pase más que la media.", "bajo": "Acierta en el pase menos que la media.",
+     "vc": "acierta el {v} de sus pases", "igual": "Los dos aciertan en el pase casi lo mismo",
+     "fa": "cuida el pase", "fb": "falla muchos pases"},
+    {"k": "tiros", "etq": "Tiros", "col": "b_tiros", "tipo": "mas", "f": "d1",
+     "s1": "Tira {v} veces por partido; la media de la liga, {liga}.",
+     "pl": "tiran", "alto": "Tira más que la media.", "bajo": "Tira menos que la media.",
+     "vc": "tira {v} veces por partido", "igual": "Los dos tiran casi lo mismo",
+     "fa": "tira mucho", "fb": "tira poco"},
+    {"k": "puerta", "etq": "Tiros a puerta", "col": "b_puerta", "tipo": "mas", "f": "d1",
+     "s1": "Pone {v} tiros a puerta por partido; la media de la liga, {liga}.",
+     "pl": "tiran a puerta", "alto": "Tira a puerta más que la media.", "bajo": "Tira a puerta menos que la media.",
+     "vc": "pone {v} tiros a puerta por partido", "igual": "Los dos tiran a puerta casi lo mismo",
+     "fa": "pone muchos tiros a puerta", "fb": "casi no pone tiros a puerta"},
+    {"k": "tiros_c", "etq": "Tiros que concede", "col": "b_tiros_c", "tipo": "menos", "f": "d1",
+     "s1": "Concede {v} tiros por partido; la media de la liga, {liga}.",
+     "pl": "conceden tiros", "alto": "Concede más tiros que la media.", "bajo": "Concede menos tiros que la media.",
+     "vc": "concede {v} tiros por partido", "igual": "Los dos conceden casi los mismos tiros",
+     "fa": "concede muchos tiros", "fb": "concede pocos tiros"},
+    {"k": "corners", "etq": "Córners", "col": "b_corners", "tipo": "mas", "f": "d1",
+     "s1": "Gana {v} córners por partido; la media de la liga, {liga}.",
+     "pl": "ganan córners", "alto": "Gana más córners que la media.", "bajo": "Gana menos córners que la media.",
+     "vc": "gana {v} córners por partido", "igual": "Los dos ganan casi los mismos córners",
+     "fa": "gana muchos córners", "fb": "gana pocos córners"},
+    {"k": "faltas", "etq": "Faltas", "col": "b_faltas", "tipo": "estilo", "f": "d1",
+     "s1": "Hace {v} faltas por partido; la media de la liga, {liga}.",
+     "pl": "hacen faltas", "alto": "Hace más faltas que la media.", "bajo": "Hace menos faltas que la media.",
+     "mas": "hace más faltas que", "igual": "Los dos hacen casi las mismas faltas",
+     "fa": "hace muchas faltas", "fb": "hace pocas faltas"},
+    {"k": "amarillas", "etq": "Amarillas", "col": "b_amarillas", "tipo": "estilo", "f": "d1",
+     "s1": "Ve {v} amarillas por partido; la media de la liga, {liga}.",
+     "pl": "ven amarillas", "alto": "Ve más amarillas que la media.", "bajo": "Ve menos amarillas que la media.",
+     "mas": "ve más amarillas que", "igual": "Los dos ven casi las mismas amarillas",
+     "fa": "ve muchas amarillas", "fb": "ve pocas amarillas"},
+]
 EN_LA_MEDIA = "Está en la media de la liga."
 UMBRAL_IGUAL = 0.12      # diferencia de percentil por debajo de la cual dos equipos están «igualados» en un aspecto
 UMBRAL_RASGO = 0.8       # percentil (o 1 − percentil) desde el que un rasgo entra en la frase que resume al equipo
@@ -153,6 +198,77 @@ def _aspectos(L: dict, na: str, nb: str) -> list[dict]:
             continue
         a = dict(a, v={nm: float(d[nm][0]) for nm in (na, nb)}, p={nm: float(d[nm][1]) for nm in (na, nb)}, liga=g)
         out.append(a)
+    return out
+
+
+def _tabla_basica():
+    """Una fila por equipo y partido jugado con las cifras de la estadística básica (ESPN y el acta): sirve en cualquier liga."""
+    import numpy as np
+    import pandas as pd
+    from . import db
+    tb = db.load_table("team_box")
+    m = db.load_matches()
+    m = m[m.played == 1] if "played" in m.columns else m
+    if tb is None or not len(tb) or not len(m):
+        return pd.DataFrame()
+    nz = lambda x: x.where(x > 0)
+    b = tb.merge(m[["match_id", "season", "date", "home", "away", "hy", "ay"]], on="match_id")
+    b["rival"] = np.where(b.side == "home", b.away, b.home)
+    b["b_amarillas"] = np.where(b.side == "home", b.hy, b.ay)
+    r = b[["match_id", "team", "totalShots"]].rename(columns={"team": "rival", "totalShots": "b_tiros_c"})
+    b = b.merge(r, on=["match_id", "rival"], how="left")
+    pases = nz(b.totalPasses.astype(float))
+    out = pd.DataFrame({"match_id": b.match_id, "season": b.season, "date": b.date, "team": b.team,
+                        "b_posesion": nz(b.possessionPct.astype(float)) / 100, "b_precision": b.accuratePasses.astype(float) / pases,
+                        "b_tiros": nz(b.totalShots.astype(float)), "b_puerta": b.shotsOnTarget.astype(float).where(b.totalShots > 0),
+                        "b_tiros_c": nz(b.b_tiros_c.astype(float)), "b_corners": b.wonCorners.astype(float).where(b.totalShots > 0),
+                        "b_faltas": nz(b.foulsCommitted.astype(float)), "b_amarillas": b.b_amarillas.astype(float)})
+    return out
+
+
+_BASICA = {}
+
+
+def _aspectos_base(L: dict, na: str, nb: str) -> list[dict]:
+    """Los aspectos de ASPECTOS_BASE para este partido: perfil de cada equipo (sus últimos partidos, más peso a los recientes,
+    como en `lectura.profile`) y escala de la liga (medias por equipo de las dos últimas temporadas)."""
+    import numpy as np
+    import pandas as pd
+    from . import db, lectura as LE
+    from . import config
+    k = (config.SEGUNDA, )
+    if k not in _BASICA:
+        _BASICA[k] = _tabla_basica()
+    T = _BASICA[k]
+    mm = db.load_matches().set_index("match_id")
+    if not len(T) or L["match_id"] not in mm.index:
+        return []
+    antes = pd.Timestamp(mm.loc[L["match_id"], "date"])
+    T = T[pd.to_datetime(T.date) < antes]
+    cols = [a["col"] for a in ASPECTOS_BASE]
+    ss = sorted(T.season.unique())[-2:]
+    ref = T[T.season.isin(ss)].groupby(["season", "team"])[cols].mean()
+    perf = {}
+    for nm in (na, nb):
+        g = T[T.team == nm].sort_values("date").tail(LE.N_PERFIL)
+        if len(g) < 5:
+            return []
+        w = LE._weights(len(g))
+        d = {}
+        for c in cols:
+            v = g[c].to_numpy(float)
+            ok = ~np.isnan(v)
+            d[c] = float(np.sum(v[ok] * w[ok]) / w[ok].sum()) if ok.sum() >= 5 else np.nan
+        perf[nm] = d
+    out = []
+    for a in ASPECTOS_BASE:
+        c = a["col"]
+        s = ref[c].dropna()
+        if len(s) < 10 or any(not _n(perf[nm][c]) for nm in (na, nb)):
+            continue
+        out.append(dict(a, v={nm: perf[nm][c] for nm in (na, nb)},
+                        p={nm: float((s < perf[nm][c]).mean()) for nm in (na, nb)},
+                        liga={"media": float(s.mean()), "min": float(s.min()), "max": float(s.max())}))
     return out
 
 
@@ -247,6 +363,8 @@ def html_bloque(L: dict, na: str, nb: str) -> str:
     try:
         asp = _aspectos(L, na, nb)
         est = _marcador(L, na, nb)
+        if len(asp) + (1 if est else 0) < 3:      # sin narración (Segunda): las cifras de la estadística básica
+            asp = asp + _aspectos_base(L, na, nb)
     except Exception:
         return ""
     if len(asp) + (1 if est else 0) < 3:

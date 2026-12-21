@@ -649,7 +649,7 @@ def _tarjeta(t: str, st: dict, matches: pd.DataFrame, season: str, hoy, entrenad
         casa = r.home == t
         from .navegacion import _cuando
         dia = _cuando(r).split(" · ")[0]   # B26 (20/12/2026): con el día, como «Sigue a tu equipo»
-        prox = f"<span class='nx'>Próximo: <b>{e(r.away if casa else r.home)}</b>{(' · ' + e(dia)) if dia else ''} · {'en casa' if casa else 'fuera'}</span>"
+        prox = f"<span class='nx'>Próximo: <b>{e(N.corto(r.away if casa else r.home))}</b>{(' · ' + e(dia)) if dia else ''} · {'en casa' if casa else 'fuera'}</span>"
     pos = f"<span class='p'>{st['pos']}</span>" if st else ""
     cifras = f"<span class='m'><em>{st['pts']}</em> pts · {pj} PJ</span>" if st else ""
     # 21/12/2026: la tarjeta pasa a ser un bloque con un enlace que la cubre entera, para poder poner dentro el nombre
@@ -927,7 +927,7 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
 
 CSS = """
 .tm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 16px; }
-.tm-c { display: grid; position: relative; overflow: hidden; background: var(--surface); color: var(--fg); text-decoration: none; min-width: 0;
+.tm-c { display: grid; grid-template-rows: auto 1fr; position: relative; overflow: hidden; background: var(--surface); color: var(--fg); text-decoration: none; min-width: 0;
   box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 12px 24px -18px rgba(18,38,58,.5); }
 .tm-c .ph { display: block; aspect-ratio: 16 / 8.5; position: relative; overflow: hidden; border-bottom: 4px solid #f0b23e; isolation: isolate; }
 .tm-c .ph.ft::before { content: ""; position: absolute; inset: 0; z-index: -2; background-image: var(--ft); background-repeat: no-repeat;
@@ -935,7 +935,7 @@ CSS = """
 .tm-c:hover .ph.ft::before { transform: scale(1.05); }
 .tm-c .ph::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8,18,30,.35), transparent 35%, transparent 60%, rgba(8,18,30,.5)); }
 .tm-c .p { pointer-events: none; position: absolute; left: 12px; top: 10px; z-index: 2; background: #f0b23e; color: #12263a; font: 400 18px/1 var(--titular); padding: 5px 9px; transform: skewX(-10deg); }
-.tm-c .bd { display: grid; gap: 6px; padding: 12px 14px 14px; position: relative; justify-items: start; }
+.tm-c .bd { display: grid; gap: 6px; padding: 12px 14px 14px; position: relative; justify-items: start; align-content: start; }   /* 21/12/2026: el hueco de más va abajo, no entre foto y título: los títulos de una fila quedan alineados */
 .tm-c .bd > .cr { pointer-events: none; position: absolute; z-index: 2; right: 14px; top: -38px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); transition: transform .25s; }
 .tm-c:hover .bd > .cr { transform: scale(1.1) rotate(-4deg); }
 .tm-c .bd > a.tm-go { color: inherit; text-decoration: none; padding-right: 70px; }

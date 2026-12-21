@@ -634,7 +634,7 @@ CSS = """
 .ee-c3-l { font: 700 11px/1.2 var(--display, sans-serif); letter-spacing: .06em; text-transform: uppercase; color: #12263a; box-shadow: inset 0 -3px 0 #f0b23e; justify-self: start; padding-bottom: 2px; }
 .ee-c3-l em { font-style: normal; color: var(--muted, #5a6673); letter-spacing: .02em; }
 .ee-c3-n { font: 600 12.5px var(--display, sans-serif); color: #12263a; margin-top: 2px; }
-.ee-ln { margin: 0 0 6px; font: 500 14px/1.45 var(--display, sans-serif); color: #14202b; text-align: justify; }
+.ee-ln { margin: 0 0 6px; font: 500 14px/1.45 var(--body, sans-serif); color: #14202b; text-align: justify; }   /* la letra de los resúmenes de al lado (21/12/2026) */
 .ee-ln b { color: #12263a; }
 .ee-prs { display: grid; gap: 4px; }
 .ee-pr { display: grid; grid-template-columns: 44px 42px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; background: var(--surface-2, #f1f4f8);

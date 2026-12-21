@@ -332,14 +332,14 @@ def build() -> str:
             j = jornada_actual(JQ)
             cells, jug = "", 0
             for r in j["filas"]:
+                jug += bool(r.get("final"))        # como el boleto: el Pleno al 15 cuenta como el partido 15 (21/12/2026)
                 if r["n"] == 15:
                     continue
-                jug += bool(r["real"])
                 cells += ("<span class='qm-r'><em>" + str(r["n"]) + "</em>"
                           + "".join(f"<i class='{'on' if r['real'] == k else ''}'>{k}</i>" for k in "1X2") + "</span>")
             fecha = _day_label(pd.Timestamp(j["fecha"]))
             quin = (f"<a class='quin' href='{e(_url('q'))}' target='_top'><div class='quin-h'><b>La Quiniela</b><span>{e(fecha)}</span></div>"
-                    f"<div class='quin-g'>{cells}</div><div class='quin-f'><span class='qf-n'>{('<b>' + str(jug) + '</b> de 14 partidos terminados') if jug else 'Los 14 partidos, por jugar'}</span>"
+                    f"<div class='quin-g'>{cells}</div><div class='quin-f'><span class='qf-n'>{('<b>' + str(jug) + '</b> de 15 partidos jugados') if jug else 'Por jugar'}</span>"
                     f"<span>Ver la quiniela →</span></div></a>")
     except Exception:
         pass
