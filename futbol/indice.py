@@ -88,7 +88,7 @@ JS = r"""<script>(() => {   // índice de apartados de las fichas de equipo y de
   const calcula = nav => {
     const bl = nav._bl || []; if (!bl.length || !nav.isConnected) return;
     const base = nav.getBoundingClientRect().bottom + 24; let k = 0;
-    bl.forEach((x, i) => { if (x[1].getBoundingClientRect().top <= base) k = i; });
+    let kt = -1e9; bl.forEach((x, i) => { const t = x[1].getBoundingClientRect().top; if (t <= base && t > kt + 4) { k = i; kt = t; } });   // a dos columnas, el de la izquierda al empatar (21/12/2026)
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = bl.length - 1;
     marca(nav, k);
   };
