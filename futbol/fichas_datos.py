@@ -751,11 +751,16 @@ JS_FD = r"""
       const mt = ax.querySelector(".fe-mt"), prev = (mt && mt.closest(".axc")) || ax.querySelector("section.fe-cm-sec") || ax.querySelector(".ax-hero");
       if (prev) prev.insertAdjacentHTML("afterend", goles(J));
     }
-    if (J.fdb && J.fdb.e && J.fdb.e.length) {            // antes de «De dónde viene»
-      const tit = x => ((x.querySelector && x.querySelector("h3") || {}).textContent || "").trim();
-      const hijos = [...ax.children], por = t => hijos.find(x => tit(x) === t);
-      const antes = por("De dónde viene") || por("Con la selección") || hijos.find(x => tit(x).indexOf("temporada a temporada") > 0);
-      if (antes) antes.insertAdjacentHTML("beforebegin", bajas(J)); else ax.insertAdjacentHTML("beforeend", bajas(J));
+    if (J.fdb && J.fdb.e && J.fdb.e.length) {
+      // 21/12/2026 (P23): si está de baja ahora, justo después de «Sus últimos partidos»; si no, donde estaba: antes de «De dónde viene»
+      const par = J.st && ax.querySelector(".jp-par");
+      if (par) par.insertAdjacentHTML("afterend", bajas(J));
+      else {
+        const tit = x => ((x.querySelector && x.querySelector("h3") || {}).textContent || "").trim();
+        const hijos = [...ax.children], por = t => hijos.find(x => tit(x) === t);
+        const antes = por("De dónde viene") || por("Con la selección") || hijos.find(x => tit(x).indexOf("temporada a temporada") > 0);
+        if (antes) antes.insertAdjacentHTML("beforebegin", bajas(J)); else ax.insertAdjacentHTML("beforeend", bajas(J));
+      }
     }
   }
   window.LabFd = {jugador};

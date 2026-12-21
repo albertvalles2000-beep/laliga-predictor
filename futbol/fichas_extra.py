@@ -2393,7 +2393,8 @@ JS = r"""<script>
       <div class="fe-chips"></div><div class="fe-vs-h"></div><div class="fe-vs"></div>
       <p class="note">Liga de esta temporada. La cifra mejor de cada fila va subrayada en ámbar${fx.k ? '; en los goles encajados, menos es mejor' : ''}. Las cifras cada 90 minutos, desde 270 minutos jugados.</p></div></details></section>`;
     if (!h) return;
-    hero.insertAdjacentHTML('afterend', h);   // junto a «El jugador en 30 segundos», como en el boceto
+    // 21/12/2026 (P23): después de «Sus últimos partidos» (Cabecera, Cifras, 30 segundos, Últimos partidos, Cómo marca, Mapa de tiros, Comparar…)
+    (ax.querySelector('.jp-par') || hero).insertAdjacentHTML('afterend', h);
     vigila(host);
     if (window.MtcMira) window.MtcMira(host);
     if (fx.c) { try { comparador(id, J, host, (await cargar()).j); } catch (e) {} }

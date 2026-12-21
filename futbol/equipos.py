@@ -21,6 +21,34 @@ from .crests import tslug  # noqa: E402,F401  (el id de la ficha lo pone tambié
 
 
 
+def bajas_linea(team: str) -> str:
+    """P22 (21/12/2026): arriba de «La plantilla», quién está fuera ahora (de `bajas.json`, con la misma caducidad que la ficha del
+    partido: `bajas.active_for` y `sigue`), con el motivo y la vuelta prevista si la hay. El nombre es un enlace `a.pl`, así que lleva
+    pegado el icono de baja o sanción de siempre (`report.estados_css`)."""
+    from . import bajas as BJ
+    from . import report as R
+    try:
+        L = BJ.active_for(team, pd.Timestamp.now().normalize())
+    except Exception:
+        L = []
+    vistos, it = set(), ""
+    for b in L:
+        if b["jugador"] in vistos:
+            continue
+        vistos.add(b["jugador"])
+        mo, vu = R.baja_motivo(b), R.baja_vuelta(b)
+        if vu:
+            mo = R._re_plazo.sub("", mo).strip() or mo
+        vt = ""
+        if vu:
+            k, _, v = vu.partition(": ")
+            vt = f"<em class='bjv'><small>{e(k) if v else 'Vuelta'}</small>{e(v or vu)}</em>"
+        it += f"<li><b>{R.jl(b['jugador'], team)}</b><span>{e(mo)}</span>{vt}</li>"
+    if not it:
+        return "<p class='pl-bj pl-bj-0'><span class='pl-bj-t'>Bajas</span>Sin bajas confirmadas</p>"
+    return f"<div class='pl-bj'><span class='pl-bj-t'>Bajas</span><ul>{it}</ul></div>"
+
+
 def _tit_txt(pj: int, tit: int) -> str:
     """«15 partidos, todos de titular», «3 partidos, desde el banquillo», «14 partidos (11 de titular)» (12/12/2026)."""
     p = f"{pj} {'partido' if pj == 1 else 'partidos'}"
@@ -46,6 +74,11 @@ PERFIL = [("posesion", "Posesión", "ataque", None), ("tiros", "Tiros por partid
           ("tiros_contra", "Tiros al contragolpe", "transicion", True), ("tiros_contra_c", "Contragolpes que sufre", "transicion", False),
           ("corners", "Córners a favor", "abp", True), ("xg_abp", "xG a balón parado", "abp", True),
           ("tiros_abp_c", "Tiros a balón parado que concede", "abp", False)]
+# Orden de la ficha de equipo (P21, aprobado el 21/12/2026). «En casa y fuera» va dentro de «A favor y en contra» y «Según el marcador», dentro de «Cómo juega».
+ORDEN_EQUIPO = ("30", "partidos", "plantilla", "queda", "afavor", "juega", "donde", "Mapa de tiros", "Cuándo marca y cuándo encaja", "contra",
+                "alturas", "momentos", "penaltis", "De dónde son", "ent", "hist", "prensa")
+# P16 (21/12/2026): lo que «A favor y en contra» ya compara con la liga no se repite en «Cómo juega»
+PERFIL_EN_AFAVOR = {"posesion", "tiros", "tiros_c", "xg", "xg_c", "fueras_juego_provocados", "corners"}   # y las de «El equipo en 30 segundos»
 MOMENTO = {"ataque": "Con balón", "defensa": "Sin balón", "transicion": "Transiciones", "abp": "Balón parado"}
 
 
@@ -68,10 +101,11 @@ def _rank(tab: pd.DataFrame, col: str, team: str, mas: bool | None) -> tuple[int
     return int(r[team]) if mas is not None else int(s.rank(ascending=False, method="min")[team]), len(s)
 
 
-def _resumen(team: str, st: dict, P: dict, tab: pd.DataFrame, form5: int | None) -> list[str]:
-    """El equipo en cuatro o cinco frases."""
+def _resumen(team: str, st: dict, P: dict, tab: pd.DataFrame, form5: int | None, con_puesto: bool = True) -> list[str]:
+    """El equipo en cuatro o cinco frases. `con_puesto`: la primera, con el puesto y los puntos (21/12/2026: la ficha la quita porque
+    la tarjeta de Liga, dentro del mismo bloque, ya lo dice)."""
     out = []
-    if st:
+    if st and con_puesto:
         cuenta = lambda k, uno, varios: (f"ningún {uno}" if k == 0 else f"1 {uno}" if k == 1 else f"{k} {varios}")
         out.append(f"{N.el(team, True)} es {st['pos']}.{'ª' if team in N.FEMENINO or N.oficial(team) in N.FEMENINO else 'º'} con {st['pts']} puntos en {st['pj']} partidos "
                    f"({cuenta(st['g'], 'victoria', 'victorias').replace('ningún victoria', 'ninguna victoria')}, "
@@ -299,12 +333,10 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
     except Exception as ex:
         print(f"[aviso] bloques extra de {team}: {ex}")
         _eeb = {"ent": "", "tras": "", "hist": ""}
-    if _eeb["ent"]:
-        out.append(_eeb["ent"])
-    if _eeb.get("hist"):
-        out.append(_eeb["hist"])
-    # › cómo va en cada competición: liga, copa y europa
-    out.append(comp_html(team, m, st))
+    # 21/12/2026 (P21): orden nuevo. Cada bloque se guarda en `B_` y al final se pone en su sitio (ver «orden de la ficha»)
+    B_: dict = {}
+    # › cómo va en cada competición: liga, copa y europa (va dentro de «El equipo en 30 segundos»)
+    comp = comp_html(team, m, st)
     # › sus partidos (17/12/2026, pedido del usuario: justo antes de «El equipo en 30 segundos»): la tira de la temporada (opción A de los bocetos del 9/12/2026): una casilla por jornada con el
     # color del resultado, el escudo del rival y el marcador o la fecha; el próximo partido, marcado en ámbar
     m_ = m.assign(_j=m.matchday.fillna(99)).sort_values(["_j", "date"])
@@ -337,12 +369,10 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
         cab = (f"<div class='tz-sum'><span><b>{jug_}</b> {'jugado' if jug_ == 1 else 'jugados'}</span><span><b>{pts_}</b> puntos</span>"
                f"<span><b>{quedan}</b> por jugar</span><span class='tz-ley'><i class='rG'></i>Victoria <i class='rE'></i>Empate "
                f"<i class='rP'></i>Derrota <i class='pend'></i>Por jugar</span></div>")
-        out.append(R._cap("", "Sus partidos", f"{cab}<div class='tz-row' style='--n:{(len(m_) + 1) // 2}'>{cas}</div>"
-                          "<p class='note'>Su marcador va primero. Pulsa una casilla para ver el partido.</p>"))
-    if _eeb["tras"]:
-        out.append(_eeb["tras"])
+        B_["partidos"] = R._cap("", "Sus partidos", f"{cab}<div class='tz-row' style='--n:{(len(m_) + 1) // 2}'>{cas}</div>"
+                                "<p class='note'>Su marcador va primero. Pulsa una casilla para ver el partido.</p>")
     # › el equipo en 30 segundos
-    fr = _resumen(team, st, P, tab, form5)
+    fr = _resumen(team, st, P, tab, form5, con_puesto=not comp)   # el puesto y los puntos, una sola vez: en la tarjeta de Liga
     kp = ""
     for col, lab, mas in (("posesion", "Posesión", None), ("tiros", "Tiros por partido", True), ("xg", "xG a favor", True),
                           ("xg_c", "xG en contra", False), ("corners", "Córners a favor", True)):
@@ -357,30 +387,28 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             p = LE.pct(tab, col, v)
         kp += (f"<div class='kp1'><span class='kp-l'>{e(lab)}</span><b>{_fmt(col, v)}</b>{_bar1(col, p, mas)}"
                f"<small>{f'{rk[0]}.º de {rk[1]}' if rk else ''}</small></div>")
-    out.append(R._cap("", "El equipo en 30 segundos", (f"<div class='ax-plan'>{R._vinetas(fr)}</div>" if fr else "")
-                      + (f"<div class='kp-row'>{kp}</div><p class='note'>Media de la temporada y puesto en la liga.</p>" if kp else ""), "ax-hero"))
+    B_["30"] = R._cap("", "El equipo en 30 segundos", (f"<div class='ax-plan'>{R._vinetas(fr)}</div>" if fr else "")
+                      + (f"<div class='kp-row'>{kp}</div><p class='note'>Media de la temporada y puesto en la liga.</p>" if kp else "")
+                      + (f"<h4 class='an-h tm-sub'>Liga y Copa</h4>{comp}" if comp else ""), "ax-hero")
     try:      # «A favor y en contra» (C, aprobado el 19/12/2026): lo que hace y lo que concede, con su puesto
         from . import afavor as _af
         af_ = _af.tabla_equipo_html(team)
-        if af_:
-            out.append(R._cap("", "A favor y en contra", af_))
     except Exception as ex:
+        af_ = ""
         print(f"[aviso] a favor y en contra de {team}: {ex}")
     try:      # «Por dónde ataca» (fichas_datos.py, 19/12/2026): solo Primera, donde hay posición de cada tiro
         from . import fichas_datos as _fd
         pd_ = _fd.equipo_html(team, config.DB_PATH, season)
-        if pd_:
-            out.append(pd_)
+        B_["donde"] = pd_ or ""
     except Exception as ex:
         print(f"[aviso] por dónde ataca {team}: {ex}")
-    n = 1
-    # 1 · cómo juega
+    # › cómo juega, con «Según el marcador» dentro (P21) y sin las cifras que ya compara «A favor y en contra» (P16, 21/12/2026)
     if P:
         blocks = ""
         for mo, tit in MOMENTO.items():
             rows = ""
             for col, lab, mm, mas in PERFIL:
-                if mm != mo or P.get(col) is None or P.get(col) != P.get(col):
+                if col in PERFIL_EN_AFAVOR or mm != mo or P.get(col) is None or P.get(col) != P.get(col):
                     continue
                 p = LE.pct(ref, col, P[col])
                 rk = _rank(tab, col, team, mas)
@@ -388,8 +416,8 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
                          f"<small>{LE.nivel(p)}{f' · {rk[0]}.º' if rk else ''}</small></div>")
             if rows:
                 blocks += f"<div class='tp-m'><h4 class='an-h'>{e(tit)}</h4>{rows}</div>"
-        out.append(R._cap(n, "Cómo juega", f"<div class='tp-grid'>{blocks}</div><p class='note'>Últimos {P.get('n', 19)} partidos. "
-                          f"La barra lo compara con la liga; el puesto es de esta temporada.</p>")); n += 1
+        juega_ = (f"<div class='tp-grid'>{blocks}</div><p class='note'>Últimos {P.get('n', 19)} partidos. "
+                  f"La barra lo compara con la liga; el puesto es de esta temporada.</p>") if blocks else ""
         est = ""
         for k, lab in (("gan", "Ganando"), ("emp", "Empatando"), ("per", "Perdiendo")):
             t90, c90 = P.get(f"t90_{k}"), P.get(f"tc90_{k}")
@@ -397,12 +425,14 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
                 est += (f"<div class='es-c'><h4>{lab}</h4><b class='es-p'>{_f(t90)}</b><p>" + N.sin_cero(f"tiros cada 90 minutos · le tiran {_f(c90)}"
                         f" · el equivalente a {(lambda q: N.letra9(f'{q} partido' + ('' if q == 1 else 's')))(round(P.get(f'min_{k}', 0) / 90))} así") + "</p></div>")
         if est:
-            out.append(R._cap(n, "Según el marcador", f"<div class='es-grid'>{est}</div>")); n += 1
+            juega_ += f"<h4 class='an-h tm-sub'>Según el marcador</h4><div class='es-grid'>{est}</div>"
+        if juega_:
+            B_["juega"] = R._cap("@@N@@", "Cómo juega", juega_)
     from . import fichas_extra as FX   # cuándo marca y encaja, mapa de tiros y de dónde son (bocetos del 10/12/2026)
     _BTN = {"Cuándo marca y cuándo encaja": "Ver cuándo marca y cuándo encaja", "Mapa de tiros": "Ver el mapa de tiros"}
     res_fx = FX.equipo_resumenes(team, season, ps)      # C20 (20/12/2026): cada bloque plegado lleva a la vista una línea con lo principal
     for tit, body in FX.equipo_tras_juego(team, season):
-        out.append(R._cap(n, tit, R._pleg(_BTN.get(tit, "Ver " + tit.lower()), body, e(res_fx.get(tit, ""))))); n += 1
+        B_[tit] = R._cap("@@N@@", tit, R._pleg(_BTN.get(tit, "Ver " + tit.lower()), body, e(res_fx.get(tit, ""))))
     # 2 · la plantilla
     g = ps[(ps.team == team)] if ps is not None and not ps.empty else pd.DataFrame()
     if not g.empty:
@@ -440,18 +470,19 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
                 cards += (f"<a class='pj' href='#j/{pid_}'>{B.span(pid_)}<span class='pj-t'><b>{e(i)}</b>"
                           f"<small>{_tit_txt(int(y.pj), int(y.tit))}{(' · ' + extra) if extra else ''}</small></span></a>")
             grupos += f"<h4 class='an-h pl-gh'>{e(NOMG.get(gname, 'Otros'))}</h4><div class='pj-grid'>{cards}</div>"
-        out.append(R._cap(n, "La plantilla", f"<div class='ld-grid'>{lideres}</div>{R._pleg('Ver toda la plantilla', grupos)}"
-                          f"<p class='note'>Por minutos jugados en Liga esta temporada.</p>")); n += 1
+        B_["plantilla"] = R._cap("@@N@@", "La plantilla", f"{bajas_linea(team)}<div class='ld-grid'>{lideres}</div>{R._pleg('Ver toda la plantilla', grupos)}"
+                                 f"<p class='note'>Por minutos jugados en Liga esta temporada.</p>")
     for tit, body in FX.equipo_tras_plantilla(team, ps):
-        out.append(R._cap(n, tit, R._pleg("Ver de dónde son", body, e(res_fx.get(tit, ""))))); n += 1
+        B_[tit] = R._cap("@@N@@", tit, R._pleg("Ver de dónde son", body, e(res_fx.get(tit, ""))))
     try:      # los lanzadores de penaltis (W4, aprobado el 18/12/2026)
         from . import penaltis as _pn
         pn_ = _pn.equipo_html(team, season, R.jl)
         if pn_:
-            out.append(R._cap(n, pn_[0], R._pleg("Ver los penaltis", pn_[1], _pn.resumen(team, season, R.jl)))); n += 1
+            B_["penaltis"] = R._cap("@@N@@", pn_[0], R._pleg("Ver los penaltis", pn_[1], _pn.resumen(team, season, R.jl)))
     except Exception as ex:
         print(f"[aviso] penaltis de {team}: {ex}")
-    # 4 · en casa y fuera
+    # › en casa y fuera: dentro de «A favor y en contra», plegado (P21)
+    cf_html = ""
     def split(side):
         x = pl[(pl.home == team)] if side == "home" else pl[(pl.away == team)]
         if x.empty:
@@ -479,12 +510,27 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
         cc = R._color_barra(team)   # opción B (11/12/2026): en casa con el color del club y fuera en gris
         res_cf = (f"En casa {_f(H['Puntos por partido'], 2)} puntos por partido; fuera, {_f(A['Puntos por partido'], 2)}."
                   if H["Puntos por partido"] == H["Puntos por partido"] and A["Puntos por partido"] == A["Puntos por partido"] else "")
-        out.append(R._cap(n, "En casa y fuera", R._pleg("Ver en casa y fuera", f"<div class='cmp-grid' style='--ch:{cc};--ca:{R._GRIS_VIS}'><div class='cmp-hd'><span><i class='sw'></i><b>En casa · {H['n']} partidos</b></span>"
-                          f"<span class='a'><b>Fuera · {A['n']} partidos</b><i class='sw a'></i></span></div>{cmp_}</div>", e(res_cf)))); n += 1
-    # 5 · en la prensa
+        cf_html = ("<h4 class='an-h tm-sub'>En casa y fuera</h4>" + R._pleg("Ver en casa y fuera", f"<div class='cmp-grid' style='--ch:{cc};--ca:{R._GRIS_VIS}'><div class='cmp-hd'><span><i class='sw'></i><b>En casa · {H['n']} partidos</b></span>"
+                          f"<span class='a'><b>Fuera · {A['n']} partidos</b><i class='sw a'></i></span></div>{cmp_}</div>", e(res_cf)))
+    if af_ or cf_html:
+        B_["afavor"] = R._cap("", "A favor y en contra", af_ + cf_html)
     pr = R.press_html(team, team, 6)
     if pr:
-        out.append(R._cap(n, "En la prensa", pr))
+        B_["prensa"] = R._cap("@@N@@", "En la prensa", pr)
+    # ---- orden de la ficha (P21, 21/12/2026) ----
+    for k in ORDEN_EQUIPO:
+        if k == "ent":
+            out.append(_eeb["ent"])          # «Con el entrenador nuevo», pegado a «Sus entrenadores»
+        elif k == "hist":
+            out.append(_eeb.get("hist", ""))
+        elif k in ("alturas", "queda", "contra", "momentos"):
+            out.append(_eeb.get(k, ""))
+        else:
+            out.append(B_.get(k, ""))
+    cuerpo, num = "", iter(range(1, 99))
+    for x in out[1:]:
+        cuerpo += re.sub(r"@@N@@", lambda _: str(next(num)), x)
+    out = [head, cuerpo]
     return (f"<section class='detail team' id='{tslug(team)}' hidden><a class='back' href='#v-equipos'>← Todos los equipos</a>"
             f"<div class='ax'>{''.join(out)}</div><a class='back' href='#v-equipos'>← Todos los equipos</a></section>")
 
@@ -779,11 +825,15 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
               else c for c in cl]
     if desde is not None and not any(not c.get("fin") and J._mismo(c["club"], team) for c in cl):
         cl.insert(0, {"club": team, "ini": str(desde.date()), "fin": None})   # la lista va de la etapa más reciente a la más antigua
-    try:      # sus otras etapas en banquillos de Primera y Segunda (entrenador_partidos.py, 20/12/2026)
+    es_ep: dict = {}
+    try:      # P24 (21/12/2026): las cifras de sus otras etapas en Primera y Segunda van dentro de cada etapa de la trayectoria
         from . import entrenador_partidos as _ep
-        out.append(_ep.bloque_otros(cl, team, fichas, matches[matches.played].season.max(), locals().get("tot_act", (0, 0))))
+        es_l = _ep.etapas(cl, team, fichas, matches[matches.played].season.max())
+        es_ep = {x["i"]: x for x in es_l}
+        tot_ep = _ep.total_html(es_l, locals().get("tot_act", (0, 0)))
     except Exception as ex:
         print(f"[aviso] otros banquillos de {team}: {ex}")
+        tot_ep = ""
     if cl:
         # formato «Recorrido», como «De dónde viene» de los jugadores (aprobado por el usuario el 11/12/2026): una etapa por
         # banquillo, de la de ahora a la más antigua, con el año en grande, el escudo (o una placa con las siglas), la etiqueta
@@ -835,9 +885,11 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
                       + (f"<em class='jp-tag jp-tag-{tag}'>{'Ahora' if ahora else 'Filial'}</em>" if tag else "") + "</p>"
                       + (f"<p class='jp-rc-s'>{sub}</p>" if sub else "")
                       + (f"<p class='jp-rc-k'>{_dura(m)}</p><i class='jp-rc-bar' style='--w:{m / mx:.3f}'></i>" if m else "")
+                      + (_ep.cifras_etapa(es_ep[i]) if i in es_ep else "")
                       + "</div></div></li>")
         out.append(R._cap("", "Su trayectoria en los banquillos",
-                          f"<ol class='jp-rcs'>{''.join(li)}</ol><p class='note'>La barra marca lo que duró cada etapa.</p>"))
+                          f"{tot_ep}<ol class='jp-rcs'>{''.join(li)}</ol><p class='note'>La barra marca lo que duró cada etapa."
+                          + (f" {e(_ep.NOTA_ETAPAS)}" if es_ep else "") + "</p>"))
     return (f"<section class='detail team coach' id='{ent_id(team)}' hidden><a class='back' href='#{tslug(team)}'>← {e(N.corto(team))}</a>"
             + "".join(out) + "</section>")
 
@@ -1202,4 +1254,16 @@ a.tz:hover { transform: translateY(-3px); box-shadow: 0 8px 16px -10px rgba(18,3
 @media (max-width: 560px) { .tz-row { grid-template-columns: repeat(6, minmax(0, 1fr)); } .tz-ley { margin-left: 0; } a.tz .tz-ll { display: none; } a.tz .tz-lc { display: inline; } }   /* «Adelantado» no cabe en la casilla del móvil (20/12/2026) */
 @media (prefers-reduced-motion: no-preference) { .tz-row.mv-on > a.tz { animation-name: tz-pop; animation-duration: .4s; animation-delay: calc(var(--i, 0) * 25ms); } }
 @keyframes tz-pop { from { opacity: 0; transform: translateY(10px) scale(.8); } }
+/* 21/12/2026 (P21, P22): subtítulos de los bloques que entran dentro de otro y la línea de bajas de «La plantilla» */
+.axc .tm-sub { margin: 22px 0 8px; padding-top: 14px; border-top: 1px solid var(--line, #e3e8ee); }
+.ax-hero .tm-sub:first-child { margin-top: 4px; }
+.pl-bj { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0 0 14px; padding: 10px 14px; background: #fff; border-left: 4px solid #f0b23e;
+  box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 10px 24px -20px rgba(18,38,58,.45); font-size: 14px; line-height: 1.45; color: #14202b; }
+.pl-bj-t { font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .1em; color: #12263a; margin-right: 4px; }
+.pl-bj ul { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; flex: 1; min-width: 0; }
+.pl-bj li { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
+.pl-bj li b { font-weight: 700; color: #12263a; } .pl-bj li > span { color: #5a6673; font-size: 13px; text-align: left; }
+.pl-bj .bjv { display: inline-block; text-align: left; } .pl-bj .bjv small { display: inline; margin-right: 5px; }
+.pl-bj-0 { font-size: 14px; color: #5a6673; }
+@media (max-width: 760px) { .pl-bj { padding: 10px 12px; } .pl-bj ul { flex-direction: column; gap: 10px; } }
 """

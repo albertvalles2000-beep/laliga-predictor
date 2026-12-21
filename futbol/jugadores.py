@@ -996,7 +996,7 @@ VISOR_JS = r"""
         : kpi(s.gol === 1 ? "Gol" : "Goles", s.gol, p90(s.gol, s.min)) + kpi(s.asi === 1 ? "Asistencia" : "Asistencias", s.asi, p90(s.asi, s.min)) + kpi(s.tir === 1 ? "Tiro" : "Tiros", s.tir, p90(s.tir, s.min)) + kpi(s.am + (s.ro || 0) === 1 ? "Tarjeta" : "Tarjetas", s.am + (s.ro || 0), [s.am ? s.am + (s.am === 1 ? " amarilla" : " amarillas") : "", s.ro ? s.ro + (s.ro === 1 ? " roja" : " rojas") : ""].filter(Boolean).join(" · "))}</div>
       <div class="ax">
       <section class="axc ax-hero"><header class="axc-h"><h3>El jugador en 30 segundos</h3></header>${resumen30}</section>
-      ${partidos ? `<section class="axc"><header class="axc-h"><h3>Sus últimos partidos</h3></header><div class="jp-ms-g">${partidos}</div></section>` : ""}
+      ${partidos ? `<section class="axc jp-par"><header class="axc-h"><h3>Sus últimos partidos</h3></header><div class="jp-ms-g">${partidos}</div></section>` : ""}
       ${RC.length ? `<section class="axc"><header class="axc-h"><h3>De dónde viene</h3></header><p class="pl-res">${resRecorrido}</p><details class="pl-dd pl-s"><summary>Ver de dónde viene</summary><div class="pl-in"><ol class="jp-rcs">${pasos}</ol>
         ${!B.mano && RC.some(x => x.lg) ? `<p class="note">Las temporadas más antiguas pueden faltar.</p>` : ""}</div></details></section>` : ""}
       ${seleccion}

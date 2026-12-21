@@ -552,7 +552,7 @@ def entrenador_html(team: str, matches: pd.DataFrame) -> str:
 
 # ---------------------------------------------------------------------------------------------------- hooks de la ficha
 def bloques(team: str, matches: pd.DataFrame, fichas: set) -> dict:
-    """Lo que la ficha de equipo pega: `ent` (junto a la cabecera, donde el entrenador), `hist` («Sus entrenadores», detrás de `ent`) y `tras` (debajo de «Sus partidos»)."""
+    """Lo que la ficha de equipo pega: `ent` (junto a la cabecera, donde el entrenador), `hist` («Sus entrenadores»), `alturas`, `queda`, `contra` y `momentos` (cada bloque suelto) y `tras` (los cuatro juntos)."""
     out = {"ent": "", "tras": "", "hist": ""}
     try:
         out["ent"] = entrenador_html(team, matches)
@@ -563,11 +563,14 @@ def bloques(team: str, matches: pd.DataFrame, fichas: set) -> dict:
         out["hist"] = _eh.bloque_html(team, matches)
     except Exception as ex:
         print(f"[aviso] sus entrenadores de {team}: {ex}")
+    # 21/12/2026 (P21): cada bloque por separado, para que la ficha de equipo los ponga en su orden; `tras` sigue siendo todos juntos
     tras = ""
-    for f in (lambda: alturas_html(team, matches), lambda: queda_html(team, matches, fichas), lambda: contra_html(team, matches),
-              lambda: momentos_html(team, matches, fichas)):
+    for k, f in (("alturas", lambda: alturas_html(team, matches)), ("queda", lambda: queda_html(team, matches, fichas)),
+                 ("contra", lambda: contra_html(team, matches)), ("momentos", lambda: momentos_html(team, matches, fichas))):
+        out[k] = ""
         try:
-            tras += f()
+            out[k] = f()
+            tras += out[k]
         except Exception as ex:
             print(f"[aviso] ficha de equipo extra de {team}: {ex}")
     out["tras"] = tras

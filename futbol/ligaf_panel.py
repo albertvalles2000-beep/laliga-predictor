@@ -963,6 +963,7 @@ def team_page(R, M, t, tab, ps: pd.DataFrame) -> str:
         out.append(R._cap("", "El equipo en 30 segundos", body, "ax-hero"))
     out.append(partidos_cap)
     casa_fuera_en_tabla = False
+    af_body = ""      # 21/12/2026 (P21): «A favor y en contra» va después de «La plantilla» y con «En casa y fuera» dentro
     try:      # «A favor y en contra» (C, 19/12/2026): con las cifras de equipo de ESPN que hay en Liga F
         from . import afavor as _af
         from .tema import pleg as _pleg
@@ -973,11 +974,12 @@ def team_page(R, M, t, tab, ps: pd.DataFrame) -> str:
             # 20/12/2026: «Lo que más destaca» a la vista y la tabla plegada
             dest = _af.destacados_equipo(_AF["d"], t, lambda q: _el(q, True))
             lead = ("<div class='af-lead'><h4>Lo que más destaca</h4>" + "".join(f"<p>{z}</p>" for z in dest) + "</div>") if dest else ""
-            out.append(R._cap("", "A favor y en contra", lead + _pleg("Ver la tabla completa", af_)))
+            af_body = lead + _pleg("Ver la tabla completa", af_)
             casa_fuera_en_tabla = "data-af='c:h'" in af_ and "data-af='c:a'" in af_
     except Exception as ex:
         print(f"[aviso] a favor y en contra de {t}: {ex}")
     n = 1
+    plant_cap = ""
     # la plantilla (las que han jugado esta temporada, de las actas de ESPN)
     g = ps[ps.team == t]
     if not g.empty:
@@ -1008,7 +1010,7 @@ def team_page(R, M, t, tab, ps: pd.DataFrame) -> str:
                       + (f"{int(y.tit)} de titular" if y.tit else ("de suplente" if y.pj == 1 else "todos de suplente")))
                 cards += (f"<a class='pj' href='#j/{e(pid)}'><span class='pj-t'><b>{e(y.j)}</b><small>{tt}{(' · ' + ex) if ex else ''}</small></span></a>")
             grupos += f"<h4 class='an-h pl-gh'>{NOM[gk]}</h4><div class='pj-grid'>{cards}</div>"
-        out.append(R._cap(n, "La plantilla", f"<div class='ld-grid'>{lideres}</div>{grupos}<p class='note'>Las que han jugado en Liga F esta temporada, por minutos. Datos de las actas de ESPN.</p>")); n += 1
+        plant_cap = R._cap(n, "La plantilla", f"<div class='ld-grid'>{lideres}</div>{grupos}<p class='note'>Las que han jugado en Liga F esta temporada, por minutos. Datos de las actas de ESPN.</p>"); n += 1
     # en casa y fuera
     def split(home):
         x = pl[pl.home == t] if home else pl[pl.away == t]
@@ -1031,8 +1033,12 @@ def team_page(R, M, t, tab, ps: pd.DataFrame) -> str:
             fm = lambda v: f"{v:.{2 if k.startswith('Puntos') else 1}f}".replace(".", ",")
             cmp_ += (f"<div class='cmp-r'><span class='va{' w' if sa > sb else ''}'>{fm(a_)}</span><span class='bars'><i class='ba' style='width:{100 * sa / tot:.0f}%'></i>"
                      f"<i class='bb' style='width:{100 * sb / tot:.0f}%'></i></span><span class='vb{' w' if sb > sa else ''}'>{fm(b_)}</span><small>{e(k)}</small></div>")
-        out.append(R._cap(n, "En casa y fuera", f"<div class='cmp-grid' style='--ch:{R._color_barra(t)};--ca:{R._GRIS_VIS}'><div class='cmp-hd'><span><i class='sw'></i><b>En casa · {H['n']} partidos</b></span>"
-                          f"<span class='a'><b>Fuera · {A['n']} partidos</b><i class='sw a'></i></span></div>{cmp_}</div>")); n += 1
+        af_body += ("<h4 class='an-h tm-sub'>En casa y fuera</h4>"
+                    + f"<div class='cmp-grid' style='--ch:{R._color_barra(t)};--ca:{R._GRIS_VIS}'><div class='cmp-hd'><span><i class='sw'></i><b>En casa · {H['n']} partidos</b></span>"
+                      f"<span class='a'><b>Fuera · {A['n']} partidos</b><i class='sw a'></i></span></div>{cmp_}</div>")
+    out.append(plant_cap)
+    if af_body:
+        out.append(R._cap("", "A favor y en contra", af_body))
     return (f"<section class='detail team' id='{crests.tslug(t)}' hidden><a class='back' href='#v-equipos'>← Todos los equipos</a>"
             f"<div class='ax'>{''.join(out)}</div><a class='back' href='#v-equipos'>← Todos los equipos</a></section>")
 

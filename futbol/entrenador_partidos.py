@@ -3,7 +3,8 @@ que salir todos los partidos que ha jugado»).
 
 1. `dd_actual`: con el club de ahora, un desplegable con todos sus partidos agrupados por temporada (de la más reciente a la más
    antigua, cada una con P, V, E, D y puntos por partido). A la vista siguen los diez últimos (los pone `coach_page`).
-2. `bloque_otros`: «En otros banquillos de Primera y Segunda». Sus etapas anteriores (las de la trayectoria) en clubes que tenemos en
+2. `etapas` + `cifras_etapa` + `total_html` (21/12/2026, P24: ya no es un bloque aparte, «En otros banquillos de Primera y Segunda»; las cifras de
+   cada club van dentro de su etapa de «Su trayectoria en los banquillos»). Sus etapas anteriores (las de la trayectoria) en clubes que tenemos en
    las bases de Primera (desde 2000) y de Segunda (desde 2021-22), con sus partidos de liga entre las fechas de la etapa. Solo se
    cuenta una etapa si las fechas son exactas (al día o al mes): una fecha con solo el año (Wikidata la guarda como 1 de enero)
    no vale, para no apuntarle partidos que pueden no ser suyos.
@@ -144,7 +145,7 @@ def etapas(cl: list[dict], team: str, fichas: set, cur_season: str) -> list[dict
     """Las etapas anteriores de `cl` (de la más reciente a la más antigua) con los partidos de liga que tenemos de ellas."""
     from . import jugadores as J
     out = []
-    for c in cl:
+    for i_, c in enumerate(cl):
         club, fin = c.get("club"), c.get("fin")
         if not club or not fin or (not c.get("fin") and J._mismo(club, team)):
             continue                       # sin fin: la de ahora (ya cubierta arriba) o una abierta sin fiar en otro club
@@ -168,7 +169,7 @@ def etapas(cl: list[dict], team: str, fichas: set, cur_season: str) -> list[dict
         if not filas:
             continue
         filas.sort(key=lambda f: f[1], reverse=True)
-        out.append({"club": nom, "ini": a, "fin": b, "ligas": ligas, "parcial": parcial, "filas": filas, "riv": riv, **_suma(filas)})
+        out.append({"i": i_, "club": nom, "ini": a, "fin": b, "ligas": ligas, "parcial": parcial, "filas": filas, "riv": riv, **_suma(filas)})
     return out
 
 
@@ -176,10 +177,25 @@ def _anios(a: pd.Timestamp, b: pd.Timestamp) -> str:
     return f"{a.year}" if a.year == b.year else f"{a.year}–{b.year}"
 
 
-def bloque_otros(cl: list[dict], team: str, fichas: set, cur_season: str, actual: tuple[int, int] = (0, 0)) -> str:
-    """«En otros banquillos de Primera y Segunda». `actual` = (partidos, puntos) con el equipo de ahora, para el total."""
-    from . import crests, report as R
-    es = etapas(cl, team, fichas, cur_season)
+def cifras_etapa(x: dict) -> str:
+    """Las cifras de una etapa anterior (partidos, V, E, D, puntos por partido y goles) y, plegados, sus partidos, para ponerlas dentro de su
+    etapa de «Su trayectoria en los banquillos» (P24, 21/12/2026)."""
+    w = lambda v: f"{100 * v / x['n']:.1f}%"
+    club = x["club"]
+    return (f"<div class='en-st'><span class='en-st-n'><b>{x['n']}</b><small>{'partido' if x['n'] == 1 else 'partidos'}</small></span>"
+            f"<span class='en-st-b'><span class='en-bar' role='img' aria-label='{x['g']} victorias, {x['e']} empates, {x['p']} derrotas'>"
+            f"<i class='fG' style='width:{w(x['g'])}'>{x['g'] or ''}</i><i class='fE' style='width:{w(x['e'])}'>{x['e'] or ''}</i>"
+            f"<i class='fP' style='width:{w(x['p'])}'>{x['p'] or ''}</i></span></span>"
+            f"<span class='en-st-n'><b>{_f(x['pts'] / x['n'])}</b><small>puntos por partido</small></span>"
+            f"<span class='en-st-n'><b>{x['gf']}-{x['gc']}</b><small>goles</small></span></div>"
+            f"<p class='en-st-l'>{x['g']} {'victoria' if x['g'] == 1 else 'victorias'}, {x['e']} {'empate' if x['e'] == 1 else 'empates'}, "
+            f"{x['p']} {'derrota' if x['p'] == 1 else 'derrotas'} en {' y '.join(x['ligas'])}"
+            + (f" (solo desde {e(x['parcial'])})" if x["parcial"] else "") + ".</p>"
+            + (_dd(x["filas"], x["riv"], club, _boton(x["n"])) if x["n"] else ""))
+
+
+def total_html(es: list[dict], actual: tuple[int, int] = (0, 0)) -> str:
+    """La línea con el total de todos sus banquillos (`actual` = (partidos, puntos) con el equipo de ahora) y la nota de lo que cuenta."""
     if not es:
         return ""
     n = sum(x["n"] for x in es) + actual[0]
@@ -188,26 +204,11 @@ def bloque_otros(cl: list[dict], team: str, fichas: set, cur_season: str, actual
     if actual[0]:
         ligas.add("Segunda" if config.SEGUNDA else "Primera")
     lg_t = " y ".join(l for l in ("Primera", "Segunda") if l in ligas)
-    tot = (f"<p class='en-tot'>En {lg_t}, con todos sus banquillos: <b>{n}</b> partidos, <b>{_f(pts / n)}</b> puntos por partido.</p>")
-    filas = []
-    for x in es:
-        w = lambda v: f"{100 * v / x['n']:.1f}%"
-        club = x["club"]
-        filas.append(
-            f"<div class='en-et'><div class='en-et-r'>"
-            f"<span class='en-et-c'>{crests.img(club, 30)}<span><b>{e(N.corto(club))}</b>"
-            f"<small>{e(_anios(x['ini'], x['fin']))} · {' y '.join(x['ligas'])}"
-            + (f" · solo desde {x['parcial']}" if x["parcial"] else "") + "</small></span></span>"
-            f"<span class='en-et-n'><b>{x['n']}</b><small>partidos</small></span>"
-            f"<span class='en-et-b'><span class='en-bar' role='img' aria-label='{x['g']} victorias, {x['e']} empates, {x['p']} derrotas'>"
-            f"<i class='fG' style='width:{w(x['g'])}'>{x['g'] or ''}</i><i class='fE' style='width:{w(x['e'])}'>{x['e'] or ''}</i>"
-            f"<i class='fP' style='width:{w(x['p'])}'>{x['p'] or ''}</i></span></span>"
-            f"<span class='en-et-n'><b>{_f(x['pts'] / x['n'])}</b><small>puntos por partido</small></span>"
-            f"<span class='en-et-n'><b>{x['gf']}-{x['gc']}</b><small>goles</small></span></div>"
-            + (_dd(x["filas"], x["riv"], club, _boton(x["n"])) if x["n"] else "") + "</div>")
-    nota = ("<p class='note'>Solo cuentan las etapas con fecha exacta, al día o al mes, y los partidos de liga que tenemos "
-            "(Primera desde el año 2000, Segunda desde 2021-22). Un banquillo en otra categoría o en el extranjero no entra.</p>")
-    return R._cap("", "En otros banquillos de Primera y Segunda", tot + "".join(filas) + nota)
+    return (f"<p class='en-tot'>En {lg_t}, con todos sus banquillos: <b>{n}</b> partidos, <b>{_f(pts / n)}</b> puntos por partido.</p>")
+
+
+NOTA_ETAPAS = ("Las cifras de cada club cuentan solo las etapas con fecha exacta, al día o al mes, y los partidos de liga que tenemos "
+               "(Primera desde el año 2000, Segunda desde 2021-22). Un banquillo en otra categoría o en el extranjero no lleva cifras.")
 
 
 # ---------------------------------------------------------------------------------------------------- estilos y script
@@ -220,13 +221,13 @@ CSS = """
 .en-tmp span.fG { color: var(--good); } .en-tmp span.fP { color: var(--bad); } .en-tmp span.fE { color: #6b7886; }
 span.en-p { cursor: default; } span.en-p:hover { transform: none; }
 .en-tot { margin: 0 0 12px; text-align: left; } .en-tot b { font: 400 20px var(--titular, var(--display)); color: #12263a; }
-.en-et { padding: 12px 0; border-top: 1px solid var(--line, #e3e8ee); } .en-et:first-of-type { border-top: 0; padding-top: 0; }
-.en-et-r { display: grid; grid-template-columns: minmax(0, 1.5fr) 64px minmax(80px, 1.2fr) 76px 64px; gap: 12px; align-items: center; }
-.en-et-c { display: flex; align-items: center; gap: 10px; min-width: 0; } .en-et-c > span { display: grid; min-width: 0; }
-.en-et-c b { font: 700 15px var(--display); color: #12263a; } .en-et-c small, .en-et-n small { font: 600 11px var(--display); color: var(--muted, #5a6673); }
-.en-et-n { display: grid; justify-items: center; text-align: center; } .en-et-n b { font: 400 20px var(--titular, var(--display)); color: #12263a; }
-.en-et-b .en-bar { margin: 0; }
-@media (max-width: 640px) { .en-et-r { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; } .en-et-c { grid-column: 1 / -1; } .en-et-b { grid-column: 1 / -1; grid-row: 2; } }
+.en-st { display: grid; grid-template-columns: 64px minmax(90px, 1fr) 84px 64px; gap: 4px 14px; align-items: center; margin: 10px 0 4px; max-width: 560px; }
+.en-st-n { display: grid; justify-items: start; } .en-st-n b { font: 400 20px var(--titular, var(--display)); color: #12263a; }
+.en-st-n small { font: 600 11px var(--display); color: var(--muted, #5a6673); }
+.en-st-b .en-bar { margin: 0; }
+.en-st-l { margin: 4px 0 0; font-size: 12.5px; color: var(--muted, #5a6673); text-align: left; }
+.jp-rc-t .en-dd { margin-top: 8px; }
+@media (max-width: 640px) { .en-st { grid-template-columns: repeat(3, minmax(0, 1fr)); } .en-st-b { grid-column: 1 / -1; grid-row: 2; } }
 """
 
 JS = r"""(() => {
