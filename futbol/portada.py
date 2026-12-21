@@ -1524,6 +1524,18 @@ document.querySelectorAll(".stw").forEach(w => {
   st.addEventListener("keydown", ev => { if (ev.key === "ArrowRight") { ir(1); ev.preventDefault(); } if (ev.key === "ArrowLeft") { ir(-1); ev.preventDefault(); } });
   st.addEventListener("scroll", ver, {passive: true}); window.addEventListener("resize", ver); ver();
 });
+// «Próximos partidos»: la fecha larga solo si cabe entera en la franja de todas las tarjetas; si no, la corta en todas
+document.querySelectorAll(".pgrid").forEach(g => {
+  let w0 = -1;
+  const ajusta = () => {
+    if (!g.offsetWidth || g.offsetWidth === w0) return;
+    w0 = g.offsetWidth; g.classList.add("dfit");
+    const corta = [...g.querySelectorAll(".mc-top > span:first-child")].some(x => x.scrollWidth > x.clientWidth + 1);
+    if (corta) g.classList.remove("dfit");
+  };
+  if (window.ResizeObserver) new ResizeObserver(ajusta).observe(g); else ajusta();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { w0 = -1; ajusta(); });
+});
 </script>"""
 
 # «hace 3 h», «ayer»… en las noticias
@@ -2033,7 +2045,7 @@ body .cd-t small { color: #f0b23e; font: 700 10.5px var(--display); letter-spaci
    22/12/2026: la franja mide lo mismo en todas (arriba, una línea) y el sobrante de alto va al cuerpo, con escudos y nombres centrados */
 .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; align-items: stretch; }
 .pgrid + .pleg, .pgrid + details { margin-top: 12px; }
-.pgrid .mc { container-type: inline-size; min-width: 0; grid-template-rows: auto 1fr; gap: 0 !important; padding-bottom: 0 !important; }
+.pgrid .mc { container-type: inline-size; min-width: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 !important; padding-bottom: 0 !important; }
 .mc-top { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 4px 8px; min-height: 34px; box-sizing: border-box; }
 .mc-top > span:first-child { min-width: 0; white-space: nowrap; }
 .mc-j i, .dl i { font-style: normal; } .mc-j .js, .dl .dsh { display: none; }
@@ -2041,10 +2053,10 @@ body .cd-t small { color: #f0b23e; font: 700 10.5px var(--display); letter-spaci
 .mc-b { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 12px 0; }
 .mc-b .mc-p { margin-top: 0; }
 /* ancho de la tarjeta: de 340 para arriba, fecha larga; de 270 a 339, «Jornada» con la fecha corta; por debajo, «J» y la fecha corta */
-@container (max-width: 339px) { .dl .dlg { display: none; } .dl .dsh { display: inline; } }
+@container (max-width: 339px) { .pgrid:not(.dfit) .dl .dlg { display: none; } .pgrid:not(.dfit) .dl .dsh { display: inline; } }
 @container (max-width: 269px) { .mc-j .jl { display: none; } .mc-j .js { display: inline; } }
 /* si hay canal y no cabe en la línea, baja a una segunda dentro de la franja, y entonces todas las franjas de la fila miden igual */
-@container (max-width: 339px) { .pgrid .mc-top .mc-tv { flex-basis: 100%; margin-left: 0; max-width: none; } .pgrid:has(.mc-tv) .mc-top { min-height: 54px; } }
+@container (max-width: 339px) { .pgrid .mc-top > span:first-child { flex: 1 0 100%; } .pgrid .mc-top .mc-tv { margin-left: 0; margin-right: auto; flex: 0 0 auto; } .pgrid:has(.mc-tv) .mc-top { min-height: 54px; } }
 @media (max-width: 640px) {
   .pgrid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 220px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: thin; }
   .pgrid .mc { scroll-snap-align: start; }
