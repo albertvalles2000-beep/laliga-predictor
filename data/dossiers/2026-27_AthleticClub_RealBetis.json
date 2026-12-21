@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.5044861798781034,
-   0.25244580156093177,
-   0.24306801856096477
+   0.517469414702552,
+   0.2501426646029554,
+   0.23238792069449235
   ],
-  "mas_2_5": 0.5462525462578374,
-  "ambos_marcan": 0.589212333318716,
+  "mas_2_5": 0.5451993251263177,
+  "ambos_marcan": 0.5834319531484536,
   "corners_esperados": [
-   6.372100059411719,
-   4.055982448802178
+   6.262508450095578,
+   4.21077590642327
   ],
   "tarjetas_esperadas": [
-   2.384476156413752,
-   2.557680815328432
+   2.313228293309161,
+   2.398813419036633
   ],
-  "faltas_esperadas_total": 22.683051394586762,
+  "faltas_esperadas_total": 22.87886326412499,
   "tiros_esperados": [
-   17.32080044812041,
-   12.264123469451256
+   17.336231392005985,
+   12.686348484714735
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.4082150299550137,
-   0.27189473541856524,
-   0.3198902346264211
+   0.41936151742155114,
+   0.26705710137102073,
+   0.3135813812074281
   ]
  },
  "mercado": {
@@ -51,7 +51,7 @@
   "linea_handicap_asiatico": -0.5,
   "movimiento": {
    "desde": "2026-12-18T16:40",
-   "hasta": "2026-12-20T22:19",
+   "hasta": "2026-12-21T19:11",
    "cuota_local": [
     1.91,
     1.91
@@ -239,7 +239,7 @@
  },
  "estilo_sin_dato": [],
  "once": {
-  "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
+  "fuente": "once confirmado (ESPN)",
   "Athletic Club": [
    {
     "jugador": "Unai Simón",
@@ -256,62 +256,6 @@
     "goalAssists": 0.0
    },
    {
-    "jugador": "Iñaki Williams",
-    "pos": "F",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 4997,
-    "foulsCommitted": 1.025,
-    "foulsSuffered": 1.272,
-    "yellowCards": 0.104,
-    "totalShots": 2.457,
-    "shotsOnTarget": 0.956,
-    "totalGoals": 0.23,
-    "goalAssists": 0.216
-   },
-   {
-    "jugador": "Yuri Berchiche",
-    "pos": "LB",
-    "grupo": "DEF",
-    "banda": "L",
-    "minutos_ponderados": 5179,
-    "foulsCommitted": 0.888,
-    "foulsSuffered": 1.016,
-    "yellowCards": 0.22,
-    "totalShots": 1.038,
-    "shotsOnTarget": 0.207,
-    "totalGoals": 0.04,
-    "goalAssists": 0.106
-   },
-   {
-    "jugador": "Álex Berenguer",
-    "pos": "AM-R",
-    "grupo": "DEL",
-    "banda": "R",
-    "minutos_ponderados": 4303,
-    "foulsCommitted": 1.384,
-    "foulsSuffered": 1.342,
-    "yellowCards": 0.154,
-    "totalShots": 2.06,
-    "shotsOnTarget": 0.732,
-    "totalGoals": 0.251,
-    "goalAssists": 0.23
-   },
-   {
-    "jugador": "Aitor Paredes",
-    "pos": "CD-R",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 4125,
-    "foulsCommitted": 1.095,
-    "foulsSuffered": 0.383,
-    "yellowCards": 0.222,
-    "totalShots": 0.508,
-    "shotsOnTarget": 0.179,
-    "totalGoals": 0.106,
-    "goalAssists": 0.005
-   },
-   {
     "jugador": "Aymeric Laporte",
     "pos": "CD-L",
     "grupo": "DEF",
@@ -326,32 +270,46 @@
     "goalAssists": 0.028
    },
    {
-    "jugador": "Nico Williams",
-    "pos": "AM-L",
-    "grupo": "DEL",
-    "banda": "L",
-    "minutos_ponderados": 4161,
-    "foulsCommitted": 1.078,
-    "foulsSuffered": 1.476,
-    "yellowCards": 0.135,
-    "totalShots": 2.477,
-    "shotsOnTarget": 0.797,
-    "totalGoals": 0.255,
-    "goalAssists": 0.209
+    "jugador": "Dani Vivian",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 4961,
+    "foulsCommitted": 1.134,
+    "foulsSuffered": 0.758,
+    "yellowCards": 0.2,
+    "totalShots": 0.55,
+    "shotsOnTarget": 0.153,
+    "totalGoals": 0.055,
+    "goalAssists": 0.006
    },
    {
-    "jugador": "Iñigo Ruiz de Galarreta",
-    "pos": "RM",
-    "grupo": "MED",
+    "jugador": "Yuri Berchiche",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 5179,
+    "foulsCommitted": 0.888,
+    "foulsSuffered": 1.017,
+    "yellowCards": 0.22,
+    "totalShots": 1.038,
+    "shotsOnTarget": 0.207,
+    "totalGoals": 0.04,
+    "goalAssists": 0.106
+   },
+   {
+    "jugador": "Hugo Rincón",
+    "pos": "RB",
+    "grupo": "DEF",
     "banda": "R",
-    "minutos_ponderados": 3862,
-    "foulsCommitted": 2.166,
-    "foulsSuffered": 1.564,
-    "yellowCards": 0.37,
-    "totalShots": 0.798,
-    "shotsOnTarget": 0.16,
-    "totalGoals": 0.051,
-    "goalAssists": 0.104
+    "minutos_ponderados": 1897,
+    "foulsCommitted": 1.528,
+    "foulsSuffered": 2.302,
+    "yellowCards": 0.224,
+    "totalShots": 0.458,
+    "shotsOnTarget": 0.121,
+    "totalGoals": 0.074,
+    "goalAssists": 0.036
    },
    {
     "jugador": "Oihan Sancet",
@@ -368,32 +326,74 @@
     "goalAssists": 0.088
    },
    {
-    "jugador": "Jesús Areso",
-    "pos": "RB",
-    "grupo": "DEF",
+    "jugador": "Beñat Gerenabarrena",
+    "pos": "RM",
+    "grupo": "MED",
     "banda": "R",
-    "minutos_ponderados": 3737,
-    "foulsCommitted": 0.992,
-    "foulsSuffered": 0.614,
-    "yellowCards": 0.23,
-    "totalShots": 0.277,
-    "shotsOnTarget": 0.045,
-    "totalGoals": 0.009,
-    "goalAssists": 0.088
+    "minutos_ponderados": 767,
+    "foulsCommitted": 1.955,
+    "foulsSuffered": 1.705,
+    "yellowCards": 0.504,
+    "totalShots": 0.721,
+    "shotsOnTarget": 0.347,
+    "totalGoals": 0.113,
+    "goalAssists": 0.039
    },
    {
-    "jugador": "Peio Canales",
-    "pos": "AM",
+    "jugador": "Iñigo Ruiz de Galarreta",
+    "pos": "RM",
     "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 3862,
+    "foulsCommitted": 2.166,
+    "foulsSuffered": 1.564,
+    "yellowCards": 0.37,
+    "totalShots": 0.798,
+    "shotsOnTarget": 0.16,
+    "totalGoals": 0.051,
+    "goalAssists": 0.104
+   },
+   {
+    "jugador": "Iñaki Williams",
+    "pos": "F",
+    "grupo": "DEL",
     "banda": "C",
-    "minutos_ponderados": 966,
-    "foulsCommitted": 1.11,
-    "foulsSuffered": 1.188,
-    "yellowCards": 0.081,
-    "totalShots": 1.09,
-    "shotsOnTarget": 0.284,
-    "totalGoals": 0.034,
-    "goalAssists": 0.034
+    "minutos_ponderados": 4997,
+    "foulsCommitted": 1.025,
+    "foulsSuffered": 1.272,
+    "yellowCards": 0.104,
+    "totalShots": 2.457,
+    "shotsOnTarget": 0.956,
+    "totalGoals": 0.23,
+    "goalAssists": 0.216
+   },
+   {
+    "jugador": "Nico Williams",
+    "pos": "AM-L",
+    "grupo": "DEL",
+    "banda": "L",
+    "minutos_ponderados": 4161,
+    "foulsCommitted": 1.078,
+    "foulsSuffered": 1.476,
+    "yellowCards": 0.135,
+    "totalShots": 2.477,
+    "shotsOnTarget": 0.797,
+    "totalGoals": 0.255,
+    "goalAssists": 0.209
+   },
+   {
+    "jugador": "Robert Navarro",
+    "pos": "AM-R",
+    "grupo": "DEL",
+    "banda": "R",
+    "minutos_ponderados": 2782,
+    "foulsCommitted": 1.031,
+    "foulsSuffered": 1.262,
+    "yellowCards": 0.137,
+    "totalShots": 1.662,
+    "shotsOnTarget": 0.709,
+    "totalGoals": 0.216,
+    "goalAssists": 0.044
    }
   ],
   "Real Betis": [
@@ -412,46 +412,18 @@
     "goalAssists": 0.0
    },
    {
-    "jugador": "Abde Ezzalzouli",
-    "pos": "AM-L",
-    "grupo": "DEL",
-    "banda": "L",
-    "minutos_ponderados": 3895,
-    "foulsCommitted": 1.051,
-    "foulsSuffered": 2.084,
-    "yellowCards": 0.125,
-    "totalShots": 2.649,
-    "shotsOnTarget": 1.012,
-    "totalGoals": 0.312,
-    "goalAssists": 0.151
-   },
-   {
-    "jugador": "Marc Roca",
-    "pos": "LM",
-    "grupo": "MED",
-    "banda": "L",
-    "minutos_ponderados": 4765,
-    "foulsCommitted": 1.939,
-    "foulsSuffered": 0.969,
-    "yellowCards": 0.185,
-    "totalShots": 0.826,
-    "shotsOnTarget": 0.239,
-    "totalGoals": 0.062,
-    "goalAssists": 0.074
-   },
-   {
-    "jugador": "Isco",
-    "pos": "AM",
-    "grupo": "MED",
+    "jugador": "Natan",
+    "pos": "CD-L",
+    "grupo": "DEF",
     "banda": "C",
-    "minutos_ponderados": 3890,
-    "foulsCommitted": 1.229,
-    "foulsSuffered": 2.622,
-    "yellowCards": 0.251,
-    "totalShots": 2.237,
-    "shotsOnTarget": 0.906,
-    "totalGoals": 0.322,
-    "goalAssists": 0.273
+    "minutos_ponderados": 3774,
+    "foulsCommitted": 0.763,
+    "foulsSuffered": 0.462,
+    "yellowCards": 0.216,
+    "totalShots": 0.391,
+    "shotsOnTarget": 0.1,
+    "totalGoals": 0.032,
+    "goalAssists": 0.014
    },
    {
     "jugador": "Marc Bartra",
@@ -468,46 +440,18 @@
     "goalAssists": 0.02
    },
    {
-    "jugador": "Fran García",
+    "jugador": "Junior Firpo",
     "pos": "LB",
     "grupo": "DEF",
     "banda": "L",
-    "minutos_ponderados": 4556,
-    "foulsCommitted": 0.611,
-    "foulsSuffered": 0.976,
-    "yellowCards": 0.061,
-    "totalShots": 0.585,
-    "shotsOnTarget": 0.145,
-    "totalGoals": 0.035,
-    "goalAssists": 0.095
-   },
-   {
-    "jugador": "Cucho Hernández",
-    "pos": "F",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 4207,
-    "foulsCommitted": 1.013,
-    "foulsSuffered": 1.405,
-    "yellowCards": 0.169,
-    "totalShots": 2.906,
-    "shotsOnTarget": 0.958,
-    "totalGoals": 0.322,
-    "goalAssists": 0.118
-   },
-   {
-    "jugador": "Nelson Deossa",
-    "pos": "RM",
-    "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 1086,
-    "foulsCommitted": 1.917,
-    "foulsSuffered": 1.91,
-    "yellowCards": 0.303,
-    "totalShots": 2.403,
-    "shotsOnTarget": 0.521,
-    "totalGoals": 0.089,
-    "goalAssists": 0.14
+    "minutos_ponderados": 3067,
+    "foulsCommitted": 1.804,
+    "foulsSuffered": 1.147,
+    "yellowCards": 0.368,
+    "totalShots": 0.565,
+    "shotsOnTarget": 0.161,
+    "totalGoals": 0.093,
+    "goalAssists": 0.133
    },
    {
     "jugador": "Héctor Bellerín",
@@ -524,32 +468,88 @@
     "goalAssists": 0.13
    },
    {
-    "jugador": "Diego Llorente",
-    "pos": "CD-L",
-    "grupo": "DEF",
+    "jugador": "Isco",
+    "pos": "AM",
+    "grupo": "MED",
     "banda": "C",
-    "minutos_ponderados": 4996,
-    "foulsCommitted": 0.934,
-    "foulsSuffered": 0.765,
-    "yellowCards": 0.252,
-    "totalShots": 0.393,
-    "shotsOnTarget": 0.148,
-    "totalGoals": 0.057,
-    "goalAssists": 0.01
+    "minutos_ponderados": 3890,
+    "foulsCommitted": 1.229,
+    "foulsSuffered": 2.622,
+    "yellowCards": 0.251,
+    "totalShots": 2.237,
+    "shotsOnTarget": 0.906,
+    "totalGoals": 0.322,
+    "goalAssists": 0.273
    },
    {
-    "jugador": "Rodrigo Riquelme",
-    "pos": "AM-R",
-    "grupo": "DEL",
+    "jugador": "Marc Roca",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 4765,
+    "foulsCommitted": 1.939,
+    "foulsSuffered": 0.969,
+    "yellowCards": 0.185,
+    "totalShots": 0.826,
+    "shotsOnTarget": 0.239,
+    "totalGoals": 0.062,
+    "goalAssists": 0.074
+   },
+   {
+    "jugador": "Nelson Deossa",
+    "pos": "RM",
+    "grupo": "MED",
     "banda": "R",
-    "minutos_ponderados": 2272,
-    "foulsCommitted": 0.924,
-    "foulsSuffered": 1.51,
-    "yellowCards": 0.097,
-    "totalShots": 2.375,
-    "shotsOnTarget": 0.814,
-    "totalGoals": 0.223,
-    "goalAssists": 0.147
+    "minutos_ponderados": 1086,
+    "foulsCommitted": 1.918,
+    "foulsSuffered": 1.91,
+    "yellowCards": 0.303,
+    "totalShots": 2.403,
+    "shotsOnTarget": 0.521,
+    "totalGoals": 0.089,
+    "goalAssists": 0.14
+   },
+   {
+    "jugador": "Cucho Hernández",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 4207,
+    "foulsCommitted": 1.013,
+    "foulsSuffered": 1.405,
+    "yellowCards": 0.169,
+    "totalShots": 2.906,
+    "shotsOnTarget": 0.958,
+    "totalGoals": 0.322,
+    "goalAssists": 0.118
+   },
+   {
+    "jugador": "Abde Ezzalzouli",
+    "pos": "AM-L",
+    "grupo": "DEL",
+    "banda": "L",
+    "minutos_ponderados": 3895,
+    "foulsCommitted": 1.051,
+    "foulsSuffered": 2.084,
+    "yellowCards": 0.125,
+    "totalShots": 2.649,
+    "shotsOnTarget": 1.012,
+    "totalGoals": 0.312,
+    "goalAssists": 0.151
+   },
+   {
+    "jugador": "Aitor Ruibal",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 3437,
+    "foulsCommitted": 1.387,
+    "foulsSuffered": 1.22,
+    "yellowCards": 0.28,
+    "totalShots": 1.456,
+    "shotsOnTarget": 0.497,
+    "totalGoals": 0.139,
+    "goalAssists": 0.125
    }
   ],
   "formacion_habitual": {
@@ -560,8 +560,88 @@
  "duelos_banda": [
   {
    "atacan": "away",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Nelson Deossa",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1086,
+     "foulsCommitted": 1.918,
+     "foulsSuffered": 1.91,
+     "yellowCards": 0.303,
+     "totalShots": 2.403,
+     "shotsOnTarget": 0.521,
+     "totalGoals": 0.089,
+     "goalAssists": 0.14
+    },
+    {
+     "jugador": "Aitor Ruibal",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 3437,
+     "foulsCommitted": 1.387,
+     "foulsSuffered": 1.22,
+     "yellowCards": 0.28,
+     "totalShots": 1.456,
+     "shotsOnTarget": 0.497,
+     "totalGoals": 0.139,
+     "goalAssists": 0.125
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Yuri Berchiche",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 5179,
+     "foulsCommitted": 0.888,
+     "foulsSuffered": 1.017,
+     "yellowCards": 0.22,
+     "totalShots": 1.038,
+     "shotsOnTarget": 0.207,
+     "totalGoals": 0.04,
+     "goalAssists": 0.106
+    },
+    {
+     "jugador": "Beñat Gerenabarrena",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 767,
+     "foulsCommitted": 1.955,
+     "foulsSuffered": 1.705,
+     "yellowCards": 0.504,
+     "totalShots": 0.721,
+     "shotsOnTarget": 0.347,
+     "totalGoals": 0.113,
+     "goalAssists": 0.039
+    }
+   ],
+   "intensidad_faltas": 8.896,
+   "riesgo_tarjeta": 2.265
+  },
+  {
+   "atacan": "away",
    "banda_ataque": "L",
    "atacantes": [
+    {
+     "jugador": "Marc Roca",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 4765,
+     "foulsCommitted": 1.939,
+     "foulsSuffered": 0.969,
+     "yellowCards": 0.185,
+     "totalShots": 0.826,
+     "shotsOnTarget": 0.239,
+     "totalGoals": 0.062,
+     "goalAssists": 0.074
+    },
     {
      "jugador": "Abde Ezzalzouli",
      "pos": "AM-L",
@@ -575,23 +655,23 @@
      "shotsOnTarget": 1.012,
      "totalGoals": 0.312,
      "goalAssists": 0.151
-    },
-    {
-     "jugador": "Marc Roca",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 4765,
-     "foulsCommitted": 1.939,
-     "foulsSuffered": 0.969,
-     "yellowCards": 0.185,
-     "totalShots": 0.826,
-     "shotsOnTarget": 0.239,
-     "totalGoals": 0.062,
-     "goalAssists": 0.074
     }
    ],
    "defensores": [
+    {
+     "jugador": "Hugo Rincón",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 1897,
+     "foulsCommitted": 1.528,
+     "foulsSuffered": 2.302,
+     "yellowCards": 0.224,
+     "totalShots": 0.458,
+     "shotsOnTarget": 0.121,
+     "totalGoals": 0.074,
+     "goalAssists": 0.036
+    },
     {
      "jugador": "Iñigo Ruiz de Galarreta",
      "pos": "RM",
@@ -605,96 +685,16 @@
      "shotsOnTarget": 0.16,
      "totalGoals": 0.051,
      "goalAssists": 0.104
-    },
-    {
-     "jugador": "Jesús Areso",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 3737,
-     "foulsCommitted": 0.992,
-     "foulsSuffered": 0.614,
-     "yellowCards": 0.23,
-     "totalShots": 0.277,
-     "shotsOnTarget": 0.045,
-     "totalGoals": 0.009,
-     "goalAssists": 0.088
     }
    ],
-   "intensidad_faltas": 9.642,
-   "riesgo_tarjeta": 1.834
-  },
-  {
-   "atacan": "away",
-   "banda_ataque": "R",
-   "atacantes": [
-    {
-     "jugador": "Nelson Deossa",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 1086,
-     "foulsCommitted": 1.917,
-     "foulsSuffered": 1.91,
-     "yellowCards": 0.303,
-     "totalShots": 2.403,
-     "shotsOnTarget": 0.521,
-     "totalGoals": 0.089,
-     "goalAssists": 0.14
-    },
-    {
-     "jugador": "Rodrigo Riquelme",
-     "pos": "AM-R",
-     "grupo": "DEL",
-     "banda": "R",
-     "minutos_ponderados": 2272,
-     "foulsCommitted": 0.924,
-     "foulsSuffered": 1.51,
-     "yellowCards": 0.097,
-     "totalShots": 2.375,
-     "shotsOnTarget": 0.814,
-     "totalGoals": 0.223,
-     "goalAssists": 0.147
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Yuri Berchiche",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 5179,
-     "foulsCommitted": 0.888,
-     "foulsSuffered": 1.016,
-     "yellowCards": 0.22,
-     "totalShots": 1.038,
-     "shotsOnTarget": 0.207,
-     "totalGoals": 0.04,
-     "goalAssists": 0.106
-    }
-   ],
-   "intensidad_faltas": 3.036,
-   "riesgo_tarjeta": 0.752
+   "intensidad_faltas": 11.279,
+   "riesgo_tarjeta": 1.816
   },
   {
    "atacan": "home",
    "banda_ataque": "R",
    "atacantes": [
     {
-     "jugador": "Álex Berenguer",
-     "pos": "AM-R",
-     "grupo": "DEL",
-     "banda": "R",
-     "minutos_ponderados": 4303,
-     "foulsCommitted": 1.384,
-     "foulsSuffered": 1.342,
-     "yellowCards": 0.154,
-     "totalShots": 2.06,
-     "shotsOnTarget": 0.732,
-     "totalGoals": 0.251,
-     "goalAssists": 0.23
-    },
-    {
      "jugador": "Iñigo Ruiz de Galarreta",
      "pos": "RM",
      "grupo": "MED",
@@ -707,9 +707,37 @@
      "shotsOnTarget": 0.16,
      "totalGoals": 0.051,
      "goalAssists": 0.104
+    },
+    {
+     "jugador": "Robert Navarro",
+     "pos": "AM-R",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 2782,
+     "foulsCommitted": 1.031,
+     "foulsSuffered": 1.262,
+     "yellowCards": 0.137,
+     "totalShots": 1.662,
+     "shotsOnTarget": 0.709,
+     "totalGoals": 0.216,
+     "goalAssists": 0.044
     }
    ],
    "defensores": [
+    {
+     "jugador": "Junior Firpo",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 3067,
+     "foulsCommitted": 1.804,
+     "foulsSuffered": 1.147,
+     "yellowCards": 0.368,
+     "totalShots": 0.565,
+     "shotsOnTarget": 0.161,
+     "totalGoals": 0.093,
+     "goalAssists": 0.133
+    },
     {
      "jugador": "Marc Roca",
      "pos": "LM",
@@ -723,29 +751,29 @@
      "shotsOnTarget": 0.239,
      "totalGoals": 0.062,
      "goalAssists": 0.074
-    },
-    {
-     "jugador": "Fran García",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 4556,
-     "foulsCommitted": 0.611,
-     "foulsSuffered": 0.976,
-     "yellowCards": 0.061,
-     "totalShots": 0.585,
-     "shotsOnTarget": 0.145,
-     "totalGoals": 0.035,
-     "goalAssists": 0.095
     }
    ],
-   "intensidad_faltas": 7.41,
-   "riesgo_tarjeta": 0.717
+   "intensidad_faltas": 10.576,
+   "riesgo_tarjeta": 1.563
   },
   {
    "atacan": "home",
    "banda_ataque": "L",
    "atacantes": [
+    {
+     "jugador": "Beñat Gerenabarrena",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 767,
+     "foulsCommitted": 1.955,
+     "foulsSuffered": 1.705,
+     "yellowCards": 0.504,
+     "totalShots": 0.721,
+     "shotsOnTarget": 0.347,
+     "totalGoals": 0.113,
+     "goalAssists": 0.039
+    },
     {
      "jugador": "Nico Williams",
      "pos": "AM-L",
@@ -763,20 +791,6 @@
    ],
    "defensores": [
     {
-     "jugador": "Nelson Deossa",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 1086,
-     "foulsCommitted": 1.917,
-     "foulsSuffered": 1.91,
-     "yellowCards": 0.303,
-     "totalShots": 2.403,
-     "shotsOnTarget": 0.521,
-     "totalGoals": 0.089,
-     "goalAssists": 0.14
-    },
-    {
      "jugador": "Héctor Bellerín",
      "pos": "RB",
      "grupo": "DEF",
@@ -789,10 +803,24 @@
      "shotsOnTarget": 0.189,
      "totalGoals": 0.035,
      "goalAssists": 0.13
+    },
+    {
+     "jugador": "Nelson Deossa",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1086,
+     "foulsCommitted": 1.918,
+     "foulsSuffered": 1.91,
+     "yellowCards": 0.303,
+     "totalShots": 2.403,
+     "shotsOnTarget": 0.521,
+     "totalGoals": 0.089,
+     "goalAssists": 0.14
     }
    ],
-   "intensidad_faltas": 4.116,
-   "riesgo_tarjeta": 0.645
+   "intensidad_faltas": 8.871,
+   "riesgo_tarjeta": 1.39
   }
  ],
  "jugadores_clave": {
@@ -843,36 +871,50 @@
    ],
    "provocan_faltas": [
     {
-     "jugador": "Iñigo Ruiz de Galarreta",
+     "jugador": "Hugo Rincón",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 1897,
+     "foulsCommitted": 1.528,
+     "foulsSuffered": 2.302,
+     "yellowCards": 0.224,
+     "totalShots": 0.458,
+     "shotsOnTarget": 0.121,
+     "totalGoals": 0.074,
+     "goalAssists": 0.036
+    },
+    {
+     "jugador": "Beñat Gerenabarrena",
      "pos": "RM",
      "grupo": "MED",
      "banda": "R",
-     "minutos_ponderados": 3862,
-     "foulsCommitted": 2.166,
-     "foulsSuffered": 1.564,
-     "yellowCards": 0.37,
-     "totalShots": 0.798,
-     "shotsOnTarget": 0.16,
-     "totalGoals": 0.051,
-     "goalAssists": 0.104
-    },
-    {
-     "jugador": "Nico Williams",
-     "pos": "AM-L",
-     "grupo": "DEL",
-     "banda": "L",
-     "minutos_ponderados": 4161,
-     "foulsCommitted": 1.078,
-     "foulsSuffered": 1.476,
-     "yellowCards": 0.135,
-     "totalShots": 2.477,
-     "shotsOnTarget": 0.797,
-     "totalGoals": 0.255,
-     "goalAssists": 0.209
+     "minutos_ponderados": 767,
+     "foulsCommitted": 1.955,
+     "foulsSuffered": 1.705,
+     "yellowCards": 0.504,
+     "totalShots": 0.721,
+     "shotsOnTarget": 0.347,
+     "totalGoals": 0.113,
+     "goalAssists": 0.039
     }
    ],
    "candidatos_tarjeta": [
     {
+     "jugador": "Beñat Gerenabarrena",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 767,
+     "foulsCommitted": 1.955,
+     "foulsSuffered": 1.705,
+     "yellowCards": 0.504,
+     "totalShots": 0.721,
+     "shotsOnTarget": 0.347,
+     "totalGoals": 0.113,
+     "goalAssists": 0.039
+    },
+    {
      "jugador": "Iñigo Ruiz de Galarreta",
      "pos": "RM",
      "grupo": "MED",
@@ -887,32 +929,18 @@
      "goalAssists": 0.104
     },
     {
-     "jugador": "Jesús Areso",
+     "jugador": "Hugo Rincón",
      "pos": "RB",
      "grupo": "DEF",
      "banda": "R",
-     "minutos_ponderados": 3737,
-     "foulsCommitted": 0.992,
-     "foulsSuffered": 0.614,
-     "yellowCards": 0.23,
-     "totalShots": 0.277,
-     "shotsOnTarget": 0.045,
-     "totalGoals": 0.009,
-     "goalAssists": 0.088
-    },
-    {
-     "jugador": "Aitor Paredes",
-     "pos": "CD-R",
-     "grupo": "DEF",
-     "banda": "C",
-     "minutos_ponderados": 4125,
-     "foulsCommitted": 1.095,
-     "foulsSuffered": 0.383,
-     "yellowCards": 0.222,
-     "totalShots": 0.508,
-     "shotsOnTarget": 0.179,
-     "totalGoals": 0.106,
-     "goalAssists": 0.005
+     "minutos_ponderados": 1897,
+     "foulsCommitted": 1.528,
+     "foulsSuffered": 2.302,
+     "yellowCards": 0.224,
+     "totalShots": 0.458,
+     "shotsOnTarget": 0.121,
+     "totalGoals": 0.074,
+     "goalAssists": 0.036
     }
    ]
   },
@@ -993,12 +1021,26 @@
    ],
    "candidatos_tarjeta": [
     {
+     "jugador": "Junior Firpo",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 3067,
+     "foulsCommitted": 1.804,
+     "foulsSuffered": 1.147,
+     "yellowCards": 0.368,
+     "totalShots": 0.565,
+     "shotsOnTarget": 0.161,
+     "totalGoals": 0.093,
+     "goalAssists": 0.133
+    },
+    {
      "jugador": "Nelson Deossa",
      "pos": "RM",
      "grupo": "MED",
      "banda": "R",
      "minutos_ponderados": 1086,
-     "foulsCommitted": 1.917,
+     "foulsCommitted": 1.918,
      "foulsSuffered": 1.91,
      "yellowCards": 0.303,
      "totalShots": 2.403,
@@ -1007,55 +1049,41 @@
      "goalAssists": 0.14
     },
     {
-     "jugador": "Diego Llorente",
-     "pos": "CD-L",
-     "grupo": "DEF",
+     "jugador": "Aitor Ruibal",
+     "pos": "F",
+     "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 4996,
-     "foulsCommitted": 0.934,
-     "foulsSuffered": 0.765,
-     "yellowCards": 0.252,
-     "totalShots": 0.393,
-     "shotsOnTarget": 0.148,
-     "totalGoals": 0.057,
-     "goalAssists": 0.01
-    },
-    {
-     "jugador": "Isco",
-     "pos": "AM",
-     "grupo": "MED",
-     "banda": "C",
-     "minutos_ponderados": 3890,
-     "foulsCommitted": 1.229,
-     "foulsSuffered": 2.622,
-     "yellowCards": 0.251,
-     "totalShots": 2.237,
-     "shotsOnTarget": 0.906,
-     "totalGoals": 0.322,
-     "goalAssists": 0.273
+     "minutos_ponderados": 3437,
+     "foulsCommitted": 1.387,
+     "foulsSuffered": 1.22,
+     "yellowCards": 0.28,
+     "totalShots": 1.456,
+     "shotsOnTarget": 0.497,
+     "totalGoals": 0.139,
+     "goalAssists": 0.125
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.7 · ≥1: 82% · ≥2: 52% · ≥3: 25% · ≥4: 10% · ≥5: 3% · ≥6: 1%",
-  "- goles_visitante: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_local: media 1.8 · ≥1: 83% · ≥2: 53% · ≥3: 26% · ≥4: 10% · ≥5: 3% · ≥6: 1%",
+  "- goles_visitante: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
   "- goles_total: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%",
   "- goles_1a_parte: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 17.3 · ≥13: 83% · ≥15: 69% · ≥17: 54% · ≥19: 38% · ≥21: 25% · ≥23: 15%",
-  "- tiros_visitante: media 12.3 · ≥8: 87% · ≥10: 72% · ≥12: 54% · ≥14: 36% · ≥16: 22% · ≥18: 12%",
-  "- tiros_puerta_local: media 5.4 · ≥3: 90% · ≥4: 78% · ≥5: 62% · ≥6: 45% · ≥7: 30% · ≥8: 19%",
-  "- tiros_puerta_visitante: media 4.4 · ≥2: 93% · ≥3: 80% · ≥4: 63% · ≥5: 44% · ≥6: 28% · ≥7: 16%",
-  "- corners_local: media 6.4 · ≥4: 84% · ≥5: 72% · ≥6: 58% · ≥7: 44% · ≥8: 32% · ≥9: 22%",
-  "- corners_visitante: media 4.1 · ≥2: 88% · ≥3: 73% · ≥4: 55% · ≥5: 38% · ≥6: 24% · ≥7: 14%",
-  "- corners_total: media 10.4 · ≥8: 78% · ≥9: 68% · ≥10: 57% · ≥11: 46% · ≥12: 36% · ≥13: 27%",
-  "- tarjetas_local: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 9% · ≥6: 3%",
-  "- tarjetas_visitante: media 2.6 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 12% · ≥6: 5%",
-  "- tarjetas_total: media 4.9 · ≥2: 96% · ≥3: 87% · ≥4: 73% · ≥5: 55% · ≥6: 37% · ≥7: 23%",
-  "- faltas_total: media 22.7 · ≥18: 84% · ≥20: 72% · ≥22: 57% · ≥24: 42% · ≥26: 28% · ≥28: 17%",
-  "- posesion_local: media 55.5 · ≥45: 91% · ≥50: 77% · ≥55: 55% · ≥60: 31% · ≥65: 14% · ≥70: 4%",
-  "- ambos_marcan: 59%",
-  "- resultado: 1 50% · X 25% · 2 24%"
+  "- tiros_local: media 17.3 · ≥13: 83% · ≥15: 69% · ≥17: 54% · ≥19: 39% · ≥21: 25% · ≥23: 16%",
+  "- tiros_visitante: media 12.7 · ≥8: 89% · ≥10: 75% · ≥12: 58% · ≥14: 40% · ≥16: 25% · ≥18: 14%",
+  "- tiros_puerta_local: media 5.4 · ≥3: 90% · ≥4: 78% · ≥5: 62% · ≥6: 45% · ≥7: 30% · ≥8: 18%",
+  "- tiros_puerta_visitante: media 4.0 · ≥2: 90% · ≥3: 75% · ≥4: 56% · ≥5: 37% · ≥6: 22% · ≥7: 12%",
+  "- corners_local: media 6.3 · ≥4: 83% · ≥5: 70% · ≥6: 57% · ≥7: 43% · ≥8: 31% · ≥9: 21%",
+  "- corners_visitante: media 4.2 · ≥2: 89% · ≥3: 75% · ≥4: 58% · ≥5: 41% · ≥6: 26% · ≥7: 16%",
+  "- corners_total: media 10.5 · ≥8: 78% · ≥9: 68% · ≥10: 57% · ≥11: 47% · ≥12: 37% · ≥13: 28%",
+  "- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 41% · ≥4: 20% · ≥5: 9% · ≥6: 3%",
+  "- tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 10% · ≥6: 4%",
+  "- tarjetas_total: media 4.7 · ≥2: 95% · ≥3: 85% · ≥4: 69% · ≥5: 51% · ≥6: 33% · ≥7: 20%",
+  "- faltas_total: media 22.9 · ≥18: 85% · ≥20: 74% · ≥22: 59% · ≥24: 44% · ≥26: 29% · ≥28: 18%",
+  "- posesion_local: media 55.6 · ≥45: 91% · ≥50: 77% · ≥55: 55% · ≥60: 32% · ≥65: 14% · ≥70: 5%",
+  "- ambos_marcan: 58%",
+  "- resultado: 1 52% · X 25% · 2 23%"
  ],
  "sanciones": {
   "Athletic Club": {
@@ -1092,23 +1120,23 @@
     ]
    },
    {
-    "fecha": "2026-12-20",
-    "titular": "Terzic: \"Queremos un fútbol de éxito\"",
+    "fecha": "2026-12-21",
+    "titular": "El Athletic ya conoce el día y hora de Copa contra el Dépor en San Mamés",
     "señales": []
    },
    {
-    "fecha": "2026-12-20",
-    "titular": "El Athletic tiene la flecha hacia arriba: cuatro victorias y dos empates en seis partidos",
+    "fecha": "2026-12-21",
+    "titular": "Ya hay horario del Athletic-Deportivo de Copa",
     "señales": []
    },
    {
-    "fecha": "2026-12-20",
-    "titular": "«Tenemos el privilegio de vivir el sueño Athletic»",
+    "fecha": "2026-12-21",
+    "titular": "Athletic y Betis arrancan con cuatro cambios hoy en San Mamés",
     "señales": []
    },
    {
-    "fecha": "2026-12-19",
-    "titular": "No habrá revancha particular de Iñigo Vicente contra ‘su’ Athletic",
+    "fecha": "2026-12-21",
+    "titular": "Terzic repite convocatoria en el Athletic",
     "señales": []
    }
   ],
@@ -1136,22 +1164,18 @@
     ]
    },
    {
-    "fecha": "2026-12-14",
-    "titular": "Natan vuelve al grupo antes del cruce de Copa frente al Zamora",
-    "señales": [
-     "regreso"
-    ]
+    "fecha": "2026-12-21",
+    "titular": "Athletic y Betis arrancan con cuatro cambios hoy en San Mamés",
+    "señales": []
    },
    {
-    "fecha": "2026-12-14",
-    "titular": "Lo Celso se despide de 2026 explicando el origen de su lesión",
-    "señales": [
-     "lesión"
-    ]
+    "fecha": "2026-12-21",
+    "titular": "El Valencia se fija en el Betis y agita la salida de Riquelme en enero",
+    "señales": []
    },
    {
-    "fecha": "2026-12-20",
-    "titular": "Alineaciones Athletic - Betis: alineación probable de Athletic y Betis en la jornada 17 de LaLiga",
+    "fecha": "2026-12-21",
+    "titular": "Decisión fortuita en el Betis que evita un fichaje que se ha confirmado como fallido",
     "señales": []
    }
   ]
@@ -1164,11 +1188,70 @@
   "Método: elegir en 2023-26 (11 de 70 combinaciones mejoraban las tres temporadas, cerca de las ~9 que saldrían por azar) y confirmar en 2021-22, 2022-23 y 2026-27 con 3 semillas.",
   "Solo se confirma el cruce de estilos para fueras de juego del local (-1% de error, 6 de 6 temporadas). El resto no aguanta: el modelo ya recoge esa información por otras variables. No hay ganancia en córners, tarjetas, faltas ni tiros con estas ideas.",
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
-  "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
+  "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara).",
+  "2026-12-20 · Deportivo - Real Madrid: [interno] En el prepartido, leer la rueda de prensa del entrenador del equipo modesto antes de dar por hecho que se encerrará: en Riazor, Hidalgo anunció que no lo haría y la previa, sellada dos días antes, lo seguía dando por replegado."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Athletic Club\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 84 % (medio); juego directo (balón largo) 11 % (medio); centros por partido 22,8 (muy alto); tiros por partido 15,8 (alto); xG por partido 1,70 (alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 68 % (alto); ocasiones tras centro 22 % (medio); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 32 % (bajo)\n- **Defensa organizada**: tiros que concede 10,8 (bajo); xG que concede 1,00 (muy bajo); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 1,5 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 10,8 (bajo); faltas en campo rival (presión alta) 80 % (alto); fueras de juego que provoca (línea alta) 3,5 (muy alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 2,9 (muy alto); xG a balón parado 0,44 (muy alto); tiros a balón parado que concede 1,5 (bajo); córners a favor 6,2 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 10,5/14,3, empatando 16,1/9,3, perdiendo 16,0/8,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −4,1, encajados +4,3 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Real Betis\n- **Ataque organizado**: posesión 52 % (medio); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 17,7 (medio); tiros por partido 15,9 (alto); xG por partido 1,72 (alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 59 % (bajo); ocasiones tras centro 17 % (medio); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 41 % (alto)\n- **Defensa organizada**: tiros que concede 14,3 (medio); xG que concede 1,59 (alto); calidad de lo que concede 0,11 (bajo); remates de cabeza que concede 2,1 (medio); pases que deja dar al rival por acción defensiva (PPDA) 12,8 (medio); faltas en campo rival (presión alta) 73 % (bajo); fueras de juego que provoca (línea alta) 2,5 (alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,7 (alto)\n- **Tras recuperarlo**: tiros al contraataque 1,0 (muy alto)\n- **Balón parado**: tiros a balón parado 2,1 (alto); xG a balón parado 0,31 (alto); tiros a balón parado que concede 2,0 (alto); córners a favor 5,5 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 14,6/15,1, empatando 15,4/13,1, perdiendo 15,3/13,5\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,4, encajados −2,1 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Athletic debería tirar más a balón parado de lo normal. Se le esperan 2,3 tiros a balón parado, y la media de los equipos de casa es 1,8. Tira 2,9 veces por partido a balón parado y el Betis concede 2. (fuerza 0,64)\n### Guion\n- Arranque: posesión esperada de Athletic Club ~55 %; tiros esperados Athletic Club 17,8 · Real Betis 11,9.\n- Marca primero el Athletic (59 %): Tendría mucho ganado (el Athletic gana 7 de cada 10 veces), pero el Betis empata o remonta en el 28 % de los casos. El Betis aprieta cuando pierde y genera un 23 % más de peligro.\n- Marca primero el Betis (35 %): Ni así está hecho: el Athletic empata o remonta casi la mitad de las veces (55 %). El Athletic aprieta cuando pierde y genera un 23 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar. En un 24 % de los casos no llega hasta la segunda parte.\n- Qué vigilar: Tiros a balón parado del Athletic: uno o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Athletic Club: tiros_cabeza_local: media 2,9 · ≥1: 90 % · ≥2: 72 % · ≥3: 51 % | tiros_balon_parado_local: media 2,3 · ≥1: 88 % · ≥2: 64 % · ≥3: 40 % | tiros_contraataque_local: media 0,5 · ≥1: 42 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 6,4 · ≥4: 82 % · ≥6: 57 % · ≥8: 33 % | tiros_local: media 17,8 · ≥15: 68 % · ≥17: 55 % · ≥19: 42 % | xg_local: 1,94\n- Real Betis: tiros_cabeza_visitante: media 1,6 · ≥1: 76 % · ≥2: 46 % · ≥3: 23 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 77 % · ≥2: 46 % · ≥3: 22 % | tiros_contraataque_visitante: media 0,6 · ≥1: 46 % · ≥2: 13 % · ≥3: 3 % | corners_visitante: media 4,1 · ≥2: 88 % · ≥4: 55 % · ≥6: 25 % | tiros_visitante: media 11,9 · ≥9: 75 % · ≥11: 58 % · ≥13: 41 % | xg_visitante: 1,15\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Athletic Club\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 84 % (medio); juego directo (balón largo) 11 % (medio); centros por partido 22,8 (muy alto); tiros por partido 15,8 (alto); xG por partido 1,70 (alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 68 % (alto); ocasiones tras centro 22 % (medio); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 32 % (bajo)\n- **Defensa organizada**: tiros que concede 10,8 (bajo); xG que concede 1,00 (muy bajo); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 1,5 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 10,8 (bajo); faltas en campo rival (presión alta) 80 % (alto); fueras de juego que provoca (línea alta) 3,5 (muy alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 2,9 (muy alto); xG a balón parado 0,44 (muy alto); tiros a balón parado que concede 1,5 (bajo); córners a favor 6,2 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 10,5/14,3, empatando 16,1/9,3, perdiendo 16,0/8,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −4,1, encajados +4,3 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Real Betis\n- **Ataque organizado**: posesión 52 % (medio); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 17,7 (medio); tiros por partido 15,9 (alto); xG por partido 1,72 (alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 59 % (bajo); ocasiones tras centro 17 % (medio); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 41 % (alto)\n- **Defensa organizada**: tiros que concede 14,3 (medio); xG que concede 1,59 (alto); calidad de lo que concede 0,11 (bajo); remates de cabeza que concede 2,1 (medio); pases que deja dar al rival por acción defensiva (PPDA) 12,8 (medio); faltas en campo rival (presión alta) 73 % (bajo); fueras de juego que provoca (línea alta) 2,5 (alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,7 (alto)\n- **Tras recuperarlo**: tiros al contraataque 1,0 (muy alto)\n- **Balón parado**: tiros a balón parado 2,1 (alto); xG a balón parado 0,31 (alto); tiros a balón parado que concede 2,0 (alto); córners a favor 5,5 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 14,6/15,1, empatando 15,4/13,1, perdiendo 15,3/13,5\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,4, encajados −2,1 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Athletic debería tirar más a balón parado de lo normal. Se le esperan 2,3 tiros a balón parado, y la media de los equipos de casa es 1,8. Tira 2,9 veces por partido a balón parado y el Betis concede 2. (fuerza 0,64)\n### Guion\n- Arranque: posesión esperada de Athletic Club ~55 %; tiros esperados Athletic Club 17,8 · Real Betis 12,2.\n- Marca primero el Athletic (60 %): Tendría mucho ganado (el Athletic gana 7 de cada 10 veces), pero el Betis empata o remonta en el 27 % de los casos. El Betis aprieta cuando pierde y genera un 23 % más de peligro.\n- Marca primero el Betis (34 %): Ni con el gol a favor sería favorito: el Athletic empata o remonta en el 56 % de los casos. El Athletic aprieta cuando pierde y genera un 23 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar. En un 24 % de los casos no llega hasta la segunda parte.\n- Qué vigilar: Tiros a balón parado del Athletic: uno o más al descanso.\n- Once de Athletic Club: sin Álex Berenguer (12 % del xG); xG esperado de 1,94 a 1,87.\n- Once de Real Betis: sin Antony (13 % del xG), Pablo Fornals (8 % del xG); xG esperado de 1,15 a 1,08.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Athletic Club: tiros_cabeza_local: media 2,9 · ≥1: 90 % · ≥2: 72 % · ≥3: 51 % | tiros_balon_parado_local: media 2,3 · ≥1: 88 % · ≥2: 64 % · ≥3: 40 % | tiros_contraataque_local: media 0,5 · ≥1: 42 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 6,4 · ≥4: 81 % · ≥6: 56 % · ≥8: 32 % | tiros_local: media 17,8 · ≥15: 68 % · ≥17: 55 % · ≥19: 42 % | xg_local: 1,87\n- Real Betis: tiros_cabeza_visitante: media 1,6 · ≥1: 76 % · ≥2: 46 % · ≥3: 23 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 77 % · ≥2: 46 % · ≥3: 22 % | tiros_contraataque_visitante: media 0,6 · ≥1: 46 % · ≥2: 13 % · ≥3: 3 % | corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 57 % · ≥6: 27 % | tiros_visitante: media 12,2 · ≥10: 69 % · ≥12: 52 % · ≥14: 35 % | xg_visitante: 1,08\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
-  "oficial": {},
+  "oficial": {
+   "Athletic Club": {
+    "once": [
+     "Unai Simón",
+     "Aymeric Laporte",
+     "Dani Vivian",
+     "Yuri Berchiche",
+     "Hugo Rincón",
+     "Oihan Sancet",
+     "Beñat Gerenabarrena",
+     "Iñigo Ruiz de Galarreta",
+     "Iñaki Williams",
+     "Nico Williams",
+     "Robert Navarro"
+    ],
+    "banquillo": [
+     "Mikel Jauregizar",
+     "Álex Padilla",
+     "Johaneko Louis Jean",
+     "Álex Berenguer",
+     "Beñat Prados",
+     "Christian Imga",
+     "Maroan Sannadi",
+     "Nico Serrano",
+     "Jesús Areso",
+     "Alejandro Rego",
+     "Peio Canales",
+     "Aitor Paredes"
+    ]
+   },
+   "Real Betis": {
+    "once": [
+     "Álvaro Valles",
+     "Natan",
+     "Marc Bartra",
+     "Junior Firpo",
+     "Héctor Bellerín",
+     "Isco",
+     "Marc Roca",
+     "Nelson Deossa",
+     "Cucho Hernández",
+     "Abde Ezzalzouli",
+     "Aitor Ruibal"
+    ],
+    "banquillo": [
+     "Manu González",
+     "Diego Conde",
+     "Ángel Ortiz",
+     "Diego Llorente",
+     "Troy Parrott",
+     "Facundo Bernal",
+     "Rodrigo Riquelme",
+     "Iker Losada",
+     "Álvaro Fidalgo",
+     "José Morante",
+     "Fran García"
+    ]
+   }
+  },
   "registradas": {
    "Athletic Club": [
     {
@@ -1237,108 +1320,122 @@
      "fuente": "https://www.mundodeportivo.com/futbol/betis/20261213/1004262430/valentin-gomez-dos-semanas-baja-cortarse-espalda-vidrio.html",
      "motivo": "Corte profundo en la espalda; dos semanas sin trabajo físico",
      "hasta": "2026-12-27"
+    },
+    {
+     "equipo": "Real Betis",
+     "jugador": "Pablo Fornals",
+     "pos": "MED",
+     "importancia": "titular",
+     "desde": "2026-12-20",
+     "fuente": "https://www.marca.com/futbol/betis/2026/12/20/fornals-llega-san-mames-betis-cerrara-ano-cinco-bajas.html",
+     "fuentes": [
+      "https://www.marca.com/futbol/betis/2026/12/20/fornals-llega-san-mames-betis-cerrara-ano-cinco-bajas.html",
+      "https://www.estadiodeportivo.com/futbol/betis/pablo-fornals-deja-en-cinco-las-bajas-del-betis-para-visitar-al-athletic-20261220-552654.html",
+      "https://www.diariodesevilla.es/realbetis/betis-athletic-convocatoria-cinco-grandes-bajas-22-citados_0_2008784591.html"
+     ],
+     "motivo": "Contractura; no entra en la convocatoria"
     }
    ]
   },
   "prensa": {
    "Athletic Club": [
     {
-     "fecha": "2026-12-20T13:04",
-     "medio": "AS",
-     "titular": "Terzic: “Nuestro mejor momento está por llegar”",
-     "enlace": "https://as.com/futbol/terzic-nuestro-mejor-momento-esta-por-llegar-f202612-n/"
+     "fecha": "2026-12-21T18:49",
+     "medio": "Mundo Deportivo",
+     "titular": "Athletic y Betis arrancan con cuatro cambios hoy en San Mamés",
+     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261221/1004265759/aaaa.html"
     },
     {
-     "fecha": "2026-12-19T17:14",
+     "fecha": "2026-12-21T09:25",
      "medio": "AS",
-     "titular": "No habrá revancha particular de Iñigo Vicente contra ‘su’ Athletic",
-     "enlace": "https://as.com/futbol/no-habra-revancha-particular-de-inigo-vicente-contra-su-athletic-f202612-n/"
+     "titular": "Terzic repite plan ante el Betis para sellar 2026",
+     "enlace": "https://as.com/futbol/terzic-repite-plan-ante-el-betis-para-sellar-2026-f202612-n/"
     },
     {
-     "fecha": "2026-12-19T16:49",
+     "fecha": "2026-12-21T09:22",
+     "medio": "Mundo Deportivo",
+     "titular": "Terzic repite convocatoria en el Athletic",
+     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261221/1004265508/terzic-repite-convocatoria-athletic.html"
+    },
+    {
+     "fecha": "2026-12-21T07:57",
      "medio": "Marca",
-     "titular": "Terzic, pendiente del estado de Yuri",
-     "enlace": "https://www.marca.com/futbol/athletic/2026/12/19/terzic-pendiente-yuri.html"
+     "titular": "Athletic - Betis: horario y dónde ver hoy en TV el partido de LaLiga EA Sports",
+     "enlace": "https://www.marca.com/futbol/primera-division/2026/12/21/athletic-betis-horario-ver-hoy-tv-partido-laliga-ea-sports.html"
     },
     {
-     "fecha": "2026-12-19T16:10",
-     "medio": "AS",
-     "titular": "Las polémicas de la jornada 17 de LaLiga EA Sports: penaltis, expulsiones y jugadas controvertidas",
-     "enlace": "https://as.com/futbol/primera/las-polemicas-de-la-jornada-17-de-laliga-ea-sports-penaltis-expulsiones-y-jugadas-controvertidas-f202612-n/"
-    },
-    {
-     "fecha": "2026-12-19T15:22",
-     "medio": "AS",
-     "titular": "La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 17 en LaLiga EA Sports",
-     "enlace": "https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-17-en-laliga-ea-sports-f202612-n/"
-    },
-    {
-     "fecha": "2026-12-19T13:50",
+     "fecha": "2026-12-21T06:30",
      "medio": "Mundo Deportivo",
-     "titular": "Manex Lozano vuelve a un terreno de juego diez meses después",
-     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261219/1004264941/manex-lozano-vuelve-terreno-juego-diez-meses.html"
+     "titular": "Nico Williams contra Abde, choque de extremos esta noche en Bilbao",
+     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261221/1004265327/nico-williams-abde-choque-extremos-noche-san-mames.html"
     },
     {
-     "fecha": "2026-12-19T08:53",
-     "medio": "AS",
-     "titular": "Eder García vuelve a Zubieta sin camiseta ‘txuri-urdin’ ni rojiblanca",
-     "enlace": "https://as.com/futbol/segunda/eder-garcia-vuelve-a-zubieta-sin-camiseta-txuri-urdin-ni-rojiblanca-f202612-n/"
-    },
-    {
-     "fecha": "2026-12-19T07:10",
+     "fecha": "2026-12-21T05:55",
      "medio": "Mundo Deportivo",
-     "titular": "La mejor versión de Jauregizar vuelve a salir a escena en el Athletic",
-     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261219/1004264764/jauregizar-vuelve-fueros.html"
+     "titular": "El broche al día de San Tomás",
+     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261221/1004265309/broche-dia-san-tomas.html"
+    },
+    {
+     "fecha": "2026-12-20T23:06",
+     "medio": "AS",
+     "titular": "Alineación posible del Betis ante el Athletic en LaLiga EA Sports",
+     "enlace": "https://as.com/futbol/primera/alineacion-posible-del-betis-ante-el-athletic-en-laliga-ea-sports-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-20T23:05",
+     "medio": "AS",
+     "titular": "Alineación posible del Athletic ante el Betis de LaLiga EA Sports",
+     "enlace": "https://as.com/futbol/alineacion-posible-del-athletic-ante-el-betis-de-laliga-ea-sports-f202612-n/"
     }
    ],
    "Real Betis": [
     {
-     "fecha": "2026-12-20T20:41",
-     "medio": "Estadio Deportivo",
-     "titular": "Alineaciones Athletic - Betis: alineación probable de Athletic y Betis en la jornada 17 de LaLiga",
-     "enlace": "https://www.estadiodeportivo.com/futbol/primera-division/alineaciones-athletic-betis-alineacion-probable-de-athletic-y-betis-en-la-jornada-17-de-laliga-20261220-552682.html"
+     "fecha": "2026-12-21T18:49",
+     "medio": "Mundo Deportivo",
+     "titular": "Athletic y Betis arrancan con cuatro cambios hoy en San Mamés",
+     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261221/1004265759/aaaa.html"
     },
     {
-     "fecha": "2026-12-20T17:09",
+     "fecha": "2026-12-21T11:57",
      "medio": "Diario de Sevilla",
-     "titular": "Cinco grandes bajas y 22 citados en la convocatoria del Betis ante el Athletic",
-     "enlace": "https://www.diariodesevilla.es/realbetis/betis-athletic-convocatoria-cinco-grandes-bajas-22-citados_0_2008784591.html"
+     "titular": "Real Betis y Sevilla FC ya conocen a sus rivales en los dieciseisavos de final de la Copa del Rey juvenil",
+     "enlace": "https://www.diariodesevilla.es/deportes/real-betis-sevilla-fc-conocen_0_2008790637.html"
     },
     {
-     "fecha": "2026-12-20T13:04",
+     "fecha": "2026-12-21T10:46",
+     "medio": "Estadio Deportivo",
+     "titular": "Isco Alarcón regresa a su casilla de salida en el Betis: \"El inicio de una bonita historia de amor\"",
+     "enlace": "https://www.estadiodeportivo.com/futbol/betis/isco-alarcon-regresa-a-su-casilla-de-salida-en-el-betis-el-inicio-de-una-bonita-historia-de-amor-20261221-552696.html"
+    },
+    {
+     "fecha": "2026-12-21T10:29",
+     "medio": "Estadio Deportivo",
+     "titular": "El Betis se libra de un rival y Pablo apunta al mercado de fichajes",
+     "enlace": "https://www.estadiodeportivo.com/futbol/castellon/el-betis-se-libra-de-un-rival-y-pablo-apunta-al-mercado-de-fichajes-20261221-552704.html"
+    },
+    {
+     "fecha": "2026-12-21T09:25",
      "medio": "AS",
-     "titular": "Terzic: “Nuestro mejor momento está por llegar”",
-     "enlace": "https://as.com/futbol/terzic-nuestro-mejor-momento-esta-por-llegar-f202612-n/"
+     "titular": "Terzic repite plan ante el Betis para sellar 2026",
+     "enlace": "https://as.com/futbol/terzic-repite-plan-ante-el-betis-para-sellar-2026-f202612-n/"
     },
     {
-     "fecha": "2026-12-20T12:59",
+     "fecha": "2026-12-21T07:57",
      "medio": "Marca",
-     "titular": "Fornals no llega a San Mamés y el Betis cerrará el año con cinco bajas",
-     "enlace": "https://www.marca.com/futbol/betis/2026/12/20/fornals-llega-san-mames-betis-cerrara-ano-cinco-bajas.html"
+     "titular": "Athletic - Betis: horario y dónde ver hoy en TV el partido de LaLiga EA Sports",
+     "enlace": "https://www.marca.com/futbol/primera-division/2026/12/21/athletic-betis-horario-ver-hoy-tv-partido-laliga-ea-sports.html"
     },
     {
-     "fecha": "2026-12-20T12:04",
-     "medio": "Estadio Deportivo",
-     "titular": "Pellegrini actualiza el parte médico del Betis: no recupera a nadie ante el Athletic y confirma tres bajas contra el Alavés",
-     "enlace": "https://www.estadiodeportivo.com/futbol/betis/pellegrini-actualiza-el-parte-medico-del-betis-no-recupera-a-nadie-ante-el-athletic-y-confirma-tres-bajas-contra-el-alaves-20261220-552658.html"
+     "fecha": "2026-12-21T05:26",
+     "medio": "Diario de Sevilla",
+     "titular": "San Mamés, último examen del año para el Betis",
+     "enlace": "https://www.diariodesevilla.es/realbetis/san-mames-ultimo-examen-ano-betis_0_2008784887.html"
     },
     {
-     "fecha": "2026-12-20T11:10",
-     "medio": "Estadio Deportivo",
-     "titular": "Pablo Fornals deja en cinco las bajas del Betis para visitar al Athletic",
-     "enlace": "https://www.estadiodeportivo.com/futbol/betis/pablo-fornals-deja-en-cinco-las-bajas-del-betis-para-visitar-al-athletic-20261220-552654.html"
-    },
-    {
-     "fecha": "2026-12-20T11:10",
-     "medio": "Estadio Deportivo",
-     "titular": "Pablo Fornals deja en cinco las bajas del Betis para visitar al Athletic: lista de 22 convocados para Bilbao",
-     "enlace": "https://www.estadiodeportivo.com/futbol/betis/pablo-fornals-deja-en-cinco-las-bajas-del-betis-para-visitar-al-athletic-20261220-552654.html"
-    },
-    {
-     "fecha": "2026-12-19T15:22",
+     "fecha": "2026-12-20T23:06",
      "medio": "AS",
-     "titular": "La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 17 en LaLiga EA Sports",
-     "enlace": "https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-17-en-laliga-ea-sports-f202612-n/"
+     "titular": "Alineación posible del Betis ante el Athletic en LaLiga EA Sports",
+     "enlace": "https://as.com/futbol/primera/alineacion-posible-del-betis-ante-el-athletic-en-laliga-ea-sports-f202612-n/"
     }
    ]
   }

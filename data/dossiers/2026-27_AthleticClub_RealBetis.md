@@ -2,10 +2,10 @@
 Árbitro: Gil Manzano (5.3 tarjetas y 24.4 faltas por partido, 48% victorias locales, 296 partidos)
 
 ## Modelo y mercado
-- 1X2 final: 50% / 25% / 24% · solo modelo (sin cuotas): 41% / 27% / 32%
-- +2,5: 55% · ambos marcan: 59%
-- Córners esperados [6.372100059411719, 4.055982448802178] · tarjetas [2.384476156413752, 2.557680815328432] · faltas totales 22.683051394586762 · tiros [17.32080044812041, 12.264123469451256]
-- Cuotas 1X2 [1.91, 3.72, 3.65] · +2,5 1.67 · movimiento: {'desde': '2026-12-18T16:40', 'hasta': '2026-12-20T22:19', 'cuota_local': [np.float64(1.91), np.float64(1.91)], 'cuota_empate': [np.float64(3.72), np.float64(3.72)], 'cuota_visitante': [np.float64(3.65), np.float64(3.65)], 'cambio_prob_local_pp': np.float64(0.0)}
+- 1X2 final: 52% / 25% / 23% · solo modelo (sin cuotas): 42% / 27% / 31%
+- +2,5: 55% · ambos marcan: 58%
+- Córners esperados [6.262508450095578, 4.21077590642327] · tarjetas [2.313228293309161, 2.398813419036633] · faltas totales 22.87886326412499 · tiros [17.336231392005985, 12.686348484714735]
+- Cuotas 1X2 [1.91, 3.72, 3.65] · +2,5 1.67 · movimiento: {'desde': '2026-12-18T16:40', 'hasta': '2026-12-21T19:11', 'cuota_local': [np.float64(1.91), np.float64(1.91)], 'cuota_empate': [np.float64(3.72), np.float64(3.72)], 'cuota_visitante': [np.float64(3.65), np.float64(3.65)], 'cambio_prob_local_pp': np.float64(0.0)}
 
 ## Cómo llegan
 - Athletic Club: 20/11 vs Espanyol 0-1 P | 28/11 en Málaga 4-3 G | 06/12 vs Real Madrid 1-1 E | 09/12 en Rayo Vallecano 5-0 G | 13/12 en Deportivo 1-1 E
@@ -44,76 +44,82 @@
 ### Dónde se decide (cruces)
 - [Balón parado] El Athletic debería tirar más a balón parado de lo normal. Se le esperan 2,3 tiros a balón parado, y la media de los equipos de casa es 1,8. Tira 2,9 veces por partido a balón parado y el Betis concede 2. (fuerza 0,64)
 ### Guion
-- Arranque: posesión esperada de Athletic Club ~55 %; tiros esperados Athletic Club 17,8 · Real Betis 11,9.
-- Marca primero el Athletic (59 %): Tendría mucho ganado (el Athletic gana 7 de cada 10 veces), pero el Betis empata o remonta en el 28 % de los casos. El Betis aprieta cuando pierde y genera un 23 % más de peligro.
-- Marca primero el Betis (35 %): Ni así está hecho: el Athletic empata o remonta casi la mitad de las veces (55 %). El Athletic aprieta cuando pierde y genera un 23 % más de peligro.
+- Arranque: posesión esperada de Athletic Club ~55 %; tiros esperados Athletic Club 17,8 · Real Betis 12,2.
+- Marca primero el Athletic (60 %): Tendría mucho ganado (el Athletic gana 7 de cada 10 veces), pero el Betis empata o remonta en el 27 % de los casos. El Betis aprieta cuando pierde y genera un 23 % más de peligro.
+- Marca primero el Betis (34 %): Ni con el gol a favor sería favorito: el Athletic empata o remonta en el 56 % de los casos. El Athletic aprieta cuando pierde y genera un 23 % más de peligro.
 - Sin goles (6 %): El primer gol puede tardar. En un 24 % de los casos no llega hasta la segunda parte.
 - Qué vigilar: Tiros a balón parado del Athletic: uno o más al descanso.
+- Once de Athletic Club: sin Álex Berenguer (12 % del xG); xG esperado de 1,94 a 1,87.
+- Once de Real Betis: sin Antony (13 % del xG), Pablo Fornals (8 % del xG); xG esperado de 1,15 a 1,08.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Athletic Club: tiros_cabeza_local: media 2,9 · ≥1: 90 % · ≥2: 72 % · ≥3: 51 % | tiros_balon_parado_local: media 2,3 · ≥1: 88 % · ≥2: 64 % · ≥3: 40 % | tiros_contraataque_local: media 0,5 · ≥1: 42 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 6,4 · ≥4: 82 % · ≥6: 57 % · ≥8: 33 % | tiros_local: media 17,8 · ≥15: 68 % · ≥17: 55 % · ≥19: 42 % | xg_local: 1,94
-- Real Betis: tiros_cabeza_visitante: media 1,6 · ≥1: 76 % · ≥2: 46 % · ≥3: 23 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 77 % · ≥2: 46 % · ≥3: 22 % | tiros_contraataque_visitante: media 0,6 · ≥1: 46 % · ≥2: 13 % · ≥3: 3 % | corners_visitante: media 4,1 · ≥2: 88 % · ≥4: 55 % · ≥6: 25 % | tiros_visitante: media 11,9 · ≥9: 75 % · ≥11: 58 % · ≥13: 41 % | xg_visitante: 1,15
+- Athletic Club: tiros_cabeza_local: media 2,9 · ≥1: 90 % · ≥2: 72 % · ≥3: 51 % | tiros_balon_parado_local: media 2,3 · ≥1: 88 % · ≥2: 64 % · ≥3: 40 % | tiros_contraataque_local: media 0,5 · ≥1: 42 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 6,4 · ≥4: 81 % · ≥6: 56 % · ≥8: 32 % | tiros_local: media 17,8 · ≥15: 68 % · ≥17: 55 % · ≥19: 42 % | xg_local: 1,87
+- Real Betis: tiros_cabeza_visitante: media 1,6 · ≥1: 76 % · ≥2: 46 % · ≥3: 23 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 77 % · ≥2: 46 % · ≥3: 22 % | tiros_contraataque_visitante: media 0,6 · ≥1: 46 % · ≥2: 13 % · ≥3: 3 % | corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 57 % · ≥6: 27 % | tiros_visitante: media 12,2 · ≥10: 69 % · ≥12: 52 % · ≥14: 35 % | xg_visitante: 1,08
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
-## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Athletic Club': '4-2-3-1', 'Real Betis': '4-2-3-1'}
-- Athletic Club: Unai Simón (G), Iñaki Williams (F), Yuri Berchiche (LB), Álex Berenguer (AM-R), Aitor Paredes (CD-R), Aymeric Laporte (CD-L), Nico Williams (AM-L), Iñigo Ruiz de Galarreta (RM), Oihan Sancet (AM), Jesús Areso (RB), Peio Canales (AM)
-- Real Betis: Álvaro Valles (G), Abde Ezzalzouli (AM-L), Marc Roca (LM), Isco (AM), Marc Bartra (CD-R), Fran García (LB), Cucho Hernández (F), Nelson Deossa (RM), Héctor Bellerín (RB), Diego Llorente (CD-L), Rodrigo Riquelme (AM-R)
+## Once (once confirmado (ESPN)) · formación habitual {'Athletic Club': '4-2-3-1', 'Real Betis': '4-2-3-1'}
+- Athletic Club: Unai Simón (G), Aymeric Laporte (CD-L), Dani Vivian (CD-R), Yuri Berchiche (LB), Hugo Rincón (RB), Oihan Sancet (AM), Beñat Gerenabarrena (RM), Iñigo Ruiz de Galarreta (RM), Iñaki Williams (F), Nico Williams (AM-L), Robert Navarro (AM-R)
+- Real Betis: Álvaro Valles (G), Natan (CD-L), Marc Bartra (CD-R), Junior Firpo (LB), Héctor Bellerín (RB), Isco (AM), Marc Roca (LM), Nelson Deossa (RM), Cucho Hernández (F), Abde Ezzalzouli (AM-L), Aitor Ruibal (F)
 
 ## Convocatoria y bajas
-**ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
+Lista oficial del partido (ESPN): manda sobre cualquier noticia. Quien está en el banquillo es suplente, no baja.
+- Athletic Club · once: Unai Simón, Aymeric Laporte, Dani Vivian, Yuri Berchiche, Hugo Rincón, Oihan Sancet, Beñat Gerenabarrena, Iñigo Ruiz de Galarreta, Iñaki Williams, Nico Williams, Robert Navarro
+  banquillo: Mikel Jauregizar, Álex Padilla, Johaneko Louis Jean, Álex Berenguer, Beñat Prados, Christian Imga, Maroan Sannadi, Nico Serrano, Jesús Areso, Alejandro Rego, Peio Canales, Aitor Paredes
+- Real Betis · once: Álvaro Valles, Natan, Marc Bartra, Junior Firpo, Héctor Bellerín, Isco, Marc Roca, Nelson Deossa, Cucho Hernández, Abde Ezzalzouli, Aitor Ruibal
+  banquillo: Manu González, Diego Conde, Ángel Ortiz, Diego Llorente, Troy Parrott, Facundo Bernal, Rodrigo Riquelme, Iker Losada, Álvaro Fidalgo, José Morante, Fran García
 - Bajas registradas de Athletic Club: Gorka Guruzeta (https://bilbaohiria.com/deportes/lesiones-athletic-delanteros-guruzeta-maroan-lozano-hierro), Yeray Álvarez (https://www.elcorreo.com/athletic/yeray-dice-adios-2026-lesion-muscular-20261215122628-nt.html)
-  · prensa 2026-12-20T13:04 AS: Terzic: “Nuestro mejor momento está por llegar” — https://as.com/futbol/terzic-nuestro-mejor-momento-esta-por-llegar-f202612-n/
-  · prensa 2026-12-19T17:14 AS: No habrá revancha particular de Iñigo Vicente contra ‘su’ Athletic — https://as.com/futbol/no-habra-revancha-particular-de-inigo-vicente-contra-su-athletic-f202612-n/
-  · prensa 2026-12-19T16:49 Marca: Terzic, pendiente del estado de Yuri — https://www.marca.com/futbol/athletic/2026/12/19/terzic-pendiente-yuri.html
-  · prensa 2026-12-19T16:10 AS: Las polémicas de la jornada 17 de LaLiga EA Sports: penaltis, expulsiones y jugadas controvertidas — https://as.com/futbol/primera/las-polemicas-de-la-jornada-17-de-laliga-ea-sports-penaltis-expulsiones-y-jugadas-controvertidas-f202612-n/
-  · prensa 2026-12-19T15:22 AS: La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 17 en LaLiga EA Sports — https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-17-en-laliga-ea-sports-f202612-n/
-  · prensa 2026-12-19T13:50 Mundo Deportivo: Manex Lozano vuelve a un terreno de juego diez meses después — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261219/1004264941/manex-lozano-vuelve-terreno-juego-diez-meses.html
-  · prensa 2026-12-19T08:53 AS: Eder García vuelve a Zubieta sin camiseta ‘txuri-urdin’ ni rojiblanca — https://as.com/futbol/segunda/eder-garcia-vuelve-a-zubieta-sin-camiseta-txuri-urdin-ni-rojiblanca-f202612-n/
-  · prensa 2026-12-19T07:10 Mundo Deportivo: La mejor versión de Jauregizar vuelve a salir a escena en el Athletic — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261219/1004264764/jauregizar-vuelve-fueros.html
-- Bajas registradas de Real Betis: Giovani Lo Celso (https://www.marca.com/futbol/betis/2026/12/05/lista-pellegrini-visita-metropolitano-cuatro-ausencias.html), Antony (https://www.mundodeportivo.com/futbol/betis/20261211/1004261822/pruebas-confirman-lesiones-antony-ceballos.html), Dani Ceballos (https://www.mundodeportivo.com/futbol/betis/20261211/1004261822/pruebas-confirman-lesiones-antony-ceballos.html), Valentín Gómez (https://www.mundodeportivo.com/futbol/betis/20261213/1004262430/valentin-gomez-dos-semanas-baja-cortarse-espalda-vidrio.html)
-  · prensa 2026-12-20T20:41 Estadio Deportivo: Alineaciones Athletic - Betis: alineación probable de Athletic y Betis en la jornada 17 de LaLiga — https://www.estadiodeportivo.com/futbol/primera-division/alineaciones-athletic-betis-alineacion-probable-de-athletic-y-betis-en-la-jornada-17-de-laliga-20261220-552682.html
-  · prensa 2026-12-20T17:09 Diario de Sevilla: Cinco grandes bajas y 22 citados en la convocatoria del Betis ante el Athletic — https://www.diariodesevilla.es/realbetis/betis-athletic-convocatoria-cinco-grandes-bajas-22-citados_0_2008784591.html
-  · prensa 2026-12-20T13:04 AS: Terzic: “Nuestro mejor momento está por llegar” — https://as.com/futbol/terzic-nuestro-mejor-momento-esta-por-llegar-f202612-n/
-  · prensa 2026-12-20T12:59 Marca: Fornals no llega a San Mamés y el Betis cerrará el año con cinco bajas — https://www.marca.com/futbol/betis/2026/12/20/fornals-llega-san-mames-betis-cerrara-ano-cinco-bajas.html
-  · prensa 2026-12-20T12:04 Estadio Deportivo: Pellegrini actualiza el parte médico del Betis: no recupera a nadie ante el Athletic y confirma tres bajas contra el Alavés — https://www.estadiodeportivo.com/futbol/betis/pellegrini-actualiza-el-parte-medico-del-betis-no-recupera-a-nadie-ante-el-athletic-y-confirma-tres-bajas-contra-el-alaves-20261220-552658.html
-  · prensa 2026-12-20T11:10 Estadio Deportivo: Pablo Fornals deja en cinco las bajas del Betis para visitar al Athletic — https://www.estadiodeportivo.com/futbol/betis/pablo-fornals-deja-en-cinco-las-bajas-del-betis-para-visitar-al-athletic-20261220-552654.html
-  · prensa 2026-12-20T11:10 Estadio Deportivo: Pablo Fornals deja en cinco las bajas del Betis para visitar al Athletic: lista de 22 convocados para Bilbao — https://www.estadiodeportivo.com/futbol/betis/pablo-fornals-deja-en-cinco-las-bajas-del-betis-para-visitar-al-athletic-20261220-552654.html
-  · prensa 2026-12-19T15:22 AS: La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 17 en LaLiga EA Sports — https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-17-en-laliga-ea-sports-f202612-n/
+  · prensa 2026-12-21T18:49 Mundo Deportivo: Athletic y Betis arrancan con cuatro cambios hoy en San Mamés — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261221/1004265759/aaaa.html
+  · prensa 2026-12-21T09:25 AS: Terzic repite plan ante el Betis para sellar 2026 — https://as.com/futbol/terzic-repite-plan-ante-el-betis-para-sellar-2026-f202612-n/
+  · prensa 2026-12-21T09:22 Mundo Deportivo: Terzic repite convocatoria en el Athletic — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261221/1004265508/terzic-repite-convocatoria-athletic.html
+  · prensa 2026-12-21T07:57 Marca: Athletic - Betis: horario y dónde ver hoy en TV el partido de LaLiga EA Sports — https://www.marca.com/futbol/primera-division/2026/12/21/athletic-betis-horario-ver-hoy-tv-partido-laliga-ea-sports.html
+  · prensa 2026-12-21T06:30 Mundo Deportivo: Nico Williams contra Abde, choque de extremos esta noche en Bilbao — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261221/1004265327/nico-williams-abde-choque-extremos-noche-san-mames.html
+  · prensa 2026-12-21T05:55 Mundo Deportivo: El broche al día de San Tomás — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261221/1004265309/broche-dia-san-tomas.html
+  · prensa 2026-12-20T23:06 AS: Alineación posible del Betis ante el Athletic en LaLiga EA Sports — https://as.com/futbol/primera/alineacion-posible-del-betis-ante-el-athletic-en-laliga-ea-sports-f202612-n/
+  · prensa 2026-12-20T23:05 AS: Alineación posible del Athletic ante el Betis de LaLiga EA Sports — https://as.com/futbol/alineacion-posible-del-athletic-ante-el-betis-de-laliga-ea-sports-f202612-n/
+- Bajas registradas de Real Betis: Giovani Lo Celso (https://www.marca.com/futbol/betis/2026/12/05/lista-pellegrini-visita-metropolitano-cuatro-ausencias.html), Antony (https://www.mundodeportivo.com/futbol/betis/20261211/1004261822/pruebas-confirman-lesiones-antony-ceballos.html), Dani Ceballos (https://www.mundodeportivo.com/futbol/betis/20261211/1004261822/pruebas-confirman-lesiones-antony-ceballos.html), Valentín Gómez (https://www.mundodeportivo.com/futbol/betis/20261213/1004262430/valentin-gomez-dos-semanas-baja-cortarse-espalda-vidrio.html), Pablo Fornals (https://www.marca.com/futbol/betis/2026/12/20/fornals-llega-san-mames-betis-cerrara-ano-cinco-bajas.html)
+  · prensa 2026-12-21T18:49 Mundo Deportivo: Athletic y Betis arrancan con cuatro cambios hoy en San Mamés — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261221/1004265759/aaaa.html
+  · prensa 2026-12-21T11:57 Diario de Sevilla: Real Betis y Sevilla FC ya conocen a sus rivales en los dieciseisavos de final de la Copa del Rey juvenil — https://www.diariodesevilla.es/deportes/real-betis-sevilla-fc-conocen_0_2008790637.html
+  · prensa 2026-12-21T10:46 Estadio Deportivo: Isco Alarcón regresa a su casilla de salida en el Betis: "El inicio de una bonita historia de amor" — https://www.estadiodeportivo.com/futbol/betis/isco-alarcon-regresa-a-su-casilla-de-salida-en-el-betis-el-inicio-de-una-bonita-historia-de-amor-20261221-552696.html
+  · prensa 2026-12-21T10:29 Estadio Deportivo: El Betis se libra de un rival y Pablo apunta al mercado de fichajes — https://www.estadiodeportivo.com/futbol/castellon/el-betis-se-libra-de-un-rival-y-pablo-apunta-al-mercado-de-fichajes-20261221-552704.html
+  · prensa 2026-12-21T09:25 AS: Terzic repite plan ante el Betis para sellar 2026 — https://as.com/futbol/terzic-repite-plan-ante-el-betis-para-sellar-2026-f202612-n/
+  · prensa 2026-12-21T07:57 Marca: Athletic - Betis: horario y dónde ver hoy en TV el partido de LaLiga EA Sports — https://www.marca.com/futbol/primera-division/2026/12/21/athletic-betis-horario-ver-hoy-tv-partido-laliga-ea-sports.html
+  · prensa 2026-12-21T05:26 Diario de Sevilla: San Mamés, último examen del año para el Betis — https://www.diariodesevilla.es/realbetis/san-mames-ultimo-examen-ano-betis_0_2008784887.html
+  · prensa 2026-12-20T23:06 AS: Alineación posible del Betis ante el Athletic en LaLiga EA Sports — https://as.com/futbol/primera/alineacion-posible-del-betis-ante-el-athletic-en-laliga-ea-sports-f202612-n/
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Athletic Club · sancionados: ninguno · apercibidos: ninguno relevante
 - Real Betis · sancionados: ninguno · apercibidos: ninguno relevante
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
-- Atacan Real Betis por banda L: Abde Ezzalzouli 2.1 rec, Marc Roca 1.0 rec  VS  Iñigo Ruiz de Galarreta 2.2 com / 0.37 am, Jesús Areso 1.0 com / 0.23 am (riesgo tarjeta 1.834)
-- Atacan Real Betis por banda R: Nelson Deossa 1.9 rec, Rodrigo Riquelme 1.5 rec  VS  Yuri Berchiche 0.9 com / 0.22 am (riesgo tarjeta 0.752)
-- Atacan Athletic Club por banda R: Álex Berenguer 1.3 rec, Iñigo Ruiz de Galarreta 1.6 rec  VS  Marc Roca 1.9 com / 0.18 am, Fran García 0.6 com / 0.06 am (riesgo tarjeta 0.717)
-- Atacan Athletic Club por banda L: Nico Williams 1.5 rec  VS  Nelson Deossa 1.9 com / 0.30 am, Héctor Bellerín 0.9 com / 0.13 am (riesgo tarjeta 0.645)
+- Atacan Real Betis por banda R: Nelson Deossa 1.9 rec, Aitor Ruibal 1.2 rec  VS  Yuri Berchiche 0.9 com / 0.22 am, Beñat Gerenabarrena 2.0 com / 0.50 am (riesgo tarjeta 2.265)
+- Atacan Real Betis por banda L: Marc Roca 1.0 rec, Abde Ezzalzouli 2.1 rec  VS  Hugo Rincón 1.5 com / 0.22 am, Iñigo Ruiz de Galarreta 2.2 com / 0.37 am (riesgo tarjeta 1.816)
+- Atacan Athletic Club por banda R: Iñigo Ruiz de Galarreta 1.6 rec, Robert Navarro 1.3 rec  VS  Junior Firpo 1.8 com / 0.37 am, Marc Roca 1.9 com / 0.18 am (riesgo tarjeta 1.563)
+- Atacan Athletic Club por banda L: Beñat Gerenabarrena 1.7 rec, Nico Williams 1.5 rec  VS  Héctor Bellerín 0.9 com / 0.13 am, Nelson Deossa 1.9 com / 0.30 am (riesgo tarjeta 1.39)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Athletic Club · amenaza: Oihan Sancet (2.3 tiros/90, 0.33 goles/90), Nico Williams (2.5 tiros/90, 0.26 goles/90), Iñaki Williams (2.5 tiros/90, 0.23 goles/90) · provocan faltas: Iñigo Ruiz de Galarreta (1.6 faltas recibidas/90), Nico Williams (1.5 faltas recibidas/90) · tarjetas: Iñigo Ruiz de Galarreta (0.37 amarillas/90), Jesús Areso (0.23 amarillas/90), Aitor Paredes (0.22 amarillas/90)
-- Real Betis · amenaza: Cucho Hernández (2.9 tiros/90, 0.32 goles/90), Abde Ezzalzouli (2.6 tiros/90, 0.31 goles/90), Isco (2.2 tiros/90, 0.32 goles/90) · provocan faltas: Isco (2.6 faltas recibidas/90), Abde Ezzalzouli (2.1 faltas recibidas/90) · tarjetas: Nelson Deossa (0.30 amarillas/90), Diego Llorente (0.25 amarillas/90), Isco (0.25 amarillas/90)
+- Athletic Club · amenaza: Oihan Sancet (2.3 tiros/90, 0.33 goles/90), Nico Williams (2.5 tiros/90, 0.26 goles/90), Iñaki Williams (2.5 tiros/90, 0.23 goles/90) · provocan faltas: Hugo Rincón (2.3 faltas recibidas/90), Beñat Gerenabarrena (1.7 faltas recibidas/90) · tarjetas: Beñat Gerenabarrena (0.50 amarillas/90), Iñigo Ruiz de Galarreta (0.37 amarillas/90), Hugo Rincón (0.22 amarillas/90)
+- Real Betis · amenaza: Cucho Hernández (2.9 tiros/90, 0.32 goles/90), Abde Ezzalzouli (2.6 tiros/90, 0.31 goles/90), Isco (2.2 tiros/90, 0.32 goles/90) · provocan faltas: Isco (2.6 faltas recibidas/90), Abde Ezzalzouli (2.1 faltas recibidas/90) · tarjetas: Junior Firpo (0.37 amarillas/90), Nelson Deossa (0.30 amarillas/90), Aitor Ruibal (0.28 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.7 · ≥1: 82% · ≥2: 52% · ≥3: 25% · ≥4: 10% · ≥5: 3% · ≥6: 1%
-- goles_visitante: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_local: media 1.8 · ≥1: 83% · ≥2: 53% · ≥3: 26% · ≥4: 10% · ≥5: 3% · ≥6: 1%
+- goles_visitante: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - goles_total: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%
 - goles_1a_parte: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 17.3 · ≥13: 83% · ≥15: 69% · ≥17: 54% · ≥19: 38% · ≥21: 25% · ≥23: 15%
-- tiros_visitante: media 12.3 · ≥8: 87% · ≥10: 72% · ≥12: 54% · ≥14: 36% · ≥16: 22% · ≥18: 12%
-- tiros_puerta_local: media 5.4 · ≥3: 90% · ≥4: 78% · ≥5: 62% · ≥6: 45% · ≥7: 30% · ≥8: 19%
-- tiros_puerta_visitante: media 4.4 · ≥2: 93% · ≥3: 80% · ≥4: 63% · ≥5: 44% · ≥6: 28% · ≥7: 16%
-- corners_local: media 6.4 · ≥4: 84% · ≥5: 72% · ≥6: 58% · ≥7: 44% · ≥8: 32% · ≥9: 22%
-- corners_visitante: media 4.1 · ≥2: 88% · ≥3: 73% · ≥4: 55% · ≥5: 38% · ≥6: 24% · ≥7: 14%
-- corners_total: media 10.4 · ≥8: 78% · ≥9: 68% · ≥10: 57% · ≥11: 46% · ≥12: 36% · ≥13: 27%
-- tarjetas_local: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 9% · ≥6: 3%
-- tarjetas_visitante: media 2.6 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 12% · ≥6: 5%
-- tarjetas_total: media 4.9 · ≥2: 96% · ≥3: 87% · ≥4: 73% · ≥5: 55% · ≥6: 37% · ≥7: 23%
-- faltas_total: media 22.7 · ≥18: 84% · ≥20: 72% · ≥22: 57% · ≥24: 42% · ≥26: 28% · ≥28: 17%
-- posesion_local: media 55.5 · ≥45: 91% · ≥50: 77% · ≥55: 55% · ≥60: 31% · ≥65: 14% · ≥70: 4%
-- ambos_marcan: 59%
-- resultado: 1 50% · X 25% · 2 24%
+- tiros_local: media 17.3 · ≥13: 83% · ≥15: 69% · ≥17: 54% · ≥19: 39% · ≥21: 25% · ≥23: 16%
+- tiros_visitante: media 12.7 · ≥8: 89% · ≥10: 75% · ≥12: 58% · ≥14: 40% · ≥16: 25% · ≥18: 14%
+- tiros_puerta_local: media 5.4 · ≥3: 90% · ≥4: 78% · ≥5: 62% · ≥6: 45% · ≥7: 30% · ≥8: 18%
+- tiros_puerta_visitante: media 4.0 · ≥2: 90% · ≥3: 75% · ≥4: 56% · ≥5: 37% · ≥6: 22% · ≥7: 12%
+- corners_local: media 6.3 · ≥4: 83% · ≥5: 70% · ≥6: 57% · ≥7: 43% · ≥8: 31% · ≥9: 21%
+- corners_visitante: media 4.2 · ≥2: 89% · ≥3: 75% · ≥4: 58% · ≥5: 41% · ≥6: 26% · ≥7: 16%
+- corners_total: media 10.5 · ≥8: 78% · ≥9: 68% · ≥10: 57% · ≥11: 47% · ≥12: 37% · ≥13: 28%
+- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 41% · ≥4: 20% · ≥5: 9% · ≥6: 3%
+- tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 10% · ≥6: 4%
+- tarjetas_total: media 4.7 · ≥2: 95% · ≥3: 85% · ≥4: 69% · ≥5: 51% · ≥6: 33% · ≥7: 20%
+- faltas_total: media 22.9 · ≥18: 85% · ≥20: 74% · ≥22: 59% · ≥24: 44% · ≥26: 29% · ≥28: 18%
+- posesion_local: media 55.6 · ≥45: 91% · ≥50: 77% · ≥55: 55% · ≥60: 32% · ≥65: 14% · ≥70: 5%
+- ambos_marcan: 58%
+- resultado: 1 52% · X 25% · 2 23%
 
 ## Cara a cara
 - 2024-02-25 Real Betis 3-1 Athletic Club | 2024-11-03 Athletic Club 1-1 Real Betis | 2025-02-02 Real Betis 2-2 Athletic Club | 2025-08-31 Real Betis 1-2 Athletic Club | 2026-03-22 Athletic Club 2-1 Real Betis | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
@@ -121,14 +127,14 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 ## Noticias de la semana
 - Athletic Club 2026-12-19 ['entrenador'] Los jugadores del Athletic destacan la labor de un nuevo entrenador
 - Athletic Club 2026-12-17 ['regreso'] Imga regresa a la convocatoria del Athletic y Djaló se queda fuera
-- Athletic Club 2026-12-20 [] Terzic: "Queremos un fútbol de éxito"
-- Athletic Club 2026-12-20 [] El Athletic tiene la flecha hacia arriba: cuatro victorias y dos empates en seis partidos
-- Athletic Club 2026-12-20 [] «Tenemos el privilegio de vivir el sueño Athletic»
+- Athletic Club 2026-12-21 [] El Athletic ya conoce el día y hora de Copa contra el Dépor en San Mamés
+- Athletic Club 2026-12-21 [] Ya hay horario del Athletic-Deportivo de Copa
+- Athletic Club 2026-12-21 [] Athletic y Betis arrancan con cuatro cambios hoy en San Mamés
 - Real Betis 2026-12-20 ['lesión', 'regreso'] Pellegrini actualiza el parte médico del Betis: no recupera a nadie ante el Athletic y confirma tres bajas contra el Alavés
 - Real Betis 2026-12-15 ['sanción'] Durísima propuesta de sanción para el Betis
 - Real Betis 2026-12-15 ['lesión'] Una plaga de lesiones que obliga a reivindicaciones en el Betis
-- Real Betis 2026-12-14 ['regreso'] Natan vuelve al grupo antes del cruce de Copa frente al Zamora
-- Real Betis 2026-12-14 ['lesión'] Lo Celso se despide de 2026 explicando el origen de su lesión
+- Real Betis 2026-12-21 [] Athletic y Betis arrancan con cuatro cambios hoy en San Mamés
+- Real Betis 2026-12-21 [] El Valencia se fija en el Betis y agita la salida de Riquelme en enero
 
 ## Lecciones del cuaderno
 - 2026-11-29 · Valencia - Osasuna: Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada; la posesión varía unos ±6 puntos entre partidos y un local suele superar su media en casa (Valencia 54,7 % con umbral 52 %).
@@ -139,3 +145,4 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - Solo se confirma el cruce de estilos para fueras de juego del local (-1% de error, 6 de 6 temporadas). El resto no aguanta: el modelo ya recoge esa información por otras variables. No hay ganancia en córners, tarjetas, faltas ni tiros con estas ideas.
 - 2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».
 - 2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara).
+- 2026-12-20 · Deportivo - Real Madrid: [interno] En el prepartido, leer la rueda de prensa del entrenador del equipo modesto antes de dar por hecho que se encerrará: en Riazor, Hidalgo anunció que no lo haría y la previa, sellada dos días antes, lo seguía dando por replegado.
