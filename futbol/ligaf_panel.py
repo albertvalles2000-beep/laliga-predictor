@@ -418,6 +418,67 @@ def _guarda_portada(pick: dict | None) -> None:
     f.write_text(txt, encoding="utf-8")
 
 
+def paron_html(M) -> str:
+    """El parón (21/12/2026): mientras la jornada siguiente no tenga ni día ni hora (ningún partido con hora fijada), una franja
+    con los resultados de la última jornada jugada, en una fila que se desliza. Cuando la siguiente ya tiene hora, no sale."""
+    cur = M[M.season == SEASON]
+    jug = cur[cur.played]
+    if jug.empty:
+        return ""
+    ult = int(jug.matchday.max())
+    sig = cur[cur.matchday == ult + 1]
+    if sig.empty or (sig.played | ~sig.pc).any():      # sin jornada siguiente, o ya con alguna hora o algún partido jugado
+        return ""
+    g = jug[jug.matchday == ult].sort_values(["date", "match_id"])
+    if g.empty:
+        return ""
+    items = ""
+    for x in g.itertuples():
+        a, b = int(x.fthg), int(x.ftag)
+
+        def fila(t, gol, gana):
+            return f"<span class='pz-t{' w' if gana else ''}'>{_img(t, 24)}<b>{e(_corto(t))}</b><em>{gol}</em></span>"
+        items += (f"<a class='pz-m' href='#{_sid(x.match_id)}' title='Ver la ficha del partido'>"
+                  f"{fila(x.home, a, a > b)}{fila(x.away, b, b > a)}</a>")
+    return (f"<section class='pz' aria-label='Resultados de la jornada {ult}'>"
+            f"<div class='pz-h'><b>Jornada {ult}</b><span>Los resultados, mientras llega la siguiente</span></div>"
+            "<div class='pz-w'><button type='button' class='pz-b p' aria-label='Resultados anteriores' hidden>‹</button>"
+            f"<div class='pz-s' tabindex='0'>{items}</div>"
+            "<button type='button' class='pz-b n' aria-label='Más resultados' hidden>›</button></div>"
+            "<script>(() => { const w = document.currentScript.previousElementSibling, s = w.querySelector('.pz-s'), p = w.querySelector('.pz-b.p'), n = w.querySelector('.pz-b.n');\n"
+            "  const ver = () => { p.hidden = s.scrollLeft < 8; n.hidden = s.scrollLeft + s.clientWidth > s.scrollWidth - 8; };\n"
+            "  const ir = d => s.scrollBy({left: d * Math.max(200, s.clientWidth - 200), behavior: 'smooth'});\n"
+            "  p.addEventListener('click', () => ir(-1)); n.addEventListener('click', () => ir(1));\n"
+            "  s.addEventListener('keydown', ev => { if (ev.key === 'ArrowRight') { ir(1); ev.preventDefault(); } if (ev.key === 'ArrowLeft') { ir(-1); ev.preventDefault(); } });\n"
+            "  s.addEventListener('scroll', ver, {passive: true}); addEventListener('resize', ver); ver(); })();</script></section>")
+
+
+CSS_PARON = """
+/* franja del parón de Liga F (21/12/2026): los resultados de la última jornada en una fila con scroll-snap */
+.pz { margin: 0 0 18px; }
+.pz-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 8px; }
+.pz-h b { display: inline-flex; align-items: center; gap: 8px; font: 400 20px/1 var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .02em; color: var(--navy); }
+.pz-h b::before { content: ""; width: 7px; height: 16px; background: #f0b23e; transform: skewX(-14deg); }
+.pz-h span { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.pz-w { position: relative; min-width: 0; }
+.pz-s { display: grid; grid-auto-flow: column; grid-auto-columns: 196px; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 10px; scrollbar-width: thin; }
+.pz-m { scroll-snap-align: start; display: grid; gap: 0; padding: 6px 0 4px; background: #fff; color: var(--fg); text-decoration: none; border-bottom: 4px solid #f0b23e;
+  box-shadow: 0 6px 18px -10px rgba(18,38,58,.45); transition: transform .16s, box-shadow .16s; }
+.pz-m:hover, .pz-m:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 22px -12px rgba(18,38,58,.55); }
+.pz-t { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; }
+.pz-t + .pz-t { border-top: 1px solid #e3e9ef; }
+.pz-t b { font: 500 14px var(--body); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pz-t em { font: 400 24px/1 var(--titular, "Anton", sans-serif); font-style: normal; color: var(--muted); min-width: 1ch; text-align: right; }
+.pz-t.w b { color: var(--navy); font-weight: 700; } .pz-t.w em { color: var(--navy); }
+.pz-b { position: absolute; top: 50%; z-index: 2; width: 40px; height: 44px; margin-top: -27px; border: 0; background: #12263a; color: #fff; font: 700 24px/1 var(--display); cursor: pointer;
+  box-shadow: inset 0 -3px 0 #f0b23e, 0 6px 14px -6px rgba(18,38,58,.6); }
+.pz-b.p { left: -6px; } .pz-b.n { right: -6px; } .pz-b[hidden] { display: none; }
+@media (hover: none), (pointer: coarse) { .pz-b { display: none; } }
+@media (max-width: 560px) { .pz-s { grid-auto-columns: 78%; } }
+@media (prefers-reduced-motion: reduce) { .pz-m { transition: none; } .pz-m:hover { transform: none; } }
+"""
+
+
 def jornada_view(R, M, Rs, md_def: int) -> str:
     from . import ligaf_apuesta as LA
     cur = M[M.season == SEASON]
@@ -1352,6 +1413,7 @@ def build() -> str:
             c_j.append((f"{_pi[1]}<small>goles</small>", f"{_pi[0]}, {cola}", f"<a class='pl vst-a' href='#j/{_pi[2]}'>{e(_pi[0])}</a>, {cola}"))
         c_j.append((f"{LC['jugados']}<small>/{LC['total']}</small>", "partidos jugados"))
         st_jornada = R.vstage(temp_n, f"Jornada <b>{md_def}</b>", c_j, extra=nav, tid="jtitle")
+        paron = paron_html(M)      # los resultados de la última jornada mientras la siguiente no tenga hora (21/12/2026)
         lado = _ley_lf(R.standings_html(M)) + R.leaders_html(M)
         # 20/12/2026: «A una amarilla» (con su estilo) pasa debajo de la lista de partidos: la columna de la derecha se quedaba
         # 1.500 px más larga que la de la izquierda
@@ -1430,7 +1492,7 @@ def build() -> str:
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700&display=swap">
-<style>{R.CSS}{EQ.CSS}{NAV.CSS}{NAV.CSS_PILDORA}{TX.CSS}{ECC.CSS}{FX.CSS}{CSS_LF}
+<style>{R.CSS}{EQ.CSS}{NAV.CSS}{NAV.CSS_PILDORA}{TX.CSS}{ECC.CSS}{FX.CSS}{CSS_LF}{CSS_PARON}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }}
 .fh-n {{ color: inherit; text-decoration: none; }}</style>
 {appbar}
@@ -1439,6 +1501,7 @@ def build() -> str:
 {franja}
 <div class="view" data-view="jornada">
   {st_jornada}
+  {paron}
   <div class="jgrid"><div class="jmain">
   <section id="jornadas">{blocks}</section>
   <p class="note">Las probabilidades salen de los goles que marca y encaja cada equipo en sus últimos partidos y de la ventaja de jugar en casa.</p>

@@ -8,7 +8,7 @@ Arranque: `python -m futbol web-api`.
 Espacios y colecciones (lista cerrada; cualquier otra ruta da 404):
     /api/primera/cuotas[/<id>]          cuotas de bet365 que apunta el usuario (Primera)
     /api/segunda/cuotas[/<id>]          lo mismo, Segunda
-    /api/quiniela/quinielas[/<id>]      quiniela marcada en «Marca tu quiniela» (id = fecha de la jornada)
+    /api/quiniela/quinielas[/<id>]      quiniela marcada en «Reparte y marca» (id = fecha de la jornada)
     /api/quiniela/fotos[/<id>]          foto de un boleto subida ({id, url, fecha, t}; luego estado y resumen)
     /api/quiniela/textos[/<id>]         signos pegados como texto ({texto, fecha, t})
     /api/quiniela/peticiones[/<id>]     «Leer mi quiniela ahora»: {tipo: "fire_trigger", trigger_id, text, t}

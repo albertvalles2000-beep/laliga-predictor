@@ -194,9 +194,16 @@ def build() -> str:
         pc = lambda i: (f"<em class='pc{' fav' if i == fav else ''}'>{q3[i]}%</em>" if p else "")
         otra = f"<span class='mc-o'>Jornada {x['otra']}</span>" if x.get("otra") else ""
         probs = (f"<div class='mc-p'><span>{pc(0)}</span><span><small>Empate</small>{pc(1)}</span><span>{pc(2)}</span></div>" if p else "")
+        # 21/12/2026: la cuenta atrás va dentro de la primera tarjeta de la liga que aún no ha empezado (el navegador elige cuál);
+        # ya no hay un bloque aparte con el mismo partido
+        cd = ""
+        if not x.get("pc") and (k.hour or k.minute):
+            caja = lambda u, t: f"<span><b data-u='{u}'>00</b><small>{t}</small></span>"
+            cd = (f"<span class='mc-cd' data-ko='{k.tz_convert('UTC'):%Y-%m-%dT%H:%M:%SZ}' hidden><span class='mc-cd-k'>Empieza en</span>"
+                  f"<span class='cd-t' aria-hidden='true'>{caja('d', 'días')}{caja('h', 'horas')}{caja('m', 'min')}{caja('s', 'seg')}</span></span>")
         return (f"<a class='mc' href='{e(x['href'])}' target='_top'><div class='mc-top'><span{dd}>{when}</span>{otra}</div>"
                 f"<div class='mc-t'><span>{img(x['home'], 44, x['lg'])}<b>{e(_nc(x['home'], x['lg']))}</b></span><em>vs</em>"
-                f"<span>{img(x['away'], 44, x['lg'])}<b>{e(_nc(x['away'], x['lg']))}</b></span></div>{probs}</a>")
+                f"<span>{img(x['away'], 44, x['lg'])}<b>{e(_nc(x['away'], x['lg']))}</b></span></div>{cd}{probs}</a>")
 
     def card_done(x):
         g = x["score"]
@@ -251,12 +258,16 @@ def build() -> str:
         # el escudo sin su enlace a la ficha del equipo: todo el bloque lleva al partido
         esc = (lambda t: img(t, 40, "f")) if lg == "f" else (lambda t: crests.img(t, 40))
         why = pk.get("porque") or ""
-        return (f"<a class='ptpick' data-lg='{lg}' href='{e(_url(lg, pk.get('sid', '')))}' target='_top'><span class='k'>La apuesta de la jornada</span>"
+        # 21/12/2026: un enlace dentro de otro no vale, así que el bloque es un div; «Ver el partido» se estira sobre todo él
+        # (clic en cualquier parte) y «Todas las apuestas de la jornada» queda por encima, como enlace propio a la pestaña Apuestas
+        todas = (f"<a class='pk-todas' href='{e(_url(lg, 'v-apuestas'))}' target='_top'>Todas las apuestas de la jornada <i class='fl' aria-hidden='true'>→</i></a>"
+                 if lg in ("1", "2") and _url(lg, "v-apuestas") else "")
+        return (f"<div class='ptpick' data-lg='{lg}'><span class='k'>La apuesta de la jornada</span>"
                 f"<span class='pk-teams'>{esc(pk['home'])}<i>vs</i>{esc(pk['away'])}"
                 f"<span class='pk-m'>{e(nm(pk['home']))} – {e(nm(pk['away']))}<small>{e(cuando)}</small></span></span>"
                 f"<b class='pk-l'>{e(pk['label'])}</b>" + (f"<span class='pk-why'>{e(why)}</span>" if why else "")
                 + "<span class='pk-f'>" + (f"<span class='pk-n'>{e(pk['nivel'])}</span>" if pk.get("nivel") else "<span></span>")
-                + "<span class='pk-btn'>Ver el partido</span></span></a>")
+                + f"<a class='pk-btn' href='{e(_url(lg, pk.get('sid', '')))}' target='_top'>Ver el partido</a></span>{todas}</div>")
 
     pick = "".join(pick_html(P.get("pick"), lg, P.get("rows", [])) for lg, P in (("1", P1), ("2", P2), ("f", PF)))
 
@@ -474,24 +485,27 @@ def build() -> str:
         sc += (f"<div class='gsb' data-lg='{lg}' style='--lc:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{top}{_pleg('Ver más goleadores', f"<div class='grl'>{resto}</div>{asis_html}")}"
                f"<a class='gs-more' href='{e(_url(lg, 'v-estadisticas'))}' target='_top'>Todas las estadísticas</a></div>")
 
+    def _caja(xs, render, cls):
+        if cls == "rgrid" and len(xs) > 4:   # 20/12/2026: a la vista los cuatro más recientes; el resto, plegado
+            from .tema import pleg
+            caja = (f"<div class='{cls}'>{''.join(render(x) for x in xs[:4])}</div>"
+                    + pleg("Ver más resultados", f"<div class='{cls}'>{''.join(render(x) for x in xs[4:])}</div>"))
+        else:
+            caja = f"<div class='{cls}'>{''.join(render(x) for x in xs)}</div>"
+        if cls.startswith("strip"):   # con ratón no hay forma de arrastrar la fila: flechas para llegar a todos los partidos
+            caja = ("<div class='stw'><button type='button' class='st-b p' aria-label='Partidos anteriores' hidden>‹</button>"
+                    + caja.replace(f"<div class='{cls}'>", f"<div class='{cls}' tabindex='0'>", 1)
+                    + "<button type='button' class='st-b n' aria-label='Más partidos' hidden>›</button></div>")
+        return caja
+
     def por_liga(grupos, render, cls):
         out_ = ""
         for lg in ("1", "2", "f"):
             xs = grupos.get(lg) or []
-            if xs and cls == "rgrid" and len(xs) > 4:   # 20/12/2026: a la vista los cuatro más recientes; el resto, plegado
-                from .tema import pleg
-                caja = (f"<div class='{cls}'>{''.join(render(x) for x in xs[:4])}</div>"
-                        + pleg("Ver más resultados", f"<div class='{cls}'>{''.join(render(x) for x in xs[4:])}</div>"))
-            elif xs:
-                caja = f"<div class='{cls}'>{''.join(render(x) for x in xs)}</div>"
             if xs:
-                if cls.startswith("strip"):   # con ratón no hay forma de arrastrar la fila: flechas para llegar a todos los partidos
-                    caja = ("<div class='stw'><button type='button' class='st-b p' aria-label='Partidos anteriores' hidden>‹</button>"
-                            + caja.replace(f"<div class='{cls}'>", f"<div class='{cls}' tabindex='0'>", 1)
-                            + "<button type='button' class='st-b n' aria-label='Más partidos' hidden>›</button></div>")
-                out_ += f"<div class='lgb' data-lg='{lg}' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{caja}</div>"
+                out_ += f"<div class='lgb' data-lg='{lg}' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{_caja(xs, render, cls)}</div>"
         return out_
-    up_html, done_html = por_liga(up_lg, card_up, "strip"), por_liga(done_lg, card_done, "rgrid")
+    up_html = por_liga(up_lg, card_up, "strip")
 
     # ---------- «Fútbol en la tele» (W5, aprobado el 18/12/2026): la semana de las tres ligas con hora y canal ----------
     def _canales_tv(lg, mid):
@@ -525,20 +539,6 @@ def build() -> str:
         tele_html = ("<details class='tv'><summary><span class='tv-a'>Ver la semana en la tele</span><span class='tv-z'>Ocultar</span>"
                      f"<span class='tv-c'>{len(semana)} partidos</span></summary><div class='tv-in'>{''.join(bloques)}"
                      "<p class='note'>Hora de España. El canal sale cuando dos medios lo dan igual; la Liga F, de momento, sin canal.</p></div></details>")
-
-    # ---------- cuenta atrás hasta el próximo partido de la liga elegida (el navegador elige cuál y la mueve) ----------
-    def cd_item(x):
-        k = x["ko"]
-        caja = lambda u, t: f"<span><b data-u='{u}'>00</b><small>{t}</small></span>"
-        return (f"<a class='cd' href='{e(x['href'])}' target='_top' data-ko='{k.tz_convert('UTC'):%Y-%m-%dT%H:%M:%SZ}' hidden>"
-                f"<span class='cd-b'><span class='cd-k'>Próximo partido</span>"
-                f"<span class='cd-m'>{img(x['home'], 34, x['lg'])}<b>{e(nombres.corto(x['home']))}</b><i>-</i>"
-                f"<b>{e(nombres.corto(x['away']))}</b>{img(x['away'], 34, x['lg'])}</span>"
-                f"<span class='cd-w' data-day='{k:%Y-%m-%d}'><span class='dl'>{e(_day_label(k).split(' de ')[0])}</span> · {k:%H:%M}</span></span>"
-                f"<span class='cd-t' aria-hidden='true'>{caja('d', 'días')}{caja('h', 'horas')}{caja('m', 'min')}{caja('s', 'seg')}</span></a>")
-    cd_html = "".join(
-        f"<div class='cdw' data-lg='{lg}' style='--c:{LG[lg][1]}'>{''.join(cd_item(x) for x in xs)}</div>"
-        for lg in ("1", "2", "f") for xs in [[x for x in (up_lg.get(lg) or []) if (x["ko"].hour or x["ko"].minute) and not x.get("pc")]] if xs)
 
     # ---------- la jornada en historias (aprobada el 11/12/2026; estilo B «Cartel con foto», aprobado el 17/12/2026): la foto
     # del estadio arriba con la cifra o el marcador en grande y, debajo, en blanco, el gráfico y una frase; las pantallas sin
@@ -1033,6 +1033,8 @@ def build() -> str:
                 "<button type='button' class='fe-st-fl' data-d='1' aria-label='Historia siguiente'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></button></div>")
 
     # ---------- así fue la jornada: el último resumen guardado de cada liga (jornada_resumen.py), en cinco tarjetas ----------
+    JN: dict = {}
+
     def cinco(lg, P):
         d = config.ROOT / "data" / ("segunda/jornadas" if lg == "2" else "jornadas")
         J = None
@@ -1059,6 +1061,7 @@ def build() -> str:
                                                  linea=lambda h, a: _FXl.mini_linea_de(gm.get(f"{h}|{a}") or [], h, a, "lcl j5k-l"))
         # la jornada en cifras: goles y cómo se repartieron los resultados
         cif = jornada_resumen.cifras_html((P.get("jstats") or {}).get(str(int(J["jornada"]))))
+        JN[lg] = int(J["jornada"])
         try:
             hist = historias(lg, P, J, equipos)
         except Exception as ex:   # las historias no pueden tumbar la Portada
@@ -1068,6 +1071,8 @@ def build() -> str:
                 f"{hist}<div class='j5-s' tabindex='0'>{tarjetas}</div>"
                 f"<a class='j5-go' href='{e(_url(lg, 'jornada-' + str(int(J['jornada']))))}' target='_top'>Ver la jornada →</a></article>")
     cinco_html = cinco("1", P1) + cinco("2", P2)
+    # el título lleva el número de la jornada de cada liga (21/12/2026); con el selector se ve el de la liga elegida
+    cinco_tit = "".join(f"<span data-lg='{lg}'>Así fue la jornada {n}</span>" for lg, n in JN.items())
 
     # ---------- las crónicas: el marcador, quién marcó, las cifras del partido y la primera frase de la crónica propia ----------
     def entradilla(lg, mid):
@@ -1128,7 +1133,16 @@ def build() -> str:
             if len(xs) == 6:
                 break
         cron_lg[lg] = xs
-    cron_html = por_liga(cron_lg, card_cron, "strip krs") if any(cron_lg.values()) else ""
+    # 21/12/2026: «Últimos resultados» y «Las crónicas» son un solo bloque: arriba las crónicas (las tarjetas de siempre) y debajo
+    # los resultados que no tienen crónica, en formato «Marcador», sin repetir los de arriba
+    res_html = ""
+    for lg in ("1", "2", "f"):
+        con_c = cron_lg.get(lg) or []
+        mids = {x["mid"] for x in con_c}
+        sin_c = [x for x in done_lg.get(lg) or [] if not (x.get("mid") and x["mid"] in mids)]
+        partes = (_caja(con_c, card_cron, "strip krs") if con_c else "") + (_caja(sin_c, card_done, "rgrid") if sin_c else "")
+        if partes:
+            res_html += f"<div class='lgb rc' data-lg='{lg}' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{partes}</div>"
 
     today_lbl = f"{_day_label(now)}"
     # ---------- cabecera: lo que guarda la plataforma (y el acierto de las recomendadas cuando haya bastantes) ----------
@@ -1236,30 +1250,30 @@ def build() -> str:
     <div class="pt-hl">{hero}</div>
     <div class="pt-hr">{pick}{quin}</div>
   </section>
-  <section class="tiles">{''.join(tiles)}</section>
   </div>
 </div></div>
 <div class="wrap pt" id="contenido" role="main" tabindex="-1">
-  <section><h2 class="pt-h">Cómo funciona</h2><div class="how">
-    <div><div class="ill"><span class="n">1</span><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"><rect x="20" y="12" width="260" height="96"/><line x1="150" y1="12" x2="150" y2="108"/><circle cx="150" cy="60" r="18"/><rect x="20" y="36" width="34" height="48"/><rect x="246" y="36" width="34" height="48"/></g><g fill="none" stroke="#f0b23e" stroke-width="3" stroke-linecap="round"><path d="M80 86 C110 70 120 40 170 38" stroke-dasharray="7 6"/><path d="M164 31 L172 38 L163 44"/></g><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M200 72 l10 10 M210 72 l-10 10"/><path d="M226 46 l10 10 M236 46 l-10 10"/></g><g fill="#fff"><circle cx="80" cy="86" r="6"/><circle cx="104" cy="52" r="6"/></g></svg></div><div class="tx"><h3>Antes del partido</h3><p>Cómo llega cada equipo, quién falta y por dónde se puede decidir.</p></div></div>
-    <div><div class="ill"><span class="n">2</span><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="rotate(-6 150 60)"><rect x="80" y="26" width="140" height="70" fill="#fff"/><rect x="80" y="26" width="140" height="18" fill="#f0b23e"/><line x1="182" y1="44" x2="182" y2="96" stroke="#12263a" stroke-width="2" stroke-dasharray="4 4"/><rect x="92" y="54" width="70" height="8" fill="#12263a"/><rect x="92" y="70" width="48" height="6" fill="#9aa8b6"/><rect x="190" y="58" width="22" height="22" fill="#12263a"/></g></svg></div><div class="tx"><h3>Dos apuestas por partido</h3><p>Una sencilla y otra con más cuota, cada una con su motivo.</p></div></div>
-    <div><div class="ill"><span class="n">3</span><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="rotate(4 150 60)"><rect x="86" y="18" width="128" height="88" fill="#fff"/><rect x="96" y="28" width="108" height="14" fill="#12263a"/><rect x="96" y="50" width="50" height="34" fill="#f0b23e"/><g fill="#9aa8b6"><rect x="152" y="50" width="52" height="5"/><rect x="152" y="60" width="52" height="5"/><rect x="152" y="70" width="40" height="5"/><rect x="96" y="90" width="108" height="5"/></g></g></svg></div><div class="tx"><h3>Después, la crónica</h3><p>Al acabar contamos qué pasó, por qué y qué cambia para la jornada siguiente.</p></div></div>
-  </div></section>
+  <div class="pt-lg">
   <div class="lgsel" id="lgsel" role="group" aria-label="Elegir liga">
     <button type="button" data-lg="1" aria-pressed="true" style="--c:#f0b23e"><b>Primera</b><span>Apuestas, fichas y estadísticas</span></button>
     <button type="button" data-lg="2" aria-pressed="false" style="--c:#3fc1c9"><b>Segunda</b><span>Fichas, apuestas y clasificación</span></button>
     <button type="button" data-lg="f" aria-pressed="false" style="--c:#b48ce6"><b>Liga F</b><span>Quién llega mejor a cada partido</span></button>
   </div>
-  {cd_html}
   {f'<section><h2 class="pt-h">Próximos partidos</h2>{up_html}</section>' if up_html else ''}
   {f'<section id="tele"><h2 class="pt-h">Fútbol en la tele</h2>{tele_html}</section>' if tele_html else ''}
-  {f'<section><h2 class="pt-h">Últimos resultados</h2>{done_html}</section>' if done_html else ''}
-  {f'<section><h2 class="pt-h">Así fue la jornada</h2><div class="j5s">{cinco_html}</div></section>' if cinco_html else ''}
-  {f'<section><h2 class="pt-h">Las crónicas</h2>{cron_html}</section>' if cron_html else ''}
+  {f'<section><h2 class="pt-h">Resultados y crónicas</h2>{res_html}</section>' if res_html else ''}
   <section><h2 class="pt-h">Clasificaciones</h2><div class="tbs">{tables}</div></section>
+  {f'<section><h2 class="pt-h">Goleadores</h2><div class="gss">{sc}</div></section>' if sc else ''}
+  {f'<section><h2 class="pt-h">{cinco_tit}</h2><div class="j5s">{cinco_html}</div></section>' if cinco_html else ''}
   {f'<section><h2 class="pt-h">La temporada en cifras</h2>{cifras_cab}{_pleg("Ver toda la temporada en cifras", cifras_pt)}</section>' if cifras_pt else ''}
   {f'<section><h2 class="pt-h">En la prensa</h2>{press_vis}{_pleg("Ver más noticias", press_html + mas_html)}</section>' if press else ''}
-  {f'<section><h2 class="pt-h">Goleadores</h2><div class="gss">{sc}</div></section>' if sc else ''}
+  </div>
+  <section id="sigue-ligas"><h2 class="pt-h">Sigue en cada liga</h2><div class="tiles">{''.join(tiles)}</div></section>
+  <section><h2 class="pt-h">Cómo funciona</h2><div class="how">
+    <div><div class="ill"><span class="n">1</span><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"><rect x="20" y="12" width="260" height="96"/><line x1="150" y1="12" x2="150" y2="108"/><circle cx="150" cy="60" r="18"/><rect x="20" y="36" width="34" height="48"/><rect x="246" y="36" width="34" height="48"/></g><g fill="none" stroke="#f0b23e" stroke-width="3" stroke-linecap="round"><path d="M80 86 C110 70 120 40 170 38" stroke-dasharray="7 6"/><path d="M164 31 L172 38 L163 44"/></g><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M200 72 l10 10 M210 72 l-10 10"/><path d="M226 46 l10 10 M236 46 l-10 10"/></g><g fill="#fff"><circle cx="80" cy="86" r="6"/><circle cx="104" cy="52" r="6"/></g></svg></div><div class="tx"><h3>Antes del partido</h3><p>Cómo llega cada equipo, quién falta y por dónde se puede decidir.</p></div></div>
+    <div><div class="ill"><span class="n">2</span><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="rotate(-6 150 60)"><rect x="80" y="26" width="140" height="70" fill="#fff"/><rect x="80" y="26" width="140" height="18" fill="#f0b23e"/><line x1="182" y1="44" x2="182" y2="96" stroke="#12263a" stroke-width="2" stroke-dasharray="4 4"/><rect x="92" y="54" width="70" height="8" fill="#12263a"/><rect x="92" y="70" width="48" height="6" fill="#9aa8b6"/><rect x="190" y="58" width="22" height="22" fill="#12263a"/></g></svg></div><div class="tx"><h3>Dos apuestas por partido</h3><p>Una sencilla y otra con más cuota, cada una con su motivo.</p></div></div>
+    <div><div class="ill"><span class="n">3</span><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="rotate(4 150 60)"><rect x="86" y="18" width="128" height="88" fill="#fff"/><rect x="96" y="28" width="108" height="14" fill="#12263a"/><rect x="96" y="50" width="50" height="34" fill="#f0b23e"/><g fill="#9aa8b6"><rect x="152" y="50" width="52" height="5"/><rect x="152" y="60" width="52" height="5"/><rect x="152" y="70" width="40" height="5"/><rect x="96" y="90" width="108" height="5"/></g></g></svg></div><div class="tx"><h3>Después, la crónica</h3><p>Al acabar contamos qué pasó, por qué y qué cambia para la jornada siguiente.</p></div></div>
+  </div></section>
   {site_footer("Fuentes: ESPN (resultados, calendario, clasificaciones, goleadores, escudos y logotipos), football-data.co.uk, "
                "combinacionganadora.com (quiniela) y las noticias de Marca, AS, Mundo Deportivo, Relevo y ESPN.")}
 </div>
@@ -1419,7 +1433,7 @@ document.addEventListener("click", ev => {
     document.body.dataset.lg = lg;
     sel.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lg === lg)));
     // una sección sin nada de esa liga (la Liga F no tiene crónicas ni goleadores) no deja el rótulo suelto
-    document.querySelectorAll(".pt > section").forEach(s => {
+    document.querySelectorAll(".pt-lg > section").forEach(s => {
       const xs = s.querySelectorAll("[data-lg]"); if (!xs.length) return;
       s.hidden = ![...xs].some(x => x.dataset.lg === lg);
     });
@@ -1442,16 +1456,15 @@ document.addEventListener("click", ev => {
   b.animate(P.map((q, i) => ({ transform: "translate(" + q[0] + "px," + q[1] + "px)", offset: L[i] / L[L.length - 1] })),
             { duration: 1800, delay: 1550, easing: "ease-in-out", fill: "forwards" });
 })();
-// cuenta atrás: el primer partido de cada liga que aún no ha empezado; al llegar a cero pasa al siguiente
+// cuenta atrás: dentro de la primera tarjeta de cada liga que aún no ha empezado; al llegar a cero pasa a la siguiente
 (() => {
-  const ws = [...document.querySelectorAll(".cdw")]; if (!ws.length) return;
+  const fs = [...document.querySelectorAll(".strip")].filter(f => f.querySelector(".mc-cd")); if (!fs.length) return;
   const pad = n => String(n).padStart(2, "0");
   const tick = () => {
     const now = Date.now();
-    ws.forEach(w => {
+    fs.forEach(f => {
       let cur = null;
-      w.querySelectorAll(".cd").forEach(a => { const on = !cur && Date.parse(a.dataset.ko) > now; a.hidden = !on; if (on) cur = a; });
-      w.classList.toggle("vacio", !cur);
+      f.querySelectorAll(".mc-cd").forEach(a => { const on = !cur && Date.parse(a.dataset.ko) > now; a.hidden = !on; if (on) cur = a; });
       if (!cur) return;
       let s = Math.floor((Date.parse(cur.dataset.ko) - now) / 1000);
       const d = Math.floor(s / 86400); s -= d * 86400;
@@ -1598,16 +1611,16 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 
 .pt { display: grid; gap: 34px; padding-top: 18px; }
 .pt-top { display: grid; gap: 14px; }
+.pt-lg { display: grid; gap: 34px; min-width: 0; } .pt-lg > section { min-width: 0; }
+.lgb.rc > .stw + .rgrid { margin-top: 18px; }
 /* franja de estadio a todo lo ancho: cabecera, partido de la jornada y accesos; acaba a mitad de los accesos */
 .stage { position: relative; overflow: hidden; color: #fff;
-  background: linear-gradient(180deg, transparent calc(100% - 64px), var(--bg) calc(100% - 64px)),
-    radial-gradient(ellipse 55% 60% at 12% -10%, rgba(140,196,245,.30), transparent 70%),
+  background: radial-gradient(ellipse 55% 60% at 12% -10%, rgba(140,196,245,.30), transparent 70%),
     radial-gradient(ellipse 45% 55% at 92% 0%, rgba(140,196,245,.20), transparent 70%),
     linear-gradient(180deg, #0b1825 0%, #10273b 100%); }
-.stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 64px; height: 1px; background: rgba(140,196,245,.25); }
 .stage .mast-pitch { position: absolute; left: 50%; top: -60px; width: 1100px; max-width: none; height: auto; transform: translateX(-30%) rotate(-6deg);
   color: rgba(255,255,255,.055); pointer-events: none; }
-.stage-in { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; display: grid; gap: 22px; padding-block: 34px 0;
+.stage-in { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; display: grid; gap: 22px; padding-block: 34px 38px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .mast { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k k" "t t" "s n"; column-gap: 28px; align-items: end; }
 .mast-txt { display: contents; } .mast-k { grid-area: k; justify-self: start; } .mast-t { grid-area: t; } .mast-s { grid-area: s; align-self: start; } .mast-n { grid-area: n; }
@@ -1625,8 +1638,6 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 .stage .ptpick { background: linear-gradient(160deg, #1d4466, #14304a); border: 1px solid rgba(140,196,245,.22); }
 .stage .ptpick:hover { background: linear-gradient(160deg, #22507a, #173857); }
 .stage .quin { border-color: transparent; }
-.stage .tile { box-shadow: 0 16px 30px -18px rgba(0,0,0,.55); transition: transform .18s, filter .18s; }
-.stage .tile:hover { transform: translateY(-3px); }
 /* marcador de resultados bajo la barra */
 .tick { display: flex; align-items: stretch; height: 40px; background: #07111b; color: #dfe9f2; border-bottom: 1px solid rgba(140,196,245,.18); overflow: hidden; }
 .tk-k { position: relative; z-index: 1; display: flex; align-items: center; padding: 0 16px 0 max(16px, env(safe-area-inset-left, 0px)); background: var(--sky); color: #07111b;
@@ -1641,7 +1652,7 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 .tk-i:hover { background: rgba(140,196,245,.10); }
 .tk-lg { font: 700 10px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--c); border: 1px solid var(--c); padding: 1px 5px; margin-right: 2px; }
 .tk-s { font: 700 15px var(--display); color: #fff; background: rgba(255,255,255,.10); padding: 1px 8px; } .tk-s i { font-style: normal; margin: 0 3px; color: var(--sky); }
-@media (prefers-reduced-motion: reduce) { .tk-r { animation: none; } .tk-v { overflow-x: auto; } .tk-dup { display: none; } .mast-dot { animation: none; } .stage .tile:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tk-r { animation: none; } .tk-v { overflow-x: auto; } .tk-dup { display: none; } .mast-dot { animation: none; } }
 .pt-h { margin: 0 0 14px; font: 700 30px/1 var(--display); color: var(--navy); text-transform: uppercase; letter-spacing: -.005em; display: flex; align-items: center; gap: 12px; }
 .pt-h::before { content: ""; flex: none; width: 9px; height: 26px; background: var(--accent); transform: skewX(-16deg); }
 .pt-h::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, var(--navy), var(--line-2) 40%, transparent); }
@@ -1753,17 +1764,13 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 .strip { display: grid; grid-auto-flow: column; grid-auto-columns: 220px; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
 .mc { scroll-snap-align: start; display: grid; gap: 10px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); }
 .mc { transition: transform .16s, box-shadow .16s, border-color .16s; }
-.cdw { margin: 14px 0 22px; } .cdw.vacio { display: none; } .cd[hidden] { display: none; }
-.cd { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 26px; align-items: center; padding: 16px 20px; background: var(--navy); color: #fff;
-  text-decoration: none; border-left: 6px solid var(--c); transition: transform .15s, box-shadow .15s; }
-.cd:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(8, 24, 44, .22); } .cd:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
-.cd-b { display: grid; gap: 6px; min-width: 0; } .cd-k { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .12em; color: var(--sky); }
-.cd-m { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font: 700 26px/1.05 var(--display); text-transform: uppercase; letter-spacing: -.005em; }
-.cd-m i { font-style: normal; color: var(--sky); } .cd-m img { flex: none; } .cd-w { font-size: 13.5px; color: #c9d6e2; }
-.cd-t { display: flex; gap: 8px; } .cd-t span { display: grid; justify-items: center; gap: 4px; min-width: 62px; padding: 9px 6px 7px; background: rgba(255,255,255,.09); }
+/* cuenta atrás dentro de la primera tarjeta de «Próximos partidos» (21/12/2026) */
+.mc-cd[hidden] { display: none; }
+.mc-cd { display: grid; gap: 6px; padding: 9px 10px 8px; background: var(--navy); color: #fff; }
+.mc-cd-k { font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .14em; color: var(--sky); }
+.cd-t { display: flex; gap: 4px; } .cd-t span { flex: 1; display: grid; justify-items: center; gap: 2px; padding: 5px 2px 4px; background: rgba(255,255,255,.09); }
 .cd-t span[hidden] { display: none; }
-.cd-t b { font: 700 32px/1 var(--display); font-variant-numeric: tabular-nums; } .cd-t small { font: 600 10.5px var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--sky); }
-@media (max-width: 640px) { .cd { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; } .cd-m { font-size: 21px; } .cd-t span { flex: 1; min-width: 0; } .cd-t b { font-size: 27px; } }
+.cd-t b { font: 700 22px/1 var(--display); font-variant-numeric: tabular-nums; } .cd-t small { font: 600 9px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--sky); }
 .tv summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--navy, #12263a); color: #fff; cursor: pointer; font: 400 20px var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .02em; }
 .tv summary::-webkit-details-marker { display: none; } .tv summary::after { content: "▾"; margin-left: auto; color: #f0b23e; transition: transform .25s; } .tv[open] summary::after { transform: rotate(180deg); }
 .tv .tv-z, .tv[open] .tv-a { display: none; } .tv[open] .tv-z { display: inline; }
@@ -1980,21 +1987,12 @@ body .j5k-d i { color: #f0b23e !important; }
 body .j5k p { text-align: justify; hyphens: auto; }
 body .j5-go { display: inline-flex !important; align-items: center; gap: 8px; margin-top: 10px !important; padding: 10px 14px; background: #12263a; color: #fff !important; text-decoration: none !important; }
 body .j5-go:hover { background: #1d4468; }
-/* próximo partido con la cuenta atrás, en el bloque azul marino de la apuesta (9/12/2026) */
-body .cd { padding: 18px 22px; background: radial-gradient(120% 200% at 100% 0, #1d4468 0%, #12263a 60%); border-bottom: 4px solid #f0b23e;
-  box-shadow: 0 14px 30px -22px rgba(18,38,58,.6); gap: 14px 30px; }
-body .cd-k { display: flex; align-items: center; gap: 8px; color: #f0b23e; font: 700 11.5px var(--display); letter-spacing: .16em; }
-body .cd-k::before { content: ""; width: 9px; height: 16px; background: #f0b23e; transform: skewX(-14deg); }
-body .cd-m { gap: 8px 14px; font: 400 clamp(26px, 3.2vw, 36px)/1 var(--titular); letter-spacing: .01em; }
-body .cd-m img, body .cd-m .cr { width: 44px; height: 44px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.4)); transition: transform .2s; }
-body .cd:hover .cd-m img, body .cd:hover .cd-m .cr { transform: scale(1.08); }
-body .cd-m i { color: #f0b23e; font-size: .6em; }
-body .cd-w { color: #b3c1d0; font-size: 13.5px; }
-body .cd-t { gap: 8px; }
-body .cd-t span { min-width: 70px; padding: 11px 8px 9px; background: rgba(255,255,255,.07); border: 1px solid rgba(140,196,245,.2); border-bottom: 3px solid #f0b23e; }
-body .cd-t b { font: 400 38px/1 var(--titular); color: #fff; }
-body .cd-t small { color: #f0b23e; font: 700 10.5px var(--display); letter-spacing: .12em; }
-@media (max-width: 640px) { body .cd { padding: 16px; } body .cd-m img, body .cd-m .cr { width: 34px; height: 34px; } body .cd-t span { min-width: 0; } body .cd-t b { font-size: 30px; } }
+/* cuenta atrás de la tarjeta, en el azul marino de la apuesta (9/12/2026; dentro de la tarjeta desde el 21/12) */
+body .mc-cd { margin: 0 14px; background: radial-gradient(120% 200% at 100% 0, #1d4468 0%, #12263a 60%); border-bottom: 3px solid #f0b23e; }
+body .mc-cd-k { color: #f0b23e; }
+body .cd-t span { background: rgba(255,255,255,.07); border: 1px solid rgba(140,196,245,.2); }
+body .cd-t b { font: 400 22px/1 var(--titular); color: #fff; }
+body .cd-t small { color: #f0b23e; font: 700 9px var(--display); letter-spacing: .1em; }
 /* goleadores con la «tabla de pizarra» de Estadísticas (9/12/2026): cabecera azul marino, puesto en letra estrecha con el
    podio en etiqueta ámbar, la cifra en grande y una barra fina */
 body .gsb { border: 0; border-top: 5px solid var(--lc); box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); }
@@ -2052,6 +2050,14 @@ body .pk-teams .cr { width: 48px; height: 48px; filter: drop-shadow(0 3px 6px rg
 body .ptpick:hover .pk-teams .cr { transform: scale(1.08); }
 body .pk-teams i { color: #f0b23e; font: 400 15px var(--titular); }
 body .pk-teams .pk-m { color: #c9d6e2; } body .pk-m small { color: #b3c1d0; }
+/* «Ver el partido» se estira sobre todo el bloque; «Todas las apuestas de la jornada» queda por encima como enlace propio (21/12/2026) */
+.ptpick { cursor: pointer; } a.pk-btn { text-decoration: none; } a.pk-btn::after { content: ""; position: absolute; inset: 0; }
+.ptpick:has(a.pk-btn:focus-visible) { outline: 3px solid #f0b23e; outline-offset: -3px; } a.pk-btn:focus-visible { outline: none; }
+body .ptpick a.pk-todas { position: relative; z-index: 2; justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 0 3px;
+  color: #fff !important; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .07em; text-decoration: none !important; box-shadow: inset 0 -2px 0 #f0b23e; }
+body .ptpick a.pk-todas i.fl { font-style: normal; color: #f0b23e; transition: transform .15s; } body .ptpick a.pk-todas:hover i.fl { transform: translateX(3px); }
+body .ptpick a.pk-todas:hover { background: rgba(255,255,255,.08); }
+@media (max-width: 700px) { body .ptpick a.pk-todas { min-height: 44px; } }
 body .pk-l { font: 400 clamp(26px, 3vw, 32px)/1.05 var(--titular); text-transform: uppercase; letter-spacing: .01em; color: #fff; }
 body .pk-why { color: #b3c1d0; font-size: 13.5px; text-align: justify; }
 body .pk-f { border-top: 1px solid rgba(255,255,255,.14); }
