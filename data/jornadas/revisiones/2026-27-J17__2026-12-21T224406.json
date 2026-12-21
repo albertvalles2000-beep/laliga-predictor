@@ -1,0 +1,176 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Raphinha marcó dos goles en los cinco primeros minutos",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Barcelona 3-0 Real Sociedad: goleadores Raphinha (2); minutos del Barcelona 1', 5', 51'; crónica: «dos goles de Raphinha en el 1' y en el 5'»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça ganó 3-0 a la Real",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Barcelona 3-0 Real Sociedad (19/12)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça es líder con 51 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación después: 1.º Barcelona, 51 (48)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça lleva ocho victorias seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas tras el partido: Barcelona, 8 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "Mbappé hizo dos goles en el 0-3 del Madrid",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Deportivo 0-3 Real Madrid: goleadores Kylian Mbappé (2) y Bellingham",
+      "correccion": ""
+    },
+    {
+      "texto": "El 0-3 del Madrid fue en Riazor",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Crónica: «El Madrid ganó 0-3 en Riazor»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Atlético ganó 0-2 en Balaídos",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Celta de Vigo 0-2 Atlético de Madrid; crónica: «ganó 0-2 en Balaídos»",
+      "correccion": ""
+    },
+    {
+      "texto": "Madrid y Atlético siguen segundo y tercero",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 2.º (2.º) Real Madrid; 3.º (3.º) Atlético de Madrid",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid está a ocho puntos del Barça",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Barcelona 51, Real Madrid 43 (51 - 43 = 8)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Atlético está a 13 puntos del Barça",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Barcelona 51, Atlético 38 (51 - 38 = 13)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sevilla goleó 4-0 al Racing",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Sevilla 4-0 Racing (19/12)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sevilla es quinto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 5.º (5.º) Sevilla, 29",
+      "correccion": ""
+    },
+    {
+      "texto": "El Athletic remontó al Betis (2-1)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Athletic Club 2-1 Real Betis: Deossa 10', descanso 0-1, Navarro 49' y Nico Williams 66'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Athletic jugó con uno menos desde el 44'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Expulsados: Iñaki Williams (Athletic Club); crónica: «vio la roja directa en el 44'» y «con diez jugadores desde el 44'». Los dos goles del Athletic (49' y 66') llegaron después, así que remontó con uno menos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Athletic sube a la sexta plaza",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 6.º (7.º, sube 1) Athletic Club, 27",
+      "correccion": ""
+    },
+    {
+      "texto": "El Getafe salió del descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Getafe 18.º antes (descenso: los tres últimos) y 16.º después (sube 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Getafe ganó con un penalti de Enes Ünal en el 90+1'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Getafe 1-0 Levante: goleador Enes Ünal, minuto 90'; crónica: «lo transformó en el 90+1'» tras revisar una mano en el área",
+      "correccion": ""
+    },
+    {
+      "texto": "Getafe 1-0 Levante",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Getafe 1-0 Levante (20/12)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante ocupa el lugar del Getafe en el descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Levante 17.º antes y 18.º después (baja 1), el puesto que tenía el Getafe",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante suma ocho partidos sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas tras el partido: Levante, 8 partidos sin ganar",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga lleva siete derrotas seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas tras el partido: Málaga, 7 derrotas seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga cayó 3-2 ante el Rayo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Rayo Vallecano 3-2 Málaga (20/12)",
+      "correccion": ""
+    },
+    {
+      "texto": "Fue el estreno de Paco López en el Málaga",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica Rayo-Málaga: «El Málaga, en el estreno de Paco López, sigue último con cinco puntos»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga sigue último con cinco puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 20.º (20.º) Málaga, 5 (5)",
+      "correccion": ""
+    }
+  ],
+  "resumen": "Las cinco líneas, con la línea 3 nueva, cuadran con el paquete, ninguna habla de nosotros y todas se entienden solas: «con uno menos desde el 44'» deja claro que el Athletic remontó con diez jugadores tras la roja a Iñaki Williams.",
+  "jornada": 17,
+  "huella": "2663a6b2a28652ee17d6a575306033a7b41d6c7857d1b33249585e6dd3211d7b",
+  "hecha": "2026-12-21T22:44:06.327481+00:00"
+}
