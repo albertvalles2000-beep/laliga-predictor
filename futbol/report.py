@@ -4,6 +4,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import sys as _sys
 import unicodedata
 
 import numpy as np
@@ -16,6 +17,7 @@ from . import en_juego as _ej   # «En juego hoy» (c8, 18/12/2026)
 from . import jornada_extra as _je   # el duelo, el derbi, las previsiones de la jornada y las designaciones arbitrales (20/12/2026)
 from . import arbitro as _arb   # ficha del árbitro (c5, 18/12/2026)
 from . import fichas_extra as _fx   # bloques nuevos de las fichas (bocetos aprobados el 10/12/2026)
+from . import partido_campo as _pcm   # «El partido»: los onces en el campo, las cifras y el reloj en un solo bloque (21/12/2026)
 from . import markets as mk
 from . import afavor as _af   # «A favor y en contra» (A y B, 19/12/2026)
 from . import mercados_ui as _mkui   # «Todos los mercados» de la ficha: buscador, etiquetas y filas (G+H, 19/12/2026)
@@ -3276,9 +3278,24 @@ def ficha_archivo(r, ko, sid: str, ps: pd.DataFrame, acta: str) -> str:
     if vid or mv:
         out.append(_cap("›", "Cómo fue", vid + mv, "ax-hero"))
     rt = _fx.linea_html(r, incidencias(r.match_id), jl)   # la línea del partido (14/12/2026: en vez de la carrera de tiros)
+    ms = match_stats_html(r, bare=True)
+    # 21/12/2026 (boceto C aprobado): la línea, las cifras y los onces, en un solo bloque «El partido». Pesa unos KB por partido:
+    # va en onces/<temporada>.json y llega al abrir la ficha; hasta entonces (o si falla), lo de siempre
+    try:
+        _blq = _pcm.bloque_partido(_sys.modules[__name__], r) if ps is not None and not ps.empty and (ps.starter == 1).any() else ""
+    except Exception as ex:
+        print(f"[aviso] el partido en el campo de {r.match_id}: {ex}")
+        _blq = ""
+    if _blq:
+        ONCES_LAZY[r.match_id] = _blq
+        _xi = ps[ps.starter == 1]
+        _txt = "".join(f"<p class='ar-xi'><b>{e(nm)}:</b> " + ", ".join(jl(n) for n in _xi[_xi.side == sd].player) + "</p>" for sd, nm in (("home", r.home), ("away", r.away)))
+        _fb = (rt or "") + (f"<div class='cmp-grid'>{cmp_head(r.home, r.away)}{ms}</div>" if ms else "") + _txt
+        out.append(_pcm.seccion(_sys.modules[__name__], f"<div class='lu-lazy' data-m='{e(r.match_id)}'>{_fb}</div>", r.match_id, 1))
+        ps = None
+        rt = ms = ""
     if rt:
         out.append(_cap(1, "La línea del partido", rt))
-    ms = match_stats_html(r, bare=True)
     if ms:
         out.append(_cap(1 + bool(rt), "El partido en cifras", f"<div class='cmp-grid'>{cmp_head(r.home, r.away)}{ms}</div>"))
     if ps is not None and not ps.empty and (ps.starter == 1).any():
@@ -6443,7 +6460,7 @@ def lu_cambios(home: str, away: str, inc: dict | None) -> str:
         if not fs:
             col.append("<div></div>")
             continue
-        filas = "".join(f"<li><b>{e(mn.replace(chr(39), ''))}'</b><span class='in'><em aria-label='Entra'>▲</em>{jl(en)}{gol(en)}{tarj(en)}{nota(en)}</span>"
+        filas = "".join(f"<li data-at='{_min_n(mn)}'><b>{e(mn.replace(chr(39), ''))}'</b><span class='in'><em aria-label='Entra'>▲</em>{jl(en)}{gol(en)}{tarj(en)}{nota(en)}</span>"
                         f"<span class='out'><em aria-label='Sale'>▼</em>{jl(sa)}</span></li>" for mn, _, en, sa in fs)
         col.append(f"<div><h4>{crests.img(eq, 16)}{e(nombres.corto(eq))}</h4><ul>{filas}</ul></div>")
     return f"<div class='lu-cb'><h4 class='lu-cb-t'>Los cambios</h4><div class='lu-cb-c'>{''.join(col)}</div></div>"
@@ -8428,7 +8445,7 @@ def _frases(md: str) -> list[str]:
     return [x.strip() for x in _re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«])", t) if x.strip()]
 
 
-def resumen_jugado_html(r, d, sc_, lu: str, rec: str = "") -> str:
+def resumen_jugado_html(r, d, sc_, lu: str, rec: str = "", pc: str = "") -> str:
     """Resumen de un partido jugado, de arriba abajo (orden del 21/12/2026, aprobado, P20): cómo fue → la línea del partido →
     el partido en cifras → los onces → nuestra recomendación → cómo llegaban → la prensa. «Lo que no esperábamos» y «Previsto y real»
     van al final de la pestaña Crónica y análisis."""
@@ -8441,13 +8458,16 @@ def resumen_jugado_html(r, d, sc_, lu: str, rec: str = "") -> str:
     elif cf or vid or mv:     # 20/12/2026 (C18): sin crónica todavía, el vídeo va a todo el ancho (antes, medio bloque en blanco)
         out.append(_cap("›", "Cómo fue", f"{cf}{f'<div class=vc-solo>{vid}</div>' if vid and not cf else vid}{mv}", "ax-hero"))
     n = 1
-    rt = _fx.linea_html(r, incidencias(r.match_id), jl) if sc_ else ""   # la línea del partido (14/12/2026)
-    if rt:
-        out.append(_cap(n, "La línea del partido", rt)); n += 1
-    ms = match_stats_html(r, bare=True) if sc_ else ""
-    if ms:
-        out.append(_cap(n, "El partido en cifras", f"<div class='cmp-grid'>{cmp_head(r.home, r.away)}{ms}</div>")); n += 1
-    out.append(_cap(n, "Los onces", lu, "ax-lu")); n += 1
+    if pc:     # 21/12/2026 (boceto C, aprobado): la línea, las cifras y los onces, en un solo bloque «El partido»
+        out.append(_pcm.seccion(_sys.modules[__name__], pc, r.match_id, n)); n += 1
+    else:
+        rt = _fx.linea_html(r, incidencias(r.match_id), jl) if sc_ else ""   # la línea del partido (14/12/2026)
+        if rt:
+            out.append(_cap(n, "La línea del partido", rt)); n += 1
+        ms = match_stats_html(r, bare=True) if sc_ else ""
+        if ms:
+            out.append(_cap(n, "El partido en cifras", f"<div class='cmp-grid'>{cmp_head(r.home, r.away)}{ms}</div>")); n += 1
+        out.append(_cap(n, "Los onces", lu, "ax-lu")); n += 1
     if rec:
         out.append(_cap(n, "Nuestra recomendación", rec, "ax-rec")); n += 1
     # 20/12/2026, mismo patrón que la ficha sin jugar: «Cómo llegaban» a la vista y la prensa en su propio bloque, al final,
@@ -8763,7 +8783,13 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
                              estado="" if sc_ else "Sin resultado aún", p=tuple(d["pred_1x2"]) if d else None, real=_real,
                              note="Nuestro pronóstico")
         _X = played_xi(r.match_id) if sc_ else ({}, {}, {})
-        _lu = lineup_card(r.home, r.away, _X[0], _X[1], _X[2], "Once inicial", slug(r.match_id)[2:] + "f", r.match_id if sc_ else None)
+        _pc = ""
+        if sc_:     # 21/12/2026: «El partido» (campo, cifras y reloj); si no hay once, queda la línea, las cifras y los onces de antes
+            try:
+                _pc = _pcm.bloque_partido(_sys.modules[__name__], r)
+            except Exception as ex:
+                print(f"[aviso] el partido en el campo de {r.match_id}: {ex}")
+        _lu = "" if _pc else lineup_card(r.home, r.away, _X[0], _X[1], _X[2], "Once inicial", slug(r.match_id)[2:] + "f", r.match_id if sc_ else None)
         # 21/12/2026 (P20, aprobado): «Lo que no esperábamos» (antes en el Resumen) y «Previsto y real» (antes la pestaña Pronósticos)
         # van al final de Crónica y análisis
         _sp_ = surprises_html(r.match_id, d, r.home, r.away, sc_) if sc_ else ""
@@ -8793,7 +8819,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
     <button type="button" data-ft="clasif" aria-selected="false">Clasificación</button>
   </nav>
   <div class="ftab" data-ft="resumen">
-    {resumen_jugado_html(r, d, sc_, _lu, rec_card)}
+    {resumen_jugado_html(r, d, sc_, _lu, rec_card, _pc)}
   </div>
   <div class="ftab" data-ft="cronica" hidden>
     {'<div class="lc-wrap" data-sec=".lc-main > .panel, .lc-main > .dgrid > .dcol > .panel, .lc-main > details.panel"><div class="lc-main">' if _colj else ''}
@@ -9344,7 +9370,7 @@ JS = r"""
       if (lz && !lz.dataset.done) {
         lz.dataset.done = "1";
         window.LabOnces = window.LabOnces || fetch("onces/" + window.LAB_TEMPORADA + ".json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-        window.LabOnces.then(d => { const h = d[lz.dataset.m]; if (h) lz.innerHTML = h; }).catch(() => { window.LabOnces = null; });
+        window.LabOnces.then(d => { const h = d[lz.dataset.m]; if (h) { lz.innerHTML = h; if (window.LabPC) window.LabPC.init(lz); } }).catch(() => { window.LabOnces = null; });
       }
       const emb = target.querySelector(".arch-embed");
       if (emb && window.LabArchive && !emb.dataset.done) { emb.dataset.done = "1"; window.LabArchive.open(emb.dataset.mid, emb, {header: false}); }
