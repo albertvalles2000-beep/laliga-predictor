@@ -407,3 +407,26 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
     partido o total, casa o fuera, el primero en grande y los equipos en barras con la media de la liga) y B «Tabla
     completa» plegada debajo, en lugar de la tabla de equipos de antes. Primera y Segunda (y Liga F si hay datos). La
     clasificación no se toca.
+- Revisión de la estructura (21/12/2026, página «Revisión de la estructura» con 27 propuestas y dos dudas; **sí a todas**):
+  - Portada: orden nuevo con el mismo contenido (marca, cinta, El dato, Partido de la jornada, la apuesta y La Quiniela,
+    selector, Próximos partidos con la cuenta atrás dentro de la primera tarjeta, **«Resultados y crónicas»** en un bloque,
+    clasificación, goleadores, «Así fue la jornada N», la temporada en cifras, prensa, «Sigue en cada liga», Cómo funciona);
+    «Todas las apuestas de la jornada →» dentro de La apuesta. **La Quiniela de la Portada se queda como está** (D1).
+    «Tu equipo» en la Portada, con la web propia.
+  - Liga F en el parón: franja con los resultados de la última jornada mientras la siguiente no tenga hora. Quiniela: un
+    bloque **«Reparte y marca»** (mandos arriba, el 1 X 2 de cada partido ya marcado y tocable, la frase del reparto y
+    Guardar), con la fecha de la siguiente bajo el selector. El «Tú» de la Quiniela, así hasta la web propia (D2).
+  - Pestañas: orden nuevo de Jornada (en el móvil, la apuesta tras la clasificación); Segunda sin la línea de la Quiniela;
+    **un solo resumen por jornada** (en Jornada, con el balance plegado dentro; en Temporada, «Así fue cada jornada» es el
+    archivo de la 1 a la última); recomendada y cuota en cada casilla de Apuestas; «La liga jornada a jornada» (Puntos /
+    Puestos); en Segunda un solo «Cómo puede acabar la liga» con distancias y promoción; Récords a Temporada; «Goles y
+    forma» y «Puntos remontados» dentro de «Equipos en cifras»; Estadísticas en orden Jugadores · Equipos en cifras ·
+    Porteros (con Goles evitados) · Trofeos · En forma · Tiros; rejilla de escudos arriba en Equipos y «La liga en el mapa»
+    al final; entrenador pulsable en cada tarjeta; buscador con árbitros y el próximo partido de cada equipo.
+  - Ficha del partido: «Todos los mercados» empieza por el buscador; «Cómo juega cada uno» sin las cifras de «A favor y en
+    contra»; en «A favor y en contra» de Análisis, **Ataque abierto y Balón, Defensa y Disciplina plegados por igual** (P17,
+    A); en el móvil «Cómo llegan» pliega los últimos partidos; «Cómo fue» con un resumen propio de dos o tres líneas (la
+    crónica sellada no se toca); la ficha jugada en tres pestañas (Resumen · Crónica y análisis · Clasificación).
+  - Fichas: equipo en el orden nuevo sin quitar nada (30 segundos con Liga y Copa dentro, partidos, plantilla con la línea
+    de bajas, lo que le queda…); jugador en el orden nuevo (lesiones arriba solo si está de baja); entrenador con las cifras
+    de cada club dentro de su etapa, sin el bloque aparte «En otros banquillos».
