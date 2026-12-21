@@ -1,61 +1,198 @@
 {
- "md": 17,
+ "md": 18,
  "featured": {
-  "home": "Barcelona",
-  "away": "Real Sociedad",
-  "mid": "2026-27_Barcelona_RealSociedad",
-  "sid": "p-2026-27-barcelona-realsociedad-final",
-  "ko": "2026-12-19 21:00:00+01:00",
-  "score": [
-   3,
-   0
-  ],
+  "home": "Espanyol",
+  "away": "Barcelona",
+  "mid": "2026-27_Espanyol_Barcelona",
+  "sid": "p-2026-27-espanyol-barcelona",
+  "ko": "2027-01-02 21:00:00+01:00",
+  "score": null,
   "p": [
-   0.7944475255115653,
-   0.11907596215318543,
-   0.08647651233524908
-  ],
-  "st": {
-   "tiros": [
-    20,
-    11
-   ],
-   "puerta": [
-    7,
-    4
-   ],
-   "corners": [
-    6,
-    4
-   ],
-   "pos": 61
-  },
-  "gol": [
-   [
-    [
-     "Raphinha",
-     2
-    ],
-    [
-     "João Cancelo",
-     1
-    ]
-   ],
-   []
+   0.1468122704899963,
+   0.18070423847571493,
+   0.672483491034289
   ]
  },
  "rows": [
   {
+   "home": "Rayo Vallecano",
+   "away": "Atlético de Madrid",
+   "mid": "2026-27_RayoVallecano_AtléticodeMadrid",
+   "sid": "p-2026-27-rayovallecano-atleticodemadrid",
+   "ko": "2027-01-02 14:00:00+01:00",
+   "score": null,
+   "p": [
+    0.22213742611445503,
+    0.21655350201967932,
+    0.5613090718658656
+   ]
+  },
+  {
+   "home": "Levante",
+   "away": "Valencia",
+   "mid": "2026-27_Levante_Valencia",
+   "sid": "p-2026-27-levante-valencia",
+   "ko": "2027-01-02 16:15:00+01:00",
+   "score": null,
+   "p": [
+    0.4283957698757364,
+    0.30795621112650906,
+    0.26364801899775436
+   ]
+  },
+  {
+   "home": "Real Sociedad",
+   "away": "Osasuna",
+   "mid": "2026-27_RealSociedad_Osasuna",
+   "sid": "p-2026-27-realsociedad-osasuna",
+   "ko": "2027-01-02 18:30:00+01:00",
+   "score": null,
+   "p": [
+    0.4827184594658058,
+    0.2777763683059006,
+    0.2395051722282935
+   ]
+  },
+  {
+   "home": "Espanyol",
+   "away": "Barcelona",
+   "mid": "2026-27_Espanyol_Barcelona",
+   "sid": "p-2026-27-espanyol-barcelona",
+   "ko": "2027-01-02 21:00:00+01:00",
+   "score": null,
+   "p": [
+    0.1468122704899963,
+    0.18070423847571493,
+    0.672483491034289
+   ]
+  },
+  {
+   "home": "Villarreal",
+   "away": "Sevilla",
+   "mid": "2026-27_Villarreal_Sevilla",
+   "sid": "p-2026-27-villarreal-sevilla",
+   "ko": "2027-01-03 14:00:00+01:00",
+   "score": null,
+   "p": [
+    0.5138122975678505,
+    0.2619092845511813,
+    0.2242784178809683
+   ]
+  },
+  {
+   "home": "Real Madrid",
+   "away": "Getafe",
+   "mid": "2026-27_RealMadrid_Getafe",
+   "sid": "p-2026-27-realmadrid-getafe",
+   "ko": "2027-01-03 16:15:00+01:00",
+   "score": null,
+   "p": [
+    0.8319631160237647,
+    0.10658270847552266,
+    0.06145417550071267
+   ]
+  },
+  {
+   "home": "Málaga",
+   "away": "Elche",
+   "mid": "2026-27_Málaga_Elche",
+   "sid": "p-2026-27-malaga-elche",
+   "ko": "2027-01-03 18:30:00+01:00",
+   "score": null,
+   "p": [
+    0.3136018636367951,
+    0.329889141347904,
+    0.3565089950153008
+   ]
+  },
+  {
+   "home": "Racing",
+   "away": "Athletic Club",
+   "mid": "2026-27_Racing_AthleticClub",
+   "sid": "p-2026-27-racing-athleticclub",
+   "ko": "2027-01-03 18:30:00+01:00",
+   "score": null,
+   "p": [
+    0.25131542683168173,
+    0.21141202306292944,
+    0.5372725501053887
+   ]
+  },
+  {
+   "home": "Celta de Vigo",
+   "away": "Deportivo",
+   "mid": "2026-27_CeltadeVigo_Deportivo",
+   "sid": "p-2026-27-celtadevigo-deportivo",
+   "ko": "2027-01-03 21:00:00+01:00",
+   "score": null,
+   "p": [
+    0.4782635590936077,
+    0.30699255000176534,
+    0.21474389090462684
+   ]
+  },
+  {
+   "home": "Real Betis",
+   "away": "Alavés",
+   "mid": "2026-27_RealBetis_Alavés",
+   "sid": "p-2026-27-realbetis-alaves",
+   "ko": "2027-01-04 21:00:00+01:00",
+   "score": null,
+   "p": [
+    0.5851916121799929,
+    0.24331878621190506,
+    0.171489601608102
+   ]
+  }
+ ],
+ "prev": [
+  {
    "home": "Athletic Club",
    "away": "Real Betis",
    "mid": "2026-27_AthleticClub_RealBetis",
-   "sid": "p-2026-27-athleticclub-realbetis",
+   "sid": "p-2026-27-athleticclub-realbetis-final",
    "ko": "2026-12-21 21:00:00+01:00",
-   "score": null,
+   "score": [
+    2,
+    1
+   ],
    "p": [
     0.517469414702552,
     0.2501426646029554,
     0.23238792069449235
+   ],
+   "st": {
+    "tiros": [
+     18,
+     11
+    ],
+    "puerta": [
+     4,
+     4
+    ],
+    "corners": [
+     5,
+     3
+    ],
+    "pos": 48
+   },
+   "gol": [
+    [
+     [
+      "Nico Williams",
+      1
+     ],
+     [
+      "Robert Navarro",
+      1
+     ]
+    ],
+    [
+     [
+      "Nelson Deossa",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -473,490 +610,24 @@
    ]
   }
  ],
- "prev": [
-  {
-   "home": "Espanyol",
-   "away": "Celta de Vigo",
-   "mid": "2026-27_Espanyol_CeltadeVigo",
-   "sid": "p-2026-27-espanyol-celtadevigo-final",
-   "ko": "2026-12-14 21:00:00+01:00",
-   "score": [
-    1,
-    1
-   ],
-   "p": [
-    0.37280600898895033,
-    0.2933697190812363,
-    0.33382427192981345
-   ],
-   "st": {
-    "tiros": [
-     21,
-     13
-    ],
-    "puerta": [
-     6,
-     4
-    ],
-    "corners": [
-     11,
-     7
-    ],
-    "pos": 53
-   },
-   "gol": [
-    [
-     [
-      "Javi Hernández",
-      1
-     ]
-    ],
-    [
-     [
-      "Ilaix Moriba",
-      1
-     ]
-    ]
-   ]
-  },
-  {
-   "home": "Real Madrid",
-   "away": "Osasuna",
-   "mid": "2026-27_RealMadrid_Osasuna",
-   "sid": "p-2026-27-realmadrid-osasuna-final",
-   "ko": "2026-12-13 21:00:00+01:00",
-   "score": [
-    5,
-    0
-   ],
-   "p": [
-    0.8662466496181906,
-    0.08712128582594837,
-    0.04663206455586095
-   ],
-   "st": {
-    "tiros": [
-     29,
-     7
-    ],
-    "puerta": [
-     10,
-     0
-    ],
-    "corners": [
-     10,
-     0
-    ],
-    "pos": 64
-   },
-   "gol": [
-    [
-     [
-      "Bernardo Silva",
-      1
-     ],
-     [
-      "Kylian Mbappé",
-      1
-     ],
-     [
-      "Vinícius Júnior",
-      1
-     ],
-     [
-      "Arda Güler",
-      1
-     ],
-     [
-      "Carlos Espí",
-      1
-     ]
-    ],
-    []
-   ]
-  },
-  {
-   "home": "Real Sociedad",
-   "away": "Getafe",
-   "mid": "2026-27_RealSociedad_Getafe",
-   "sid": "p-2026-27-realsociedad-getafe-final",
-   "ko": "2026-12-13 18:30:00+01:00",
-   "score": [
-    2,
-    0
-   ],
-   "p": [
-    0.6226534863235118,
-    0.22012612282724095,
-    0.15722039084924702
-   ],
-   "st": {
-    "tiros": [
-     13,
-     12
-    ],
-    "puerta": [
-     5,
-     3
-    ],
-    "corners": [
-     10,
-     3
-    ],
-    "pos": 72
-   },
-   "gol": [
-    [
-     [
-      "Mikel Oyarzabal",
-      1
-     ],
-     [
-      "Carlos Soler",
-      1
-     ]
-    ],
-    []
-   ]
-  },
-  {
-   "home": "Deportivo",
-   "away": "Athletic Club",
-   "mid": "2026-27_Deportivo_AthleticClub",
-   "sid": "p-2026-27-deportivo-athleticclub-final",
-   "ko": "2026-12-13 16:15:00+01:00",
-   "score": [
-    1,
-    1
-   ],
-   "p": [
-    0.30279118177178244,
-    0.28321260431467393,
-    0.4139962139135434
-   ],
-   "st": {
-    "tiros": [
-     4,
-     25
-    ],
-    "puerta": [
-     1,
-     4
-    ],
-    "corners": [
-     2,
-     8
-    ],
-    "pos": 29
-   },
-   "gol": [
-    [
-     [
-      "Bil Nsongo",
-      1
-     ]
-    ],
-    [
-     [
-      "En propia",
-      1
-     ]
-    ]
-   ]
-  },
-  {
-   "home": "Atlético de Madrid",
-   "away": "Valencia",
-   "mid": "2026-27_AtléticodeMadrid_Valencia",
-   "sid": "p-2026-27-atleticodemadrid-valencia-final",
-   "ko": "2026-12-13 14:00:00+01:00",
-   "score": [
-    2,
-    2
-   ],
-   "p": [
-    0.6702474979722985,
-    0.20429804099610835,
-    0.12545446103159305
-   ],
-   "st": {
-    "tiros": [
-     12,
-     4
-    ],
-    "puerta": [
-     2,
-     3
-    ],
-    "corners": [
-     3,
-     2
-    ],
-    "pos": 63
-   },
-   "gol": [
-    [
-     [
-      "Alejandro Grimaldo",
-      1
-     ],
-     [
-      "En propia",
-      1
-     ]
-    ],
-    [
-     [
-      "Umar Sadiq",
-      1
-     ],
-     [
-      "Arnaut Danjuma",
-      1
-     ]
-    ]
-   ]
-  },
-  {
-   "home": "Real Betis",
-   "away": "Racing",
-   "mid": "2026-27_RealBetis_Racing",
-   "sid": "p-2026-27-realbetis-racing-final",
-   "ko": "2026-12-12 21:00:00+01:00",
-   "score": [
-    1,
-    1
-   ],
-   "p": [
-    0.6416352166115656,
-    0.18717231661782446,
-    0.17119246677060965
-   ],
-   "st": {
-    "tiros": [
-     23,
-     8
-    ],
-    "puerta": [
-     6,
-     4
-    ],
-    "corners": [
-     7,
-     2
-    ],
-    "pos": 60
-   },
-   "gol": [
-    [
-     [
-      "Isco",
-      1
-     ]
-    ],
-    [
-     [
-      "Yassir Zabiri",
-      1
-     ]
-    ]
-   ]
-  },
-  {
-   "home": "Málaga",
-   "away": "Barcelona",
-   "mid": "2026-27_Málaga_Barcelona",
-   "sid": "p-2026-27-malaga-barcelona-final",
-   "ko": "2026-12-12 18:30:00+01:00",
-   "score": [
-    0,
-    6
-   ],
-   "p": [
-    0.07614113977839418,
-    0.11790101329342535,
-    0.8059578469281805
-   ],
-   "st": {
-    "tiros": [
-     7,
-     21
-    ],
-    "puerta": [
-     2,
-     12
-    ],
-    "corners": [
-     2,
-     5
-    ],
-    "pos": 20
-   },
-   "gol": [
-    [],
-    [
-     [
-      "Fermín López",
-      2
-     ],
-     [
-      "Gabriel Jesus",
-      2
-     ],
-     [
-      "Raphinha",
-      1
-     ],
-     [
-      "Karim Adeyemi",
-      1
-     ]
-    ]
-   ]
-  },
-  {
-   "home": "Villarreal",
-   "away": "Rayo Vallecano",
-   "mid": "2026-27_Villarreal_RayoVallecano",
-   "sid": "p-2026-27-villarreal-rayovallecano-final",
-   "ko": "2026-12-12 16:15:00+01:00",
-   "score": [
-    2,
-    0
-   ],
-   "p": [
-    0.5790819435833077,
-    0.22452791503635167,
-    0.19639014138034047
-   ],
-   "st": {
-    "tiros": [
-     23,
-     13
-    ],
-    "puerta": [
-     7,
-     2
-    ],
-    "corners": [
-     9,
-     5
-    ],
-    "pos": 66
-   },
-   "gol": [
-    [
-     [
-      "Nicolas Pépé",
-      1
-     ],
-     [
-      "Pape Gueye",
-      1
-     ]
-    ],
-    []
-   ]
-  },
-  {
-   "home": "Levante",
-   "away": "Alavés",
-   "mid": "2026-27_Levante_Alavés",
-   "sid": "p-2026-27-levante-alaves-final",
-   "ko": "2026-12-12 14:00:00+01:00",
-   "score": [
-    3,
-    3
-   ],
-   "p": [
-    0.3311506384699309,
-    0.2783468466006518,
-    0.39050251492941723
-   ],
-   "st": {
-    "tiros": [
-     15,
-     9
-    ],
-    "puerta": [
-     5,
-     4
-    ],
-    "corners": [
-     2,
-     2
-    ],
-    "pos": 43
-   },
-   "gol": [
-    [
-     [
-      "Petar Ratkov",
-      3
-     ]
-    ],
-    [
-     [
-      "Toni Martínez",
-      3
-     ]
-    ]
-   ]
-  },
-  {
-   "home": "Elche",
-   "away": "Sevilla",
-   "mid": "2026-27_Elche_Sevilla",
-   "sid": "p-2026-27-elche-sevilla-final",
-   "ko": "2026-12-11 21:00:00+01:00",
-   "score": [
-    0,
-    0
-   ],
-   "p": [
-    0.24119678917930076,
-    0.2674987385855086,
-    0.49130447223519047
-   ],
-   "st": {
-    "tiros": [
-     14,
-     9
-    ],
-    "puerta": [
-     2,
-     3
-    ],
-    "corners": [
-     6,
-     1
-    ],
-    "pos": 61
-   },
-   "gol": [
-    [],
-    []
-   ]
-  }
- ],
  "pick": {
-  "mid": "2026-27_AthleticClub_RealBetis",
-  "home": "Athletic Club",
-  "away": "Real Betis",
-  "label": "Ambos marcan: Sí",
-  "prob": 0.5834319531484536,
-  "fair": 1.713995941777894,
-  "odds": 1.6046944767858737,
+  "mid": "2026-27_Málaga_Elche",
+  "home": "Málaga",
+  "away": "Elche",
+  "label": "Doble oportunidad: Málaga o empate",
+  "prob": 0.643491004984699,
+  "fair": 1.5540232765550128,
+  "odds": 1.505553464361519,
   "real": false,
   "value": false,
-  "sid": "p-2026-27-athleticclub-realbetis",
-  "porque": "Se esperan 2,9 goles.",
+  "sid": "p-2026-27-malaga-elche",
+  "porque": "Al Málaga le vale el empate.",
   "nivel": ""
  },
  "apuestas": {
   "vivo": {
-   "n": 64,
-   "w": 30
+   "n": 66,
+   "w": 32
   },
   "prueba": {
    "partido2": {
@@ -970,9 +641,9 @@
   },
   "jornada": {
    "md": 17,
-   "n": 18,
-   "w": 4,
-   "pend": 1
+   "n": 20,
+   "w": 6,
+   "pend": 0
   }
  },
  "jstats": {
@@ -1089,9 +760,9 @@
    1
   ],
   "17": [
-   9,
-   26,
-   5,
+   10,
+   29,
+   6,
    0,
    4
   ],
@@ -1171,6 +842,36 @@
     "g",
     "71'",
     "Gol · 71'"
+   ]
+  ],
+  "Athletic Club|Real Betis": [
+   [
+    "away",
+    10.0,
+    "g",
+    "10'",
+    "Gol · 10'"
+   ],
+   [
+    "home",
+    44.0,
+    "r",
+    "44'",
+    "Roja · 44'"
+   ],
+   [
+    "home",
+    54.0,
+    "g",
+    "49'",
+    "Gol · 49'"
+   ],
+   [
+    "home",
+    71.0,
+    "g",
+    "66'",
+    "Gol · 66'"
    ]
   ],
   "Barcelona|Real Sociedad": [
@@ -1380,44 +1081,6 @@
   ]
  },
  "jugados": {
-  "2026-27_Málaga_Barcelona": {
-   "st": {
-    "tiros": [
-     7,
-     21
-    ],
-    "puerta": [
-     2,
-     12
-    ],
-    "corners": [
-     2,
-     5
-    ],
-    "pos": 20
-   },
-   "gol": [
-    [],
-    [
-     [
-      "Fermín López",
-      2
-     ],
-     [
-      "Gabriel Jesus",
-      2
-     ],
-     [
-      "Raphinha",
-      1
-     ],
-     [
-      "Karim Adeyemi",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_RealBetis_Racing": {
    "st": {
     "tiros": [
@@ -1909,6 +1572,41 @@
      ]
     ]
    ]
+  },
+  "2026-27_AthleticClub_RealBetis": {
+   "st": {
+    "tiros": [
+     18,
+     11
+    ],
+    "puerta": [
+     4,
+     4
+    ],
+    "corners": [
+     5,
+     3
+    ],
+    "pos": 48
+   },
+   "gol": [
+    [
+     [
+      "Nico Williams",
+      1
+     ],
+     [
+      "Robert Navarro",
+      1
+     ]
+    ],
+    [
+     [
+      "Nelson Deossa",
+      1
+     ]
+    ]
+   ]
   }
  },
  "table": [
@@ -1941,11 +1639,11 @@
   },
   {
    "team": "Real Betis",
-   "pj": 16,
+   "pj": 17,
    "pts": 31,
-   "dg": 5,
-   "gf": 28,
-   "form": "GEPGE",
+   "dg": 4,
+   "gf": 29,
+   "form": "EPGEP",
    "mv": 0
   },
   {
@@ -1958,13 +1656,22 @@
    "mv": 0
   },
   {
+   "team": "Athletic Club",
+   "pj": 17,
+   "pts": 27,
+   "dg": 10,
+   "gf": 28,
+   "form": "PGEEG",
+   "mv": 1
+  },
+  {
    "team": "Villarreal",
    "pj": 17,
    "pts": 27,
    "dg": 8,
    "gf": 29,
    "form": "PGGGG",
-   "mv": 2
+   "mv": 1
   },
   {
    "team": "Real Sociedad",
@@ -1973,16 +1680,7 @@
    "dg": -9,
    "gf": 28,
    "form": "PPPGP",
-   "mv": -1
-  },
-  {
-   "team": "Athletic Club",
-   "pj": 16,
-   "pts": 24,
-   "dg": 9,
-   "gf": 26,
-   "form": "EPGEE",
-   "mv": -1
+   "mv": -2
   },
   {
    "team": "Alavés",
@@ -2165,7 +1863,7 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-21T22:36:03.577971+01:00",
+ "updated": "2026-12-21T23:21:50.491320+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -2246,9 +1944,9 @@
  "cifras": {
   "liga": "Primera",
   "temporada": "2026-27",
-  "partidos": 171,
-  "goles": 521,
-  "local": 71,
+  "partidos": 172,
+  "goles": 524,
+  "local": 72,
   "empates": 43,
   "fuera": 57,
   "cero": 89,

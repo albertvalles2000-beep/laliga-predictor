@@ -399,19 +399,5 @@
     ],
     "motivo": "Rotura del ligamento colateral medial de la rodilla izquierda",
     "hasta": "2027-01-27"
-  },
-  {
-    "equipo": "Real Betis",
-    "jugador": "Pablo Fornals",
-    "pos": "MED",
-    "importancia": "titular",
-    "desde": "2026-12-20",
-    "fuente": "https://www.marca.com/futbol/betis/2026/12/20/fornals-llega-san-mames-betis-cerrara-ano-cinco-bajas.html",
-    "fuentes": [
-      "https://www.marca.com/futbol/betis/2026/12/20/fornals-llega-san-mames-betis-cerrara-ano-cinco-bajas.html",
-      "https://www.estadiodeportivo.com/futbol/betis/pablo-fornals-deja-en-cinco-las-bajas-del-betis-para-visitar-al-athletic-20261220-552654.html",
-      "https://www.diariodesevilla.es/realbetis/betis-athletic-convocatoria-cinco-grandes-bajas-22-citados_0_2008784591.html"
-    ],
-    "motivo": "Contractura; no entra en la convocatoria"
   }
 ]

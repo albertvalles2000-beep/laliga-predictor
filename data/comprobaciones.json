@@ -1,11 +1,6 @@
 {
- "hecho": "2026-12-21T22:38:52.537944+01:00",
+ "hecho": "2026-12-21T23:23:42.626957+01:00",
  "resultados": [
-  {
-   "nivel": "error",
-   "donde": "Primera",
-   "texto": "Sin resultado cargado: Athletic Club-Real Betis"
-  },
   {
    "nivel": "ok",
    "donde": "Primera",
@@ -19,17 +14,17 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Probabilidades coherentes en 1 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 10 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Probabilidades coherentes en 1 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 11 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las 39 bajas registradas tienen su fuente."
+   "texto": "Las 38 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
@@ -64,7 +59,12 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las apuestas de los 1 partidos por jugar no se contradicen."
+   "texto": "Las apuestas de los 10 partidos por jugar no se contradicen."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Segunda",
+   "texto": "Las apuestas de los 11 partidos por jugar no se contradicen."
   },
   {
    "nivel": "ok",
