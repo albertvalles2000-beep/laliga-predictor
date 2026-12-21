@@ -1,0 +1,16 @@
+{
+  "liga": "Primera",
+  "temporada": "2026-27",
+  "jornada": 12,
+  "estilo": "futbol",
+  "lineas": [
+    "El Atlético se adelantó en el 10' ante el Barça, pero perdió 1-2 con dos goles de Fermín López y cayó al 3.º puesto.",
+    "El Madrid ganó 0-3 en el campo del Valencia, sumó cinco victorias seguidas y pasó al 2.º puesto, a tres puntos del Barça.",
+    "La jornada dejó 16 goles en diez partidos y cuatro empates, tres de ellos 0-0.",
+    "Con goles de Yassir Zabiri e Iker Luque, el Racing remontó en el campo del Málaga, ganó 1-2 y subió seis puestos, hasta el 10.º.",
+    "Dos goles en el 81' y el 89' dieron al Betis el 0-2 en el campo del Elche, que entró en descenso en lugar del Levante."
+  ],
+  "revision": "65b2381f76ecd71e84d8d3c89cf4f55baabcb6df4496a3d314fcd8ac3d211116",
+  "created_at": "2026-12-21T09:03:53.177329+00:00",
+  "archivo": true
+}

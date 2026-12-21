@@ -1,0 +1,105 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Atlético ganó 2-1 al Madrid",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Atlético de Madrid 2-1 Real Madrid",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid acabó con Huijsen expulsado",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Expulsados: Dean Huijsen (Real Madrid)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Atlético sumó tres victorias seguidas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Atlético de Madrid, 3 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Atlético le quitó el 2.º puesto al Madrid",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 2.º (4.º) Atlético; 4.º (2.º) Real Madrid",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça ganó 1-3 en el campo del Sevilla con los tres goles de Raphinha",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Sevilla 1-3 Barcelona; Raphinha (Barcelona, 3)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça llegó a siete victorias seguidas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Barcelona, 7 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "Pablo Durán marcó dos de los cinco goles del Celta al Racing",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Celta de Vigo 5-0 Racing; Pablo Durán (Celta de Vigo, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Racing perdió 5-0 y cayó seis puestos, hasta el 17.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 17.º (11.º, baja 6) Racing",
+      "correccion": ""
+    },
+    {
+      "texto": "El Elche logró su primera victoria",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Antes: Elche 2 puntos en 6 partidos (Rachas J6: 6 partidos sin ganar); gana 1-3",
+      "correccion": ""
+    },
+    {
+      "texto": "El Elche ganó 1-3 en el campo del Espanyol",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Espanyol 1-3 Elche",
+      "correccion": ""
+    },
+    {
+      "texto": "El Elche dejó el último puesto al Málaga",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 18.º (20.º) Elche; 20.º (19.º) Málaga",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga perdió 1-0 en el campo del Getafe",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Getafe 1-0 Málaga",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real ganó 2-3 en el campo del Valencia con un gol en el 90'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Valencia 2-3 Real Sociedad; Real Sociedad 26', 75', 90'",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real subió cinco puestos, hasta el 8.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 8.º (13.º, sube 5) Real Sociedad",
+      "correccion": ""
+    }
+  ],
+  "jornada": 7,
+  "huella": "3178b4a592606aad67b8edd98383421f8253b901a736fca1ac2901d3465db418",
+  "hecha": "2026-12-21T09:03:32.163122+00:00"
+}

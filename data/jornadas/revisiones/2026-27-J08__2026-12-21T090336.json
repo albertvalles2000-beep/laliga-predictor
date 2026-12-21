@@ -1,0 +1,91 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Barça ganó 3-0 al Getafe con goles de Koundé, Gabriel Jesus y Anthony Gordon",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Barcelona 3-0 Getafe; Koundé, Gabriel Jesus, Anthony Gordon",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça sumó ocho victorias seguidas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Barcelona, 8 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça quedó cinco puntos por encima del Atlético",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Barcelona 24; Atlético de Madrid 19",
+      "correccion": ""
+    },
+    {
+      "texto": "Isco hizo dos goles en el 5-2 del Betis a Osasuna",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Real Betis 5-2 Osasuna; Isco (Real Betis, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "Osasuna sumó cinco partidos sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Osasuna, 5 partidos sin ganar",
+      "correccion": ""
+    },
+    {
+      "texto": "Osasuna bajó al 17.º puesto, el primero fuera del descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 17.º (14.º, baja 3) Osasuna; descenso 18.º a 20.º",
+      "correccion": ""
+    },
+    {
+      "texto": "Tres de los seis goles del 3-3 entre el Levante y el Sevilla llegaron en el 90', dos del Levante",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Levante 3-3 Sevilla; Levante 57', 90', 90'; Sevilla 13', 54', 90'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Rayo-Athletic fue un partido aplazado que se jugó el 9 de diciembre",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Partidos: «aplazado, se jugó el 09/12»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Athletic ganó 0-5 en el campo del Rayo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Rayo Vallecano 0-5 Athletic Club",
+      "correccion": ""
+    },
+    {
+      "texto": "El Athletic subió tres puestos, hasta el 7.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 7.º (10.º, sube 3) Athletic Club",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga empató 1-1 con el Espanyol en el 90', con gol de Adrián Niño",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Málaga 1-1 Espanyol; Málaga 90', Adrián Niño",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga siguió último, con ocho partidos sin ganar",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 20.º (20.º) Málaga; Rachas: Málaga, 8 partidos sin ganar",
+      "correccion": ""
+    }
+  ],
+  "jornada": 8,
+  "huella": "4ff86a716921a37bbb773fe7518f8e2ca90caab2f64fad466d3062015c9d3f49",
+  "hecha": "2026-12-21T09:03:36.033187+00:00"
+}

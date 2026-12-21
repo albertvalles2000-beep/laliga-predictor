@@ -1,0 +1,16 @@
+{
+  "liga": "Segunda",
+  "temporada": "2026-27",
+  "jornada": 14,
+  "estilo": "futbol",
+  "lineas": [
+    "Con un gol de Adam Jakobsen en el 67', el Castellón ganó 0-1 en Valladolid y siguió líder, un punto por delante del Almería, que venció 2-1 al Andorra.",
+    "El Leganés ganaba 3-0 al Burgos, 3.º, al descanso, acabó 3-1 y salió del descenso; el Burgos cayó al 6.º puesto.",
+    "Sergi Darder marcó dos goles para el Mallorca, que perdía 1-3 con el Córdoba y empató 3-3 con tantos en el 83' y el 90'.",
+    "El Albacete ganó 1-0 al Celta B con un gol en propia puerta en el 10' y sumó cuatro victorias seguidas, aunque siguió en descenso, 20.º.",
+    "Granada y Girona subieron al 3.º y al 4.º con un 1-0 a Las Palmas y un 1-2 en Oviedo; el Eibar bajó al 5.º tras seis partidos sin ganar."
+  ],
+  "revision": "c6f8172433ea78fb9ac25d54328fe1421f4ffcfb54911c64368f7aa51a18fe0a",
+  "created_at": "2026-12-21T09:01:32.174634+00:00",
+  "archivo": true
+}

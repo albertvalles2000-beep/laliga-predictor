@@ -1,0 +1,16 @@
+{
+  "liga": "Primera",
+  "temporada": "2026-27",
+  "jornada": 2,
+  "estilo": "futbol",
+  "lineas": [
+    "El Barça ganó 0-5 en el campo del Elche, con dos goles de Fermín y dos de Raphinha, y pasó del 5.º puesto al liderato.",
+    "El Madrid ganó 1-2 en el campo del Espanyol con un gol en el 90', y el Espanyol bajó cinco puestos, hasta el 8.º.",
+    "Sin puntos tras dos jornadas, el Athletic y la Real cerraron la tabla después de perder 1-3 con el Sevilla y 1-0 en el campo del Betis.",
+    "Con un gol de Enes Ünal en el 81', el Getafe ganó 1-0 al Racing y subió diez puestos, hasta el 9.º.",
+    "Cinco de los diez partidos acabaron en empate, como el 2-2 entre el Atlético y el Villarreal, con los cuatro goles en la segunda parte."
+  ],
+  "revision": "a484d8d8d5680d8f1f5e725ce56c2a0958609742a2a19f28b5013999cc0fffd4",
+  "created_at": "2026-12-21T09:03:14.915558+00:00",
+  "archivo": true
+}

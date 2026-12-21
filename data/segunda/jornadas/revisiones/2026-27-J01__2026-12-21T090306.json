@@ -1,0 +1,105 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Andorra ganó 5-1 al Ceuta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete J1: Andorra 5-1 Ceuta (15/08)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Andorra arrancó como líder",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J1: 1.º Andorra, 3 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "Doblete de Nacho Quintana",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Goleadores: Nacho Quintana (Andorra, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "Cuatro de los goles del Andorra, en la segunda parte",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Al descanso 1-0; minutos Andorra 33', 62', 69', 84', 90'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería ganó 3-0 al Eldense",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete J1: Almería 3-0 Eldense (17/08)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería lo dejó resuelto antes del descanso (3-0 al descanso)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Al descanso: 3-0",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería cerró la primera jornada en el 2.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J1: 2.º Almería, 3 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "Tenerife y Castellón fueron los únicos que ganaron fuera",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "La jornada en números: victorias visitantes 2 (Eibar 1-3 Tenerife, Real Sociedad B 0-1 Castellón)",
+      "correccion": ""
+    },
+    {
+      "texto": "Tenerife ganó 1-3 en Eibar",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete J1: Eibar 1-3 Tenerife",
+      "correccion": ""
+    },
+    {
+      "texto": "Castellón ganó 0-1 ante la Real Sociedad B",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete J1: Real Sociedad B 0-1 Castellón",
+      "correccion": ""
+    },
+    {
+      "texto": "Burgos y Las Palmas ganaron con un gol en el 90'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Burgos 3-2 Córdoba: Burgos 24', 37', 90'; Córdoba 11', 46' (2-2 hasta el 90'). Las Palmas 2-1 Albacete: Las Palmas 21', 90'; Albacete 85' (1-1 hasta el 90')",
+      "correccion": ""
+    },
+    {
+      "texto": "3-2 al Córdoba y 2-1 al Albacete",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete J1: Burgos 3-2 Córdoba; Las Palmas 2-1 Albacete (los dos en casa)",
+      "correccion": ""
+    },
+    {
+      "texto": "Abel Ruiz salvó en el 90' el 1-1 del Girona ante el Leganés",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Girona 1-1 Leganés; minutos Girona 90'; único goleador del Girona: Abel Ruiz; Leganés 48'",
+      "correccion": ""
+    },
+    {
+      "texto": "27 remates del Girona y cinco del Leganés",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros: Girona 27 (7); Leganés 5 (3)",
+      "correccion": ""
+    }
+  ],
+  "jornada": 1,
+  "huella": "19323bfb4f7c7dd560bdd850906cb73161285ace52a262f88e08efadfdee27d1",
+  "hecha": "2026-12-21T09:03:06.115373+00:00"
+}

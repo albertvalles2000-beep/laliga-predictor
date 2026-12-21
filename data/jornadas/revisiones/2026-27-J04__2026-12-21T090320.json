@@ -1,0 +1,98 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Madrid perdió por primera vez",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Antes: Real Madrid 9 puntos en 3 partidos (racha J3: 3 victorias seguidas); ahora derrota",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid perdió 1-0 en el campo del Betis con un gol de Troy Parrott en el 81'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Real Betis 1-0 Real Madrid; Betis 81', Troy Parrott",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid cayó al 3.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 3.º (2.º, baja 1) Real Madrid",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valencia perdió 0-5 con el Barça",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Valencia 0-5 Barcelona",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valencia encadenó tres derrotas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Valencia, 3 derrotas seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valencia cayó al último puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 20.º (16.º, baja 4) Valencia",
+      "correccion": ""
+    },
+    {
+      "texto": "El líder sumó cuatro victorias en cuatro jornadas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Barcelona, 4 victorias seguidas; 1.º con 12 puntos en 4 partidos",
+      "correccion": ""
+    },
+    {
+      "texto": "Lucas Boyé marcó tres goles en el 5-2 a Osasuna",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Alavés 5-2 Osasuna; Lucas Boyé (Alavés, 3)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Alavés subió al 2.º puesto, a dos puntos del Barça",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 2.º Alavés 10; 1.º Barcelona 12",
+      "correccion": ""
+    },
+    {
+      "texto": "Sancet, Nico Williams y Robert Navarro marcaron en el 3-0 del Athletic al Atlético",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Athletic Club 3-0 Atlético de Madrid; Sancet, Nico Williams, Robert Navarro",
+      "correccion": ""
+    },
+    {
+      "texto": "El Atlético cayó del 3.º al 7.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 7.º (3.º, baja 4) Atlético de Madrid",
+      "correccion": ""
+    },
+    {
+      "texto": "El Dépor ganó 2-3 en el campo del Villarreal con un gol en el 88'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Villarreal 2-3 Deportivo; Deportivo 43', 79', 88'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Dépor subió tres puestos, hasta el 5.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 5.º (8.º, sube 3) Deportivo",
+      "correccion": ""
+    }
+  ],
+  "jornada": 4,
+  "huella": "7c451e114acbb636b0980e9d13f603085f523b1eb2ba8e2c74237c29cd3bb34b",
+  "hecha": "2026-12-21T09:03:20.439053+00:00"
+}

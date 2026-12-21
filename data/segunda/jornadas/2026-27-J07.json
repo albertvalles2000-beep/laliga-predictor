@@ -1,0 +1,16 @@
+{
+  "liga": "Segunda",
+  "temporada": "2026-27",
+  "jornada": 7,
+  "estilo": "futbol",
+  "lineas": [
+    "El Castellón ganó 0-2 en Leganés pese a la expulsión de Jeremy Mellot, sumó su quinta victoria seguida y llegó a 19 puntos.",
+    "Con un 3-2 a Las Palmas y dos goles en los primeros nueve minutos, el Eibar encadenó su sexta victoria y siguió a un punto del líder.",
+    "Dos goles de Carlos Hernández dieron al Ceuta su primera victoria, 3-1 ante la Real Sociedad B, que acabó con dos expulsados.",
+    "El Almería ganó 0-1 en el campo del Mallorca, que era 3.º, sumó su cuarta victoria seguida y le quitó el puesto.",
+    "Jordi Cano marcó dos goles en el 2-3 del Andorra en Granada, una victoria que lo sacó del descenso y lo subió al 17.º puesto."
+  ],
+  "revision": "68f2b7e599ab79c1b2c266048b5e715afd77d40c05fe6980ed6c7906369cffa9",
+  "created_at": "2026-12-21T09:01:08.570168+00:00",
+  "archivo": true
+}

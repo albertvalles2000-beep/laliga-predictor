@@ -1,0 +1,16 @@
+{
+  "liga": "Segunda",
+  "temporada": "2026-27",
+  "jornada": 4,
+  "estilo": "futbol",
+  "lineas": [
+    "El Castellón fue líder en solitario, con diez puntos, tras ganar 2-0 al Albacete con goles de Ousmane Camara e Israel Suero.",
+    "El Eibar goleó 3-0 al Granada, que llegaba líder, encadenó su tercera victoria y subió del 8.º al 2.º puesto.",
+    "Con un gol en el 89', el Sabadell ganó 3-2 al Córdoba y subió del 9.º al 3.º puesto; Nicholas Gioacchini marcó dos.",
+    "Un gol en propia puerta en el 12' dio al Valladolid su primera victoria, 1-0 al Andorra, y lo sacó del descenso.",
+    "Córdoba, Eldense, Albacete y Ceuta cerraron la jornada 4 en descenso; los dos últimos, todavía sin puntos."
+  ],
+  "revision": "7d80fe31c5c9c7e6ca54e9ce8277c45d33f738feb905502ab5dc92abafba96e7",
+  "created_at": "2026-12-21T09:00:59.505172+00:00",
+  "archivo": true
+}

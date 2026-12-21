@@ -1,0 +1,16 @@
+{
+  "liga": "Segunda",
+  "temporada": "2026-27",
+  "jornada": 10,
+  "estilo": "futbol",
+  "lineas": [
+    "El Almería ganó 2-4 en el campo de la Real Sociedad B, encadenó siete victorias y siguió líder con 24 puntos.",
+    "El Castellón ganó 0-3 en Las Palmas y subió al 2.º puesto, a un punto del Almería; Las Palmas sumó cinco partidos sin ganar.",
+    "Iván Gil empató en el 90' el 1-1 del Eibar ante el Mallorca, que acabó con John Donald expulsado; el Eibar cayó al 3.º puesto.",
+    "Eder García marcó en el 83' el 0-1 del Córdoba en Leganés, que acabó con Álvaro Morata expulsado y encadenó cuatro derrotas.",
+    "Real Sociedad B, Cádiz, Ceuta y Albacete repitieron en los cuatro puestos de descenso; la Real Sociedad B y el Albacete, con cinco derrotas seguidas."
+  ],
+  "revision": "ecc8859de49a3e806e7606120afe9c3bbfc8303c481dbb82dc9a78dd3223b15b",
+  "created_at": "2026-12-21T09:01:18.339876+00:00",
+  "archivo": true
+}

@@ -1,0 +1,119 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Cuatro goles del Eibar antes del descanso",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Celta B 0-4 Eibar; al descanso 0-4; minutos 9', 13', 20', 43'",
+      "correccion": ""
+    },
+    {
+      "texto": "Dos de Jon Guruzeta",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Goleadores: Jon Guruzeta (Eibar, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar ganó 0-4 en el campo del Celta B",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Celta B 0-4 Eibar (14/09)",
+      "correccion": ""
+    },
+    {
+      "texto": "Cuarta victoria seguida del Eibar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Eibar, 4 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón remontó el 1-0 del Girona con dos goles en el 81' y el 86' y ganó 1-2",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Girona 1-2 Castellón; Girona 7'; Castellón 81', 86'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón siguió líder, con 13 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J5: 1.º Castellón 13 (1.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "Fuentes marcó los dos goles del 2-0 del Mallorca al Sabadell",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mallorca 2-0 Sabadell; Fuentes (Mallorca, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Mallorca subió del 7.º al 3.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J5: 3.º Mallorca (7.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sabadell cayó al 11.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J5: 11.º Sabadell (3.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "Siete de los 11 partidos acabaron con victoria visitante",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "La jornada en números: victorias visitantes 7 en 11 partidos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Oviedo ganó 0-3 en Valladolid",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Valladolid 0-3 Real Oviedo",
+      "correccion": ""
+    },
+    {
+      "texto": "El Oviedo subió del 15.º al 7.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J5: 7.º Real Oviedo (15.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Ceuta perdió 3-1 en Burgos",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Burgos 3-1 Ceuta",
+      "correccion": ""
+    },
+    {
+      "texto": "El Ceuta siguió último y sin puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J5: 22.º Ceuta 0 (22.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "Quinta derrota seguida del Ceuta",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Ceuta, 5 derrotas seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Albacete sumó su primer punto con un 1-1 en Granada",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Granada 1-1 Albacete; Albacete 1 punto (0 antes)",
+      "correccion": ""
+    }
+  ],
+  "jornada": 5,
+  "huella": "6bb6feaf74dc4c491b747d8659d2335f3b7011a638a82b63c008a8c5b2f85688",
+  "hecha": "2026-12-21T09:01:00.952243+00:00"
+}

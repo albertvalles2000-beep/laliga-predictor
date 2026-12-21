@@ -1,0 +1,16 @@
+{
+  "liga": "Primera",
+  "temporada": "2026-27",
+  "jornada": 9,
+  "estilo": "futbol",
+  "lineas": [
+    "Cinco jugadores distintos marcaron en el 2-5 del Barça en el campo del Betis, que era 3.º, y el líder llegó a nueve victorias seguidas.",
+    "El Atlético ganó 0-1 en el campo del Espanyol con un gol de Álex Baena en el 89' y encadenó cinco victorias.",
+    "Dos goles de Mbappé en el 4-1 al Sevilla subieron al Madrid al 3.º puesto, por delante del Betis.",
+    "Osasuna ganó 2-0 al Racing, con goles de Budimir y Osambela, y subió seis puestos, del 17.º al 11.º.",
+    "El Málaga perdió 2-5 ante la Real, con dos goles de Oyarzabal, y siguió último, con nueve partidos sin ganar."
+  ],
+  "revision": "d6c429da62ec291f5a5abdde57a4b5edabe8f325f0ab2ad51f25eaa902686f19",
+  "created_at": "2026-12-21T09:03:41.822343+00:00",
+  "archivo": true
+}

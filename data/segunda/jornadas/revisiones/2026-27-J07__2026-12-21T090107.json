@@ -1,0 +1,119 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Castellón ganó 0-2 en Leganés",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Leganés 0-2 Castellón",
+      "correccion": ""
+    },
+    {
+      "texto": "Expulsión de Jeremy Mellot (Castellón)",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Expulsados: Jeremy Mellot (Castellón)",
+      "correccion": ""
+    },
+    {
+      "texto": "Quinta victoria seguida del Castellón",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Castellón, 5 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón llegó a 19 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J7: Castellón 19",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar ganó 3-2 a Las Palmas",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Eibar 3-2 Las Palmas",
+      "correccion": ""
+    },
+    {
+      "texto": "Dos goles del Eibar en los primeros nueve minutos",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos Eibar: 6', 9', 62'",
+      "correccion": ""
+    },
+    {
+      "texto": "Sexta victoria seguida del Eibar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Eibar, 6 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar siguió a un punto del líder",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J7: 1.º Castellón 19; 2.º Eibar 18",
+      "correccion": ""
+    },
+    {
+      "texto": "Dos goles de Carlos Hernández en el 3-1 del Ceuta a la Real Sociedad B",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Ceuta 3-1 Real Sociedad B; Carlos Hernández (Ceuta, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "Primera victoria del Ceuta",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Antes de la jornada: Ceuta 1 punto en 6 partidos (cinco derrotas y un empate): sin victorias",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real Sociedad B acabó con dos expulsados",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Expulsados: Kazunari Kita, Arkaitz Mariezkurrena (Real Sociedad B)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería ganó 0-1 en el campo del Mallorca",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Mallorca 0-1 Almería",
+      "correccion": ""
+    },
+    {
+      "texto": "El Mallorca era 3.º y el Almería le quitó el puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Antes: Mallorca 3.º, Almería 4.º; tras J7: 3.º Almería, 6.º Mallorca",
+      "correccion": ""
+    },
+    {
+      "texto": "Cuarta victoria seguida del Almería",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Almería, 4 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "Jordi Cano marcó dos goles en el 2-3 del Andorra en Granada",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Granada 2-3 Andorra; Jordi Cano (Andorra, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "La victoria sacó al Andorra del descenso y lo subió al 17.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J7: 17.º Andorra (20.º antes)",
+      "correccion": ""
+    }
+  ],
+  "jornada": 7,
+  "huella": "68f2b7e599ab79c1b2c266048b5e715afd77d40c05fe6980ed6c7906369cffa9",
+  "hecha": "2026-12-21T09:01:07.039142+00:00"
+}

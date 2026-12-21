@@ -1,0 +1,119 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Castellón ganó 2-0 al Eibar",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Castellón 2-0 Eibar",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar era 3.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Antes de la jornada: Eibar 3.º con 23 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "Partido aplazado al 9 de diciembre",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Castellón 2-0 Eibar (09/12) — aplazado, se jugó el 09/12",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón cerró la jornada 13 líder con 30 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J13: 1.º Castellón 30",
+      "correccion": ""
+    },
+    {
+      "texto": "Miguel de la Fuente dio al Almería el 0-1 en Girona",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Girona 0-1 Almería; goleador Miguel de la Fuente",
+      "correccion": ""
+    },
+    {
+      "texto": "Décimo partido seguido sin perder del Almería",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Almería, 10 partidos sin perder",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería siguió 2.º, a un punto del líder",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J13: 2.º Almería 29 (2.º antes); 1.º Castellón 30",
+      "correccion": ""
+    },
+    {
+      "texto": "Curro y Alex Fores remontaron el gol del Celta B en el 2-1 del Burgos",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Burgos 2-1 Celta B; al descanso 0-1; goleadores Curro, Alex Fores (Burgos); Alvaro Marin (Celta B)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Burgos subió del 8.º al 3.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J13: 3.º Burgos (8.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "Tercera victoria seguida del Albacete, 1-3 en Leganés",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Leganés 1-3 Albacete; rachas: Albacete, 3 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Leganés quedó en descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J13: 19.º Leganés (17.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Leganés sumó siete partidos sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Leganés, 7 partidos sin ganar",
+      "correccion": ""
+    },
+    {
+      "texto": "El Tenerife ganó 0-2 en Granada",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Granada 0-2 Tenerife (09/12) — aplazado",
+      "correccion": ""
+    },
+    {
+      "texto": "El Andorra ganó 1-0 al Mallorca",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Andorra 1-0 Mallorca (09/12) — aplazado",
+      "correccion": ""
+    },
+    {
+      "texto": "Los dos partidos, aplazados al 9 de diciembre",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Ambos con la nota «aplazado, se jugó el 09/12»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Mallorca jugó casi todo el partido con diez",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Expulsados: Aboubaka Soumahoro (Mallorca); «Cómo fue»: «un Mallorca que jugó casi todo el partido con diez», roja en el primer cuarto de hora",
+      "correccion": ""
+    }
+  ],
+  "jornada": 13,
+  "huella": "a007ba905262d7968c84c378ac66acb5e014a1afb2d23715550dffb26d1ce215",
+  "hecha": "2026-12-21T09:01:26.970105+00:00"
+}

@@ -1,0 +1,98 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Mbappé marcó los dos goles del 1-2 del Madrid en el campo del Barça, el segundo en el 87'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Barcelona 1-2 Real Madrid; Mbappé (2); Real Madrid 41', 87'",
+      "correccion": ""
+    },
+    {
+      "texto": "El líder perdió por primera vez",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Antes: Barcelona 27 puntos en 9 partidos (9 victorias seguidas); derrota 1-2",
+      "correccion": ""
+    },
+    {
+      "texto": "Julián Álvarez dio al Atlético el 1-0 ante el Dépor",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Atlético de Madrid 1-0 Deportivo; Julián Álvarez 48'",
+      "correccion": ""
+    },
+    {
+      "texto": "Fue la sexta victoria seguida del Atlético",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Atlético de Madrid, 6 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Atlético quedó a dos puntos del Barça",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Barcelona 27; Atlético de Madrid 25",
+      "correccion": ""
+    },
+    {
+      "texto": "El Elche salió del descenso con el 0-3 en el campo del Rayo",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Rayo Vallecano 0-3 Elche; Clasificación: 15.º (18.º, sube 3) Elche",
+      "correccion": ""
+    },
+    {
+      "texto": "El Espanyol entró en descenso tras perder 2-1 con el Racing",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Racing 2-1 Espanyol; Clasificación: 18.º (16.º, baja 2) Espanyol",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real ganó 2-1 al Levante",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Real Sociedad 2-1 Levante",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real sumó cuatro victorias seguidas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Real Sociedad, 4 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real se mantuvo 5.º, a un punto del Betis",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 5.º (5.º) Real Sociedad 19; 4.º Real Betis 20",
+      "correccion": ""
+    },
+    {
+      "texto": "El Betis empató 0-0 en el campo del Celta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Celta de Vigo 0-0 Real Betis",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga ganaba en el campo del Alavés hasta que Aitor Mañas empató 1-1 en el 89'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Alavés 1-1 Málaga; al descanso 0-1; Málaga 44'; Alavés 89', Aitor Mañas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga llegó a diez partidos sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Málaga, 10 partidos sin ganar",
+      "correccion": ""
+    }
+  ],
+  "jornada": 10,
+  "huella": "d86a11a8c1a5c1758117e13921dfb5c03af94987aacd788f33701923d440ddb3",
+  "hecha": "2026-12-21T09:03:43.451374+00:00"
+}

@@ -1,0 +1,105 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Castellón ganó 4-0 al Sporting",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Castellón 4-0 Sporting Gijón",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón recuperó el liderato",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J11: 1.º Castellón (2.º antes); fue líder tras las jornadas 4 a 7 (paquetes J04-J07)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sporting llegaba 4.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Antes de la jornada: Sporting Gijón 4.º con 19 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "Dos goles de Adam Jakobsen",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Adam Jakobsen (Castellón, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería ganaba 2-0 al Oviedo y acabó 2-2",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Almería 2-2 Real Oviedo; al descanso 2-0; Almería 16', 27'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería encajó en el 87' y en el 90'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos Real Oviedo: 87', 90' (propia puerta)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería perdió el liderato por un punto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J11: 1.º Castellón 26; 2.º Almería 25 (1.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "Vladyslav Vanat marcó tres goles en el 5-1 del Girona al Celta B",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Girona 5-1 Celta B; Vladyslav Vanat (Girona, 3)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Celta B ya perdía 4-0 al descanso",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Al descanso: 4-0",
+      "correccion": ""
+    },
+    {
+      "texto": "24 remates y 16 córners del Córdoba",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros: Córdoba 24 (11); córners 16-2",
+      "correccion": ""
+    },
+    {
+      "texto": "El Córdoba ganó 2-0 al Eibar con goles de Eder García y Percan",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Córdoba 2-0 Eibar; goleadores Eder García, Percan",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar era 3.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Antes de la jornada: Eibar 3.º con 22 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "Primera victoria del Albacete, 2-0 al Eldense",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Albacete 2-0 Eldense; antes: 1 punto en 10 partidos (sin victorias)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Albacete cerró la jornada último con cuatro puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J11: 22.º Albacete 4",
+      "correccion": ""
+    }
+  ],
+  "jornada": 11,
+  "huella": "2e718817720f636e9d1503280eb364d373f2f192b1e22b1080992e106f102141",
+  "hecha": "2026-12-21T09:01:19.886312+00:00"
+}

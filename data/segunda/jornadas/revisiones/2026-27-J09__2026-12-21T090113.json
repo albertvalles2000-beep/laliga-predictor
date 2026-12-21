@@ -1,0 +1,112 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Almería marcó tres goles en nueve minutos ante el Leganés",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos Almería: 52', 57', 61'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería ganó 3-0",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Almería 3-0 Leganés",
+      "correccion": ""
+    },
+    {
+      "texto": "Sexta victoria seguida del Almería",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Almería, 6 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería pasó al liderato",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J9: 1.º Almería 21 (3.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "Carlos Domínguez marcó dos goles en el 3-1 del Oviedo al Eibar",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Real Oviedo 3-1 Eibar; Carlos Domínguez (Real Oviedo, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar llegaba líder y cayó al 2.º, empatado a 21 puntos con el Almería",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Antes: Eibar 1.º con 21; tras J9: 2.º Eibar 21, 1.º Almería 21",
+      "correccion": ""
+    },
+    {
+      "texto": "El Andorra era 20.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Antes de la jornada: Andorra 20.º con 7 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Andorra ganó 1-0 al Castellón con un gol de Moró Sidibe en el 13'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Andorra 1-0 Castellón; Andorra 13'; único goleador: Moró Sidibe",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón quedó 3.º, a un punto de la cabeza",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J9: 3.º Castellón 20; 1.º Almería 21",
+      "correccion": ""
+    },
+    {
+      "texto": "Adrián Arnun marcó dos goles en el 5-0 del Valladolid al Albacete",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Valladolid 5-0 Albacete; Adrián Arnun (Valladolid, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Albacete siguió último con un punto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J9: 22.º Albacete 1 (22.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "Cuatro derrotas seguidas del Albacete",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Albacete, 4 derrotas seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real Sociedad B perdió 4-1 en el campo del Celta B",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Celta B 4-1 Real Sociedad B",
+      "correccion": ""
+    },
+    {
+      "texto": "Cuatro derrotas seguidas de la Real Sociedad B",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Real Sociedad B, 4 derrotas seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real Sociedad B entró en descenso, 19.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J9: 19.º Real Sociedad B (16.º antes)",
+      "correccion": ""
+    }
+  ],
+  "jornada": 9,
+  "huella": "6015a2a97d2f646506df68bb04c4f74a5a1056c29ea5ed18c6ce3ef94f93addb",
+  "hecha": "2026-12-21T09:01:13.105237+00:00"
+}

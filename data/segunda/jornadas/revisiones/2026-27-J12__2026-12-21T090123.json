@@ -1,0 +1,105 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Castellón y Almería empataron 1-1, en Burgos y en Eibar",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Burgos 1-1 Castellón; Eibar 1-1 Almería",
+      "correccion": ""
+    },
+    {
+      "texto": "Castellón y Almería cerraron la jornada 1.º y 2.º, separados por un punto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J12: 1.º Castellón 27; 2.º Almería 26",
+      "correccion": ""
+    },
+    {
+      "texto": "El Granada ganó 0-2 en el campo del Eldense",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Eldense 0-2 Granada",
+      "correccion": ""
+    },
+    {
+      "texto": "Cinco victorias seguidas del Granada",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Granada, 5 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Granada subió al 4.º, con los mismos 23 puntos que el Eibar",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J12: 4.º Granada 23 (5.º antes); 3.º Eibar 23",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real Sociedad B, 20.º, ganó 1-0 al Girona, 4.º",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Real Sociedad B 1-0 Girona; antes: Real Sociedad B 20.º, Girona 4.º",
+      "correccion": ""
+    },
+    {
+      "texto": "Gol en el 86'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos Real Sociedad B: 86'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Girona acabó con David López expulsado",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Expulsados: David López (Girona)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Andorra empató 2-2 en Tenerife con goles en el 83' y el 88'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Tenerife 2-2 Andorra; Andorra 83', 88'",
+      "correccion": ""
+    },
+    {
+      "texto": "Tres expulsados, uno de ellos Lautaro De León",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Expulsados: Dani Martín (Tenerife); Jesús Owono, Lautaro De León (Andorra)",
+      "correccion": ""
+    },
+    {
+      "texto": "Lautaro De León había marcado",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Goleadores: Lautaro De León (Andorra)",
+      "correccion": ""
+    },
+    {
+      "texto": "Dos goles en propia puerta dieron al Albacete el 2-1 ante el Sabadell",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Albacete 2-1 Sabadell; Albacete 10' (propia puerta), 38' (propia puerta)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sabadell remató 25 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros: Sabadell 25 (5)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Albacete salió del último puesto, que pasó al Ceuta",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J12: 21.º Albacete (22.º antes); 22.º Ceuta (21.º antes)",
+      "correccion": ""
+    }
+  ],
+  "jornada": 12,
+  "huella": "d52cd0f658d4f9604b71a78c735963b1b12a714a9a4790287c5ca8f904cdc2b0",
+  "hecha": "2026-12-21T09:01:23.397826+00:00"
+}

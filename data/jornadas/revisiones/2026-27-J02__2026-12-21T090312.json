@@ -1,0 +1,98 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Barça ganó 0-5 en el campo del Elche",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Elche 0-5 Barcelona",
+      "correccion": ""
+    },
+    {
+      "texto": "Fermín y Raphinha marcaron dos goles cada uno",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Goleadores: Fermín López (2); Raphinha (2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça pasó del 5.º puesto al liderato",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 1.º (5.º, sube 4) Barcelona",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid ganó 1-2 en el campo del Espanyol con un gol en el 90'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Espanyol 1-2 Real Madrid; Real Madrid 9', 90'; al descanso 1-1",
+      "correccion": ""
+    },
+    {
+      "texto": "El Espanyol bajó cinco puestos, hasta el 8.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 8.º (3.º, baja 5) Espanyol",
+      "correccion": ""
+    },
+    {
+      "texto": "El Athletic y la Real seguían sin puntos tras dos jornadas y cerraron la tabla",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 19.º Real Sociedad 0 puntos; 20.º Athletic Club 0 puntos, 2 partidos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Athletic perdió 1-3 con el Sevilla",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Athletic Club 1-3 Sevilla",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real perdió 1-0 en el campo del Betis",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Real Betis 1-0 Real Sociedad",
+      "correccion": ""
+    },
+    {
+      "texto": "Enes Ünal marcó en el 81' y el Getafe ganó 1-0 al Racing",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Getafe 1-0 Racing; Getafe 81', Enes Ünal",
+      "correccion": ""
+    },
+    {
+      "texto": "El Getafe subió diez puestos, hasta el 9.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 9.º (19.º, sube 10) Getafe",
+      "correccion": ""
+    },
+    {
+      "texto": "Cinco de los diez partidos acabaron en empate",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "La jornada en números: Empates: 5",
+      "correccion": ""
+    },
+    {
+      "texto": "El Atlético y el Villarreal empataron 2-2",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Atlético de Madrid 2-2 Villarreal",
+      "correccion": ""
+    },
+    {
+      "texto": "Los cuatro goles del Atlético-Villarreal llegaron en la segunda parte",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Al descanso 0-0; minutos 59', 85', 66', 78'",
+      "correccion": ""
+    }
+  ],
+  "jornada": 2,
+  "huella": "a484d8d8d5680d8f1f5e725ce56c2a0958609742a2a19f28b5013999cc0fffd4",
+  "hecha": "2026-12-21T09:03:12.908459+00:00"
+}

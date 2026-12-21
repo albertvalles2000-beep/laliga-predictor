@@ -1,0 +1,105 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Barça levantó un 0-2 ante el Villarreal y ganó 3-2",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Barcelona 3-2 Villarreal; al descanso 0-2; Villarreal 5', 7'",
+      "correccion": ""
+    },
+    {
+      "texto": "Fermín López marcó un gol y fue expulsado",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Goleadores: Fermín López (Barcelona); Expulsados: Fermín López (Barcelona)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça siguió líder, tres puntos por delante del Madrid",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 1.º Barcelona 36; 2.º Real Madrid 33",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid perdía desde el 6' ante el Celta",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Real Madrid 2-1 Celta; Celta 6', Pablo Durán; al descanso 0-1",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid ganó 2-1 con goles de Bellingham y Carlos Espí",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Goleadores: Jude Bellingham, Carlos Espí (Real Madrid)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid encadenó seis victorias",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Real Madrid, 6 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "Un 0-1 en el campo del Rayo sacó al Valencia del descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Rayo Vallecano 0-1 Valencia; Clasificación: 16.º (19.º, sube 3) Valencia",
+      "correccion": ""
+    },
+    {
+      "texto": "El Getafe entró en descenso, 18.º, tras perder 0-3 con el Atlético",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Getafe 0-3 Atlético de Madrid; Clasificación: 18.º (14.º, baja 4) Getafe",
+      "correccion": ""
+    },
+    {
+      "texto": "Yassir Zabiri marcó dos goles en el 3-2 a la Real",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Racing 3-2 Real Sociedad; Yassir Zabiri (Racing, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real remató 31 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros (a puerta): Real Sociedad 31 (7)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Racing subió al 8.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 8.º (10.º, sube 2) Racing",
+      "correccion": ""
+    },
+    {
+      "texto": "Osasuna ganó 1-0 al Málaga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Osasuna 1-0 Málaga",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga no remató a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros (a puerta): Málaga 5 (0)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga cerró la tabla con cinco puntos, siete menos que el Rayo, 17.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 20.º Málaga 5; 17.º Rayo Vallecano 12",
+      "correccion": ""
+    }
+  ],
+  "jornada": 13,
+  "huella": "2ee7146391bc2025ad1a0ac6b2c557dd7e44e43c31516bbbb8ffc06d5684e6df",
+  "hecha": "2026-12-21T09:03:54.961262+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "liga": "Segunda",
+  "temporada": "2026-27",
+  "jornada": 11,
+  "estilo": "futbol",
+  "lineas": [
+    "El Castellón recuperó el liderato con un 4-0 al Sporting, que llegaba 4.º, con dos goles de Adam Jakobsen.",
+    "Un 2-0 a favor ante el Oviedo acabó en 2-2 para el Almería, que encajó en el 87' y en el 90' y perdió el liderato por un punto.",
+    "Vladyslav Vanat marcó tres goles en el 5-1 del Girona al Celta B, que ya perdía 4-0 al descanso.",
+    "Con 24 remates y 16 córners, el Córdoba ganó 2-0 al Eibar, que era 3.º, con goles de Eder García y Percan.",
+    "El Albacete logró su primera victoria, 2-0 al Eldense, aunque cerró la jornada último con cuatro puntos."
+  ],
+  "revision": "2e718817720f636e9d1503280eb364d373f2f192b1e22b1080992e106f102141",
+  "created_at": "2026-12-21T09:01:21.690237+00:00",
+  "archivo": true
+}

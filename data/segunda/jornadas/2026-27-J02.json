@@ -1,0 +1,16 @@
+{
+  "liga": "Segunda",
+  "temporada": "2026-27",
+  "jornada": 2,
+  "estilo": "futbol",
+  "lineas": [
+    "El Tenerife subió al liderato tras ganar 1-0 al Almería, que era 2.º, con un gol de Enric Gallego en el 32'.",
+    "El Celta B remontó un 0-2 al Andorra, que llegaba líder, y ganó 4-2 con tres goles desde el 87'; el Andorra cayó al 8.º puesto.",
+    "Las Palmas ganó 0-2 en Ceuta con goles de Taisei Miyashiro y Manu Fuster y subió al 2.º puesto, con los mismos seis puntos que el líder.",
+    "Un gol de Ismaël Gharbi en el 19' dio al Leganés el 0-1 en Oviedo, pese a la expulsión de Raúl Fernández y a los 24 remates del Oviedo.",
+    "Albacete, Valladolid y Ceuta cerraron la segunda jornada sin puntos y en tres de los cuatro puestos de descenso."
+  ],
+  "revision": "8e72e307a57fcba4d9d8eadbf7e09f4480b895ce3f2521f70391d4d35ead9a6e",
+  "created_at": "2026-12-21T09:00:53.256878+00:00",
+  "archivo": true
+}

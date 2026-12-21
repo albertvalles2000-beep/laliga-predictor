@@ -1,0 +1,112 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Tenerife ganó 1-0 al Almería",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete J2: Tenerife 1-0 Almería",
+      "correccion": ""
+    },
+    {
+      "texto": "El Tenerife subió al liderato",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J2: 1.º Tenerife (3.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería era 2.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Antes de la jornada: Almería 2.º con 3 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "Gol de Enric Gallego en el 32'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos Tenerife 32'; único goleador: Enric Gallego",
+      "correccion": ""
+    },
+    {
+      "texto": "El Celta B remontó un 0-2 al Andorra y ganó 4-2",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Celta B 4-2 Andorra; Andorra 49', 52'; Celta B 55', 87', 90', 90'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Andorra llegaba líder",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Antes de la jornada: Andorra 1.º con 3 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "Tres goles del Celta B desde el 87'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos Celta B: 87', 90', 90'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Andorra cayó al 8.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J2: 8.º Andorra (1.º antes, baja 7)",
+      "correccion": ""
+    },
+    {
+      "texto": "Las Palmas ganó 0-2 en Ceuta con goles de Taisei Miyashiro y Manu Fuster",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Ceuta 0-2 Las Palmas; goleadores Taisei Miyashiro, Manu Fuster",
+      "correccion": ""
+    },
+    {
+      "texto": "Las Palmas subió al 2.º puesto con los mismos seis puntos que el líder",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J2: 1.º Tenerife 6; 2.º Las Palmas 6 (6.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "Gol de Ismaël Gharbi en el 19' para el 0-1 del Leganés en Oviedo",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Real Oviedo 0-1 Leganés; Leganés 19'; goleador Ismaël Gharbi",
+      "correccion": ""
+    },
+    {
+      "texto": "Expulsión de Raúl Fernández (Leganés)",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Expulsados: Raúl Fernández (Leganés)",
+      "correccion": ""
+    },
+    {
+      "texto": "24 remates del Oviedo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros: Real Oviedo 24 (5)",
+      "correccion": ""
+    },
+    {
+      "texto": "Albacete, Valladolid y Ceuta cerraron la jornada sin puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J2: Albacete 0, Valladolid 0, Ceuta 0",
+      "correccion": ""
+    },
+    {
+      "texto": "Albacete, Valladolid y Ceuta, en tres de los cuatro puestos de descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J2: 20.º Albacete, 21.º Valladolid, 22.º Ceuta (19.º Eldense)",
+      "correccion": ""
+    }
+  ],
+  "jornada": 2,
+  "huella": "8e72e307a57fcba4d9d8eadbf7e09f4480b895ce3f2521f70391d4d35ead9a6e",
+  "hecha": "2026-12-21T09:00:51.600443+00:00"
+}

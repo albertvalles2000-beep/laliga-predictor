@@ -1,0 +1,84 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Cinco jugadores distintos marcaron en el 2-5 del Barça en el campo del Betis",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Real Betis 2-5 Barcelona; Rodri, Gabriel Jesus, Lamine Yamal, Dani Olmo, Eric García",
+      "correccion": ""
+    },
+    {
+      "texto": "El Betis era 3.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Antes de la jornada: Real Betis 3.º con 19 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "El líder llegó a nueve victorias seguidas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Barcelona, 9 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Atlético ganó 0-1 en el campo del Espanyol con un gol de Álex Baena en el 89'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Espanyol 0-1 Atlético de Madrid; Atlético 89', Álex Baena",
+      "correccion": ""
+    },
+    {
+      "texto": "El Atlético encadenó cinco victorias",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Atlético de Madrid, 5 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "Mbappé marcó dos goles en el 4-1 al Sevilla",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Real Madrid 4-1 Sevilla; Kylian Mbappé (2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid subió al 3.º puesto, por delante del Betis",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 3.º (4.º) Real Madrid; 4.º (3.º) Real Betis",
+      "correccion": ""
+    },
+    {
+      "texto": "Osasuna ganó 2-0 al Racing con goles de Budimir y Osambela",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Osasuna 2-0 Racing; Ante Budimir, Asier Osambela",
+      "correccion": ""
+    },
+    {
+      "texto": "Osasuna subió seis puestos, del 17.º al 11.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 11.º (17.º, sube 6) Osasuna",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga perdió 2-5 ante la Real, con dos goles de Oyarzabal",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Málaga 2-5 Real Sociedad; Mikel Oyarzabal (2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga siguió último, con nueve partidos sin ganar",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 20.º (20.º) Málaga; Rachas: Málaga, 9 partidos sin ganar",
+      "correccion": ""
+    }
+  ],
+  "jornada": 9,
+  "huella": "d6c429da62ec291f5a5abdde57a4b5edabe8f325f0ab2ad51f25eaa902686f19",
+  "hecha": "2026-12-21T09:03:39.698655+00:00"
+}

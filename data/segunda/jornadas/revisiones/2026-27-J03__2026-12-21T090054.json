@@ -1,0 +1,105 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Gol de Percan en el 2' para el Córdoba",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Córdoba 2'; único goleador del Córdoba: Percan",
+      "correccion": ""
+    },
+    {
+      "texto": "El Granada remontó y ganó 1-3 en Córdoba",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Córdoba 1-3 Granada; al descanso 1-0",
+      "correccion": ""
+    },
+    {
+      "texto": "Tres tantos del Granada desde el 65'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos Granada: 65', 89', 90'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Granada pasó del 4.º puesto al liderato",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J3: 1.º Granada (4.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "Yáser Asprilla marcó dos goles en el 5-2 del Girona a Las Palmas",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Girona 5-2 Las Palmas; Yáser Asprilla (Girona, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "Las Palmas llegaba 2.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Antes de la jornada: Las Palmas 2.º con 6 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "Las Palmas acabó con Jesé expulsado",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Expulsados: Jesé (Las Palmas)",
+      "correccion": ""
+    },
+    {
+      "texto": "Alejo Sarco dio al Sporting el 0-1 en el campo del Tenerife",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Tenerife 0-1 Sporting Gijón; goleador Alejo Sarco",
+      "correccion": ""
+    },
+    {
+      "texto": "El Tenerife perdió el liderato y cayó al 6.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J3: 6.º Tenerife (1.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar ganó 0-1 en Andorra con un gol de Aleix Garrido",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Andorra 0-1 Eibar; goleador Aleix Garrido",
+      "correccion": ""
+    },
+    {
+      "texto": "Expulsión de Jon Magunacelaya (Eibar)",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Expulsados: Jon Magunacelaya (Eibar)",
+      "correccion": ""
+    },
+    {
+      "texto": "28 remates del Andorra",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros: Andorra 28 (5)",
+      "correccion": ""
+    },
+    {
+      "texto": "Albacete y Ceuta sumaron su tercera derrota seguida",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Albacete, 3 derrotas seguidas; Ceuta, 3 derrotas seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "Albacete y Ceuta, los únicos equipos sin puntos tras la jornada 3",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J3: solo Albacete (0) y Ceuta (0) sin puntos",
+      "correccion": ""
+    }
+  ],
+  "jornada": 3,
+  "huella": "a1c2c647c6b287ee48db850a58e899c5636f1c8659f78b6f69b5ac61ece3912a",
+  "hecha": "2026-12-21T09:00:54.879740+00:00"
+}

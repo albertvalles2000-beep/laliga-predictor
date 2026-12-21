@@ -1,0 +1,16 @@
+{
+  "liga": "Segunda",
+  "temporada": "2026-27",
+  "jornada": 5,
+  "estilo": "futbol",
+  "lineas": [
+    "Con cuatro goles antes del descanso, dos de Jon Guruzeta, el Eibar ganó 0-4 en el campo del Celta B y sumó su cuarta victoria seguida.",
+    "El Castellón remontó el 1-0 del Girona con dos goles en el 81' y el 86', ganó 1-2 y siguió líder, ya con 13 puntos.",
+    "Fuentes marcó los dos goles del 2-0 del Mallorca al Sabadell; el Mallorca subió del 7.º al 3.º puesto y el Sabadell cayó al 11.º.",
+    "Siete de los 11 partidos acabaron con victoria visitante, entre ellos el 0-3 del Oviedo en Valladolid, que lo subió del 15.º al 7.º puesto.",
+    "El Ceuta siguió último y sin puntos tras perder 3-1 en Burgos, su quinta derrota seguida; el Albacete sumó su primer punto con un 1-1 en Granada."
+  ],
+  "revision": "6bb6feaf74dc4c491b747d8659d2335f3b7011a638a82b63c008a8c5b2f85688",
+  "created_at": "2026-12-21T09:01:02.444751+00:00",
+  "archivo": true
+}

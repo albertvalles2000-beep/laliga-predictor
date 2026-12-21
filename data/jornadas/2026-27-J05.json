@@ -1,0 +1,16 @@
+{
+  "liga": "Primera",
+  "temporada": "2026-27",
+  "jornada": 5,
+  "estilo": "futbol",
+  "lineas": [
+    "Lamine Yamal marcó dos goles en el 2-4 del Barça en el campo del Levante, la quinta victoria seguida del líder.",
+    "Con dos goles de Mbappé en el 4-1 al Rayo, el Madrid subió al 2.º puesto, a tres puntos del Barça.",
+    "El Villarreal entró en descenso, 18.º, tras su tercera derrota seguida, 1-2 con el Betis, que subió al 3.º puesto.",
+    "El Racing ganó 2-1 al Alavés, que llegaba 2.º y bajó al 4.º, con dos goles de Yassir Zabiri.",
+    "Sin un tiro entre los palos, el Valencia perdió 1-0 en el campo del Sevilla, sumó cuatro derrotas seguidas y siguió último con un punto."
+  ],
+  "revision": "60cef1f2befaa67e97871b4bc2eae7c682ebcb83b5a0133448dc7239fe827841",
+  "created_at": "2026-12-21T09:03:26.452911+00:00",
+  "archivo": true
+}

@@ -1,0 +1,112 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Raphinha hizo tres goles en el 7-2 al Racing",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Barcelona 7-2 Racing; Raphinha (Barcelona, 3)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça sacó 18 córners a cero",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Córners: 18-0",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça sumó seis victorias en seis jornadas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Barcelona, 6 victorias seguidas; 18 puntos en 6 partidos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valencia ganó por primera vez",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Antes: Valencia 1 punto en 5 partidos (sin victorias); gana 0-1",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valencia ganó 0-1 en el campo del Alavés con un gol de Luis Rioja en el 78'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Alavés 0-1 Valencia; Valencia 78', Luis Rioja",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valencia dejó el último puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 18.º (20.º, sube 2) Valencia",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal ganó 1-3 en el campo del Málaga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Málaga 1-3 Villarreal",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal salió del descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 15.º (18.º, sube 3) Villarreal",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga quedó 19.º, con seis partidos sin ganar",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 19.º Málaga; Rachas: Málaga, 6 partidos sin ganar",
+      "correccion": ""
+    },
+    {
+      "texto": "El Elche igualó el 0-2 del descanso",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Elche 2-3 Real Madrid: al descanso 0-2; Elche 71', 83'; Madrid 25', 33', 90'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Elche perdió 2-3 con un gol del Madrid en el 90'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos de los goles: Real Madrid 25', 33', 90'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Elche terminó último, con seis partidos sin ganar",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 20.º Elche; Rachas: Elche, 6 partidos sin ganar",
+      "correccion": ""
+    },
+    {
+      "texto": "Roger Brugué marcó dos goles en el 3-1 del Levante al Athletic",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Levante 3-1 Athletic Club; Roger Brugué (Levante, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante-Athletic fue aplazado al 21 de octubre",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Partidos: «aplazado, se jugó el 21/10»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante subió cinco puestos, hasta el 8.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 8.º (13.º, sube 5) Levante",
+      "correccion": ""
+    }
+  ],
+  "jornada": 6,
+  "huella": "5d24275ecf45bf2798a4f560d5bc21bb17276997871bcebd170ff4f8e9a063dc",
+  "hecha": "2026-12-21T09:03:28.238243+00:00"
+}

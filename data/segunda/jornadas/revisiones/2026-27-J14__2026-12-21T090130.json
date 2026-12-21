@@ -1,0 +1,126 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Gol de Adam Jakobsen en el 67' para el 0-1 del Castellón en Valladolid",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Valladolid 0-1 Castellón; Castellón 67'; goleador Adam Jakobsen",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón siguió líder, un punto por delante del Almería",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J14: 1.º Castellón 33; 2.º Almería 32",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería venció 2-1 al Andorra",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Almería 2-1 Andorra",
+      "correccion": ""
+    },
+    {
+      "texto": "El Leganés ganaba 3-0 al Burgos al descanso y acabó 3-1",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Leganés 3-1 Burgos; al descanso 3-0",
+      "correccion": ""
+    },
+    {
+      "texto": "El Burgos era 3.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Antes de la jornada: Burgos 3.º con 24 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Leganés salió del descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J14: 16.º Leganés (19.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Burgos cayó al 6.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J14: 6.º Burgos",
+      "correccion": ""
+    },
+    {
+      "texto": "Sergi Darder marcó dos goles para el Mallorca",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Sergi Darder (Mallorca, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Mallorca perdía 1-3 con el Córdoba y empató 3-3",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Mallorca 3-3 Córdoba; Córdoba 3', 52', 75'; Mallorca 63', 83', 90' (1-3 tras el 75')",
+      "correccion": ""
+    },
+    {
+      "texto": "Tantos del Mallorca en el 83' y el 90'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos Mallorca: 63', 83', 90'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Albacete ganó 1-0 al Celta B con un gol en propia puerta en el 10'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Albacete 1-0 Celta B; Albacete 10' (propia puerta)",
+      "correccion": ""
+    },
+    {
+      "texto": "Cuatro victorias seguidas del Albacete",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Albacete, 4 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Albacete siguió en descenso, 20.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J14: 20.º Albacete (21.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "Granada y Girona subieron al 3.º y al 4.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J14: 3.º Granada (5.º antes); 4.º Girona (8.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "Granada 1-0 Las Palmas y Real Oviedo 1-2 Girona",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete J14: Granada 1-0 Las Palmas; Real Oviedo 1-2 Girona",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar bajó al 5.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J14: 5.º Eibar (4.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "Seis partidos sin ganar del Eibar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Eibar, 6 partidos sin ganar",
+      "correccion": ""
+    }
+  ],
+  "jornada": 14,
+  "huella": "c6f8172433ea78fb9ac25d54328fe1421f4ffcfb54911c64368f7aa51a18fe0a",
+  "hecha": "2026-12-21T09:01:30.316163+00:00"
+}

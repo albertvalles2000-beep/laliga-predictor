@@ -1,0 +1,16 @@
+{
+  "liga": "Segunda",
+  "temporada": "2026-27",
+  "jornada": 9,
+  "estilo": "futbol",
+  "lineas": [
+    "El Almería marcó tres goles en nueve minutos ante el Leganés, ganó 3-0 con su sexta victoria seguida y pasó al liderato.",
+    "Carlos Domínguez marcó dos goles en el 3-1 del Oviedo al Eibar, que llegaba líder y cayó al 2.º puesto, empatado a 21 puntos con el Almería.",
+    "El Andorra, que era 20.º, ganó 1-0 al Castellón con un gol de Moró Sidibe en el 13' y lo dejó 3.º, a un punto de la cabeza.",
+    "Adrián Arnun marcó dos goles en el 5-0 del Valladolid al Albacete, que siguió último con un punto y cuatro derrotas seguidas.",
+    "La Real Sociedad B perdió 4-1 en el campo del Celta B, sumó cuatro derrotas seguidas y entró en descenso, en el 19.º puesto."
+  ],
+  "revision": "6015a2a97d2f646506df68bb04c4f74a5a1056c29ea5ed18c6ce3ef94f93addb",
+  "created_at": "2026-12-21T09:01:14.999251+00:00",
+  "archivo": true
+}

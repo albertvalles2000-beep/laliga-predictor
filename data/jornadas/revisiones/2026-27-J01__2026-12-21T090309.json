@@ -1,0 +1,105 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Mbappé hizo tres goles en el 4-1 del Madrid a la Real",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Partidos: Real Madrid 4-1 Real Sociedad; Kylian Mbappé (Real Madrid, 3)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid-Real fue un partido aplazado que se jugó el 26 de agosto",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Partidos: «aplazado, se jugó el 26/08»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid cerró la jornada como líder",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 1.º Real Madrid, 3 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Alavés empezó la liga ganando 3-0 al Getafe",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Alavés 3-0 Getafe; antes, sin partidos",
+      "correccion": ""
+    },
+    {
+      "texto": "Los tres goles del Alavés llegaron a partir del 73'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos de los goles: Alavés 73', 90', 90'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Alavés terminó la jornada 2.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 2.º Alavés",
+      "correccion": ""
+    },
+    {
+      "texto": "Roberto Fernández marcó dos goles en el 3-0 del Espanyol al Levante",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Partidos: Espanyol 3-0 Levante; Roberto Fernández (Espanyol, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante no tiró ni una vez entre los palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros (a puerta): Levante 4 (0)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante quedó último",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 20.º Levante",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal levantó antes del descanso el 2-0 del Racing",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Racing 2-2 Villarreal: Racing 21', 34'; Villarreal 45', 46'; al descanso 2-2",
+      "correccion": ""
+    },
+    {
+      "texto": "Los goles del Villarreal fueron de Pape Gueye y Pépé",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Goleadores: Pape Gueye, Nicolas Pépé (Villarreal)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Racing-Villarreal acabó 2-2",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Racing 2-2 Villarreal",
+      "correccion": ""
+    },
+    {
+      "texto": "El Celta-Osasuna, aplazado al 27 de agosto, acabó 1-2",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Celta de Vigo 1-2 Osasuna, «aplazado, se jugó el 27/08»",
+      "correccion": ""
+    },
+    {
+      "texto": "Barja y Budimir marcaron después del 1-0 de Aspas",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: Aspas 14'; Barja y Budimir 54', 64'",
+      "correccion": ""
+    }
+  ],
+  "jornada": 1,
+  "huella": "6d11bfb4935f9f13e6444a6a81ac2cfb7d263dbf4385a7fa1d10fdc0346bd0f1",
+  "hecha": "2026-12-21T09:03:09.444637+00:00"
+}

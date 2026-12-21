@@ -1,0 +1,105 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Almería ganó 2-4 en el campo de la Real Sociedad B",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Real Sociedad B 2-4 Almería",
+      "correccion": ""
+    },
+    {
+      "texto": "Siete victorias seguidas del Almería",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Almería, 7 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería siguió líder con 24 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J10: 1.º Almería 24 (1.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón ganó 0-3 en Las Palmas",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Las Palmas 0-3 Castellón",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón subió al 2.º, a un punto del Almería",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J10: 2.º Castellón 23 (3.º antes); 1.º Almería 24",
+      "correccion": ""
+    },
+    {
+      "texto": "Las Palmas sumó cinco partidos sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Las Palmas, 5 partidos sin ganar",
+      "correccion": ""
+    },
+    {
+      "texto": "Iván Gil empató en el 90' el 1-1 del Eibar ante el Mallorca",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Eibar 1-1 Mallorca; Eibar 90'; único goleador del Eibar: Iván Gil",
+      "correccion": ""
+    },
+    {
+      "texto": "El Mallorca acabó con John Donald expulsado",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Expulsados: John Donald (Mallorca)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar cayó al 3.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J10: 3.º Eibar (2.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "Eder García marcó en el 83' el 0-1 del Córdoba en Leganés",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Leganés 0-1 Córdoba; Córdoba 83'; goleador Eder García",
+      "correccion": ""
+    },
+    {
+      "texto": "El Leganés acabó con Álvaro Morata expulsado",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Expulsados: Álvaro Morata (Leganés)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Leganés encadenó cuatro derrotas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Leganés, 4 derrotas seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "Real Sociedad B, Cádiz, Ceuta y Albacete repitieron en los cuatro puestos de descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Antes y después: 19.º Real Sociedad B, 20.º Cádiz, 21.º Ceuta, 22.º Albacete",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real Sociedad B y el Albacete, con cinco derrotas seguidas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Real Sociedad B, 5 derrotas seguidas; Albacete, 5 derrotas seguidas",
+      "correccion": ""
+    }
+  ],
+  "jornada": 10,
+  "huella": "ecc8859de49a3e806e7606120afe9c3bbfc8303c481dbb82dc9a78dd3223b15b",
+  "hecha": "2026-12-21T09:01:16.742495+00:00"
+}

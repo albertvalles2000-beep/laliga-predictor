@@ -1,0 +1,16 @@
+{
+  "liga": "Primera",
+  "temporada": "2026-27",
+  "jornada": 4,
+  "estilo": "futbol",
+  "lineas": [
+    "El Madrid perdió por primera vez, 1-0 en el campo del Betis con un gol de Troy Parrott en el 81', y cayó al 3.º puesto.",
+    "El Valencia perdió 0-5 con el Barça, encadenó tres derrotas y cayó al último puesto, mientras el líder sumó cuatro victorias en cuatro jornadas.",
+    "Lucas Boyé marcó tres goles en el 5-2 a Osasuna y el Alavés subió al 2.º puesto, a dos puntos del Barça.",
+    "Sancet, Nico Williams y Robert Navarro marcaron en el 3-0 del Athletic al Atlético, que cayó del 3.º al 7.º puesto.",
+    "Con un gol en el 88', el Dépor ganó 2-3 en el campo del Villarreal y subió tres puestos, hasta el 5.º."
+  ],
+  "revision": "7c451e114acbb636b0980e9d13f603085f523b1eb2ba8e2c74237c29cd3bb34b",
+  "created_at": "2026-12-21T09:03:22.641938+00:00",
+  "archivo": true
+}

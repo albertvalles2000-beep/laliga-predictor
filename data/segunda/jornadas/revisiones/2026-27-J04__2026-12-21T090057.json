@@ -1,0 +1,105 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Castellón ganó 2-0 al Albacete con goles de Ousmane Camara e Israel Suero",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Castellón 2-0 Albacete; goleadores Ousmane Camara, Israel Suero",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón, líder en solitario con diez puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J4: 1.º Castellón 10; 2.º Eibar 9",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar goleó 3-0 al Granada",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Eibar 3-0 Granada",
+      "correccion": ""
+    },
+    {
+      "texto": "El Granada llegaba líder",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Antes de la jornada: Granada 1.º con 7 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar encadenó su tercera victoria",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Eibar, 3 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar subió del 8.º al 2.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J4: 2.º Eibar (8.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "Con un gol en el 89', el Sabadell ganó 3-2 al Córdoba",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Sabadell 3-2 Córdoba; Sabadell 7', 11', 89'; Córdoba 26', 76'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sabadell subió del 9.º al 3.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J4: 3.º Sabadell (9.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "Nicholas Gioacchini marcó dos",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Goleadores: Nicholas Gioacchini (Sabadell, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "Un gol en propia puerta en el 12' dio al Valladolid el 1-0 al Andorra",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Valladolid 1-0 Andorra; Valladolid 12' (propia puerta)",
+      "correccion": ""
+    },
+    {
+      "texto": "Primera victoria del Valladolid",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Antes de la jornada: Valladolid 1 punto en 3 partidos (J1 0-2, J2 1-0 en contra, J3 1-1): sin victorias",
+      "correccion": ""
+    },
+    {
+      "texto": "La victoria sacó al Valladolid del descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J4: 16.º Valladolid (19.º antes)",
+      "correccion": ""
+    },
+    {
+      "texto": "Córdoba, Eldense, Albacete y Ceuta cerraron la jornada 4 en descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J4: 19.º Córdoba, 20.º Eldense, 21.º Albacete, 22.º Ceuta",
+      "correccion": ""
+    },
+    {
+      "texto": "Albacete y Ceuta, todavía sin puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla tras J4: Albacete 0, Ceuta 0",
+      "correccion": ""
+    }
+  ],
+  "jornada": 4,
+  "huella": "7d80fe31c5c9c7e6ca54e9ce8277c45d33f738feb905502ab5dc92abafba96e7",
+  "hecha": "2026-12-21T09:00:57.988688+00:00"
+}

@@ -1,0 +1,98 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "No hubo un solo empate en la jornada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "La jornada en números: Empates: 0",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça, el Atlético y el Madrid ganaron",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Barcelona 6-1 Alavés; Levante 0-2 Atlético; Racing 0-3 Real Madrid",
+      "correccion": ""
+    },
+    {
+      "texto": "Siguieron en ese orden, separados por tres puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 1.º Barcelona 30; 2.º Atlético 28; 3.º Real Madrid 27",
+      "correccion": ""
+    },
+    {
+      "texto": "Raphinha y Lamine Yamal marcaron dos goles cada uno en el 6-1 del Barça al Alavés",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Barcelona 6-1 Alavés; Raphinha (2); Lamine Yamal (2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Alavés ya perdía 4-0 al descanso",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Al descanso: 4-0",
+      "correccion": ""
+    },
+    {
+      "texto": "El Getafe remontó el 0-1 del Sevilla con tres goles a partir del 68' y ganó 3-1",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Getafe 3-1 Sevilla; al descanso 0-1; Sevilla 19'; Getafe 68', 74', 90'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Getafe subió cuatro puestos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 12.º (16.º, sube 4) Getafe",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante perdió 0-2 con el Atlético",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Levante 0-2 Atlético de Madrid",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante cayó cuatro puestos, hasta el 18.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 18.º (14.º, baja 4) Levante",
+      "correccion": ""
+    },
+    {
+      "texto": "El Espanyol salió del descenso con el 0-1 en el campo del Villarreal",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Villarreal 0-1 Espanyol; Clasificación: 14.º (18.º, sube 4) Espanyol",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga perdió 2-1 en el campo del Betis",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Real Betis 2-1 Málaga",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga llegó a 11 partidos sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Málaga, 11 partidos sin ganar",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga siguió último, a cuatro puntos del Valencia",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 20.º Málaga 5; 19.º Valencia 9",
+      "correccion": ""
+    }
+  ],
+  "jornada": 11,
+  "huella": "847f10a865ad9f8109c0f37b9abb45857e7d1d4184a02bb3a1effd1eb3c4705c",
+  "hecha": "2026-12-21T09:03:47.275173+00:00"
+}

@@ -1,0 +1,105 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Lamine Yamal marcó dos goles en el 2-4 del Barça en el campo del Levante",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Levante 2-4 Barcelona; Lamine Yamal (Barcelona, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "Fue la quinta victoria seguida del líder",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Barcelona, 5 victorias seguidas; 1.º",
+      "correccion": ""
+    },
+    {
+      "texto": "Mbappé marcó dos goles en el 4-1 al Rayo",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Real Madrid 4-1 Rayo Vallecano; Kylian Mbappé (2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid subió al 2.º puesto, a tres puntos del Barça",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 2.º Real Madrid 12; 1.º Barcelona 15",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal entró en descenso, 18.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 18.º (16.º, baja 2) Villarreal",
+      "correccion": ""
+    },
+    {
+      "texto": "Fue su tercera derrota seguida",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Villarreal, 3 derrotas seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal perdió 1-2 con el Betis",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Villarreal 1-2 Real Betis",
+      "correccion": ""
+    },
+    {
+      "texto": "El Betis subió al 3.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 3.º (4.º, sube 1) Real Betis",
+      "correccion": ""
+    },
+    {
+      "texto": "El Racing ganó 2-1 al Alavés con dos goles de Yassir Zabiri",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Racing 2-1 Alavés; Yassir Zabiri (Racing, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Alavés llegaba 2.º y bajó al 4.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 4.º (2.º, baja 2) Alavés",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valencia no hizo un tiro entre los palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros (a puerta): Valencia 3 (0)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valencia perdió 1-0 en el campo del Sevilla",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Sevilla 1-0 Valencia",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valencia sumó cuatro derrotas seguidas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Valencia, 4 derrotas seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valencia siguió último con un punto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 20.º (20.º) Valencia, 1 punto",
+      "correccion": ""
+    }
+  ],
+  "jornada": 5,
+  "huella": "60cef1f2befaa67e97871b4bc2eae7c682ebcb83b5a0133448dc7239fe827841",
+  "hecha": "2026-12-21T09:03:24.484459+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "liga": "Primera",
+  "temporada": "2026-27",
+  "jornada": 10,
+  "estilo": "futbol",
+  "lineas": [
+    "Mbappé marcó los dos goles del 1-2 del Madrid en el campo del Barça, el segundo en el 87', y el líder perdió por primera vez.",
+    "Julián Álvarez dio al Atlético el 1-0 ante el Dépor, su sexta victoria seguida, y lo dejó a dos puntos del Barça.",
+    "El Elche salió del descenso con el 0-3 en el campo del Rayo, y el Espanyol entró en él tras perder 2-1 con el Racing.",
+    "La Real ganó 2-1 al Levante, sumó cuatro victorias seguidas y se mantuvo 5.º, a un punto del Betis, que empató 0-0 en el campo del Celta.",
+    "El Málaga, que ganaba en el campo del Alavés hasta que Aitor Mañas empató 1-1 en el 89', llegó a diez partidos sin ganar."
+  ],
+  "revision": "d86a11a8c1a5c1758117e13921dfb5c03af94987aacd788f33701923d440ddb3",
+  "created_at": "2026-12-21T09:03:45.545284+00:00",
+  "archivo": true
+}

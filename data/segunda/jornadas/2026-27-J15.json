@@ -1,0 +1,16 @@
+{
+  "liga": "Segunda",
+  "temporada": "2026-27",
+  "jornada": 15,
+  "estilo": "futbol",
+  "lineas": [
+    "El Castellón ganó 2-0 al Eldense, sumó tres victorias seguidas y cerró la jornada 15 líder, con nueve puntos más que el 3.º, el Girona.",
+    "Sergio Arribas marcó dos goles en el 2-3 del Almería en el campo del Ceuta, que encadenó siete derrotas y siguió último con cinco puntos.",
+    "El Cádiz ganó 0-3 en el campo de la Real Sociedad B, que acabó con dos expulsados, y salió del descenso, del 21.º al 17.º puesto.",
+    "Vladyslav Vanat y Unai Hernandez dieron al Girona el 2-1 ante el Eibar, que sumó siete partidos sin ganar y salió de los puestos de playoff.",
+    "Con el 3-0 al Oviedo, el Córdoba sumó seis partidos sin perder y subió del 11.º al 8.º puesto."
+  ],
+  "revision": "b2920d9e09060414792b7189cef9ecfcd80fa174736bb283c0b36c49467c2d75",
+  "created_at": "2026-12-21T09:01:35.725431+00:00",
+  "archivo": true
+}

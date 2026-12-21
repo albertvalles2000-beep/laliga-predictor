@@ -1,0 +1,16 @@
+{
+  "liga": "Primera",
+  "temporada": "2026-27",
+  "jornada": 1,
+  "estilo": "futbol",
+  "lineas": [
+    "Mbappé hizo tres goles en el 4-1 del Madrid a la Real, un partido aplazado que se jugó el 26 de agosto, y su equipo cerró la jornada como líder.",
+    "El Alavés empezó la liga ganando 3-0 al Getafe, con los tres goles a partir del 73', y terminó la jornada 2.º.",
+    "Roberto Fernández marcó dos goles en el 3-0 del Espanyol al Levante, que no tiró ni una vez entre los palos y quedó último.",
+    "El Villarreal levantó antes del descanso el 2-0 del Racing con goles de Pape Gueye y Pépé, y el partido acabó 2-2.",
+    "Aplazado al 27 de agosto, el Celta-Osasuna acabó 1-2, con goles de Barja y Budimir después del 1-0 de Aspas."
+  ],
+  "revision": "6d11bfb4935f9f13e6444a6a81ac2cfb7d263dbf4385a7fa1d10fdc0346bd0f1",
+  "created_at": "2026-12-21T09:03:11.312777+00:00",
+  "archivo": true
+}

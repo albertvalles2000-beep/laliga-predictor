@@ -1,0 +1,16 @@
+{
+  "liga": "Primera",
+  "temporada": "2026-27",
+  "jornada": 13,
+  "estilo": "futbol",
+  "lineas": [
+    "El Barça levantó un 0-2 ante el Villarreal, con un gol y una expulsión de Fermín López, y siguió líder tras el 3-2, tres puntos por delante del Madrid.",
+    "El Madrid, que perdía desde el 6', ganó 2-1 al Celta con goles de Bellingham y Carlos Espí, y encadenó seis victorias.",
+    "Un 0-1 en el campo del Rayo sacó al Valencia del descenso, en el que entró el Getafe, 18.º, tras perder 0-3 con el Atlético.",
+    "Yassir Zabiri marcó dos goles en el 3-2 a la Real, que remató 31 veces, y el Racing subió al 8.º puesto.",
+    "Osasuna ganó 1-0 al Málaga, que no remató a puerta y cerró la tabla con cinco puntos, siete menos que el Rayo, 17.º."
+  ],
+  "revision": "2ee7146391bc2025ad1a0ac6b2c557dd7e44e43c31516bbbb8ffc06d5684e6df",
+  "created_at": "2026-12-21T09:03:56.930922+00:00",
+  "archivo": true
+}

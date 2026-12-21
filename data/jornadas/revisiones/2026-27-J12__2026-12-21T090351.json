@@ -1,0 +1,91 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Atlético se adelantó en el 10' ante el Barça",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Atlético de Madrid 1-2 Barcelona; Atlético 10', Giuliano Simeone",
+      "correccion": ""
+    },
+    {
+      "texto": "El Atlético perdió 1-2 con dos goles de Fermín López",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Goleadores: Fermín López (Barcelona, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Atlético cayó al 3.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 3.º (2.º, baja 1) Atlético de Madrid",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid ganó 0-3 en el campo del Valencia",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Valencia 0-3 Real Madrid",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid sumó cinco victorias seguidas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Real Madrid, 5 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid pasó al 2.º puesto, a tres puntos del Barça",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 2.º (3.º) Real Madrid 30; 1.º Barcelona 33",
+      "correccion": ""
+    },
+    {
+      "texto": "La jornada dejó 16 goles en diez partidos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "La jornada en números: Goles: 16 en 10 partidos",
+      "correccion": ""
+    },
+    {
+      "texto": "Hubo cuatro empates, tres de ellos 0-0",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Empates: 4 (Sevilla 0-0 Alavés, Espanyol 0-0 Deportivo, Celta 0-0 Levante, Osasuna 1-1 Athletic)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Racing remontó en el campo del Málaga con goles de Yassir Zabiri e Iker Luque y ganó 1-2",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Málaga 1-2 Racing; al descanso 1-0; Zabiri e Iker Luque (50', 60')",
+      "correccion": ""
+    },
+    {
+      "texto": "El Racing subió seis puestos, hasta el 10.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 10.º (16.º, sube 6) Racing",
+      "correccion": ""
+    },
+    {
+      "texto": "Dos goles en el 81' y el 89' dieron al Betis el 0-2 en el campo del Elche",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Elche 0-2 Real Betis; Real Betis 81', 89'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Elche entró en descenso en lugar del Levante",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 18.º (17.º) Elche; 17.º (18.º) Levante",
+      "correccion": ""
+    }
+  ],
+  "jornada": 12,
+  "huella": "65b2381f76ecd71e84d8d3c89cf4f55baabcb6df4496a3d314fcd8ac3d211116",
+  "hecha": "2026-12-21T09:03:51.053328+00:00"
+}
