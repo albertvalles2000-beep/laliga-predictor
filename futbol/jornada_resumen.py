@@ -229,8 +229,11 @@ def _puestos(nom, equipos, md) -> list[tuple]:
     if not J:
         return []
     df = pd.DataFrame([{"home": x[2], "away": x[3], "fthg": x[4], "ftag": x[5], "md": x[0]} for x in J])
-    ahora = _tabla(df)
-    antes = _tabla(df[df.md.astype(float) != float(md)])
+    # la tabla justo después de la jornada `md` frente a la de justo antes, solo con los partidos hasta ella (comparar con todo
+    # lo jugado hoy mezclaba la jornada siguiente y los partidos adelantados)
+    mdf = df.md.astype(float)
+    ahora = _tabla(df[mdf <= float(md)])
+    antes = _tabla(df[mdf < float(md)])
     mov = [(t, antes[t][0], ahora[t][0]) for t in nom if t in antes and t in ahora and antes[t][0] != ahora[t][0]]
     mov.sort(key=lambda x: -abs(x[1] - x[2]))
     return mov[:2]
@@ -253,8 +256,12 @@ def tarjetas_html(lineas, equipos, img, esc, md: int | None = None, enlaza=None,
             # lleva su propia cifra (los puestos de quien sube o baja, con sus escudos), no el marcador repetido
             mov = _puestos(nom, equipos, md)
             if mov:
+                # el protagonista es de quien habla la frase («el Levante sale del descenso»), no el rival que también se mueve
+                _vb = r"(?:sube|sale|baja|cae|entra|pasa|salta|escala|adelanta|supera|deja|se queda|queda|se mete|se hunde|recupera|cede|regresa|vuelve)"
+                _suj = lambda t: any(re.search(rf"(?<!\w){re.escape(v)}\s+{_vb}\b", l) for v in (t, nombres.corto(t)) if v)
+                mov.sort(key=lambda z: (not _suj(z[0]), -abs(z[1] - z[2])))
                 cr = "".join(img(t) for t, _, _ in mov)
-                dato = f"<b class='j5k-d'>{ordinal(mov[0][1])}<i>→</i>{ordinal(mov[0][2])}<small>{esc(mov[0][0])}</small></b>"
+                dato = f"<b class='j5k-d'><span>{ordinal(mov[0][1])}</span><i>→</i><span>{ordinal(mov[0][2])}</span><small>{esc(mov[0][0])}</small></b>"
             else:
                 cr, dato = "".join(img(t) for t in nom[:3]), dato_html(l, marcador=False)
         elif p:
