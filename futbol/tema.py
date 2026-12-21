@@ -901,18 +901,18 @@ html body b.k.mq { white-space: nowrap; display: inline; }  /* el marcador no se
 html body .ord { font: 700 .5em/1 var(--display, 'Roboto Condensed', sans-serif); font-style: normal; letter-spacing: 0; vertical-align: baseline; position: relative; top: -.9em; margin-left: -.2em; }
 /* ===== Repaso de coherencia (18/12/2026, «que todo tenga un mismo formato»): lo anticuado, a los formatos aprobados ===== */
 /* 1 · plegables y «ver más»: un solo botón, azul marino con raya ámbar y flecha ámbar (como los desplegables nuevos) */
-:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary, button.st-more, .estado button.es-vm {
+:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary, button.st-more, .estado button.es-vm, .estado button.es-ub {
   display: inline-flex !important; align-items: center; justify-content: flex-start; gap: 10px; width: auto !important; min-height: 44px; box-sizing: border-box;
   margin-top: 10px; padding: 0 16px !important; border: 0 !important; border-radius: 0 !important; background: #12263a !important; color: #fff !important;
   box-shadow: inset 0 -3px 0 #f0b23e !important; font: 400 14.5px/1.15 "Anton", var(--display, sans-serif) !important; text-transform: uppercase !important;
   letter-spacing: .03em !important; list-style: none; cursor: pointer; transition: background-color .15s; }
 :is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary::-webkit-details-marker { display: none; }
 :is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary::marker { content: ""; }
-:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary::after, .estado button.es-vm::after {
+:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary::after, .estado button.es-vm::after, .estado button.es-ub::after {
   content: "" !important; width: 7px; height: 7px; flex: none; border-right: 2px solid #f0b23e; border-bottom: 2px solid #f0b23e;
   transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
-:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd)[open] > summary::after, .estado button.es-vm[aria-expanded=true]::after { transform: translateY(2px) rotate(-135deg); }
-:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary:hover, button.st-more:hover, .estado button.es-vm:hover { background: #1d3d5c !important; }
+:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd)[open] > summary::after, .estado button.es-vm[aria-expanded=true]::after, .estado button.es-ub[aria-expanded=true]::after { transform: translateY(2px) rotate(-135deg); }
+:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary:hover, button.st-more:hover, .estado button.es-vm:hover, .estado button.es-ub:hover { background: #1d3d5c !important; }
 :is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary *, details.nwm > summary:hover * { color: inherit !important; }
 details.nwm > summary { margin-inline: auto; } details.nwm { text-align: center; } details.nwm > ul { text-align: left; }
 details:is(.ap-more, .j5-old, .nwm, .tx-muro-mas, .pl-dd):not(.tx-fold):not(.axc) > summary { color: #fff !important; }

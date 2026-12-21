@@ -2925,7 +2925,8 @@ COL_JS = r"""<script>
   const TIT = new WeakMap();
   const tit = s => { if (TIT.has(s)) return TIT.get(s);
     const h = s.querySelector(':scope > .axc-h h3, :scope > h3, :scope > summary h3'); const c = s.closest('.lc-wrap').querySelector('.lc-col');
-    const t = h ? h.firstChild && h.firstChild.nodeType === 3 ? h.firstChild.textContent.trim() : h.textContent.trim() : '';
+    let t = h ? h.firstChild && h.firstChild.nodeType === 3 ? h.firstChild.textContent.trim() : h.textContent.trim() : '';
+    if (t === 'Previsto y real') t = 'Lo que esperábamos y lo que pasó';   // el bloque del final de la crónica (21/12/2026) es el de ese botón
     const k = c ? [...c.querySelectorAll('.lc-p')].map(x => x.dataset.t).find(x => t.startsWith(x)) || t : t;
     TIT.set(s, k); return k; };
   const activo = () => [...document.querySelectorAll('.lc-col')].find(c => c.offsetParent);

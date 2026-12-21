@@ -7,8 +7,8 @@
   esperamos (las predicciones EXP del blend) y la raya ámbar si el cruce es claro.
 - C «Ficha de equipo»: tabla de pizarra con a favor, en contra y los dos puestos, en total, en casa y fuera.
 
-Cuatro grupos por orden de importancia: Ataque, Balón, Defensa y Disciplina. En A y B, Ataque y Disciplina van abiertos y
-Balón y Defensa plegados. Los datos salen de `matches` (partidos jugados de la temporada en curso) y de `team_box`; se
+Cuatro grupos por orden de importancia: Ataque, Balón, Defensa y Disciplina. En B, Ataque y Disciplina van abiertos y
+Balón y Defensa plegados; en A (desde el 21/12/2026) solo Ataque va abierto. Los datos salen de `matches` (partidos jugados de la temporada en curso) y de `team_box`; se
 calculan una sola vez por compilación con `preparar(matches)`. Una cifra que falte o esté vacía en más de la mitad de los
 partidos no sale (en Segunda, centros, balones largos e intercepciones).
 
@@ -52,7 +52,8 @@ FIGS = [
 ]
 FIG = {f[0]: f for f in FIGS}
 GRUPOS = ("Ataque", "Balón", "Defensa", "Disciplina")
-PLEGADOS = ("Balón", "Defensa")           # en las fichas de partido van plegados; Ataque y Disciplina, abiertos
+PLEGADOS = ("Balón", "Defensa")           # «El cruce» (y la tabla de equipo): Ataque y Disciplina, abiertos
+PLEGADOS_ESPEJO = ("Balón", "Defensa", "Disciplina")   # 21/12/2026 (P17, opción A): en el Espejo de la ficha, solo Ataque abierto
 SIN_CONTRA = {"pos"}
 # columnas de team_box; las que valen 0 cuando ESPN no las dio se cuentan como vacías
 _TB = {"cen": "totalCrosses", "lar": "totalLongBalls", "ent": "effectiveTackles", "int": "interceptions",
@@ -370,14 +371,14 @@ def _fila_a(D: Datos, h: str, a: str, k: str, vista: str) -> str:
     return f"<div class='af-ra'><div class='af-s h'>{izq}</div><div class='af-rn'>{e(f[1])}</div><div class='af-s a'>{der}</div></div>"
 
 
-def _grupos(D: Datos, fila, ks_ok=None) -> str:
+def _grupos(D: Datos, fila, ks_ok=None, plegados=PLEGADOS) -> str:
     out = ""
     for g in GRUPOS:
         ks = [f[0] for f in FIGS if f[2] == g and f[0] in D.figs and (ks_ok is None or ks_ok(f[0]))]
         if not ks:
             continue
         cuerpo = "".join(fila(k) for k in ks)
-        if g in PLEGADOS:
+        if g in plegados:
             out += f"<details class='pl-dd af-dd'><summary>{g}</summary><div class='af-gb'>{cuerpo}</div></details>"
         else:
             out += f"<section class='af-g'><h4 class='af-gh'>{g}</h4>{cuerpo}</section>"
@@ -483,7 +484,7 @@ def espejo_html(home: str, away: str, D: Datos | None = None, panel: bool = Fals
           f"<div class='af-tt a'>{_crest(away, 44)}{_lk(away, f'<b>{e(nombres.corto(away))}</b>')}</div></div>")
     vistas = ""
     for v in ("sit", "tot"):
-        cuerpo = _grupos(D, lambda k, v=v: _fila_a(D, home, away, k, v))
+        cuerpo = _grupos(D, lambda k, v=v: _fila_a(D, home, away, k, v), plegados=PLEGADOS_ESPEJO)
         vistas += f"<div class='af-v' data-v='{v}'{'' if v == 'sit' else ' hidden'}>{th}{cuerpo}</div>"
     dest = destacados(D, home, away)
     lead = ("<div class='af-lead'><h4>Lo que más destaca</h4>" + "".join(f"<p>{x}</p>" for x in dest) + "</div>") if dest else ""
