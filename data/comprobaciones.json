@@ -1,6 +1,11 @@
 {
- "hecho": "2026-12-21T21:57:36.174916+01:00",
+ "hecho": "2026-12-21T22:38:52.537944+01:00",
  "resultados": [
+  {
+   "nivel": "error",
+   "donde": "Primera",
+   "texto": "Sin resultado cargado: Athletic Club-Real Betis"
+  },
   {
    "nivel": "ok",
    "donde": "Primera",
@@ -59,11 +64,6 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las apuestas de los 1 partidos por jugar no se contradicen."
-  },
-  {
-   "nivel": "ok",
-   "donde": "Segunda",
    "texto": "Las apuestas de los 1 partidos por jugar no se contradicen."
   },
   {
