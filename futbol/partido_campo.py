@@ -484,6 +484,13 @@ html body .pc-rk { border-radius: 50% !important; }
   @keyframes pc-pop { from { transform: scale(.2); opacity: 0; } } @keyframes pc-in { from { opacity: 0; transform: translate(-50%, -50%) scale(.6); } }
 }
 @media (max-width: 860px) { .pc-top { grid-template-columns: minmax(0, 1fr); } }
+/* móvil: campo, reloj, cifras y cambios (el reloj pegado al campo para verlos a la vez al arrastrar) */
+@media (max-width: 640px) {
+  .elp .pc-top { display: contents; } .elp .pc-fd { order: 1; } .elp .pc-ctl { order: 2; } .elp .pc-st { order: 3; } .elp .lu-cb { order: 4; }
+  .elp .lu-cb li span { display: block; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  .elp .lu-cb li span em { display: inline-block; margin-right: 5px; }
+  .elp .lu-cb li { align-items: start; }
+}
 @media (max-width: 640px) {
   .pc-row { flex-wrap: wrap; } .pc-cap { flex-basis: 100%; order: 3; } .pc-ms .v { font-size: 25px; }
   .pc-trk { padding: 0; } .pc-key { font-size: 10px; }
