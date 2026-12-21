@@ -1823,7 +1823,7 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 .bji { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #e3e8ee; position: relative; }
 .bjc.ls .bji { background: #fde4e4; } .bjc.ls .bji::before, .bjc.ls .bji::after { content: ""; position: absolute; background: #d1293d; border-radius: 1px; }
 .bjc.ls .bji::before { width: 14px; height: 4px; } .bjc.ls .bji::after { width: 4px; height: 14px; }
-.bjc.rj .bji { background: #7d2318; } .bjc.rj .bji::before { content: "S"; color: #fff; font: 700 15px/1 var(--display); }
+.bjc.rj .bji { background: #7d2318; border-radius: 50% !important; } .bjc.rj .bji::before { content: "S"; color: #fff; font: 700 15px/1 var(--display); }
 .bjc.rj.am .bji { background: #f0b23e; } .bjc.rj.am .bji::before { content: "!"; color: #12263a; font-size: 17px; }
 .bjc.ot .bji::before { content: ""; width: 12px; height: 3px; border-radius: 2px; background: #5b6b7b; }
 .bjv { font-style: normal; text-align: center; background: #fdecc8; color: var(--navy); border-radius: 4px; padding: 3px 7px 4px; font: 700 12px/1.15 var(--display); box-shadow: inset 0 -2px 0 #e0a030; white-space: nowrap; }
