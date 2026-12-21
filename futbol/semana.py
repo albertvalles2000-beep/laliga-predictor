@@ -15,6 +15,10 @@ from . import analyst, config, db, recap
 from . import markets as mk
 
 
+def _dec(v, n=1):
+    return f"{v:.{n}f}".replace(".", ",")
+
+
 def _seguro(f, defecto):
     try:
         return f()
@@ -92,7 +96,7 @@ def resumen(dias: int = 7) -> dict:
         if len(le):
             x = le[le.match_id == r.match_id]
             if len(x):
-                d["lectura"] = f"{int(x.ok.sum())} de {len(x)} (se esperaban {x.p.sum():.1f})"
+                d["lectura"] = f"{int(x.ok.sum())} de {len(x)} (se esperaban {_dec(x.p.sum())})"
         c = analyst.load_cronica(r.match_id)
         if c:
             cron[c.get("veredicto", "parcial")] = cron.get(c.get("veredicto", "parcial"), 0) + 1
@@ -168,7 +172,7 @@ def markdown(R: dict, comunes: bool = True) -> str:
     L.append(f"- Favorito nuestro que gana: {pc(f['ok'], f['n'])}")
     for t in recap.REC_TIPOS:
         a = R["apuestas"][t]
-        esp = f"{a['esperado']:.1f}".replace(".", ",")
+        esp = _dec(a['esperado'])
         dev = f" · {a['void']} devuelta" + ("s" if a["void"] > 1 else "") if a["void"] else ""
         L.append(f"- {recap.REC_NOMBRE[t]}: {pc(a['ok'], a['n'])}, se esperaban {esp}{dev}")
     if R.get("tesis"):
@@ -176,7 +180,7 @@ def markdown(R: dict, comunes: bool = True) -> str:
         L.append(f"- Tesis de las previas: {pc(t['ok'], t['n'])}, con confianza media del {100 * t['confianza']:.0f} %")
     if R.get("lectura"):
         x = R["lectura"]
-        L.append(f"- Lectura punto por punto: {x['ok']} de {x['n']} (se esperaban {x['esperado']:.1f})")
+        L.append(f"- Lectura punto por punto: {x['ok']} de {x['n']} (se esperaban {_dec(x['esperado'])})")
     c = R["cronicas"]
     L.append(f"- Crónicas: {c['acertada']} acertadas, {c['parcial']} parciales, {c['errada']} erradas"
              + (f" · faltan: {', '.join(c['falta'])}" if c["falta"] else "")
