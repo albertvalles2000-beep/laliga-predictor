@@ -6449,9 +6449,11 @@ def incidencias(mid: str) -> dict:
         ps = [((x or {}).get("athlete") or {}).get("displayName") or "" for x in (k.get("participants") or [])]
         if not ps or not ps[0]:
             continue
-        de = lado.get(ps[0]) or eq.get(((k.get("team") or {}).get("displayName")) or "", "")
+        # el lado sale del equipo del evento; el nombre solo es respaldo (dos jugadores con el mismo nombre)
+        de_eq = eq.get(((k.get("team") or {}).get("displayName")) or "", "")
+        de = de_eq or lado.get(ps[0]) or ""
         if t == "Substitution" and len(ps) >= 2:
-            de = lado.get(ps[0]) or lado.get(ps[1]) or de
+            de = de_eq or lado.get(ps[0]) or lado.get(ps[1]) or ""
             out["sub"].append((mn, de, ps[0], ps[1]))
             out["sale"][ps[1]] = mn
             out["ev"].append({"min": mn, "tipo": "sub", "lado": de, "para": de, "quien": ps[0], "otro": ps[1]})
@@ -6461,8 +6463,9 @@ def incidencias(mid: str) -> dict:
             out["ev"].append({"min": mn, "tipo": "R" if t == "Red Card" else "A", "lado": de, "para": de, "quien": ps[0], "doble": doble})
         elif t == "Own Goal":
             out["gol"].setdefault(ps[0], []).append((mn, "pp"))
-            out["ev"].append({"min": mn, "tipo": "pp", "lado": lado.get(ps[0], ""), "quien": ps[0],
-                              "para": otro.get(lado.get(ps[0], ""), "")})
+            # en propia puerta el equipo del evento es el del beneficiado (así lo da ESPN): el autor es el otro lado
+            ld = otro.get(de_eq) or lado.get(ps[0], "")
+            out["ev"].append({"min": mn, "tipo": "pp", "lado": ld, "quien": ps[0], "para": otro.get(ld, "")})
         elif t.startswith("Goal") or t == "Penalty - Scored":
             out["gol"].setdefault(ps[0], []).append((mn, "g"))
             out["ev"].append({"min": mn, "tipo": "g", "lado": de, "para": de, "quien": ps[0], "pen": t.startswith("Penalty")})

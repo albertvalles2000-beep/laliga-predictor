@@ -101,19 +101,26 @@ def _minute(clock: str | None) -> float:
 def parse_summary(d: dict, match_id: str) -> tuple[list[dict], list[dict]]:
     players, teams = [], []
     # minutos: titulares 0 -> salida; suplentes entrada -> 90
+    # Por (equipo, nombre): dos jugadores con el mismo nombre en equipos distintos no se pisan. Un keyEvent sin equipo
+    # (cachés viejas) se guarda con equipo None y solo sirve de respaldo.
     subs = {}
+    reds = {}
+
+    def _eq(k):
+        n = (k.get("team") or {}).get("displayName")
+        return canonical(n) if n else None
+
     for k in d.get("keyEvents", []) or []:
-        if (k.get("type") or {}).get("text") == "Substitution":
+        tipo = (k.get("type") or {}).get("text")
+        if tipo == "Substitution":
             parts = [p.get("athlete", {}).get("displayName") for p in k.get("participants", [])]
             mnt = _minute((k.get("clock") or {}).get("displayValue"))
             if len(parts) >= 2:
-                subs[("in", parts[0])] = mnt
-                subs[("out", parts[1])] = mnt
-    reds = {}
-    for k in d.get("keyEvents", []) or []:
-        if (k.get("type") or {}).get("text") == "Red Card":
+                subs[("in", _eq(k), parts[0])] = mnt
+                subs[("out", _eq(k), parts[1])] = mnt
+        elif tipo == "Red Card":
             for p in k.get("participants", []):
-                reds[p.get("athlete", {}).get("displayName")] = _minute((k.get("clock") or {}).get("displayValue"))
+                reds[(_eq(k), p.get("athlete", {}).get("displayName"))] = _minute((k.get("clock") or {}).get("displayValue"))
     for r in d.get("rosters", []) or []:
         team = canonical(r["team"]["displayName"])
         side = r.get("homeAway")
@@ -121,13 +128,15 @@ def parse_summary(d: dict, match_id: str) -> tuple[list[dict], list[dict]]:
             name = p["athlete"].get("displayName")
             st = {s.get("name"): s.get("value") for s in p.get("stats", []) or []}
             starter = bool(p.get("starter"))
+            s_out = subs.get(("out", team, name), subs.get(("out", None, name), 90.0))
+            s_in = subs.get(("in", team, name), subs.get(("in", None, name)))
             if starter:
-                start, end = 0.0, subs.get(("out", name), 90.0)
-            elif ("in", name) in subs:
-                start, end = subs[("in", name)], 90.0
+                start, end = 0.0, s_out
+            elif s_in is not None:
+                start, end = s_in, 90.0
             else:
                 continue                      # suplente que no jugó
-            end = min(end, reds.get(name, end))
+            end = min(end, reds.get((team, name), reds.get((None, name), end)))
             row = {"match_id": match_id, "team": team, "side": side, "player": name,
                    "player_id": p["athlete"].get("id"), "pos": (p.get("position") or {}).get("abbreviation"),
                    "place": p.get("formationPlace"), "starter": starter,
@@ -207,11 +216,51 @@ def collect(first_season: int | None = None, verbose: bool = True, workers: int 
                 print(f"  [{i}/{len(events)}] jugadores {len(P)}", flush=True)
     ps = pd.concat([old_ps, pd.DataFrame(P)] if old_ps is not None else [pd.DataFrame(P)], ignore_index=True)
     tb = pd.concat([old_tb, pd.DataFrame(T)] if old_tb is not None else [pd.DataFrame(T)], ignore_index=True)
-    ps = ps.drop_duplicates(["match_id", "player"])
+    ps = ps.drop_duplicates(["match_id", "side", "player"])
     tb = tb.drop_duplicates(["match_id", "team"])
     db.save_table("player_stats", ps)
     db.save_table("team_box", tb)
     return ps, tb
+
+
+def rehacer_repetidos(verbose: bool = False) -> int:
+    """Rehace en `player_stats` los partidos en que un mismo nombre sale en los dos equipos (dos «Juanjo»): antes se
+    perdía una fila y los minutos se mezclaban. Lee solo las cachés `sum_<evento>.json` (sin red) y deja igual el resto
+    de filas y `team_box`. Devuelve cuántos partidos ha rehecho."""
+    ps, ev = db.load_table("player_stats"), db.load_table("espn_events")
+    if ps is None or ps.empty or ev is None or ev.empty:
+        return 0
+    en_ps = set(ps.match_id)
+    nuevas, hechos = [], []
+    for eid, mid in zip(ev.event_id, ev.match_id):
+        if mid not in en_ps:
+            continue
+        path = CACHE / f"sum_{eid}.json"
+        if not path.exists():
+            continue
+        try:
+            d = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        lados = [{(p.get("athlete") or {}).get("displayName") for p in r.get("roster", []) or []}
+                 for r in d.get("rosters", []) or []]
+        if len(lados) < 2 or not (lados[0] & lados[1] - {None}):
+            continue
+        filas, _ = parse_summary(d, mid)
+        if not filas:
+            continue
+        nuevas += filas
+        hechos.append(mid)
+        if verbose:
+            print(f"  {mid}: {sorted((lados[0] & lados[1]) - {None})}", flush=True)
+    if not hechos:
+        return 0
+    resto = ps[~ps.match_id.isin(hechos)]
+    nuevo = pd.concat([resto, pd.DataFrame(nuevas)], ignore_index=True)
+    nuevo = nuevo.drop_duplicates(["match_id", "side", "player"])
+    db.save_table("player_stats", nuevo[[c for c in ps.columns if c in nuevo.columns]
+                                        + [c for c in nuevo.columns if c not in ps.columns]])
+    return len(hechos)
 
 
 GOAL_TYPES = {"Goal", "Goal - Header", "Penalty - Scored", "Own Goal", "Goal - Volley", "Goal - Free-kick"}

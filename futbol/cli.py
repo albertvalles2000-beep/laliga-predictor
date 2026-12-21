@@ -341,6 +341,11 @@ def cmd_designaciones(args):
     h = designaciones.actualizar(verbose=True)
     for x in h:
         print(f"  {x['partido']}: {x['arbitro']} (RFEF: {x['rfef']}) · {x['fuente']}")
+    r = designaciones.rellenar(verbose=True)       # partidos ya jugados de la temporada sin árbitro
+    for x in r:
+        print(f"  {x['partido']}: {x['arbitro']} (ya jugado)")
+    if r:
+        print(f"{len(r)} árbitro(s) apuntado(s) en partidos ya jugados.")
     print(f"{len(h)} árbitro(s) apuntado(s) de la designación oficial." if h else
           "Sin designaciones nuevas para partidos pendientes (el CTA las publica la víspera).")
 
