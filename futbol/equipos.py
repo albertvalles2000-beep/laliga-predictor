@@ -131,13 +131,13 @@ def _resumen(team: str, st: dict, P: dict, tab: pd.DataFrame, form5: int | None,
         # lo mejor y lo peor frente a la liga
         buenas = {"tiros": "Tira {v} veces por partido, de los que más.",
                   "xg_c": "Concede {v} xG por partido, de los registros más bajos de la liga.",
-                  "corners": "Saca muchos córners ({v} por partido).", "xg_abp": "Hace daño a balón parado ({v} de xG por partido).",
-                  "tiros_contra": "Sale bien a la contra: {v} tiros por partido así.", "xg": "Genera mucho peligro, {v} xG por partido.",
+                  "corners": "Saca muchos córners ({v} por partido).", "xg_abp": "Hace daño a balón parado ({v} de xG por partido esta temporada).",
+                  "tiros_contra": "Sale bien a la contra: {v} tiros por partido así esta temporada.", "xg": "Genera mucho peligro, {v} xG por partido.",
                   "tiros_c": "Le tiran {v} veces por partido, de los que menos."}
         malas = {"tiros": "Le cuesta llegar: {v} tiros por partido.", "xg_c": "Atrás concede mucho: {v} de xG en contra por partido.",
-                 "tiros_abp_c": "Sufre a balón parado ({v} tiros en contra por partido).",
-                 "cabeza_c": "Sufre por arriba ({v} remates de cabeza en contra por partido).",
-                 "tiros_contra_c": "Le hacen daño a la contra ({v} tiros en contra por partido).", "xg": "Genera poco peligro: {v} de xG por partido.",
+                 "tiros_abp_c": "Sufre a balón parado ({v} tiros en contra por partido esta temporada).",
+                 "cabeza_c": "Sufre por arriba ({v} remates de cabeza en contra por partido esta temporada).",
+                 "tiros_contra_c": "Le hacen daño a la contra ({v} tiros en contra por partido esta temporada).", "xg": "Genera poco peligro: {v} de xG por partido.",
                  "tiros_c": "Concede muchos tiros: {v} por partido."}
         mas_ = {c: m for c, _, _, m in PERFIL}
 
@@ -416,7 +416,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
                          f"<small>{LE.nivel(p)}{f' · {rk[0]}.º' if rk else ''}</small></div>")
             if rows:
                 blocks += f"<div class='tp-m'><h4 class='an-h'>{e(tit)}</h4>{rows}</div>"
-        juega_ = (f"<div class='tp-grid'>{blocks}</div><p class='note'>Últimos {P.get('n', 19)} partidos. "
+        juega_ = (f"<div class='tp-grid'>{blocks}</div><p class='note'>Media de sus últimos {P.get('n', 19)} partidos, con más peso a los recientes. "
                   f"La barra lo compara con la liga; el puesto es de esta temporada.</p>") if blocks else ""
         est = ""
         for k, lab in (("gan", "Ganando"), ("emp", "Empatando"), ("per", "Perdiendo")):
@@ -581,6 +581,11 @@ def build(matches: pd.DataFrame, fichas: set, proximas: set | None = None) -> tu
             pages = [_fd.recursos()]
         except Exception:
             pages = []
+    try:
+        from . import entrenadores_historial as _eh0
+        _eh0.reiniciar()
+    except Exception as ex:
+        print(f"[aviso] historial de entrenadores: {ex}")
     for t in teams:
         try:
             pages.append(team_page(t, matches, T, ref, tab, ps, fichas, proximas, season))
@@ -590,6 +595,10 @@ def build(matches: pd.DataFrame, fichas: set, proximas: set | None = None) -> tu
             pages.append(coach_page(t, matches, fichas))
         except Exception as ex:
             print(f"[aviso] ficha de equipo {t}: {ex}")
+    try:      # fichas cortas de los entrenadores que ya se fueron, con las que se enlaza desde «Sus entrenadores» (21/12/2026)
+        pages.append(_eh0.fichas_pasadas())
+    except Exception as ex:
+        print(f"[aviso] fichas de entrenadores pasados: {ex}")
     from . import report as R
     S = {t: (R.season_stats(t, today) or {}) for t in teams}
     order = sorted(teams, key=lambda t: S[t].get("pos", 99))
@@ -865,6 +874,10 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
             a_, b_ = _fecha(c.get("ini")), _fecha(c.get("fin")) if c.get("fin") else today
             return max(1, round((b_ - a_).days / 30.44)) if a_ is not None and b_ is not None and b_ >= a_ else None
 
+        def _dias(c):
+            a_, b_ = _fecha(c.get("ini")), _fecha(c.get("fin")) if c.get("fin") else today
+            return (b_ - a_).days if a_ is not None and b_ is not None and b_ >= a_ else None
+
         def _dura(m):
             an, me = divmod(m, 12)
             bits = ([f"<span><b>{an}</b> {'año' if an == 1 else 'años'}</span>"] if an else []) + \
@@ -894,12 +907,15 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
             sub = (f"Desde {MES[fi.month - 1]} de {fi.year}" if ahora and fi is not None and len(ini) >= 10 else
                    "En el filial" if fil else "")
             m = _meses(c)
+            dd_ = _dias(c)
+            # con menos de un mes no se dice «1 mes» (Coudet, el día que llega): «desde hoy» o los días que lleva (21/12/2026)
+            corta = ("<span>desde hoy</span>" if dd_ == 0 and ahora else f"<span><b>{max(dd_, 1)}</b> {'día' if dd_ <= 1 else 'días'}</span>") if dd_ is not None and dd_ < 30 else ""
             tag = "hoy" if ahora else ("fil" if fil else "")
             li.append(f"<li class='jp-rc{(' jp-rc-' + tag) if tag else ''}' style='--i:{i}'><div class='jp-rc-y'><b>{a}</b><span>{z if z != a else ''}</span></div>"
                       f"<div class='jp-rc-c'>{cr}<div class='jp-rc-t'><p class='jp-rc-n'><b>{e(nom)}</b>"
                       + (f"<em class='jp-tag jp-tag-{tag}'>{'Ahora' if ahora else 'Filial'}</em>" if tag else "") + "</p>"
                       + (f"<p class='jp-rc-s'>{sub}</p>" if sub else "")
-                      + (f"<p class='jp-rc-k'>{_dura(m)}</p><i class='jp-rc-bar' style='--w:{m / mx:.3f}'></i>" if m else "")
+                      + (f"<p class='jp-rc-k'>{corta or _dura(m)}</p><i class='jp-rc-bar' style='--w:{m / mx:.3f}'></i>" if m else "")
                       + (_ep.cifras_etapa(es_ep[i]) if i in es_ep else "")
                       + "</div></div></li>")
         out.append(R._cap("", "Su trayectoria en los banquillos",
@@ -983,7 +999,7 @@ CSS = """
 .ld-n { display: grid; justify-items: center; width: 72px; flex: none; box-sizing: border-box; padding-right: 12px; border-right: 1px solid var(--line); }
 .ld-n b { font: 700 32px/1 var(--display); color: var(--navy); } .ld-n small { font-size: 11px; color: var(--muted); }
 .flag { font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif; font-size: 18px; line-height: 1; flex: none; width: 24px; text-align: center; }
-.ld-t .flag { font-size: 15px; width: auto; margin-right: 6px; } .flag .bdr { --h: 15px; } .pj .flag .bdr { --h: 16px; }
+.ld-t .flag { font-size: 15px; width: auto; margin-right: 6px; } .ld-t .flag:empty { display: inline-block; width: 20px; height: 15px; vertical-align: middle; }   /* sin bandera, un hueco del mismo ancho (21/12/2026) */ .flag .bdr { --h: 15px; } .pj .flag .bdr { --h: 16px; }
 .ld-t { display: grid; min-width: 0; } .ld-t small { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .ld-t b { font: 700 16px var(--display); white-space: normal; overflow-wrap: anywhere; } .ld-t em { font: 700 14px var(--display); font-style: normal; color: var(--navy); }
 .ld-o { font-size: 12px; color: var(--muted); }
@@ -993,7 +1009,7 @@ CSS = """
 .en-h .en-k { margin: 0 0 4px; font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .08em; opacity: .7; }   /* 13/12/2026: la tilde de «JOSÉ» pisaba el rótulo en el móvil */
 .en-h h2 { line-height: 1.15; padding-top: .08em; }
 .en-k4 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
-.en-k4 div { display: grid; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--navy); }
+.en-k4 div { display: grid; padding: 10px 12px; background: #fff; border: 0; border-top: 3px solid var(--navy); box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 12px 24px -18px rgba(18,38,58,.5); }   /* 21/12/2026: blanco con sombra, sin borde fino */
 .en-k4 b { font: 700 26px/1.1 var(--display); color: var(--navy); } .en-k4 small { color: var(--muted); font-size: 12px; }
 .en-bar { display: flex; height: 26px; gap: 2px; border-radius: 5px; overflow: hidden; }
 .en-bar i { display: grid; place-items: center; font: 700 12.5px var(--display); font-style: normal; color: #fff; min-width: 0; }
@@ -1147,7 +1163,7 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
 .jp-nums { display: grid; grid-template-columns: 42px 120px 62px 64px 64px; gap: 4px 9px; font-size: 13px; color: var(--muted); white-space: nowrap; } .jp-nums b { color: var(--fg); font: 700 14.5px var(--display); }
 .jp-ss-gk .jp-nums { grid-template-columns: 42px 120px 84px 94px 66px 50px; }
 @media (max-width: 760px) { .jp-h { grid-template-columns: 1fr; justify-items: start; padding: 20px 18px; gap: 14px; } .jp-ph { width: 104px; height: 104px; } .jp-ring { width: auto; grid-template-columns: auto 1fr; align-items: center; text-align: left; gap: 12px; }
-  .jp-ring svg { width: 84px; height: 84px; } .jp-ring b { top: 28px; left: 0; right: auto; width: 84px; text-align: center; font-size: 25px; } .jp-kp { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .jp-kp7 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .jp-kp7 .jp-k1 b { font-size: 24px; white-space: nowrap; } .jp-k1 { padding: 10px; }
+  .jp-ring svg { width: 84px; height: 84px; } .jp-ring b { top: 28px; left: 0; right: auto; width: 84px; text-align: center; font-size: 25px; } .jp-kp { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .jp-kp7 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .jp-kp7 .jp-k1:last-child { grid-column: 1 / -1; } .jp-kp7 .jp-k1 b { font-size: 24px; white-space: nowrap; } .jp-k1 { padding: 10px; }
   .jp-ms-g { grid-template-columns: 1fr 1fr; gap: 8px; } .jp-m { padding: 10px; } .jp-ms { font-size: 24px; }
   .jp-s, .jp-ss-gk .jp-s { grid-template-columns: 62px minmax(0, 1fr) 64px; } .jp-s .jp-bar, .jp-s .jp-nums { grid-column: 1 / -1; }
   .jp-nums { grid-template-columns: 40px 118px repeat(3, minmax(0, 1fr)); gap: 4px 8px; } .jp-ss-gk .jp-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

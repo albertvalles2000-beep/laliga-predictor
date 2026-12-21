@@ -82,7 +82,13 @@ def lanzadores(team: str, season: str) -> list[dict]:
 
 
 def _de(g: int, tot: int) -> str:
+    """«2 de 3» para las casillas con cifra."""
     return f"{g} de {tot}"
+
+
+def _de_l(g: int, tot: int) -> str:
+    """«dos de tres», para cuando va dentro de una frase (del uno al nueve en letra, 21/12/2026)."""
+    return f"{_nl(g)} de {_nl(tot)}"
 
 
 def _fila(o: dict, team: str, jl, i: int, etq: str) -> str:
@@ -95,7 +101,8 @@ def _fila(o: dict, team: str, jl, i: int, etq: str) -> str:
         r, m, riv, _ = o["t"][0]
         ic = (f"<i class='pn-b {RES.get(r, ('', 'x'))[1]}' title='{'Marcó' if o['g'] else 'Falló'} el último"
               f"{f', en el {m}&#39;' if m else ''}, contra {e(nombres.el(riv))}'></i>")
-        return (f"<li class='un' style='--i:{i}'><span class='pn-n'>{jl(o['n'], team)}{etq}</span><span class='pn-bs'>{ic}</span></li>")
+        return (f"<li class='un' style='--i:{i}'><span class='pn-n'>{jl(o['n'], team)}{etq}</span><span class='pn-bs'>{ic}</span>"
+                f"<b class='pn-c'>{_de(o['g'], o['tot'])}</b></li>")
     return (f"<li style='--i:{i}'><span class='pn-n'>{jl(o['n'], team)}{etq}</span><span class='pn-bs'>{bolas}</span>"
             f"<b class='pn-c'>{_de(o['g'], o['tot'])}</b></li>")
 
@@ -108,11 +115,11 @@ def resumen(team: str, season: str, jl) -> str:
     este = [o for o in L if not o["pasada"]]
     if not este:
         o = L[0]
-        return f"Penaltis: esta temporada aún no ha tirado ninguno; la pasada, {jl(o['n'], team)}, {_de(o['g'], o['tot'])}."
+        return f"Penaltis: esta temporada aún no ha tirado ninguno; la pasada, {jl(o['n'], team)}, {_de_l(o['g'], o['tot'])}."
     o = max(este, key=lambda z: (z["tot"], z["g"]))
-    s = f"Penaltis: {jl(o['n'], team)}, {_de(o['g'], o['tot'])} esta temporada"
+    s = f"Penaltis: {jl(o['n'], team)}, {_de_l(o['g'], o['tot'])} esta temporada"
     if len(este) > 1:
-        s += f"; el equipo, {_de(sum(z['g'] for z in este), sum(z['tot'] for z in este))}"
+        s += f"; el equipo, {_de_l(sum(z['g'] for z in este), sum(z['tot'] for z in este))}"
     return s + "."
 
 
@@ -142,7 +149,6 @@ def equipo_html(team: str, season: str, jl) -> tuple[str, str] | None:
 CSS = """
 .pn-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .pn-l li { display: grid; grid-template-columns: minmax(0, 1fr) auto 76px; align-items: center; gap: 12px; padding: 9px 12px; background: #fff; border-left: 3px solid #f0b23e; border-bottom: 1px solid #e3e9f0; }
-.pn-l li.un { grid-template-columns: minmax(0, 1fr) auto; }
 .pn-l li:last-child { border-bottom: 0; } .pn-l li.pn-0 { display: block; color: var(--muted); font-weight: 400; }
 .pn-n { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; font: 600 15px var(--display); }
 .pn-e { font: 700 10.5px var(--etiqueta, var(--display)); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -154,6 +160,6 @@ CSS = """
 .pn-b.x::before, .pn-b.x::after { content: ""; position: absolute; left: 7px; top: 3px; width: 2px; height: 10px; background: #b3261e; transform: rotate(45deg); }
 .pn-b.x::after { transform: rotate(-45deg); }
 .pn-c { font: 400 19px/1 var(--titular, "Anton"), sans-serif; color: #12263a; text-align: right; font-variant-numeric: tabular-nums; }
-@media (max-width: 640px) { .pn-l li { grid-template-columns: minmax(0, 1fr) 70px; } .pn-l li.un { grid-template-columns: minmax(0, 1fr) auto; } .pn-bs { grid-column: 1 / -1; justify-content: flex-start; max-width: none; grid-row: 2; } }
+@media (max-width: 640px) { .pn-l li { grid-template-columns: minmax(0, 1fr) 70px; } .pn-bs { grid-column: 1 / -1; justify-content: flex-start; max-width: none; grid-row: 2; } }
 @media (prefers-reduced-motion: no-preference) { .pn-l li { animation: mv-up .45s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--i, 0) * 60ms); } }
 """

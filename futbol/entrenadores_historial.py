@@ -42,22 +42,24 @@ POR_ETIQUETA = {
 }
 # nombres de entrenadores que no salen bien de «nombre y primer apellido»
 CORTOS = {
-    "Salvador González Marco": "Voro", "Salvador González": "Voro", "Voro González": "Voro",
-    "Marcelino García Toral": "Marcelino", "Gennaro Gattuso": "Gattuso", "Gennaro Ivan Gattuso": "Gattuso",
-    "Carlos Corberán": "Corberán", "Carlos Corberán Vallet": "Corberán", "José Bordalás": "Bordalás", "José Bordalás Jiménez": "Bordalás",
-    "Rubén Baraja": "Baraja", "Rubén Baraja Vegas": "Baraja", "Albert Celades": "Celades", "Albert Celades López": "Celades",
+    # 21/12/2026: nunca un nombre suelto («Valverde», «Francisco»): nombre y apellido, como en el resto de la web
+    "Salvador González Marco": "Voro González", "Salvador González": "Voro González", "Voro González": "Voro González",
+    "Marcelino García Toral": "Marcelino García", "Gennaro Gattuso": "Gennaro Gattuso", "Gennaro Ivan Gattuso": "Gennaro Gattuso",
+    "Carlos Corberán": "Carlos Corberán", "Carlos Corberán Vallet": "Carlos Corberán", "José Bordalás": "José Bordalás", "José Bordalás Jiménez": "José Bordalás",
+    "Rubén Baraja": "Rubén Baraja", "Rubén Baraja Vegas": "Rubén Baraja", "Albert Celades": "Albert Celades", "Albert Celades López": "Albert Celades",
     "Javier Aguirre": "Javier Aguirre", "Javier Aguirre Onaindía": "Javier Aguirre", "Javi Gracia": "Javi Gracia",
     "Javier Gracia Carlos": "Javi Gracia", "Francisco Javier García Pimienta": "García Pimienta",
-    "Diego Pablo Simeone": "Simeone", "Diego Simeone": "Simeone", "Manuel Pellegrini": "Pellegrini", "Manuel Luis Pellegrini": "Pellegrini",
-    "José Luis Mendilibar": "Mendilibar", "José Luis Mendilibar Etxebarria": "Mendilibar", "Quique Sánchez Flores": "Quique Sánchez Flores",
-    "Enrique Sánchez Flores": "Quique Sánchez Flores", "José Luis Oltra": "Oltra", "Julen Lopetegui": "Lopetegui",
-    "Julen Lopetegui Argote": "Lopetegui", "Ernesto Valverde": "Valverde", "Ernesto Valverde Tejedor": "Valverde",
-    "Zinedine Zidane": "Zidane", "Carlo Ancelotti": "Ancelotti", "Pep Guardiola": "Guardiola", "Josep Guardiola": "Guardiola",
-    "Luis Enrique": "Luis Enrique", "Luis Enrique Martínez": "Luis Enrique", "Unai Emery": "Emery", "Unai Emery Etxegoien": "Emery",
-    "Joan Francesc Ferrer Sicilia": "Rubi", "Joan Francesc Ferrer": "Rubi", "Francesc Vilanova i Bayó": "Tito Vilanova",
-    "Carlos Augusto Soares da Costa Faria Carvalhal": "Carvalhal", "Victor Veljko Paunović Ramírez": "Paunović",
-    "Francisco Javier Rodríguez Vílchez": "Francisco", "Juan Francisco Funes Arjona": "Juanfran Funes",
-    "Miguel Ángel Sánchez Muñoz": "Míchel", "Luis García Plaza": "Luis García Plaza",
+    "Diego Pablo Simeone": "Diego Simeone", "Diego Simeone": "Diego Simeone", "Manuel Pellegrini": "Manuel Pellegrini", "Manuel Luis Pellegrini": "Manuel Pellegrini",
+    "José Luis Mendilibar": "José Luis Mendilibar", "José Luis Mendilibar Etxebarria": "José Luis Mendilibar", "Quique Sánchez Flores": "Quique Sánchez Flores",
+    "Enrique Sánchez Flores": "Quique Sánchez Flores", "José Luis Oltra": "José Luis Oltra", "Julen Lopetegui": "Julen Lopetegui",
+    "Julen Lopetegui Argote": "Julen Lopetegui", "Ernesto Valverde": "Ernesto Valverde", "Ernesto Valverde Tejedor": "Ernesto Valverde",
+    "Zinedine Zidane": "Zinedine Zidane", "Carlo Ancelotti": "Carlo Ancelotti", "Pep Guardiola": "Pep Guardiola", "Josep Guardiola": "Pep Guardiola",
+    "Luis Enrique": "Luis Enrique", "Luis Enrique Martínez": "Luis Enrique", "Unai Emery": "Unai Emery", "Unai Emery Etxegoien": "Unai Emery",
+    "Joan Francesc Ferrer Sicilia": "Joan Francesc Ferrer", "Joan Francesc Ferrer": "Joan Francesc Ferrer", "Francesc Vilanova i Bayó": "Tito Vilanova",
+    "Carlos Augusto Soares da Costa Faria Carvalhal": "Carlos Carvalhal", "Victor Veljko Paunović Ramírez": "Víctor Paunović",
+    "Francisco Javier Rodríguez Vílchez": "Francisco Rodríguez", "Juan Francisco Funes Arjona": "Juanfran Funes",
+    "Miguel Ángel Sánchez Muñoz": "Míchel Sánchez", "Luis García Plaza": "Luis García Plaza",
+    "José Rojo Martín": "José Rojo", "Raúl González Blanco": "Raúl González",
 }
 # nombres compuestos: «Luis Miguel Ramis», no «Luis Miguel»
 _COMPUESTO = {"luis miguel", "joan francesc", "josep maria", "josé luis", "josé ramón", "josé ángel", "josé antonio", "josé manuel",
@@ -241,6 +243,22 @@ def _interino(x: dict) -> bool:
     return x.get("q") in INTERINOS_Q or any(re.search(r"interin|caretaker", r, re.I) for r in x.get("rol") or [])
 
 
+def _paises_de(nombre: str, q: str | None = None) -> list:
+    """País de una persona según cualquiera de sus etapas en el historial (Valverde, 2022-2026, solo existe como hueco sin país:
+    el de sus otras etapas vale). Vacío si no hay dato en ninguna."""
+    k = ("pp", q or _plano(nombre))
+    if k not in _C:
+        _C[k] = []
+        for h in (_hist().get("equipos") or {}).values():
+            for x in h.get("etapas", []):
+                if x.get("paises") and ((q and x.get("q") == q) or _misma_persona(x.get("entrenador") or "", nombre)):
+                    _C[k] = list(x["paises"])
+                    break
+            if _C[k]:
+                break
+    return _C[k]
+
+
 def _paises_bio(team: str) -> list:
     """Países del entrenador de ahora según su biografía (para el recién llegado que Wikidata aún no tiene en el club)."""
     try:
@@ -295,10 +313,11 @@ def _etapas_equipo(team: str) -> list[dict]:
         W = [x for x in W if not (_misma_persona(x["entrenador"], pv["entrenador"])
                                   and x["ini"] <= (b_ if b_ is not None else pd.Timestamp.max)
                                   and (x["fin"] is None or x["fin"] >= a_))]
-        W.append({"entrenador": pv["entrenador"], "q": next((x.get("q") for x in (_hist().get("equipos") or {}).get(team, {}).get("etapas", [])
-                                                           if _misma_persona(x["entrenador"], pv["entrenador"])), None),
+        q_pv = next((x.get("q") for x in (_hist().get("equipos") or {}).get(team, {}).get("etapas", [])
+                     if _misma_persona(x["entrenador"], pv["entrenador"])), None)
+        W.append({"entrenador": pv["entrenador"], "q": q_pv,
                   "ini": a_, "fin": b_, "rol": ["interino"] if pv.get("interino") else [], "ini_mes": bool(pv.get("ini_mes")), "fin_mes": bool(pv.get("fin_mes")),
-                  "fijo": True, "paises": []})
+                  "fijo": True, "paises": _paises_de(pv["entrenador"], q_pv)})
     if ahora:
         W.append(ahora)
     W.sort(key=lambda x: (x["ini"], x["fin"] if x["fin"] is not None else pd.Timestamp.max))
@@ -333,7 +352,19 @@ def etapas(team: str) -> list[dict]:
     out = []
     for x in _etapas_equipo(team):
         a, b = x["ini"], x["fin"]
-        filas, parcial = [], None
+        filas, parcial, ligas = [], None, []
+        if x.get("ahora") and x.get("ini_mes"):
+            # 21/12/2026: el de ahora con solo el mes de llegada (Terzić, mayo de 2026). Como en su ficha de entrenador: si el equipo jugó
+            # ese mes, no se sabe cuáles de esos partidos dirigió y solo se cuentan los de esta temporada
+            _cp = "S" if config.SEGUNDA else "P"
+            _ns = EP._nombres_club(team, _cp)
+            _df = EP._base(_cp) if _ns else None
+            if _df is not None and not _df.empty:
+                _ini_t = _df[_df.season == _df.season.max()].date.min()
+                _fin_m = a + pd.offsets.MonthEnd(0)
+                _mes = _df[(_df.home.isin(_ns) | _df.away.isin(_ns)) & (_df.date >= a) & (_df.date <= _fin_m)]
+                if len(_mes) and _fin_m < _ini_t:
+                    a = _ini_t
         for cod, _lg, _ in EP._LIGAS:
             ns = EP._nombres_club(team, cod)
             df = EP._base(cod) if ns else None
@@ -343,6 +374,8 @@ def etapas(team: str) -> list[dict]:
             sel = sel[sel.date >= a]
             if b is not None:
                 sel = sel[(sel.date < b) if (x["fin_mes"] and b.day == 1) else (sel.date <= b)]
+            if len(sel):
+                ligas.append(_lg)
             for r in sel.itertuples():
                 casa = r.home in ns
                 filas.append([r.fthg if casa else r.ftag, r.ftag if casa else r.fthg, r.date, r.season])
@@ -358,7 +391,7 @@ def etapas(team: str) -> list[dict]:
             prev = f[2]
         g = sum(f[0] > f[1] for f in filas); em = sum(f[0] == f[1] for f in filas); n = len(filas)
         out.append({**x, "nom": nombre_entrenador(x["entrenador"]) if x.get("ahora") else corto(x["entrenador"]), "n": n, "g": int(g), "e": int(em), "p": int(n - g - em), "pts": int(3 * g + em),
-                    "gf": int(sum(f[0] for f in filas)), "gc": int(sum(f[1] for f in filas)), "parcial": parcial,
+                    "gf": int(sum(f[0] for f in filas)), "gc": int(sum(f[1] for f in filas)), "parcial": parcial, "ligas": ligas, "solo_temp": bool(a != x["ini"]),
                     "interino": bool(x.get("ahora") and "interino" in (x.get("rol") or [])) or _interino(x)})
     out.sort(key=lambda z: (z["ini"], z["fin"] if z["fin"] is not None else pd.Timestamp.max), reverse=True)
     # Wikidata no lo tiene todo: si entre una etapa y la anterior el club jugó más de tres partidos de liga sin entrenador
@@ -427,6 +460,16 @@ def _temporada(t: pd.Timestamp) -> int:
     return t.year if t.month >= 7 else t.year - 1
 
 
+_PASADOS: dict = {}   # persona -> lo que hace falta para su ficha corta (se llena al montar «Sus entrenadores», 21/12/2026)
+_PANEL: set = set()   # equipos de este panel que llevan «Sus entrenadores»
+
+
+def reiniciar() -> None:
+    """Al empezar a montar un panel."""
+    _PASADOS.clear()
+    _PANEL.clear()
+
+
 def _enlaces(team: str) -> dict[str, str]:
     """Nombre → ancla de la ficha de entrenador, para los que tienen ficha en este panel (los de ahora de cada equipo)."""
     from . import entrenadores
@@ -437,16 +480,39 @@ def _enlaces(team: str) -> dict[str, str]:
     return _C[k]
 
 
-def _ancla(nombre: str, team: str, ahora: bool) -> str | None:
+def _clave(x: dict) -> str:
+    return x["q"] or _plano(x["nom"])
+
+
+def _id_pasado(clave: str) -> str:
+    return "ent-h-" + (re.sub(r"[^a-z0-9]+", "-", _plano(clave)).strip("-") or "x")
+
+
+def _ancla(x: dict, team: str) -> str:
+    """Adónde lleva el nombre de una etapa: la ficha del entrenador de ahora, la del que sigue en otro banquillo de este panel o,
+    para el que ya se fue (21/12/2026), su ficha corta, que se monta al abrirla (`fichas_pasadas`)."""
     from .equipos import ent_id
-    if ahora:
+    if x.get("ahora"):
         return ent_id(team)
-    cand = {a for n, a, t in _enlaces(team) if _misma_persona(n, nombre)}
-    return next(iter(cand)) if len(cand) == 1 else None
+    cand = {a for n, a, t in _enlaces(team) if _misma_persona(n, x["entrenador"])}
+    if len(cand) == 1:
+        return next(iter(cand))
+    k = _clave(x)
+    _PASADOS.setdefault(k, {"nom": x["nom"], "entrenador": x["entrenador"], "q": x["q"]})
+    return _id_pasado(k)
 
 
-def resumen(es: list[dict]) -> str:
-    """La frase de la vista: cuántos, desde cuándo, cuántos interinos, el mejor por puntos y el de ahora."""
+def _visible(x: dict, cur: int) -> bool:
+    """¿Sale con el filtro de siempre («Últimas 10» temporadas)? Lo mira el script con la temporada en que acaba la etapa."""
+    return _temporada(x["fin"] if x["fin"] is not None else pd.Timestamp.today()) >= cur - 9
+
+
+def resumen(es: list[dict], team: str = "", cur: int | None = None) -> str:
+    """La frase de la vista (HTML, con los nombres pulsables): cuántos, desde cuándo, cuántos interinos, el mejor por puntos y el de ahora.
+    Habla de lo que se ve con el filtro por defecto («Últimas 10»), para que cuadre con las filas (21/12/2026)."""
+    if cur is not None:
+        es = [x for x in es if _visible(x, cur)] or es
+    lk = lambda x: f"<a class='pl' href='#{_ancla(x, team)}'>{e(x['nom'])}</a>"
     ps = {}
     for x in es:
         ps.setdefault(x["q"] or _plano(x["nom"]), []).append(x)
@@ -460,33 +526,34 @@ def resumen(es: list[dict]) -> str:
     ya = next((x for x in es if x.get("ahora")), None)
     if ya is not None and not ya["n"]:
         if mejor is not None:
-            s += f" El que más puntos sacó por partido, {mejor['nom']} ({_f(mejor['pts'] / mejor['n'])}); el de ahora, {ya['nom']}, aún no ha debutado."
+            s += f" El que más puntos sacó por partido, {lk(mejor)} ({_f(mejor['pts'] / mejor['n'])}); el de ahora, {lk(ya)}, aún no ha debutado."
         else:
-            s += f" El de ahora, {ya['nom']}, aún no ha debutado."
+            s += f" El de ahora, {lk(ya)}, aún no ha debutado."
         return s
     if mejor is not None and ya is not None and mejor is ya:
-        s += f" El que más puntos sacó por partido es el de ahora, {ya['nom']} ({_f(ya['pts'] / ya['n'])})."
+        s += f" El que más puntos sacó por partido es el de ahora, {lk(ya)} ({_f(ya['pts'] / ya['n'])})."
     else:
         if mejor is not None:
-            s += f" El que más puntos sacó por partido, {mejor['nom']} ({_f(mejor['pts'] / mejor['n'])})"
+            s += f" El que más puntos sacó por partido, {lk(mejor)} ({_f(mejor['pts'] / mejor['n'])})"
             s += ";" if ya is not None else "."
         if ya is not None:
-            s += (f" el de ahora, {ya['nom']}, lleva {_f(ya['pts'] / ya['n'])}." if mejor is not None
-                  else f" El de ahora, {ya['nom']}, lleva {_f(ya['pts'] / ya['n'])} puntos por partido.")
+            s += (f" el de ahora, {lk(ya)}, lleva {_f(ya['pts'] / ya['n'])}." if mejor is not None
+                  else f" El de ahora, {lk(ya)}, lleva {_f(ya['pts'] / ya['n'])} puntos por partido.")
     return s
 
 
 def _fila(x: dict, team: str, i: int) -> str:
     nom = e(x["nom"])
-    an = _ancla(x["entrenador"], team, bool(x.get("ahora")))
-    nombre = f"<a class='en-a' href='#{an}'><b>{nom}</b></a>" if an else f"<b>{nom}</b>"
+    an = _ancla(x, team)
+    nombre = f"<a class='en-a' href='#{an}'><b>{nom}</b></a>"
     from . import banderas as _bd
     pais = next((p for p in x.get("paises") or [] if _bd.codigo(p)), None)
-    bf = _bd.html(pais).replace("<i ", f"<i title='{e(pais)}' ", 1) if pais else ""
-    nombre = f"<span class='ho-nm'>{bf}{nombre}</span>" if bf else nombre
+    # sin bandera (no hay país en nuestros datos), un hueco del mismo ancho para que el nombre no se descuadre
+    bf = _bd.html(pais).replace("<i ", f"<i title='{e(pais)}' ", 1) if pais else "<span class='ho-nb' aria-hidden='true'></span>"
+    nombre = f"<span class='ho-nm'>{bf}{nombre}</span>"
     tag = ("<em class='ho-g now'>Ahora</em>" if x.get("ahora") else "") + ("<em class='ho-g int'>Interino</em>" if x["interino"] else "")
     fin = x["fin"] or pd.Timestamp.today()
-    sub = _periodo(x) + (f" · solo desde {x['parcial']}" if x["parcial"] else "")
+    sub = _periodo(x) + (f" · solo desde {x['parcial']}" if x["parcial"] else "") + (" · solo esta temporada" if x.get("solo_temp") else "")
     p = x["pts"] / x["n"] if x["n"] else 0
     if not x["n"]:      # el recién llegado, aún sin partidos con nosotros
         return (f"<div class='ho-r ho-now' data-i='{x['ini']:%Y%m%d}' data-p='0' data-n='0' data-t='{_temporada(fin)}' data-x='0' style='--i:{min(i, 12)}'>"
@@ -495,7 +562,7 @@ def _fila(x: dict, team: str, i: int) -> str:
     return (f"<div class='ho-r{' ho-now' if x.get('ahora') else ''}' data-i='{x['ini']:%Y%m%d}' data-p='{round(p * 100)}' data-n='{x['n']}' "
             f"data-t='{_temporada(fin)}' data-x='{int(x['interino'])}' style='--i:{min(i, 12)}'>"
             f"<div class='ho-n'>{nombre}{tag}<small>{e(sub)}</small></div>"
-            f"<div class='ho-c'><span class='ho-pj'><b>{x['n']}</b><small>partidos</small></span>"
+            f"<div class='ho-c'><span class='ho-pj'><b>{x['n']}</b><small>{'partido' if x['n'] == 1 else 'partidos'}</small></span>"
             f"<span class='ho-v'><b class='cV'>{x['g']}</b> V · <b class='cE'>{x['e']}</b> E · <b class='cD'>{x['p']}</b> D</span>"
             f"<span class='ho-pp'><b>{_f(p)}</b><i><u style='width:{min(100, round(p / 3 * 100))}%'></u></i><small>pts/partido</small></span>"
             f"<span class='ho-go'><b>{x['gf']}-{x['gc']}</b><small>goles</small></span></div></div>")
@@ -505,13 +572,15 @@ def bloque_html(team: str, matches: pd.DataFrame) -> str:
     """«Sus entrenadores»: una frase y, plegado, el listado filtrable. Sin al menos dos etapas con partidos no sale nada."""
     from . import report as R
     from . import tema
+    _PANEL.add(team)
     es = etapas(team)
     if len(es) == 1 and es[0]["n"] >= 100 and es[0]["fin"] is None:
         # un solo entrenador con muchos partidos (el Betis de Pellegrini): Wikidata no trae fechas de los de antes, pero «solo ha tenido
         # uno desde 2020» es cierto. Sin listado ni filtros: su fila, a la vista (20/12/2026)
         x = es[0]
-        frase = f"Un solo entrenador desde {x['ini'].year}, {x['nom']}, con {_f(x['pts'] / x['n'])} puntos por partido en {x['n']} partidos de liga."
-        return R._cap("", "Sus entrenadores", f"<div class='ho-w'><p class='pl-res'>{e(frase)}</p><div class='ho-b ho-uno'><div class='ho-l'>{_fila(x, team, 0)}</div></div></div>", "ho-s")
+        frase = (f"Un solo entrenador desde {x['ini'].year}, <a class='pl' href='#{_ancla(x, team)}'>{e(x['nom'])}</a>, con "
+                 f"{_f(x['pts'] / x['n'])} puntos por partido en {x['n']} partidos de liga.")
+        return R._cap("", "Sus entrenadores", f"<div class='ho-w'><p class='pl-res'>{frase}</p><div class='ho-b ho-uno'><div class='ho-l'>{_fila(x, team, 0)}</div></div></div>", "ho-s")
     if len(es) < 2:
         return ""
     cur = _temporada(pd.Timestamp.today())
@@ -533,13 +602,75 @@ def bloque_html(team: str, matches: pd.DataFrame) -> str:
               "<p class='ho-vac' hidden>Ningún entrenador con estos filtros.</p>"
               "<p class='note'>Solo partidos de liga: Primera desde el año 2000 y Segunda desde la temporada 2021-22.</p></div>")
     boton = N.letra9(f"Ver sus {personas} entrenadores")
-    pl = tema.pleg(boton, cuerpo, e(resumen(es)), "ho-dd")
+    pl = tema.pleg(boton, cuerpo, resumen(es, team, cur), "ho-dd")
     return R._cap("", "Sus entrenadores", f"<div class='ho-w'>{pl}</div>", "ho-s")
+
+
+def fichas_pasadas() -> str:
+    """Las fichas cortas de los entrenadores que ya se fueron (21/12/2026): una por persona, con sus etapas y sus números de liga en los
+    clubes de Primera y Segunda que tenemos (los mismos de `etapas`, sin datos nuevos). Cada una va como las demás fichas (el panel
+    las envuelve en un <template> y no las monta hasta abrirlas) y sus filas no son HTML: un JSON pequeño que monta el script al montarse la ficha."""
+    if not _PASADOS:
+        return ""
+    from . import banderas as _bd
+    from . import crests
+    from . import entrenador_partidos as EP
+    from . import report as R
+    porp: dict[str, list] = {}
+    for t in (_hist().get("equipos") or {}):
+        try:
+            es = etapas(t)
+        except Exception as ex:
+            print(f"[aviso] etapas de {t}: {ex}")
+            continue
+        for x in es:
+            if x.get("ahora") or (x["fin"] is None and t not in _PANEL):
+                continue      # la etapa abierta de un club de la otra liga no se puede dar por buena desde este panel
+            k = next((k for k in (x["q"], _plano(x["nom"])) if k and k in _PASADOS), None)
+            if k:
+                porp.setdefault(k, []).append((t, x))
+    out = []
+    for k, d in sorted(_PASADOS.items()):
+        st = sorted(porp.get(k, []), key=lambda tx: tx[1]["ini"], reverse=True)
+        if not st:
+            continue
+        filas = []
+        for t, x in st:
+            filas.append([crests.tslug(t) if t in _PANEL else "", N.corto(t), EP._crest_id(t) or "", _periodo(x), x["n"], x["g"], x["e"], x["p"],
+                          x["gf"], x["gc"], " y ".join(x.get("ligas") or []), x["parcial"] or "", int(x["interino"])])
+        js = json.dumps(filas, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        t0 = st[0][0]
+        pais = next((p for _, x in st for p in x.get("paises") or [] if _bd.codigo(p)), None)
+        ligas = [lg for lg in ("Primera", "Segunda") if any(lg in (x.get("ligas") or []) for _, x in st)]
+        equipos, vistos = [], set()
+        for t, _x in st:
+            if t not in vistos:
+                vistos.add(t); equipos.append(N.del_(t))
+        quien = (", ".join(equipos[:-1]) + " y " + equipos[-1]) if len(equipos) > 1 else equipos[0]
+        linea = (f"<p class='jp-eq en-eq'><span>{e(' y '.join(ligas))}</span>"
+                 + (f"<span class='jp-nac'>{_bd.html(pais)}{e(pais)}</span>" if pais else "") + "</p>")
+        head = (f"<header class='tm-h en-h' style='--c:{crests.color(t0)}'>{crests.img(t0, 72)}<div class='tm-hi'>{linea}"
+                f"<h2>{e(d['nom'])}</h2><p class='tm-meta'>Fue entrenador {e(quien)}.</p></div></header>")
+        cuerpo = (f"<div class='eh-l'><script type='application/json' class='eh-js'>{js}</script></div>"
+                  "<p class='note'>Solo partidos de liga: Primera desde el año 2000 y Segunda desde la temporada 2021-22.</p>")
+        out.append(f"<section class='detail team coach eh' id='{_id_pasado(k)}' hidden><a class='back' href='#v-equipos'>← Todos los equipos</a>"
+                   + head + R._cap("", "Sus etapas", cuerpo) + "</section>")
+    return "\n".join(out)
 
 
 # ---------------------------------------------------------------------------------------------------- estilos y script
 CSS = """
 .ho-go b { white-space: nowrap; }
+.ho-nb { display: inline-block; flex: none; width: calc(14px * 4 / 3); height: 14px; }   /* hueco de la bandera que falta: el nombre no se descuadra */
+.ho-w p.pl-res a.pl { white-space: normal; }
+/* ficha corta de un entrenador que ya se fue (21/12/2026) */
+.eh-l { display: grid; }
+.eh-s { padding: 14px 0 14px 10px; border-top: 1px solid var(--line, #e3e9ef); } .eh-s:first-child { border-top: 0; padding-top: 4px; }
+.eh-t { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.eh-c { display: inline-flex; align-items: center; gap: 9px; font: 700 16px var(--display, sans-serif); color: #12263a; text-decoration: none; padding: 2px 4px; margin-left: -4px; transition: background-color .15s; }
+a.eh-c:hover { background: rgba(240,178,62,.28); text-decoration: none; }
+.eh-p { font: 500 13px var(--display, sans-serif); color: var(--muted, #5a6673); }
+.eh-s .en-st { margin-top: 8px; }
 .ho-w p.pl-res { text-align: justify; line-height: 1.5; margin: 0 0 4px; }
 .ho-dd .ho-b { padding-top: 2px; }
 .ho-f { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-bottom: 8px; }
@@ -609,7 +740,40 @@ JS = r"""(() => {
   }, true);
 })();"""
 
+# Ficha corta de un entrenador que ya se fue: sus filas salen de un JSON y se montan cuando se monta la ficha
+JS_FICHA = r"""(() => {
+  if (window.EhPas) return; window.EhPas = 1;
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const U = ["", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"];
+  const w = (n, uno, varios, fem) => n === 1 ? `${fem ? "una" : "un"} ${uno}` : n > 1 && n < 10 ? `${U[n]} ${varios}` : `${n} ${varios}`;
+  const num = v => v.toFixed(2).replace(".", ",");
+  const monta = sec => {
+    if (!sec || sec._eh) return; sec._eh = 1;
+    sec.querySelectorAll(".eh-js").forEach(j => {
+      let h = "";
+      JSON.parse(j.textContent).forEach(r => {
+        const [slug, club, cid, per, n, g, e, p, gf, gc, lg, parc, int] = r;
+        const cr = cid ? `<i class="cr crx crx-${esc(cid)}" style="--s:26px" aria-hidden="true"></i>` : "";
+        const nom = slug ? `<a class="eh-c" href="#${esc(slug)}">${cr}<b>${esc(club)}</b></a>` : `<span class="eh-c">${cr}<b>${esc(club)}</b></span>`;
+        const a = v => (100 * v / n).toFixed(1) + "%";
+        let l = `${w(g, "victoria", "victorias", 1)}, ${w(e, "empate", "empates", 0)}, ${w(p, "derrota", "derrotas", 1)} en ${lg}${parc ? ` (solo desde ${parc})` : ""}.`;
+        l = l.charAt(0).toUpperCase() + l.slice(1);
+        h += `<div class="eh-s"><div class="eh-t">${nom}<span class="eh-p">${esc(per)}</span>${int ? '<em class="ho-g int">Interino</em>' : ""}</div>`
+          + `<div class="en-st"><span class="en-st-n"><b>${n}</b><small>${n === 1 ? "partido" : "partidos"}</small></span>`
+          + `<span class="en-st-b"><span class="en-bar" role="img" aria-label="${g} victorias, ${e} empates, ${p} derrotas"><i class="fG" style="width:${a(g)}">${g || ""}</i>`
+          + `<i class="fE" style="width:${a(e)}">${e || ""}</i><i class="fP" style="width:${a(p)}">${p || ""}</i></span></span>`
+          + `<span class="en-st-n"><b>${num((3 * g + e) / n)}</b><small>puntos por partido</small></span>`
+          + `<span class="en-st-n"><b>${gf}-${gc}</b><small>goles</small></span></div><p class="en-st-l">${esc(l)}</p></div>`;
+      });
+      j.parentNode.innerHTML = h;
+    });
+  };
+  (window.__secIni = window.__secIni || []).push(sec => { if (sec.matches && sec.matches(".eh")) monta(sec); });   // la ficha se monta al abrirla
+  const todas = () => document.querySelectorAll("section.eh").forEach(monta);                                    // y, si no van diferidas, ya están
+  todas(); document.addEventListener("DOMContentLoaded", todas);
+})();"""
+
 
 def recursos() -> str:
     """Estilos y script de «Sus entrenadores» (una vez por página, con el resto de recursos de Equipos)."""
-    return f"<style id='ho-css'>{CSS}</style><script>{JS}</script>"
+    return f"<style id='ho-css'>{CSS}</style><script>{JS}</script><script>{JS_FICHA}</script>"

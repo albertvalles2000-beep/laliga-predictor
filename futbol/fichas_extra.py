@@ -197,6 +197,17 @@ def _dato_gol(r, jugador: str = "") -> str:
                      (_slug_partido(r.match_id) + "~" + str(r.match_id)) if getattr(r, "match_id", None) else ""])
 
 
+def _propias_a_favor(team: str, season: str) -> int:
+    """Goles que le han marcado en propia puerta: suman en su marcador y no tienen tiro, así que el mapa no los dibuja."""
+    try:
+        g = _goles(season)
+        pl = _partidos(season)
+        g = g[g.match_id.isin(set(pl[(pl.played == 1) & ((pl.home == team) | (pl.away == team))].match_id))]
+        return int(sum(1 for r in g.itertuples() if int(r.propia or 0) and (r.side == "home") == (r.home == team)))
+    except Exception:
+        return 0
+
+
 def mapa_tiros_resumen(team: str, season: str) -> str:
     """La línea que se ve sin abrir «Mapa de tiros»: tiros, goles y cuántos acaban en gol (20/12/2026)."""
     sh = _tiros(season)
@@ -206,7 +217,9 @@ def mapa_tiros_resumen(team: str, season: str) -> str:
     if len(t) < 5:
         return ""
     tot, gol = len(t), int((t.resultado == "gol").sum())
-    return f"{_mil(tot)} {'tiro' if tot == 1 else 'tiros'}, {gol} {'gol' if gol == 1 else 'goles'}; el {round(100 * gol / tot)} % acaba en gol."
+    pp = _propias_a_favor(team, season)
+    sin = "" if not pp else (" (sin contar el gol en propia puerta)" if pp == 1 else f" (sin contar {N.letra9(f'los {pp} goles')} en propia puerta)")
+    return f"{_mil(tot)} {'tiro' if tot == 1 else 'tiros'}, {gol} {'gol' if gol == 1 else 'goles'}{sin}; el {round(100 * gol / tot)} % acaba en gol."
 
 
 def mapa_tiros_html(team: str, season: str) -> str:
@@ -234,7 +247,11 @@ def mapa_tiros_html(team: str, season: str) -> str:
     fuera_campo = int((t.x < 50).sum())
     nota = "Cada punto es un tiro de Liga de esta temporada. Pasa el ratón o toca un gol para ver cómo fue."
     if fuera_campo:
-        nota += f" {'El tiro' if fuera_campo == 1 else f'Los {fuera_campo} tiros'} desde su propio campo no {'se dibuja' if fuera_campo == 1 else 'se dibujan'}."
+        nota += f" {'El tiro' if fuera_campo == 1 else N.letra9(f'Los {fuera_campo} tiros').capitalize()} desde su propio campo no {'se dibuja' if fuera_campo == 1 else 'se dibujan'}."
+    pp = _propias_a_favor(team, season)
+    if pp:      # su marcador suma goles en propia puerta del rival, que no tienen tiro (21/12/2026)
+        nota += (" No cuenta el gol que le marcaron en propia puerta, que no tiene tiro." if pp == 1
+                 else f" No cuentan {N.letra9(f'los {pp} goles')} que le marcaron en propia puerta, que no tienen tiro.")
     return (f"<div class='fe-mt'><div class='fe-mt-s'><span><b>{_mil(tot)}</b>{'tiro' if tot == 1 else 'tiros'}</span><span><b>{gol}</b>{'gol' if gol == 1 else 'goles'}</span>"
             f"<span><b>{gol + int(res.get('puerta', 0))}</b>entre los palos</span><span><b>{round(100 * gol / tot)} %</b>acaban en gol</span></div>"
             f"<svg class='fe-v' viewBox='0 0 100 60' role='img' aria-label='Mapa de los {tot} tiros: {gol} goles'>{_campo()}{dots}</svg>"
@@ -298,7 +315,8 @@ def vestuario_html(team: str, ps: pd.DataFrame, solo_resumen: bool = False) -> s
         nota += f" No consta la de {_ns[0] if len(_ns) == 1 else ', '.join(_ns[:-1]) + ' ni ' + _ns[-1]}."
     npais = len(grupos)
     if solo_resumen:      # la línea que se ve sin abrir «De dónde son» (20/12/2026); dentro ya no se repite
-        return f"{npais} {'país' if npais == 1 else 'países'}; {sub[0].lower() + sub[1:]}."
+        pa_ = N.letra9(f"{npais} {'país' if npais == 1 else 'países'}")
+        return pa_[0].upper() + pa_[1:] + f"; {sub[0].lower() + sub[1:]}."
     return f"<div class='fe-fg'>{cards}</div><p class='note'>{nota}</p>"
 
 
@@ -2221,9 +2239,11 @@ JS = r"""<script>
     const CON = {izquierda: 'con la pierna izquierda', derecha: 'con la pierna derecha', cabeza: 'de cabeza', otra: 'de otra forma'};
     const JUG = {juego: 'en jugada', contraataque: 'al contraataque', corner: 'tras un córner', balon_parado: 'a balón parado', penalti: 'de penalti'};
     const c1 = cima(2), c2 = cima(3), n = G.length;
-    const num = (k, txt) => k === n && n > 1 ? `todos ${txt}` : `${k} ${txt}`;
+    const L9 = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve'];   // del uno al nueve, en letra (21/12/2026)
+    const l9 = k => k >= 1 && k <= 9 ? L9[k] : k;
+    const num = (k, txt) => k === n && n > 1 ? `todos ${txt}` : `${l9(k)} ${txt}`;
     const res = n === 1 ? `Su gol: ${[CON[c1 && c1[0]], JUG[c2 && c2[0]]].filter(Boolean).join(', ')}.`
-      : `Sus ${n} goles: ${[c1 && CON[c1[0]] ? num(c1[1], CON[c1[0]]) : '', c2 && JUG[c2[0]] ? num(c2[1], JUG[c2[0]]) : ''].filter(Boolean).join(' y ')}.`;
+      : `Sus ${l9(n)} goles: ${[c1 && CON[c1[0]] ? num(c1[1], CON[c1[0]]) : '', c2 && JUG[c2[0]] ? num(c2[1], JUG[c2[0]]) : ''].filter(Boolean).join(' y ')}.`;
     return `<section class="axc fe-cm-sec"><header class="axc-h"><h3>Cómo marca</h3></header><p class="pl-res">${esc(res)}</p><details class="pl-dd pl-s"><summary>Ver cómo marca</summary><div class="pl-in">
       <div class="fe-gb">${grupo(2, 'Con qué')}${grupo(3, 'De qué jugada')}${grupo(4, 'Desde dónde')}
       ${top.length ? `<div><h4>Quién le da los pases de gol</h4><div class="fe-pas">${top.map(([n, [k, id]]) => `<span>${nm(n, id)}<b>${k}</b></span>`).join('')}</div></div>` : ''}</div>
