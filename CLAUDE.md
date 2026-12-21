@@ -430,3 +430,19 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   - Fichas: equipo en el orden nuevo sin quitar nada (30 segundos con Liga y Copa dentro, partidos, plantilla con la línea
     de bajas, lo que le queda…); jugador en el orden nuevo (lesiones arriba solo si está de baja); entrenador con las cifras
     de cada club dentro de su etapa, sin el bloque aparte «En otros banquillos».
+- Respuestas al «Antes y después» (21/12/2026, mediodía; mandan sobre lo anterior donde choquen):
+  - **Índice de apartados** (pedido suyo) en todo lo que tenga subapartados: ficha de equipo, cada pestaña de la ficha del
+    partido (sin jugar y jugada), Temporada; el mismo componente que Estadísticas y la ficha de jugador. No en fichas
+    cortas (entrenador, árbitro).
+  - Portada: vuelve el **«Próximo partido» grande con la cuenta atrás**, y justo debajo «Próximos partidos» con **todos los
+    que vienen con hora** (también la jornada siguiente), con la jornada y el canal de TV en la franja de cada uno. **Fuera
+    «Fútbol en la tele»** (el canal va en cada partido).
+  - Jornada (Primera, Segunda y Liga F): «La apuesta de la jornada» **antes de los partidos**; el balance de «Así fue la
+    jornada», **abierto**; «Designaciones arbitrales» **abierto y con todos los partidos** de la jornada (también los
+    jugados); «Rachas» **abierto**; **fuera «A una amarilla»** de Jornada (los apercibidos siguen en la ficha del partido).
+  - Apuestas: **selector de jornada**. En las jornadas jugadas, cada casilla con el marcador y la recomendada con su
+    cuota, y el resultado de cada apuesta solo dentro del billete (como en la ficha jugada); nunca recuentos.
+  - Temporada: Cómo puede acabar la liga · Récords · **«Resúmenes de la jornada»** (botones por jornada, solo se ve una, la
+    última al abrir) · El calendario que le queda · La liga jornada a jornada.
+  - Con boceto antes: «Cómo juega cada uno» que se entienda más, y en la ficha jugada una «Línea del partido» más visual,
+    quizá fundida con «El partido en cifras» y «Los onces».
