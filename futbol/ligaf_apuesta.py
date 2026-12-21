@@ -77,11 +77,20 @@ def _porque(market: str, outcome: str, h: str, a: str, c: pd.DataFrame) -> str:
                 return f"{Al(otro)} le vale perder por {('un gol', 'dos goles', 'tres goles')[min(n, 3) - 1]}."
         if market == "DOBLE" and ((outcome == "1X" and otro == h) or (outcome == "X2" and otro == a)):
             return f"{Al(otro)} le vale el empate."
+        from .porque import _cada
+        px = P[("1X2", "X")]
         if market == "DOBLE" and outcome == "12":     # gana si no hay empate: el motivo es el empate
-            if P[("1X2", "X")] < 0.25:
-                return f"El empate solo tiene un {100 * P[('1X2', 'X')]:.0f}\u00a0% de opciones."
-            return f"{_el(fav, True)} parte con un {100 * pf:.0f}\u00a0% y {_el(otro, False)}, con un {100 * (1 - pf - P[('1X2', 'X')]):.0f}\u00a0%."
-        return f"{_el(fav, True)} parte con un {100 * pf:.0f}\u00a0% de opciones."
+            return f"Hay ganador {_cada(1 - px)}."
+        if market == "DOBLE" and outcome in ("1X", "X2"):
+            pd_ = P.get(("DOBLE", outcome), (p1 if outcome == "1X" else p2) + px)
+            return f"{_el(h if outcome == '1X' else a, True)} gana o empata {_cada(pd_)}."
+        if market == "1X2" and outcome in ("1", "2"):
+            return f"{_el(h if outcome == '1' else a, True)} gana {_cada(p1 if outcome == '1' else p2)}."
+        if market == "DNB":
+            t, pw, pl = (h, p1, p2) if outcome == "1" else (a, p2, p1)
+            return (f"{_el(t, True)} gana más de lo que pierde: si empatan, se devuelve." if pw >= pl
+                    else f"{_el(t, True)} no pierde {_cada(1 - pl)} y el empate se devuelve.")
+        return f"{_el(fav, True)} gana {_cada(pf)}."
     lh, la = (-math.log(max(P[(k, "menos")], 1e-9)) for k in ("L_TOT0.5", "V_TOT0.5"))
     return f"Se esperan {lh + la:.1f} goles.".replace(".", ",", 1)
 

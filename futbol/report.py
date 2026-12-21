@@ -3944,8 +3944,8 @@ def estados_css(matches: pd.DataFrame) -> str:
                     f"background:{c};vertical-align:-1px}}")
     if not css:
         return ""
-    return ("<style>" + css + ":is(.bjc,.bjap,.apc,.fe-st-s,section.detail[id$='-final'],section.detail[id^='cr-']) a.pl::after,"
-            ":is(.bjc,.bjap,.apc,.fe-st-s,section.detail[id$='-final'],section.detail[id^='cr-']) a.pj .pj-t>b::after{display:none!important}</style>")
+    return ("<style>" + css + ":is(.bjc,.bjap,.apc,.fe-st-s,section.detail[id$='-final'],section.detail[id^='cr-'],section.detail.jugada) a.pl::after,"
+            ":is(.bjc,.bjap,.apc,.fe-st-s,section.detail[id$='-final'],section.detail[id^='cr-'],section.detail.jugada) a.pj .pj-t>b::after{display:none!important}</style>")
 
 
 def apercibidos_liga_html(matches: pd.DataFrame) -> str:

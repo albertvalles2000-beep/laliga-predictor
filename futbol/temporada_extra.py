@@ -1055,7 +1055,7 @@ def cifras_html(c: dict, lg: str = "", parte: str = "todo") -> str:
     n = c["partidos"]
     pct = lambda x: round(100 * x / n)
     med = _coma(c["goles"] / n, 2)
-    X = contexto_cifras(c, lg or "1")
+    X = {} if lg == "f" else contexto_cifras(c, lg or "1")     # Liga F no tiene temporadas anteriores en su base: sin línea de contexto
     cx = lambda k: f"<small class='tx-cf-c'>{e(X[k])}</small>" if X.get(k) else ""
     cel = [f"<div><b data-n='{c['goles']}'>{_mil(c['goles'])}</b><span>goles en {n} partidos</span>{cx('goles')}</div>",
            f"<div><b>{med}</b><span>goles por partido</span>{cx('media')}</div>"]

@@ -208,6 +208,10 @@ def build() -> str:
         _m0 = min(x["md"] for x in _pf)
         prox_lg["f"] = sorted([x for x in _pf if x["md"] <= _m0 + 1], key=lambda x: x["ko"])
     done_lg = {lg: [x for x in done if x["lg"] == lg][:6] for lg in ("1", "2", "f")}
+    for _xs in done_lg.values():      # un solo formato de fecha por liga: «Miércoles 16» o, si alguno es de hace más de una semana, «13 de diciembre» en todos
+        _viejo = any((now - x["ko"]).days > 6 for x in _xs)
+        for x in _xs:
+            x["_largo"] = _viejo
 
     def tag(lg):
         n, c = LG[lg]
@@ -259,7 +263,7 @@ def build() -> str:
         w = 0 if g[0] > g[1] else (2 if g[1] > g[0] else 1)
         k = x["ko"]
         dia = _day_label(k).split(" de ")[0]
-        if (now - k).days > 6:      # «Lunes 23» sin mes confunde cuando el partido es de hace semanas
+        if x.get("_largo", (now - k).days > 6):      # «Lunes 23» sin mes confunde cuando el partido es de hace semanas
             dia = f"{k.day} de {_day_label(k).split(' de ')[-1]}"
         pron = ""   # sin ✓/✗ de «nuestro favorito» por partido: los recuentos nuestros no van en las páginas públicas
         return (f"<a class='ur' href='{e(x['href'])}' target='_top'><div class='ur-m'>"
@@ -359,10 +363,15 @@ def build() -> str:
     fl = sorted(fst, key=lambda x: int(next((s["displayValue"] for s in x["stats"] if s["name"] == "rank"), 99)))
     ftop = fl[0]["team"]["displayName"] if fl else ""
     fpts = next((s["displayValue"] for s in fl[0]["stats"] if s["name"] == "points"), "") if fl else ""
-    fpend = len(up_lg.get("f") or [])
+    _mdf = PF.get("md")
+    fpend = sum(1 for x in up_todos if x["lg"] == "f" and _jf.get(x.get("fid")) == _mdf) if _mdf else len(up_lg.get("f") or [])
+    if _mdf:      # como Primera y Segunda, dice la jornada; en el parón (día y hora sin confirmar), «fecha por confirmar»
+        fbig = f"Jornada {_mdf} · fecha por confirmar" if PF.get("pc") else (f"{fpend} por jugar · " if fpend else "Terminada · ") + f"Jornada {_mdf}"
+    else:
+        fbig = f"{fpend} por jugar"
     wmf = "<span class='wm wq'>F</span>"
     tiles.append(f"<a class='tile' style='--c:{LG['f'][1]}' href='{e(_url('f'))}' target='_top'>{wmf}<span class='tl-n'>Liga F</span>"
-                 f"<span class='tl-b'>{fpend} por jugar</span><span class='tl-s'>Quién llega mejor a cada partido</span>"
+                 f"<span class='tl-b'>{e(fbig)}</span><span class='tl-s'>Quién llega mejor a cada partido</span>"
                  + (f"<span class='tl-l'>{img(ftop, 20, 'f')}Líder: <b>{e(_nc(ftop, 'f'))}</b> · {fpts} pts</span>" if ftop else "")
                  + "<span class='tl-go' aria-hidden='true'>→</span></a>")
     tiles.append(f"<a class='tile' style='--c:{LG['q'][1]}' href='{e(_url('q'))}' target='_top'><span class='wm wq'>1X2</span><span class='tl-n'>Quiniela</span>"
@@ -503,7 +512,12 @@ def build() -> str:
 
     # ---------- goleadores ----------
     sc = ""
-    for lg, P in (("1", P1), ("2", P2)):
+    def ci(lg, t, size, cls="cr"):      # el escudo de Liga F sale de su propio fichero
+        if lg == "f":
+            src = fcr.get(t)
+            return f"<img class='{cls}' src='{src}' width='{size}' height='{size}' alt=''>" if src else crests.img(t, size, cls)
+        return crests.img(t, size, cls)
+    for lg, P in (("1", P1), ("2", P2), ("f", PF)):
         S_ = P.get("scorers", [])[:5]
         if not S_:
             continue
@@ -513,22 +527,22 @@ def build() -> str:
                                         f"un gol cada {lid['mpg']} min" if lid.get("mpg") else "",
                                         (f"{lid['assists']} {'asistencia' if lid['assists'] == 1 else 'asistencias'}" if lid.get("assists") else "")) if p_)
         href = lambda s_: e(_url(lg, 'j-' + s_['pid'] if s_.get('pid') else 'v-estadisticas'))
-        top = (f"<a class='gl' style='--c:#12263a' href='{href(lid)}' target='_top'>{crests.img(lid['team'], 150, 'wm')}"
+        top = (f"<a class='gl' style='--c:#12263a' href='{href(lid)}' target='_top'>{ci(lg, lid['team'], 150, 'wm')}"
                f"<span class='gl-n'>{lid['goals']}<small>goles</small></span>"
-               f"<span class='gl-p'><span class='gl-k'>Máximo goleador</span><b>{e(lid['player'])}</b>"
-               f"<span class='gl-t'>{crests.img(lid['team'], 22)}{e(nombres.corto(lid['team']))}</span><small>{e(det)}</small></span></a>")
+               f"<span class='gl-p'><span class='gl-k'>{'Máxima goleadora' if lg == 'f' else 'Máximo goleador'}</span><b>{e(lid['player'])}</b>"
+               f"<span class='gl-t'>{ci(lg, lid['team'], 22)}{e(_nc(lid['team'], lg))}</span><small>{e(det)}</small></span></a>")
         # 14/12/2026: los empatados comparten puesto (salían 1, 2, 3 y 4 con los mismos goles) y el podio va por puesto
         rk = lambda L, k, v: 1 + sum(1 for z in L if z[k] > v)
         gi = lambda r_: f"<span class='gr-i{' pod' if r_ <= 3 else ''}'>{r_}</span>"
-        resto = "<div class='gr-h'><span>#</span><span>Jugador</span><span>Goles</span></div>" + "".join(f"<a class='gr' href='{href(s_)}' target='_top'>{gi(rk(S_, 'goals', s_['goals']))}{crests.img(s_['team'], 26)}"
-                        f"<span class='gr-p'><b>{e(s_['player'])}</b><small>{e(nombres.corto(s_['team']))}</small></span>"
+        resto = f"<div class='gr-h'><span>#</span><span>{'Jugadora' if lg == 'f' else 'Jugador'}</span><span>Goles</span></div>" + "".join(f"<a class='gr' href='{href(s_)}' target='_top'>{gi(rk(S_, 'goals', s_['goals']))}{ci(lg, s_['team'], 26)}"
+                        f"<span class='gr-p'><b>{e(s_['player'])}</b><small>{e(_nc(s_['team'], lg))}</small></span>"
                         f"<span class='gr-b'><i style='width:{100 * s_['goals'] / mx:.0f}%'></i></span><em>{s_['goals']}</em></a>"
                         for s_ in S_[1:])
         asis = P.get("assisters") or []
         mxa = max([a["assists"] for a in asis] or [1]) or 1
         asis_html = ("<div class='ga'><div class='gr-h'><span>#</span><span>Más asistencias</span><span>Asist.</span></div>" + "".join(
-            f"<a class='gr' href='{e(_url(lg, 'j-' + a['pid']))}' target='_top'>{gi(rk(asis, 'assists', a['assists']))}{crests.img(a['team'], 26)}"
-            f"<span class='gr-p'><b>{e(a['player'])}</b><small>{e(nombres.corto(a['team']))}</small></span>"
+            f"<a class='gr' href='{e(_url(lg, 'j-' + a['pid']))}' target='_top'>{gi(rk(asis, 'assists', a['assists']))}{ci(lg, a['team'], 26)}"
+            f"<span class='gr-p'><b>{e(a['player'])}</b><small>{e(_nc(a['team'], lg))}</small></span>"
             f"<span class='gr-b a'><i style='width:{100 * a['assists'] / mxa:.0f}%'></i></span><em>{a['assists']}</em></a>"
             for a in asis) + "</div>") if asis else ""
         sc += (f"<div class='gsb' data-lg='{lg}' style='--lc:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{top}{_pleg('Ver más goleadores', f"<div class='grl'>{resto}</div>{asis_html}")}"
@@ -1106,7 +1120,25 @@ def build() -> str:
         return (f"<article class='j5' data-lg='{lg}' style='--c:{LG[lg][1]}'><header><div class='j5-tt'><b>{LG[lg][0]}</b><span>Jornada {int(J['jornada'])}</span></div>{cif}</header>"
                 f"{hist}<div class='j5-s' tabindex='0'>{tarjetas}</div>"
                 f"<a class='j5-go' href='{e(_url(lg, 'jornada-' + str(int(J['jornada']))))}' target='_top'>Ver la jornada →</a></article>")
-    cinco_html = cinco("1", P1) + cinco("2", P2)
+    def cinco_f():
+        """Liga F no tiene resumen escrito de la jornada: las cifras de la última cerrada y su resultado más abultado, como en
+        «Resúmenes de la jornada» de su Temporada (21/12/2026)."""
+        J = PF.get("jornada")
+        if not J:
+            return ""
+        from . import jornada_resumen
+        md_ = int(J["md"])
+        m_ = J["mayor"]
+        eqs = [t["team"] for t in frows]
+        cab = "El partido con más goles" if m_.get("empate") else "El resultado más abultado"
+        txt = jornada_resumen.resalta(f"{e(_nc(m_['home'], 'f'))} {m_['hg']}-{m_['ag']} {e(_nc(m_['away'], 'f'))}", eqs)
+        tarj = (f"<div class='j5k'><span class='j5k-t'><span class='j5k-c'>{img(m_['home'], 34, 'f')}{img(m_['away'], 34, 'f')}</span></span>"
+                f"<b class='j5k-d'>{m_['hg']}<i>-</i>{m_['ag']}</b><p>{cab}: {txt}.</p></div>")
+        JN["f"] = md_
+        return (f"<article class='j5' data-lg='f' style='--c:{LG['f'][1]}'><header><div class='j5-tt'><b>{LG['f'][0]}</b><span>Jornada {md_}</span></div>"
+                f"{jornada_resumen.cifras_html(J['stats'])}</header><div class='j5-s' tabindex='0'>{tarj}</div>"
+                f"<a class='j5-go' href='{e(_url('f', 'jornada-' + str(md_)))}' target='_top'>Ver la jornada →</a></article>")
+    cinco_html = cinco("1", P1) + cinco("2", P2) + cinco_f()
     # el título lleva el número de la jornada de cada liga (21/12/2026); con el selector se ve el de la liga elegida
     cinco_tit = "".join(f"<span data-lg='{lg}'>Así fue la jornada {n}</span>" for lg, n in JN.items())
 
@@ -1245,8 +1277,10 @@ def build() -> str:
     # ---------- la temporada en cifras (28A, 10/12/2026): debajo de la clasificación, se cuentan solas al llegar ----------
     try:
         from . import temporada_extra as _tx
-        cifras_cab = _tx.cifras_html(P1.get("cifras") or {}, "1", "cabeza") + _tx.cifras_html(P2.get("cifras") or {}, "2", "cabeza")
-        cifras_pt = _tx.cifras_html(P1.get("cifras") or {}, "1", "resto") + _tx.cifras_html(P2.get("cifras") or {}, "2", "resto")
+        cifras_cab = (_tx.cifras_html(P1.get("cifras") or {}, "1", "cabeza") + _tx.cifras_html(P2.get("cifras") or {}, "2", "cabeza")
+                      + _tx.cifras_html(PF.get("cifras") or {}, "f", "cabeza"))
+        cifras_pt = (_tx.cifras_html(P1.get("cifras") or {}, "1", "resto") + _tx.cifras_html(P2.get("cifras") or {}, "2", "resto")
+                     + _tx.cifras_html(PF.get("cifras") or {}, "f", "resto"))
     except Exception as ex_:
         print(f"[portada] sin las cifras de la temporada: {ex_}")
         cifras_pt = cifras_cab = ""
@@ -1365,7 +1399,10 @@ def busca_tres() -> tuple[str, str]:
             cid = x[3] if len(x) > 3 else ""
             if cid and cid in reglas and cid not in ya:
                 ya.add(cid); css.append(f".crx-{cid}{{background-image:url({reglas[cid]})}}")
-            sub = " · ".join(_oficial_de(q, k) for q in str(x[1]).split(" · "))     # el club con el nombre de LaLiga, como en los paneles
+            if t == "j" and k in ("1", "2"):      # 21/12/2026: todos con la misma forma, papel · club corto · liga («Jugador · Córdoba · Segunda»)
+                sub = f"Jugador · {nombres.corto(str(x[1]))}"
+            else:
+                sub = " · ".join(_oficial_de(q, k) for q in str(x[1]).split(" · "))     # el club con el nombre de LaLiga, como en los paneles
             idx.append([x[0], f"{sub} · {liga}", f"{url}#{dest}", cid, (x[4] if len(x) > 4 else "") or x[0],
                         x[5] if len(x) > 5 else {}, t])
     if not idx:
@@ -2119,7 +2156,7 @@ body .ptpick:hover .pk-teams .cr { transform: scale(1.08); }
 body .pk-teams i { color: #f0b23e; font: 400 15px var(--titular); }
 body .pk-teams .pk-m { color: #c9d6e2; } body .pk-m small { color: #b3c1d0; }
 /* «Ver el partido» se estira sobre todo el bloque; «Todas las apuestas de la jornada» queda por encima como enlace propio (21/12/2026) */
-.ptpick { cursor: pointer; } a.pk-btn { text-decoration: none; } a.pk-btn::after { content: ""; position: absolute; inset: 0; }
+.ptpick { cursor: pointer; } a.pk-btn { text-decoration: none; } a.pk-btn::before { content: ""; position: absolute; inset: 0; }
 .ptpick:has(a.pk-btn:focus-visible) { outline: 3px solid #f0b23e; outline-offset: -3px; } a.pk-btn:focus-visible { outline: none; }
 body .ptpick a.pk-todas { position: relative; z-index: 2; justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 0 3px;
   color: #fff !important; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .07em; text-decoration: none !important; box-shadow: inset 0 -2px 0 #f0b23e; }

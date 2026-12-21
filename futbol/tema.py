@@ -899,6 +899,7 @@ html body :is(.j5k p, .kr-t) b.k { font-weight: 700; color: #12263a; hyphens: ma
 html body b.k.mq { white-space: nowrap; display: inline; }  /* el marcador no se parte en el guion */
 /* el ordinal «8.º» en la letra estrecha de los titulares: la «º» de Anton parece un cero, así que va en otra letra y volada (20/12/2026) */
 html body .ord { font: 700 .5em/1 var(--display, 'Roboto Condensed', sans-serif); font-style: normal; letter-spacing: 0; vertical-align: baseline; position: relative; top: -.9em; margin-left: -.2em; }
+html body .j5k-d > span { white-space: nowrap; } html body .j5k-d .ord { margin-left: -.35em; }   /* 21/12/2026: en la cifra grande la «º» queda pegada al número, no suelta */
 /* ===== Repaso de coherencia (18/12/2026, «que todo tenga un mismo formato»): lo anticuado, a los formatos aprobados ===== */
 /* 1 · plegables y «ver más»: un solo botón, azul marino con raya ámbar y flecha ámbar (como los desplegables nuevos) */
 :is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary, button.st-more, .estado button.es-vm, .estado button.es-ub {
