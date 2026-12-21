@@ -408,6 +408,13 @@
    "z": -2.1,
    "n": 15,
    "tipo": "tesis"
+  },
+  "lectura|campo-por-equipo": {
+   "primera_vez": "2026-12-21",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Cociente casa/fuera propio de cada equipo (últimos 38 partidos, frente al de la liga, contraído (n·r+k)/(n+k) y ^γ) sobre la cifra del panel; k y γ elegidos en un periodo y probados en el otro. Tiros, ECM: Primera −0,05 % (2024-26) y −0,12 % (2022-24), log-verosimilitud +0,0006; Segunda +0,10 % y 0,00 % (γ 0). Posesión: Primera +0,03 % y 0,00 %, Segunda 0,00 % y +0,36 %. 2026-27 tiros −0,38/−0,31 % (Primera), −0,21/0,00 % (Segunda). Ninguna de 72 celdas de prueba llega a −0,5 %.",
+   "probado": "2026-12-21"
   }
  },
  "semanas": [
