@@ -2337,11 +2337,19 @@ JS = r"""<script>
         return `<div class="fe-vs-r"><b class="l${gx ? ' gana' : ''}">${s(x)}</b><span class="tr l"><u data-w="${x == null ? 0 : (100 * x / mx).toFixed(1)}"></u></span><small>${n}</small>`
              + `<span class="tr r"><u data-w="${y == null ? 0 : (100 * y / mx).toFixed(1)}"></u></span><b class="${gy ? 'gana' : ''}">${s(y)}</b></div>`; }).join('');
       requestAnimationFrame(() => requestAnimationFrame(() => box.querySelectorAll('.fe-vs u').forEach(u => { u.style.width = u.dataset.w + '%'; })));
-      // la línea que se ve sin abrir: frente a quién está puesto ahora y en cuántas cifras gana (C25, 20/12/2026)
+      // la línea que se ve sin abrir: frente a quién está puesto ahora y en cuántas cifras es mejor (C25, 20/12/2026; redactada de nuevo el 21/12/2026)
       let gana = 0, tot = 0;
       F.forEach(([, f, , , menos]) => { const x = f(J.fx.c, J.fx.k || []), y = f(O.fx.c, O.fx.k || []); if (x == null || y == null) return; tot++; if (menos ? x < y : x > y) gana++; });
       const rs = box.querySelector('.fe-cp-res');
-      if (rs && tot) rs.innerHTML = `Frente a <a class="pl" href="#j/${esc(oid)}">${esc(O.n)}</a> (${esc(O.e)}), ${esc(J.n)} gana en ${gana} de ${tot} cifras.`;
+      if (rs && tot) {
+        const NUM = ['ninguna', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve'];
+        const num = n => n < 10 ? NUM[n] : String(n);
+        const rival = `<a class="pl" href="#j/${esc(oid)}">${esc(O.n)}</a> (${esc(O.e)})`;
+        const unica = tot === 1, todas = unica ? 'la única cifra' : `las ${num(tot)} cifras`;
+        rs.innerHTML = gana === 0 ? `Ahora, frente a ${rival}, que va por delante en ${todas}. Elige otro jugador en el comparador.`
+          : gana === tot ? `Ahora, frente a ${rival}: mejor en ${todas}.`
+          : `Ahora, frente a ${rival}: mejor en ${num(gana)} de las ${num(tot)} cifras.`;
+      }
     }
     let sel = -1;
     function busca() {
