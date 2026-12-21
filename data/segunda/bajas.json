@@ -110,16 +110,6 @@
     "hasta": "2026-12-31"
   },
   {
-    "equipo": "Mallorca",
-    "jugador": "Miguel Calatayud",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-14",
-    "fuente": "https://www.ultimahora.es/deportes/real-mallorca/2026/12/13/2768921/directo-real-mallorca-burgos-cf.html",
-    "motivo": "Sancionado por acumulación de amarillas",
-    "hasta": "2026-12-20"
-  },
-  {
     "equipo": "Tenerife",
     "jugador": "José León",
     "pos": "DEF",
@@ -130,36 +120,6 @@
     "hasta": "2026-12-29"
   },
   {
-    "equipo": "Cádiz",
-    "jugador": "García Pascual",
-    "pos": "DEL",
-    "importancia": "titular",
-    "desde": "2026-12-14",
-    "fuente": "https://www.diariodecadiz.es/cadizcf/sancion-jugador-cadiz-cf-otros-tres-paso_0_2008727770.html",
-    "motivo": "Sancionado por acumulación de amarillas",
-    "hasta": "2026-12-20"
-  },
-  {
-    "equipo": "Leganés",
-    "jugador": "Rubén Peña",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-14",
-    "fuente": "https://www.cdleganes.com/rp-luis-carrion-previa-leganes-ceuta-j18",
-    "motivo": "Lesión en el cuádriceps",
-    "hasta": "2026-12-20"
-  },
-  {
-    "equipo": "Granada",
-    "jugador": "Gerard Gumbau",
-    "pos": "MED",
-    "importancia": "clave",
-    "desde": "2026-12-14",
-    "fuente": "https://www.ideal.es/granadacf/gumbau-quinta-amarilla-faltara-castellon-20261213224511-nt.html",
-    "motivo": "Sancionado por acumulación de amarillas",
-    "hasta": "2026-12-20"
-  },
-  {
     "equipo": "Real Oviedo",
     "jugador": "Chris Ramos",
     "pos": "DEL",
@@ -168,85 +128,5 @@
     "fuente": "https://www.elgoldigital.com/futbol/oviedo/chris-ramos-rotura-cruzado-oviedo/",
     "motivo": "Rotura del ligamento cruzado de la rodilla derecha",
     "hasta": "2026-12-31"
-  },
-  {
-    "equipo": "Castellón",
-    "jugador": "Iñigo Córdoba",
-    "pos": "DEL",
-    "importancia": "titular",
-    "desde": "2026-12-14",
-    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J13_-_Aplazados_2.pdf",
-    "motivo": "Sancionado por la quinta amarilla",
-    "hasta": "2026-12-20"
-  },
-  {
-    "equipo": "Mallorca",
-    "jugador": "John Donald",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-14",
-    "fuente": "https://www.majorcadailybulletin.com/sport/real-mallorca/2026/12/13/148273/mallorca-hold-for-hard-earned-victory.html",
-    "motivo": "Sancionado por acumulación de amarillas",
-    "hasta": "2026-12-20"
-  },
-  {
-    "equipo": "Leganés",
-    "jugador": "Miguel Atienza",
-    "pos": "MED",
-    "importancia": "titular",
-    "desde": "2026-12-16",
-    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
-    "motivo": "Sancionado por acumulación de amarillas",
-    "hasta": "2026-12-20"
-  },
-  {
-    "equipo": "Leganés",
-    "jugador": "Álvaro Morata",
-    "pos": "DEL",
-    "importancia": "titular",
-    "desde": "2026-12-16",
-    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
-    "motivo": "Sancionado por acumulación de amarillas",
-    "hasta": "2026-12-20"
-  },
-  {
-    "equipo": "Real Oviedo",
-    "jugador": "David Jiménez",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-16",
-    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
-    "motivo": "Sancionado por acumulación de amarillas",
-    "hasta": "2026-12-20"
-  },
-  {
-    "equipo": "Real Oviedo",
-    "jugador": "Carlos Domínguez",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-16",
-    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
-    "motivo": "Sancionado por roja directa",
-    "hasta": "2026-12-20"
-  },
-  {
-    "equipo": "Sporting Gijón",
-    "jugador": "Andrés Ferrari",
-    "pos": "MED",
-    "importancia": "rotacion",
-    "desde": "2026-12-16",
-    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
-    "motivo": "Sancionado por roja directa",
-    "hasta": "2026-12-20"
-  },
-  {
-    "equipo": "Mallorca",
-    "jugador": "Fuentes",
-    "pos": "DEL",
-    "importancia": "clave",
-    "desde": "2026-12-16",
-    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
-    "motivo": "Sancionado por roja directa",
-    "hasta": "2026-12-20"
   }
 ]

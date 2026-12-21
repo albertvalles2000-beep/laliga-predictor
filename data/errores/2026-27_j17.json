@@ -1,0 +1,189 @@
+{
+ "jornada": 17,
+ "temporada": "2026-27",
+ "partidos": 9,
+ "con_prediccion_real": 9,
+ "resultado": {
+  "favorito_gana": 7,
+  "esperado_fav": 5.062203844992062,
+  "sorpresas": []
+ },
+ "fallos_grandes": [],
+ "fallos_grandes_esperados": 4.5,
+ "fallos_grandes_n": 0,
+ "sesgos": [
+  {
+   "stat": "away_goals",
+   "nombre": "Goles visitante",
+   "jornada": 0.06222278037444104,
+   "temporada": 0.2049432981141008,
+   "n": 171,
+   "t": 2.2852853061740657,
+   "rel": 0.16771723557598098,
+   "patron": false,
+   "vigilar": true
+  },
+  {
+   "stat": "hs",
+   "nombre": "Tiros local",
+   "jornada": 1.4774144990995592,
+   "temporada": 0.8155389766734547,
+   "n": 171,
+   "t": 2.269080363571947,
+   "rel": 0.05574846173352972,
+   "patron": false,
+   "vigilar": true
+  },
+  {
+   "stat": "hcards",
+   "nombre": "Tarjetas local",
+   "jornada": 0.8740328054419519,
+   "temporada": 0.22264013810022737,
+   "n": 171,
+   "t": 1.9777305676047525,
+   "rel": 0.0986489985212514,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "as",
+   "nombre": "Tiros visitante",
+   "jornada": -0.09751088443729945,
+   "temporada": 0.5663982665191813,
+   "n": 171,
+   "t": 1.4950951323020647,
+   "rel": 0.049436901943600044,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "ast",
+   "nombre": "Tiros a puerta visitante",
+   "jornada": -0.017398420192443975,
+   "temporada": 0.2217525414057805,
+   "n": 171,
+   "t": 1.2699168887105396,
+   "rel": 0.055839764044636545,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "acards",
+   "nombre": "Tarjetas visitante",
+   "jornada": 0.06601844325388864,
+   "temporada": -0.10888237442175884,
+   "n": 171,
+   "t": -1.031582126592076,
+   "rel": -0.043338146044605536,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hst",
+   "nombre": "Tiros a puerta local",
+   "jornada": 0.9251376469195799,
+   "temporada": 0.16466914995336562,
+   "n": 171,
+   "t": 0.9513256277944117,
+   "rel": 0.03248393413801951,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "fouls",
+   "nombre": "Faltas totales",
+   "jornada": 1.0185338968349515,
+   "temporada": -0.31497813957206505,
+   "n": 171,
+   "t": -0.7842435537775222,
+   "rel": -0.012543782526267769,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "ac",
+   "nombre": "Córners visitante",
+   "jornada": -0.049056416533806865,
+   "temporada": 0.1462969380462493,
+   "n": 171,
+   "t": 0.7383613373693445,
+   "rel": 0.034176707333638624,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hc",
+   "nombre": "Córners local",
+   "jornada": 0.23057767483154615,
+   "temporada": -0.09072851095063876,
+   "n": 171,
+   "t": -0.4231409196673225,
+   "rel": -0.015985927224847214,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "home_goals",
+   "nombre": "Goles local",
+   "jornada": -0.13110914208914212,
+   "temporada": 0.017370855714490867,
+   "n": 171,
+   "t": 0.17415609665319415,
+   "rel": 0.01083976513544782,
+   "patron": false,
+   "vigilar": false
+  }
+ ],
+ "tesis": {
+  "n": 61,
+  "aciertos": 55,
+  "esperado": 49.79,
+  "falladas_confianza_alta": [
+   {
+    "partido": "Barcelona - Real Sociedad",
+    "tesis": "El Barça rematará al menos una vez de cabeza",
+    "confianza": 0.85,
+    "real": 0.0
+   },
+   {
+    "partido": "Barcelona - Real Sociedad",
+    "tesis": "El Barça sacará al menos 7 córners",
+    "confianza": 0.75,
+    "real": 6.0
+   },
+   {
+    "partido": "Deportivo - Real Madrid",
+    "tesis": "El Madrid tirará al menos 15 veces.",
+    "confianza": 0.78,
+    "real": 14.0
+   },
+   {
+    "partido": "Getafe - Levante",
+    "tesis": "El Levante rematará al menos una vez de cabeza.",
+    "confianza": 0.81,
+    "real": 0.0
+   },
+   {
+    "partido": "Getafe - Levante",
+    "tesis": "El Levante tirará al menos diez veces.",
+    "confianza": 0.77,
+    "real": 5.0
+   },
+   {
+    "partido": "Sevilla - Racing",
+    "tesis": "El Sevilla tendrá al menos el 44 % del balón.",
+    "confianza": 0.78,
+    "real": 39.9
+   }
+  ]
+ },
+ "conclusiones": [
+  "Favorito: ganó 7 de 9 (lo esperable era 5.1).",
+  "Fallos grandes en estadísticas (|z| ≥ 2): 0, frente a 4.5 esperables por azar.",
+  "A vigilar: goles visitante +0.20 por partido (+17%, t = 2.3, 171 partidos). Aún puede ser azar (son 11 estadísticas a la vez); no se corrige hasta que se confirme.",
+  "A vigilar: tiros local +0.82 por partido (+6%, t = 2.3, 171 partidos). Aún puede ser azar (son 11 estadísticas a la vez); no se corrige hasta que se confirme.",
+  "Ningún sesgo de temporada es significativo: los fallos de la jornada son compatibles con el azar. El más marcado, goles visitante (+0.20 por partido, t = 2.3, 171 partidos).",
+  "Tesis: 55 de 61 (esperado 49.8); 6 falladas con confianza ≥ 75 %."
+ ],
+ "creado": "2026-12-21T09:21:43.377270+00:00"
+}

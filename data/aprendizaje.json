@@ -19,42 +19,42 @@
   },
   "causa|Primera|lectura": {
    "primera_vez": "2026-12-07",
-   "semanas": 4,
+   "semanas": 5,
    "estado": "para probar",
-   "ultima_vez": "2026-12-20",
-   "texto": "Primera · fallos por lectura (nuestra lectura de los datos falló): 10 fallos en 6 partidos en las últimas 4 semanas. Ejemplo: Atlético de Madrid - Valencia, El Atlético remató 12 veces, lejos de las 21 esperadas: solo tres en una primera parte que acabó 2-2 y nueve en la segunda. El Valencia cerró el área y el Atlético no encontró volumen ni con el empate.",
-   "z": 6.0,
-   "n": 6,
+   "ultima_vez": "2026-12-21",
+   "texto": "Primera · fallos por lectura (nuestra lectura de los datos falló): 12 fallos en 7 partidos en las últimas 4 semanas. Ejemplo: Getafe - Levante, Cinco remates del Levante con el 0-0 hasta el 90+1', tres de ellos desde fuera del área. Fuera de casa solo había llegado a diez remates en cuatro de sus ocho salidas (8,6 de media, frente a 17,5 en casa); la tesis se apoyaba en una media que mezclaba casa y fuera.",
+   "z": 7.0,
+   "n": 7,
    "tipo": "causa"
   },
   "causa|Primera|planteamiento": {
    "primera_vez": "2026-12-07",
-   "semanas": 4,
+   "semanas": 5,
    "estado": "para probar",
-   "ultima_vez": "2026-12-20",
-   "texto": "Primera · fallos por planteamiento (el entrenador cambió el plan): 7 fallos en 4 partidos en las últimas 4 semanas. Ejemplo: Real Madrid - Osasuna, Osasuna salió con cinco defensas (Herrando de tercer central, 5-3-2) y se encerró en su área: 23 despejes. El Madrid sacó nueve córners antes del descanso (10 en total); de sus cinco remates a balón parado, cuatro fueron tras córner y desde fuera del área, tres con pase de Güler (Valverde en el 39', 43' y 55', Bellingham en el 10'), y solo el cabezazo de Rüdiger (29') salió desde dentro. Ninguno fue a puerta. La dirección (más de lo normal) era la esperada; el volumen se quedó corto.",
-   "z": 4.0,
-   "n": 4,
+   "ultima_vez": "2026-12-21",
+   "texto": "Primera · fallos por planteamiento (el entrenador cambió el plan): 8 fallos en 5 partidos en las últimas 4 semanas. Ejemplo: Deportivo - Real Madrid, El Madrid remató 14 veces, una menos de la línea. El Dépor no se encerró como ante el Athletic: presionó la salida, tuvo el balón a ratos y en la primera parte remató ocho veces por seis del Madrid, que con Camavinga amonestado en el 13' perdió el centro del campo hasta la entrada de Bernardo Silva en el descanso. Por delante desde el 20', el Madrid remató diez veces en los 74 minutos que fue ganando, por debajo de lo que suele cuando gana (16,3 cada 90). Hidalgo había dicho antes del partido que contra el Madrid no se podía dedicar solo a defender; la previa se selló el 17/12, antes de esas palabras.",
+   "z": 5.0,
+   "n": 5,
    "tipo": "causa"
   },
   "causa|Segunda|lectura": {
    "primera_vez": "2026-12-07",
-   "semanas": 4,
+   "semanas": 5,
    "estado": "para probar",
-   "ultima_vez": "2026-12-20",
-   "texto": "Segunda · fallos por lectura (nuestra lectura de los datos falló): 16 fallos en 8 partidos en las últimas 4 semanas. Ejemplo: Real Sociedad B - Córdoba, El Córdoba tuvo el 64 % del balón y dominó con posesiones largas; el Sanse, por detrás desde el 39', no se volcó y desde el 60' jugó con diez por la roja a Fraga: seis remates",
-   "z": 8.0,
-   "n": 8,
+   "ultima_vez": "2026-12-21",
+   "texto": "Segunda · fallos por lectura (nuestra lectura de los datos falló): 17 fallos en 9 partidos en las últimas 4 semanas. Ejemplo: Albacete - Mallorca, El Mallorca remató 16 veces, seis a puerta, y el Albacete diez, aunque el Albacete fue por detrás del 24' al 87' y tuvo el 57 % del balón: el marcador empujaba al revés. La zaga visitante, con Valjent titular pese a ser duda, aguantó, y el Albacete llegó con mucha gente pero con poca claridad en el último pase",
+   "z": 9.0,
+   "n": 9,
    "tipo": "causa"
   },
   "causa|Segunda|planteamiento": {
    "primera_vez": "2026-12-07",
-   "semanas": 4,
+   "semanas": 5,
    "estado": "para probar",
-   "ultima_vez": "2026-12-20",
-   "texto": "Segunda · fallos por planteamiento (el entrenador cambió el plan): 9 fallos en 4 partidos en las últimas 4 semanas. Ejemplo: Córdoba - Castellón, El Córdoba presionó arriba desde el inicio y obligó a Matthys a jugar en largo; el Castellón perdió a Orozco por lesión en el 24' (entró Suero, de menos toque según Ania) y acertó solo el 73 % de sus pases (216 de 297) frente a su 87 % reciente. Desde el 1-2 del 52' jugó con el marcador a favor. Posesión final del Córdoba: 56,4 %.",
-   "z": 4.0,
-   "n": 4,
+   "ultima_vez": "2026-12-21",
+   "texto": "Segunda · fallos por planteamiento (el entrenador cambió el plan): 10 fallos en 5 partidos en las últimas 4 semanas. Ejemplo: Castellón - Granada, El Castellón tuvo el 69,9 % con 0-0 hasta el penalti del 60' (el cálculo dice que no es el marcador). Tras los diez primeros minutos el Granada ajustó sus líneas para protegerse del juego de toque del Castellón y buscó robar y salir rápido; fuera de casa ya se había quedado en el 47 % o menos en seis de sus nueve partidos, y el Castellón pasó del 64 % en cuatro de sus ocho en Castalia.",
+   "z": 5.0,
+   "n": 5,
    "tipo": "causa"
   },
   "lectura|estirar-tiros": {
@@ -398,6 +398,16 @@
    "estado": "descartado",
    "nota": "Forma (puntos o dif. de goles de los últimos 5) sobre el 1X2 y el más/menos 2,5 del backtest, ajuste 2022-24 → prueba 2024-26 y al revés. Primera: beta +0,11/+0,18, log-loss −0,02/−0,01 % (V2 −0,04/−0,03 %), 2015-22 +0,02 %; más/menos −0,03/+0,17 %. Segunda: beta −0,33/−0,00, +0,07/0,00 % (V2 cambia de signo, +0,19/+0,05 %); más/menos +0,56/−0,01 %. Sobre bet365, igual. Umbral −0,3 % en los dos periodos: no pasa; el modelo ya usa ppg5/gf5/ga5",
    "probado": "2026-12-20"
+  },
+  "tesis|stat|tiros_puerta_local": {
+   "primera_vez": "2026-12-21",
+   "semanas": 1,
+   "estado": "nuevo",
+   "ultima_vez": "2026-12-21",
+   "texto": "Tesis sobre «tiros_puerta_local»: se cumplen un 60 % (decíamos 81 %, 15 tesis)",
+   "z": -2.1,
+   "n": 15,
+   "tipo": "tesis"
   }
  },
  "semanas": [
@@ -498,6 +508,28 @@
     "confianza": 0.735489260143198
    },
    "patrones": 4
+  },
+  {
+   "fecha": "2026-12-21",
+   "puntos": 1622,
+   "tesis": 488,
+   "lectura": {
+    "Primera": {
+     "n": 846,
+     "real": 0.8049645390070922,
+     "prev": 0.8076458151845145
+    },
+    "Segunda": {
+     "n": 776,
+     "real": 0.7783505154639175,
+     "prev": 0.7939533458543563
+    }
+   },
+   "tesis_resumen": {
+    "acierto": 0.7807377049180327,
+    "confianza": 0.7473360655737703
+   },
+   "patrones": 5
   }
  ]
 }
