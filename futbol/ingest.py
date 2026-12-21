@@ -189,8 +189,12 @@ FIXTURE_COLS = ["date", "time", "referee", "odds_h", "odds_d", "odds_a", "odds_o
                 "b365_h", "b365_d", "b365_a", "b365_o25", "b365_u25", "b365_ahh", "b365_aha"]
 
 
+FX_CUBIERTOS: set[tuple[str, str]] = set()   # partidos (local, visitante) que trajo el último fixtures.csv leído
+
+
 def apply_fixtures(df: pd.DataFrame, refresh: bool) -> pd.DataFrame:
     """Próxima jornada desde fixtures.csv: fecha/hora reales, árbitro (si lo hay) y cuotas actuales."""
+    FX_CUBIERTOS.clear()
     txt = _fetch(FIXTURE_URLS, "fixtures.csv", refresh)
     if not txt:
         return df
@@ -199,6 +203,7 @@ def apply_fixtures(df: pd.DataFrame, refresh: bool) -> pd.DataFrame:
     if fx.empty:      # la fuente no lista ningún partido de esta liga: valen los horarios ya vistos
         return _horarios_vistos(df.copy(), pd.DataFrame(columns=["home", "away", "date", "time"]), season_label(current_season_start()))
     fx = parse_football_data(fx.to_csv(index=False), current_season_start())
+    FX_CUBIERTOS.update(zip(fx.home, fx.away))
     df = df.copy()
     for c in FIXTURE_COLS:
         if c not in df:
@@ -260,6 +265,113 @@ def _horarios_vistos(df: pd.DataFrame, fx: pd.DataFrame, season: str) -> pd.Data
         path.write_text(json.dumps(mem, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     except OSError:
         pass
+    return df
+
+
+ESPN_HORARIOS_DIAS = 28     # días hacia delante en los que se pide a ESPN el calendario con hora
+ESPN_HORARIOS_UA = "AlSegundoPalo/1.0 (calendario de LaLiga; uso editorial)"
+
+
+def _espn_marcador(day: pd.Timestamp, sesion: requests.Session, max_age_s: float = 6 * 3600):
+    """Marcador de ESPN de un día, con la caché de `espn.events_on` (mismo fichero). Devuelve (json, parar):
+    parar=True si ESPN rechaza al cliente (403, 406 o 429): no se insiste ni se reintenta."""
+    import json
+    import time
+    path = config.RAW_DIR / "espn" / f"sb_{day:%Y%m%d}.json"
+    if path.exists() and time.time() - path.stat().st_mtime < max_age_s:
+        try:
+            return json.loads(path.read_text(encoding="utf-8")), False
+        except ValueError:
+            pass
+    try:
+        r = sesion.get(f"{config.ESPN_BASE}/scoreboard?dates={day:%Y%m%d}", timeout=20)
+    except requests.RequestException:
+        return None, False
+    time.sleep(0.3)
+    if r.status_code in (403, 406, 429):
+        return None, True
+    if r.status_code != 200:
+        return None, False
+    try:
+        d = r.json()
+    except ValueError:
+        return None, False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(d), encoding="utf-8")
+    return d, False
+
+
+def apply_espn_horarios(df: pd.DataFrame, dias: int = ESPN_HORARIOS_DIAS, hoy: pd.Timestamp | None = None,
+                        marcador=None) -> pd.DataFrame:
+    """Fecha y hora de los partidos por jugar que fixtures.csv aún no trae (solo da la semana siguiente) desde el
+    calendario de ESPN de los próximos `dias` días. Manda fixtures.csv donde lo trae. Solo se toma la hora si ESPN la
+    da como válida (`timeValid`); la base guarda `time` en hora del Reino Unido (como football-data; ver
+    `recap.kickoff_utc`), así que se convierte de UTC a Europe/London. Sin hora válida solo se toma la fecha, y solo si
+    la que tiene la base ya pasó. Lo visto se apunta en `data/horarios.json`. ESPN es un complemento: si falla o rechaza
+    al cliente, se sigue sin él. `marcador(día) -> (json, parar)` permite probarlo sin red."""
+    import json
+    hoy = (hoy or pd.Timestamp.today()).normalize()
+    season = season_label(current_season_start(hoy.date()))
+    if marcador is None:
+        sesion = requests.Session()
+        sesion.headers["User-Agent"] = ESPN_HORARIOS_UA
+        marcador = lambda d: _espn_marcador(d, sesion)      # noqa: E731
+    vistos: dict[str, dict] = {}
+    for k in range(dias + 1):
+        day = hoy + pd.Timedelta(days=k)
+        d, parar = marcador(day)
+        if parar:
+            print("[aviso] ESPN rechaza las peticiones (403/406/429): sin horarios de ESPN")
+            break
+        for e in (d or {}).get("events", []):
+            try:
+                c = e["competitions"][0]
+                eq = {x["homeAway"]: x for x in c["competitors"]}
+                h = canonical(eq["home"]["team"]["displayName"])
+                a = canonical(eq["away"]["team"]["displayName"])
+                st = e["status"]["type"]
+                ko = pd.Timestamp(e["date"])
+            except (KeyError, IndexError, TypeError, ValueError):
+                continue
+            if st.get("completed") or st.get("name") != "STATUS_SCHEDULED" or pd.isna(ko):
+                continue
+            ko = ko.tz_convert("Europe/London") if ko.tzinfo else ko.tz_localize("UTC").tz_convert("Europe/London")
+            vistos[(h, a)] = {"fecha": ko.tz_localize(None).normalize(), "hora": f"{ko:%H:%M}",
+                              "valida": bool(c.get("timeValid", False))}
+    if not vistos:
+        return df
+    df = df.copy()
+    pend = df.index[(~df.played) & (df.season == season)]
+    mem_nuevo: dict[str, dict] = {}
+    n = 0
+    for i in pend:
+        h, a = df.at[i, "home"], df.at[i, "away"]
+        v = vistos.get((h, a))
+        if v is None or (h, a) in FX_CUBIERTOS:        # fixtures.csv manda en la semana que cubre
+            continue
+        actual = pd.to_datetime(df.at[i, "date"], errors="coerce")
+        if v["valida"]:
+            df.at[i, "date"] = v["fecha"]
+            df.at[i, "time"] = v["hora"]
+            mem_nuevo[f"{season}|{h}|{a}"] = {"date": f"{v['fecha']:%Y-%m-%d}", "time": v["hora"]}
+            n += 1
+        elif pd.isna(actual) or actual < hoy:          # sin hora fiable: solo la fecha, y solo si la de la base ya pasó
+            df.at[i, "date"] = v["fecha"]
+            n += 1
+    if mem_nuevo:
+        path = config.DATA_DIR / "horarios.json"
+        try:
+            mem = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            mem = {}
+        mem.update(mem_nuevo)
+        mem = {k: v for k, v in mem.items() if pd.to_datetime(v["date"]) >= hoy - pd.Timedelta(days=3)}
+        try:
+            path.write_text(json.dumps(mem, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+        except OSError:
+            pass
+    if n:
+        print(f"[ESPN] fecha u hora de {n} partidos que fixtures.csv aún no trae")
     return df
 
 
@@ -386,6 +498,10 @@ def build_matches(refresh_current: bool = True, today: date | None = None) -> pd
     df["time"] = df["time"].astype(object)
     df = apply_fixtures(df, refresh_current)
     if refresh_current:
+        try:
+            df = apply_espn_horarios(df)
+        except Exception as ex:
+            print(f"[aviso] horarios de ESPN sin aplicar: {ex}")
         try:
             df = add_upcoming_espn(df)
         except Exception as ex:
