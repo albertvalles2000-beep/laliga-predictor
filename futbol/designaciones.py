@@ -105,6 +105,12 @@ _NOMBRES_PILA = {"juan", "jose", "manuel", "luis", "carlos", "antonio", "francis
                  "andres", "jaime", "rafael", "isidro", "cesar", "hector", "gonzalo", "diego", "marcos", "enrique"}
 
 
+# Nombre de pila de los dos árbitros de Primera con el mismo primer apellido, según las listas oficiales del CTA. Nuestra
+# base guarda solo apellidos y la designación oficial puede traer el nombre de pila («Francisco José Hernández»): con
+# esto se deshace el empate entre «Hernández Maeso» y «Hernández Hernández».
+NOMBRE_PILA = {"Hernández Maeso": "Francisco José", "Hernández Hernández": "Alejandro José"}
+
+
 def nombre_nuestro(rfef: str, conocidos: list[str], recientes: set | None = None) -> str | None:
     """«Luis Bestard» → «Bestard Servera»: el árbitro del histórico (apellidos, como BDFutbol) cuyos apellidos salen en
     el nombre de la RFEF. Si empatan varios («Carlos Muñiz»: Muñiz Muñoz y Muñiz Ruiz), el que pita esta temporada. Si
@@ -127,6 +133,8 @@ def nombre_nuestro(rfef: str, conocidos: list[str], recientes: set | None = None
     cand = [c for c, v in puntos.items() if v == top]
     if len(cand) > 1 and recientes:
         cand = [c for c in cand if c in recientes]
+    if len(cand) > 1 and tk:                          # el nombre de pila de la designación deshace el empate
+        cand = [c for c in cand if (_n(NOMBRE_PILA.get(c, "")).split() or [None])[0] == tk[0]]
     return cand[0] if len(cand) == 1 else None        # dudoso («Alejandro Hernández»): no se apunta, se mira a mano
 
 

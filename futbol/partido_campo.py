@@ -106,7 +106,8 @@ def _etiquetas(R, xi, names, inc) -> dict:
 def _jugadores(R, xi, names, fm, inc, pids, etq) -> list:
     """Todos los que pisan el campo: los titulares y, en el sitio del que sale, cada suplente."""
     sitios = _sitios(R, xi, fm)
-    pk = {_k(n): v for n, v in (pids or {}).items()}
+    pk = {_k(n): v for n, v in (pids or {}).items() if isinstance(n, str)}
+    pks = {(n[0], _k(n[1])): v for n, v in (pids or {}).items() if isinstance(n, tuple)}   # (lado, nombre): homónimos
     gol = inc.get("gol") or {}
     tj = inc.get("tj") or {}
     nota = inc.get("nota") or {}
@@ -124,7 +125,7 @@ def _jugadores(R, xi, names, fm, inc, pids, etq) -> list:
             continue
         m = _min(mn)
         a["t"] = m
-        p = {"sd": sd, "pid": pk.get(_k(ent), ""), "name": ent, "pos": a["pos"], "x": a["x"], "y": a["y"], "xv": a["xv"], "f": m, "t": 999, "ent": mn, "por": sal}
+        p = {"sd": sd, "pid": pks.get((sd, _k(ent))) or pk.get(_k(ent), ""), "name": ent, "pos": a["pos"], "x": a["x"], "y": a["y"], "xv": a["xv"], "f": m, "t": 999, "ent": mn, "por": sal}
         P.append(p)
         slot[(sd, _k(ent))] = p
     for p in P:
@@ -323,8 +324,9 @@ def bloque_partido(R, r) -> str:
     X = R.played_xi(r.match_id)
     if not (X[0] and X[0].get("home") and X[0].get("away")):
         return ""
-    ps = R.db.query("SELECT player, player_id FROM player_stats WHERE match_id=?", (r.match_id,))
+    ps = R.db.query("SELECT player, player_id, side FROM player_stats WHERE match_id=?", (r.match_id,))
     pids = {n: R_pid(i) for n, i in zip(ps.player, ps.player_id) if i == i}
+    pids.update({(sd, n): R_pid(i) for n, i, sd in zip(ps.player, ps.player_id, ps.side) if i == i})
     return bloque_html(R, home=r.home, away=r.away, score=(int(r.fthg), int(r.ftag)), xi=X[0], names=X[1], fm=X[2],
                        inc=R.incidencias(r.match_id), stats=cifras(r), pids=pids)
 
