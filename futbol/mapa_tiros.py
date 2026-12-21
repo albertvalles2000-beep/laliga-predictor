@@ -76,7 +76,7 @@ def bloque_html(team: str = "", dentro: str = "") -> str:
     return f"<div class='mtc' data-t='{html.escape(team, quote=True)}'>{espera}</div>"
 
 
-def estadisticas_html(season: str = "") -> str:
+def estadisticas_html(season: str = "", cuerpo: bool = False) -> str:
     """El bloque de Estadísticas (Primera): los dos máximos goleadores uno encima del otro, de inicio. Va plegado (B22,
     20/12/2026: es secundario) con una línea a la vista: cuántos tiros y goles lleva la liga y quién más remata."""
     if config.LIGA != "1":
@@ -98,9 +98,10 @@ def estadisticas_html(season: str = "") -> str:
                 resumen += f" · El que más remata: {_rp.jl(nom, eq)}, {int(vc.iloc[0])}"
     except Exception:
         resumen = ""
-    cuerpo = ("<p class='note'>Elige dos jugadores o dos equipos y compáralos en el mismo campo, o mira desde dónde tira un equipo "
+    cuerpo_ = ("<p class='note'>Elige dos jugadores o dos equipos y compáralos en el mismo campo, o mira desde dónde tira un equipo "
               "frente a la media de la liga. Los filtros valen para los dos.</p>" + bloque_html())
-    return f"<section class='panel st-sec' id='est-mapa'><h2>Mapa de tiros</h2>{pleg('Ver el mapa de tiros', cuerpo, resumen)}</section>"
+    _mapa = pleg('Ver el mapa de tiros', cuerpo_, resumen)
+    return _mapa if cuerpo else f"<section class='panel st-sec' id='est-mapa'><h2>Mapa de tiros</h2>{_mapa}</section>"
 
 
 CSS = """

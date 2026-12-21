@@ -144,7 +144,7 @@ def _fila(i, g, puesto) -> str:
             f"<em class='{cl}'>{_coma(g['evit'], 1, True)}</em></div>")
 
 
-def bloque_html(matches: pd.DataFrame) -> str:
+def bloque_html(matches: pd.DataFrame, cuerpo: bool = False) -> str:
     """La sección «Goles evitados» de Estadísticas: a la vista los tres que más evitan y los tres que más encajan de más; la tabla entera, plegada."""
     if config.SEGUNDA:
         return ""
@@ -169,12 +169,13 @@ def bloque_html(matches: pd.DataFrame) -> str:
     tabla = (f"<div class='tblw'><table class='ge-t'><thead><tr><th>#</th><th class='l'>Portero</th><th title='Tiros que fueron a portería'>A puerta</th>"
              f"<th title='Goles que le entrarían a un portero medio con esos tiros'>Esperados</th><th>Encajados</th><th>Evitados</th></tr></thead>"
              f"<tbody>{filas}</tbody></table></div>")
-    return (f"<section class='panel st-sec' id='est-evitados'><h2>Goles evitados</h2>"
+    _t = "" if cuerpo else "<section class='panel st-sec' id='est-evitados'><h2>Goles evitados</h2>"   # 21/12/2026: con `cuerpo`, la segunda vista de Porteros
+    return (f"{_t}"
             f"<p class='note'>Cuántos goles ha parado cada portero de más (o de menos) frente a los que le entrarían a un portero medio con los mismos tiros a puerta.</p>"
             f"<div class='ge-duo'>{col('Los que más evitan', 'goles', mejores, 'ge-up')}{col('Los que más encajan de más', 'goles', peores, 'ge-dn')}</div>"
             f"<details class='pl-dd'><summary>Ver los {n} porteros</summary>{tabla}</details>"
             f"<p class='note ge-ap'>Es una aproximación: cuenta de dónde, con qué y cómo llegó cada tiro a puerta, pero no a qué lado fue ni cómo estaba colocado el portero. "
-            f"Entran los porteros con {MIN_MINUTOS} minutos o más.</p></section>")
+            f"Entran los porteros con {MIN_MINUTOS} minutos o más.</p>" + ("" if cuerpo else "</section>"))
 
 
 CSS = """

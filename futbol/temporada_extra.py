@@ -239,9 +239,73 @@ def _viajes(p: pd.DataFrame, eqs) -> tuple[dict, dict]:
     return V, co
 
 
+def distancias_liga(matches: pd.DataFrame) -> dict:
+    """Lo que le falta (o le sobra) a cada equipo respecto a las zonas de la tabla, en una frase corta (21/12/2026, P9: era «La
+    pelea por subir» de Segunda y ahora va en cada fila de «Cómo puede acabar la liga», en Primera y en Segunda). Segunda: «a 7 del
+    2.º», «a 3 del playoff», «a 2 de salir»; los dos primeros, «4 sobre el 3.º». Primera: «a 3 de la Champions», «a 2 de Europa»,
+    «a 4 de salir»; los de Champions, «2 sobre el 5.º». Los filiales no cuentan para subir: su plaza pasa al siguiente."""
+    season, p, eqs = _temporada(matches)
+    if p.empty:
+        return {}
+    orden, st = _tabla(p, eqs)
+    n = len(orden)
+    arriba, medio, abajo = config.ZONAS_TABLA
+    puede = [t for t in orden if not (config.SEGUNDA and config.es_filial(t))]       # los filiales no pueden subir
+    P = {t: i + 1 for i, t in enumerate(orden)}
+    pts = lambda t: st[t]["pts"]
+    z1, z2 = set(puede[:arriba]), set(puede[arriba:arriba + medio])
+    baja = set(orden[n - abajo:]) if abajo else set()
+    out = {}
+    cola = f"empatado con el {{}}.º"
+    for t in orden:
+        v = pts(t)
+        if t in baja:
+            ref = orden[n - abajo - 1]
+            d = pts(ref) - v
+            out[t] = f"a {d} de salir" if d else cola.format(P[ref])
+        elif t in z1:
+            ref = puede[arriba] if len(puede) > arriba else None
+            if ref is not None:
+                d = v - pts(ref)
+                out[t] = f"{d} sobre el {P[ref]}.º" if d else cola.format(P[ref])
+        elif config.SEGUNDA and config.es_filial(t) and len(puede) > arriba + medio - 1 and P[t] < P[puede[arriba + medio - 1]]:
+            out[t] = "filial: no puede subir"
+        elif t in z2 or not medio:
+            ref = puede[arriba - 1] if arriba else None
+            if ref is not None:
+                d = pts(ref) - v
+                out[t] = (f"a {d} del {P[ref]}.º" if config.SEGUNDA else f"a {d} de la Champions") if d else cola.format(P[ref])
+        else:
+            ref = puede[arriba + medio - 1] if len(puede) >= arriba + medio else None
+            if ref is not None:
+                d = pts(ref) - v
+                out[t] = f"a {d} del playoff" if (config.SEGUNDA and d) else f"a {d} de Europa" if d else cola.format(P[ref])
+    return out
+
+
+@_seguro(None)
+def cifras_extra(matches: pd.DataFrame) -> dict | None:
+    """Para «Equipos en cifras» (21/12/2026, P10 y P11): por equipo, los puntos de sus últimos cinco partidos (la forma) y los puntos
+    remontados y escapados, calculados como siempre (`_remontadas`, con la narración de los goles)."""
+    season, p, eqs = _temporada(matches)
+    if p.empty:
+        return None
+    pts = {}
+    for r in p.itertuples():
+        for t, a, b in ((r.home, int(r.fthg), int(r.ftag)), (r.away, int(r.ftag), int(r.fthg))):
+            pts.setdefault(t, []).append(_pts(a, b))
+    out = {t: {"forma": sum(v[-5:])} for t, v in pts.items() if len(v) >= 5}
+    G = _goles(p)
+    if len(G) >= max(10, len(p) // 2):
+        R = _remontadas(p, G, eqs)
+        for t in eqs:
+            out.setdefault(t, {}).update(rem=R[t]["g"], esc=R[t]["p"])
+    return out or None
+
+
 # ----------------------------------------------------------------------------- 16 · la tabla en el tiempo
 @_seguro()
-def tabla_tiempo_html(matches: pd.DataFrame) -> str:
+def tabla_tiempo_html(matches: pd.DataFrame, cuerpo: bool = False) -> str:
     """La clasificación tras cada jornada, con una barra para moverse y «Reproducir» (opción A, «máquina del tiempo»)."""
     season, p, eqs = _temporada(matches)
     cortes = _cortes(p, eqs)
@@ -277,13 +341,16 @@ def tabla_tiempo_html(matches: pd.DataFrame) -> str:
                 mejor = (d, r[0], cortes[j][0], i + 1)
     res = (f"<p class='pl-res'>La mayor subida: {_eq(mejor[1])}, {_pl(mejor[0], 'puesto', 'puestos')} de golpe en la jornada {e(str(mejor[2])[1:])}</p>"
            if mejor else "")
-    return f"""<section id="t-tiempo"><div class="sub-h"><h2>La tabla en el tiempo</h2></div>{res}
+    _in = f"""{res}
 <details class="pl-dd pl-s"><summary>Ver la tabla en el tiempo</summary><div class="pl-in"><p class="lead2">Mueve la barra o pulsa «Reproducir» y los equipos suben y bajan hasta el puesto que tenían al acabar cada jornada.</p><div class="box tx-tt"><div class="tx-ctl"><button type="button" class="tx-btn tx-play" aria-pressed="false"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true" style="vertical-align:-1px;margin-right:6px"><path d="M1 .5 9.5 5.5 1 10.5Z" fill="currentColor"/></svg>Reproducir</button>
 <input type="range" min="0" max="{len(pasos) - 1}" value="{len(pasos) - 1}" step="1" aria-label="Jornada"><span class="tx-jj">{cortes[-1][0]}</span></div>
 <div class="tx-tt-b" style="height:{n * 28}px">{filas}</div>
 <div class="tx-ley">{ley}</div>
 <p class="tx-nota">La cifra de la derecha dice cuántos puestos ha ganado o perdido respecto a la jornada anterior. Los partidos aplazados
-o adelantados cuentan el día que se jugaron.</p><script type="application/json" class="tx-d">{_js(data)}</script></div></div></details></section>"""
+o adelantados cuentan el día que se jugaron.</p><script type="application/json" class="tx-d">{_js(data)}</script></div></div></details>"""
+    if cuerpo:     # 21/12/2026 (P8): la vista «Puestos» de «La liga jornada a jornada»
+        return _in
+    return f"""<section id="t-tiempo"><div class="sub-h"><h2>La tabla en el tiempo</h2></div>{_in}</section>"""
 
 
 # ----------------------------------------------------------------------------- 11 · récords de la temporada
@@ -469,7 +536,7 @@ def _ps(p: pd.DataFrame) -> pd.DataFrame:
 
 
 @_seguro()
-def carrera_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
+def carrera_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None, cuerpo: bool = False) -> str:
     """Opción A, «barras»: los goles de los seis primeros, jornada a jornada. Se mueve con la barra o al pulsar «Reproducir», nunca solo."""
     season, p, eqs = _temporada(matches)
     ps = _ps(p) if ps is None else ps
@@ -491,11 +558,12 @@ def carrera_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
                   f"<span class='tx-rb' style='background:{_tinta(x.team)};width:calc(120px + (100% - 120px) * {S[i][-1] / mx:.4f})'>{_cr(x.team, 18)}"
                   f"<b>{e(x.player)}</b><em>{S[i][-1]}</em></span></a>")
     data = {"l": [c[0] for c in cortes], "s": S, "mx": mx}
-    return f"""<section class="panel st-sec" id="est-carrera"><h2>La carrera del pichichi</h2>
-<details class="pl-dd pl-s"><summary>Ver la carrera del pichichi</summary><div class="pl-in"><p class="note">Cómo han ido sumando goles los seis primeros, jornada a jornada. Mueve la barra para ir a una jornada o pulsa «Reproducir» para verlo desde la 1.</p>
+    _ini = "" if cuerpo else '<section class="panel st-sec" id="est-carrera"><h2>La carrera del pichichi</h2>'   # 21/12/2026: con `cuerpo`, dentro de «Trofeos»
+    _fin = "" if cuerpo else "</section>"
+    return f"""{_ini}<details class="pl-dd pl-s"><summary>Ver la carrera del pichichi</summary><div class="pl-in"><p class="note">Cómo han ido sumando goles los seis primeros, jornada a jornada. Mueve la barra para ir a una jornada o pulsa «Reproducir» para verlo desde la 1.</p>
 <div class="tx-ctl"><button type="button" class="tx-btn tx-play" aria-pressed="false"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true" style="vertical-align:-1px;margin-right:6px"><path d="M1 .5 9.5 5.5 1 10.5Z" fill="currentColor"/></svg>Reproducir</button>
 <input type="range" min="0" max="{len(cortes) - 1}" value="{len(cortes) - 1}" step="1" aria-label="Jornada"><span class="tx-jj">{cortes[-1][0]}</span></div>
-<div class="tx-race" style="height:{len(S) * 32}px">{filas}<script type="application/json" class="tx-d">{_js(data)}</script></div></div></details></section>"""
+<div class="tx-race" style="height:{len(S) * 32}px">{filas}<script type="application/json" class="tx-d">{_js(data)}</script></div></div></details>{_fin}"""
 
 
 # ----------------------------------------------------------------------------- 48 · los porteros, «el muro»
@@ -543,7 +611,7 @@ def muro_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
 
 # ----------------------------------------------------------------------------- W6 · el Zamora y el Zarra (18/12/2026, aprobado)
 @_seguro()
-def trofeos_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
+def trofeos_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None, carrera: str = "") -> str:
     """La carrera del Zamora (el portero con menos goles encajados por partido, contando los partidos en que jugó 60
     minutos o más y con un mínimo de partidos, como el trofeo: 28 de 38, aquí la misma parte de lo jugado) y la del Zarra
     (el máximo goleador español), con el líder en grande como el Pichichi."""
@@ -582,15 +650,17 @@ def trofeos_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
         return ""
     pie_z = (f"Goles encajados por partido en los que jugó 60 minutos o más. Entran los que llevan {_pl(minimo, 'partido', 'partidos')} o más, "
              "la misma parte de lo jugado que pide el trofeo (28 de 38).")
-    return (f"<section class='panel st-sec' id='est-trofeos'><h2>El Zamora y el Zarra</h2>"
-            f"<p class='note'>Los otros dos trofeos de la temporada: el portero menos goleado y el máximo goleador español.</p>"
+    # 21/12/2026 (P11): el Zamora, el Zarra y la carrera del pichichi, en un solo bloque
+    return (f"<section class='panel st-sec' id='est-trofeos'><h2>Trofeos</h2>"
+            f"<p class='note'>Los trofeos de la temporada: el portero menos goleado (el Zamora), el máximo goleador español (el Zarra) y la carrera del pichichi.</p>"
             f"<div class='tx-trof'>{caja('Zamora', 'por partido', zam, pie_z)}"
-            f"{caja('Zarra', 'goles', zar, 'Goles de liga de los jugadores españoles.')}</div></section>")
+            f"{caja('Zarra', 'goles', zar, 'Goles de liga de los jugadores españoles.')}</div>"
+            + (f"<div class='ti-b'><h3>La carrera del pichichi</h3>{carrera}</div>" if carrera else "") + "</section>")
 
 
 # ----------------------------------------------------------------------------- 49 · los rematadores (plegado)
 @_seguro()
-def rematadores_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
+def rematadores_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None, cuerpo: bool = False) -> str:
     """Opción B: los más certeros y los que más tiran sin premio (jugadores con 15 tiros o más). Va plegado."""
     season, p, eqs = _temporada(matches)
     ps = _ps(p) if ps is None else ps
@@ -613,10 +683,11 @@ def rematadores_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> s
                 f"<small>{_pl(int(x.g), 'gol', 'goles')} en {int(x.s)} tiros</small></div>")
     dos = (f"<div><h4>Los más certeros (cuatro goles o más)</h4><div class='tx-two-list'>{''.join(fila(i, x) for i, x in cert.iterrows())}</div></div>"
            f"<div><h4>Muchos tiros, poco premio</h4><div class='tx-two-list'>{''.join(fila(i, x) for i, x in seco.iterrows())}</div></div>")
-    return f"""<section class="panel st-sec" id="est-rematadores"><h2>Los rematadores</h2>
+    _ini = "" if cuerpo else '<section class="panel st-sec" id="est-rematadores"><h2>Los rematadores</h2>'   # 21/12/2026: con `cuerpo`, dentro de «Tiros»
+    return f"""{_ini}
 <details class="tx-fold"><summary><span class="tx-ver">Ver los rematadores</span><span class="tx-ocu">Ocultar los rematadores</span></summary>
 <div class="tx-fold-b"><p class="note">Quién aprovecha mejor sus tiros y quién tira mucho sin premio, entre los {len(A)} jugadores con 15 tiros o más.</p>
-<div class="tx-two">{dos}</div></div></details></section>"""
+<div class="tx-two">{dos}</div></div></details>{"" if cuerpo else "</section>"}"""
 
 
 # ----------------------------------------------------------------------------- 15 · comparador de equipos

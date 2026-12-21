@@ -593,7 +593,19 @@ def build(matches: pd.DataFrame, fichas: set, proximas: set | None = None) -> tu
     from . import report as R
     S = {t: (R.season_stats(t, today) or {}) for t in teams}
     order = sorted(teams, key=lambda t: S[t].get("pos", 99))
-    view = f"<div class='tm-grid'>{''.join(_tarjeta(t, S[t], matches, season, today) for t in order)}</div>"
+    _pg = "\n".join(pages)
+    _ent = {}
+    from . import entrenadores
+    for t in teams:      # entrenador de la tarjeta (21/12/2026): solo si su ficha existe en el panel
+        try:
+            _n = nombre_entrenador((entrenadores.cargar().get(t) or {}).get("entrenador"))
+            if _n and f"id='{ent_id(t)}'" in _pg:
+                _ent[t] = _n
+        except Exception:
+            pass
+    _salto = "".join(f"<a href='#tm-{tslug(t)}'>{crests.img(t, 30)}<span>{e(N.corto(t))}</span></a>" for t in order)
+    view = (f"<nav class='tm-salto' aria-label='Ir a un equipo'><span class='tm-sh'>Ir a un equipo</span><div class='tm-sg'>{_salto}</div></nav>"
+            f"<div class='tm-grid'>{''.join(_tarjeta(t, S[t], matches, season, today, _ent.get(t)) for t in order)}</div>")
     try:      # «Comparar dos equipos» y los estilos de los bloques nuevos (equipo_extra.py, 20/12/2026)
         from . import equipo_extra as _ee
         view += _ee.comparador_html(matches, T)
@@ -608,7 +620,7 @@ def build(matches: pd.DataFrame, fichas: set, proximas: set | None = None) -> tu
 
 
 
-def _tarjeta(t: str, st: dict, matches: pd.DataFrame, season: str, hoy) -> str:
+def _tarjeta(t: str, st: dict, matches: pd.DataFrame, season: str, hoy, entrenador: str | None = None) -> str:
     """Tarjeta de un equipo en la vista Equipos (formato «estadio», elegido el 9/12/2026): la foto de su campo con el
     puesto en etiqueta ámbar, el escudo a caballo entre foto y cuerpo, puntos, partidos, racha y próximo rival."""
     from . import crests, fotos
@@ -631,8 +643,11 @@ def _tarjeta(t: str, st: dict, matches: pd.DataFrame, season: str, hoy) -> str:
         prox = f"<span class='nx'>Próximo: <b>{e(r.away if casa else r.home)}</b>{(' · ' + e(dia)) if dia else ''} · {'en casa' if casa else 'fuera'}</span>"
     pos = f"<span class='p'>{st['pos']}</span>" if st else ""
     cifras = f"<span class='m'><em>{st['pts']}</em> pts · {pj} PJ</span>" if st else ""
-    return (f"<a class='tm-c' href='#{tslug(t)}'>{ph}{pos}<span class='bd'>{crests.img(t, 64)}<b>{N.doble(t)}</b>{cifras}"
-            f"{f'<span class=fm>{chips}</span>' if chips else ''}{prox}</span></a>")
+    # 21/12/2026: la tarjeta pasa a ser un bloque con un enlace que la cubre entera, para poder poner dentro el nombre
+    # del entrenador como enlace propio (un enlace dentro de otro no vale)
+    ent = (f"<span class='te'>Entrenador: <a class='en-a' href='#{ent_id(t)}'>{e(entrenador)}</a></span>" if entrenador else "")
+    return (f"<div class='tm-c' id='tm-{tslug(t)}'>{ph}{pos}<span class='bd'>{crests.img(t, 64)}<a class='tm-go' href='#{tslug(t)}'><b>{N.doble(t)}</b></a>{cifras}"
+            f"{f'<span class=fm>{chips}</span>' if chips else ''}{ent}{prox}</span></div>")
 
 
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
@@ -896,18 +911,26 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
 
 CSS = """
 .tm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 16px; }
-a.tm-c { display: grid; position: relative; overflow: hidden; background: var(--surface); color: var(--fg); text-decoration: none; min-width: 0;
+.tm-c { display: grid; position: relative; overflow: hidden; background: var(--surface); color: var(--fg); text-decoration: none; min-width: 0;
   box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 12px 24px -18px rgba(18,38,58,.5); }
 .tm-c .ph { display: block; aspect-ratio: 16 / 8.5; position: relative; overflow: hidden; border-bottom: 4px solid #f0b23e; isolation: isolate; }
 .tm-c .ph.ft::before { content: ""; position: absolute; inset: 0; z-index: -2; background-image: var(--ft); background-repeat: no-repeat;
   background-size: var(--bs, cover); background-position: var(--bp, center); filter: saturate(1.2) contrast(1.07) brightness(1.05); transition: transform .5s ease; }
 .tm-c:hover .ph.ft::before { transform: scale(1.05); }
 .tm-c .ph::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8,18,30,.35), transparent 35%, transparent 60%, rgba(8,18,30,.5)); }
-.tm-c .p { position: absolute; left: 12px; top: 10px; z-index: 2; background: #f0b23e; color: #12263a; font: 400 18px/1 var(--titular); padding: 5px 9px; transform: skewX(-10deg); }
+.tm-c .p { pointer-events: none; position: absolute; left: 12px; top: 10px; z-index: 2; background: #f0b23e; color: #12263a; font: 400 18px/1 var(--titular); padding: 5px 9px; transform: skewX(-10deg); }
 .tm-c .bd { display: grid; gap: 6px; padding: 12px 14px 14px; position: relative; justify-items: start; }
-.tm-c .bd > .cr { position: absolute; z-index: 2; right: 14px; top: -38px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); transition: transform .25s; }
+.tm-c .bd > .cr { pointer-events: none; position: absolute; z-index: 2; right: 14px; top: -38px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); transition: transform .25s; }
 .tm-c:hover .bd > .cr { transform: scale(1.1) rotate(-4deg); }
-.tm-c .bd > b { font: 400 21px/1.05 var(--titular); text-transform: uppercase; color: #12263a; padding-right: 70px; letter-spacing: .01em; }
+.tm-c .bd > a.tm-go { color: inherit; text-decoration: none; padding-right: 70px; }
+.tm-c .tm-go::after { content: ""; position: absolute; inset: -330px 0 0 0; z-index: 1; }
+.tm-c .tm-go:focus-visible { outline: none; }
+.tm-c .tm-go:focus-visible::after { outline: 2px solid #f0b23e; outline-offset: -3px; }
+.tm-c .te { font-size: 12.5px; color: var(--muted); position: relative; z-index: 2; }
+.tm-c .te a.en-a { color: #12263a; font-weight: 700; text-decoration: none; padding: 2px 3px; margin: -2px -3px; transition: background-color .15s; }
+.tm-c .te a.en-a:hover { background: rgba(240,178,62,.28); text-decoration: none; }
+.tm-c .bd > b, .tm-c .bd > a.tm-go > b { font: 400 21px/1.05 var(--titular); text-transform: uppercase; color: #12263a; letter-spacing: .01em; }
+.tm-c .bd > b { padding-right: 70px; }
 .tm-c .m { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .tm-c .m em { font: 400 22px var(--titular); font-style: normal; color: #12263a; letter-spacing: 0; }
 .tm-c .fm i { width: 16px; height: 16px; line-height: 16px; border-radius: 2px; font-size: 0; color: transparent; }
@@ -915,6 +938,18 @@ a.tm-c { display: grid; position: relative; overflow: hidden; background: var(--
 .tm-c .fm i.ult { width: 20px; height: 20px; line-height: 20px; margin-right: 3px; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--navy); }
 .tm-c .nx { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 7px; margin-top: 2px; justify-self: stretch; }
 .tm-c .nx b { color: var(--fg); font-weight: 600; }
+/* «Ir a un equipo» (21/12/2026): solo en el móvil, la misma rejilla de escudos que los desplegables nuevos */
+.tm-salto { display: none; }
+@media (max-width: 760px) {
+  .tm-salto { display: block; background: #fff; box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 12px 24px -18px rgba(18,38,58,.5); padding: 12px; margin: 0 0 16px; }
+  .tm-sh { display: block; font: 700 11px var(--display, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: #5a6673; margin-bottom: 10px; }
+  .tm-sg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .tm-sg a { background: #f3f6fa; padding: 8px 2px; min-height: 74px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    font: 600 11.5px/1.15 var(--display, sans-serif); color: #14212e; text-align: center; text-decoration: none; min-width: 0; overflow-wrap: anywhere; transition: background-color .15s; }
+  .tm-sg a:hover, .tm-sg a:active { background: #e6edf5; text-decoration: none; }
+  .tm-sg a:focus-visible { outline: 2px solid #f0b23e; outline-offset: 1px; }
+  .tm-c { scroll-margin-top: 70px; }
+}
 @media (prefers-reduced-motion: reduce) { .tm-c .ph.ft::before, .tm-c .bd > .cr { transition: none; } }
 .tm-h { display: flex; gap: 16px; align-items: center; padding: 18px 20px; background: var(--navy); color: #fff; border-radius: 10px;
   border-bottom: 5px solid var(--c); margin-bottom: 14px; }

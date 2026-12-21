@@ -37,10 +37,17 @@ CIFRAS = [
     {"k": "acc", "n": "Precisión de pase", "f": "Suya", "c": "Del rival", "u": "de pases buenos", "d": 1, "pct": True, "sinT": True},
     {"k": "ent", "n": "Entradas", "g": "Defensa", "f": "Hace", "c": "Le hacen", "u": "entradas", "d": 1},
     {"k": "int", "n": "Intercepciones", "f": "Hace", "c": "Le hacen", "u": "intercepciones", "d": 1},
+    # 21/12/2026 (P10 y P11): «Goles y forma» y «Puntos remontados» de Temporada pasan aquí. `ext`: no salen de las filas de partido (los
+    # calcula temporada_extra.cifras_extra); `ut`: lo que se lee bajo el nombre; `sub`: cabecera corta de la tabla; `sinS`: sin casa y fuera
+    {"k": "forma", "n": "Forma", "g": "Resultados", "solo": True, "u": "puntos", "d": 0, "sinT": True, "ext": True, "sinS": True,
+     "ut": "puntos en los últimos 5 partidos", "sub": "últimos 5"},
+    {"k": "rem", "n": "Remontados", "f": "Remonta", "c": "Se le escapan", "u": "puntos", "d": 0, "sinT": True, "ext": True, "sinS": True,
+     "ut": "puntos en lo que va de temporada", "sub": "puntos"},
 ]
 # cabecera corta de la tabla completa
 COL_N = {"c": "Córners", "f": "Faltas", "y": "Amarillas", "r": "Rojas", "off": "F. juego", "s": "Tiros", "st": "A puerta", "g": "Goles",
-         "xg": "xG", "cen": "Centros", "poss": "Posesión", "pas": "Pases", "acc": "Precisión", "ent": "Entradas", "int": "Intercep."}
+         "xg": "xG", "cen": "Centros", "poss": "Posesión", "pas": "Pases", "acc": "Precisión", "ent": "Entradas", "int": "Intercep.",
+         "forma": "Forma", "rem": "Remontados"}
 MIN_COBERTURA = 0.8     # una cifra sale si hay dato en al menos el 80 % de los partidos de cada liga (Segunda no tiene centros ni intercepciones en todos)
 
 
@@ -85,17 +92,23 @@ def _registros(pl: pd.DataFrame, tb: pd.DataFrame) -> pd.DataFrame:
     return D
 
 
-def datos(pl: pd.DataFrame, tb: pd.DataFrame) -> tuple[dict, list]:
-    """(JSON por equipo, cifras con datos). Medias sobre los partidos con dato; totales como suma; casa y fuera, medias."""
+def datos(pl: pd.DataFrame, tb: pd.DataFrame, extra: dict | None = None) -> tuple[dict, list]:
+    """(JSON por equipo, cifras con datos). Medias sobre los partidos con dato; totales como suma; casa y fuera, medias.
+    `extra`: {equipo: {"forma": puntos en los últimos 5, "rem": puntos remontados, "esc": puntos escapados}} (temporada_extra.cifras_extra)."""
     D = _registros(pl, tb)
     if D.empty:
         return {}, []
     hay = []
     for cf in CIFRAS:
+        if cf.get("ext"):    # las que no salen de las filas de partido: salen si hay dato de la mitad de los equipos o más
+            claves_x = {"forma": ("forma",), "rem": ("rem", "esc")}[cf["k"]]
+            if extra and all(sum(1 for o in extra.values() if o.get(k) is not None) >= max(2, len(extra) // 2) for k in claves_x):
+                hay.append(cf)
+            continue
         cols = [cf["k"] + "_f"] + ([] if cf.get("solo") else [cf["k"] + "_c"])
         if all(D[c].notna().mean() >= MIN_COBERTURA for c in cols):
             hay.append(cf)
-    claves = [cf["k"] + s for cf in hay for s in ("_f", "_c")]
+    claves = [cf["k"] + s for cf in hay if not cf.get("ext") for s in ("_f", "_c")]
     r = lambda v, d: None if pd.isna(v) else round(float(v), d)
     grp = D.groupby("team")
     out = {}
@@ -108,13 +121,20 @@ def datos(pl: pd.DataFrame, tb: pd.DataFrame) -> tuple[dict, list]:
                 o["t"][c] = None if x[c].notna().sum() == 0 else round(float(x[c].sum()), dt) if dt else int(x[c].sum())
             for nom, sub in (("h", x[x.casa]), ("a", x[~x.casa])):
                 o[nom][c] = r(sub[c].mean(), 2)
+        for cf in hay:       # forma y remontados: un número por equipo (la remonta, «f»; lo que se le escapa, «c»)
+            if cf.get("ext"):
+                ex_ = (extra or {}).get(t, {})
+                for suf, k_ in (("_f", "forma" if cf["k"] == "forma" else "rem"), ("_c", "esc")):
+                    if cf["k"] == "forma" and suf == "_c":
+                        continue
+                    o["m"][cf["k"] + suf] = ex_.get(k_)
         out[t] = o
     return out, hay
 
 
-def seccion(pl: pd.DataFrame, tb: pd.DataFrame) -> str:
+def seccion(pl: pd.DataFrame, tb: pd.DataFrame, extra: dict | None = None) -> str:
     """La sección completa de Estadísticas: `<section id="est-equipos">`."""
-    eq, hay = datos(pl, tb)
+    eq, hay = datos(pl, tb, extra)
     if not eq:
         return ""
     orden = sorted(eq, key=lambda t: -(eq[t]["m"].get("c_f") or 0))
@@ -127,7 +147,7 @@ def seccion(pl: pd.DataFrame, tb: pd.DataFrame) -> str:
     blob = json.dumps({"cfg": cfg, "eq": {t: o for t, o in eq.items()},
                        "corto": {t: nombres.corto(t) for t in eq}}, ensure_ascii=False, separators=(",", ":"))
     return f"""<section class="panel st-sec eqc" id="est-equipos"><h2>Equipos en cifras</h2>
-<p class="note eqc-intro">Lo que hace cada equipo y lo que le hacen, en medias por partido o en total, en casa o fuera. Elige la cifra y ordena como quieras.</p>
+<p class="note eqc-intro">Lo que hace cada equipo y lo que le hacen, en medias por partido o en total, en casa o fuera, y cómo va de forma y de remontadas. Elige la cifra y ordena como quieras.</p>
 <div class="eqc-chips" id="eqc-chips" role="group" aria-label="Cifra"></div>
 <div class="eqc-ctrls">
 <div class="eqc-seg" id="eqc-lado" role="group" aria-label="Lado"></div>
@@ -139,7 +159,7 @@ def seccion(pl: pd.DataFrame, tb: pd.DataFrame) -> str:
 <div class="eqc-rows" id="eqc-rows">{filas}</div>
 <div class="eqc-ley"><span><i class="a"></i>Los tres primeros</span><span><i class="m"></i>Media de la liga</span></div>
 {tabla}
-<p class="note">«Le hacen» es la cifra del rival en los partidos de ese equipo (las faltas que le hacen, los córners que le sacan…). La posesión y la precisión de pase son medias de cada partido. Cada media cuenta solo los partidos de los que hay dato.</p>
+<p class="note">«Le hacen» es la cifra del rival en los partidos de ese equipo (las faltas que le hacen, los córners que le sacan…). La posesión y la precisión de pase son medias de cada partido. Cada media cuenta solo los partidos de los que hay dato. La forma son los puntos de los últimos cinco partidos; los puntos remontados, los que suma un equipo en partidos en los que fue por detrás, y los que se le escapan, los que pierde en partidos en los que fue por delante (cuentan los partidos de los que tenemos el minuto de cada gol).</p>
 <script type="application/json" id="eqc-datos">{blob.replace("</", "<\\/")}</script></section>"""
 
 
@@ -272,6 +292,7 @@ JS = r"""<script>
     const cf = cifra(st.cifra), el = q('eqc-lado');
     if (cf.solo) { st.lado = 'f'; el.innerHTML = '<button type="button" disabled aria-pressed="true">Suya</button>'; }
     else el.innerHTML = `<button type="button" data-v="f" aria-pressed="${st.lado === 'f'}">${esc(cf.f)}</button><button type="button" data-v="c" aria-pressed="${st.lado === 'c'}">${esc(cf.c)}</button>`;
+    if (cf.sinS) st.sitio = 'todos';
     const sinT = cf.sinT || st.sitio !== 'todos';
     if (sinT) st.modo = 'm';
     q('eqc-modo').querySelectorAll('button').forEach(b => {
@@ -279,7 +300,7 @@ JS = r"""<script>
       b.disabled = b.dataset.v === 't' && sinT;
       b.title = b.disabled ? (cf.sinT ? 'Esta cifra va en media' : 'Casa y fuera van por partido') : '';
     });
-    q('eqc-sitio').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === st.sitio)));
+    q('eqc-sitio').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.v === st.sitio)); b.disabled = !!cf.sinS && b.dataset.v !== 'todos'; });
     q('eqc-orden').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === st.orden)));
   }
   function pintaA(anima) {
@@ -289,7 +310,7 @@ JS = r"""<script>
     const max = Math.max.apply(null, L.map(x => x.v)) || 1;
     const media = L.reduce((s, x) => s + x.v, 0) / (L.length || 1);
     const d = dec(cf, st.modo);
-    const unidad = (cf.solo ? '' : (st.lado === 'f' ? cf.f : cf.c).toLowerCase() + ' · ') + (st.modo === 't' ? 'en total' : (cf.pct ? 'media' : 'por partido'))
+    const unidad = (cf.solo ? '' : (st.lado === 'f' ? cf.f : cf.c).toLowerCase() + ' · ') + (cf.ut ? cf.ut : st.modo === 't' ? 'en total' : (cf.pct ? 'media' : 'por partido'))
       + (st.sitio === 'h' ? ' en casa' : st.sitio === 'a' ? ' fuera' : '');
     const p = L[0], lid = q('eqc-lider');
     if (p) {
@@ -320,7 +341,7 @@ JS = r"""<script>
     const L = Object.keys(EQ).map(t => ({t, o: EQ[t],
       s: stB.col === 'pj' ? EQ[t].pj : stB.col === 'pts' ? EQ[t].pts : stB.col === 'cs' ? EQ[t].cs : valor(t, cfo, stB.lado, stB.modo, 'todos')}));
     L.sort((a, b) => { const A = a.s == null ? -1e9 : a.s, B = b.s == null ? -1e9 : b.s; return stB.asc ? A - B : B - A; });
-    const sub = cf => cf.solo ? 'media' : (stB.lado === 'f' ? cf.f : cf.c).toLowerCase() + (cf.sinT ? ' · media' : stB.modo === 't' ? ' · total' : ' · por partido');
+    const sub = cf => cf.solo ? (cf.sub || 'media') : (stB.lado === 'f' ? cf.f : cf.c).toLowerCase() + (cf.sub ? ' · ' + cf.sub : cf.sinT ? ' · media' : stB.modo === 't' ? ' · total' : ' · por partido');
     const th = c => ` data-c="${c}"` + (stB.col === c ? ` aria-sort="${stB.asc ? 'ascending' : 'descending'}"` : '');
     let h = `<div class="eqc-ctrls"><div class="eqc-seg" id="eqc-ladoB" role="group" aria-label="Lado"><button type="button" data-v="f" aria-pressed="${stB.lado === 'f'}">Lo que hace</button><button type="button" data-v="c" aria-pressed="${stB.lado === 'c'}">Lo que le hacen</button></div>`
       + `<div class="eqc-seg" id="eqc-modoB" role="group" aria-label="Por partido o total"><button type="button" data-v="m" aria-pressed="${stB.modo === 'm'}">Por partido</button><button type="button" data-v="t" aria-pressed="${stB.modo === 't'}">Total</button></div></div>`

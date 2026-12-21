@@ -1483,7 +1483,7 @@ def build() -> str:
                  f"window.LF_EQ = {json.dumps(eqd, ensure_ascii=False, separators=(',', ':'))};</script>")
         busca_js = (R.BUSCA_JS.replace('x[2].slice(0, 2) === "p-"', '(x[2].slice(0, 2) === "p-" || x[2].slice(0, 2) === "f-")')
                     .replace('j: "Jugadores"', 'j: "Jugadoras"')
-                    .replace("No hay ningún equipo, partido, jugador ni entrenador con ese nombre.", "No hay ningún equipo, partido ni jugadora con ese nombre."))
+                    .replace("No hay ningún equipo, partido, jugador, entrenador ni árbitro con ese nombre.", "No hay ningún equipo, partido ni jugadora con ese nombre."))
         busca_js = busca_js.replace('placeholder="Equipo, jugador o entrenador"', "")
         js_nav = R.JS.split("</script>", 1)[0] + "</script>"      # el enrutado de Primera: pestañas, fichas y «Volver»
         appbar = R.appbar_html("f", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-temporada" data-view="temporada">Temporada</a>'

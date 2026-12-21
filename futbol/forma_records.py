@@ -132,7 +132,8 @@ def _minuto_letra(m: int) -> str:
     return "en el primer minuto" if m <= 1 else nombres.letra9(f"en el minuto {m}")
 
 
-def records_html(matches: pd.DataFrame) -> str:
+def records_html(matches: pd.DataFrame, temporada: bool = False) -> str:
+    """`temporada`: va en la pestaña Temporada (21/12/2026), con el título de bloque de esa pestaña en lugar de la sección de Estadísticas."""
     from . import crests
     from .temporada_extra import _goles, _pid, _seguro, _sids, _slug, _temporada
 
@@ -280,9 +281,11 @@ def records_html(matches: pd.DataFrame) -> str:
             vis += resto[:falta]
             resto = resto[falta:]
         mas = (f"<details class='pl-dd rcd-dd'><summary>Ver todos los récords</summary><div class='rcd-g'>{''.join(resto)}</div></details>" if resto else "")
-        return (f"<section class='panel st-sec' id='est-records'><h2>Récords de la temporada</h2>"
-                f"<p class='note'>Lo más grande que ha pasado en lo que va de liga. Cada tarjeta lleva al partido.</p>"
-                f"<div class='rcd-g'>{''.join(vis)}</div>{mas}</section>")
+        cuerpo = (f"<p class='note'>Lo más grande que ha pasado en lo que va de liga. Cada tarjeta lleva al partido.</p>"
+                  f"<div class='rcd-g'>{''.join(vis)}</div>{mas}")
+        if temporada:
+            return f"<section id='t-records'><div class='sub-h'><h2>Récords de la temporada</h2></div>{cuerpo}</section>"
+        return f"<section class='panel st-sec' id='est-records'><h2>Récords de la temporada</h2>{cuerpo}</section>"
     return _go()
 
 

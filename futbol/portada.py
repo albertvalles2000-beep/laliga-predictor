@@ -1323,7 +1323,7 @@ def busca_tres() -> tuple[str, str]:
         reglas = dict(_re.findall(r"\.crx-([\w-]+)\{background-image:url\(([^)]+)\)\}", s))
         for x in _json.loads(m.group(1)):
             d = str(x[2])
-            t = "e" if x[1] == "Equipo" else d[:2] if d[:2] in ("p-", "f-") else "j" if d.startswith("j/") else "n"
+            t = "e" if x[1] == "Equipo" else "a" if d.startswith("ar-") else d[:2] if d[:2] in ("p-", "f-") else "j" if d.startswith("j/") else "n"
             t = {"p-": "p", "f-": "p"}.get(t, t)
             dest = ("j-" + d[2:]) if d.startswith("j/") else d
             cid = x[3] if len(x) > 3 else ""
@@ -1335,11 +1335,11 @@ def busca_tres() -> tuple[str, str]:
     if not idx:
         return "", ""
     js = BUSCA_JS
-    for a, b in (('const tipo = x => x[1] === "Equipo" ? "e" : x[2].slice(0, 2) === "p-" ? "p" : x[2].slice(0, 2) === "j/" ? "j" : "n";',
+    for a, b in (('const tipo = x => x[1] === "Equipo" ? "e" : x[2].slice(0, 3) === "ar-" ? "a" : x[2].slice(0, 2) === "p-" ? "p" : x[2].slice(0, 2) === "j/" ? "j" : "n";',
                   'const tipo = x => x[6];'),
                  ('<a href="#${x[2]}">', '<a href="${esc(x[2])}" target="_top">'),
-                 ('No hay ningún equipo, partido, jugador ni entrenador con ese nombre.',
-                  'No hay ningún equipo, partido, jugador ni entrenador con ese nombre en Primera, Segunda ni Liga F.')):
+                 ('No hay ningún equipo, partido, jugador, entrenador ni árbitro con ese nombre.',
+                  'No hay ningún equipo, partido, jugador, entrenador ni árbitro con ese nombre en Primera, Segunda ni Liga F.')):
         assert a in js, a
         js = js.replace(a, b)
     data = _json.dumps(idx, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")

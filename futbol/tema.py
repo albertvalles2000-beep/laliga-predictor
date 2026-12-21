@@ -289,8 +289,8 @@ img { color-scheme: normal; }
 /* textos con degradado y textos en el color de la liga o del equipo: que se lean sobre oscuro */
 /* tarjetas: sombra suave y un pequeño salto al pasar por encima de lo que se pulsa */
 .box, .panel, .qi, .tb { box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); }
-a.tm-c, .ld, a.en-p, a.ur, a.rc-t, .tb { transition: transform .16s ease, box-shadow .16s ease; }
-a.tm-c:hover, .ld:hover, a.ur:hover, .tb:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -12px rgba(18,38,58,.55); }
+.tm-c, .ld, a.en-p, a.ur, a.rc-t, .tb { transition: transform .16s ease, box-shadow .16s ease; }
+a.tm-c:hover, .tm-c:hover, .ld:hover, a.ur:hover, .tb:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -12px rgba(18,38,58,.55); }
 :focus-visible { outline: 3px solid #2f6fbf; outline-offset: 2px; }
 /* redacción justificada (9/12/2026): lo marca el script en los párrafos y viñetas de texto largo alineados a la izquierda */
 .just { text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
@@ -516,7 +516,7 @@ CSS_MOV = """
     background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.5), transparent 60%); }
   .mv-tl:hover > .mv-br { opacity: 1; }
   /* al pulsar, lo pulsable se hunde un poco */
-  a.fx:active, a.tm-c:active, .lgsel button:active, .fnav button:active, .tabs a:active { transform: scale(.985); transition-duration: .06s; }
+  a.fx:active, .tm-c:active, .lgsel button:active, .fnav button:active, .tabs a:active { transform: scale(.985); transition-duration: .06s; }
 }
 """
 
@@ -666,7 +666,7 @@ JS_MOV = """<script>(() => {
   });
   // tarjetas con relieve: se inclinan hacia el ratón, con un brillo que lo sigue (solo con ratón)
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const TL = 'a.tm-c, .kr, .tiles .tile';
+    const TL = '.tm-c, .kr, .tiles .tile';
     document.addEventListener('pointerover', ev => {
       const c = ev.target.closest && ev.target.closest(TL); if (!c || c.classList.contains('mv-tl')) return;
       if (getComputedStyle(c).position === 'static') c.style.position = 'relative';
