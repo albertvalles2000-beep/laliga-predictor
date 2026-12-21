@@ -7244,7 +7244,7 @@ def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
                          + "</div>")
         ok_n = sum(1 for x in J["done"] if "hit yes" in x["html"]); tot_n = sum(1 for x in J["done"] if "class='hit" in x["html"])
         tally = (f"<p class='tally'>Signo acertado en <b>{ok_n} de {tot_n}</b> partidos jugados de esta jornada.</p>" if tot_n else "")
-        blocks.append(f"""<div class="jd" data-jd="{m}"{'' if m == default else ' hidden'}>
+        blocks.append(f"""<div class="jd" data-jd="{m}" id="jornada-{m}"{'' if m == default else ' hidden'}>
   {hero_html(featured_match(m, J), RES_REF.get('res', {}))}
   {pick_of_day(J['prev']) if J['up'] else ''}
   {cinco_lineas_html(m)}
@@ -8866,6 +8866,11 @@ document.addEventListener("keydown", ev => {
     sel.focus({ preventScroll: true });
   });
   show(sel.value);
+  // «#jornada-16» (la Portada, «Ver la jornada» de «Así fue la jornada»): abre esa jornada y no la de esta semana (20/12/2026)
+  const pide = () => { const mm = /^#jornada-(\d+)$/.exec(location.hash); if (mm && [...sel.options].some(o => o.value === mm[1]) && sel.value !== mm[1]) show(mm[1]); };
+  pide(); addEventListener("hashchange", pide);
+  { const t0 = Date.now(), h0 = location.hash;
+    const vig = setInterval(() => { if (location.hash !== h0) pide(); if (Date.now() - t0 > 8000) clearInterval(vig); }, 120); }
 })();
 </script>
 """

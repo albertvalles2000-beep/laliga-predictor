@@ -420,17 +420,21 @@ def build() -> str:
             return f"<span data-rel='{k.isoformat()}'>{k:%d/%m %H:%M}</span>"
         except Exception:
             return ""
-    press_html, mas_html, press = "", "", []
+    press_html, mas_html, press, press_vis = "", "", [], ""
+    def _nwc(x):
+        return (f"<a class='nwc' href='{e(x['link'])}' target='_blank' rel='noopener'>"
+                f"<span class='nw-img' style=\"--c:{crests.color(x['team'])};{foto(x['team'])}\">{crests.img(x['team'], 40)}</span>"
+                f"<span class='nw-b'><span class='nw-t'>{e(nombres.corto(x['team']))}</span><b>{e(x['title'])}</b>"
+                f"<span class='nw-s'>{e(x.get('source', ''))} · {cuando_n(x)}</span></span></a>")
     for lg_, ruta in (("1", config.ROOT / "data" / "news.json"), ("2", config.ROOT / "data" / "segunda" / "news.json")):
         pr_, mas = _prensa(_load(ruta) or [])
         if not pr_:
             continue
         press += pr_
-        press_html += f"<div class='nws' data-lg='{lg_}'>" + "".join(
-            f"<a class='nwc' href='{e(x['link'])}' target='_blank' rel='noopener'>"
-            f"<span class='nw-img' style=\"--c:{crests.color(x['team'])};{foto(x['team'])}\">{crests.img(x['team'], 40)}</span>"
-            f"<span class='nw-b'><span class='nw-t'>{e(nombres.corto(x['team']))}</span><b>{e(x['title'])}</b>"
-            f"<span class='nw-s'>{e(x.get('source', ''))} · {cuando_n(x)}</span></span></a>" for x in pr_) + "</div>"
+        # los dos primeros titulares con su medio, a la vista; los demás, en el desplegable (20/12/2026)
+        press_vis += f"<div class='nws nws-2' data-lg='{lg_}'>" + "".join(_nwc(x) for x in pr_[:2]) + "</div>"
+        if pr_[2:]:
+            press_html += f"<div class='nws' data-lg='{lg_}'>" + "".join(_nwc(x) for x in pr_[2:]) + "</div>"
         mas_html += (f"<details class='nwm' data-lg='{lg_}'><summary><span class='nwm-a'>Ver más noticias</span><span class='nwm-z'>Ver menos</span>"
                      f"<span class='nwm-c'>{len(mas)}</span></summary><ul>" + "".join(
             f"<li><a href='{e(x['link'])}' target='_blank' rel='noopener'>{crests.img(x['team'], 22)}"
@@ -819,7 +823,7 @@ def build() -> str:
                     s_, en_ = sale[0], entra[0]
                     tit = f"{N.el(s_, True)} sale, {N.el(en_)} entra"
                     p1, p2 = despues[s_][1], despues[en_][1]
-                    top = b3((f"{despues[s_][0]}.º", corto(s_)), (f"{despues[en_][0]}.º", corto(en_)),
+                    top = b3((JR.ordinal(despues[s_][0]), corto(s_)), (JR.ordinal(despues[en_][0]), corto(en_)),
                              (p1, "puntos los dos") if p1 == p2 else (abs(p1 - p2), "puntos entre los dos"))
                     cap = f"{El(s_)} {res(s_)} y sale del descenso; {el(en_)} {res(en_)} y cae al {despues[en_][0]}.º."
                     foco = en_
@@ -963,7 +967,7 @@ def build() -> str:
             up_ = min((z for z in mov_t if z[2] < z[1]), key=lambda z: (z[0] in abajo_ya, z[2] - z[1], z[2]), default=None)
             dn_ = min((z for z in mov_t if z[2] > z[1]), key=lambda z: (z[0] in abajo_ya, z[1] - z[2], z[2]), default=None)
             cs = [(len(mov_t), "cambian de puesto")]
-            cs += [(f"{z[2]}.º", corto(z[0])) for z in (up_, dn_) if z]
+            cs += [(JR.ordinal(z[2]), corto(z[0])) for z in (up_, dn_) if z]
             cap = ""
             if up_:
                 cap = f"{El(up_[0])} {res(up_[0])} y sube al {up_[2]}.º"
@@ -1007,7 +1011,7 @@ def build() -> str:
                       "body": f"<div class='hjb-rr'>{rr}</div>" if rr else "", "cap": ""})
         if len(S) < 3:
             return ""
-        S[-1]["body"] += f"<a class='hs-go hj-go' href='{e(_url(lg, 'v-jornada'))}' target='_top'>Ver la jornada →</a>"
+        S[-1]["body"] += f"<a class='hs-go hj-go' href='{e(_url(lg, f'jornada-{int(md)}'))}' target='_top'>Ver la jornada →</a>"
 
         def pantalla(s):
             cls, st = ph(s.get("t"))
@@ -1062,7 +1066,7 @@ def build() -> str:
             hist = ""
         return (f"<article class='j5' data-lg='{lg}' style='--c:{LG[lg][1]}'><header><div class='j5-tt'><b>{LG[lg][0]}</b><span>Jornada {int(J['jornada'])}</span></div>{cif}</header>"
                 f"{hist}<div class='j5-s' tabindex='0'>{tarjetas}</div>"
-                f"<a class='j5-go' href='{e(_url(lg, 'v-jornada'))}' target='_top'>Ver la jornada →</a></article>")
+                f"<a class='j5-go' href='{e(_url(lg, 'jornada-' + str(int(J['jornada']))))}' target='_top'>Ver la jornada →</a></article>")
     cinco_html = cinco("1", P1) + cinco("2", P2)
 
     # ---------- las crónicas: el marcador, quién marcó, las cifras del partido y la primera frase de la crónica propia ----------
@@ -1191,10 +1195,11 @@ def build() -> str:
     # ---------- la temporada en cifras (28A, 10/12/2026): debajo de la clasificación, se cuentan solas al llegar ----------
     try:
         from . import temporada_extra as _tx
-        cifras_pt = _tx.cifras_html(P1.get("cifras") or {}, "1") + _tx.cifras_html(P2.get("cifras") or {}, "2")
+        cifras_cab = _tx.cifras_html(P1.get("cifras") or {}, "1", "cabeza") + _tx.cifras_html(P2.get("cifras") or {}, "2", "cabeza")
+        cifras_pt = _tx.cifras_html(P1.get("cifras") or {}, "1", "resto") + _tx.cifras_html(P2.get("cifras") or {}, "2", "resto")
     except Exception as ex_:
         print(f"[portada] sin las cifras de la temporada: {ex_}")
-        cifras_pt = ""
+        cifras_pt = cifras_cab = ""
     # ---------- marcador: los últimos resultados pasan bajo la barra ----------
     def tk(x):
         g = x["score"]
@@ -1252,8 +1257,8 @@ def build() -> str:
   {f'<section><h2 class="pt-h">Así fue la jornada</h2><div class="j5s">{cinco_html}</div></section>' if cinco_html else ''}
   {f'<section><h2 class="pt-h">Las crónicas</h2>{cron_html}</section>' if cron_html else ''}
   <section><h2 class="pt-h">Clasificaciones</h2><div class="tbs">{tables}</div></section>
-  {f'<section><h2 class="pt-h">La temporada en cifras</h2>{_pleg("Ver la temporada en cifras", cifras_pt)}</section>' if cifras_pt else ''}
-  {f'<section><h2 class="pt-h">En la prensa</h2>{_pleg("Ver las noticias", press_html + mas_html)}</section>' if press else ''}
+  {f'<section><h2 class="pt-h">La temporada en cifras</h2>{cifras_cab}{_pleg("Ver toda la temporada en cifras", cifras_pt)}</section>' if cifras_pt else ''}
+  {f'<section><h2 class="pt-h">En la prensa</h2>{press_vis}{_pleg("Ver más noticias", press_html + mas_html)}</section>' if press else ''}
   {f'<section><h2 class="pt-h">Goleadores</h2><div class="gss">{sc}</div></section>' if sc else ''}
   {site_footer("Fuentes: ESPN (resultados, calendario, clasificaciones, goleadores, escudos y logotipos), football-data.co.uk, "
                "combinacionganadora.com (quiniela) y las noticias de Marca, AS, Mundo Deportivo, Relevo y ESPN.")}
@@ -1867,6 +1872,8 @@ body[data-lg] .pt .lgb > h3, body[data-lg] .pt .tb > h3, body[data-lg] .pt .gsb 
   .tb > ol { padding: 0 10px; } .tb .fm i { width: 6px; height: 6px; } }
 .tb:hover { border-color: var(--c); }
 .nws { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.nws.nws-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 12px; }
+.tx-cf-cab { margin-bottom: 12px; }
 .nwc { display: grid; grid-template-rows: auto 1fr; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); overflow: hidden; }
 .nw-img { position: relative; display: block; aspect-ratio: 16 / 9; max-width: 100%; background-color: var(--c); background-size: cover; background-position: center;
   background-image: linear-gradient(135deg, var(--c), #0e1a26); transition: transform .3s; }
@@ -1924,7 +1931,7 @@ body[data-lg] .pt .lgb > h3, body[data-lg] .pt .tb > h3, body[data-lg] .pt .gsb 
   .mast { grid-template-columns: 1fr; grid-template-areas: "k" "t" "s" "n"; row-gap: 0; } .mast-n { margin-top: 18px; } .mast-n div { flex: 1; width: auto; } }
 @media (max-width: 860px) { .pt-hero { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .tile .tl-logo { height: 24px; top: 10px; right: 10px; } .tile .tl-logo2 { height: 18px; top: 13px; } .tiles { grid-template-columns: 1fr 1fr; gap: 8px; } .tile { padding: 12px; } .tl-n { font-size: 22px; } .tl-s, .tl-l { display: none; } .tl-a { font-size: 12px; }
-  .nws { grid-template-columns: 1fr; } .nwc { grid-template-columns: 120px minmax(0, 1fr); grid-template-rows: none; } .nw-img { aspect-ratio: auto; min-height: 100%; background-position: var(--bpm, center) !important; } .nwc b { font-size: 15.5px; }
+  .nws, .nws.nws-2 { grid-template-columns: 1fr; } .nwc { grid-template-columns: 120px minmax(0, 1fr); grid-template-rows: none; } .nw-img { aspect-ratio: auto; min-height: 100%; background-position: var(--bpm, center) !important; } .nwc b { font-size: 15.5px; }
   .rgrid { grid-template-columns: 1fr; }
   .stage-in { padding-top: 24px; gap: 18px; } .mast-t b { display: block; } .mast { gap: 18px; } .mast-t { font-size: 46px; } .mast-s { font-size: 14.5px; } .stage .mast-pitch { width: 700px; transform: translateX(-40%) rotate(-6deg); }
   .mast-n { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .mast-n div { padding: 10px 12px 12px; } .mast-n b { font-size: 28px; } .mast-n span { font-size: 11.5px; } .tk-i { padding: 0 14px; font-size: 12.5px; } .tk-k { font-size: 11.5px; }

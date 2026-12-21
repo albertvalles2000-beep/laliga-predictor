@@ -962,9 +962,11 @@ def contexto_cifras(c: dict, lg: str = "1") -> dict:
     return out
 
 
-def cifras_html(c: dict, lg: str = "") -> str:
+def cifras_html(c: dict, lg: str = "", parte: str = "todo") -> str:
     """El muro de cifras listo para meter en la Portada (lleva su estilo y su script). `lg`: «1» o «2», para el selector
-    de liga de la Portada (data-lg). Cada cifra lleva debajo su línea de contexto (contexto_cifras), si la hay."""
+    de liga de la Portada (data-lg). Cada cifra lleva debajo su línea de contexto (contexto_cifras), si la hay.
+    `parte` (20/12/2026, lo principal a la vista y el resto plegado): «cabeza» son las tres primeras casillas; «resto»,
+    lo demás (el reparto de resultados incluido); «todo», como siempre."""
     if not c or not c.get("partidos"):
         return ""
     n = c["partidos"]
@@ -980,6 +982,7 @@ def cifras_html(c: dict, lg: str = "") -> str:
     cel.append(f"<div><b data-n='{c['cero']}'>{c['cero']}</b><span>veces que un equipo no marcó</span>{cx('cero')}</div>")
     if "descuento" in c:
         cel.append(f"<div><b data-n='{c['descuento']}'>{c['descuento']}</b><span>goles del minuto 90 en adelante</span>{cx('descuento')}</div>")
+    cabeza = cel[:3]
     cel.append(f"<div class='wide'><span class='k'>Cómo acaban los partidos</span><div class='split'>"
                f"<i style='flex:{c['local']};background:#2e7d4f'>{pct(c['local'])} %</i>"
                f"<i style='flex:{c['empates']};background:#5d6975'>{pct(c['empates'])} %</i>"
@@ -989,7 +992,12 @@ def cifras_html(c: dict, lg: str = "") -> str:
     nota = ""
     if "con_minuto" in c and c["con_minuto"] < n:
         nota = f"<p class='tx-cf-n'>Remontadas y goles del 90 en adelante: sobre los {c['con_minuto']} partidos con el minuto de cada gol.</p>"
-    return (f"<style>{CSS_CIFRAS}</style><div class='tx-cf'{f' data-lg={chr(39)}{e(lg)}{chr(39)}' if lg else ''}><div class='tx-cf-grid'>{''.join(cel)}</div>{nota}</div>"
+    dl = f" data-lg={chr(39)}{e(lg)}{chr(39)}" if lg else ""
+    if parte == "cabeza":
+        return f"<style>{CSS_CIFRAS}</style><div class='tx-cf tx-cf-cab'{dl}><div class='tx-cf-grid'>{''.join(cabeza)}</div></div>{JS_CIFRAS}"
+    if parte == "resto":
+        return f"<div class='tx-cf'{dl}><div class='tx-cf-grid'>{''.join(cel[3:])}</div>{nota}</div>{JS_CIFRAS}"
+    return (f"<style>{CSS_CIFRAS}</style><div class='tx-cf'{dl}><div class='tx-cf-grid'>{''.join(cel)}</div>{nota}</div>"
             f"{JS_CIFRAS}")
 
 

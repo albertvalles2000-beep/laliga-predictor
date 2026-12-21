@@ -896,7 +896,9 @@ JS_RACHA = """<script>(() => {
 CSS_COHER = """
 /* textos cortos en tarjeta (18/12/2026, boceto C): equipos y marcadores en negrita, como en un periódico */
 html body :is(.j5k p, .kr-t) b.k { font-weight: 700; color: #12263a; hyphens: manual; -webkit-hyphens: manual; }
-html body b.k.mc { white-space: nowrap; }  /* el marcador no se parte en el guion */
+html body b.k.mq { white-space: nowrap; display: inline; }  /* el marcador no se parte en el guion */
+/* el ordinal «8.º» en la letra estrecha de los titulares: la «º» de Anton parece un cero, así que va en otra letra y volada (20/12/2026) */
+html body .ord { font: 700 .5em/1 var(--display, 'Roboto Condensed', sans-serif); font-style: normal; letter-spacing: 0; vertical-align: .85em; margin-left: .04em; }
 /* ===== Repaso de coherencia (18/12/2026, «que todo tenga un mismo formato»): lo anticuado, a los formatos aprobados ===== */
 /* 1 · plegables y «ver más»: un solo botón, azul marino con raya ámbar y flecha ámbar (como los desplegables nuevos) */
 :is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary, button.st-more, .estado button.es-vm {

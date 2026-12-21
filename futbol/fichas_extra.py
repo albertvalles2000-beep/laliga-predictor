@@ -1779,7 +1779,8 @@ a.hjb-nx { position: relative; z-index: 4; transition: background-color .15s; } 
 .hjb-lg { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 600 11px var(--display); letter-spacing: .03em; color: #4d5864; }
 .hjb-lg i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; }
 /* la tira de los goles, quién marcó y la cadena del marcador */
-.hjb-tl { position: relative; margin: 0 4px; }
+.hjb-tl { position: relative; margin: 0 4px; flex: none; }   /* sin encogerse: en el móvil las marcas de minuto pisaban los nombres (20/12/2026) */
+.hjb-who { flex: none; }
 .hjb-tl .ax { position: absolute; left: 0; right: 0; height: 2px; background: #9aa9b8; }
 .hjb-tl .ht { position: absolute; left: 50%; width: 2px; height: 14px; background: #9aa9b8; }
 .hjb-tg { position: absolute; transform: translateX(-50%); min-width: 22px; height: 20px; padding: 0 4px; display: grid; place-items: center;

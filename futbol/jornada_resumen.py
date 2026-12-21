@@ -127,8 +127,13 @@ def resalta(html_: str, equipos) -> str:
                 dentro = max(0, dentro - 1)
             out.append(trozo)
         else:
-            out.append(trozo if dentro or not trozo else rx.sub(lambda m: f"<b class='k mc'>{m.group(0)}</b>" if re.fullmatch(r"\d{1,2}-\d{1,2}", m.group(0)) else f"<b class='k'>{m.group(0)}</b>", trozo))
+            out.append(trozo if dentro or not trozo else rx.sub(lambda m: f"<b class='k mq'>{m.group(0)}</b>" if re.fullmatch(r"\d{1,2}-\d{1,2}", m.group(0)) else f"<b class='k'>{m.group(0)}</b>", trozo))
     return "".join(out)
+
+
+def ordinal(n) -> str:
+    """«8.º» con la «º» en otra letra y volada (en Anton se leía «8.0»; 20/12/2026). Clase `ord` en tema.CSS_COHER."""
+    return f"{n}.<sup class='ord'>º</sup>"
 
 
 def dato_html(txt: str, marcador: bool = True) -> str:
@@ -234,7 +239,7 @@ def tarjetas_html(lineas, equipos, img, esc, md: int | None = None, enlaza=None,
             mov = _puestos(nom, equipos, md)
             if mov:
                 cr = "".join(img(t) for t, _, _ in mov)
-                dato = f"<b class='j5k-d'>{mov[0][1]}.º<i>→</i>{mov[0][2]}.º<small>{esc(mov[0][0])}</small></b>"
+                dato = f"<b class='j5k-d'>{ordinal(mov[0][1])}<i>→</i>{ordinal(mov[0][2])}<small>{esc(mov[0][0])}</small></b>"
             else:
                 cr, dato = "".join(img(t) for t in nom[:3]), dato_html(l, marcador=False)
         elif p:

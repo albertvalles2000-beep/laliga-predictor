@@ -439,6 +439,40 @@ def destacados(D: Datos, h: str, a: str, maximo: int = 3) -> list[str]:
     return [x for _, x in sorted(zip(elegidas, out), key=lambda p: orden.get(p[0], 99))]
 
 
+def destacados_equipo(D: Datos, t: str, el, maximo: int = 3) -> list[str]:
+    """«Lo que más destaca» de un equipo solo (ficha de equipo de Liga F, 20/12/2026): las cifras donde está entre los tres
+    primeros o los tres últimos de la liga, las que decidirían partidos primero. `el(t)` da «El Barça» con su artículo."""
+    cand = []
+    for k in D.figs:
+        if k in ("pos", "pre"):
+            continue
+        for lado in ("f", "c"):
+            col = f"{k}_{lado}"
+            r, N, v, m = D.r(t, "tot", col), D.nt.get(("tot", col), 0), D.v(t, "tot", col), D.liga.get(("tot", col))
+            if not r or not m or v is None or N < 8 or not (r <= 3 or r > N - 3):
+                continue
+            extremo = min(r, N - r + 1)
+            cand.append((abs(v / m - 1) * (1.5 if extremo == 1 else 1) * _PESO_DEST.get(k, 1.0), k, lado, r, N, v, m))
+    cand.sort(key=lambda x: -x[0])
+    usadas, out, elegidas = set(), [], []
+    for _, k, lado, r, N, v, m in cand:
+        rel = _REL.get((k, lado))
+        if k in usadas or not rel:
+            continue
+        usadas.add(k)
+        elegidas.append(k)
+        f = FIG[k]
+        mas = r <= 3
+        pos = r if mas else N - r + 1
+        rel = rel.format(m="más" if mas else "menos", M="más" if mas else "menos")
+        cuerpo = f"es el equipo {rel}" if pos == 1 else f"es el {_ORD[pos]} equipo {rel}"
+        out.append(f"{el(t)} {cuerpo}: <b>{_nt(v, f[3], f[4])}</b> por partido (la media es {_nt(m, f[3], f[4])}).")
+        if len(out) >= maximo:
+            break
+    orden = {k: i for i, k in enumerate(FIG)}
+    return [x for _, x in sorted(zip(elegidas, out), key=lambda p: orden.get(p[0], 99))]
+
+
 def espejo_html(home: str, away: str, D: Datos | None = None, panel: bool = False) -> str:
     """Boceto A. Por defecto se enseña «<Local> en casa · <Visitante> fuera»; el otro botón, la temporada entera de cada uno."""
     D = D or ACTUAL
