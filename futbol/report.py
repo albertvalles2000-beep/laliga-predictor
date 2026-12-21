@@ -8146,7 +8146,7 @@ def combos_played_html(mid: str, matches: pd.DataFrame, p: pd.DataFrame | None =
                       f"<span class='num'>{nivel_p(l['prob'])}</span></div>")
         res = x.result if isinstance(x.result, str) else None
         badge = ({"win": "<span class='chip ok'>Acertada</span>", "lose": "<span class='chip warn'>Fallada</span>",
-                  "void": "<span class='chip'>Nula</span>"}.get(res, "<span class='chip'>Pendiente de otros partidos</span>"))
+                  "void": "<span class='chip'>Devuelta</span>"}.get(res, "<span class='chip'>Pendiente de otros partidos</span>"))
         gain = (f" · {'+' if x.profit > 0 else ''}{x.profit:.2f} u." if res in ("win", "lose") and x.profit == x.profit else "")
         cards.append(f"""<div class="combo"><div class="combo-head"><span class="eyebrow">{PROFILE.get(x.ptype[-1], x.ptype)}{' · varios partidos' if multi else ''}</span>{badge}</div>
   <div class="combo-head"><span class="big"><small>cuota </small>{_c(x.odds)}</span><span class="sub">{nivel_p(x.prob)}{gain}</span></div>{''.join(li)}</div>""")
