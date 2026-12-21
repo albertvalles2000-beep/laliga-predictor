@@ -114,17 +114,45 @@ def _tramo(m) -> int:
     return min(5, max(0, math.ceil(float(m) / 15) - 1))
 
 
-def cuando_marca_html(team: str, season: str) -> str:
+def _goles_tramos(team: str, season: str):
+    """(partidos jugados, goles a favor por tramo, goles en contra por tramo), o None sin partidos."""
     m = _partidos(season)
     pl = m[(m.played == 1) & ((m.home == team) | (m.away == team))]
     if pl.empty:
-        return ""
+        return None
     g = _goles(season)
     g = g[g.match_id.isin(set(pl.match_id))]
     f, c = [0] * 6, [0] * 6
     for r in g.itertuples():
         marca = (r.side == "home") == (r.home == team)
         (f if marca else c)[_tramo(r.minuto)] += 1
+    return pl, f, c
+
+
+_ENTRE = ("entre el 1' y el 15'", "entre el 16' y el 30'", "entre el 31' y el 45'", "entre el 46' y el 60'", "entre el 61' y el 75'", "a partir del 76'")
+
+
+def cuando_marca_resumen(team: str, season: str) -> str:
+    """La línea que se ve sin abrir «Cuándo marca y cuándo encaja»: en qué tramo marca más y en cuál encaja más (20/12/2026)."""
+    x = _goles_tramos(team, season)
+    if x is None:
+        return ""
+    _, f, c = x
+    if not sum(f) + sum(c):
+        return ""
+    kf, kc = f.index(max(f)), c.index(max(c))
+    if not max(c):
+        return f"Marca más {_ENTRE[kf]}."
+    if not max(f):
+        return f"Encaja más {_ENTRE[kc]}."
+    return f"Marca y encaja más {_ENTRE[kf]}." if kf == kc else f"Marca más {_ENTRE[kf]}; encaja más {_ENTRE[kc]}."
+
+
+def cuando_marca_html(team: str, season: str) -> str:
+    x = _goles_tramos(team, season)
+    if x is None:
+        return ""
+    pl, f, c = x
     if not sum(f) + sum(c):
         return ""
     gf = int(sum(r.fthg if r.home == team else r.ftag for r in pl.itertuples()))
@@ -169,6 +197,18 @@ def _dato_gol(r, jugador: str = "") -> str:
                      (_slug_partido(r.match_id) + "~" + str(r.match_id)) if getattr(r, "match_id", None) else ""])
 
 
+def mapa_tiros_resumen(team: str, season: str) -> str:
+    """La línea que se ve sin abrir «Mapa de tiros»: tiros, goles y cuántos acaban en gol (20/12/2026)."""
+    sh = _tiros(season)
+    if not _con_posicion(sh):
+        return ""
+    t = sh[(sh.team == team)]
+    if len(t) < 5:
+        return ""
+    tot, gol = len(t), int((t.resultado == "gol").sum())
+    return f"{_mil(tot)} {'tiro' if tot == 1 else 'tiros'}, {gol} {'gol' if gol == 1 else 'goles'}; el {round(100 * gol / tot)} % acaba en gol."
+
+
 def mapa_tiros_html(team: str, season: str) -> str:
     sh = _tiros(season)
     if not _con_posicion(sh):
@@ -204,7 +244,7 @@ def mapa_tiros_html(team: str, season: str) -> str:
 
 
 # ---------------------------------------------------------------------------- 42 · de dónde son
-def vestuario_html(team: str, ps: pd.DataFrame) -> str:
+def vestuario_html(team: str, ps: pd.DataFrame, solo_resumen: bool = False) -> str:
     if ps is None or ps.empty:
         return ""
     x = ps[(ps.team == team)].copy()
@@ -257,8 +297,9 @@ def vestuario_html(team: str, ps: pd.DataFrame) -> str:
         _ns = [lk(r) for r in sin.itertuples()]
         nota += f" No consta la de {_ns[0] if len(_ns) == 1 else ', '.join(_ns[:-1]) + ' ni ' + _ns[-1]}."
     npais = len(grupos)
-    return (f"<div class='fe-fg-h'>{crests.img(team, 46)}<div><b>{npais} {'país' if npais == 1 else 'países'}</b>"
-            f"<span>{sub}</span></div></div><div class='fe-fg'>{cards}</div><p class='note'>{nota}</p>")
+    if solo_resumen:      # la línea que se ve sin abrir «De dónde son» (20/12/2026); dentro ya no se repite
+        return f"{npais} {'país' if npais == 1 else 'países'}; {sub[0].lower() + sub[1:]}."
+    return f"<div class='fe-fg'>{cards}</div><p class='note'>{nota}</p>"
 
 
 def equipo_tras_juego(team: str, season: str) -> list[tuple[str, str]]:
@@ -275,6 +316,22 @@ def equipo_tras_juego(team: str, season: str) -> list[tuple[str, str]]:
             h = ""
         if h:
             out.append((tit, h))
+    return out
+
+
+def equipo_resumenes(team: str, season: str, ps: pd.DataFrame) -> dict[str, str]:
+    """La línea con lo principal de cada bloque plegado de la ficha de equipo, por título (C20, 20/12/2026). Vacía si no hay."""
+    out = {}
+    for tit, fn in (("Cuándo marca y cuándo encaja", lambda: cuando_marca_resumen(team, season)),
+                    ("Mapa de tiros", lambda: mapa_tiros_resumen(team, season)),
+                    ("De dónde son", lambda: vestuario_html(team, ps, True))):
+        try:
+            h = fn()
+        except Exception as ex:
+            print(f"[aviso] resumen de {tit} ({team}): {ex}")
+            h = ""
+        if h:
+            out[tit] = h
     return out
 
 
@@ -1966,8 +2023,8 @@ details.fe-cmj > summary:hover .fe-tg { background: #1b3550; }
   svg.fe-on circle[class^='d-'] { animation: fe-pop .4s cubic-bezier(.3,1.6,.5,1) backwards; animation-delay: calc(var(--i, 0) * 22ms + .15s); }
   .fe-tira > div { animation: fe-up .45s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--i, 0) * 70ms + .2s); }
   .fe-st-btn { animation: fe-up .45s cubic-bezier(.2,.7,.2,1) backwards .5s; }
-  details.fe-cmj[open] .fe-gb-r .tr u { animation: fe-grow .8s cubic-bezier(.3,.8,.3,1) backwards .1s; }
-  details.fe-cmj[open] .fe-gb > div { animation: fe-up .4s ease backwards; }
+  section.fe-cm-sec details[open] .fe-gb-r .tr u { animation: fe-grow .8s cubic-bezier(.3,.8,.3,1) backwards .1s; }
+  section.fe-cm-sec details[open] .fe-gb > div { animation: fe-up .4s ease backwards; }
 }
 @keyframes fe-growy { from { transform: scaleY(0); } }
 @keyframes fe-grow { from { transform: scaleX(0); } }
@@ -2159,10 +2216,18 @@ JS = r"""<script>
     const pas = {}; G.forEach(g => { if (g[5]) { const p = pas[g[5]] || (pas[g[5]] = [0, g[6]]); p[0]++; } });
     const top = Object.entries(pas).sort((a, b) => b[1][0] - a[1][0]).slice(0, 4);
     const nm = (n, id) => id ? `<a class="pl" href="#j/${esc(id)}">${esc(n)}</a>` : esc(n);
-    return `<details class="axc fe-cmj"><summary class="axc-h"><h3>Cómo marca</h3><small>${G.length === 1 ? 'su gol' : 'sus ' + G.length + ' goles'}</small><span class="fe-tg">Ver</span></summary>
+    // la línea que se ve sin abrir (C25, 20/12/2026): lo que más repite en cuanto a con qué y de qué jugada
+    const cima = k => { const c = {}; G.forEach(g => c[g[k]] = (c[g[k]] || 0) + 1); const t = Object.entries(c).sort((a, b) => b[1] - a[1])[0]; return t ? t : null; };
+    const CON = {izquierda: 'con la pierna izquierda', derecha: 'con la pierna derecha', cabeza: 'de cabeza', otra: 'de otra forma'};
+    const JUG = {juego: 'en jugada', contraataque: 'al contraataque', corner: 'tras un córner', balon_parado: 'a balón parado', penalti: 'de penalti'};
+    const c1 = cima(2), c2 = cima(3), n = G.length;
+    const num = (k, txt) => k === n && n > 1 ? `todos ${txt}` : `${k} ${txt}`;
+    const res = n === 1 ? `Su gol: ${[CON[c1 && c1[0]], JUG[c2 && c2[0]]].filter(Boolean).join(', ')}.`
+      : `Sus ${n} goles: ${[c1 && CON[c1[0]] ? num(c1[1], CON[c1[0]]) : '', c2 && JUG[c2[0]] ? num(c2[1], JUG[c2[0]]) : ''].filter(Boolean).join(' y ')}.`;
+    return `<section class="axc fe-cm-sec"><header class="axc-h"><h3>Cómo marca</h3></header><p class="pl-res">${esc(res)}</p><details class="pl-dd pl-s"><summary>Ver cómo marca</summary><div class="pl-in">
       <div class="fe-gb">${grupo(2, 'Con qué')}${grupo(3, 'De qué jugada')}${grupo(4, 'Desde dónde')}
       ${top.length ? `<div><h4>Quién le da los pases de gol</h4><div class="fe-pas">${top.map(([n, [k, id]]) => `<span>${nm(n, id)}<b>${k}</b></span>`).join('')}</div></div>` : ''}</div>
-      <p class="note">Goles de Liga de esta temporada.</p></details>`;
+      <p class="note">Goles de Liga de esta temporada.</p></div></details></section>`;
   }
   const EST = {g: 2.1, p: 1.4, f: 1.2, b: 1.1};
   function mapaTiros(T) {
@@ -2272,6 +2337,11 @@ JS = r"""<script>
         return `<div class="fe-vs-r"><b class="l${gx ? ' gana' : ''}">${s(x)}</b><span class="tr l"><u data-w="${x == null ? 0 : (100 * x / mx).toFixed(1)}"></u></span><small>${n}</small>`
              + `<span class="tr r"><u data-w="${y == null ? 0 : (100 * y / mx).toFixed(1)}"></u></span><b class="${gy ? 'gana' : ''}">${s(y)}</b></div>`; }).join('');
       requestAnimationFrame(() => requestAnimationFrame(() => box.querySelectorAll('.fe-vs u').forEach(u => { u.style.width = u.dataset.w + '%'; })));
+      // la línea que se ve sin abrir: frente a quién está puesto ahora y en cuántas cifras gana (C25, 20/12/2026)
+      let gana = 0, tot = 0;
+      F.forEach(([, f, , , menos]) => { const x = f(J.fx.c, J.fx.k || []), y = f(O.fx.c, O.fx.k || []); if (x == null || y == null) return; tot++; if (menos ? x < y : x > y) gana++; });
+      const rs = box.querySelector('.fe-cp-res');
+      if (rs && tot) rs.innerHTML = `Frente a <a class="pl" href="#j/${esc(oid)}">${esc(O.n)}</a> (${esc(O.e)}), ${esc(J.n)} gana en ${gana} de ${tot} cifras.`;
     }
     let sel = -1;
     function busca() {
@@ -2298,18 +2368,19 @@ JS = r"""<script>
     if (sug.length) pinta(sug[0][0]);
   }
   async function jugador(id, J, host, cargar) {
-    const plegar = (sec, btn) => sec.replace(/<\/header>([\s\S]*)<\/section>\s*$/, (_, c) => `</header><details class="pl-dd pl-s"><summary>${btn}</summary><div class="pl-in">${c}</div></details></section>`);
+    const plegar = (sec, btn, res) => sec.replace(/<\/header>([\s\S]*)<\/section>\s*$/, (_, c) => `</header>${res ? `<p class="pl-res">${res}</p>` : ''}<details class="pl-dd pl-s"><summary>${btn}</summary><div class="pl-in">${c}</div></details></section>`);
     const ax = host.querySelector('.ax'), hero = ax && ax.querySelector('.ax-hero');
     const fx = J && J.fx; if (!hero || !fx) return;
     let h = '';
     if (fx.g && fx.g.length) h += comoMarca(fx.g);
     if (fx.t && fx.t.length >= 3) {
-      h += plegar(mapaTiros(fx.t), 'Ver el mapa de tiros');
+      const tt = fx.t.length, gg = fx.t.filter(t => t[2] === 'g').length;   // la línea que se ve sin abrir (C25, 20/12/2026)
+      h += plegar(mapaTiros(fx.t), 'Ver el mapa de tiros', `${mil(tt)} ${tt === 1 ? 'tiro' : 'tiros'}, ${gg} ${gg === 1 ? 'gol' : 'goles'}; el ${Math.round(100 * gg / tt)} % acaba en gol.`);
       // 17/12/2026: en la ficha de jugador también se compara con otro jugador (el mapa C de Equipos); hasta que llegan los
       // tiros de la liga se ve el mapa de siempre
       if (fx.m && window.MtcMira) h = h.replace(/<div class="fe-mt">([\s\S]*)<\/div>(<\/div><\/details><\/section>)$/, (_, d, cola) => `<div class="mtc" data-t="${esc(fx.m[0])}" data-j="${esc(fx.m[1])}"><div class="fe-mt">${d}</div></div>${cola}`);
     }
-    if (fx.c && fx.c[1] > 0) h += `<section class="axc fe-cp"><header class="axc-h"><h3>Comparar con otro jugador</h3></header><details class="pl-dd pl-s"><summary>Ver el comparador</summary><div class="pl-in">
+    if (fx.c && fx.c[1] > 0) h += `<section class="axc fe-cp"><header class="axc-h"><h3>Comparar con otro jugador</h3></header><p class="pl-res fe-cp-res">Elige a otro ${fx.k ? 'portero' : 'jugador'} de la liga y mira en qué cifras gana cada uno.</p><details class="pl-dd pl-s"><summary>Ver el comparador</summary><div class="pl-in">
       <div class="fe-pk"><div class="fe-pk-a">${esc(J.n)}</div><span>VS</span><div class="fe-pk-b"><input type="search" placeholder="Busca un ${fx.k ? 'portero' : 'jugador'} de la liga" aria-label="Jugador con el que comparar" autocomplete="off"><div class="fe-sug" hidden></div></div></div>
       <div class="fe-chips"></div><div class="fe-vs-h"></div><div class="fe-vs"></div>
       <p class="note">Liga de esta temporada. La cifra mejor de cada fila va subrayada en ámbar${fx.k ? '; en los goles encajados, menos es mejor' : ''}. Las cifras cada 90 minutos, desde 270 minutos jugados.</p></div></details></section>`;

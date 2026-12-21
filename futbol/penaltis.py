@@ -100,6 +100,22 @@ def _fila(o: dict, team: str, jl, i: int, etq: str) -> str:
             f"<b class='pn-c'>{_de(o['g'], o['tot'])}</b></li>")
 
 
+def resumen(team: str, season: str, jl) -> str:
+    """La línea que se ve sin abrir «Los penaltis» (HTML, con el nombre pulsable): el que más tira y cómo le va (20/12/2026)."""
+    L = lanzadores(team, season)
+    if not L:
+        return ""
+    este = [o for o in L if not o["pasada"]]
+    if not este:
+        o = L[0]
+        return f"Penaltis: esta temporada aún no ha tirado ninguno; la pasada, {jl(o['n'], team)}, {_de(o['g'], o['tot'])}."
+    o = max(este, key=lambda z: (z["tot"], z["g"]))
+    s = f"Penaltis: {jl(o['n'], team)}, {_de(o['g'], o['tot'])} esta temporada"
+    if len(este) > 1:
+        s += f"; el equipo, {_de(sum(z['g'] for z in este), sum(z['tot'] for z in este))}"
+    return s + "."
+
+
 def equipo_html(team: str, season: str, jl) -> tuple[str, str] | None:
     """El bloque «Los penaltis» de la ficha del equipo: (título, cuerpo), o None si no hay nada que contar."""
     from . import nombres

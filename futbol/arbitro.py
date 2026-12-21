@@ -137,6 +137,7 @@ def build(matches: pd.DataFrame, fichas: set) -> str:
     futuros = matches[(~matches.played.astype(bool)) & (matches.season == cur)]
     out = []
     liga_n = "Segunda" if config.SEGUNDA else "Primera"
+    med_j = matches[matches.season == cur].assign(_d=lambda d: pd.to_datetime(d.date)).groupby("matchday")._d.median()   # el día típico de cada jornada
     for nombre in sorted(NOMBRES):
         x = mc[mc.referee.astype(str).str.strip() == nombre].sort_values("date")
         n = len(x)
@@ -187,15 +188,24 @@ def build(matches: pd.DataFrame, fichas: set) -> str:
                         else f"<div class='arb-px'><span>Su próximo partido</span>{txt}</div>")
                 break
         filas = ""
+        # C30 (20/12/2026): un partido aplazado (se jugó cuatro días o más después que el resto de su jornada) lleva su etiqueta,
+        # y no sale el primero de la lista sin explicación
+        med = med_j
         for r in x.sort_values("date", ascending=False).itertuples():
             sid = R.slug(r.match_id)
             hr = f"#{sid}-final" if sid + "-final" in fichas else (f"#{sid}" if sid in fichas else f"#a/{urllib.parse.quote(r.match_id)}")
             md = f"J{int(r.matchday)}" if r.matchday == r.matchday else ""
             am_ = int((r.hy or 0) + (r.ay or 0)); ro_ = int((r.hr or 0) + (r.ar or 0))
             tj = f"<i class='am'></i>{am_}" + (f" <i class='ro'></i>{ro_}" if ro_ else "")
-            filas += (f"<a class='arb-p' href='{hr}'><small>{md}</small><span class='arb-e'>{crests.img(r.home, 22)}"
+            apl = ""
+            try:
+                if r.matchday == r.matchday and (pd.Timestamp(r.date) - med[r.matchday]).days >= 4:
+                    apl = f"<span class='arb-ap'><em>Aplazado</em> Se jugó el {e(R.fdate(pd.Timestamp(r.date)))}, después del resto de la jornada {int(r.matchday)}</span>"
+            except Exception:
+                apl = ""
+            filas += (f"<a class='arb-p{' arb-a' if apl else ''}' href='{hr}'><small>{md}</small><span class='arb-e'>{crests.img(r.home, 22)}"
                       f"<b>{e(N.corto(r.home))}</b></span><em>{int(r.fthg)}-{int(r.ftag)}</em><span class='arb-e v'>"
-                      f"<b>{e(N.corto(r.away))}</b>{crests.img(r.away, 22)}</span><span class='arb-t'>{tj}</span></a>")
+                      f"<b>{e(N.corto(r.away))}</b>{crests.img(r.away, 22)}</span><span class='arb-t'>{tj}</span>{apl}</a>")
         partes = [R._cap("›", "Sus cifras esta temporada", cifras or "<p class='note'>Aún no ha dirigido ningún partido de esta temporada.</p>", "ax-hero")]
         if prox:
             partes.append(prox)
@@ -234,6 +244,8 @@ a.arb-px:hover { background: #fbfcfd; box-shadow: 0 8px 18px -12px rgba(18,38,58
 .arb-e { display: flex; align-items: center; gap: 7px; min-width: 0; } .arb-e b { font: 700 14px var(--display); text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .arb-e:not(.v) { justify-content: flex-end; text-align: right; }
 .arb-t { display: flex; align-items: center; gap: 4px; justify-content: flex-end; font: 700 13px var(--display); }
+.arb-p.arb-a { row-gap: 2px; } .arb-ap { grid-column: 1 / -1; padding: 0 0 4px 42px; font: 500 12.5px var(--body); color: var(--muted); }
+.arb-ap em { font: 700 11px var(--display); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: #12263a; box-shadow: inset 0 -3px 0 #f0b23e; margin-right: 6px; }
 .arb-t i { display: inline-block; width: 9px; height: 13px; border-radius: 1px; } .arb-t i.am { background: #f2c230; } .arb-t i.ro { background: #c8102e; margin-left: 4px; }
 @media (max-width: 560px) { .arb-px { grid-template-columns: minmax(0, 1fr); } .arb-px > span, .arb-px small { justify-self: start; }
   .arb-p { grid-template-columns: 28px minmax(0, 1fr) 40px minmax(0, 1fr) 44px; gap: 5px; } .arb-e .cr { display: none; } }

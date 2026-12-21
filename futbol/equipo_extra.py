@@ -395,9 +395,10 @@ def momentos_html(team: str, matches: pd.DataFrame, fichas: set) -> str:
                  f"<span class='ee-mo-m'><i class='ee-r {r['k']}'>{ {'G': 'V', 'E': 'E', 'P': 'D'}[r['k']] }</i><b>{_marcador(r)}</b>"
                  f"<span class='ee-mo-r'>{crests.img(r['rival'], 22)}<span>{e(_donde(r))}</span></span></span>"
                  f"<span class='ee-mo-t'>{e(m['txt'])}</span><small class='ee-mo-f'>{e(meta)}</small></a>")
-    return (f"<section class='axc ee-mom'><p class='ee-ln'>{e(res)}</p>"
-            f"<details class='pl-dd'><summary>Momentos de la temporada</summary><div class='ee-mos'>{tarj}</div>"
-            "<p class='note'>Sacados de los resultados y del minuto de cada gol. Pulsa uno para ver el partido.</p></details></section>")
+    from .tema import pleg
+    return (f"<section class='axc ee-mom'><header class='axc-h'><h3>Momentos de la temporada</h3></header><p class='ee-ln'>{e(res)}</p>"
+            + pleg("Ver los momentos de la temporada", f"<div class='ee-mos'>{tarj}</div>"
+                   "<p class='note'>Sacados de los resultados y del minuto de cada gol. Pulsa uno para ver el partido.</p>") + "</section>")
 
 
 # ---------------------------------------------------------------------------------------------------- 5 · a estas alturas

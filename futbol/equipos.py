@@ -400,8 +400,9 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             out.append(R._cap(n, "Según el marcador", f"<div class='es-grid'>{est}</div>")); n += 1
     from . import fichas_extra as FX   # cuándo marca y encaja, mapa de tiros y de dónde son (bocetos del 10/12/2026)
     _BTN = {"Cuándo marca y cuándo encaja": "Ver cuándo marca y cuándo encaja", "Mapa de tiros": "Ver el mapa de tiros"}
+    res_fx = FX.equipo_resumenes(team, season, ps)      # C20 (20/12/2026): cada bloque plegado lleva a la vista una línea con lo principal
     for tit, body in FX.equipo_tras_juego(team, season):
-        out.append(R._cap(n, tit, R._pleg(_BTN.get(tit, "Ver " + tit.lower()), body))); n += 1
+        out.append(R._cap(n, tit, R._pleg(_BTN.get(tit, "Ver " + tit.lower()), body, e(res_fx.get(tit, ""))))); n += 1
     # 2 · la plantilla
     g = ps[(ps.team == team)] if ps is not None and not ps.empty else pd.DataFrame()
     if not g.empty:
@@ -442,12 +443,12 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
         out.append(R._cap(n, "La plantilla", f"<div class='ld-grid'>{lideres}</div>{R._pleg('Ver toda la plantilla', grupos)}"
                           f"<p class='note'>Por minutos jugados en Liga esta temporada.</p>")); n += 1
     for tit, body in FX.equipo_tras_plantilla(team, ps):
-        out.append(R._cap(n, tit, R._pleg("Ver de dónde son", body))); n += 1
+        out.append(R._cap(n, tit, R._pleg("Ver de dónde son", body, e(res_fx.get(tit, ""))))); n += 1
     try:      # los lanzadores de penaltis (W4, aprobado el 18/12/2026)
         from . import penaltis as _pn
         pn_ = _pn.equipo_html(team, season, R.jl)
         if pn_:
-            out.append(R._cap(n, pn_[0], R._pleg("Ver los penaltis", pn_[1]))); n += 1
+            out.append(R._cap(n, pn_[0], R._pleg("Ver los penaltis", pn_[1], _pn.resumen(team, season, R.jl)))); n += 1
     except Exception as ex:
         print(f"[aviso] penaltis de {team}: {ex}")
     # 4 · en casa y fuera
@@ -476,8 +477,10 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             cmp_ += (f"<div class='cmp-r'><span class='va{' w' if sa > sb else ''}'>{fm(a_)}</span><span class='bars'><i class='ba' style='width:{100 * sa / tot:.0f}%'></i>"
                      f"<i class='bb' style='width:{100 * sb / tot:.0f}%'></i></span><span class='vb{' w' if sb > sa else ''}'>{fm(b_)}</span><small>{e(k)}</small></div>")
         cc = R._color_barra(team)   # opción B (11/12/2026): en casa con el color del club y fuera en gris
+        res_cf = (f"En casa {_f(H['Puntos por partido'], 2)} puntos por partido; fuera, {_f(A['Puntos por partido'], 2)}."
+                  if H["Puntos por partido"] == H["Puntos por partido"] and A["Puntos por partido"] == A["Puntos por partido"] else "")
         out.append(R._cap(n, "En casa y fuera", R._pleg("Ver en casa y fuera", f"<div class='cmp-grid' style='--ch:{cc};--ca:{R._GRIS_VIS}'><div class='cmp-hd'><span><i class='sw'></i><b>En casa · {H['n']} partidos</b></span>"
-                          f"<span class='a'><b>Fuera · {A['n']} partidos</b><i class='sw a'></i></span></div>{cmp_}</div>"))); n += 1
+                          f"<span class='a'><b>Fuera · {A['n']} partidos</b><i class='sw a'></i></span></div>{cmp_}</div>", e(res_cf)))); n += 1
     # 5 · en la prensa
     pr = R.press_html(team, team, 6)
     if pr:
@@ -745,6 +748,24 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
         out.append(R._cap("", titulo, kp + f"<h4 class='en-h4'>Últimos partidos</h4><div class='en-ps'>{ult}</div>" + todos
                           + (f"<p class='note'>{e(nota)}</p>" if nota else "")))
         tot_act = (n, 3 * g + em)
+    elif desde is not None and titulo is None:
+        # C29 (20/12/2026): un entrenador que aún no ha dirigido a su equipo (Coudet en el Elche) enseña su debut, sacado del calendario
+        try:
+            pend = matches[(~matches.played.astype(bool)) & ((matches.home == team) | (matches.away == team)) & (matches.date >= desde)].sort_values("date")
+            if len(pend):
+                r = pend.iloc[0]
+                casa = r.home == team
+                riv = r.away if casa else r.home
+                d_ = pd.Timestamp(r.date)
+                cuando_ = f"{('lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom')[d_.weekday()]} {d_.day} {MESES[d_.month - 1][:3]}"
+                lk_ = lambda t: f"<a class='pl' href='#{tslug(riv)}'>{e(t)}</a>"
+                frase = (f"Debuta el {cuando_} en casa, contra {lk_(N.el(riv))}." if casa else f"Debuta el {cuando_} en el campo {lk_(N.del_(riv))}.")
+                sl = R.slug(r.match_id)
+                if sl in fichas:
+                    frase += f" <a class='pl' href='#{sl}'>Ver el partido</a>"
+                out.append(R._cap("", "Su debut", f"<p class='ee-ln'>{frase}</p>"))
+        except Exception as ex:
+            print(f"[aviso] debut del entrenador {team}: {ex}")
     # › trayectoria en los banquillos (Wikidata)
     cl = [c for c in (b.get("clubes") or []) if c.get("club") and (c.get("ini") or c.get("fin"))
           and not re.fullmatch(r"Q\d+", c["club"]) and not c["club"].startswith(("Anexo:", "Temporada "))]
@@ -1044,6 +1065,29 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
   .jp-s, .jp-ss-gk .jp-s { grid-template-columns: 62px minmax(0, 1fr) 64px; } .jp-s .jp-bar, .jp-s .jp-nums { grid-column: 1 / -1; }
   .jp-nums { grid-template-columns: 40px 118px repeat(3, minmax(0, 1fr)); gap: 4px 8px; } .jp-ss-gk .jp-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .jp-r1 { animation: none; } }
+/* aviso de baja junto al nombre (C24, 20/12/2026): el icono de las listas (cruz roja si está lesionado o de baja, tarjeta roja si está sancionado) y una etiqueta corta */
+.jp-est { display: inline-flex; align-items: center; gap: 8px; margin: 10px 0 0; padding: 5px 12px 5px 8px; border-radius: 2px; background: #fff; color: #12263a; font: 700 12.5px/1.25 var(--display); letter-spacing: .04em; text-transform: uppercase; }
+.jp-ic { flex: none; display: inline-grid; place-items: center; background: #c0392b; }
+.jp-est-les .jp-ic { width: 18px; height: 18px; border-radius: 50%; } .jp-est-les .jp-ic::before { content: "+"; color: #fff; font: 700 16px/1 var(--display); margin-top: -1px; }
+.jp-est-san .jp-ic { width: 11px; height: 16px; border-radius: 1px; }
+/* en la ficha de jugador y en la de equipo, las líneas de resumen de los plegables van justificadas (20/12/2026) */
+#jugador-ver .pl-res, .detail.team .pl-res { text-align: justify; }
+#jugador-ver .pl-res .pl { font-weight: 700; }
+/* «Con la selección»: la escalera de las inferiores, plegada con el botón de siempre (en claro, que va sobre el azul marino) */
+.jp-sx details.pl-dd > summary { background: rgba(255,255,255,.14) !important; margin-top: 0; } .jp-sx details.pl-dd > summary:hover { background: rgba(255,255,255,.24) !important; }
+.jp-sx details.pl-dd { border-top: 0; padding-top: 0; } .jp-sx details.pl-dd > summary + * { margin-top: 12px; }
+/* móvil (C26, 20/12/2026): la cabecera ocupaba el 70 % de la primera pantalla; la foto o el escudo, pequeños junto al nombre, las etiquetas en una fila y el anillo de minutos al pie, en una línea */
+@media (max-width: 760px) {
+  .jp-h { grid-template-columns: 64px minmax(0, 1fr); grid-template-areas: "ph id" "ring ring"; gap: 8px 14px; padding: 14px 16px 12px; align-items: start; justify-items: stretch; }
+  .jp-h > .jp-ph { grid-area: ph; width: 64px; height: 64px; box-shadow: 0 0 0 3px var(--c), 0 0 0 5px rgba(255,255,255,.12); } .jp-ph .cr { --s: 44px !important; }
+  .jp-h > .jp-id { grid-area: id; min-width: 0; } .jp-h > .jp-ring { grid-area: ring; }
+  .jp-eq { margin: 0 0 3px; gap: 4px 10px; font-size: 11px; letter-spacing: .06em; }
+  .jp-n { font-size: 32px; }
+  .jp-ch { margin: 8px 0 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .jp-ch::-webkit-scrollbar { display: none; } .jp-ch span { flex: none; padding: 4px 8px; font-size: 11px; }
+  .jp-est { margin-top: 8px; padding: 4px 10px 4px 7px; font-size: 11.5px; }
+  .jp-nt { margin: 8px 0 0; padding: 3px 10px 3px 3px; } .jp-nt b { min-width: 36px; height: 28px; font-size: 17px; }
+  .jp-ring { grid-template-columns: auto 1fr; gap: 10px; } .jp-ring svg { width: 46px; height: 46px; } .jp-ring b { top: 14px; width: 46px; font-size: 15px; } .jp-ring b small { font-size: 9px; } .jp-ring span { font-size: 12px; text-align: left; }
+}
 .jv-f { width: 72px; height: 72px; border-radius: 50% !important; border: 3px solid rgba(255,255,255,.85); object-fit: cover; flex: none; }
 .kp1 { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); display: grid; gap: 4px; }
 .kp1 b { font: 700 22px var(--display); color: var(--navy); } .kp1 small { font-size: 11.5px; color: var(--muted); }

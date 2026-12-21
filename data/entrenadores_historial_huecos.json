@@ -1,0 +1,7 @@
+{
+ "_nota": "Etapas que Wikidata no trae en la propiedad «entrenador» del club (P286) y que solo tiene con el año (precisión 9) en «entrenador de» (P6087). Solo se apuntan cuando encajan entre dos etapas con fecha exacta del mismo club: empiezan el día siguiente al final de la anterior y acaban el día anterior al inicio de la siguiente. Con ini_mes y fin_mes la ficha enseña solo el mes.",
+ "Athletic Club": [
+  {"entrenador": "Ernesto Valverde", "ini": "2022-07-01", "fin": "2026-04-30", "ini_mes": true, "fin_mes": true,
+   "fuente": "Wikidata, Ernesto Valverde (Q359118), P6087 Athletic Club: 2022 a 2026; Marcelino acaba el 30/06/2022 y Edin Terzić empieza en mayo de 2026 (P286)"}
+ ]
+}

@@ -29,6 +29,7 @@ from . import nombres as N
 e = html.escape
 SPARQL = "https://query.wikidata.org/sparql"
 OUT = config.ROOT / "data" / "entrenadores_historial.json"
+HUECOS = config.ROOT / "data" / "entrenadores_historial_huecos.json"   # etapas que Wikidata no tiene bien (fechas de solo año), una por club, con su fuente
 MAX_DIAS = 30
 _C: dict = {}
 
@@ -283,7 +284,11 @@ def _etapas_equipo(team: str) -> list[dict]:
             W = [x for x in W if x["fin"] is not None]   # no sabemos desde cuándo está el de ahora: lo abierto de Wikidata no vale
     # etapas anteriores que solo están en la corrección (`previas`: el interino de antes del entrenador nuevo, 20/12/2026):
     # lo de Wikidata sobre esa misma persona que se solape con ellas se quita
-    for pv in d.get("previas") or []:
+    try:      # lo que Wikidata guarda solo con el año (Valverde, 2022-2026) y encaja entre dos etapas con fecha exacta (20/12/2026)
+        huecos = (json.loads(HUECOS.read_text(encoding="utf-8")).get(team)) or []
+    except Exception:
+        huecos = []
+    for pv in list(d.get("previas") or []) + huecos:
         a_, b_ = _ts(pv.get("ini")), _ts(pv.get("fin"))
         if a_ is None or not pv.get("entrenador"):
             continue
@@ -292,7 +297,7 @@ def _etapas_equipo(team: str) -> list[dict]:
                                   and (x["fin"] is None or x["fin"] >= a_))]
         W.append({"entrenador": pv["entrenador"], "q": next((x.get("q") for x in (_hist().get("equipos") or {}).get(team, {}).get("etapas", [])
                                                            if _misma_persona(x["entrenador"], pv["entrenador"])), None),
-                  "ini": a_, "fin": b_, "rol": ["interino"] if pv.get("interino") else [], "ini_mes": False, "fin_mes": False,
+                  "ini": a_, "fin": b_, "rol": ["interino"] if pv.get("interino") else [], "ini_mes": bool(pv.get("ini_mes")), "fin_mes": bool(pv.get("fin_mes")),
                   "fijo": True, "paises": []})
     if ahora:
         W.append(ahora)
@@ -501,6 +506,12 @@ def bloque_html(team: str, matches: pd.DataFrame) -> str:
     from . import report as R
     from . import tema
     es = etapas(team)
+    if len(es) == 1 and es[0]["n"] >= 100 and es[0]["fin"] is None:
+        # un solo entrenador con muchos partidos (el Betis de Pellegrini): Wikidata no trae fechas de los de antes, pero «solo ha tenido
+        # uno desde 2020» es cierto. Sin listado ni filtros: su fila, a la vista (20/12/2026)
+        x = es[0]
+        frase = f"Un solo entrenador desde {x['ini'].year}, {x['nom']}, con {_f(x['pts'] / x['n'])} puntos por partido en {x['n']} partidos de liga."
+        return R._cap("", "Sus entrenadores", f"<div class='ho-w'><p class='pl-res'>{e(frase)}</p><div class='ho-b ho-uno'><div class='ho-l'>{_fila(x, team, 0)}</div></div></div>", "ho-s")
     if len(es) < 2:
         return ""
     cur = _temporada(pd.Timestamp.today())
@@ -528,6 +539,7 @@ def bloque_html(team: str, matches: pd.DataFrame) -> str:
 
 # ---------------------------------------------------------------------------------------------------- estilos y script
 CSS = """
+.ho-go b { white-space: nowrap; }
 .ho-w p.pl-res { text-align: justify; line-height: 1.5; margin: 0 0 4px; }
 .ho-dd .ho-b { padding-top: 2px; }
 .ho-f { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-bottom: 8px; }

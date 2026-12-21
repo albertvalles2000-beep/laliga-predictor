@@ -1963,6 +1963,8 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 }
 /* Bocetos del repaso (9/12/2026, todo en A) */
 /* Temporada · Cómo puede acabar la liga: barras de puntos */
+.cpl-tras { margin: -4px 0 8px; font: 700 12px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); box-shadow: inset 0 -3px 0 #f0b23e; display: inline-block; padding-bottom: 2px; }
+.cpl-corta { display: none; } @media (max-width: 760px) { .cpl-larga { display: none; } .cpl-corta { display: inline; } }
 .box.cpls { padding: 12px 16px 8px; }
 .cpl-k { display: flex; justify-content: center; gap: 18px; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
 .cpl-k i { display: inline-block; width: 14px; height: 9px; margin-right: 5px; }
@@ -4469,9 +4471,20 @@ def cpl_html(sim: pd.DataFrame) -> str:
                      f"<span class='n'>{i}</span>{crests.img(r.equipo, 20)}<b>{e(nombres.corto(r.equipo))}</b>"
                      f"<span class='cpb'><i class='a' style='width:{a_:.1f}%'></i><i class='f' style='left:{a_:.1f}%;width:{max(0.0, f_ - a_):.1f}%'></i>"
                      f"<em style='left:{f_:.1f}%'>{r.puntos_esperados:.0f}</em></span><span class='chs'>{chips(r)}</span></div>")
-        return (f"""<section><div class="sub-h"><h2>Cómo puede acabar la liga</h2></div>
-<p class="lead2">Cada barra va de 0 a {tope} puntos: lo oscuro es lo que tiene cada equipo y lo rayado, lo que sumaría de media en lo que
-queda; la cifra son los puntos al final. Las etiquetas dicen qué opciones tiene de ser campeón, de {"lograr una de las dos plazas de ascenso directo (los filiales no pueden subir, así que su plaza pasa al siguiente)" if config.SEGUNDA else "quedar entre los cuatro primeros"} o de descender, y solo salen cuando hay algo en juego.</p>
+        # C31 (20/12/2026): debajo del título, tras qué jornada se calculó (la última que está entera); en el móvil, la explicación corta
+        tras_ = ""
+        try:
+            mm_ = MATCHES_REF.get("m")
+            if mm_ is not None:
+                x_ = mm_[mm_.season == mm_[mm_.played].season.max()].assign(_md=lambda d: pd.to_numeric(d.matchday, errors="coerce")).dropna(subset=["_md"])
+                comp_ = x_.groupby("_md").played.apply(lambda v: bool(v.astype(bool).all()))
+                if comp_.any():
+                    tras_ = f"<p class='cpl-tras'>Tras la jornada {int(comp_[comp_].index.max())}</p>"
+        except Exception:
+            tras_ = ""
+        return (f"""<section><div class="sub-h"><h2>Cómo puede acabar la liga</h2></div>{tras_}
+<p class="lead2"><span class="cpl-larga">Cada barra va de 0 a {tope} puntos: lo oscuro es lo que tiene cada equipo y lo rayado, lo que sumaría de media en lo que
+queda; la cifra son los puntos al final. Las etiquetas dicen qué opciones tiene de ser campeón, de {"lograr una de las dos plazas de ascenso directo (los filiales no pueden subir, así que su plaza pasa al siguiente)" if config.SEGUNDA else "quedar entre los cuatro primeros"} o de descender, y solo salen cuando hay algo en juego.</span><span class="cpl-corta">Cada barra va de 0 a {tope} puntos: lo oscuro, lo que tiene cada equipo; lo rayado, lo que sumaría de media; la cifra, los puntos al final.</span></p>
 <div class="box cpls"><div class="cpl-k"><span><i class="k1"></i>Puntos ahora</span><span><i class="k2"></i>Lo que sumaría</span></div>{rows}</div></section>""")
     return ""
 
@@ -9108,6 +9121,9 @@ JS = r"""
     if (id.startsWith("j/")) {               // ficha de jugador (se carga al abrirla)
       const v = document.getElementById("jugador-ver");
       home.hidden = true; v.hidden = false; arriba();
+      // «Volver» de la ficha de jugador: al sitio desde el que se entró y diciendo cuál es («← Volver al partido», «← Volver a Athletic»);
+      // sin origen (enlace directo, o llegar desde una pestaña), el «Volver» de siempre (F2, 20/12/2026)
+      window.LabBack = ret && ret !== id && !ret.startsWith("v-") && ret !== "inicio" ? {href: "#" + ret, txt: etiqueta(ret)} : null;
       if (!document.querySelector('.tabs a[aria-current="page"]'))      // enlace directo a un jugador: pestaña Equipos
         document.querySelectorAll(".tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.view === "equipos" ? "page" : "false"));
       if (window.LabPlayer) window.LabPlayer.open(id.slice(2), v);

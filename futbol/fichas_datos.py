@@ -84,6 +84,7 @@ import datetime as _dt
 import hashlib
 import html
 import json
+import re
 import sqlite3
 import unicodedata
 
@@ -282,21 +283,42 @@ def bajas_jugadores(out: dict, db_path, season: str, hist_path=None, hist: list[
         c = [pid for nn, pid in plantel.get(eq, {}).items() if ap and nn.split()[-1:] == ap]
         return c[0] if len(c) == 1 else None
 
+    mins = _q("SELECT match_id, team, player_id, minutes FROM player_stats WHERE match_id LIKE ?", (f"{season}%",), db_path)
+    mins = mins[mins.minutes.fillna(0) > 0]
+    jug: dict = {}          # (equipo, id) -> partidos en los que jugó
+    for t_, i_, m_ in zip(mins.team, mins.player_id.astype(str), mins.match_id):
+        jug.setdefault((t_, i_), set()).add(m_)
     n = 0
     for (eq, ju), eps in tram.items():
         pid = busca(eq, ju)
         if not pid or pid not in out:
             continue
         ms = allm[(allm.home == eq) | (allm.away == eq)].sort_values("date")
+        mios = jug.get((eq, str(pid)), set())
         lista = []
+        previo = None       # el fin del tramo anterior
         for b in eps:
             d0 = _fecha(b["d"])
             fin = _fecha(b["h"]) if b["h"] else hoy_d
+            # La baja se apunta cuando alguien la da, no cuando empieza (Guruzeta: apuntada el 7/12, sin jugar desde el 17/10):
+            # los partidos perdidos se cuentan desde el último en que jugó, si es un jugador que contaba (jugó al menos un tercio
+            # de los de su equipo hasta entonces) y no se mete en el tramo anterior (20/12/2026)
+            u = None
+            jug_ant = [(_fecha(r.date), r.match_id) for r in ms.itertuples() if r.played == 1 and _fecha(r.date) and _fecha(r.date) < d0]
+            ult = [f for f, mid in jug_ant if mid in mios]
+            if ult:
+                ua = max(ult)
+                hasta_u = [1 for f, mid in jug_ant if f <= ua]
+                jugo = [1 for f, mid in jug_ant if f <= ua and mid in mios]
+                if len(jugo) * 3 >= len(hasta_u) and (previo is None or ua >= previo) and any(f > ua for f, _ in jug_ant):
+                    u = ua
             p, q = [], 0
             for r in ms.itertuples():
                 f = _fecha(r.date)
-                if f is None or f < d0:
+                if f is None or f < d0 and not (u and f > u):
                     continue
+                if r.match_id in mios:
+                    continue         # un partido en el que jugó no se cuenta como perdido
                 casa = r.home == eq
                 riv = r.away if casa else r.home
                 if r.played == 1 and f <= fin:
@@ -305,9 +327,60 @@ def bajas_jugadores(out: dict, db_path, season: str, hist_path=None, hist: list[
                 elif r.played != 1 and not b["h"] and b["v"] and f <= _fecha(b["v"]):
                     q += 1
             v = b["v"] if (not b["h"] and b["v"] and _fecha(b["v"]) >= hoy_d) else ""
-            lista.append({"d": b["d"], "h": b["h"] or 0, "v": v, "m": b["m"], "p": p, **({"q": q} if q else {})})
+            previo = fin
+            lista.append({"d": b["d"], "h": b["h"] or 0, "v": v, "m": b["m"], "p": p, **({"q": q} if q else {}), **({"u": str(u)} if u else {})})
         out[pid]["fdb"] = {"i": desde_hist, "e": lista}
         n += 1
+    return n
+
+
+def estados_jugadores(out: dict, db_path, season: str) -> int:
+    """Añade «st» a los jugadores que están ahora lesionados, de baja o sancionados (C24, 20/12/2026), con lo que ya apuntamos:
+    las bajas de `data/[segunda/]bajas.json` que siguen vigentes y los sancionados del próximo partido (`sanciones.status`).
+    st = {"k": "les" | "baj" | "san", "v": vuelta prevista o "", "m": motivo, "s": «por roja» o «por amarillas» si es sanción}.
+    Una lesión manda sobre una sanción, como en los iconos de las listas (`report.estados_css`)."""
+    from . import bajas as BJ, sanciones
+    allm = _q("SELECT match_id FROM matches WHERE season=? AND played=1", (season,), db_path)
+    ps = _plantilla(season, db_path, set(allm.match_id))
+    ids = _ids(ps)
+    plantel: dict = {}
+    for t, nn, p in zip(ps.team, ps.player, ps.pid):
+        plantel.setdefault(t, {})[_plano(nn)] = p
+
+    def busca(eq, nombre):
+        p = ids.get((eq, nombre)) or plantel.get(eq, {}).get(_plano(nombre))
+        if p:
+            return p
+        ap = _plano(nombre).split()[-1:]
+        c = [pid for nn, pid in plantel.get(eq, {}).items() if ap and nn.split()[-1:] == ap]
+        return c[0] if len(c) == 1 else None
+
+    hoy = pd.Timestamp.now().normalize()
+    n = 0
+    for b in BJ.load():
+        if not BJ.sigue(b, hoy):
+            continue
+        pid = busca(b.get("equipo"), b.get("jugador") or "")
+        if not pid or pid not in out:
+            continue
+        mot = str(b.get("motivo") or "")
+        if re.search(r"sanci|roja|amarilla", mot.lower()):
+            out[pid]["st"] = {"k": "san", "v": "", "m": mot, "s": "por roja" if "roja" in mot.lower() else "por amarillas" if "amarilla" in mot.lower() else ""}
+        else:
+            les = re.search(r"lesi|rotur|fractur|esguinc|distens|sobrecarg|contractur|ligament|menisc|tend[ií]|muscul|gemelo|rodilla|tobillo|pubalgia|cirug|operad|edema|elongac|hombro|isquio|aductor|cu[aá]driceps|fisura|luxaci", mot.lower())
+            out[pid]["st"] = {"k": "les" if les else "baj", "v": str(b.get("hasta") or "")[:10], "m": mot}
+        n += 1
+    try:
+        st = sanciones.status()
+    except Exception:
+        st = {}
+    for t, d in st.items():
+        for w in d.get("sancionados", []):
+            pid = busca(t, w["jugador"])
+            if pid and pid in out and "st" not in out[pid]:
+                roja = "roja" in str(w.get("motivo", "")).lower()
+                out[pid]["st"] = {"k": "san", "v": "", "m": str(w.get("motivo", "")), "s": "por roja" if roja else "por amarillas"}
+                n += 1
     return n
 
 
@@ -387,8 +460,8 @@ def equipo_html(team: str, db_path, season: str) -> str:
     dots = [(float(x), float(y), r == "gol") for x, y, r in zip(mine.x, mine.y, mine.resultado)]
     goles = sum(1 for d in dots if d[2])
     filas = "".join(_fila_html(t, k[c], n, kl[c], nl) for c, t in CARRILES)
-    cuerpo = (f"<p class='fd-txt'>{e(_frase_carriles(N.el(team, True), mi, lg))}</p>"
-              f"<div class='fd-campo'><div class='fd-cw'><div class='fd-lados'><span>Izquierda</span><span>Derecha</span></div>{_campo_svg(dots, team)}"
+    frase = _frase_carriles(N.el(team, True), mi, lg)      # a la vista, sin abrir (C20, 20/12/2026)
+    cuerpo = (f"<div class='fd-campo'><div class='fd-cw'><div class='fd-lados'><span>Izquierda</span><span>Derecha</span></div>{_campo_svg(dots, team)}"
               f"<div class='fd-key'><span><i class='fd-k-t'></i>Tiro</span><span><i class='fd-k-g'></i>Gol</span><span><i class='fd-k-c'></i>Carriles de los lados</span></div></div>"
               f"<div class='fd-bl'><h4>Frente a la media de la liga</h4>{filas}"
               f"<p class='fd-leg'><i class='fd-mk-s'></i><span>La marca es la media de la liga: dónde acabaría la barra si tirara como el resto. "
@@ -397,7 +470,7 @@ def equipo_html(team: str, db_path, season: str) -> str:
               f"Cada punto es un tiro y cada círculo, un gol ({goles}). El carril del centro es el pasillo central, más o menos el ancho del área pequeña; "
               f"izquierda y derecha son el resto, hasta la banda. Los tiros desde el propio campo no se dibujan, pero cuentan en el reparto.</p></div></div>")
     from .tema import pleg
-    return f"<section class='axc fd-sec fd-pa'><header class='axc-h'><h3>Por dónde ataca</h3></header>{pleg('Ver por dónde ataca', cuerpo)}</section>"
+    return f"<section class='axc fd-sec fd-pa'><header class='axc-h'><h3>Por dónde ataca</h3></header>{pleg('Ver por dónde ataca', cuerpo, e(frase))}</section>"
 
 
 # ----------------------------------------------------------------------------------------------- estilos
@@ -662,6 +735,7 @@ JS_FD = r"""
       const pp = x.p.map(p => { const g = p[4] > p[5] ? "g" : p[4] < p[5] ? "p" : "e", r = g === "g" ? "victoria" : g === "p" ? "derrota" : "empate";
         return `<a class="fd-pp ${g}" href="${esc(href(p[1]))}" aria-label="${esc(p[3])}, ${p[6] ? "en casa" : "fuera"}, el ${dl(p[0])}: ${r} por ${p[4]}-${p[5]}" title="${esc(p[3])} · ${p[6] ? "en casa" : "fuera"} · ${dl(p[0])}">${cr(p[2], 20)}${p[4]}-${p[5]}<b class="fd-vr" aria-hidden="true">${g === "g" ? "V" : g === "p" ? "D" : "E"}</b></a>`; }).join("");
       let cab = x.p.length ? `${abierta ? "Se ha perdido" : "Se perdió"} ${w(x.p.length)} ${x.p.length === 1 ? "partido" : "partidos"} de su equipo` : abierta ? "Todavía no se ha perdido ningún partido" : "No se perdió ningún partido";
+      if (x.u && x.p.length) cab = `Sin jugar desde el ${dl(x.u)}. ${cab}`;   // apuntada tarde: el último partido que jugó
       if (abierta && x.q) cab += `. Le ${x.q === 1 ? "queda un partido" : `quedan ${w(x.q)} partidos`} por jugar hasta esa fecha`;
       return `<article class="fd-ep${abierta ? " on" : ""}" style="--i:${i}"><i></i><div><div class="fd-ef"><b>${f}</b><span class="fd-dias">${nd} ${nd === 1 ? "día" : "días"}</span>${x.v && abierta ? `<span class="fd-vp">Vuelta prevista · ${dl(x.v)}</span>` : ""}</div>
         ${x.m ? `<p class="fd-mo">${esc(x.m)}</p>` : ""}<p class="fd-pc">${esc(cab)}</p>${pp ? `<div class="fd-ps">${pp}</div>` : ""}</div></article>`; }).join("");
@@ -674,7 +748,7 @@ JS_FD = r"""
     const ax = host && host.querySelector(".ax"); if (!ax || !J) return;
     ax.querySelectorAll(".fd-sec").forEach(x => x.remove());
     if (J.fdg && J.fdg.g && J.fdg.g.length >= 3) {      // después del mapa de tiros o de «Cómo marca»
-      const mt = ax.querySelector(".fe-mt"), prev = (mt && mt.closest(".axc")) || ax.querySelector("details.fe-cmj") || ax.querySelector(".ax-hero");
+      const mt = ax.querySelector(".fe-mt"), prev = (mt && mt.closest(".axc")) || ax.querySelector("section.fe-cm-sec") || ax.querySelector(".ax-hero");
       if (prev) prev.insertAdjacentHTML("afterend", goles(J));
     }
     if (J.fdb && J.fdb.e && J.fdb.e.length) {            // antes de «De dónde viene»
