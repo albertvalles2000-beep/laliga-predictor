@@ -812,17 +812,24 @@ def ficha(R, M, x, Rs: dict, vids: dict) -> str:
     cara = _cara(M, x) + (f"<div class='lf-idw'>{ida}</div>" if ida else "")
     if x.played:
         v = video_html(x, vids.get(x.match_id))
-        lp = c = on = ""
+        lp = c = on = pcb = ""
         if r:
             inc = _inc(x, r)
-            try:
-                from . import fichas_extra as FX
-                lp = _linea_movil(FX.linea_html(x, inc, _jl))
+            try:      # 21/12/2026 (boceto C, aprobado): campo, cifras y reloj en un solo bloque «El partido», como en Primera
+                from . import partido_campo as PC
+                pcb = PC.bloque_lf(R, x, r, inc)
             except Exception as ex:
-                print(f"[aviso] línea del partido {x.home}-{x.away}: {ex}")
-                lp = ""
-            c = _cifras_partido(R, x)
-            on = _campo(R, x, r, inc) or _onces(x, r)   # 18/12/2026: los onces en el campo, como en Primera
+                print(f"[aviso] el partido en el campo {x.home}-{x.away}: {ex}")
+                pcb = ""
+            if not pcb:       # sin once: la línea y las cifras de antes
+                try:
+                    from . import fichas_extra as FX
+                    lp = _linea_movil(FX.linea_html(x, inc, _jl))
+                except Exception as ex:
+                    print(f"[aviso] línea del partido {x.home}-{x.away}: {ex}")
+                    lp = ""
+                c = _cifras_partido(R, x)
+                on = _campo(R, x, r, inc) or _onces(x, r)   # 18/12/2026: los onces en el campo, como en Primera
         # 20/12/2026: en el ordenador el vídeo va al lado de «El partido en cifras» (como en Primera va junto al texto de «Cómo fue»)
         vid = R._cap("", "Cómo fue", f"<div class='lf-vid'>{v}</div>", "ax-hero") if v else ""
         cif = R._cap(n, "El partido en cifras", c) if c else ""
@@ -832,6 +839,9 @@ def ficha(R, M, x, Rs: dict, vids: dict) -> str:
             out.append(f"<div class='lf-duo'>{vid}{cif}</div>")
         else:
             out.append(vid or cif)
+        if pcb:
+            from . import partido_campo as PC
+            out.append(PC.seccion(R, pcb, x.match_id, n)); n += 1
         if lp:
             out.append(R._cap(n, "La línea del partido", lp)); n += 1
         if on:

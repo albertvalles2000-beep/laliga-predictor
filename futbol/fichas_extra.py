@@ -3057,3 +3057,10 @@ DEST_JS = r"""<script>
   addEventListener('resize', () => navs(document), { passive: true });
 })();
 </script>"""
+
+
+# 21/12/2026 · «El partido» (boceto C): su CSS y su JS (uno solo, compartido por todas las fichas) van con los de las fichas
+from . import partido_campo as _pcm   # noqa: E402
+
+CSS += _pcm.CSS
+JS += _pcm.JS
