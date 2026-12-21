@@ -382,6 +382,13 @@ def paquete_cronica(match_id: str, doc: dict) -> str:
         pbp = config.DATA_DIR / "raw" / "espn_pbp" / f"{ev['id']}.json"
         out += ["", "## 6. Narración completa jugada a jugada (para un detalle concreto: un remate, un contragolpe)",
                 f"{pbp}" + ("" if pbp.exists() else " (no existe: en Segunda no hay narración)")]
+    try:     # 20/12/2026: la crónica dice con palabras quién era favorito; los porcentajes solo van en las cajas
+        from . import hechos
+        av = hechos.avisos_porcentajes(doc.get("cronica", ""))
+        out += ["", "## 7. Avisos del comprobador automático", "Un programa que busca frases con forma conocida; no entiende el texto."]
+        out += hechos.markdown(av) if av else ["No ve porcentajes del 1 X 2, de ambos marcan ni de goles en el texto."]
+    except Exception as ex:
+        out.append(f"(comprobador no disponible: {ex})")
     DIR.mkdir(parents=True, exist_ok=True)
     path = DIR / f"{match_id}__cronica_paquete.md"
     path.write_text("\n".join(out), encoding="utf-8")

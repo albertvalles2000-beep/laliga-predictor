@@ -1063,6 +1063,20 @@ html body .arb-px > span:first-child { color: #12263a; }
 .ftab[data-ft="apuestas"] .sc-card { border: 0 !important; border-left: 3px solid #f0b23e !important; border-radius: 0; background: #fff;
   box-shadow: 0 1px 4px rgba(19,35,58,.14); }
 .ftab[data-ft="apuestas"] .sc-sel { font: 400 21px/1.15 "Anton", Impact, var(--display, sans-serif); letter-spacing: .2px; }
+.cr-arb { margin: -2px 0 0; padding: 6px 0 9px; border-bottom: 1px solid #e3e9f0; text-align: left !important; font: 500 12.5px/1.35 var(--body, sans-serif); color: #5a6673; }
+.cr-arb span { font: 700 11px var(--display, sans-serif); text-transform: uppercase; letter-spacing: .08em; }
+.cr-arb b { font: 700 14px var(--body, sans-serif); color: #12263a; margin: 0 4px; } .cr-arb b a.en-a { font: inherit; } .cr-arb em { font-style: normal; }
+/* «Cara a cara» solo (sin «En juego hoy» al lado): el resumen a la izquierda y la lista a la derecha, sin la mitad vacía (20/12/2026) */
+@media (min-width: 961px) {
+  .ftab > .panel.h2x { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-items: start; }
+  .ftab > .panel.h2x > h3 { grid-column: 1 / -1; }
+  .ftab > .panel.h2x > :not(h3):not(.h2x-l) { grid-column: 1; }
+  .ftab > .panel.h2x > .h2x-l { grid-column: 2; grid-row: 2 / span 6; margin: 0; }
+}
+/* Apuestas · «Lo más seguro»: la cuota de cada apuesta en etiqueta sobre ámbar claro, como el billete de la página Apuestas (20/12/2026) */
+.sc-g .sc-cu { background: #fde9c2; color: #12263a; padding: 3px 9px; font: 700 12px/1.2 var(--display, sans-serif); text-transform: none; letter-spacing: 0;
+  display: inline-flex; align-items: baseline; gap: 5px; white-space: nowrap; }
+.sc-g .sc-cu small { font-size: 12px; font-weight: 600; color: #5a6673; } .sc-g .sc-cu strong { font: 400 18px/1 "Anton", Impact, var(--display, sans-serif); color: #12263a; }
 /* Apuestas · Jugadores: los tres primeros a la vista y el resto en el desplegable */
 .pj-top { margin: 6px 0 4px; } .pj-top > .pj-lab { font: 700 11px/1.2 var(--display, sans-serif); letter-spacing: .08em; text-transform: uppercase; color: #12263a;
   margin-bottom: 6px; box-shadow: inset 0 -2px 0 #f0b23e; display: inline-block; padding-bottom: 2px; }

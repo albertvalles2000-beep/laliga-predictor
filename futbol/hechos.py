@@ -683,7 +683,34 @@ def r_superlativos(D: Datos, Q: Quien, par: str, frase: str, off: int, out: list
         _aviso(out, "comprobar", "comparacion", frase, "Compara con un partido concreto: comprueba en los hechos (posesión, tiros, a puerta) que aquel partido fue como dices.")
 
 
-REGLAS = [r_rachas, r_ultimo, r_descanso, r_calendario, r_clasificacion, r_jugadores, r_guion, r_bajas, r_sanciones, r_superlativos]
+_PCT = re.compile(r"\b\d{1,3}(?:[.,]\d+)?\s*(?:%|por ciento)", re.I)
+_MERCADO = re.compile(
+    r"\b(gan(?:ar|a|ara|aria|e|en)|victoria|favorit[oa]s?|empat(?:e|ar|a|ara)|ambos marcan|los dos marcan|marcan los dos|marcan ambos|"
+    r"mas de \d+(?:[.,]\d+)? goles|menos de \d+(?:[.,]\d+)? goles|\d+ goles o mas|\d+ o mas goles|goles? o mas|tres goles)\b")
+
+
+def avisos_porcentajes(texto: str) -> list[dict]:
+    """Avisos de un texto (previa o crónica) que escribe un porcentaje del 1 X 2, de «ambos marcan» o de más o menos goles.
+    Regla del 14/12/2026: en las previas y crónicas se dice con palabras («gran favorito», «partido abierto»); las cifras van
+    solo en las cajas, que se recalculan con los datos."""
+    out: list[dict] = []
+    for _, f in frases(texto):
+        fp = _plano(f)
+        for m in _PCT.finditer(fp):
+            ctx = fp[max(0, m.start() - 70):m.end() + 70]
+            if _MERCADO.search(ctx):
+                _aviso(out, "comprobar", "porcentajes", f,
+                       f"Escribe «{m.group(0).strip()}» de un resultado, de ambos marcan o de goles: se dice con palabras "
+                       "(«gran favorito», «partido abierto», «algo más de dos goles»); las cifras van solo en las cajas.")
+                break
+    return out
+
+
+def r_porcentajes(D: Datos, Q: Quien, par: str, frase: str, off: int, out: list, prev: str = ""):
+    out.extend(avisos_porcentajes(frase))
+
+
+REGLAS = [r_porcentajes, r_rachas, r_ultimo, r_descanso, r_calendario, r_clasificacion, r_jugadores, r_guion, r_bajas, r_sanciones, r_superlativos]
 
 
 def comprobar(match_id: str, doc: dict, ahora: pd.Timestamp | None = None) -> list[dict]:

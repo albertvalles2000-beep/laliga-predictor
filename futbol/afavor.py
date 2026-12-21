@@ -492,9 +492,14 @@ def espejo_html(home: str, away: str, D: Datos | None = None, panel: bool = Fals
            "<button type='button' data-af='v:tot' aria-pressed='false'>Esta temporada</button></div>")
     leg = ("<p class='af-leg'><i class='af-mk-l'></i>La marca de la barra es la media de la liga en esa situación (los locales en casa, "
            "los visitantes fuera). Barra llena: lo que hace el equipo. Barra clara: lo que le hacen. El 1.º es el que más.</p>")
-    nn = {"sit": f"{nombres.corto(home)} en casa · {nombres.corto(away)} fuera", "tot": "Esta temporada"}
+    # 20/12/2026 (C2): la entradilla dice de qué partidos sale la comparación (con cuántos)
+    _pj = lambda x: f"{x} {'partido' if x == 1 else 'partidos'}"
+    nh, na_ = D.n.get((home, "h")), D.n.get((away, "a"))
+    nth, nta = D.n.get((home, "tot")), D.n.get((away, "tot"))
+    nn = {"sit": f"esta temporada, {nombres.corto(home)} en casa{f' ({_pj(nh)})' if nh else ''} y {nombres.corto(away)} fuera{f' ({_pj(na_)})' if na_ else ''}",
+          "tot": f"esta temporada, todos sus partidos{f' ({nth} y {nta})' if nth and nta else ''}"}
     box = (f"<div class='af-box af-a' data-n='{e(json.dumps(nn, ensure_ascii=False))}' style='--ch:{ch};--ca:{ca}'>"
-           f"<p class='af-sub'>Por partido · <span class='af-cn'>{e(nn['sit'])}</span></p>"
+           f"<p class='af-sub'>Medias por partido · <span class='af-cn'>{e(nn['sit'])}</span></p>"
            f"{lead}{sel}{vistas}{leg}</div>")
     return f"<div class='panel'><h3>A favor y en contra</h3>{box}</div>" if panel else box
 

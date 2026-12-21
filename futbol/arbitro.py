@@ -98,6 +98,23 @@ def base(matches: pd.DataFrame):
     return m, cur, mc, liga, pen, pen_ok
 
 
+_TC: dict = {}
+
+
+def tarjetas(nombre: str, matches: pd.DataFrame):
+    """(partidos, tarjetas por partido del árbitro, media de la liga) con las amarillas y rojas de esta temporada; None si no
+    tiene partidos. Para la línea del árbitro de «Cifras previstas». Se calcula una vez por compilación."""
+    if _TC.get("k") != id(matches):
+        _, _, mc, _, _, _ = base(matches)
+        mc = mc.assign(t=mc.hy + mc.ay + mc.hr.fillna(0) + mc.ar.fillna(0))
+        g = mc.groupby(mc.referee.astype(str).str.strip()).t.agg(["mean", "count"]).to_dict("index")
+        _TC.update(k=id(matches), g=g, liga=float(mc.t.mean()))
+    x = _TC["g"].get(str(nombre or "").strip())
+    if not x or not x["count"] or x["mean"] != x["mean"]:
+        return None
+    return int(x["count"]), float(x["mean"]), _TC["liga"]
+
+
 def perfil(x: pd.DataFrame, pen: dict, pen_ok: set) -> dict:
     """Las cifras de un árbitro a partir de sus partidos de esta temporada (`x`, de `base`): partidos, amarillas por
     partido, rojas y penaltis señalados (solo en los partidos con narración; `None` si no hay ninguno)."""

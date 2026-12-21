@@ -875,6 +875,7 @@ def lectura(match_id: str, once: dict | None = None) -> dict | None:
     for nm, X in ((r.home, A), (r.away, B)):
         perfiles[nm] = {mo: [{"col": col, "nombre": nombre, "valor": X.get(col), "pct": pct(ref, col, X.get(col, np.nan)),
                               "mas": mas} for col, nombre, mom, mas in METRICAS if mom == mo] for mo in MOMENTOS}
+        perfiles[nm]["_n"] = int(X.get("n", N_PERFIL))
         perfiles[nm]["_estado"] = {k: X.get(k) for k in ("t90_gan", "t90_emp", "t90_per", "tc90_gan", "tc90_emp", "tc90_per")}
         perfiles[nm]["_suerte"] = {"goles_vs_xg": X["goles_vs_xg"], "goles_c_vs_xg": X["goles_c_vs_xg"], "n": X.get("n_xg", X["n"])}
     lm = league_means(T, r.date)

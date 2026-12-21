@@ -24,10 +24,11 @@ def _pct(p: float) -> str:
     return f"{100 * p:.0f} %"
 
 
-def _caja(lab: str, p: float, fav: bool, extra: bool = False) -> str:
+def _caja(lab: str, p: float, fav: bool, extra: bool = False, q: int | None = None) -> str:
     xa = " hidden data-x='1'" if extra else ""
+    cifra = f"{q} %" if q is not None else _pct(p)
     return (f"<div class='mk-o{' fav' if fav else ''}'{xa}><small>{e(lab)}</small>"
-            f"<b>{_pct(p)}</b><i>Cuota justa {_cuota(p)}</i></div>")
+            f"<b>{cifra}</b><i>Cuota justa {_cuota(p)}</i></div>")
 
 
 def _fila(m: mk.Market, d: dict, nm, cap: int = CAP, nota: str = "", tag: bool = True, ver_mas: bool = True) -> str:
@@ -44,7 +45,13 @@ def _fila(m: mk.Market, d: dict, nm, cap: int = CAP, nota: str = "", tag: bool =
         if not ver_mas:
             orden = orden[:cap]   # sin «Ver las N»: solo las que se enseñan
         ver = "" if not ver_mas else f"<button type='button' class='mk-ver' data-n='{total}'>Ver las {total}</button>"
-    cajas = "".join(_caja(ops[i][0], ops[i][1], i == best, extra=(k >= cap)) for k, i in enumerate(orden))
+    # 20/12/2026 (F4): el 1 X 2 sale de la misma cuenta y con el mismo redondeo que la cabecera (pct3: los tres suman 100)
+    q3 = None
+    if m.key == "1X2" and total == 3:
+        from .report import pct3
+        q3 = pct3([v for _, v in ops])
+    cajas = "".join(_caja(ops[i][0], ops[i][1], i == best, extra=(k >= cap), q=(q3[i] if q3 else None))
+                    for k, i in enumerate(orden))
     n = 2 if cap == 4 else min(min(total, cap), 3)
     nt = f"<small class='mk-cap'>{e(nota)}</small>" if nota else ""
     return (f"<div class='mk-r' data-f='{e(m.group)}'><div class='mk-n'>{nombre}{asterisco}{nt}</div>"

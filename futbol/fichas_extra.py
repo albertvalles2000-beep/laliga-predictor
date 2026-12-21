@@ -2387,9 +2387,7 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
         h30 += ("<h5>Quién gana</h5><div class='lc-x3'>" + "".join(
             f"<div class='{'fav' if i == k else ''}'><b data-n='{v[i]}'>{v[i]}</b><small>{e(lab)}</small><i class='c{i}'></i></div>"
             for i, lab in enumerate((N.corto(home), "Empate", N.corto(away)))) + "</div>")
-    if ok(lh) and ok(la):
-        h30 += (f"<h5>Goles previstos</h5><div class='lc-gp'><div>{crests.img(home, 26)}{_lc_n(lh, 1)}</div><span>–</span>"
-                f"<div>{_lc_n(la, 1)}{crests.img(away, 26)}</div></div>")
+    # (los goles previstos ya salen en «Lo previsto para cada uno» y en «Lo que esperamos»: no se repiten aquí)
     # (lo de «El partido en 30 segundos» pasa a «Lo que esperamos», más abajo)
     # cómo juegan: cómo llegan
     fh, fa = _forma(home, r.date, m), _forma(away, r.date, m)
@@ -2402,7 +2400,7 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
             # partidos); antes eran cuadritos mudos sin letra ni nada que pulsar. El último, junto al escudo.
             sq = R.form_of(t, r.date, "a")
             return f"<div class='lc-fo'>{lk_t(t, 24)}<div class='lc-fo-s lc-fo-f'>{sq}</div><b data-n='{pts}'>{pts}</b><small>de {3 * len(F)}</small></div>"
-        P["Cómo juega cada uno"] = ("<h5>Cómo llegan</h5>" + (fila(home, fh) if fh else "") + (fila(away, fa) if fa else "")
+        P["Lo que esperamos"] = ("<h5>Cómo llegan</h5>" + (fila(home, fh) if fh else "") + (fila(away, fa) if fa else "")
                                     + "<p class='lc-nt'>Sus cinco últimos partidos; el último, junto al escudo.</p>")
     # los onces: las bajas
     bj = x.get("bj") or []
@@ -2416,6 +2414,7 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
         P["Los onces"] = f"<h5>Bajas</h5><div class='lc-bj'>{rows}</div>"
     # dónde se decide: el duelo en cifras y sus goleadores
     E = x.get("E") or {}
+    GOL = ""
     if ok(lh) and ok(la):
         filas = [("Goles", lh, la, 1)]
         # 19/12/2026: tiros y córners, los mismos (y con el mismo redondeo) que «El partido en 30 segundos» de la pestaña Análisis
@@ -2441,17 +2440,12 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
                 n_, pid, ng = g_[0]
                 gol += (f"<div class='lc-gl'>{crests.img(t, 22)}<a class='pl' href='#j/{e(pid)}'>{e(n_)}</a>"
                         f"<b data-n='{ng}'>{ng}</b><small>{'gol' if ng == 1 else 'goles'}</small></div>")
-        P["Dónde se decide"] = (f"<h5>Lo previsto para cada uno</h5><div class='lc-mr-h'>{crests.img(home, 22)}<span></span>{crests.img(away, 22)}</div>{mir}"
-                                + (f"<h5>Su goleador</h5>{gol}" if gol else ""))
+        P["Dónde se decide"] = f"<h5>Lo previsto para cada uno</h5><div class='lc-mr-h'>{crests.img(home, 22)}<span></span>{crests.img(away, 22)}</div>{mir}"
+        GOL = f"<h5>Su goleador</h5>{gol}" if gol else ""
     # cómo puede ir: quién marca primero y los marcadores
-    pg, sc = x.get("pg"), x.get("scores") or []
-    hir = ""
-    if pg and all(ok(v) for v in pg) and sum(pg) > 0:
-        s_ = sum(pg)
-        q = [round(100 * v / s_) for v in pg]
-        hir += (f"<h5>Quién marca primero</h5><div class='lc-pg'><i class='c0' style='width:{q[0]}%'></i><i class='c1' style='width:{q[2]}%'></i>"
-                f"<i class='c2' style='width:{q[1]}%'></i></div><div class='lc-pg-l'><span><b data-n='{q[0]}'>{q[0]}</b> {e(N.corto(home))}</span>"
-                f"<span><b data-n='{q[2]}'>{q[2]}</b> Nadie</span><span><b data-n='{q[1]}'>{q[1]}</b> {e(N.corto(away))}</span></div>")
+    # 20/12/2026 (C3): junto a «Cómo puede ir» (que ya cuenta quién marca primero) va quién gana y los marcadores
+    sc = x.get("scores") or []
+    hir = h30
     if sc:
         hir += ("<h5>Marcadores más probables</h5><div class='lc-mc'>" + "".join(
             f"<div><b>{e(str(o))}</b><small>{round(100 * v)} %</small></div>" for o, v in sc[:3]) + "</div>")
@@ -2460,8 +2454,8 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
     # lo que esperamos: tres anillos
     rg = [(x.get(k), lab) for k, lab in (("o25", "Más de 2,5 goles"), ("btts", "Ambos marcan"), ("t45", "Más de 4,5 tarjetas"))]
     rg = [(v, lab) for v, lab in rg if ok(v)]
-    if rg or h30:
-        P["Lo que esperamos"] = h30 + ("<h5>De un vistazo</h5><div class='lc-rgs'>" + "".join(_lc_ring(v, lab) for v, lab in rg) + "</div>" if rg else "")
+    if rg:
+        P["Cómo juega cada uno"] = "<h5>De un vistazo</h5><div class='lc-rgs'>" + "".join(_lc_ring(v, lab) for v, lab in rg) + "</div>"
     # el contexto: descanso, viaje y árbitro
     c = _contexto(r)
     cx = ""
@@ -2475,9 +2469,8 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
         cx += (f"<h5>Viaje {e(N.del_(away))}</h5><div class='lc-vj'>{crests.img(away, 24)}<svg viewBox='0 0 160 40' preserveAspectRatio='none' aria-hidden='true'>"
                f"<path d='M4 32 Q 80 -6 156 32'/></svg>{crests.img(home, 24)}</div><div class='lc-big'><b>{_mil(c['viaje'])}</b><span>km</span></div>")
     cx += f"<h5>Árbitro</h5><p class='lc-arb'>{_arb_a(c['arbitro']) if c['arbitro'] else 'Por designar'}</p>"
-    # 21/12/2026: «La actualidad» ya no es una sección de Análisis; sus días de descanso, el viaje y el árbitro pasan a la primera que queda
-    _k0 = next((k for k in COL_SECC if k in P), "Dónde se decide")
-    P[_k0] = P.get(_k0, "") + cx
+    # 20/12/2026 (C3): junto a «A favor y en contra» va el duelo de goleadores y el descanso, el viaje y el árbitro
+    P["A favor y en contra"] = GOL + cx
     # dónde puede fallar: la primera frase de cada punto que la previa da como riesgo
     import re as _re
     fl = []
@@ -2488,15 +2481,6 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
             fl.append(t_ if len(t_) <= 140 else t_[:137].rsplit(" ", 1)[0] + "…")
     if fl:
         P["Dónde puede fallar"] = "<h5>Lo que puede torcerla</h5>" + "".join(f"<p class='lc-fl'>{e(t_)}</p>" for t_ in fl[:3])
-    # a favor y en contra: lo que más destaca del cruce
-    try:
-        from . import afavor as _afv
-        if not _afv._vacio(_afv.ACTUAL) and _afv._ctx_valido(_afv.ACTUAL, home, away):
-            dst = _afv.destacados(_afv.ACTUAL, home, away, 2)
-            if dst:
-                P["A favor y en contra"] = "<h5>Lo que más destaca</h5>" + "".join(f"<p class='lc-fl'>{t_}</p>" for t_ in dst)
-    except Exception:
-        pass
     # abajo, siempre: la recomendada (o lo más seguro)
     recs, seg = x.get("recs") or [], x.get("seg") or []
     rec = next((z for z in recs if z["tipo"] == "La recomendada"), None)
@@ -2950,14 +2934,25 @@ DEST_JS = r"""<script>
   const frases = t => t.replace(/\s+/g, ' ').replace(/^\s*[A-Za-zÁÉÍÓÚáéíóúñ ]{3,20}:\s*/, '').replace(/\s*\([^)]*\)/g, '')
     .split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/).map(x => x.trim())
     .filter(x => x.length >= 60 && x.length <= 150 && !/«|»|:|;/.test(x) && !(/%/.test(x) && /ganar|gana |probab|opciones|favorit/.test(x)) && !NO.test(x));
-  const destaca = (cont, sel, min = 4) => {
+  // 20/12/2026 (C15): en la crónica, la frase destacada no es la que abre la crónica ni una que ya esté en «Cómo fue»: sale de más abajo
+  const norm = t => t.replace(/\s+/g, ' ').replace(/\s*\([^)]*\)/g, '').replace(/[.!?]+$/, '').trim().toLowerCase();
+  const TROZOS = /(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/;
+  const yaVisto = cont => {
+    const s = new Set(), d = cont.closest('.detail');
+    if (d) d.querySelectorAll('.cf-t').forEach(p => p.textContent.replace(/\s+/g, ' ').split(TROZOS).forEach(x => s.add(norm(x))));
+    const p0 = cont.querySelector(':scope > p:not(.verdict):not(.note)');
+    if (p0) s.add(norm(p0.textContent.replace(/\s+/g, ' ').replace(/^\s*[A-Za-zÁÉÍÓÚáéíóúñ ]{3,20}:\s*/, '').split(TROZOS)[0]));
+    return s;
+  };
+  const destaca = (cont, sel, min = 4, excl = null) => {
     if (!cont || cont.dataset.frd) return; cont.dataset.frd = '1';
     const els = [...cont.querySelectorAll(sel)].filter(e => e.textContent.trim().length > 120);
     if (els.length < min) return;
     let best = null, bs = -1;
     (min < 4 ? els : els.slice(1, -1)).forEach((el, i) =>   // la crónica es corta: cualquiera de sus párrafos
       frases(el.textContent).forEach(f => {
-      const sc = (/\d/.test(f) ? 2 : 0) + (f.length >= 75 && f.length <= 125 ? 1 : 0) + (i < 5 ? .5 : 0);
+      if (excl && excl.has(norm(f))) return;
+      const sc = (/\d/.test(f) ? 2 : 0) + (f.length >= 75 && f.length <= 125 ? 1 : 0) + (excl ? (i > 0 ? .5 : 0) : (i < 5 ? .5 : 0));
       if (sc > bs) { bs = sc; best = { el, f }; }
     }));
     if (!best) return;
@@ -2972,7 +2967,7 @@ DEST_JS = r"""<script>
   const prepara = root => {
     // en la previa plegada de un partido jugado no: la frase va en la crónica, que es lo que se lee
     root.querySelectorAll('.ax').forEach(c => { if (!c.closest('.lx-prev')) destaca(c, c.querySelector('.ax-claves') ? '.axc .ax-claves ul.an-ul > li, .axc .ax-claves p.an-p' : '.axc ul.an-ul > li, .axc p.an-p'); });   // orden nuevo (20/12/2026): la frase sale del texto de «Dónde se decide» o «Cómo puede ir'
-    root.querySelectorAll('.cronica').forEach(c => destaca(c, ':scope > p:not(.verdict):not(.note)', 3));
+    root.querySelectorAll('.cronica').forEach(c => destaca(c, ':scope > p:not(.verdict):not(.note)', 3, yaVisto(c)));
   };
   prepara(document); (window.__secIni = window.__secIni || []).push(prepara);
   const borde = n => { const r = n.scrollWidth - n.clientWidth; n.classList.toggle('mas', r > 4 && n.scrollLeft < r - 4); n.classList.toggle('mas-i', n.scrollLeft > 4); };
