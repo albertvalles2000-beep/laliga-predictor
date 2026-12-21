@@ -221,3 +221,9 @@ JS_PILDORA = r"""<script>(() => {
     p.classList.toggle("hide", y > y0 && y > 80 && !fin); y0 = y;
   }, {passive: true});
 })();</script>"""
+
+
+# índice de apartados de las fichas de equipo y de partido (21/12/2026): va con la navegación, que ya está en las tres ligas
+from . import indice as _indice
+CSS += _indice.CSS
+JS += _indice.JS
