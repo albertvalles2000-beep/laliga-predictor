@@ -460,7 +460,10 @@ def arbitros_html(infos: list, matches: pd.DataFrame) -> str:
         if not nom:   # sin árbitro conocido: «—»
             barra = "<span class='jx-ab'><span class='jx-k2'>Amarillas por partido</span><i class='jx-sin'>—</i></span>"
             rojas = pens = ""
-            pl = "Árbitro sin designar"
+            _ko = pd.Timestamp(x["ko"])
+            _ko = _ko.tz_convert("UTC").tz_localize(None) if _ko.tzinfo is not None else _ko
+            pl = ("Sin dato del árbitro" if _ko < pd.Timestamp.utcnow().tz_localize(None) - pd.Timedelta(hours=2)
+                  else "Árbitro sin designar")   # 21/12/2026: un partido jugado no está «sin designar»
             anom = "<b class='jx-nd'>—</b>"
         elif n and _fin(p["am"]):
             barra = (f"<span class='jx-ab'><span class='jx-k2'>Amarillas por partido</span><b>{_coma(p['am'])}</b>"
