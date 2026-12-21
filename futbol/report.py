@@ -1804,7 +1804,7 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 .bjt li { position: relative; padding-left: 14px; display: grid; gap: 1px; font-size: 14px; line-height: 1.3; }
 .bjt li::before { content: ""; position: absolute; left: 0; top: .5em; width: 6px; height: 6px; border-radius: 50%; background: var(--bad); }
 .bjap { margin: 9px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px; font-size: 13.5px; line-height: 1.35; }
-.bjap i { flex: none; width: 9px; height: 12px; border-radius: 2px; background: #f5c400; box-shadow: 0 0 0 1px #c9a100 inset; transform: translateY(1px); }
+.bjap i { flex: none; display: inline-grid; place-items: center; width: 13px; height: 13px; border-radius: 50%; background: #f0b23e; transform: translateY(1px); } .bjap i::before { content: "!"; color: #12263a; font: 700 11px/1 var(--display); }
 .bjap small { font: 700 11px var(--cond, var(--display)); letter-spacing: .06em; text-transform: uppercase; color: #8a6a00; }
 .bjap span { min-width: 0; text-align: left; } .bjap b { font-weight: 600; }
 .bjt li b { font-weight: 600; } .bjt li b .pl { font: inherit; } .bjt li span { font-size: 12.5px; color: var(--muted); } .bjt-0 { margin: 0; font-size: 13px; color: var(--muted); }
@@ -1823,8 +1823,8 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 .bji { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #e3e8ee; position: relative; }
 .bjc.ls .bji { background: #fde4e4; } .bjc.ls .bji::before, .bjc.ls .bji::after { content: ""; position: absolute; background: #d1293d; border-radius: 1px; }
 .bjc.ls .bji::before { width: 14px; height: 4px; } .bjc.ls .bji::after { width: 4px; height: 14px; }
-.bjc.rj .bji { background: #fde4e4; } .bjc.rj .bji::before { content: ""; width: 10px; height: 14px; border-radius: 2px; background: #d1293d; transform: rotate(8deg); box-shadow: 0 1px 2px rgba(18,38,58,.3); }
-.bjc.rj.am .bji::before { background: #f5c518; }
+.bjc.rj .bji { background: #7d2318; } .bjc.rj .bji::before { content: "S"; color: #fff; font: 700 15px/1 var(--display); }
+.bjc.rj.am .bji { background: #f0b23e; } .bjc.rj.am .bji::before { content: "!"; color: #12263a; font-size: 17px; }
 .bjc.ot .bji::before { content: ""; width: 12px; height: 3px; border-radius: 2px; background: #5b6b7b; }
 .bjv { font-style: normal; text-align: center; background: #fdecc8; color: var(--navy); border-radius: 4px; padding: 3px 7px 4px; font: 700 12px/1.15 var(--display); box-shadow: inset 0 -2px 0 #e0a030; white-space: nowrap; }
 .bjv small { display: block; font: 600 9.5px var(--display); text-transform: uppercase; letter-spacing: .05em; color: #6b4a08; }
@@ -2056,7 +2056,7 @@ th small.st-pp { display: block; margin-top: 1px; font: 500 9.5px/1.1 var(--disp
 .apc .apc-t > small { font-size: 12px; color: var(--muted); }
 .apc .apc-js { display: flex; flex-wrap: wrap; gap: 5px; }
 .apc .apc-j { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px 3px 6px; background: #fff7e3; font-size: 13px; }
-.apc .apc-j::before { content: ""; width: 8px; height: 11px; background: #f2c200; border-radius: 1px; flex: none; }
+.apc .apc-j::before { content: "!"; display: grid; place-items: center; width: 13px; height: 13px; background: #f0b23e; color: #12263a; font: 700 11px/1 var(--display); border-radius: 50%; flex: none; }
 .apc .apc-n { margin: 0; padding: 8px 12px 10px; font-size: 12.5px; color: var(--muted); text-align: justify; }
 /* Jornada · Pichichi y Asistencias: el líder en grande */
 .ld1 .ld-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px 14px; color: #fff; text-decoration: none;
@@ -3938,10 +3938,10 @@ def estados_css(matches: pd.DataFrame) -> str:
     if les:
         css += (sel(les) + "{content:'+';content:'+' / 'Lesionado';position:static!important;inset:auto!important;display:inline-grid;place-items:center;width:13px;height:13px;margin-left:5px;"
                 "border-radius:50%;background:#c0392b;color:#fff;font:700 11px/1 var(--display);vertical-align:1px;text-decoration:none}")
-    for S, c, alt in ((san, "#c0392b", "Sancionado"), (ape, "#f2c200", "A una amarilla de la sanción")):
+    for S, ch, bg, fg, alt in ((san, "S", "#7d2318", "#fff", "Sancionado"), (ape, "!", "#f0b23e", "#12263a", "A una amarilla de la sanción")):
         if S:
-            css += (sel(S) + f"{{content:'';content:'' / '{alt}';position:static!important;inset:auto!important;display:inline-block;width:8px;height:11px;margin-left:5px;border-radius:1px;"
-                    f"background:{c};vertical-align:-1px}}")
+            css += (sel(S) + f"{{content:'{ch}';content:'{ch}' / '{alt}';position:static!important;inset:auto!important;display:inline-grid;place-items:center;width:13px;height:13px;margin-left:5px;"
+                    f"border-radius:50%;background:{bg};color:{fg};font:700 {10 if ch == 'S' else 11}px/1 var(--display);vertical-align:1px;text-decoration:none}}")
     if not css:
         return ""
     return ("<style>" + css + ":is(.bjc,.bjap,.apc,.fe-st-s,section.detail[id$='-final'],section.detail[id^='cr-']) a.pl::after,"

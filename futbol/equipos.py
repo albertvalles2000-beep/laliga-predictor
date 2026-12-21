@@ -1152,12 +1152,12 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
   .jp-s, .jp-ss-gk .jp-s { grid-template-columns: 62px minmax(0, 1fr) 64px; } .jp-s .jp-bar, .jp-s .jp-nums { grid-column: 1 / -1; }
   .jp-nums { grid-template-columns: 40px 118px repeat(3, minmax(0, 1fr)); gap: 4px 8px; } .jp-ss-gk .jp-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .jp-r1 { animation: none; } }
-/* aviso de baja junto al nombre (C24, 20/12/2026): el icono de las listas (cruz roja si está lesionado o de baja, tarjeta roja si está sancionado) y una etiqueta corta */
+/* aviso de baja junto al nombre (C24, 20/12/2026): el icono de las listas (cruz roja si está lesionado o de baja, círculo granate con S si está sancionado) y una etiqueta corta */
 .jp-est { display: inline-flex; align-items: center; gap: 8px; margin: 10px 0 0; padding: 5px 12px 5px 8px; border-radius: 2px; background: #fff; color: #12263a; font: 700 12.5px/1.25 var(--display); letter-spacing: .04em; text-transform: uppercase; }
 .jp-ic { flex: none; display: inline-grid; place-items: center; background: #c0392b; }
 .jp-est-les .jp-ic { width: 18px; height: 18px; border-radius: 50%; } .jp-est-les .jp-ic::before { content: "+"; color: #fff; font: 700 16px/1 var(--display); margin-top: -1px; }
 .jp-est .est-c { display: none; }
-.jp-est-san .jp-ic { width: 11px; height: 16px; border-radius: 1px; }
+.jp-est-san .jp-ic { width: 18px; height: 18px; border-radius: 50%; background: #7d2318; } .jp-est-san .jp-ic::before { content: "S"; color: #fff; font: 700 13px/1 var(--display); }
 /* en la ficha de jugador y en la de equipo, las líneas de resumen de los plegables van justificadas (20/12/2026) */
 #jugador-ver .pl-res, .detail.team .pl-res { text-align: justify; }
 #jugador-ver .pl-res .pl { font-weight: 700; }
