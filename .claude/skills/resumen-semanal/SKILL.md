@@ -28,7 +28,7 @@ Si una sección sale con «no disponible» o un error, se dice tal cual en «Lo 
 
 Con estos títulos y en este orden, entre 15 y 25 líneas en total:
 
-1. **La semana en cifras.** Una línea por liga: partidos, favorito que gana, recomendada, tesis, lectura frente a lo
+1. **La semana en cifras.** Una línea por liga: partidos, favorito que gana, la recomendada y la de más cuota (cada una frente a lo esperado), tesis, lectura frente a lo
    esperado. Si la muestra es de menos de 10 casos, se dice que es poca.
 2. **Lo que falló y por qué.** Los dos o tres fallos que enseñan algo (causa `lectura` o previsible), con el hecho.
    El azar y el efecto del marcador se cuentan en una frase, sin lista.

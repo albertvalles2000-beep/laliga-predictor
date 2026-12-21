@@ -12,6 +12,7 @@ import subprocess
 import pandas as pd
 
 from . import analyst, config, db, recap
+from . import markets as mk
 
 
 def _seguro(f, defecto):
@@ -32,7 +33,6 @@ def resumen(dias: int = 7) -> dict:
     R: dict = {"liga": liga, "dias": dias, "jugados": len(mids), "partidos": []}
 
     p1x2 = _seguro(lambda: fuera._nuestro_1x2(liga, mids), {})
-    rc = {x["match_id"]: x for x in _seguro(lambda: recap.match_recap(mids, m), [])}
     au = _seguro(lambda: analyst.autopsy(m), pd.DataFrame())
     au = au[au.match_id.isin(mids) & au.estado.isin(["acierto", "fallo"])] if len(au) else au
     le = pd.DataFrame()
@@ -43,8 +43,24 @@ def resumen(dias: int = 7) -> dict:
                                       f"AND version = ? AND match_id IN ({ph})", (LECTURA_VERSION, *mids)), pd.DataFrame())
     previas = analyst.latest_pre_kickoff(m)
 
+    def apuestas():
+        """Las apuestas recomendadas en vivo de la semana: una por (partido, tipo), la última antes del inicio."""
+        lv = recap.valid_live_picks(m)
+        if lv.empty:
+            return lv
+        lv = lv[lv.match_id.isin(mids) & recap.es_recomendada(lv, recap.REC_DESDE)]
+        lv = recap.pre_kickoff(lv, m) if len(lv) else lv
+        return lv.sort_values("created_at").drop_duplicates(["match_id", "ptype"], keep="last")
+    ap = _seguro(apuestas, pd.DataFrame())
+    if not isinstance(ap, pd.DataFrame):
+        ap = pd.DataFrame()
+    info = m.set_index("match_id")
+
+    def etiqueta(l):
+        return f"Hándicap asiático {l['outcome']}" if l["market"] == "AH" else mk.label(l["market"], l["outcome"])
+
     fav = {"n": 0, "ok": 0}
-    rec = {"n": 0, "ok": 0}
+    apu = {t: {"n": 0, "ok": 0, "void": 0, "esperado": 0.0} for t in recap.REC_TIPOS}
     cron = {"acertada": 0, "parcial": 0, "errada": 0, "falta": [], "sin_revision": []}
     for r in jug.sort_values("date").itertuples():
         res = "1" if r.fthg > r.ftag else ("2" if r.ftag > r.fthg else "X")
@@ -56,12 +72,19 @@ def resumen(dias: int = 7) -> dict:
             d["favorito_ok"] = f == res
             fav["n"] += 1
             fav["ok"] += f == res
-        legs = [x for x in (rc.get(r.match_id) or {}).get("recomendaciones", []) if x.get("recomendada") and x["resultado"] in ("win", "lose")]
-        for x in legs:
-            rec["n"] += 1
-            rec["ok"] += x["resultado"] == "win"
-        if legs:
-            d["recomendada"] = "; ".join(f"{x['seleccion']} ({'acertada' if x['resultado'] == 'win' else 'fallada'})" for x in legs)
+        for q in (ap[ap.match_id == r.match_id].itertuples() if len(ap) else []):
+            if q.ptype not in apu or q.result not in ("win", "lose", "void"):
+                continue
+            t = apu[q.ptype]
+            if q.result == "void":
+                t["void"] += 1
+            else:
+                t["n"] += 1
+                t["ok"] += q.result == "win"
+                t["esperado"] += float(q.prob)
+            sel = " + ".join(etiqueta(l) for l in json.loads(q.legs))
+            est = {"win": "acertada", "lose": "fallada", "void": "devuelta"}[q.result]
+            d["recomendada" if q.ptype == "recomendada" else "con_mas_cuota"] = f"{sel} ({est})"
         if len(au):
             a = au[au.match_id == r.match_id]
             if len(a):
@@ -79,7 +102,9 @@ def resumen(dias: int = 7) -> dict:
         else:
             cron["falta"].append(d["partido"])
         R["partidos"].append(d)
-    R["favorito"], R["recomendada"], R["cronicas"] = fav, rec, cron
+    R["favorito"], R["cronicas"] = fav, cron
+    R["apuestas"] = apu
+    R["recomendada"] = apu["recomendada"]   # compatibilidad: el número bueno es solo «La recomendada»
     if len(au):
         R["tesis"] = {"n": int(len(au)), "ok": int((au.estado == "acierto").sum()), "confianza": float(au.confianza.mean())}
     if len(le):
@@ -139,9 +164,13 @@ def markdown(R: dict, comunes: bool = True) -> str:
     def pc(a, b):
         return f"{a} de {b}" + (f" ({100 * a / b:.0f} %)" if b else "")
     L = [f"# Semana en {R['liga']} (últimos {R['dias']} días): {R['jugados']} partidos jugados", ""]
-    f, rc = R["favorito"], R["recomendada"]
+    f = R["favorito"]
     L.append(f"- Favorito nuestro que gana: {pc(f['ok'], f['n'])}")
-    L.append(f"- Apuesta recomendada: {pc(rc['ok'], rc['n'])}")
+    for t in recap.REC_TIPOS:
+        a = R["apuestas"][t]
+        esp = f"{a['esperado']:.1f}".replace(".", ",")
+        dev = f" · {a['void']} devuelta" + ("s" if a["void"] > 1 else "") if a["void"] else ""
+        L.append(f"- {recap.REC_NOMBRE[t]}: {pc(a['ok'], a['n'])}, se esperaban {esp}{dev}")
     if R.get("tesis"):
         t = R["tesis"]
         L.append(f"- Tesis de las previas: {pc(t['ok'], t['n'])}, con confianza media del {100 * t['confianza']:.0f} %")
@@ -157,7 +186,7 @@ def markdown(R: dict, comunes: bool = True) -> str:
         bits = [f"{d['partido']} {d['marcador']}"]
         if "favorito" in d:
             bits.append(f"favorito {d['favorito']} {'✓' if d['favorito_ok'] else '✗'}")
-        for k, n in (("recomendada", "recomendada"), ("tesis", "tesis"), ("lectura", "lectura"), ("cronica", "crónica")):
+        for k, n in (("recomendada", "recomendada"), ("con_mas_cuota", "con más cuota"), ("tesis", "tesis"), ("lectura", "lectura"), ("cronica", "crónica")):
             if k in d:
                 bits.append(f"{n} {d[k]}")
         if not d["previa"]:
