@@ -235,7 +235,10 @@ def build() -> str:
         else:
             _lejos = (pd.Timestamp(k).tz_localize(None).normalize() - pd.Timestamp.today().normalize()).days > 6 if k is not None else False
             _dia = _day_label(k) if _lejos else _day_label(k).split(' de ')[0]      # «Domingo 10» a un mes vista confunde
-            when = (f"<span class='dl'>{e(_dia)}</span>" + (f" · {k:%H:%M}" if k.hour or k.minute else ""))
+            _ab = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"][k.weekday()]
+            _mes = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"][k.month - 1]
+            # fecha larga y corta: la tarjeta estrecha enseña la corta entera (22/12/2026); «Hoy» y «Mañana» las sustituyen al abrir
+            when = (f"<span class='dl'><i class='dlg'>{e(_dia)}</i><i class='dsh'>{_ab} {k.day} {_mes}</i></span>" + (f" · {k:%H:%M}" if k.hour or k.minute else ""))
             dd = f" data-day='{k:%Y-%m-%d}'"
         p = x.get("p")
         fav = int(np.argmax(p)) if p else -1
@@ -248,8 +251,8 @@ def build() -> str:
         cs = _canales_tv(x["lg"], x.get("mid"))
         tv = f"<span class='mc-o mc-tv' title='Dónde verlo'>{e(' · '.join(cs))}</span>" if cs else ""
         return (f"<a class='mc' href='{e(x['href'])}' target='_top'><div class='mc-top'><span{dd}>{jl}{when}</span>{otra}{tv}</div>"
-                f"<div class='mc-t'><span>{img(x['home'], 44, x['lg'])}<b>{e(_nc(x['home'], x['lg']))}</b></span><em>vs</em>"
-                f"<span>{img(x['away'], 44, x['lg'])}<b>{e(_nc(x['away'], x['lg']))}</b></span></div>{probs}</a>")
+                f"<div class='mc-b'><div class='mc-t'><span>{img(x['home'], 44, x['lg'])}<b>{e(_nc(x['home'], x['lg']))}</b></span><em>vs</em>"
+                f"<span>{img(x['away'], 44, x['lg'])}<b>{e(_nc(x['away'], x['lg']))}</b></span></div>{probs}</div></a>")
 
     def card_done(x):
         g = x["score"]
@@ -2026,15 +2029,22 @@ body .cd-t span { min-width: 70px; padding: 11px 8px 9px; background: rgba(255,2
 body .cd-t b { font: 400 38px/1 var(--titular); color: #fff; }
 body .cd-t small { color: #f0b23e; font: 700 10.5px var(--display); letter-spacing: .12em; }
 @media (max-width: 640px) { body .cd { padding: 16px; } body .cd-m img, body .cd-m .cr { width: 34px; height: 34px; } body .cd-t span { min-width: 0; } body .cd-t b { font-size: 30px; } }
-/* «Próximos partidos» (21/12/2026): todos los que vienen, en rejilla; la jornada y el canal van en la franja azul marino */
-.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+/* «Próximos partidos» (21/12/2026): todos los que vienen, en rejilla; la jornada y el canal van en la franja azul marino.
+   22/12/2026: la franja mide lo mismo en todas (arriba, una línea) y el sobrante de alto va al cuerpo, con escudos y nombres centrados */
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; align-items: stretch; }
 .pgrid + .pleg, .pgrid + details { margin-top: 12px; }
-.pgrid .mc { container-type: inline-size; min-width: 0; }
-.mc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.mc-top > span:first-child { min-width: 0; }
-.mc-j i { font-style: normal; } .mc-j .js { display: none; }
+.pgrid .mc { container-type: inline-size; min-width: 0; grid-template-rows: auto 1fr; gap: 0 !important; padding-bottom: 0 !important; }
+.mc-top { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 4px 8px; min-height: 34px; box-sizing: border-box; }
+.mc-top > span:first-child { min-width: 0; white-space: nowrap; }
+.mc-j i, .dl i { font-style: normal; } .mc-j .js, .dl .dsh { display: none; }
 .mc-top .mc-tv { margin-left: auto; max-width: 100%; text-transform: none; font: 700 11px/1.2 var(--body); letter-spacing: 0; }
-@container (max-width: 239px) { .mc-j .jl { display: none; } .mc-j .js { display: inline; } }
+.mc-b { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 12px 0; }
+.mc-b .mc-p { margin-top: 0; }
+/* ancho de la tarjeta: de 340 para arriba, fecha larga; de 270 a 339, «Jornada» con la fecha corta; por debajo, «J» y la fecha corta */
+@container (max-width: 339px) { .dl .dlg { display: none; } .dl .dsh { display: inline; } }
+@container (max-width: 269px) { .mc-j .jl { display: none; } .mc-j .js { display: inline; } }
+/* si hay canal y no cabe en la línea, baja a una segunda dentro de la franja, y entonces todas las franjas de la fila miden igual */
+@container (max-width: 339px) { .pgrid .mc-top .mc-tv { flex-basis: 100%; margin-left: 0; max-width: none; } .pgrid:has(.mc-tv) .mc-top { min-height: 54px; } }
 @media (max-width: 640px) {
   .pgrid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 220px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: thin; }
   .pgrid .mc { scroll-snap-align: start; }
