@@ -1,0 +1,140 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Castellón ganó 1-0 al Granada",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: Castellón 1-0 Granada (20/12)"
+    },
+    {
+      "texto": "con un penalti de Suero",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Paquete: goleador Israel Suero (60'); Cómo fue: «con un penalti de Suero en el 60'»"
+    },
+    {
+      "texto": "el Castellón suma cuatro victorias seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Paquete, rachas tras el partido: «Castellón, 4 victorias seguidas» (en la base: VVVV tras un empate)"
+    },
+    {
+      "texto": "el Castellón saca siete puntos al Almería, segundo",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación después: Castellón 1.º con 46, Almería 2.º con 39 (46 - 39 = 7)"
+    },
+    {
+      "texto": "el Granada cae del tercero al sexto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 6.º (3.º, baja 3) · Granada"
+    },
+    {
+      "texto": "Arnu marcó tres goles en los primeros 17 minutos",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Paquete: goles del Valladolid en el 7', 9' y 17', «Adrián Arnun (Valladolid, 3)»; Cómo fue: «triplete de Arnu». El nombre deportivo es Arnu (Mundo Deportivo: «Adrián Arnuncio “Arnu”»; la ficha de ESPN lo trae como «Adrián Arnun»), así que «Arnu» está bien escrito"
+    },
+    {
+      "texto": "el Valladolid ganó 1-3 al Almería",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: Almería 1-3 Valladolid (19/12)"
+    },
+    {
+      "texto": "el Almería no había perdido en casa en esta Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Paquete, Cómo fue: «Es la primera derrota del Almería en casa esta Liga» (en la base, en casa antes de la J19: siete victorias y dos empates)"
+    },
+    {
+      "texto": "El Burgos remontó ante el Girona",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: descanso 0-1 (gol de Asprilla en el 35'), final 3-1"
+    },
+    {
+      "texto": "el Girona acabó con nueve",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Paquete: expulsados Gazzaniga y Fran Beltrán (Girona); Cómo fue: «un Girona que acabó con nueve»"
+    },
+    {
+      "texto": "el Burgos ganó 3-1",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: Burgos 3-1 Girona (19/12)"
+    },
+    {
+      "texto": "el Burgos sube del sexto al tercer puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 3.º (6.º, sube 3) · Burgos"
+    },
+    {
+      "texto": "el Girona baja del cuarto al séptimo",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 7.º (4.º, baja 3) · Girona"
+    },
+    {
+      "texto": "0-2 del Eibar en Ceuta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: Ceuta 0-2 Eibar (19/12)"
+    },
+    {
+      "texto": "el Eibar sube del séptimo al cuarto puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 4.º (7.º, sube 3) · Eibar"
+    },
+    {
+      "texto": "el Ceuta, último con siete puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 22.º (22.º) · Ceuta · 7 puntos"
+    },
+    {
+      "texto": "el Ceuta suma doce partidos sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Paquete, rachas tras el partido: «Ceuta, 12 partidos sin ganar» (en la base, última victoria en la jornada 7)"
+    },
+    {
+      "texto": "1-3 del Celta B ante el Eldense",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: Celta B 1-3 Eldense (21/12)"
+    },
+    {
+      "texto": "el Celta B suma diez partidos sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Paquete, rachas tras el partido: «Celta B, 10 partidos sin ganar» (en la base, última victoria en la jornada 9)"
+    },
+    {
+      "texto": "el Celta B cae al vigésimo puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 20.º (19.º, baja 1) · Celta B"
+    },
+    {
+      "texto": "el Celta B queda a tres puntos de la salvación",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: descenso los cuatro últimos; 18.º Albacete con 19, Celta B con 16 (19 - 16 = 3)"
+    },
+    {
+      "texto": "Ninguna línea habla de nosotros (previsiones, aciertos, apuestas, porcentajes) y cada una se entiende sola, con su propio sujeto",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Lectura de las cinco líneas; todas por debajo de 240 caracteres (166, 128, 135, 129, 125) y de 30 palabras (29, 25, 26, 24, 25)"
+    }
+  ],
+  "resumen": "22 afirmaciones comprobadas en las cinco líneas, todas correctas según el paquete (y la base para las rachas); no hay nada que corregir.",
+  "jornada": 19,
+  "huella": "19ba8d6e1f6d8d9a9868af131593a10728ff4714d8ebf0310220803b1bf69155",
+  "hecha": "2026-12-21T22:44:29.443914+00:00"
+}
