@@ -278,7 +278,7 @@ def cifras_html(js) -> str:
     n, g, L, E, V = js
     seg = "".join(f"<span class='{c}' style='flex:{v}'></span>" for c, v in (("l", L), ("x", E), ("v", V)) if v)
     return (f"<div class='j5-n'><span><b>{g}</b><small>goles</small></span><span><b>{g / n:.1f}".replace(".", ",") + "</b><small>por partido</small></span></div>"
-            f"<div class='j5-r' role='img' aria-label='{L} victorias locales, {E} empates y {V} victorias visitantes'>"
+            f"<div class='j5-r' role='img' aria-label='{L} {"victoria local" if L == 1 else "victorias locales"}, {E} {"empate" if E == 1 else "empates"} y {V} {"victoria visitante" if V == 1 else "victorias visitantes"}'>"
             f"<div class='j5-b'>{seg}</div><div class='j5-l'><span class='l'>Gana el local<b>{L}</b></span><span class='x'>Empate<b>{E}</b></span><span class='v'>Gana el visitante<b>{V}</b></span></div></div>")
 
 
@@ -407,6 +407,8 @@ def paquete(md: int, archivo: bool = False) -> str:
            "quién sube y quién baja, las sorpresas, las goleadas, las rachas que siguen o se cortan y cómo queda la tabla por "
            "arriba y por abajo. Solo hechos que estén en este paquete. No se habla de nosotros: ni lecturas, ni previsiones, "
            "ni aciertos o fallos, ni porcentajes, ni apuestas o cuotas. Frases de periódico sobrio, sin adjetivos de relleno. "
+           "Los equipos, como se habla («el Barça», «el Atlético», «el Madrid»; nunca «el Barcelona»), y del uno al nueve en letra "
+           "(«cinco puntos», no «5 puntos»), salvo marcadores, fechas y minutos. "
            "Cada línea va en una tarjeta aparte en la Portada: tiene que entenderse sola, con su propio sujeto, sin «Detrás,», "
            "«Ese punto…», «También» ni nada que dependa de la línea anterior.", ""]
     if archivo:

@@ -15,9 +15,9 @@ from __future__ import annotations
 
 CSS = """
 /* índice de apartados de las fichas de equipo y de partido (21/12/2026): como el menú de la ficha de jugador, más fino */
-.ix-nav { position: sticky; top: calc(var(--ab-h, 0px) + var(--ix-t, 0px)); z-index: 14; display: flex; overflow-x: auto; scrollbar-width: none;
-  background: #1b3550; box-shadow: 0 10px 18px -14px rgba(8,18,30,.7); margin: 0; transition: transform .22s ease; }
-.detail > .fnav + .ix-nav { margin-top: -14px; }
+.ix-w { min-width: 0; max-width: 100%; box-sizing: border-box; position: sticky; top: calc(var(--ab-h, 0px) + var(--ix-t, 0px)); z-index: 14; margin: 0; background: #1b3550; box-shadow: 0 10px 18px -14px rgba(8,18,30,.7); transition: transform .22s ease; }
+.ix-nav { display: flex; overflow-x: auto; scrollbar-width: none; margin: 0; }
+.detail > .fnav + .ix-w { margin-top: -14px; }
 .ix-nav::-webkit-scrollbar { display: none; }
 .ix-nav button { position: relative; flex: none; display: flex; align-items: center; min-height: 40px; padding: 0 14px; border: 0; background: none; cursor: pointer; white-space: nowrap;
   font: 700 12px var(--display); letter-spacing: .12em; text-transform: uppercase; color: #b3c1d0; transition: color .15s, background-color .15s; }
@@ -25,16 +25,16 @@ CSS = """
 .ix-nav button:hover { color: #fff; background: rgba(255,255,255,.06); }
 .ix-nav button.on { color: #fff; } .ix-nav button.on::after { transform: skewX(-24deg) scaleX(1); }
 .ix-nav button:focus-visible { outline: 2px solid #f0b23e; outline-offset: -2px; }
-.ax > .ix-nav { margin-top: -6px; }
+.ax > .ix-w { margin-top: -6px; }
 @media (max-width: 760px) {
-  .ix-nav { margin-inline: -16px; padding-inline: 4px; }
+  .ix-w { margin-inline: -16px; } .ix-nav { padding-inline: 4px; }
   .ix-nav button { min-height: 44px; padding: 0 12px; letter-spacing: .08em; } .ix-nav button::after { left: 12px; right: 12px; }
-  .ix-nav.mas { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
-  .ix-nav.mas-i { -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(270deg, #000 calc(100% - 36px), transparent); }
-  .ix-nav.mas.mas-i { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
-  .ix-nav.baja { transform: translateY(-100%); box-shadow: none; }   /* al bajar se esconde tras la barra de pestañas (no tapa el texto); al subir vuelve */
+  .ix-w:has(> .ix-nav.baja) { transform: translateY(-100%); box-shadow: none; }   /* al bajar se esconde tras la barra de pestañas (no tapa el texto); al subir vuelve */
 }
-@media (prefers-reduced-motion: reduce) { .ix-nav, .ix-nav button, .ix-nav button::after { transition: none; } }
+.ix-nav.mas { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+.ix-nav.mas-i { -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(270deg, #000 calc(100% - 36px), transparent); }
+.ix-nav.mas.mas-i { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+@media (prefers-reduced-motion: reduce) { .ix-w, .ix-nav button, .ix-nav button::after { transition: none; } }
 """
 
 JS = r"""<script>(() => {   // índice de apartados de las fichas de equipo y de partido (21/12/2026)
@@ -82,7 +82,8 @@ JS = r"""<script>(() => {   // índice de apartados de las fichas de equipo y de
     [...nav.children].forEach((b, k) => { b.classList.toggle("on", k === i); if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
     const b = nav.children[i]; if (b && nav.scrollWidth > nav.clientWidth) nav.scrollTo({left: b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: quieto.matches ? "auto" : "smooth"});
   };
-  const borde = nav => { nav.classList.toggle("mas", nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4); nav.classList.toggle("mas-i", nav.scrollLeft > 4); };
+  const borde = nav => { nav.classList.toggle("mas", nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4); nav.classList.toggle("mas-i", nav.scrollLeft > 4);
+    const w = nav.parentNode; if (w && w._flAct) w._flAct(); };   // las flechas de ordenador (flechas.py)
   const desplazado = d => { const f = d.querySelector(":scope > .fnav"); return abh() + (f ? f.offsetHeight : 0); };   // lo que tapan las barras fijas, sin el índice
 
   const calcula = nav => {
@@ -98,7 +99,7 @@ JS = r"""<script>(() => {   // índice de apartados de las fichas de equipo y de
     if (!d || d.hidden) return;
     const eq = esEquipo(d), pa = !eq && esPartido(d); if (!eq && !pa) return;
     const bl = bloques(d), nav0 = d.querySelector(".ix-nav");
-    if (bl.length < (eq || d.querySelector(":scope > .fnav") ? 3 : 4)) { if (nav0) nav0.remove(); return; }
+    if (bl.length < (eq || d.querySelector(":scope > .fnav") ? 3 : 4)) { if (nav0) (nav0.parentNode.classList.contains("ix-w") ? nav0.parentNode : nav0).remove(); return; }
     let nav = nav0;
     if (!nav) {
       nav = document.createElement("nav"); nav.className = "ix-nav"; nav.setAttribute("aria-label", "Apartados de la ficha");
@@ -112,7 +113,8 @@ JS = r"""<script>(() => {   // índice de apartados de las fichas de equipo y de
       });
       const hd = eq ? d.querySelector(":scope > .ax > header, :scope > .ax > :first-child") : (d.querySelector(":scope > .fnav") || d.querySelector(":scope > .fh"));
       if (!hd) return;
-      hd.insertAdjacentElement("afterend", nav);
+      const w = document.createElement("div"); w.className = "ix-w"; w.appendChild(nav); hd.insertAdjacentElement("afterend", w);   // el envoltorio es el que se queda fijo y lleva las flechas
+      if (window.LabFl) { window.LabFl.fila(nav, w); w._flAct = () => window.LabFl.act(w, nav); }
     }
     const sig = bl.map(x => x[0]).join("|");
     nav._bl = bl;
@@ -120,7 +122,7 @@ JS = r"""<script>(() => {   // índice de apartados de las fichas de equipo y de
       nav._sig = sig; nav._act = -1;
       nav.innerHTML = bl.map((x, i) => `<button type="button" data-i="${i}">${esc(corto(x[0]))}</button>`).join("");
     }
-    if (pa) { const f = d.querySelector(":scope > .fnav"); nav.style.setProperty("--ix-t", (f ? f.offsetHeight : 0) + "px"); }
+    if (pa) { const f = d.querySelector(":scope > .fnav"); nav.parentNode.style.setProperty("--ix-t", (f ? f.offsetHeight : 0) + "px"); }
     borde(nav); calcula(nav);
   };
 

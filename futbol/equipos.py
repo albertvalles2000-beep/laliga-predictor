@@ -297,7 +297,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
     if len(nxt):
         r = nxt.iloc[0]
         riv = r.away if r.home == team else r.home
-        hr = f"#{R.slug(r.match_id)}" if R.slug(r.match_id) in fichas else f"#a/{urllib.parse.quote(r.match_id)}"
+        hr = _href_sin_jugar(r.match_id, fichas, f"#a/{urllib.parse.quote(r.match_id)}")
         casa = r.home == team
         hora = ""
         if isinstance(r.time, str) and r.time[:2].isdigit():   # hora peninsular, como en la ficha del partido
@@ -358,7 +358,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             if _pmd == _pmd and r.matchday == r.matchday and r.matchday > _pmd:   # jugado antes de su turno (14/12/2026)
                 cls += " adl"; tit += " · partido adelantado"
         else:
-            hr = f"#{R.slug(r.match_id)}" if R.slug(r.match_id) in fichas else f"#{tslug(riv)}"   # su previa o, si aún no la hay, el rival
+            hr = _href_sin_jugar(r.match_id, fichas, f"#{tslug(riv)}")   # su previa o, si aún no la hay, el rival
             cls, txt = "tz pend" + ("" if nx_ else " nx"), f"{pd.Timestamp(r.date):%d/%m}"
             tit = f"{md} · {'Próximo partido: ' if not nx_ else ''}{riv}, {donde} ({pd.Timestamp(r.date):%d/%m})"
             nx_ = True
@@ -535,12 +535,21 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             f"<div class='ax'>{''.join(out)}</div><a class='back' href='#v-equipos'>← Todos los equipos</a></section>")
 
 
+def _href_sin_jugar(mid: str, fichas: set, otro: str) -> str:
+    """Enlace a la ficha de un partido sin jugar: la previa (`p-…`) o la corta de lo que falta (`p-…-prox`); si no hay, `otro`."""
+    from . import report as R
+    sl = R.slug(mid)
+    return f"#{sl}" if sl in fichas else (f"#{sl}-prox" if f"{sl}-prox" in fichas else otro)
+
+
 def build(matches: pd.DataFrame, fichas: set, proximas: set | None = None) -> tuple[str, str]:
     """(vista con todos los equipos, fichas de equipo). `fichas`: ids de las secciones de partido que hay en el panel."""
     from . import crests
     from . import lectura as LE
     season = matches[matches.played].season.max()
     teams = sorted(set(matches[matches.season == season].home) | set(matches[matches.season == season].away))
+    from . import entrenadores_historial as _eh
+    _eh.PANEL_EQUIPOS = set(teams)
     T = LE.team_match_table()
     T["date"] = pd.to_datetime(T.date)
     today = pd.Timestamp.today().normalize() + pd.Timedelta(days=1)
@@ -640,7 +649,7 @@ def _tarjeta(t: str, st: dict, matches: pd.DataFrame, season: str, hoy, entrenad
         casa = r.home == t
         from .navegacion import _cuando
         dia = _cuando(r).split(" · ")[0]   # B26 (20/12/2026): con el día, como «Sigue a tu equipo»
-        prox = f"<span class='nx'>Próximo: <b>{e(r.away if casa else r.home)}</b>{(' · ' + e(dia)) if dia else ''} · {'en casa' if casa else 'fuera'}</span>"
+        prox = f"<span class='nx'>Próximo: <b><a class='eq-lk' href='#{tslug(r.away if casa else r.home)}'>{e(r.away if casa else r.home)}</a></b>{(' · ' + e(dia)) if dia else ''} · {'en casa' if casa else 'fuera'}</span>"
     pos = f"<span class='p'>{st['pos']}</span>" if st else ""
     cifras = f"<span class='m'><em>{st['pts']}</em> pts · {pj} PJ</span>" if st else ""
     # 21/12/2026: la tarjeta pasa a ser un bloque con un enlace que la cubre entera, para poder poner dentro el nombre

@@ -171,7 +171,7 @@ def build(matches: pd.DataFrame, fichas: set) -> str:
         for k, v in desig.items():
             if v.strip() == nombre and k in set(futuros.match_id):
                 f = futuros[futuros.match_id == k].iloc[0]
-                hr = f"#{R.slug(k)}" if R.slug(k) in fichas else ""
+                hr = f"#{R.slug(k)}" if R.slug(k) in fichas else (f"#{R.slug(k)}-prox" if f"{R.slug(k)}-prox" in fichas else "")
                 # la hora, junto a la fecha, solo si el partido la tiene confirmada (la tabla rellena con 21:00 lo que no sabe)
                 hora = ""
                 try:

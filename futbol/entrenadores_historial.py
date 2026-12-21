@@ -32,6 +32,7 @@ OUT = config.ROOT / "data" / "entrenadores_historial.json"
 HUECOS = config.ROOT / "data" / "entrenadores_historial_huecos.json"   # etapas que Wikidata no tiene bien (fechas de solo año), una por club, con su fuente
 MAX_DIAS = 30
 _C: dict = {}
+PANEL_EQUIPOS: set | None = None   # los equipos del panel que se compila (los pone equipos.build)
 
 # Clubes cuyo Q no está en data/entrenadores.json (Ceuta y Real Sociedad B) o está mal (Málaga: ahí figura el filial
 # «Atlético Malagueño»). Se buscan en la misma consulta por la etiqueta del club en español.
@@ -441,8 +442,28 @@ def _ancla(nombre: str, team: str, ahora: bool) -> str | None:
     from .equipos import ent_id
     if ahora:
         return ent_id(team)
-    cand = {a for n, a, t in _enlaces(team) if _misma_persona(n, nombre)}
+    # solo los equipos de este panel: los de Segunda no tienen ficha en el de Primera (y al revés)
+    cand = {a for n, a, t in _enlaces(team) if (PANEL_EQUIPOS is None or t in PANEL_EQUIPOS) and _misma_persona(n, nombre)}
     return next(iter(cand)) if len(cand) == 1 else None
+
+
+def frase_html(frase: str, es: list[dict], team: str) -> str:
+    """La frase escapada con cada entrenador que tiene ficha en este panel como enlace (21/12/2026: «Luis García Plaza» no se pulsaba).
+    Los de antes que ya no entrenan en Primera ni en Segunda no tienen ficha: quedan como texto."""
+    import re
+    t = e(frase)
+    for x in sorted(es, key=lambda x: -len(x["nom"])):
+        an = _ancla(x["entrenador"], team, bool(x.get("ahora")))
+        nom = e(x["nom"])
+        if not an or nom not in t:
+            continue
+        trozos = re.split(r"(<a .*?</a>)", t)
+        for i in range(0, len(trozos), 2):
+            if nom in trozos[i]:
+                trozos[i] = trozos[i].replace(nom, f"<a class='en-a' href='#{an}'>{nom}</a>", 1)
+                break
+        t = "".join(trozos)
+    return t
 
 
 def resumen(es: list[dict]) -> str:
@@ -511,7 +532,7 @@ def bloque_html(team: str, matches: pd.DataFrame) -> str:
         # uno desde 2020» es cierto. Sin listado ni filtros: su fila, a la vista (20/12/2026)
         x = es[0]
         frase = f"Un solo entrenador desde {x['ini'].year}, {x['nom']}, con {_f(x['pts'] / x['n'])} puntos por partido en {x['n']} partidos de liga."
-        return R._cap("", "Sus entrenadores", f"<div class='ho-w'><p class='pl-res'>{e(frase)}</p><div class='ho-b ho-uno'><div class='ho-l'>{_fila(x, team, 0)}</div></div></div>", "ho-s")
+        return R._cap("", "Sus entrenadores", f"<div class='ho-w'><p class='pl-res'>{frase_html(frase, es, team)}</p><div class='ho-b ho-uno'><div class='ho-l'>{_fila(x, team, 0)}</div></div></div>", "ho-s")
     if len(es) < 2:
         return ""
     cur = _temporada(pd.Timestamp.today())
@@ -533,7 +554,7 @@ def bloque_html(team: str, matches: pd.DataFrame) -> str:
               "<p class='ho-vac' hidden>Ningún entrenador con estos filtros.</p>"
               "<p class='note'>Solo partidos de liga: Primera desde el año 2000 y Segunda desde la temporada 2021-22.</p></div>")
     boton = N.letra9(f"Ver sus {personas} entrenadores")
-    pl = tema.pleg(boton, cuerpo, e(resumen(es)), "ho-dd")
+    pl = tema.pleg(boton, cuerpo, frase_html(resumen(es), es, team), "ho-dd")
     return R._cap("", "Sus entrenadores", f"<div class='ho-w'>{pl}</div>", "ho-s")
 
 

@@ -219,10 +219,10 @@ html body :is(footer.sitef p, .lg-anx p) { font-size: 13px !important; line-heig
 html body :is(.nw-b b, .nwm-b b) { font-family: var(--body) !important; font-weight: 700 !important; font-size: 16px !important; line-height: 1.3 !important; text-align: left !important; }
 html body .nwm-b b { font-size: 15px !important; font-weight: 600 !important; }
 /* los nombres que se citan en un texto se pulsan: en negrita, con subrayado ámbar, y se sombrean al pasar (13/12/2026) */
-:is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p, .plan > p, .plan .pl-k li) :is(a.pl, a.en-a), .vst-n a.vst-a { font-family: var(--body); font-size: .92em; font-weight: 700; color: var(--navy, #12263a);
+:is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p, .plan > p, .plan .pl-k li, .rc-mx p, p.pl-res) :is(a.pl, a.en-a), .vst-n a.vst-a { font-family: var(--body); font-size: .92em; font-weight: 700; color: var(--navy, #12263a);
   text-decoration: underline; text-decoration-color: var(--ambar, #f0b23e); text-decoration-thickness: 2px; text-underline-offset: 3px;
   border-radius: 3px; transition: background .15s; }
-:is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p, .plan > p, .plan .pl-k li) :is(a.pl, a.en-a):hover { background: #fdf0d3; text-decoration-color: var(--ambar, #f0b23e); }
+:is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p, .plan > p, .plan .pl-k li, .rc-mx p, p.pl-res) :is(a.pl, a.en-a):hover { background: #fdf0d3; text-decoration-color: var(--ambar, #f0b23e); }
 .dd-t p :is(a.pl, a.en-a) { color: #fff; }
 /* cifras de las cabeceras: número y texto en la misma letra y en la misma línea */
 .vst-n b { font-family: var(--body) !important; font-weight: 700 !important; letter-spacing: -.02em !important; }
@@ -901,19 +901,22 @@ html body b.k.mq { white-space: nowrap; display: inline; }  /* el marcador no se
 html body .ord { font: 700 .5em/1 var(--display, 'Roboto Condensed', sans-serif); font-style: normal; letter-spacing: 0; vertical-align: baseline; position: relative; top: -.9em; margin-left: -.2em; }
 /* ===== Repaso de coherencia (18/12/2026, «que todo tenga un mismo formato»): lo anticuado, a los formatos aprobados ===== */
 /* 1 · plegables y «ver más»: un solo botón, azul marino con raya ámbar y flecha ámbar (como los desplegables nuevos) */
-:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary, button.st-more, .estado button.es-vm, .estado button.es-ub {
+:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd, details.tx-fold) > summary, button.st-more, .estado button.es-vm, .estado button.es-ub {
   display: inline-flex !important; align-items: center; justify-content: flex-start; gap: 10px; width: auto !important; min-height: 44px; box-sizing: border-box;
   margin-top: 10px; padding: 0 16px !important; border: 0 !important; border-radius: 0 !important; background: #12263a !important; color: #fff !important;
   box-shadow: inset 0 -3px 0 #f0b23e !important; font: 400 14.5px/1.15 "Anton", var(--display, sans-serif) !important; text-transform: uppercase !important;
   letter-spacing: .03em !important; list-style: none; cursor: pointer; transition: background-color .15s; }
-:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary::-webkit-details-marker { display: none; }
-:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary::marker { content: ""; }
-:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary::after, .estado button.es-vm::after, .estado button.es-ub::after {
+:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd, details.tx-fold) > summary::-webkit-details-marker { display: none; }
+:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd, details.tx-fold) > summary::marker { content: ""; }
+:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd, details.tx-fold) > summary::after, .estado button.es-vm::after, .estado button.es-ub::after {
   content: "" !important; width: 7px; height: 7px; flex: none; border-right: 2px solid #f0b23e; border-bottom: 2px solid #f0b23e;
   transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
-:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd)[open] > summary::after, .estado button.es-vm[aria-expanded=true]::after, .estado button.es-ub[aria-expanded=true]::after { transform: translateY(2px) rotate(-135deg); }
-:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary:hover, button.st-more:hover, .estado button.es-vm:hover, .estado button.es-ub:hover { background: #1d3d5c !important; }
-:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd) > summary *, details.nwm > summary:hover * { color: inherit !important; }
+:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd, details.tx-fold)[open] > summary::after, .estado button.es-vm[aria-expanded=true]::after, .estado button.es-ub[aria-expanded=true]::after { transform: translateY(2px) rotate(-135deg); }
+button.st-more { justify-self: start; align-self: flex-start; width: fit-content !important; max-width: 100%; }
+button.st-more::after { content: ""; width: 7px; height: 7px; flex: none; border-right: 2px solid #f0b23e; border-bottom: 2px solid #f0b23e; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+button.st-more[data-menos="1"]::after { transform: translateY(2px) rotate(-135deg); }
+:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd, details.tx-fold) > summary:hover, button.st-more:hover, .estado button.es-vm:hover, .estado button.es-ub:hover { background: #1d3d5c !important; }
+:is(.ap-more, .j5-old, details.nwm, .tx-muro-mas, details.pl-dd, details.tx-fold) > summary *, details.nwm > summary:hover * { color: inherit !important; }
 details.nwm > summary { margin-inline: auto; } details.nwm { text-align: center; } details.nwm > ul { text-align: left; }
 details:is(.ap-more, .j5-old, .nwm, .tx-muro-mas, .pl-dd):not(.tx-fold):not(.axc) > summary { color: #fff !important; }
 details.nwm .nwm-c { background: #f0b23e !important; color: #12263a !important; font: 700 12px var(--display) !important; }
@@ -1096,6 +1099,17 @@ html body .arb-px > span:first-child { color: #12263a; }
   color: #12263a; font: 700 12px var(--display, sans-serif); text-transform: uppercase; letter-spacing: .07em; box-shadow: inset 0 -2px 0 #f0b23e; }
 .af-go:hover { background: rgba(18,38,58,.07); }
 @media (max-width: 560px) { .af-go { min-height: 44px; } }
+/* revisión del 21/12/2026: la «º» de Anton parece un cero volado («5.⁰»). Solo ese carácter se pide a una letra estrecha del sistema
+   (si no hay ninguna, el navegador sigue con la «º» de Anton: no empeora nada) */
+@font-face { font-family: "Anton"; font-weight: 400; unicode-range: U+00BA;
+  src: local("Roboto Condensed Bold"), local("RobotoCondensed-Bold"), local("Arial Narrow Bold"), local("ArialNarrow-Bold"), local("Helvetica Neue Condensed Bold"), local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Narrow Bold"), local("DejaVu Sans Bold"); }
+/* revisión del 21/12/2026 (P5): cajas con borde fino y fondo transparente → blanco con sombra, como las demás */
+html body .np-c { background: #fff !important; border-width: 3px 0 0 !important; box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); }
+/* «Próximo: Espanyol» de las tarjetas de Equipos: el rival se pulsa (por encima del enlace que cubre la tarjeta) y se sombrea al pasar */
+html body .tm-c .nx { position: relative; z-index: 2; }
+html body .tm-c .nx a.eq-lk { color: inherit; font-weight: inherit; text-decoration: none; padding: 2px 3px; margin: -2px -3px; border-radius: 3px; transition: background-color .15s; }
+html body .tm-c .nx a.eq-lk:hover { background: rgba(240,178,62,.28); }
+html body :is(.kp1, .es-c) { background: #fff !important; border: 0 !important; box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); }
 """
 
 CSS_DD = """
