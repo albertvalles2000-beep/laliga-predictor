@@ -34,6 +34,15 @@ def _f(v: float) -> str:
     return f"{v:.2f}".replace(".", ",")
 
 
+def _cap1(t: str) -> str:
+    return t[:1].upper() + t[1:]
+
+
+def _vyd(x: dict) -> str:
+    return (f"{x['g']} {'victoria' if x['g'] == 1 else 'victorias'}, {x['e']} {'empate' if x['e'] == 1 else 'empates'}, "
+            f"{x['p']} {'derrota' if x['p'] == 1 else 'derrotas'}")
+
+
 def _base(cod: str) -> pd.DataFrame:
     """Los partidos jugados de una de las dos bases, en solo lectura (como `equipo_extra._otra_liga`)."""
     k = "db" + cod
@@ -188,8 +197,7 @@ def cifras_etapa(x: dict) -> str:
             f"<i class='fP' style='width:{w(x['p'])}'>{x['p'] or ''}</i></span></span>"
             f"<span class='en-st-n'><b>{_f(x['pts'] / x['n'])}</b><small>puntos por partido</small></span>"
             f"<span class='en-st-n'><b>{x['gf']}-{x['gc']}</b><small>goles</small></span></div>"
-            f"<p class='en-st-l'>{x['g']} {'victoria' if x['g'] == 1 else 'victorias'}, {x['e']} {'empate' if x['e'] == 1 else 'empates'}, "
-            f"{x['p']} {'derrota' if x['p'] == 1 else 'derrotas'} en {' y '.join(x['ligas'])}"
+            f"<p class='en-st-l'>{_cap1(N.letra9(_vyd(x)))} en {' y '.join(x['ligas'])}"
             + (f" (solo desde {e(x['parcial'])})" if x["parcial"] else "") + ".</p>"
             + (_dd(x["filas"], x["riv"], club, _boton(x["n"])) if x["n"] else ""))
 
@@ -204,7 +212,7 @@ def total_html(es: list[dict], actual: tuple[int, int] = (0, 0)) -> str:
     if actual[0]:
         ligas.add("Segunda" if config.SEGUNDA else "Primera")
     lg_t = " y ".join(l for l in ("Primera", "Segunda") if l in ligas)
-    return (f"<p class='en-tot'>En {lg_t}, con todos sus banquillos: <b>{n}</b> partidos, <b>{_f(pts / n)}</b> puntos por partido.</p>")
+    return (f"<p class='en-tot'>En {lg_t}, con todos sus banquillos: <b>{N.letra9(str(n)) if n < 10 else n}</b> partidos, <b>{_f(pts / n)}</b> puntos por partido.</p>")
 
 
 NOTA_ETAPAS = ("Las cifras de cada club cuentan solo las etapas con fecha exacta, al día o al mes, y los partidos de liga que tenemos "
