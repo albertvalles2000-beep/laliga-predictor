@@ -1,0 +1,219 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Athletic era favorito en San Mamés",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Athletic 52 %, empate 25 %, Betis 23 %; previa: «El Athletic parte como favorito en casa»"
+    },
+    {
+      "texto": "Un partido abierto en el que se esperaba que marcaran los dos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Cómo puede ir»: «el partido está abierto» y «Lo más probable es que marquen los dos»"
+    },
+    {
+      "texto": "Se esperaba al Athletic con más balón, muchos centros y su mejor arma en la pelota parada",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Athletic tendrá más la pelota… con muchos centros al área. Su arma más afilada es la pelota parada»; lectura: posesión ~55 %"
+    },
+    {
+      "texto": "Un Betis sin Lo Celso ni Ceballos",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Previa («No están Lo Celso, Ceballos ni Antony»); ninguno en el once ni en el banquillo de ESPN"
+    },
+    {
+      "texto": "El Betis buscaría a Isco para salir a la contra a la espalda de una defensa adelantada",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «buscará a Isco entre líneas para salir de la presión y correr a la espalda de una defensa que juega muy adelantada»"
+    },
+    {
+      "texto": "El Athletic ganó 2-1 al Betis",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 2-1"
+    },
+    {
+      "texto": "El Athletic jugó con diez desde el 44'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 44' Red Card, Iñaki Williams"
+    },
+    {
+      "texto": "Se fue al descanso perdiendo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Al descanso 0-1"
+    },
+    {
+      "texto": "Deossa adelantó al Betis en el 10'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 10' Goal, Nelson Deossa (Real Betis)"
+    },
+    {
+      "texto": "El 0-1 fue una contra tras un robo de Ruibal a Galarreta",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: «Assisted by Aitor Ruibal following a fast break»; muchodeporte: «el atacante bético robó un balón a Ruiz de Galarreta»; El Correo: «el robo de Ruibal… en una contra que Deossa culminó»"
+    },
+    {
+      "texto": "Iñaki Williams vio la roja directa en el 44'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 44' Red Card, Iñaki Williams; no tenía amarilla antes (no es doble amarilla)"
+    },
+    {
+      "texto": "La roja fue por una entrada con la suela en la pierna de Deossa, tras la llamada del VAR",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "muchodeporte: tras perder un balón ante Deossa le pisó con «la planta de su bota en el gemelo»; Gil Manzano sacó la roja tras la revisión del VAR"
+    },
+    {
+      "texto": "Robert Navarro empató en el 49' con un zurdazo desde la izquierda",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 49' Goal, Robert Navarro «left footed shot from a difficult angle on the left»"
+    },
+    {
+      "texto": "Nico Williams hizo el 2-1 de falta directa en el 66'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 66' Goal - Free-kick, Nico Williams «from a free kick»"
+    },
+    {
+      "texto": "El Athletic remató 18 veces por 11 del Betis",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 18 / 11"
+    },
+    {
+      "texto": "Cuatro a puerta cada uno",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 4 / 4"
+    },
+    {
+      "texto": "Galarreta, Gerenabarrena y Bellerín se retiraron lesionados",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 27' Canales por Galarreta, 56' Prados por Gerenabarrena y 61' Morante por Bellerín, los tres «because of an injury»"
+    },
+    {
+      "texto": "Prados se lesionó en el 85', con los cinco cambios del Athletic ya hechos",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Infobae (EFE): «tras la lesión de Prados en el 85», «con los cinco cambios ya agotados»; cronología: cinco cambios del Athletic (27', 56', 57', 80', 80')"
+    },
+    {
+      "texto": "El Athletic tuvo cuatro remates a balón parado, cuando se le esperaban algo más de dos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2: real 4.0; lectura: tiros a balón parado del Athletic ~2,3, real 4"
+    },
+    {
+      "texto": "La pelota parada del Athletic pesó como se esperaba",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración apoyada en la tesis 2 y el 2-1 de falta"
+    },
+    {
+      "texto": "El Betis encontró en el 10' la contra a la espalda de la presión que se temía",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Cronología: 10' gol «following a fast break»; previa: «tendrá campo para correr», «Tras robo remata una vez por partido». Que fuera «a la espalda de la presión» es lectura (el robo llegó en un saque de falta del Athletic)"
+    },
+    {
+      "texto": "Si se adelantaba el Betis, se esperaba que el Athletic empatara o remontara más de la mitad de las veces, y remontó",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Cómo puede ir»: «Si se adelanta el Betis… el Athletic empata o remonta más de la mitad de las veces»; 0-1 en el 10' y 2-1 final"
+    },
+    {
+      "texto": "La roja de Iñaki cambió el partido",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "El Athletic tuvo el 48 % del balón, por debajo del 55 % previsto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística: posesión del local 48 % (tesis 3: 48.4); lectura: ~55 % (±11)"
+    },
+    {
+      "texto": "Con diez, los dos remataron ocho veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración jugada a jugada (cuadra con los totales oficiales 18/11 y 4/4 a puerta): desde la roja del 44', 8 remates del Athletic (45+2', 45+5', 49', 58', 59', 66', 70', 85') y 8 del Betis (45+4', 87', 88', 90', 90', 90+4', 90+7', 90+9')"
+    },
+    {
+      "texto": "El Betis, con uno más, apenas tuvo ocasiones claras tras el descanso hasta los últimos minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: el primer remate del Betis en la segunda parte es en el 87'; muchodeporte: «inoperante en toda la segunda parte», con las ocasiones en los minutos finales"
+    },
+    {
+      "texto": "Marcaron los dos, como se esperaba",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "2-1; previa: «Lo más probable es que marquen los dos»"
+    },
+    {
+      "texto": "El Athletic remató 18 veces, lo previsto, y más que el Betis, que se quedó en 11 (se esperaban unos 12)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: tiros del Athletic ~17,8, real 18 ✓; del Betis ~12,2, real 11 ✓; el Athletic tira tanto o más ✓"
+    },
+    {
+      "texto": "Cuatro remates a balón parado del Athletic (se esperaban algo más de dos) y el 2-1 de falta directa",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 real 4.0; lectura ~2,3; cronología 66' Goal - Free-kick"
+    },
+    {
+      "texto": "El Athletic remató dos veces de cabeza y sacó cinco córners (se esperaban al menos uno y cuatro)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 real 2.0 (≥1) y tesis 5 real 5.0 (≥4); estadística: córners 5; narración: cabezazos de Nico (25') y Laporte (45+2')"
+    },
+    {
+      "texto": "El Betis tiró cuatro veces entre los palos (al menos tres) y remató una vez de cabeza (al menos una)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 real 4.0 (≥3) y tesis 4 real 1.0 (≥1); narración: cabezazo de Parrott en el 90+4'"
+    },
+    {
+      "texto": "Marcaron los dos y hubo tres goles (se esperaban al menos dos)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 real 3.0 (≥2); marcador 2-1"
+    },
+    {
+      "texto": "El Athletic tuvo el 48 % del balón, por encima del 45 % que se daba como mínimo",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3: posesión ≥45, real 48.4, acierto"
+    },
+    {
+      "texto": "Ganó el favorito después de ir por detrás: si se adelantaba el Betis, el Athletic empataba o remontaba más de la mitad de las veces",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Athletic 52 % (favorito); 0-1 en el 10' y al descanso, 2-1 final; previa: «Si se adelanta el Betis… el Athletic empata o remonta más de la mitad de las veces»"
+    },
+    {
+      "texto": "Se esperaba un Athletic con más balón (en torno al 55 %) y tuvo el 48 %, con diez desde el 44'; el punto se cumplió dentro de su margen",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura: posesión ~55 % (±11), real 48 %, ✓ (dentro del margen, como dice el texto); previa: «tendrá más la pelota»; roja en el 44'"
+    }
+  ],
+  "resumen": "35 afirmaciones comprobadas en el texto nuevo, todas ciertas (o valoraciones): las cuatro frases cambiadas se sostienen y no queda nada que corregir.",
+  "match_id": "2026-27_AthleticClub_RealBetis",
+  "clase": "cronica",
+  "huella": "1b9639155d3b7100616df2903bc8d194c5b504fd14591007a0b879527b61becd",
+  "hecha": "2026-12-21T22:40:03.409327+00:00"
+}

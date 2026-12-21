@@ -1,0 +1,20 @@
+{
+  "cronica": "**Previsión:** El Athletic era favorito en San Mamés, en un partido abierto en el que se esperaba que marcaran los dos. Se le esperaba con más balón, muchos centros y su mejor arma en la pelota parada, ante un Betis sin Lo Celso ni Ceballos que buscaría a Isco para salir a la contra a la espalda de una defensa adelantada.\n\n**Resultado:** El Athletic ganó 2-1 al Betis con diez jugadores desde el 44', después de irse al descanso perdiendo. Deossa adelantó al Betis en el 10', en una contra tras un robo de Ruibal a Galarreta, e Iñaki Williams vio la roja directa en el 44' por una entrada con la suela en la pierna de Deossa, tras la llamada del VAR. Robert Navarro empató en el 49' con un zurdazo desde la izquierda y Nico Williams hizo el 2-1 de falta directa en el 66'. El Athletic remató 18 veces por 11 del Betis, cuatro a puerta cada uno. Galarreta, Gerenabarrena y Bellerín se retiraron lesionados, y Prados se lesionó en el 85', con los cinco cambios del Athletic ya hechos.\n\n**Comparación:** La pelota parada del Athletic pesó como se esperaba, con cuatro remates a balón parado, cuando se le esperaban algo más de dos, y el 2-1 de falta directa. El Betis encontró en el 10' la contra a la espalda de la presión que se temía. Si se adelantaba, se esperaba que el Athletic empatara o remontara más de la mitad de las veces, y remontó. La roja de Iñaki cambió el partido. El Athletic tuvo el 48 % del balón, por debajo del 55 % previsto, y con diez los dos remataron ocho veces. El Betis, con uno más, apenas tuvo ocasiones claras tras el descanso hasta los últimos minutos. Marcaron los dos, como se esperaba.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Athletic remató 18 veces, lo previsto, y más que el Betis, que se quedó en 11 (se esperaban unos 12)",
+    "Cuatro remates a balón parado del Athletic (se esperaban algo más de dos) y el 2-1 de falta directa",
+    "El Athletic remató dos veces de cabeza y sacó cinco córners (se esperaban al menos uno y cuatro)",
+    "El Betis tiró cuatro veces entre los palos (al menos tres) y remató una vez de cabeza (al menos una)",
+    "Marcaron los dos y hubo tres goles (se esperaban al menos dos)",
+    "El Athletic tuvo el 48 % del balón, por encima del 45 % que se daba como mínimo",
+    "Ganó el favorito después de ir por detrás: si se adelantaba el Betis, el Athletic empataba o remontaba más de la mitad de las veces"
+  ],
+  "fallamos": [
+    "Se esperaba un Athletic con más balón (en torno al 55 %) y tuvo el 48 %, con diez desde el 44' por la roja de Iñaki Williams; el punto se cumplió dentro de su margen"
+  ],
+  "revision": "1b9639155d3b7100616df2903bc8d194c5b504fd14591007a0b879527b61becd",
+  "match_id": "2026-27_AthleticClub_RealBetis",
+  "created_at": "2026-12-21T22:40:04.981980+00:00",
+  "sha256": "42f29755af8b619912b3076f432fc1efec10db12f0b5f5ffff384069daf04ed7"
+}

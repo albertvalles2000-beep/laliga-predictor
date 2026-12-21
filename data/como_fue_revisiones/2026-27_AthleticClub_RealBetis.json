@@ -1,0 +1,43 @@
+{
+  "match_id": "2026-27_AthleticClub_RealBetis",
+  "huella": "c607a6f14249f9ce271820ddf221da6f8b32e116fc777b93727908bfd47f90e8",
+  "hecha": "2026-12-21T22:40:06.175057+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Athletic remontó con diez al Betis en San Mamés",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: al descanso 0-1, final 2-1, goles del Athletic en el 49' y 66'; expulsado Iñaki Williams (44'); San Mamés según la previa y la prensa"
+    },
+    {
+      "texto": "El Athletic cierra el año sexto, con 27 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Paquete: después, 6.º con 27 puntos en 17 partidos; era el último partido liguero de 2026 (previa: «Los dos cierran 2026 en San Mamés»; Estadio Deportivo y Mundo Deportivo)"
+    },
+    {
+      "texto": "Deossa adelantó al Betis en el 10'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Paquete: gol del Betis en el 10', Nelson Deossa; cronología 10' Goal"
+    },
+    {
+      "texto": "Iñaki Williams vio la roja en el 44'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Paquete: expulsado Iñaki Williams; cronología 44' Red Card"
+    },
+    {
+      "texto": "En la segunda parte, Robert Navarro empató en el 49'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Paquete: goles del Athletic 49' y 66'; cronología 49' Goal, Robert Navarro (1-1)"
+    },
+    {
+      "texto": "Nico Williams marcó de falta el 2-1 en el 66'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 66' Goal - Free-kick, Nico Williams (2-1)"
+    }
+  ]
+}
