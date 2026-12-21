@@ -119,6 +119,32 @@ Se enseña en la Portada (el último de cada liga), en la pestaña Jornada de es
 `data/[segunda/]jornadas/`. Los resúmenes antiguos, que hablaban de la lectura, se conservan en la clave `lectura` y
 solo se ven en la versión interna del panel.
 
+Jornadas antiguas (jugadas sin crónica, fichas cortas): `jornada-resumen archivo-falta` dice cuáles faltan y se escriben
+con `--archivo` (`paquete --jornada N --archivo`, `revision …` y `guardar … --archivo`). La tabla es la de cerrar esa
+jornada por número de jornada, no por fechas; los partidos jugados fuera de su fin de semana llevan la nota «aplazado» o
+«adelantado», y las líneas van en pasado, con los puestos de entonces. No exige crónicas; sí que todos los partidos estén
+jugados o aplazados y la revisión limpia del texto exacto.
+
+## 4 ter. El resumen de «Cómo fue» (con cada crónica)
+
+La ficha de un partido jugado enseña en «Cómo fue» un resumen corto propio, no el primer párrafo de la crónica. Quien
+escribe la crónica escribe también ese resumen, y el programa lo guarda aparte (`futbol/como_fue.py`, el texto de la
+crónica no se toca):
+
+1. El redactor saca el paquete (`python -m futbol [--liga 2] como-fue paquete "<Local - Visitante>"`; `como-fue falta`
+   dice qué partidos con crónica no lo tienen) y escribe `{"<match_id>": "texto"}`: dos o tres frases, de 120 a 330
+   caracteres en total y 30 palabras como mucho cada una. Cuenta el partido: quién marcó y cuándo, el momento que lo
+   decidió y cómo quedan en la tabla o qué racha siguen. En pasado, con los clubes como se dicen («el Barça») y del uno
+   al nueve en letra salvo marcadores y minutos («en el 90+2'»). No habla de nosotros ni de apuestas; el programa
+   rechaza apuesta, apost, combinada, cuota, recomendada, simulaci, pronóstic, previa, lectura, esperábamos, nuestra,
+   nosotros y «%», y un texto igual que el primer párrafo de la crónica.
+2. El revisor de la crónica (skill revisor-cronica) lo comprueba en la misma revisión, contra `como-fue paquete`, y deja
+   su veredicto con el formato de siempre (`{"<match_id>": {"afirmaciones": [...]}}`).
+3. `como-fue revision <resumenes.json> <veredicto.json>` y, si salen limpias, `como-fue guardar <resumenes.json>`. No
+   guarda sin revisión limpia del texto exacto; los que no pasan se listan con el motivo.
+
+Sin resumen guardado, la ficha enseña el primer párrafo de la crónica, como hasta ahora.
+
 ## 5. Lo que no se hace nunca
 
 - Escribir la crónica de un partido sin el resumen definitivo (si parece de mitad de partido, se vuelve a ingerir).

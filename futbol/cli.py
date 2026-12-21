@@ -980,12 +980,16 @@ def cmd_jornada_resumen(args):
         md = jr.falta()
         print(f"Jornada {md} cerrada y sin resumen." if md is not None else "NADA")
         return
+    if args.accion == "archivo-falta":
+        fs = jr.archivo_falta()
+        print("Jornadas cerradas sin resumen (se escriben con --archivo): " + ", ".join(str(x) for x in fs) if fs else "NADA")
+        return
     md = args.jornada or jr.ultima_cerrada()
     if md is None:
         print("No hay ninguna jornada cerrada.")
         raise SystemExit(1)
     if args.accion == "paquete":
-        print(jr.paquete(md))
+        print(jr.paquete(md, archivo=args.archivo))
         return
     if not args.resumen or (args.accion == "revision" and not args.veredicto):
         print("Falta el fichero del resumen" + (" o el del veredicto." if args.accion == "revision" else "."))
@@ -999,8 +1003,73 @@ def cmd_jornada_resumen(args):
             if not ok:
                 raise SystemExit(2)
         else:
-            print(f"Resumen de la jornada {md} guardado: {jr.guardar(md, doc)}")
+            print(f"Resumen de la jornada {md} guardado: {jr.guardar(md, doc, archivo=args.archivo)}")
     except ValueError as ex:
+        print(ex)
+        raise SystemExit(1)
+
+
+def cmd_como_fue(args):
+    """El resumen corto de «Cómo fue»: falta | paquete | revision | guardar (ver como_fue.py)."""
+    from . import como_fue as cf
+    def leer(path):
+        return json.loads(open(path, encoding="utf-8").read())
+    if args.accion == "falta":
+        f = cf.falta()
+        if f.empty:
+            print("NADA")
+        for r in f.itertuples():
+            print(f"{r.match_id} · {r.home} - {r.away} · {pd.Timestamp(r.date):%d/%m/%Y} · jornada {int(r.matchday) if r.matchday == r.matchday else '-'}")
+        return
+    if args.accion == "paquete":
+        ids = [r.match_id for r in cf.falta().itertuples()] if args.falta else []
+        for q in args.args:
+            r = cf.buscar(q)
+            if r is None:
+                print(f"No encuentro un partido jugado con «{q}».")
+                raise SystemExit(1)
+            ids.append(r.match_id)
+        if not ids:
+            print("Dime los partidos (match_id o «Local - Visitante») o usa --falta.")
+            raise SystemExit(1)
+        print(cf.paquete(list(dict.fromkeys(ids))))
+        return
+    try:
+        if args.accion == "revision":
+            if len(args.args) != 2:
+                print("Uso: como-fue revision <resumenes.json> <veredicto.json>")
+                raise SystemExit(1)
+            res, ver = leer(args.args[0]), leer(args.args[1])
+            limpias, sucias = [], []
+            for mid, t in res.items():
+                if mid not in ver:
+                    sucias.append((mid, "sin veredicto"))
+                    continue
+                try:
+                    cf.guardar_revision(mid, ver[mid], t)
+                except ValueError as ex:
+                    sucias.append((mid, f"veredicto no válido: {ex}"))
+                    continue
+                ok, motivo = cf.vigente(mid, t)
+                (limpias if ok else sucias).append((mid, motivo))
+            for mid, mo in limpias:
+                print(f"LIMPIA  {mid}: {mo}")
+            for mid, mo in sucias:
+                print(f"NO LIMPIA  {mid}: {mo}")
+            if sucias:
+                raise SystemExit(2)
+        else:
+            if len(args.args) != 1:
+                print("Uso: como-fue guardar <resumenes.json>")
+                raise SystemExit(1)
+            ok, no = cf.guardar(leer(args.args[0]))
+            for mid in ok:
+                print(f"GUARDADO  {mid}")
+            for mid, mo in no:
+                print(f"NO GUARDADO  {mid}: {mo}")
+            if no:
+                raise SystemExit(2)
+    except (OSError, ValueError) as ex:
         print(ex)
         raise SystemExit(1)
 
@@ -1334,10 +1403,15 @@ def main(argv=None):
     s.set_defaults(f=cmd_cronica)
     s = sub.add_parser("revisar-cronica", help="paquete para la revisión independiente de una crónica")
     s.add_argument("partido"); s.add_argument("fichero"); s.set_defaults(f=cmd_revisar_cronica)
-    s = sub.add_parser("jornada-resumen", help="«La jornada en cinco líneas»: falta | paquete | revision | guardar")
-    s.add_argument("accion", choices=["falta", "paquete", "revision", "guardar"])
+    s = sub.add_parser("jornada-resumen", help="«La jornada en cinco líneas»: falta | archivo-falta | paquete | revision | guardar")
+    s.add_argument("accion", choices=["falta", "archivo-falta", "paquete", "revision", "guardar"])
+    s.add_argument("--archivo", action="store_true", help="jornada antigua sin crónicas: clasificación por jornada y guardado sin exigir crónicas")
     s.add_argument("resumen", nargs="?", help='JSON con {"lineas": [...]}'); s.add_argument("veredicto", nargs="?", help="JSON del revisor")
     s.add_argument("--jornada", type=int, help="por defecto, la última cerrada"); s.set_defaults(f=cmd_jornada_resumen)
+    s = sub.add_parser("como-fue", help="resumen corto de «Cómo fue»: falta | paquete | revision | guardar")
+    s.add_argument("accion", choices=["falta", "paquete", "revision", "guardar"])
+    s.add_argument("args", nargs="*", help="paquete: partidos (match_id o «Local - Visitante»); revision: resumenes.json veredicto.json; guardar: resumenes.json")
+    s.add_argument("--falta", action="store_true", help="paquete: todos los partidos con crónica y sin resumen corto"); s.set_defaults(f=cmd_como_fue)
     s = sub.add_parser("revision-cronica", help="guarda el veredicto del revisor de una crónica")
     s.add_argument("partido"); s.add_argument("fichero"); s.add_argument("--cronica", required=True); s.set_defaults(f=cmd_revision_cronica)
     s = sub.add_parser("quiniela", help="tablero de la quiniela con la lista oficial de 15 partidos (JSON)")

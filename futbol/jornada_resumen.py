@@ -34,10 +34,11 @@ def partidos(md: int, m: pd.DataFrame | None = None) -> pd.DataFrame:
     return cur[pd.to_numeric(cur.matchday, errors="coerce") == md].sort_values("date")
 
 
-def estado(md: int, m: pd.DataFrame | None = None) -> dict:
+def estado(md: int, m: pd.DataFrame | None = None, archivo: bool = False) -> dict:
     """Cómo está la jornada: jugados, con crónica, por jugar y aplazados (los que se juegan más de dos días
     después del último jugado). Cerrada = se ha jugado más de la mitad, no queda ninguno por jugar que no sea
-    aplazado y todos los jugados tienen crónica."""
+    aplazado y todos los jugados tienen crónica. En modo archivo (jornadas antiguas, jugadas sin crónica) no se
+    exige la crónica: basta con que todos estén jugados o aplazados."""
     from . import analyst
     p = partidos(md, m)
     jug = p[p.played]
@@ -49,7 +50,7 @@ def estado(md: int, m: pd.DataFrame | None = None) -> dict:
     return {"jornada": md, "partidos": len(p), "jugados": len(jug), "sin_cronica": sin,
             "por_jugar": [f"{r.home} - {r.away}" for r in por_jugar.itertuples()],
             "aplazados": [f"{r.home} - {r.away}" for r in aplaz.itertuples()],
-            "cerrada": bool(len(jug) and 2 * len(jug) > len(p) and not sin and por_jugar.empty)}   # un adelantado suelto no cierra nada
+            "cerrada": bool(len(jug) and 2 * len(jug) > len(p) and (archivo or not sin) and por_jugar.empty)}   # un adelantado suelto no cierra nada
 
 
 def ultima_cerrada(m: pd.DataFrame | None = None) -> int | None:
@@ -60,6 +61,20 @@ def ultima_cerrada(m: pd.DataFrame | None = None) -> int | None:
         if estado(md, m)["cerrada"]:
             return md
     return None
+
+
+def jornadas_cerradas_archivo(m: pd.DataFrame | None = None) -> list[int]:
+    """Jornadas de la temporada en curso cerradas en modo archivo (sin exigir crónicas), de la primera a la última."""
+    m = db.load_matches() if m is None else m
+    cur = m[(m.season == _temporada(m)) & m.played]
+    mds = sorted({int(x) for x in pd.to_numeric(cur.matchday, errors="coerce").dropna()})
+    return [md for md in mds if estado(md, m, archivo=True)["cerrada"]]
+
+
+def archivo_falta(m: pd.DataFrame | None = None) -> list[int]:
+    """Jornadas cerradas de la temporada sin resumen guardado (o con solo el antiguo, el de la lectura)."""
+    m = db.load_matches() if m is None else m
+    return [md for md in jornadas_cerradas_archivo(m) if not publico(cargar(md, m))]
 
 
 def _ruta(md: int, m: pd.DataFrame | None = None):
@@ -349,34 +364,56 @@ def _racha(cur: pd.DataFrame, team: str) -> str:
     return ""
 
 
-def paquete(md: int) -> str:
+def _fin_de_semana(jug: pd.DataFrame) -> tuple:
+    """La ventana de cinco días con más partidos de la jornada (el fin de semana de siempre; la más temprana si empatan):
+    (primer día, último día). Lo que cae fuera es adelantado o aplazado."""
+    fechas = sorted(pd.Timestamp(d) for d in jug.date)
+    ini = max(fechas, key=lambda d: (sum(1 for x in fechas if d <= x <= d + pd.Timedelta(days=4)), -d.value))
+    return ini, ini + pd.Timedelta(days=4)
+
+
+def paquete(md: int, archivo: bool = False) -> str:
     """Todo lo que el redactor y el revisor pueden usar: el fútbol de la jornada (resultados, goles, rachas y
-    clasificación antes y después). Nada de nuestras previsiones ni de cómo nos fue."""
+    clasificación antes y después). Nada de nuestras previsiones ni de cómo nos fue.
+
+    Con `archivo` (jornadas antiguas, para el archivo de todas las jornadas) la clasificación se cuenta por jornada y no por
+    fechas: antes = jugados de jornadas anteriores a `md`; después = jugados de jornadas hasta `md`."""
     from . import analyst
     m = db.load_matches()
-    st = estado(md, m)
+    st = estado(md, m, archivo=archivo)
     cur = m[(m.season == _temporada(m)) & m.played]
     jor = partidos(md, m)
     jug = jor[jor.played]
     fin = jug.date.max()
-    ini = jug[jug.date >= fin - pd.Timedelta(days=5)].date.min()      # un adelantado suelto no mueve el «antes»
-    antes = _tabla(cur[(cur.date < ini) & ~cur.match_id.isin(jug.match_id)])
-    hasta = cur[(cur.date <= fin) | cur.match_id.isin(jug.match_id)]
+    if archivo:
+        mdn = pd.to_numeric(cur.matchday, errors="coerce")
+        antes = _tabla(cur[mdn < md])
+        hasta = cur[mdn <= md].sort_values("date")
+        w_ini, w_fin = _fin_de_semana(jug)
+    else:
+        ini = jug[jug.date >= fin - pd.Timedelta(days=5)].date.min()      # un adelantado suelto no mueve el «antes»
+        antes = _tabla(cur[(cur.date < ini) & ~cur.match_id.isin(jug.match_id)])
+        hasta = cur[(cur.date <= fin) | cur.match_id.isin(jug.match_id)]
     despues = _tabla(hasta)
     n = len(despues)
     zonas = ("ascenso directo: 1.º y 2.º; playoff: del 3.º al 6.º; descenso: los cuatro últimos" if config.SEGUNDA
              else "Champions: del 1.º al 4.º; Europa: 5.º y 6.º; descenso: los tres últimos")
-    out = [f"# {config.LEAGUE_SHORT} · jornada {md} · paquete para «La jornada en cinco líneas»", "",
+    out = [f"# {config.LEAGUE_SHORT} · jornada {md} · paquete para «La jornada en cinco líneas»" + (" (ARCHIVO)" if archivo else ""), "",
            f"Partidos jugados: {st['jugados']} de {st['partidos']}."
            + (f" Aplazados (no cuentan): {', '.join(st['aplazados'])}." if st["aplazados"] else "")
            + (f" POR JUGAR: {', '.join(st['por_jugar'])}." if st["por_jugar"] else "")
-           + (f" SIN CRÓNICA: {', '.join(st['sin_cronica'])}." if st["sin_cronica"] else ""), "",
+           + (f" SIN CRÓNICA: {', '.join(st['sin_cronica'])}." if st["sin_cronica"] and not archivo else ""), "",
            "Normas: de tres a cinco líneas, una frase cada una, de 240 caracteres como mucho. Cuenta el fútbol de la jornada: "
            "quién sube y quién baja, las sorpresas, las goleadas, las rachas que siguen o se cortan y cómo queda la tabla por "
            "arriba y por abajo. Solo hechos que estén en este paquete. No se habla de nosotros: ni lecturas, ni previsiones, "
            "ni aciertos o fallos, ni porcentajes, ni apuestas o cuotas. Frases de periódico sobrio, sin adjetivos de relleno. "
            "Cada línea va en una tarjeta aparte en la Portada: tiene que entenderse sola, con su propio sujeto, sin «Detrás,», "
            "«Ese punto…», «También» ni nada que dependa de la línea anterior.", ""]
+    if archivo:
+        out[-1:] = ["Es un resumen de ARCHIVO: la jornada ya pasó. Los puestos y los puntos son los de entonces (los de la tabla de "
+                    "cerrar esta jornada, no los de hoy) y las líneas van en pasado, sin hablar de «hoy», «ahora» ni «actualmente». "
+                    "Los partidos de la jornada jugados fuera de su fin de semana llevan la nota «aplazado» o «adelantado» con su fecha: "
+                    "si una línea los cuenta, que lo diga.", ""]
     gl = int(jug.fthg.sum() + jug.ftag.sum())
     loc, emp, vis = int((jug.fthg > jug.ftag).sum()), int((jug.fthg == jug.ftag).sum()), int((jug.fthg < jug.ftag).sum())
     out += ["## La jornada en números",
@@ -393,8 +430,16 @@ def paquete(md: int) -> str:
     num = lambda x: "" if pd.isna(x) else str(int(x))
     out.append("## Partidos")
     for r in jug.itertuples():
-        out.append(f"### {r.home} {int(r.fthg)}-{int(r.ftag)} {r.away} ({pd.Timestamp(r.date):%d/%m})")
-        pos = lambda t: (f"{t} {antes[t][0]}.º con {antes[t][1]} puntos" if t in antes else f"{t} sin partidos")
+        nota = ""
+        if archivo:
+            d = pd.Timestamp(r.date)
+            if d > w_fin:
+                nota = f" — aplazado, se jugó el {d:%d/%m}"
+            elif d < w_ini:
+                nota = f" — adelantado, se jugó el {d:%d/%m}"
+        out.append(f"### {r.home} {int(r.fthg)}-{int(r.ftag)} {r.away} ({pd.Timestamp(r.date):%d/%m}){nota}")
+        sin = "sin partidos, 0 puntos" if archivo else "sin partidos"
+        pos = lambda t: (f"{t} {antes[t][0]}.º con {antes[t][1]} puntos" if t in antes else f"{t} {sin}")
         out.append(f"Antes de la jornada: {pos(r.home)}; {pos(r.away)}.")
         if not pd.isna(r.hthg):
             out.append(f"Al descanso: {int(r.hthg)}-{int(r.htag)}.")
@@ -419,7 +464,9 @@ def paquete(md: int) -> str:
         if t:
             out.append(f"Cómo fue (de nuestra crónica): {t}")
         out.append("")
-    out += [f"## Clasificación antes y después de la jornada ({zonas})",
+    out += [f"## Clasificación antes y después de la jornada ({zonas})"
+            + (f"\nLa tabla «después» es la de cerrar la jornada {md}: los partidos jugados " + ("de la jornada 1" if md == 1 else f"de las jornadas 1 a {md}") + ", sea cuando sea que se jugaran."
+               if archivo else ""),
             "Puesto después (puesto antes) · equipo · puntos después (antes) · partidos jugados"]
     for t, (i, pts, pj) in sorted(despues.items(), key=lambda kv: kv[1][0]):
         a = antes.get(t)
@@ -428,7 +475,7 @@ def paquete(md: int) -> str:
     # partidos de jornadas anteriores (aplazados) jugados después del cierre: cambian la tabla de hoy, así que el
     # redactor no puede dar un puesto actual sin contarlos (lo vio el redactor de la jornada 17 de Segunda, 10/12/2026)
     luego = cur[(cur.date > fin) & ~cur.match_id.isin(jug.match_id)]
-    if len(luego):
+    if len(luego) and not archivo:
         out += ["", "## Jugados después de la jornada (cambian la clasificación de hoy)",
                 "La tabla de arriba es la del cierre de la jornada. Si una línea habla del puesto de ahora, ten en cuenta estos:"]
         out += [f"- {pd.Timestamp(r.date):%d/%m}: {r.home} {int(r.fthg)}-{int(r.ftag)} {r.away} (jornada {int(r.matchday)})"
@@ -497,14 +544,16 @@ def vigente(md: int, doc: dict) -> tuple[bool, str]:
     return True, f"Revisado: {len(revs[-1]['afirmaciones'])} afirmaciones comprobadas, ninguna falsa ni sin fuente."
 
 
-def guardar(md: int, doc: dict) -> str:
+def guardar(md: int, doc: dict, archivo: bool = False) -> str:
+    """Guarda el resumen. Con `archivo` (jornadas antiguas sin crónica) no se exigen las crónicas, solo que todos los
+    partidos estén jugados o aplazados, y el fichero lleva `"archivo": true`."""
     m = db.load_matches()
     errs = validar(doc)
-    st = estado(md, m)
+    st = estado(md, m, archivo=archivo)
     if not st["cerrada"]:
         errs.append("la jornada no está cerrada"
                     + (f": por jugar {', '.join(st['por_jugar'])}" if st["por_jugar"] else "")
-                    + (f"; sin crónica {', '.join(st['sin_cronica'])}" if st["sin_cronica"] else ""))
+                    + (f"; sin crónica {', '.join(st['sin_cronica'])}" if st["sin_cronica"] and not archivo else ""))
     if errs:
         raise ValueError("; ".join(errs))
     ok, motivo = vigente(md, doc)
@@ -513,6 +562,8 @@ def guardar(md: int, doc: dict) -> str:
     out = {"liga": config.LEAGUE_SHORT, "temporada": _temporada(m), "jornada": md, "estilo": "futbol",
            "lineas": [x.strip() for x in doc["lineas"]],
            "revision": huella(doc), "created_at": pd.Timestamp.now(tz="UTC").isoformat()}
+    if archivo:
+        out["archivo"] = True
     prev = cargar(md, m) or {}
     vieja = prev.get("lectura") or (prev.get("lineas") if prev.get("estilo") != "futbol" else None)
     if vieja:
