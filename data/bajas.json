@@ -260,16 +260,6 @@
     "hasta": "2026-12-31"
   },
   {
-    "equipo": "Elche",
-    "jugador": "Federico Redondo",
-    "pos": "MED",
-    "importancia": "titular",
-    "desde": "2026-12-14",
-    "fuente": "https://www.futbolfantasy.com/laliga/noticias/157178-fede-redondo-ve-la-quinta-amarilla-y-se-perdera-la-visita-al-alaves",
-    "motivo": "Sancionado por acumulación de amarillas",
-    "hasta": "2026-12-20"
-  },
-  {
     "equipo": "Celta de Vigo",
     "jugador": "Iago Aspas",
     "pos": "DEL",
@@ -290,16 +280,6 @@
     "hasta": "2026-12-31"
   },
   {
-    "equipo": "Deportivo",
-    "jugador": "José María Giménez",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-14",
-    "fuente": "https://as.com/futbol/primera/el-lamento-de-gimenez-quinta-amarilla-y-baja-ante-el-real-madrid-f202612-n/",
-    "motivo": "Sancionado por acumulación de amarillas",
-    "hasta": "2026-12-20"
-  },
-  {
     "equipo": "Real Madrid",
     "jugador": "Raúl Asencio",
     "pos": "DEF",
@@ -318,26 +298,6 @@
     "fuente": "https://www.mundodeportivo.com/futbol/real-madrid/20261211/1004261801/rodrygo-cerca-volver.html",
     "motivo": "Recuperación de la rotura del cruzado y el menisco; no tendrá minutos hasta enero",
     "hasta": "2026-12-31"
-  },
-  {
-    "equipo": "Getafe",
-    "jugador": "Davinchi",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-14",
-    "fuente": "https://as.com/futbol/primera/el-getafe-se-condena-a-si-mismo-f202612-n/",
-    "motivo": "Sancionado por roja directa",
-    "hasta": "2026-12-20"
-  },
-  {
-    "equipo": "Rayo Vallecano",
-    "jugador": "Pedro Díaz",
-    "pos": "MED",
-    "importancia": "titular",
-    "desde": "2026-12-14",
-    "fuente": "https://as.com/futbol/primera/la-semana-horribilis-del-rayo-f202612-n/",
-    "motivo": "Sancionado por roja directa",
-    "hasta": "2026-12-20"
   },
   {
     "equipo": "Real Betis",
@@ -378,36 +338,6 @@
     "fuente": "https://www.elgoldigital.com/futbol/real-sociedad/barrenetxea-operacion-isquiotibiales-temporada-real-sociedad/",
     "motivo": "Lesión en los isquiotibiales con afectación del tendón; será operado",
     "hasta": "2027-05-31"
-  },
-  {
-    "equipo": "Levante",
-    "jugador": "Dani Requena",
-    "pos": "MED",
-    "importancia": "titular",
-    "desde": "2026-12-16",
-    "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf",
-    "motivo": "Sancionado por acumulación de amarillas",
-    "hasta": "2026-12-20"
-  },
-  {
-    "equipo": "Málaga",
-    "jugador": "Carlos Puga",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-16",
-    "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf",
-    "motivo": "Sancionado por acumulación de amarillas",
-    "hasta": "2026-12-20"
-  },
-  {
-    "equipo": "Alavés",
-    "jugador": "Antonio Sivera",
-    "pos": "POR",
-    "importancia": "clave",
-    "desde": "2026-12-16",
-    "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf",
-    "motivo": "Sancionado por roja directa",
-    "hasta": "2026-12-20"
   },
   {
     "equipo": "Sevilla",

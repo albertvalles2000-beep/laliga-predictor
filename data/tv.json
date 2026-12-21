@@ -230,6 +230,30 @@
     "El partido de Liga entre Deportivo de A Coruña y Real Madrid de la jornada 17 de LaLiga EA Sports se disputa hoy domingo 20 de diciembre en el ABANCA-Riazor a las 21:00 horas El Deportivo - Real Madrid se podrá ver por televisión en directo a través del canal DAZN."
    ],
    "error": null
+  },
+  "https://www.marca.com/futbol/primera-division/2026/12/21/athletic-betis-horario-ver-hoy-tv-partido-laliga-ea-sports.html": {
+   "src": "Marca",
+   "fecha": "2026-12-21T07:57",
+   "titulo": "Athletic - Betis: horario y dónde ver hoy en TV el partido de LaLiga EA Sports",
+   "canales": [
+    "DAZN"
+   ],
+   "frases": [
+    "El encuentro entre el Athletic y el Betis se podrá ver en directo por televisión a través de DAZN."
+   ],
+   "error": null
+  },
+  "https://www.marca.com/futbol/primera-division/2026/12/21/athletic-betis-horario-ver-hoy-tv-online-partido-laliga-ea-sports.html": {
+   "src": "Marca",
+   "fecha": "2026-12-21T08:35",
+   "titulo": "Athletic - Betis: horario y dónde ver hoy en TV y 'online' el partido de LaLiga EA Sports",
+   "canales": [
+    "DAZN"
+   ],
+   "frases": [
+    "El encuentro entre el Athletic y el Betis se podrá ver en directo por televisión a través de DAZN."
+   ],
+   "error": null
   }
  },
  "partidos": {
@@ -276,6 +300,24 @@
     ]
    },
    "visto": "2026-12-20T14:56"
+  },
+  "2026-27_AthleticClub_RealBetis": {
+   "canales": [
+    "DAZN"
+   ],
+   "fuentes": {
+    "DAZN": [
+     [
+      "Diario de Sevilla",
+      "https://www.diariodesevilla.es/realbetis/athletic-betis-horario-ver-tv_0_2008769142.html"
+     ],
+     [
+      "Marca",
+      "https://www.marca.com/futbol/primera-division/2026/12/21/athletic-betis-horario-ver-hoy-tv-online-partido-laliga-ea-sports.html"
+     ]
+    ]
+   },
+   "visto": "2026-12-21T08:46"
   }
  }
 }
