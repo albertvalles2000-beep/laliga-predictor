@@ -969,9 +969,11 @@ VISOR_JS = r"""
       ${(SX.o || []).length ? `<p class="jp-sx-o">También: ${SX.o.map(o => esc(o.n) + (o.pj ? ` (${cifras(o.pj, o.gol)})` : "")).join("; ")}.</p>` : ""}</div></section>` : "";
     // aviso de baja, junto al nombre (C24, 20/12/2026): el mismo icono que en las listas (W16: cruz roja si está lesionado o de baja, tarjeta roja si está sancionado)
     const stTxt = (() => { const S = J.st; if (!S) return "";
-      const vuelta = S.v && S.v >= new Date().toISOString().slice(0, 10) ? ` · vuelta prevista ${+S.v.slice(8, 10)} ${MES[+S.v.slice(5, 7) - 1].slice(0, 3)} ${S.v.slice(0, 4)}` : "";
-      return S.k === "san" ? "Sancionado" + (S.s ? " " + S.s : "") : (S.k === "les" ? "Lesionado" : "De baja") + vuelta; })();
-    const estado = stTxt ? `<span class="jp-est jp-est-${J.st.k === "san" ? "san" : "les"}" title="${esc(J.st.m || "")}"><i class="jp-ic" aria-hidden="true"></i>${esc(stTxt)}</span>` : "";
+      if (S.k === "san") return esc("Sancionado" + (S.s ? " " + S.s : ""));
+      const base = S.k === "les" ? "Lesionado" : "De baja";
+      const f = S.v && S.v >= new Date().toISOString().slice(0, 10) ? `${+S.v.slice(8, 10)} ${MES[+S.v.slice(5, 7) - 1].slice(0, 3)} ${S.v.slice(0, 4)}` : "";
+      return f ? `${base} · <span class="est-l">vuelta prevista ${f}</span><span class="est-c">vuelta: ${f}</span>` : base; })();
+    const estado = stTxt ? `<span class="jp-est jp-est-${J.st.k === "san" ? "san" : "les"}" title="${esc(J.st.m || "")}"><i class="jp-ic" aria-hidden="true"></i><span>${stTxt}</span></span>` : "";
     // las líneas que se ven sin abrir «De dónde viene» y «temporada a temporada» (C25, 20/12/2026)
     const aa = y => y == null ? "" : String(y);
     const resRecorrido = (() => {

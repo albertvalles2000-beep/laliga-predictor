@@ -763,7 +763,7 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
                 sl = R.slug(r.match_id)
                 if sl in fichas:
                     frase += f" <a class='pl' href='#{sl}'>Ver el partido</a>"
-                out.append(R._cap("", "Su debut", f"<p class='ee-ln'>{frase}</p>"))
+                out.append(R._cap("", "Su debut", f"<p class='en-tot'>{frase}</p>"))
         except Exception as ex:
             print(f"[aviso] debut del entrenador {team}: {ex}")
     # › trayectoria en los banquillos (Wikidata)
@@ -1069,6 +1069,7 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
 .jp-est { display: inline-flex; align-items: center; gap: 8px; margin: 10px 0 0; padding: 5px 12px 5px 8px; border-radius: 2px; background: #fff; color: #12263a; font: 700 12.5px/1.25 var(--display); letter-spacing: .04em; text-transform: uppercase; }
 .jp-ic { flex: none; display: inline-grid; place-items: center; background: #c0392b; }
 .jp-est-les .jp-ic { width: 18px; height: 18px; border-radius: 50%; } .jp-est-les .jp-ic::before { content: "+"; color: #fff; font: 700 16px/1 var(--display); margin-top: -1px; }
+.jp-est .est-c { display: none; }
 .jp-est-san .jp-ic { width: 11px; height: 16px; border-radius: 1px; }
 /* en la ficha de jugador y en la de equipo, las líneas de resumen de los plegables van justificadas (20/12/2026) */
 #jugador-ver .pl-res, .detail.team .pl-res { text-align: justify; }
@@ -1083,10 +1084,11 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
   .jp-h > .jp-id { grid-area: id; min-width: 0; } .jp-h > .jp-ring { grid-area: ring; }
   .jp-eq { margin: 0 0 3px; gap: 4px 10px; font-size: 11px; letter-spacing: .06em; }
   .jp-n { font-size: 32px; }
-  .jp-ch { margin: 8px 0 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .jp-ch::-webkit-scrollbar { display: none; } .jp-ch span { flex: none; padding: 4px 8px; font-size: 11px; }
-  .jp-est { margin-top: 8px; padding: 4px 10px 4px 7px; font-size: 11.5px; }
+  .jp-ch { margin: 8px 0 0; gap: 6px; flex-wrap: wrap; } .jp-ch span { padding: 4px 8px; font-size: 11px; }
+  .jp-est { margin-top: 8px; padding: 4px 10px 4px 7px; font-size: 11.5px; white-space: nowrap; max-width: 100%; } .jp-est .est-l { display: none; } .jp-est .est-c { display: inline; }
+  @media (max-width: 380px) { .jp-est { font-size: 10.5px; } }
   .jp-nt { margin: 8px 0 0; padding: 3px 10px 3px 3px; } .jp-nt b { min-width: 36px; height: 28px; font-size: 17px; }
-  .jp-ring { grid-template-columns: auto 1fr; gap: 10px; } .jp-ring svg { width: 46px; height: 46px; } .jp-ring b { top: 14px; width: 46px; font-size: 15px; } .jp-ring b small { font-size: 9px; } .jp-ring span { font-size: 12px; text-align: left; }
+  .jp-ring { grid-template-columns: auto 1fr; gap: 10px; justify-items: start; align-items: center; text-align: left; } .jp-ring svg { width: 46px; height: 46px; } .jp-ring b { top: 14px; width: 46px; font-size: 15px; } .jp-ring b small { font-size: 9px; } .jp-ring span { font-size: 12px; text-align: left; justify-self: start; align-self: center; }
 }
 .jv-f { width: 72px; height: 72px; border-radius: 50% !important; border: 3px solid rgba(255,255,255,.85); object-fit: cover; flex: none; }
 .kp1 { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); display: grid; gap: 4px; }
