@@ -489,6 +489,7 @@ html body .pc-rk { border-radius: 50% !important; }
   .elp .pc-top { display: contents; } .elp .pc-fd { order: 1; } .elp .pc-ctl { order: 2; } .elp .pc-st { order: 3; } .elp .lu-cb { order: 4; }
   .elp .lu-cb li span { display: block; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
   .elp .lu-cb li span em { display: inline-block; margin-right: 5px; }
+  .elp .lu-cb li span .lu-nb, .elp .lu-cb li span .lu-g, .elp .lu-cb li span .lu-ta, .elp .lu-cb li span .lu-tr { margin-left: 5px; }   /* en bloque se pierde el hueco de la fila */
   .elp .lu-cb li { align-items: start; }
 }
 @media (max-width: 640px) {
