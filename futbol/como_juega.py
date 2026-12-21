@@ -254,13 +254,13 @@ def html_bloque(L: dict, na: str, nb: str) -> str:
     # el aspecto con el que se abre: donde más se separan los dos frente a la liga
     dif = [abs(a["p"][na] - a["p"][nb]) for a in asp]
     ini = max(range(len(asp)), key=lambda j: dif[j]) if asp else 0
-    chips = "".join(f"<button type='button' class='cj-ch{' on' if j == ini else ''}' data-cjb='{j}' aria-pressed='{'true' if j == ini else 'false'}'>{e(a['etq'])}</button>"
+    chips = "".join(f"<button type='button' class='cj-ch{' on ini' if j == ini else ''}' data-cjb='{j}' aria-pressed='{'true' if j == ini else 'false'}'>{e(a['etq'])}</button>"
                     for j, a in enumerate(asp))
     wins = "".join(f"<div class='cj-win' data-cj='{j}'{'' if j == ini else ' hidden'}>{_linea(a, na, nb)}</div>" for j, a in enumerate(asp))
     if est:
         j = len(asp)
         on = not asp
-        chips += f"<button type='button' class='cj-ch{' on' if on else ''}' data-cjb='{j}' aria-pressed='{'true' if on else 'false'}'>Según el marcador</button>"
+        chips += f"<button type='button' class='cj-ch{' on ini' if on else ''}' data-cjb='{j}' aria-pressed='{'true' if on else 'false'}'>Según el marcador</button>"
         wins += f"<div class='cj-win' data-cj='{j}'{'' if on else ' hidden'}>{_linea_marc(est, na, nb)}</div>"
     cols = ""
     for nm, lado in ((na, "h"), (nb, "a")):
@@ -284,8 +284,14 @@ CSS = """
 .cj { display: block; text-align: left; }
 .cj-h { margin: 0 0 8px; font: 700 10.5px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: left !important; }
 .cj-chs { display: flex; flex-wrap: wrap; gap: 7px; }
-.cj .cj-ch { min-height: 44px; padding: 8px 14px; background: #fff; border: 1px solid var(--line-2); border-radius: 0; box-shadow: none; font: 700 13.5px/1.2 var(--body); color: var(--navy); text-align: left; transition: background .15s, color .15s, transform .15s; }
-.cj .cj-ch:hover { transform: translateY(-1px); border-color: var(--navy); background: #fff; color: var(--navy); }
+.cj .cj-ch { min-height: 44px; padding: 8px 14px; background: #fff; border: 0; border-radius: 0; box-shadow: 0 1px 3px rgba(18,38,58,.16), 0 1px 1px rgba(18,38,58,.06); font: 700 13.5px/1.2 var(--body); color: var(--navy); text-align: left; transition: background .15s, color .15s, transform .15s; }
+.cj .cj-ch:hover { transform: translateY(-1px); background: #fff; color: var(--navy); box-shadow: 0 3px 8px rgba(18,38,58,.2); }
+/* 21/12/2026 · en el móvil, una fila que se desliza (como el índice) con el aspecto de apertura el primero */
+@media (max-width: 640px) {
+  .cj-chs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 3px 2px 8px; -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); mask-image: linear-gradient(90deg, #000 86%, transparent); }
+  .cj-chs::-webkit-scrollbar { display: none; }
+  .cj .cj-ch { flex: none; white-space: nowrap; } .cj .cj-ch.ini { order: -1; }
+}
 .cj .cj-ch.on { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: inset 0 -3px 0 var(--ambar, #f0b23e); }
 .cj .cj-ch:focus-visible { outline: 3px solid var(--ambar, #f0b23e); outline-offset: 2px; }
 .cj-wins { margin: 14px 0 12px; }
