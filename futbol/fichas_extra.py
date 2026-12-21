@@ -2508,9 +2508,10 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
         rows = ""
         for t in (home, away):
             L = list(dict.fromkeys(b.get("jugador") for b in bj if b.get("equipo") == t))
-            nombres = ", ".join(L[:3]) + (f" y {len(L) - 3} más" if len(L) > 3 else "")
+            # 21/12/2026: los nombres de las bajas se pueden pulsar (ficha del jugador)
+            nombres = ", ".join(R.jl(n_, t) for n_ in L[:3]) + (f" y {len(L) - 3} más" if len(L) > 3 else "")
             rows += (f"<div>{crests.img(t, 24)}<b data-n='{len(L)}'>{len(L)}</b>"
-                     f"<small>{e(nombres) if L else 'Sin bajas confirmadas'}</small></div>")
+                     f"<small>{nombres if L else 'Sin bajas confirmadas'}</small></div>")
         P["Los onces"] = f"<h5>Bajas</h5><div class='lc-bj'>{rows}</div>"
     # dónde se decide: el duelo en cifras y sus goleadores
     E = x.get("E") or {}
@@ -2595,10 +2596,11 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
     if len(P) < 3:
         return ""
     keys = [k for k in COL_SECC if k in P]
-    chips = "".join(f"<button type='button' data-t='{e(k)}'{' class=on' if i == 0 else ''}>{e(_COL_CORTO[k])}</button>" for i, k in enumerate(keys))
+    # 21/12/2026: fuera las etiquetas de arriba («Onces», «Cómo juegan»…): repetían el índice de apartados y robaban altura; la
+    # columna sigue cambiando sola al bajar por el texto
     pans = "".join(f"<div class='lc-p{' on' if i == 0 else ''}' data-t='{e(k)}'>{P[k]}</div>" for i, k in enumerate(keys))
     return (f"<aside class='lc-col' aria-label='Lo esencial del partido'><div class='lc-box'>{head}"
-            f"<nav class='lc-ch' aria-label='Partes del análisis'>{chips}</nav><div class='lc-v'>{pans}</div>{tk}</div></aside>")
+            f"<div class='lc-v'>{pans}</div>{tk}</div></aside>")
 
 
 def mini_marcas(r, inc: dict | None) -> list:
@@ -2766,11 +2768,10 @@ def columna_jugado_html(r, x: dict | None = None) -> str:
         if filas_t:
             tabla = f"<button type='button' class='lc-tb go-tab' data-go='clasif'><span class='lc-tk-t'>Cómo quedan</span>{filas_t}</button>"
     keys = list(P)
-    chips = "".join(f"<button type='button' data-t='{e(k)}'{' class=on' if i == 0 else ''}>{e({'Lo previsto y lo que pasó': 'La crónica', 'Lo que esperábamos y lo que pasó': 'Previsto y real', 'La previa': 'La previa'}[k])}</button>"
-                    for i, k in enumerate(keys))
+    # 21/12/2026: sin las etiquetas de arriba (repetían el índice de apartados de la pestaña y robaban altura)
     pans = "".join(f"<div class='lc-p{' on' if i == 0 else ''}' data-t='{e(k)}'>{P[k]}</div>" for i, k in enumerate(keys))
     return (f"<aside class='lc-col' aria-label='Lo esencial del partido'><div class='lc-box'>{head}"
-            f"<nav class='lc-ch' aria-label='Partes de la crónica'>{chips}</nav><div class='lc-v'>{pans}</div>{tabla}</div></aside>")
+            f"<div class='lc-v'>{pans}</div>{tabla}</div></aside>")
 
 
 COL_CSS = """
@@ -2783,7 +2784,11 @@ COL_CSS = """
   .lc-col { display: block; position: sticky; top: 132px; min-width: 0; }
 }
 .lc-col .lc-box { background: #fff; border-radius: 12px; box-shadow: 0 6px 22px rgba(18,38,58,.14); overflow: hidden; color: #1b2733;
-  max-height: calc(100vh - 148px); overflow-y: auto; scrollbar-width: thin; }
+  max-height: calc(100vh - 148px); display: flex; flex-direction: column; }
+/* 21/12/2026: la cabecera y «La recomendada» quedan siempre a la vista; lo que no cabe se desplaza en el medio */
+.lc-col .lc-box > .lc-hd, .lc-col .lc-box > .lc-tk, .lc-col .lc-box > .lc-tb { flex: 0 0 auto; }
+.lc-col .lc-box > .lc-v { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding-bottom: 24px;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), transparent); mask-image: linear-gradient(#000 calc(100% - 22px), transparent); }
 .lc-hd { position: relative; background: #12263a; color: #fff; padding: 12px 14px 14px; border-bottom: 3px solid #f0b23e; }
 .lc-hd.ft { background-image: linear-gradient(180deg, rgba(14,31,49,.30), rgba(14,31,49,.92)), var(--ft);
   background-size: auto, var(--bs, cover); background-position: 0 0, var(--bp, center); background-repeat: no-repeat; }
@@ -2918,6 +2923,16 @@ COL_CSS = """
 @keyframes lc-dash { from { stroke-dashoffset: 60; } }
 @keyframes lc-l { from { opacity: 0; transform: translateX(-26px); } }
 @keyframes lc-r { from { opacity: 0; transform: translateX(26px); } }
+/* 21/12/2026 (revisión): en Análisis, las tarjetas de «Dónde se decide» y «Cómo puede ir» en blanco con sombra (sin borde fino) y
+   «Qué vigilar en directo» sin amarillo pastel: etiqueta con raya ámbar y las ideas como casillas blancas con su raya */
+.ax .cx-c, .ax .es-c { border: 0 !important; border-radius: 0 !important; background: #fff !important;
+  box-shadow: 0 1px 2px rgba(18,38,58,.1), 0 8px 20px -16px rgba(18,38,58,.5) !important; }
+.ax .cx-c { box-shadow: inset 4px 0 0 var(--accent, #f0b23e), 0 1px 2px rgba(18,38,58,.1), 0 8px 20px -16px rgba(18,38,58,.5) !important; padding-left: 18px !important; }
+/* «Nuestra recomendación» de la ficha jugada: a todo el ancho (antes, un 55 % y la derecha vacía); las dos apuestas, una al lado de la otra */
+.ax .ax-rec .rc-card.rc-done, .ax-rec .rc-card.rc-done { max-width: none !important; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: stretch; }
+.ax .lx-vg { gap: 8px; }
+.ax .lx-vg > b { display: inline-block; padding-bottom: 3px; box-shadow: inset 0 -3px 0 #f0b23e; color: #12263a; margin-right: 8px; }
+.ax .lx-chip { background: #fff !important; color: #1b2733 !important; box-shadow: inset 3px 0 0 #f0b23e, 0 1px 2px rgba(18,38,58,.1), 0 4px 12px -8px rgba(18,38,58,.45); padding: 5px 10px 5px 13px; }
 """
 
 COL_JS = r"""<script>

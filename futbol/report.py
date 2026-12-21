@@ -3283,8 +3283,9 @@ def ficha_archivo(r, ko, sid: str, ps: pd.DataFrame, acta: str) -> str:
     out = []
     vid = video_html(r)   # los goleadores van en la cabecera, con su minuto (10/12/2026: no se repiten aquí)
     mv = mejor_html(r)
-    if vid or mv:
-        out.append(_cap("›", "Cómo fue", vid + mv, "ax-hero"))
+    if vid or mv:     # 21/12/2026: sin texto, el vídeo a todo el ancho o, si hay «El mejor del partido», este al lado (antes, la mitad en blanco)
+        out.append(_cap("›", "Cómo fue", (f"<div class='vc-dos'><div class='vc-txt'>{mv}</div>{vid}</div>" if vid and mv
+                                         else f"<div class='vc-solo'>{vid}</div>" if vid else mv), "ax-hero"))
     rt = _fx.linea_html(r, incidencias(r.match_id), jl)   # la línea del partido (14/12/2026: en vez de la carrera de tiros)
     ms = match_stats_html(r, bare=True)
     # 21/12/2026 (boceto C aprobado): la línea, las cifras y los onces, en un solo bloque «El partido». Pesa unos KB por partido:
@@ -4923,18 +4924,20 @@ def team_facts(team: str, before, venue: str = "") -> list[str]:
     facts = []
     # 13/12/2026: si la racha viene de la temporada pasada, se dice (el Málaga «19 sin ganar» aquí y 16 en Rachas)
     _pasada = lambda n: " contando la temporada pasada" if 0 < n <= len(seq) and seq[-n][3] != seq[-1][3] else ""
+    # 21/12/2026: «Encadena siete victorias seguidas» y «Lleva siete partidos sin perder» era el mismo hecho dicho dos veces: si las
+    # dos rachas son los mismos partidos, sale solo la más fuerte (la de victorias o la de derrotas)
     c = run(lambda t: t[0] >= t[1])
-    if c >= 3:
+    cw = run(lambda t: t[0] > t[1])
+    if c >= 3 and not (cw >= 3 and cw == c):
         facts.append((c, f"Lleva {c} partidos sin perder{_pasada(c)}"))
-    c = run(lambda t: t[0] > t[1])
-    if c >= 3:
-        facts.append((c + 1, f"Encadena {c} victorias seguidas{_pasada(c)}"))
+    if cw >= 3:
+        facts.append((cw + 1, f"Encadena {cw} victorias seguidas{_pasada(cw)}"))
     c = run(lambda t: t[0] <= t[1])
-    if c >= 3:
+    cl = run(lambda t: t[0] < t[1])
+    if c >= 3 and not (cl >= 3 and cl == c):
         facts.append((c, f"Lleva {c} partidos sin ganar{_pasada(c)}"))
-    c = run(lambda t: t[0] < t[1])
-    if c >= 3:
-        facts.append((c + 1, f"Viene de {c} derrotas seguidas{_pasada(c)}"))
+    if cl >= 3:
+        facts.append((cl + 1, f"Viene de {cl} derrotas seguidas{_pasada(cl)}"))
     c = run(lambda t: t[0] > 0)
     if c >= 4:
         facts.append((c - 1, f"Ha marcado en sus últimos {c} partidos{_pasada(c)}"))
@@ -5172,7 +5175,7 @@ def estado_html(home: str, away: str, before, actual: str = "") -> str:
                 f"<span class='es-mv' title='{'En casa' if y['home'] else 'Fuera'}'></span>"   # el dibujo va en el CSS (pesa menos)
                 f"<b>{y['hg']}-{y['ag']}</b><small>{y['date']:%d/%m}</small></a>" for y in ML)
             pos += f"<div class='es-pop' hidden><h6></h6><div class='es-mts'>{filas}</div></div>"
-        emp = f"<p class='es-e'>Empates: <b>{g['e']}</b> de {g['pj']}</p>" if g and g["pj"] else ""
+        emp = f"<p class='es-e'>Empates: <b>{g['e']}</b> de {g['pj']} en Liga</p>" if g and g["pj"] else ""
         try:
             from . import todas
             cps = "".join(f"<li class='{'si' if c['ok'] is True else 'no' if c['ok'] is False else ''}'><span>{e({'Copa': 'Copa del Rey'}.get(c['comp'], c['comp']))}</span>"
@@ -6251,13 +6254,37 @@ def lineup_card(home: str, away: str, xi: dict, names: dict, formation: dict, ti
     return f"<div class='panel lu-card'><h3>{e(title)}</h3>{body}</div>"
 
 
+_XG_TIROS: dict = {}
+
+
+def xg_tiros(r):
+    """(xG local, xG visitante) del partido jugado calculados con sus tiros (los de la crónica y la lectura: «generó 2,2 goles
+    esperados»). 21/12/2026: «El partido» daba 2,3 (el dato de la fuente) y la crónica, 2,2; ahora dan lo mismo. Sin tiros,
+    el dato de la fuente."""
+    g = lambda k: getattr(r, k, None)
+    fb = (g("hxg"), g("axg"))
+    try:
+        if not _XG_TIROS:
+            from . import lectura as _le
+            T = _le.team_match_table()
+            for x in T.itertuples():
+                if x.xg == x.xg:
+                    _XG_TIROS[(x.match_id, x.side)] = float(x.xg)
+        h, a = _XG_TIROS.get((r.match_id, "home")), _XG_TIROS.get((r.match_id, "away"))
+        if h is not None and a is not None:
+            return h, a
+    except Exception:
+        pass
+    return fb
+
+
 def match_stats_html(r, bare: bool = False) -> str:
     """El partido en cifras: lo que hizo cada equipo, en barras enfrentadas."""
     g = lambda k: getattr(r, k, None)
     rows = [("Tiros", g("hs"), g("as_")), ("Tiros a puerta", g("hst"), g("ast")), ("Posesión %", g("hposs"), (100 - g("hposs")) if g("hposs") == g("hposs") and g("hposs") is not None else None),
             ("Córners", g("hc"), g("ac")), ("Faltas", g("hf"), g("af")),
             ("Tarjetas", (g("hy") or 0) + (g("hr") or 0) if g("hy") == g("hy") else None, (g("ay") or 0) + (g("ar") or 0) if g("ay") == g("ay") else None),
-            ("Goles esperados (xG)", g("hxg"), g("axg"))]
+            ("Goles esperados (xG)", *xg_tiros(r))]
     out = []
     for lab, a, b in rows:
         if a is None or b is None or a != a or b != b:
@@ -7886,6 +7913,10 @@ def match_views(res) -> tuple[str, str]:
                 _vh, _va = (_EG.get(r.home) or {}).get(_k), (_EG.get(r.away) or {}).get(_k)
                 if _vh is not None and _va is not None and _vh == _vh and _va == _va:
                     _E[_a], _E[_b] = float(_vh), float(_va)
+            # 21/12/2026: la posesión también es la de la lectura («Lo que esperamos» daba 55/45 y «Cifras previstas» 56/44)
+            _pa_ = (lectura_memo(r.match_id) or {}).get("guion", {}).get("posesion_a")
+            if _pa_ is not None and _pa_ == _pa_:
+                _E["hposs"] = float(_pa_)
         except Exception:
             pass
         _je.registrar(r.match_id, _E)   # «Previsiones de la jornada» usa las mismas cifras esperadas que la cabecera
@@ -8360,8 +8391,9 @@ def lectura_html(match_id: str, played: bool = False, partes: bool = False, pg=N
         # 20/12/2026 (C11): la barra lleva su rótulo («Si marca primero: gana 72 %, empata 20 %, pierde 8 %»), con los tres sumando 100
         q3 = pct3([v for _, v, _ in segs])
         rot = f"<small class='lx-cbt'>Si marca primero: gana {q3[0]} %, empata {q3[1]} %, pierde {q3[2]} %</small>"
-        return ("<span class='lx-cbw'>" + rot + "<span class='lx-cb'>" + "".join(f"<i class='{k}' style='width:{100 * v:.1f}%' title='{e(t)}: {100 * v:.0f} %'>"
-                                                  f"{f'{100 * v:.0f}%' if v >= .12 else ''}</i>" for t, v, k in segs) + "</span></span>")
+        # 21/12/2026: las cifras de dentro de la barra son las mismas del rótulo (con el reparto que suma 100), no otro redondeo
+        return ("<span class='lx-cbw'>" + rot + "<span class='lx-cb'>" + "".join(f"<i class='{k}' style='width:{100 * v:.1f}%' title='{e(t)}: {q} %'>"
+                                                  f"{f'{q}%' if v >= .12 else ''}</i>" for (t, v, k), q in zip(segs, q3)) + "</span></span>")
     # «Marca primero» y «Sin goles» con las cifras del mercado «Primer gol» cuando se conocen (las mismas que «El partido en 30 segundos»)
     def _pesc(x):
         if pg and all(v == v for v in pg):
@@ -8564,7 +8596,10 @@ def resumen_jugado_html(r, d, sc_, lu: str, rec: str = "", pc: str = "") -> str:
     if cf and vid:      # el texto y, al lado (debajo en el móvil), el vídeo
         out.append(_cap("›", "Cómo fue", f"<div class='vc-dos'><div class='vc-txt'>{cf}{mv}</div>{vid}</div>", "ax-hero"))
     elif cf or vid or mv:     # 20/12/2026 (C18): sin crónica todavía, el vídeo va a todo el ancho (antes, medio bloque en blanco)
-        out.append(_cap("›", "Cómo fue", f"{cf}{f'<div class=vc-solo>{vid}</div>' if vid and not cf else vid}{mv}", "ax-hero"))
+        if vid and mv and not cf:   # 21/12/2026: con «El mejor del partido», este al lado del vídeo
+            out.append(_cap("›", "Cómo fue", f"<div class='vc-dos'><div class='vc-txt'>{mv}</div>{vid}</div>", "ax-hero"))
+        else:
+            out.append(_cap("›", "Cómo fue", f"{cf}{f'<div class=vc-solo>{vid}</div>' if vid and not cf else vid}{mv}", "ax-hero"))
     n = 1
     if pc:     # 21/12/2026 (boceto C, aprobado): la línea, las cifras y los onces, en un solo bloque «El partido»
         out.append(_pcm.seccion(_sys.modules[__name__], pc, r.match_id, n)); n += 1
@@ -9179,7 +9214,7 @@ RELDATE_JS = r"""<script>
       const aqui = Intl.DateTimeFormat().resolvedOptions().timeZone, a = f(aqui), es = f("Europe/Madrid");
       if (a.hour === es.hour && a.minute === es.minute) return;
       const dia = a.weekday !== es.weekday ? a.weekday.replace(".", "") + " " : "";
-      x.innerHTML = "Tu hora <b>" + dia + a.hour + ":" + a.minute + "</b> · En España " + es.hour + ":" + es.minute;
+      x.innerHTML = "<span class='tz-p'>Tu hora <b>" + dia + a.hour + ":" + a.minute + "</b></span><span class='tz-s'> · </span><span class='tz-p'>En España " + es.hour + ":" + es.minute + "</span>";   // cada hora entera (21/12/2026)
       x.hidden = false;
     } catch (e) {}
   });
@@ -10109,10 +10144,45 @@ POS_XY = {"G": (5, 50), "SW": (14, 50), "CD": (18, 50), "CD-L": (19, 64), "CD-R"
 
 
 
+def _sin_modelo(t: str) -> str:
+    """Previas selladas antiguas que dicen «el modelo da un 58 % a la Real, un 23 % al empate…» (21/12/2026, revisión): en lo
+    público no hay «el modelo» ni porcentajes del 1 X 2 en el texto. Solo cómo se enseña, el texto sellado no se toca: la frase
+    con el reparto del 1 X 2 se quita y en las demás «el modelo» se dice en primera persona o como «nuestro cálculo»."""
+    import re as _re
+    out = []
+    for ln in t.split("\n"):
+        if _re.search(r"\bmodelo\b", ln, _re.I):
+            fr = _re.split(r"(?<=[.!?])\s+", ln)
+            # las frases con el reparto del 1 X 2 («un 23 % al empate», «a la victoria local») salen
+            fr = [x for x in fr if not (_re.search(r"\bmodelo\b", x, _re.I) and _re.search(
+                r"%\s+(?:al|del|para el|a la|de la)\s+(?:empate|victoria)|%\s+(?:a|para)\s+(?:la\s+)?victoria|reparte el partido|\bX\b"
+                r"|opciones de ganar|%\s+de\s+(?:opciones|victoria)|apartarse de", x, _re.I))]
+            ln = " ".join(fr)
+            if not ln.strip() or _re.fullmatch(r"[-\s*]*", ln):
+                continue
+            for a, b in ((r"\b([Ee])l modelo da\b", lambda m: "Damos" if m.group(1) == "E" else "damos"),
+                         (r"\b([Ee])l modelo espera\b", lambda m: "Esperamos" if m.group(1) == "E" else "esperamos"),
+                         (r"\b([Ee])l modelo ve\b", lambda m: "Vemos" if m.group(1) == "E" else "vemos"),
+                         (r"\b([Ee])l modelo le baja\b", lambda m: "Le bajamos" if m.group(1) == "E" else "le bajamos"),
+                         (r"\b([Ee])l modelo baja\b", lambda m: "Bajamos" if m.group(1) == "E" else "bajamos"),
+                         (r"\b([Ee])l modelo sube\b", lambda m: "Subimos" if m.group(1) == "E" else "subimos"),
+                         (r"\bMercado y modelo\b", lambda m: "Mercado y nuestras cifras"),
+                         (r"\bModelo y mercado\b", lambda m: "Nuestras cifras y el mercado"),
+                         (r"\bModelo con el once\b", lambda m: "Nuestras cifras con el once"),
+                         (r"\b([Ee])l modelo\b", lambda m: "Nuestro cálculo" if m.group(1) == "E" else "nuestro cálculo"),
+                         (r"\b([Dd])el modelo\b", lambda m: m.group(1) + "e nuestro cálculo"),
+                         (r"\b([Aa])l modelo\b", lambda m: m.group(1) + " nuestro cálculo")):
+                ln = _re.sub(a, b, ln)
+        out.append(ln)
+    return "\n".join(out)
+
+
 def _texto_publico(t: str) -> str:
     """Lo que se publica de una previa sellada no habla de simulaciones («menos IA en las frases», 12/12/2026): «en el
     29 % de las simulaciones» se lee «en el 29 % de los casos». El texto sellado no se toca; solo cómo se enseña."""
     import re as _re
+    if isinstance(t, str) and _re.search(r"\bmodelo\b", t, _re.I):
+        t = _sin_modelo(t)
     if not isinstance(t, str) or "simulaci" not in t:
         return t
     t = _re.sub(r"\b([Dd]e cada \w+) simulaciones\b", r"\1 veces", t)
@@ -10482,9 +10552,19 @@ _TESIS_NOTA_CLAUSULA = re.compile(r"(?:\s*;\s*|\s+)(va\s+(?:algo\s+|un\s+punto\s
 _TESIS_NOTA_PAREN = re.compile(r"\s*\(((?:algo|un\s+punto)\s+(?:menos|m[aá]s)\s+que\s+el\s+modelo[^)]*)\)\s*\.?\s*$", re.I)
 
 
+_TESIS_NOTA_ANY = re.compile(r"\bmodelo\b|\bpor\s+(?:debajo|encima)\s+de\s+lo\s+(?:que|esperado)\b", re.I)
+
+
 def tesis_texto(texto: str) -> tuple[str, str]:
     """(texto público de la tesis, nota de proceso quitada o «»)."""
     t = (texto or "").strip()
+    # 21/12/2026: por frases: la primera es la tesis; las siguientes que hablan de la confianza frente al modelo son la nota
+    fr = re.split(r"(?<=[.!?])\s+", t)
+    if len(fr) > 1:
+        notas = [x for x in fr[1:] if _TESIS_NOTA_ANY.search(x)]
+        if notas:
+            resto = [fr[0]] + [x for x in fr[1:] if x not in notas]
+            return " ".join(resto).strip(), " ".join(notas).strip()
     for rx in (_TESIS_NOTA_FRASE, _TESIS_NOTA_CLAUSULA, _TESIS_NOTA_PAREN):
         m = rx.search(t)
         if m:

@@ -295,6 +295,15 @@ def bloque_html(R, *, home: str, away: str, score, xi: dict, names: dict, fm: di
 
 # ------------------------------------------------------------------------------------------------------------ adaptadores
 
+def _xg(r):
+    """El xG de los tiros, el mismo que cita la crónica (21/12/2026); si no hay, el de la fuente."""
+    try:
+        from . import report as R
+        return R.xg_tiros(r)
+    except Exception:
+        return getattr(r, "hxg", None), getattr(r, "axg", None)
+
+
 def cifras(r, paradas: bool = False) -> list:
     """Las filas de cifras de un partido: (nombre, local, visitante, texto local, texto visitante). Salen las que traen dato."""
     g = lambda k: getattr(r, k, None)
@@ -306,7 +315,7 @@ def cifras(r, paradas: bool = False) -> list:
     t_h = (g("hy") or 0) + (g("hr") or 0) if ok(g("hy")) else None
     t_a = (g("ay") or 0) + (g("ar") or 0) if ok(g("ay")) else None
     spec = [("Tiros", g("hs"), g("as_"), num), ("Tiros a puerta", g("hst"), g("ast"), num),
-            ("Posesión", pos, (100 - pos) if ok(pos) else None, pc), ("Goles esperados (xG)", g("hxg"), g("axg"), dec),
+            ("Posesión", pos, (100 - pos) if ok(pos) else None, pc), ("Goles esperados (xG)", *_xg(r), dec),
             ("Córners", g("hc"), g("ac"), num), ("Faltas", g("hf"), g("af"), num), ("Tarjetas", t_h, t_a, num)]
     if paradas:
         spec.append(("Paradas", g("hsv"), g("asv"), num))
