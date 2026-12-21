@@ -810,7 +810,9 @@ def fm_i(k: str, ult: bool, n: int, rival: str, gf: int, ga: int, casa: bool, fe
     del escudo del rival (19/12/2026, pedido: «poner el escudo del rival» en el globo)."""
     import html as _h
     verbo = {"G": "Ganó", "E": "Empató", "P": "Perdió"}[k]
-    lab = f"{'Último partido: ' if ult else ''}{verbo} {gf}-{ga} {'contra' if casa else 'en el campo de'} {rival} ({fecha})"
+    from . import nombres as _N     # 21/12/2026: con su artículo, como la tira de la ficha de equipo («contra el Rayo», «en el campo del Celta»)
+    dnd = f"contra {_N.el(rival)}" if casa else f"en el campo {_N.del_(rival)}"
+    lab = f"{'Último partido: ' if ult else ''}{verbo} {gf}-{ga} {dnd} ({fecha})"
     return (f"<i class='f{k}{' ult' if ult else ''}' data-l='{ {'G': 'V', 'E': 'E', 'P': 'D'}[k]}' data-n='{n}' data-r='{_h.escape(rival, True)}'"
             f" data-s='{gf}-{ga}' data-c='{'c' if casa else 'f'}' data-d='{fecha}'{f' data-p={chr(39)}{href}{chr(39)}' if href else ''}{f" data-k='{cr}'" if cr else ''}"
             f" role='img' aria-label='{_h.escape(lab, True)}'></i>")
@@ -1006,9 +1008,11 @@ i.lu-ta, i.lu-tr { display: inline-block; flex: none; width: 8px; height: 11px; 
 i.lu-tr { background: #d7261e; }
 i.lu-g { display: inline-block; flex: none; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle, #12263a 0 2.2px, #fff 2.6px); box-shadow: inset 0 0 0 1.5px #12263a; vertical-align: -1px; }
 i.lu-g + i.lu-g { margin-left: 2px; }
+.fh-tz .tz-p { white-space: nowrap; }
 /* cabecera «Estadio» en el móvil: «Tu hora…» y la fecha del partido jugado no se montan sobre las rachas ni el marcador */
 @media (max-width: 640px) {
   .fh-c .fh-tz { max-width: 118px; margin-inline: auto; font-size: 10.5px !important; line-height: 1.3; }
+  .fh-c .fh-tz .tz-p { display: block; white-space: nowrap; } .fh-c .fh-tz .tz-s { display: none; }   /* cada hora en su línea, entera (21/12/2026) */
   .fh-c .hsc { margin-bottom: 6px; } .fh-c small { line-height: 1.25; }
 }
 /* «Sigue a tu equipo»: la × en la misma línea que el desplegable, y en Equipos no se repite el selector mientras la franja lo enseña */

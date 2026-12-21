@@ -41,6 +41,8 @@ def _fila(m: mk.Market, d: dict, nm, cap: int = CAP, nota: str = "", tag: bool =
     ver = ""
     if total > cap:
         orden = sorted(orden, key=lambda i: -ops[i][1])
+        if m.key == "MARCADOR" and any(c == "otro" for c, _, _ in m.outcomes):   # 21/12/2026: «Otro» no es un marcador: 25 marcadores y «Otro»
+            nota = nota or f"Los {cap} marcadores más probables de {total - 1}, más «Otro»"
         nota = nota or f"Los {cap} más probables de {total}"
         if not ver_mas:
             orden = orden[:cap]   # sin «Ver las N»: solo las que se enseñan
