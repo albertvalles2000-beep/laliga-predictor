@@ -236,8 +236,10 @@ def _ts(s: str | None) -> pd.Timestamp | None:
 
 
 # Interinos que Wikidata no marca como tales (pedido por el usuario el 20/12/2026): por Q del entrenador.
-# Voro (Salvador González Marco) siempre fue interino en el Valencia.
-INTERINOS_Q = {"Q460497"}
+# Voro (Salvador González Marco) siempre fue interino en el Valencia. En el Elche (21/12/2026, confirmado por el usuario), los
+# de un partido entre dos entrenadores: Pablo Manusovich y Sergio Mantecón (noviembre de 2021), Alberto Gallego (octubre de 2022)
+# y otra vez Mantecón (noviembre de 2022).
+INTERINOS_Q = {"Q460497", "Q7454313", "Q96624646", "Q130903735"}
 
 
 def _interino(x: dict) -> bool:
