@@ -1255,12 +1255,16 @@ def _lineas_temporada(h: str, M: pd.DataFrame, tab: dict) -> str:
                 f"el más fácil, el de {TX._eq(f)} ({fm(c['dif'][f], 2)}).")
     except Exception as ex:
         print(f"[aviso] línea del calendario: {ex}")
+    # 21/12/2026 (P8): «La carrera por arriba» y «La tabla en el tiempo» son las dos vistas (Puntos / Puestos) de «La liga jornada a
+    # jornada». Cada vista ya trae su línea de Primera (`pl-res`); la de aquí solo entra si la vista no la lleva. «Goles y forma» y
+    # «Puntos remontados» ya no son bloques de Temporada (son cifras de «Equipos en cifras»), así que sus líneas se quitan.
+    pane = {}
     try:      # la carrera por arriba: quién lidera y cuánto lleva
         o = sorted(tab, key=lambda t: tab[t][0])
         l1, l2 = o[0], o[1]
         d = tab[l1][1] - tab[l2][1]
-        L["La carrera por arriba"] = (f"{TX._eq(l1)} lidera con {tab[l1][1]} puntos, {d} más que {TX._eq(l2)}." if d
-                                      else f"{TX._eq(l1)} y {TX._eq(l2)} empatan arriba con {tab[l1][1]} puntos.")
+        pane["puntos"] = (f"{TX._eq(l1)} lidera con {tab[l1][1]} puntos, {d} más que {TX._eq(l2)}." if d
+                          else f"{TX._eq(l1)} y {TX._eq(l2)} empatan arriba con {tab[l1][1]} puntos.")
     except Exception as ex:
         print(f"[aviso] línea de la carrera por arriba: {ex}")
     season, p, eqs = TX._temporada(M)
@@ -1271,70 +1275,78 @@ def _lineas_temporada(h: str, M: pd.DataFrame, tab: dict) -> str:
             p0, p1 = pos(cortes[0][1]), pos(cortes[-1][1])
             t = max(p1, key=lambda q: (p0.get(q, 99) - p1[q], -p1[q]))
             if p0.get(t, 99) - p1[t] > 0:
-                L["La tabla en el tiempo"] = f"La mayor subida es la de {TX._eq(t)}: del {p0[t]}.º al {p1[t]}.º desde la {cortes[0][0].replace('J', 'jornada ')}."
+                pane["puestos"] = f"La mayor subida es la de {TX._eq(t)}: del {p0[t]}.º al {p1[t]}.º desde la {cortes[0][0].replace('J', 'jornada ')}."
     except Exception as ex:
         print(f"[aviso] línea de la tabla en el tiempo: {ex}")
-    try:      # goles y forma: la cabeza de cada lista
-        gf, ga, pj, pts = {}, {}, {}, {}
-        for r in p.itertuples():
-            for t, a_, b_ in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
-                gf[t] = gf.get(t, 0) + a_; ga[t] = ga.get(t, 0) + b_; pj[t] = pj.get(t, 0) + 1
-                pts.setdefault(t, []).append(3 if a_ > b_ else (1 if a_ == b_ else 0))
-        form = {t: sum(v[-5:]) for t, v in pts.items()}
-        at = max(gf, key=lambda t: gf[t] / pj[t]); df = min(ga, key=lambda t: ga[t] / pj[t]); fo = max(form, key=lambda t: form[t])
-        L["Goles y forma"] = (f"Más goleadora: {TX._eq(at)}, {fm(gf[at] / pj[at])} goles por partido. Menos goleada: {TX._eq(df)}, {fm(ga[df] / pj[df])}. "
-                              f"En forma: {TX._eq(fo)}, {form[fo]} puntos en los últimos 5.")
-    except Exception as ex:
-        print(f"[aviso] línea de goles y forma: {ex}")
-    try:      # quién más remonta
-        G = TX._goles(p)
-        R_ = TX._remontadas(p, G, eqs)
-        o = {t: i for i, t in enumerate(TX._tabla(p, eqs)[0])}
-        g = min(R_, key=lambda t: (-R_[t]["g"], o.get(t, 99)))
-        if R_[g]["g"]:
-            L["Puntos remontados y puntos que se escapan"] = f"La que más remonta es {TX._eq(g)}: {TX._pl(R_[g]['g'], 'punto', 'puntos')} sumados yendo por detrás."
-    except Exception as ex:
-        print(f"[aviso] línea de remontadas: {ex}")
+    if "<section id=\"t-liga\">" not in h:
+        print("[aviso] Temporada de Liga F: no hay bloque «La liga jornada a jornada» (t-liga)")
+    for k, txt in pane.items():
+        ini = f"<div class='lj-p' data-v='{k}'"
+        i = h.find(ini)
+        if i < 0:
+            print(f"[aviso] Temporada de Liga F: la vista «{k}» de «La liga jornada a jornada» no existe; sin su línea")
+            continue
+        j = h.find(">", i) + 1
+        if not h.startswith("<p class='pl-res'>", j):
+            h = h[:j] + f"<p class='pl-res'>{txt}</p>" + h[j:]
     for tit, txt in L.items():
         k = f"<h2>{tit}</h2></div>"
         if k in h:
-            h = h.replace(k, k + f"<p class='pl-res'>{txt}</p>", 1)
+            i = h.find(k) + len(k)
+            if not h.startswith("<p class='pl-res'>", i):     # Primera ya trae su línea: no se repite
+                h = h[:i] + f"<p class='pl-res'>{txt}</p>" + h[i:]
+        else:
+            print(f"[aviso] Temporada de Liga F: no encuentro el título «{tit}» para poner su línea")
     return h
 
 
-_EST_MENU = {"jugadores": "Jugadoras", "rematadores": "Rematadoras", "carrera": "Carrera del pichichi", "trofeos": "Trofeos", "forma": "En forma",
-             "records": "Récords", "mapa": "Tiros", "porteros": "Porteras", "evitados": "Goles evitados", "comparador": "Comparador", "equipos": "Equipos"}
+# 21/12/2026: Estadísticas son Jugadores · Equipos en cifras · Porteros · Trofeos · En forma · Tiros. Liga F no tiene Trofeos (el Zamora y el
+# Zarra son de las ligas de hombres): la carrera del pichichi sale sola (`est-carrera`). Sin goles evitados ni mapa de tiros (ESPN no da
+# dónde fue cada tiro ni los tiros de cada portera), esas vistas no salen
+_EST_MENU = {"jugadores": "Jugadoras", "equipos": "Equipos", "porteros": "Porteras", "carrera": "Carrera del pichichi", "trofeos": "Trofeos",
+             "forma": "En forma", "tiros": "Tiros"}
 
 
 def _estadisticas_orden(h: str) -> str:
-    """Estadísticas de Liga F (20/12/2026): la tabla completa de porteras, plegada debajo del «muro» (se repetía la misma lista dos
-    veces seguidas), y el menú de la página con todos los apartados y en el mismo orden en que salen."""
-    from .tema import pleg as _pleg
-    i0 = h.find('<section class="panel st-sec" id="est-porteros">')
-    if i0 >= 0:
-        i1 = h.find('<div class="tblw">', i0)
-        i2 = h.find("</section>", i1) if i1 >= 0 else -1
-        if i1 >= 0 and i2 > i1:
-            h = h[:i1] + _pleg("Ver la tabla completa", h[i1:i2]) + h[i2:]
-            h = h.replace("Debajo, la tabla con todas las porteras.", "La tabla con todas las porteras, plegada debajo.", 1)
-    m = re.search(r"<nav class='st-nav'>.*?</nav>", h)
+    """Estadísticas de Liga F: el menú de la página con todos los apartados que salen, en su orden y en femenino; lo que Primera
+    tiene y aquí no (goles evitados, mapa de tiros) no puede quedar vacío ni a medias."""
+    if "id='est-porteros'" not in h and 'id="est-porteros"' not in h:
+        print("[aviso] Estadísticas de Liga F: no hay bloque de Porteras")
+    elif "Goles evitados" in h or "pt-tabs" in h:
+        print("[aviso] Estadísticas de Liga F: «Goles evitados» sale en Liga F; no debería (ESPN no da los tiros de cada portera)")
+    if "Mapa de tiros" in h:
+        print("[aviso] Estadísticas de Liga F: «Mapa de tiros» sale en Liga F; no debería (ESPN no da dónde fue cada tiro)")
+    if "Debajo, la tabla con todas las porteras." in h:
+        h = h.replace("Debajo, la tabla con todas las porteras.", "La tabla con todas las porteras, plegada debajo.", 1)
+    elif "plegada debajo" not in h:
+        print("[aviso] Estadísticas de Liga F: no encuentro la frase «Debajo, la tabla con todas las porteras.»")
+    h = re.sub(r"entre los (\d+) jugadoras con", r"entre las \1 jugadoras con", h)
+    m = re.search(r"<nav class='st-nav'[^>]*>.*?</nav>", h)
     if m:
         ids = re.findall(r"""<section[^>]*\bid=["']est-([\w-]+)["']""", h[m.end():])
         orden = [k for k in dict.fromkeys(ids) if k in _EST_MENU]
-        nav = "<nav class='st-nav'>" + "".join(f"<a href='#est-{k}'>{_EST_MENU[k]}</a>" for k in orden) + "</nav>"
+        sin = [k for k in dict.fromkeys(ids) if k not in _EST_MENU]
+        if sin:
+            print(f"[aviso] Estadísticas de Liga F: apartados sin nombre en el menú: {sin}")
+        nav = "<nav class='st-nav' aria-label='Apartados de Estadísticas'>" + "".join(f"<a href='#est-{k}'>{_EST_MENU[k]}</a>" for k in orden) + "</nav>"
         h = h[:m.start()] + nav + h[m.end():]
+    else:
+        print("[aviso] Estadísticas de Liga F: no encuentro el menú de apartados (st-nav)")
     return h
 
 
-def _cambia(h: str, pares) -> str:
+def _cambia(h: str, pares, donde: str = "", avisa: tuple = ()) -> str:
+    """Sustituye en bloque. Las anclas de `avisa` (las que dependen de títulos o textos de Primera) dicen en la compilación si ya no
+    se encuentran, para que un cambio de Primera no deje a Liga F en masculino sin que nadie lo vea."""
     for a, b in pares:
+        if avisa and a in avisa and a not in h:
+            print(f"[aviso] Liga F ({donde}): no encuentro «{a[:60]}» para ponerlo en femenino")
         h = h.replace(a, b)
     return h
 
 
 # textos de Primera que en Liga F van en femenino o con sus zonas
 FEMENINO_EST = [(">Jugadores<", ">Jugadoras<"), (">Porteros<", ">Porteras<"), (">Jugador<", ">Jugadora<"), (">Portero<", ">Portera<"),
-                ("'#est-jugadores'>Jugadores", "'#est-jugadores'>Jugadoras"), ("'#est-porteros'>Porteros", "'#est-porteros'>Porteras"),
                 ("Porteros con 450 minutos o más", "Porteras con 450 minutos o más"), ("El de mejor porcentaje de paradas", "La de mejor porcentaje de paradas"),
                 ("Los rematadores", "Las rematadoras"), ("Ver los rematadores", "Ver las rematadoras"), ("Ocultar los rematadores", "Ocultar las rematadoras"),
                 ("Los más certeros", "Las más certeras"), ("jugadores con 15 tiros o más", "jugadoras con 15 tiros o más"),
@@ -1370,6 +1382,7 @@ def _posiciones_fem(h: str) -> str:
     return h
 
 
+_EST_AVISA = tuple(a for a, _ in FEMENINO_EST if a not in {x for x, _ in FEMENINO_TODO})
 LIGAF_TEMP = [("Campeón ", "Campeona "), ("Top 4 ", "Champions "), ("de ser campeón", "de ser campeona"),
               ("quedar entre los cuatro primeros", "quedar entre los tres primeros (las plazas de la Champions)")]
 
@@ -1437,12 +1450,12 @@ def build() -> str:
                 c_t.append((pv(S_.campeon.iloc[1]), f"{_corto(S_.equipo.iloc[1])}, campeona"))
             D_ = sim.sort_values("descenso", ascending=False)
             c_t.append((pv(D_.descenso.iloc[0]), f"{_corto(D_.equipo.iloc[0])}, descenso"))
-        temporada = _cambia(R.temporada_html(M, sim), LIGAF_TEMP)
+        temporada = _cambia(R.temporada_html(M, sim), LIGAF_TEMP, "Temporada", tuple(a for a, _ in LIGAF_TEMP))
         temporada = _lineas_temporada(_ley_lf(temporada), M, tab)
         st_temp = R.vstage(temp_n, "La <b>temporada</b>", c_t)
         # Estadísticas
         st_est = R.vstage(temp_n, "Las <b>estadísticas</b>", R.est_cifras(M), wide=True)
-        est = _cambia(R.estadisticas_html(M), FEMENINO_EST)   # «Equipos en cifras» sale con lo que haya (sin xG ni centros: no hay dato)
+        est = _cambia(R.estadisticas_html(M), FEMENINO_EST, "Estadísticas", _EST_AVISA)   # «Equipos en cifras» sale con lo que haya (sin xG ni centros: no hay dato)
         est = _estadisticas_orden(est)
         # Equipos
         usadas = int(ps[ps.minutes > 0].player_id.nunique()) if len(ps) else 0
