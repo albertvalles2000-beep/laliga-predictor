@@ -456,3 +456,7 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
     arrastra (marcador, goles, tarjetas y cambios sobre el campo; empieza en el 90' y solo se reproduce al pulsar «Ver el
     partido»), las cifras al lado y los cambios debajo. Sustituye a «La línea del partido», «El partido en cifras», «Los
     onces» y «Los cambios» en un solo bloque.
+- Iconos de estado junto al nombre (21/12/2026, boceto «Icono de apercibido», elegida la C): lo que le pasa al jugador
+  antes del partido va en **círculo** —«!» azul marino sobre ámbar si está a una amarilla de la sanción, «S» blanca
+  sobre granate si está sancionado, «+» blanco sobre rojo si está lesionado—; las **tarjetas rectangulares** quedan solo
+  para lo que pasó en el partido. No se vuelve a la tarjeta como icono de apercibido o sancionado.
