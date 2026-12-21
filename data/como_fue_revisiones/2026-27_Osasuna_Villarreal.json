@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_Osasuna_Villarreal",
+  "huella": "2b5238a34a6966da763dd1ef38aff357ecb63d8894c9ab7ed900b39ae8d765ce",
+  "hecha": "2026-12-21T08:55:34.051834+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Osasuna se adelantó en el 5' con un gol de Aimar Oroz",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Osasuna 5', Aimar Oroz",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal remontó antes del descanso",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: descanso 1-3, final 1-3",
+      "correccion": ""
+    },
+    {
+      "texto": "Carlos Romero empató en el 8'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Villarreal 8'; crónica y cronología: Carlos Romero",
+      "correccion": ""
+    },
+    {
+      "texto": "Mikautadze marcó dos goles en cuatro minutos, en el 31' y el 35'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Villarreal 31', 35'; Mikautadze (2)",
+      "correccion": ""
+    },
+    {
+      "texto": "Boyomo vio la roja en el 45+5'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cabecera: expulsado Enzo Boyomo; crónica y cronología: 45'+5'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal subió al 5.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: antes 8.º, después 5.º",
+      "correccion": ""
+    },
+    {
+      "texto": "Con cuatro victorias seguidas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Villarreal, 4 victorias seguidas",
+      "correccion": ""
+    }
+  ]
+}

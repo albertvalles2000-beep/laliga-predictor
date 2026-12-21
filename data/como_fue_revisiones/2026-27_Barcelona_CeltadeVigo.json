@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_Barcelona_CeltadeVigo",
+  "huella": "3cad515915da81eb1bbdb6a156f35df81013ed7f668496f32acbc306c3c0af46",
+  "hecha": "2026-12-21T08:53:52.500805+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Gavi abrió el marcador en el 42' con un tiro desde fuera del área",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Barcelona 42', Gavi; crónica: tiro desde fuera del área",
+      "correccion": ""
+    },
+    {
+      "texto": "Gordon hizo el 2-0 en el 57'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Barcelona 57'; crónica: Gordon hizo el 2-0 en el 57'",
+      "correccion": ""
+    },
+    {
+      "texto": "Raphinha salió del banquillo en el 56'",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Crónica: había entrado en el 56' por Gabriel Jesus",
+      "correccion": ""
+    },
+    {
+      "texto": "Raphinha marcó dos más",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Raphinha (2), 68' y 81'",
+      "correccion": ""
+    },
+    {
+      "texto": "Gol de Swedberg en el 89'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Celta 89', Williot Swedberg",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça encadenó seis victorias",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas: Barcelona, 6 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Celta encadenó tres derrotas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas: Celta de Vigo, 3 derrotas seguidas",
+      "correccion": ""
+    }
+  ]
+}

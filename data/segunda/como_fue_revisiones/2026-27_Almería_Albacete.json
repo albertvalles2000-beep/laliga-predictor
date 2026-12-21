@@ -1,0 +1,42 @@
+{
+  "match_id": "2026-27_Almería_Albacete",
+  "huella": "3ad50d867433ada156e00aa731f83acfed265f0514d8c4303742c7dbc5b1cab6",
+  "hecha": "2026-12-21T08:55:21.682856+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Ortu adelantó al Albacete en el 6'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Albacete 6', goleador Ortu; crónica",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería le dio la vuelta antes del descanso con goles de Guilherme y Chirino",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Almería 20' y 46' (añadido de la primera parte), al descanso 2-1; crónica: Guilherme en el 20', Chirino en el añadido",
+      "correccion": ""
+    },
+    {
+      "texto": "Agus Medina marcó de penalti (2-2) y después Morcillo (3-2)",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Albacete 62', Almería 64'; crónica: Agus Medina de penalti en el 62', Morcillo dos minutos después",
+      "correccion": ""
+    },
+    {
+      "texto": "Pepe Sánchez firmó el 3-3 en el 83'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Albacete 83', goleador Pepe Sanchez",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería siguió 2.º, en puestos de ascenso directo",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: antes y después 2.º; en Segunda suben directos los dos primeros",
+      "correccion": ""
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Girona_Valladolid",
+  "huella": "7efbea7922634003535efacbf8c9342fb11dc3696570f145176c8302639ffb5d",
+  "hecha": "2026-12-21T08:54:56.051109+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Van de Beek marcó en el 50'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: Girona 50'; crónica: Van de Beek en el 50",
+      "correccion": ""
+    },
+    {
+      "texto": "Portu, de cabeza en el 88', cerró el 2-0",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: 88'; crónica: Portu sentenció de cabeza en el 88",
+      "correccion": ""
+    },
+    {
+      "texto": "2-0 del Girona ante el Valladolid en Montilivi",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Girona 2-0 Valladolid; crónica: en Montilivi",
+      "correccion": ""
+    },
+    {
+      "texto": "Cada equipo tiró dos veces a puerta y las dos del Girona fueron gol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros a puerta: 2-2; crónica: las del Girona fueron gol",
+      "correccion": ""
+    },
+    {
+      "texto": "El Girona subió al 3.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Girona antes 5.º, después 3.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valladolid siguió 11.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Valladolid antes 11.º, después 11.º",
+      "correccion": ""
+    }
+  ]
+}

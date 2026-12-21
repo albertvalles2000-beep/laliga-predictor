@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Elche_Sevilla",
+  "huella": "28c3885c1cca5200f14c9cf04b316464bc71700ba980b70fc2f8ab0fe99ea42e",
+  "hecha": "2026-12-21T08:55:34.050616+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Pepe Contreras se estrenó en el banquillo del Elche",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: debut de Pepe Contreras en el banquillo local",
+      "correccion": ""
+    },
+    {
+      "texto": "0-0 ante el Sevilla en el Martínez Valero",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Elche 0-0 Sevilla; crónica: en el Martínez Valero",
+      "correccion": ""
+    },
+    {
+      "texto": "Tete Morente tuvo una ocasión que le sacó el portero",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: Tete Morente tuvo una ocasión en la primera parte que sacó el portero",
+      "correccion": ""
+    },
+    {
+      "texto": "Al final, un disparo de Tete Morente se fue rozando el poste",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: al final, un disparo suyo se marchó rozando el poste",
+      "correccion": ""
+    },
+    {
+      "texto": "El Elche, 19.º, llegó a seis partidos sin ganar",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Elche después 19.º; rachas: 6 partidos sin ganar",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sevilla llegó a cinco partidos sin perder",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Sevilla, 5 partidos sin perder",
+      "correccion": ""
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_AthleticClub_RealMadrid",
+  "huella": "6f137756bc1e88614ed8c32d4f6893766a127137667ff4899c8ceaab98f7c4a3",
+  "hecha": "2026-12-21T08:53:52.501139+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Madrid jugó con diez desde el 33' por la roja a Tchouaméni",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cabecera: expulsado Tchouaméni; crónica: inferioridad desde el minuto 33",
+      "correccion": ""
+    },
+    {
+      "texto": "Laporte adelantó al Athletic de cabeza en el 51'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Athletic 51', Laporte; crónica: de cabeza",
+      "correccion": ""
+    },
+    {
+      "texto": "Huijsen empató en el 56'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Real Madrid 56', Dean Huijsen",
+      "correccion": ""
+    },
+    {
+      "texto": "Los dos goles, tras un córner",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: los dos goles nacieron de un córner",
+      "correccion": ""
+    },
+    {
+      "texto": "El Athletic subió al 8.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Athletic antes 10.º, después 8.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid se quedó 2.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Real Madrid antes y después 2.º",
+      "correccion": ""
+    }
+  ]
+}

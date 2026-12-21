@@ -1,0 +1,42 @@
+{
+  "match_id": "2026-27_Castellón_Granada",
+  "huella": "df93c120eb5418029fc3d81c47f01ccea2b4be4e6cc95a764877965e79057f36",
+  "hecha": "2026-12-21T08:55:21.685791+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Suero marcó de penalti en el 60' y decidió el partido (1-0)",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Castellón 1-0 Granada, Castellón 60', goleador Israel Suero; crónica: de penalti",
+      "correccion": ""
+    },
+    {
+      "texto": "Fue el único tiro del Castellón entre los palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Castellón 14 tiros, 1 a puerta",
+      "correccion": ""
+    },
+    {
+      "texto": "Matthys paró los siete tiros a puerta del Granada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Granada 12 (7) y ningún gol; crónica: «Matthys paró los siete tiros a puerta»",
+      "correccion": ""
+    },
+    {
+      "texto": "El líder llegó a 46 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: antes 1.º, después 1.º con 46 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón llegó a cuatro victorias seguidas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: rachas, Castellón 4 victorias seguidas",
+      "correccion": ""
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Burgos_Girona",
+  "huella": "90e4a5e0252d611bc450188d1cbdd3c2419dfa80f82041ba528f47c18a1594ba",
+  "hecha": "2026-12-21T08:55:21.684924+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Asprilla adelantó al Girona en el 35'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Girona 35', goleador Yáser Asprilla",
+      "correccion": ""
+    },
+    {
+      "texto": "Antes del descanso Lizancos y Fran Beltrán vieron la roja",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cabecera: expulsados Lizancos y Fran Beltrán; crónica: Lizancos en el 40', Beltrán por dos amarillas en el 44'",
+      "correccion": ""
+    },
+    {
+      "texto": "Llabrés empató en el 61'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Burgos 61', goleador Javi Llabrés",
+      "correccion": ""
+    },
+    {
+      "texto": "Gazzaniga fue expulsado en la celebración",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cabecera: expulsado Paulo Gazzaniga; crónica: «en la celebración Gazzaniga empujó a Karrikaburu y se fue a la calle»",
+      "correccion": ""
+    },
+    {
+      "texto": "Curro y Lencina firmaron el 3-1",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Burgos 66' y 83', goleadores Curro y Santiago Lencina; resultado 3-1",
+      "correccion": ""
+    },
+    {
+      "texto": "El Burgos subió del 6.º al 3.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: antes 6.º, después 3.º",
+      "correccion": ""
+    }
+  ]
+}

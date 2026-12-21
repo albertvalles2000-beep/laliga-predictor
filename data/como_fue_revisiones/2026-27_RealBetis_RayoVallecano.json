@@ -1,0 +1,35 @@
+{
+  "match_id": "2026-27_RealBetis_RayoVallecano",
+  "huella": "fee4db852d486ef7b8dbaef84c5811e529a28d5d8d8e16029c6fbe87251148aa",
+  "hecha": "2026-12-21T08:53:52.499812+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Jorge de Frutos marcó en el 72' y el Rayo ganó en el campo del Betis",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Real Betis 0-1 Rayo, Rayo 72', Jorge de Frutos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Betis sacó nueve córners por dos y no encontró el gol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera: córners 9-2; Betis sin goles",
+      "correccion": ""
+    },
+    {
+      "texto": "El Rayo subió del 16.º al 13.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Rayo antes 16.º, después 13.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Betis siguió 4.º con 27 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Betis antes y después 4.º con 27 puntos",
+      "correccion": ""
+    }
+  ]
+}

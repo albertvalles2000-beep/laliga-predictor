@@ -1,0 +1,63 @@
+{
+  "match_id": "2026-27_Espanyol_Getafe",
+  "huella": "ad9043c765b49599c481ffd53b48e9f363df79ba45b6b0f15a273248d108821c",
+  "hecha": "2026-12-21T08:53:52.500397+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Espanyol y Getafe empataron 0-0",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Espanyol 0-0 Getafe",
+      "correccion": ""
+    },
+    {
+      "texto": "Un partido de 32 faltas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Crónica: hubo 32 faltas (20 del Getafe)",
+      "correccion": ""
+    },
+    {
+      "texto": "Cinco amarillas",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Crónica: 5 amarillas (Alejandro Santiago, Cabrera, Satriano, Andrés García, Mangala)",
+      "correccion": ""
+    },
+    {
+      "texto": "Tres tiros a puerta por bando",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera: Espanyol 12 (3); Getafe 11 (3)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Espanyol tuvo el balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Crónica: el Espanyol tuvo el 70 % del balón",
+      "correccion": ""
+    },
+    {
+      "texto": "No lo convirtió en ocasiones claras",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración (coincide con la crónica)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Espanyol subió al 11.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Espanyol antes 12.º, después 11.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Getafe salió del descenso, 17.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Getafe antes 18.º, después 17.º",
+      "correccion": ""
+    }
+  ]
+}

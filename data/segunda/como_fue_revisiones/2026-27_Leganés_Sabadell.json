@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_Leganés_Sabadell",
+  "huella": "041518261b9e90f54cdc84f7d373407c570e1ec3e6c5039f98c129dbbe9862d4",
+  "hecha": "2026-12-21T08:54:56.048804+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Leganés y Sabadell empataron sin goles",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Leganés 0-0 Sabadell",
+      "correccion": ""
+    },
+    {
+      "texto": "Partido con muy poco peligro",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración",
+      "correccion": ""
+    },
+    {
+      "texto": "Cinco tiros a puerta entre los dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros a puerta: Leganés 2, Sabadell 3",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sabadell sacó nueve córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Córners: 5-9",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sabadell suma siete partidos sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Sabadell, 7 partidos sin ganar",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sabadell es 12.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Sabadell después 12.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Leganés sigue 15.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Leganés antes 15.º, después 15.º",
+      "correccion": ""
+    }
+  ]
+}

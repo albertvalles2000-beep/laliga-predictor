@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Deportivo_RealMadrid",
+  "huella": "79f84ade4c23dd856eaba93ffe058c6b6b4dbc82cc1ea8b11dacf1b12deb04bf",
+  "hecha": "2026-12-21T08:55:34.052249+00:00",
+  "afirmaciones": [
+    {
+      "texto": "En Riazor, Mbappé marcó dos goles",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Kylian Mbappé (Real Madrid, 2); crónica: en Riazor",
+      "correccion": ""
+    },
+    {
+      "texto": "El primero de penalti en el 20'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: Mbappé de penalti en el 20'; cronología: 20' Penalty - Scored",
+      "correccion": ""
+    },
+    {
+      "texto": "Bellingham cerró el 0-3 del Madrid en el 78'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: 78' último gol; cronología: Bellingham 78'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Dépor tiró siete veces a puerta, una más que el Madrid",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera: Deportivo 14 (7); Real Madrid 14 (6)",
+      "correccion": ""
+    },
+    {
+      "texto": "Sin batir a Courtois",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera: Deportivo 0 goles; crónica: Courtois lo paró todo",
+      "correccion": ""
+    },
+    {
+      "texto": "Los blancos siguieron 2.º, con 43 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: antes 2.º, después 2.º con 43 puntos",
+      "correccion": ""
+    }
+  ]
+}

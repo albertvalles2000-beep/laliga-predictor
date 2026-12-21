@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_AtléticodeMadrid_RealBetis",
+  "huella": "e2b133a12b8496b31eefd3bf7c402baa44a2091e672bba3be1b113f84253ea49",
+  "hecha": "2026-12-21T08:53:52.501225+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Atlético ganaba 2-0 a la media hora",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Atlético 6', 31'; crónica: ganaba 2-0 a la media hora",
+      "correccion": ""
+    },
+    {
+      "texto": "El Betis le dio la vuelta con cuatro goles seguidos",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Betis 39', 46', 51', 55' antes del siguiente del Atlético (64'); crónica: 2-4",
+      "correccion": ""
+    },
+    {
+      "texto": "El Atlético volvió a mandar con el 5-4 del 81'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Atlético 64', 67', 81'; crónica: 5-4 en el 81'",
+      "correccion": ""
+    },
+    {
+      "texto": "Parrott empató en el 86'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Betis 86', Troy Parrott",
+      "correccion": ""
+    },
+    {
+      "texto": "Abde ya había marcado en el 46'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Abde Ezzalzouli (2); crónica: Abde (46')",
+      "correccion": ""
+    },
+    {
+      "texto": "Abde hizo el 5-6 a la contra en el 90+9'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Betis 90' (sin añadido); crónica: gol de Abde a la contra en el 90'+9'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Betis se quedó a cuatro puntos del Atlético",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: después Atlético 34 y Betis 30",
+      "correccion": ""
+    }
+  ]
+}

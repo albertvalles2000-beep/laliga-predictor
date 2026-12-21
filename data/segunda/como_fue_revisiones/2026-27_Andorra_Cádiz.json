@@ -1,0 +1,35 @@
+{
+  "match_id": "2026-27_Andorra_Cádiz",
+  "huella": "faaf0bbc65ee1366acfcf2d7a83da2c869b3ae3b415cf1f34b05a65fdcc13259",
+  "hecha": "2026-12-21T08:55:21.685655+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Lautaro de León marcó en el 64' tras un despeje fallido de Kovacevic",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Andorra 64', goleador Lautaro De León; crónica: «tras un despeje fallido de Kovacevic»",
+      "correccion": ""
+    },
+    {
+      "texto": "Fue la cuarta victoria seguida del Andorra (1-0)",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Andorra 1-0 Cádiz; rachas, Andorra 4 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Cádiz tiró una sola vez entre los palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Cádiz 9 tiros, 1 a puerta",
+      "correccion": ""
+    },
+    {
+      "texto": "El Cádiz siguió 21.º, en puestos de descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: antes y después 21.º (zona de descenso)",
+      "correccion": ""
+    }
+  ]
+}

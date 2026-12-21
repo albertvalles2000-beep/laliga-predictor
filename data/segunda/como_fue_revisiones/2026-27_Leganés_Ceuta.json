@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_Leganés_Ceuta",
+  "huella": "37a5cb4f8cd38b49771e821db30e6353f7fa04f35b0079447346a224040cc75a",
+  "hecha": "2026-12-21T08:55:21.683430+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Sancris marcó dos para el Leganés",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Álex Sancris (Leganés, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "Sancris marcó de falta en el 42'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Leganés 42'; crónica: «Sancris empató de falta directa en el 42'»",
+      "correccion": ""
+    },
+    {
+      "texto": "Sancris marcó en el 48'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Leganés 48'; cronología ESPN: Álex Sancris 48'",
+      "correccion": ""
+    },
+    {
+      "texto": "Ignasi Miquel hizo el 3-2 de cabeza en el 67'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Leganés 67' (3-2 tras 21', 42', 48', 51'); crónica: de cabeza",
+      "correccion": ""
+    },
+    {
+      "texto": "Camacho, recién entrado, firmó el 3-3 en el 90' tras un mal control de Atienza",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Ceuta 90', goleador Alejandro Camacho; crónica: «Camacho, recién entrado, empató tras un mal control de Atienza»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Ceuta siguió último",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Ceuta antes y después 22.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Ceuta sumó 11 partidos sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: rachas, Ceuta 11 partidos sin ganar",
+      "correccion": ""
+    }
+  ]
+}

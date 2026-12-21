@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_RealSociedad_Getafe",
+  "huella": "1f2436039e6435a779a6c41b52991a4b7385304f01743306ead21b1922fc9c09",
+  "hecha": "2026-12-21T08:55:34.051498+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Carlos Soler marcó a la escuadra en el 36'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Real Sociedad 36', Carlos Soler; crónica: disparo a la escuadra",
+      "correccion": ""
+    },
+    {
+      "texto": "Oyarzabal sentenció de penalti en el 63'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: Oyarzabal de penalti en el 63'; cronología: 63' Penalty - Scored",
+      "correccion": ""
+    },
+    {
+      "texto": "Con el 2-0",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Real Sociedad 2-0 Getafe",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real cortó cuatro derrotas seguidas en Liga",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: cortó una racha de cuatro derrotas seguidas en Liga (también la previa del paquete)",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real subió al 6.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: antes 8.º, después 6.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Getafe acabó con diez por la roja a Davinchi",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cabecera: expulsado Davinchi; crónica: roja en el 88'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Getafe llegó a cinco partidos sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Getafe, 5 partidos sin ganar",
+      "correccion": ""
+    }
+  ]
+}

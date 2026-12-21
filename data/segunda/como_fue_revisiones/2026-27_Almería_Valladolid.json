@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Almería_Valladolid",
+  "huella": "d84cdc9febbdb9ac269f6c10e255c75cda7196149fde40e834e2bc96c4521644",
+  "hecha": "2026-12-21T08:55:21.684775+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Arnu marcó tres goles en diez minutos, en el 7', el 9' y el 17'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Valladolid 7', 9', 17', Adrián Arnun (3)",
+      "correccion": ""
+    },
+    {
+      "texto": "Se jugó en Almería y lo ganó el Valladolid (1-3)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Almería 1-3 Valladolid",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería remató 29 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: tiros Almería 29 (9)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería dio dos veces en el larguero",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica del paquete: «Arribas y De la Fuente dieron en el larguero en el 67' y el 72'»",
+      "correccion": ""
+    },
+    {
+      "texto": "Arribas recortó de penalti en el 78'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Almería 78', goleador Sergio Arribas; crónica: de penalti",
+      "correccion": ""
+    },
+    {
+      "texto": "Fue la primera derrota del Almería en casa esta Liga",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica del paquete: «Es la primera derrota del Almería en casa esta Liga»",
+      "correccion": ""
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Tenerife_Eldense",
+  "huella": "bedaa789a30e7c773afb1cc61ad5a0bb3f301926a42f48d252fd60f4a2484f8f",
+  "hecha": "2026-12-21T08:54:56.050749+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Enric Gallego adelantó al Tenerife en el 5'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: Tenerife 5'; goleador Enric Gallego",
+      "correccion": ""
+    },
+    {
+      "texto": "Roberto López empató de penalti en el 17'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: Eldense 17'; crónica: de penalti; ESPN: Penalty - Scored",
+      "correccion": ""
+    },
+    {
+      "texto": "Ya no hubo más goles",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Tenerife 1-1 Eldense",
+      "correccion": ""
+    },
+    {
+      "texto": "Vilà desvió al larguero un tiro de Gerard Valentín en el 82'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: en el 82 desvió al larguero un disparo de Gerard Valentín",
+      "correccion": ""
+    },
+    {
+      "texto": "Gallego, recién sustituido, vio la roja en el 89'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Expulsados: Enric Gallego; crónica: roja en el 89, cuando acababa de ser sustituido",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eldense subió al 13.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Eldense antes 14.º, después 13.º",
+      "correccion": ""
+    }
+  ]
+}

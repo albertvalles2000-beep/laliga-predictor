@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_CeltadeVigo_Villarreal",
+  "huella": "ef36452a184c6ee33f3da5e3e010c031e4532b62cf6681df71b04a30c837c737",
+  "hecha": "2026-12-21T08:53:52.500018+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Mikautadze marcó de penalti en el 3'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Villarreal 3'; crónica: Mikautadze de penalti (3')",
+      "correccion": ""
+    },
+    {
+      "texto": "Jutglà empató en el 30'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Celta 30', Ferran Jutglà",
+      "correccion": ""
+    },
+    {
+      "texto": "Mikautadze hizo el 1-2 en el 54'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Villarreal 54', Mikautadze (2); final 1-2",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal ganó con solo cinco tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera: Villarreal 5 tiros (2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal llegó a 18 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Villarreal después con 18 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Celta, 15.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Celta después 15.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Celta sumó cinco partidos sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas: Celta de Vigo, 5 partidos sin ganar",
+      "correccion": ""
+    }
+  ]
+}

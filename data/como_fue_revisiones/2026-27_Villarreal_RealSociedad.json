@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Villarreal_RealSociedad",
+  "huella": "63e576d9905f1399bbdb6f52725cf088cfe2fb739fafd86d2dfc285abb616915",
+  "hecha": "2026-12-21T08:53:52.501056+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Descanso sin goles",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: al descanso 0-0",
+      "correccion": ""
+    },
+    {
+      "texto": "Carlos Romero adelantó al Villarreal en el 57'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Villarreal 57', Carlos Romero; crónica: Romero abrió el marcador en el 57'",
+      "correccion": ""
+    },
+    {
+      "texto": "Mikautadze hizo el 2-0 a la contra en el 67'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Villarreal 67'; crónica: Mikautadze hizo el 2-0 a la contra en el 67'",
+      "correccion": ""
+    },
+    {
+      "texto": "Sucic recortó en el 78'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Real Sociedad 78', Luka Sucic",
+      "correccion": ""
+    },
+    {
+      "texto": "Ayoze hizo el 3-1 en el 89', cuatro minutos después de entrar",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Villarreal 89', Ayoze Pérez; crónica: cuatro minutos después de entrar",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real encadenó cuatro derrotas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas: Real Sociedad, 4 derrotas seguidas",
+      "correccion": ""
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Alavés_Elche",
+  "huella": "5046c1b4c122bd74ddbd92613df7035ab6245d86896ce7da1594ff551c9731d6",
+  "hecha": "2026-12-21T08:55:34.052085+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Al Alavés le anularon dos goles por fuera de juego antes del descanso",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: antes del descanso le anularon dos goles por fuera de juego (Pablo Ibáñez y Boyé)",
+      "correccion": ""
+    },
+    {
+      "texto": "El 0-0 duró hasta el 59'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: descanso 0-0; primer gol 59'",
+      "correccion": ""
+    },
+    {
+      "texto": "Toni Martínez remató un centro raso de Abde",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: Toni Martínez en el 59', desde muy cerca a centro raso de Abde",
+      "correccion": ""
+    },
+    {
+      "texto": "Boyé hizo el 2-0 de cabeza en el 71'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: 71', Lucas Boyé; cronología: Goal - Header",
+      "correccion": ""
+    },
+    {
+      "texto": "El Alavés subió al 9.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: antes 10.º, después 9.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Elche, 19.º, llegó a siete partidos sin ganar",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Elche 19.º; rachas: 7 partidos sin ganar",
+      "correccion": ""
+    }
+  ]
+}

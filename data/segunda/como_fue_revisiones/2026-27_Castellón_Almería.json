@@ -1,0 +1,42 @@
+{
+  "match_id": "2026-27_Castellón_Almería",
+  "huella": "cc23eb8ea5cfbf9a8ed158ff2c3b0739a2c08bba74808b514fc3009dd3669331",
+  "hecha": "2026-12-21T08:54:56.050873+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Gala, recién salido del banquillo, abrió el marcador en el 67'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: 67'; crónica: Gala marcó en el 67, recién entrado al campo",
+      "correccion": ""
+    },
+    {
+      "texto": "Camara hizo el 2-0 en el 75'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: 75'; crónica: Camara hizo el segundo en el 75",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería solo remató tres veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros: Almería 3 (2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón, 2.º, se quedó a un punto del líder",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Castellón 2.º con 37; Almería 1.º con 38",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón suma siete partidos sin perder",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Castellón, 7 partidos sin perder",
+      "correccion": ""
+    }
+  ]
+}

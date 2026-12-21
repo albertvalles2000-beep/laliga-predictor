@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Málaga_AthleticClub",
+  "huella": "e07f7b4321e1a0c6d4e3a4926ea29d9f520086199ebb1dcffe47e9de873aff68",
+  "hecha": "2026-12-21T08:53:52.499690+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Athletic marcó cuatro goles entre el 27' y el 44'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Athletic 27', 34', 38', 44'",
+      "correccion": ""
+    },
+    {
+      "texto": "Marcaron Sancet, Berenguer, Nico Williams y Rincón",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: goleadores del Athletic Rincón, Sancet, Nico Williams, Berenguer",
+      "correccion": ""
+    },
+    {
+      "texto": "Se fue al descanso con 1-4",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: al descanso 1-4",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga, con Cajuste y un doblete de Adrián Niño, se acercó hasta el 3-4 en el 82'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Málaga 36', 49', 82'; Jens Cajuste, Adrián Niño (2); final 3-4",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga es colista con cinco puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Málaga después 20.º con 5 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga sumó cuatro derrotas seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas: Málaga, 4 derrotas seguidas",
+      "correccion": ""
+    }
+  ]
+}

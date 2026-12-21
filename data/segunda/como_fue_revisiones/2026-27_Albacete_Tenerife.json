@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_Albacete_Tenerife",
+  "huella": "0b9af8839dbfb978ddd455fcd8e7c41a9effe30d8959f1701bbd75f99c7fbf3c",
+  "hecha": "2026-12-21T08:54:56.049443+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Albacete goleó 4-0 al Tenerife",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Albacete 4-0 Tenerife",
+      "correccion": ""
+    },
+    {
+      "texto": "Un gol en el 12' y tres más tras el descanso",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: 12', 52', 62', 70'; descanso 1-0",
+      "correccion": ""
+    },
+    {
+      "texto": "Roberto González marcó dos",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Goleadores: Roberto González (Albacete, 2); ESPN 52' y 62'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Tenerife tuvo más balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Crónica: el Tenerife tuvo el 62 % del balón",
+      "correccion": ""
+    },
+    {
+      "texto": "El Tenerife sacó diez córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Córners: 4-10",
+      "correccion": ""
+    },
+    {
+      "texto": "El Albacete fue mucho más certero",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración (apoyada en 8 tiros a puerta y 4 goles)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Albacete salió del descenso, del 20.º al 17.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: antes 20.º, después 17.º; descenso desde el 19.º (config.py, hechos.py)",
+      "correccion": ""
+    }
+  ]
+}

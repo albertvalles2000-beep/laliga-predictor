@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_RayoVallecano_AthleticClub",
+  "huella": "73f879fdbeb3663a23821f7ae7412482ed49df783b67ff46e6087f72dbfc64db",
+  "hecha": "2026-12-21T08:55:34.050406+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El partido suspendido en octubre se reanudó desde el minuto 24, con 0-0 y a puerta cerrada",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: reanudación del partido suspendido el 10 de octubre, desde el minuto 24, con 0-0 y a puerta cerrada",
+      "correccion": ""
+    },
+    {
+      "texto": "El Athletic ganó 0-5 en Vallecas",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Rayo Vallecano 0-5 Athletic Club; crónica: en un Vallecas vacío",
+      "correccion": ""
+    },
+    {
+      "texto": "Gerenabarrena y Sancet marcaron antes del descanso",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: descanso 0-2, goles 37' y 46'; crónica: Gerenabarrena 37' y Sancet en el añadido de la primera parte (cronología 45+2')",
+      "correccion": ""
+    },
+    {
+      "texto": "Ruiz de Galarreta y Laporte remataron de cabeza dos córners",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: Ruiz de Galarreta (64') y Laporte (73') remataron de cabeza dos córners; cronología: Goal - Header en ambos",
+      "correccion": ""
+    },
+    {
+      "texto": "Berenguer cerró la cuenta al final",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: 90'; crónica y cronología: Berenguer en el 90+2'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Athletic pasó del 8.º al 6.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Athletic antes 8.º, después 6.º",
+      "correccion": ""
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_CeltadeVigo_AtléticodeMadrid",
+  "huella": "45562c7a90034dd2f83358e461688632ff73871077e450b4ccf76e47132447d7",
+  "hecha": "2026-12-21T08:55:34.052168+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Llorente no marcaba en Liga desde agosto de 2024",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: su primer gol en Liga desde agosto de 2024",
+      "correccion": ""
+    },
+    {
+      "texto": "Llorente adelantó al Atlético en el 45+2'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: 46', descanso 0-1; crónica y cronología: 45'+2' Marcos Llorente",
+      "correccion": ""
+    },
+    {
+      "texto": "Con el Celta en diez por la lesión de Starfelt",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: con el Celta en diez por la lesión de Starfelt, que no se cambió hasta el descanso; cronología: 45' Marcos Alonso por Starfelt, lesionado",
+      "correccion": ""
+    },
+    {
+      "texto": "Hancko hizo el 0-2 en el 84' tras un córner",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: 84', Dávid Hancko; crónica: tras un córner",
+      "correccion": ""
+    },
+    {
+      "texto": "El Atlético siguió 3.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: antes 3.º, después 3.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Celta llegó a ocho partidos sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Celta de Vigo, 8 partidos sin ganar",
+      "correccion": ""
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "match_id": "2026-27_Valladolid_RealSociedadB",
+  "huella": "442beb7b1f034b9c3212d87bc2c49a80dde4ecb12243f8673df679e5dee0fa3a",
+  "hecha": "2026-12-21T08:54:56.049982+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Soroeta adelantó a la Real Sociedad B en el 7'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: Real Sociedad B 7'; goleador Soroeta",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valladolid le dio la vuelta con dos penaltis antes del descanso",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: dos penaltis (26' y 45'+1'); descanso 2-1; ESPN: Barberà 26' y Víctor Fernández 45+1, de penalti",
+      "correccion": ""
+    },
+    {
+      "texto": "Gol de Víctor Fernández en el 63'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: 63'; crónica: Víctor Fernández (63')",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valladolid subió al 11.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Valladolid antes 13.º, después 11.º",
+      "correccion": ""
+    },
+    {
+      "texto": "Dejó al filial 20.º, en descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Real Sociedad B después 20.º; descenso desde el 19.º",
+      "correccion": ""
+    }
+  ]
+}

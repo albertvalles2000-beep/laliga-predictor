@@ -1,0 +1,42 @@
+{
+  "match_id": "2026-27_Ceuta_Eibar",
+  "huella": "aff2de9b2f11532e0a48386432bcd7e82e1795e8016472e5a9a8a2b4f19b7548",
+  "hecha": "2026-12-21T08:55:21.685066+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Magunacelaya adelantó al Eibar en el 23'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Eibar 23', goleador Jon Magunacelaya",
+      "correccion": ""
+    },
+    {
+      "texto": "Martón, que acababa de salir del banquillo, sentenció en el 65'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Eibar 65', goleador Javier Martón; crónica: había salido en el 62'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Ceuta remató más, pero solo dos tiros fueron entre los palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Ceuta 16 (2), Eibar 10 (4)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar subió al 3.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: antes 7.º, después 3.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Ceuta, último, llegó a 12 partidos sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Ceuta después 22.º; rachas, Ceuta 12 partidos sin ganar",
+      "correccion": ""
+    }
+  ]
+}

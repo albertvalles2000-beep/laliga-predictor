@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Burgos_Cádiz",
+  "huella": "dcd66a6664190e0ee4225d3acc237bfcc15da82decb34c1454f396816bc05a40",
+  "hecha": "2026-12-21T08:54:56.051260+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Cádiz se adelantó dos veces antes del descanso",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: Cádiz 5', 29'; Burgos 27'; descanso 1-2",
+      "correccion": ""
+    },
+    {
+      "texto": "García Pascual hizo el 3-3 en el 78'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: Cádiz 78'; crónica: García Pascual hizo el 3-3 en el 78",
+      "correccion": ""
+    },
+    {
+      "texto": "Karrikaburu dio el 4-3 al Burgos en el 90+5'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: 90' (la cabecera no da el añadido); crónica y ESPN: 90+5",
+      "correccion": ""
+    },
+    {
+      "texto": "Forés y Galdames habían remontado en el 59' y el 61'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: Burgos 59', 61'; crónica: Forés (59') y Galdames (61')",
+      "correccion": ""
+    },
+    {
+      "texto": "El Burgos subió al 5.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Burgos antes 7.º, después 5.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Cádiz siguió 20.º, en descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Cádiz antes 20.º, después 20.º",
+      "correccion": ""
+    }
+  ]
+}

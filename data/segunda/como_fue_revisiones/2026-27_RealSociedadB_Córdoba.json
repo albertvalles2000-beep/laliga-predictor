@@ -1,0 +1,42 @@
+{
+  "match_id": "2026-27_RealSociedadB_Córdoba",
+  "huella": "461873d688ba02cb0e5da90896728a0f479322687bc19ebd23c05634f32c3be2",
+  "hecha": "2026-12-21T08:55:21.685202+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Marchal adelantó a la Real Sociedad B en el 7'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Real Sociedad B 7', goleador Alex Marchal",
+      "correccion": ""
+    },
+    {
+      "texto": "Eder García y Percan le dieron la vuelta antes del descanso",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Córdoba 22' y 39', al descanso 1-2",
+      "correccion": ""
+    },
+    {
+      "texto": "Con diez desde el 60' por la roja a Fraga",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cabecera: expulsado Aitor Fraga; crónica: «Fraga vio la roja en el 60'»",
+      "correccion": ""
+    },
+    {
+      "texto": "El filial empató en el 82' con un gol de Mariezkurrena",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Real Sociedad B 82', goleador Mariezkurrena; resultado 2-2",
+      "correccion": ""
+    },
+    {
+      "texto": "El Córdoba subió al 6.º puesto, el último de playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: antes 8.º, después 6.º (en Segunda juegan el playoff del 3.º al 6.º)",
+      "correccion": ""
+    }
+  ]
+}

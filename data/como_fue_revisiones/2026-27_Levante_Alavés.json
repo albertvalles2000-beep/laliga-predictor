@@ -1,0 +1,63 @@
+{
+  "match_id": "2026-27_Levante_Alavés",
+  "huella": "df9c6b8f8765217d47aa71f2d120cbd5412f33fc96b7a65c5616b54d51edc277",
+  "hecha": "2026-12-21T08:55:34.050745+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Ratkov marcó tres goles",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Petar Ratkov (Levante, 3)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante ganaba 3-0 en el 51'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Levante 5', 18', 51'; Alavés 56', 65', 90'",
+      "correccion": ""
+    },
+    {
+      "texto": "Toni Martínez respondió con otros tres",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Toni Martínez (Alavés, 3) → 3-3",
+      "correccion": ""
+    },
+    {
+      "texto": "Dos de ellos de penalti",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: dos penaltis, en el 64' y en el 90+12; cronología: Penalty - Scored 64' y 90'+12'",
+      "correccion": ""
+    },
+    {
+      "texto": "El último llegó en el 90+12', tras revisión del VAR",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: el del 90+12, señalado tras revisión del VAR; cronología: 90'+12' Penalty - Scored",
+      "correccion": ""
+    },
+    {
+      "texto": "Con el Alavés en diez por la roja a Sivera",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cabecera: expulsado Antonio Sivera; crónica y cronología: roja en el 90+3, antes del último gol",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante, 17.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Levante después 17.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante sumó siete partidos sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Levante, 7 partidos sin ganar",
+      "correccion": ""
+    }
+  ]
+}

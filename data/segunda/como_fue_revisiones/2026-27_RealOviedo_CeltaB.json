@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_RealOviedo_CeltaB",
+  "huella": "79b246274db758b4ee00af20a336a4e5c6796caa0e548e49fb0d88fa6ac2bf47",
+  "hecha": "2026-12-21T08:54:56.050388+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Oviedo ganaba 2-0 con dos goles de Isfan, en el 22' y el 67'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: Real Oviedo 22', 67'; goleador Isfan (2)",
+      "correccion": ""
+    },
+    {
+      "texto": "Lo dejó escapar en el último cuarto de hora",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: Celta B 75', 89'",
+      "correccion": ""
+    },
+    {
+      "texto": "Álvaro Marín, de penalti en el 75'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: recortó de penalti con Álvaro Marín (75'); ESPN: Penalty - Scored 75'",
+      "correccion": ""
+    },
+    {
+      "texto": "Alexis Olmedo en el 89'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: 89'; crónica: empató Alexis Olmedo en el 89'",
+      "correccion": ""
+    },
+    {
+      "texto": "Le dieron el empate al Celta B",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Real Oviedo 2-2 Celta B",
+      "correccion": ""
+    },
+    {
+      "texto": "El filial salió del descenso (18.º)",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Celta B antes 19.º, después 18.º; descenso desde el 19.º",
+      "correccion": ""
+    },
+    {
+      "texto": "Suma siete partidos sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Celta B, 7 partidos sin ganar",
+      "correccion": ""
+    }
+  ]
+}

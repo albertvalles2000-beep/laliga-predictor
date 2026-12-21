@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Valencia_Espanyol",
+  "huella": "319dc92439f2f292197fc62dd4a419f6dd5920b8a003c27006d4c548843fd336",
+  "hecha": "2026-12-21T08:55:34.052004+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Espanyol ganó 0-2 en Mestalla",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Valencia 0-2 Espanyol; crónica: en Mestalla",
+      "correccion": ""
+    },
+    {
+      "texto": "Subió del 13.º al 9.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Espanyol antes 13.º, después 9.º",
+      "correccion": ""
+    },
+    {
+      "texto": "Roberto Fernández marcó en el 9' a centro de Bryan Zaragoza",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Espanyol 9', Roberto Fernández; crónica: a un centro de Bryan Zaragoza",
+      "correccion": ""
+    },
+    {
+      "texto": "Antes del descanso el VAR dio por bueno un gol de Copete en propia puerta",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: 46' (propia puerta), descanso 0-2; crónica: añadido de la primera parte, anulado por fuera de juego y el VAR lo dio por bueno; cronología: 45'+1' Own Goal by Copete",
+      "correccion": ""
+    },
+    {
+      "texto": "Fortuño no encajó",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera: Valencia 0 goles; crónica: Fortuño no encajó ninguno",
+      "correccion": ""
+    },
+    {
+      "texto": "El Espanyol llegó a siete partidos sin perder",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Espanyol, 7 partidos sin perder",
+      "correccion": ""
+    }
+  ]
+}

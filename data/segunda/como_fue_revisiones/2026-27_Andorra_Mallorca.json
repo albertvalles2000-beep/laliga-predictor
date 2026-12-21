@@ -1,0 +1,42 @@
+{
+  "match_id": "2026-27_Andorra_Mallorca",
+  "huella": "8a84ee223c59f77ba2cabca7848c57123dca2966db42f413224ba024bff73a62",
+  "hecha": "2026-12-21T08:54:56.051410+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Mallorca jugó con diez desde el primer cuarto de hora por la roja a Soumahoro",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Expulsados: Soumahoro; crónica: roja directa en el primer cuarto de hora; ESPN: 15'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Mallorca no tiró ni una vez a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros a puerta: Mallorca 0",
+      "correccion": ""
+    },
+    {
+      "texto": "Hugo López marcó en el 30'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: Andorra 30'; goleador Hugo López",
+      "correccion": ""
+    },
+    {
+      "texto": "El 1-0 sacó al Andorra del descenso, del 21.º al 18.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Andorra antes 21.º, después 18.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Mallorca siguió 8.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Mallorca antes 8.º, después 8.º",
+      "correccion": ""
+    }
+  ]
+}

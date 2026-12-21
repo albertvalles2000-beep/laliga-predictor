@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_SportingGijón_Granada",
+  "huella": "487369d7fdfeb963dc5bd567dd4bc913ad1dc95a6aeff838e78059f90bbfe625",
+  "hecha": "2026-12-21T08:54:56.051182+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Sporting remató 19 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros: Sporting 19 (6)",
+      "correccion": ""
+    },
+    {
+      "texto": "Jorge Sáenz estrelló un disparo en el larguero",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: Jorge Sáenz estrelló un disparo lejano en el larguero (25')",
+      "correccion": ""
+    },
+    {
+      "texto": "Alberto Flores sostuvo el 0-0 del Granada en El Molinón",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: 0-0; crónica: en El Molinón, Alberto Flores hizo seis paradas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Granada no tiró a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros a puerta: Granada 0",
+      "correccion": ""
+    },
+    {
+      "texto": "El Granada siguió 3.º con nueve partidos sin perder",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Granada 3.º antes y después; rachas: 9 partidos sin perder",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sporting lleva cinco sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Sporting, 5 partidos sin ganar",
+      "correccion": ""
+    }
+  ]
+}

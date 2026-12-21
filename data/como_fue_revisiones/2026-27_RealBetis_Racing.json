@@ -1,0 +1,42 @@
+{
+  "match_id": "2026-27_RealBetis_Racing",
+  "huella": "deb389a54525c2b218828e1d4ba4f2de4882c7ed39825e7e3a7929bd29e05eae",
+  "hecha": "2026-12-21T08:55:34.051042+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Zabiri aprovechó un error de Marc Roca para adelantar al Racing en el 30'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Racing 30', Yassir Zabiri; crónica: tras un error de Marc Roca",
+      "correccion": ""
+    },
+    {
+      "texto": "Isco empató en el 66' a pase de Aitor Ruibal",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Real Betis 66', Isco; crónica: a pase de Aitor Ruibal",
+      "correccion": ""
+    },
+    {
+      "texto": "El Betis remató 23 veces en La Cartuja sin pasar del 1-1",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera: Real Betis 23 tiros, 1-1; crónica: en La Cartuja",
+      "correccion": ""
+    },
+    {
+      "texto": "El Betis siguió 4.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: antes 4.º, después 4.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Racing subió al 9.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Racing antes 10.º, después 9.º",
+      "correccion": ""
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Mallorca_Castellón",
+  "huella": "1b3016bb0cf8a772abcec4f58e452d8b23c3680ccf699dceff04f3c4ed5844fc",
+  "hecha": "2026-12-21T08:54:56.050310+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Mallorca no hizo un solo tiro a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros a puerta: Mallorca 0",
+      "correccion": ""
+    },
+    {
+      "texto": "Expulsión de Puigmal",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Expulsados: Arnau Puigmal (Mallorca)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Mallorca sacó un 0-0 ante el Castellón",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Mallorca 0-0 Castellón",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón remató 15 veces, tres a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros: Castellón 15 (3)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón siguió 2.º con seis partidos sin perder",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Castellón 2.º antes y después; rachas: 6 partidos sin perder",
+      "correccion": ""
+    },
+    {
+      "texto": "El Mallorca, 8.º, alargó a ocho su racha sin derrota",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Clasificación: Mallorca 8.º; rachas: 8 partidos sin perder",
+      "correccion": ""
+    }
+  ]
+}

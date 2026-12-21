@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_RealSociedadB_Leganés",
+  "huella": "db5252159c0669fe68d7951b7ba416c3a61ce7eea6a4675f46134fd0fc118fbe",
+  "hecha": "2026-12-21T08:54:56.050541+00:00",
+  "afirmaciones": [
+    {
+      "texto": "La Real Sociedad B tenía el 2-0 hecho al descanso",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Al descanso: 2-0",
+      "correccion": ""
+    },
+    {
+      "texto": "Goles de Soroeta en el 20' y de Carrera, de cabeza, en el 41'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: 20', 41'; crónica: Soroeta 20', cabezazo de Carrera 41'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Leganés no tiró ni una vez a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros a puerta: Leganés 0",
+      "correccion": ""
+    },
+    {
+      "texto": "El Leganés acabó con diez por la expulsión de Marvel",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Expulsados: Marvel; crónica: 89'",
+      "correccion": ""
+    },
+    {
+      "texto": "El filial salió del descenso (18.º)",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Real Sociedad B antes 20.º, después 18.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Leganés siguió 16.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Leganés antes 16.º, después 16.º",
+      "correccion": ""
+    }
+  ]
+}

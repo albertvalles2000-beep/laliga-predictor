@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_AtléticodeMadrid_Valencia",
+  "huella": "cb8bc2711ea0b92fed5305ac7835eba7ba696a9f1569d5b5c1ecf00849e4c195",
+  "hecha": "2026-12-21T08:55:34.051231+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Los cuatro goles del 2-2 llegaron antes del descanso",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: final 2-2, descanso 2-2",
+      "correccion": ""
+    },
+    {
+      "texto": "Copete marcó en propia puerta en el 18'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Atlético 18' (propia puerta); crónica y cronología: Own Goal by Copete",
+      "correccion": ""
+    },
+    {
+      "texto": "Sadiq empató",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Valencia 29', Umar Sadiq",
+      "correccion": ""
+    },
+    {
+      "texto": "Grimaldo volvió a adelantar al Atlético de falta directa",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: Grimaldo 2-1 de falta directa en el 34'; cronología: 34' Goal - Free-kick",
+      "correccion": ""
+    },
+    {
+      "texto": "Danjuma igualó en el 44'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Valencia 44', Arnaut Danjuma",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valencia sacó un punto del Metropolitano con solo cuatro remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera: Valencia 4 tiros; crónica: en el Metropolitano",
+      "correccion": ""
+    },
+    {
+      "texto": "El Atlético siguió 3.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: antes 3.º, después 3.º",
+      "correccion": ""
+    }
+  ]
+}

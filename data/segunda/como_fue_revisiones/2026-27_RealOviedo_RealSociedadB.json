@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_RealOviedo_RealSociedadB",
+  "huella": "2abb29ff0841ac73c8e40650f8b77d8022bf5f97d101ecad1816234fa6222751",
+  "hecha": "2026-12-21T08:55:21.683658+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Carlos Fernández abrió el marcador de cabeza en el 43'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Oviedo 43'; crónica: «marcó de cabeza en el 43'»",
+      "correccion": ""
+    },
+    {
+      "texto": "Chaira hizo el 2-0 en el 81'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Oviedo 81', goleador Ilyas Chaira",
+      "correccion": ""
+    },
+    {
+      "texto": "El Oviedo acabó con diez por la roja a Carlos Domínguez",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: expulsado Carlos Domínguez (Real Oviedo); crónica: roja en el 87'",
+      "correccion": ""
+    },
+    {
+      "texto": "Mariezkurrena recortó de falta en el 89'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Real Sociedad B 89'; crónica: «recortó de falta en el 89'»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Oviedo subió del 13.º al 10.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: antes 13.º, después 10.º",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real Sociedad B siguió 19.ª",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: antes y después 19.º",
+      "correccion": ""
+    }
+  ]
+}

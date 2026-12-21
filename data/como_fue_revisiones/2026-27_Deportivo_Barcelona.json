@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Deportivo_Barcelona",
+  "huella": "c553570072d884afd9f29baf04c0c5a1a4f9538afc068342440fd84ae45f4af6",
+  "hecha": "2026-12-21T08:53:52.500112+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Lamine Yamal adelantó al Barça en el 2'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Barcelona 2'; crónica: Lamine Yamal (2')",
+      "correccion": ""
+    },
+    {
+      "texto": "Aubameyang empató en el 9'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Deportivo 9', Aubameyang",
+      "correccion": ""
+    },
+    {
+      "texto": "Olmo puso el 1-2 en el 20'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Barcelona 20'; crónica: Olmo (20'); descanso 1-2",
+      "correccion": ""
+    },
+    {
+      "texto": "Raphinha marcó tres goles en la segunda parte",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Raphinha (3); goles del Barça tras el descanso 50', 83', 90'",
+      "correccion": ""
+    },
+    {
+      "texto": "El líder sumó cuatro victorias seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas: Barcelona, 4 victorias seguidas; Barcelona 1.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça llegó a 39 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Barcelona después 1.º con 39 puntos",
+      "correccion": ""
+    }
+  ]
+}

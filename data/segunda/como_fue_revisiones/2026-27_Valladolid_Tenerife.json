@@ -1,0 +1,42 @@
+{
+  "match_id": "2026-27_Valladolid_Tenerife",
+  "huella": "522f2af843fdf63ef22e09548027cad738c65b6b762d42d79ea3bfe2b7522486",
+  "hecha": "2026-12-21T08:55:21.684434+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Arnu marcó dos veces antes del descanso, en el 22' y el 42'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Valladolid 22' y 42', Adrián Arnun (2), al descanso 2-0",
+      "correccion": ""
+    },
+    {
+      "texto": "Clerc vio la roja por un pisotón dentro del área",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cabecera: expulsado Carlos Clerc; crónica: «Clerc pisó a Dani Fernández dentro del área en el 58'»",
+      "correccion": ""
+    },
+    {
+      "texto": "Gomis transformó el penalti en el 59'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Tenerife 59', goleador Christian Gomis; crónica: penalti",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valladolid aguantó con diez más de media hora",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Crónica del paquete: roja en el 58'; «tras jugar más de media hora con diez»; resultado 2-1",
+      "correccion": ""
+    },
+    {
+      "texto": "Subió del 13.º al 10.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Valladolid antes 13.º, después 10.º",
+      "correccion": ""
+    }
+  ]
+}

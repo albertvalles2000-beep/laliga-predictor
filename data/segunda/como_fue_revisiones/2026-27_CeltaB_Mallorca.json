@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_CeltaB_Mallorca",
+  "huella": "881e32195f9621b222ec605ce071b944cee30f19dbffda9a4f20b7e570712278",
+  "hecha": "2026-12-21T08:54:56.050956+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Un gol del central Valjent en el 65'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: Mallorca 65'; goleador Valjent; crónica: el central se sumó al ataque",
+      "correccion": ""
+    },
+    {
+      "texto": "El Mallorca ganó 0-1 en Balaídos",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Celta B 0-1 Mallorca; crónica: 0-1 en Balaídos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Celta B solo tiró una vez a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros a puerta: Celta B 1",
+      "correccion": ""
+    },
+    {
+      "texto": "El Mallorca subió al 5.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Mallorca antes 9.º, después 5.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Mallorca alargó a nueve su racha sin perder",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Mallorca, 9 partidos sin perder",
+      "correccion": ""
+    },
+    {
+      "texto": "El filial, 19.º, lleva ocho partidos sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Clasificación: Celta B 19.º; rachas: 8 partidos sin ganar",
+      "correccion": ""
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "match_id": "2026-27_Eibar_Burgos",
+  "huella": "aa2faa8f7556b3bb9f5d69c07e318ed2f24f5eda875c811babb54e1397c23eb2",
+  "hecha": "2026-12-21T08:54:56.049669+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Magunacelaya, Martón y Guruzeta marcaron los goles del 3-0 del Eibar",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Goleadores: Magunacelaya, Martón, Guruzeta; cabecera 3-0",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar ya ganaba 2-0 al descanso",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Al descanso: 2-0",
+      "correccion": ""
+    },
+    {
+      "texto": "El Burgos jugó con diez desde el 49' por la roja a Vilarrasa",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Expulsados: Vilarrasa; crónica y ESPN: roja en el 49'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar subió al 4.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Eibar antes 7.º, después 4.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Burgos bajó al 6.º, el último puesto de playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Burgos antes 5.º, después 6.º; playoff del 3.º al 6.º (config.py, hechos.py), sin filiales por encima",
+      "correccion": ""
+    }
+  ]
+}

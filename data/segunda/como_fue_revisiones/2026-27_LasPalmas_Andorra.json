@@ -1,0 +1,42 @@
+{
+  "match_id": "2026-27_LasPalmas_Andorra",
+  "huella": "fc557f2946d39f8b7826093e9d2bc61f3ab5e638abaad616aa776e1ea894cbe3",
+  "hecha": "2026-12-21T08:54:56.049891+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Andorra se adelantó con Moró Sidibe en el 7'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: Andorra 7'; goleador Moró Sidibe",
+      "correccion": ""
+    },
+    {
+      "texto": "El Andorra llegó al descanso por delante",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Al descanso: 0-1",
+      "correccion": ""
+    },
+    {
+      "texto": "Las Palmas lo remontó en la segunda parte con cuatro goles de cuatro jugadores distintos, entre el 48' y el 80'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: 48', 63', 74', 80'; goleadores Pezzolesi, Miyashiro, Fuster, Jefté",
+      "correccion": ""
+    },
+    {
+      "texto": "Las Palmas subió al 6.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Las Palmas antes 9.º, después 6.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Andorra, 21.º, encadenó su tercera derrota",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Clasificación: Andorra 21.º; rachas: 3 derrotas seguidas",
+      "correccion": ""
+    }
+  ]
+}

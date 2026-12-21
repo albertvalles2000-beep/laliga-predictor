@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Barcelona_RealSociedad",
+  "huella": "5aecaca0d4fb7397dedd36c7afe3c75f329a1a25d34ebbb6dce097f0c960420f",
+  "hecha": "2026-12-21T08:55:34.051747+00:00",
+  "afirmaciones": [
+    {
+      "texto": "A los cinco minutos el Barça ya ganaba 2-0 a la Real con dos goles de Raphinha",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Barcelona 1', 5'; Raphinha (Barcelona, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El segundo, de falta directa",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: el segundo de falta directa; cronología: 5' Goal - Free-kick",
+      "correccion": ""
+    },
+    {
+      "texto": "Con diez desde el 38' por la roja a Gerard Martín",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cabecera: expulsado Gerard Martín; crónica y cronología: roja en el 38'",
+      "correccion": ""
+    },
+    {
+      "texto": "Cancelo hizo el tercero desde fuera del área en el 51'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: 51', João Cancelo; crónica: desde fuera del área",
+      "correccion": ""
+    },
+    {
+      "texto": "El líder, con 51 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Barcelona después 1.º con 51 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "Encadenó ocho victorias seguidas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Barcelona, 8 victorias seguidas",
+      "correccion": ""
+    }
+  ]
+}

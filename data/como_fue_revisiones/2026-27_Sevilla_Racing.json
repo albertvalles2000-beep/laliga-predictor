@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Sevilla_Racing",
+  "huella": "a544ab088bed7e37093bf4b41d1226add85443a6d06561876784c58b71b4b057",
+  "hecha": "2026-12-21T08:55:34.051921+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Un córner ensayado acabó en el gol de Robbie Ure en el 14'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Sevilla 14', Robbie Ure; crónica: a la salida de un córner ensayado",
+      "correccion": ""
+    },
+    {
+      "texto": "Rubén Vargas hizo el 2-0 en el 34'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: 34', Rubén Vargas",
+      "correccion": ""
+    },
+    {
+      "texto": "Ya al final, Kochorashvili y Marc Scuri cerraron el 4-0 al Racing",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: 83' y 90'; cronología: Kochorashvili 83', Marc Scuri 90'",
+      "correccion": ""
+    },
+    {
+      "texto": "Marc Scuri debutaba en Primera",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: Marc Scuri, en su debut en Primera",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sevilla siguió 5.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: antes 5.º, después 5.º",
+      "correccion": ""
+    },
+    {
+      "texto": "Llegó a seis partidos sin perder",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Sevilla, 6 partidos sin perder",
+      "correccion": ""
+    }
+  ]
+}

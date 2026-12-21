@@ -1,0 +1,42 @@
+{
+  "match_id": "2026-27_Getafe_Valencia",
+  "huella": "5db287d0b2f4de9a6ed86e726d6c94e2ac7faf8a9a29728a379e9ac777041486",
+  "hecha": "2026-12-21T08:53:52.501311+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Getafe remató 13 veces antes del 0-1",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Crónica: hasta el 0-1 el Getafe había rematado 13 veces",
+      "correccion": ""
+    },
+    {
+      "texto": "Pepelu marcó de penalti en el 65'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Valencia 65', Pepelu; crónica: de penalti",
+      "correccion": ""
+    },
+    {
+      "texto": "Danjuma hizo dos goles, en el 68' y el 78'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Valencia 68', 78'; Danjuma (2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valencia subió al 14.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Valencia antes 16.º, después 14.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Getafe sumó siete partidos oficiales sin marcar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Crónica: el Getafe suma siete partidos oficiales sin marcar",
+      "correccion": ""
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Racing_Deportivo",
+  "huella": "46f8e724461ccfb3affbaa4d277328a3e70451ec1a7cdba8d3d33efef3e4aca7",
+  "hecha": "2026-12-21T08:53:52.500892+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Canales adelantó al Racing en el 26' desde fuera del área",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Racing 26', Sergio Canales; crónica: zurdazo desde fuera del área",
+      "correccion": ""
+    },
+    {
+      "texto": "Quagliata empató en el 38' con otro tiro lejano",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Deportivo 38', Quagliata; crónica: otro disparo lejano",
+      "correccion": ""
+    },
+    {
+      "texto": "Aubameyang hizo el 1-2 en el 47', tras un córner",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Deportivo 47', Aubameyang; crónica: a la salida de un córner",
+      "correccion": ""
+    },
+    {
+      "texto": "El Racing tiró 21 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera: Racing 21 (6)",
+      "correccion": ""
+    },
+    {
+      "texto": "Leo Román hizo cinco paradas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Crónica: Leo Román hizo cinco paradas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Dépor subió al 11.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Deportivo antes 13.º, después 11.º",
+      "correccion": ""
+    }
+  ]
+}

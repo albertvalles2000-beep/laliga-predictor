@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_Eldense_Andorra",
+  "huella": "9d2b7556f5226d2efa5341e82bb96eac153ebbaad9ba8e88fa72c337bbca99b4",
+  "hecha": "2026-12-21T08:55:21.684618+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Bustillo adelantó al Eldense en el 10'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Eldense 10', goleador Marcos Bustillo",
+      "correccion": ""
+    },
+    {
+      "texto": "Hugo López empató en el 20' con un disparo a la escuadra",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Andorra 20'; crónica: «empató en el 20' con un disparo a la escuadra»",
+      "correccion": ""
+    },
+    {
+      "texto": "Moró Sidibé hizo el 1-2 en el 47'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Andorra 47', goleador Moró Sidibe",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eldense sacó 14 córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: córners 14-2",
+      "correccion": ""
+    },
+    {
+      "texto": "Se volcó sin premio ante Pau López",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica del paquete: 67 % de posesión, 24 remates, «se encontró con Pau López»; cabecera: 26 tiros",
+      "correccion": ""
+    },
+    {
+      "texto": "El Andorra encadenó tres victorias",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: rachas, Andorra 3 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Andorra subió al 16.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: antes 18.º, después 16.º",
+      "correccion": ""
+    }
+  ]
+}

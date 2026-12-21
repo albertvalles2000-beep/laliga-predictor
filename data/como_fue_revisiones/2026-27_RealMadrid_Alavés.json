@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_RealMadrid_Alavés",
+  "huella": "c4a3a619cc3a9237563182b080de92b12431e66d62c9dcdc30a974175098856a",
+  "hecha": "2026-12-21T08:53:52.499917+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Alavés ganó al Madrid con dos goles, de Ángel Pérez y Toni Martínez",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Real Madrid 1-2 Alavés; Ángel Pérez y Toni Martínez",
+      "correccion": ""
+    },
+    {
+      "texto": "El Alavés hizo solo dos tiros a puerta en todo el partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera: Alavés 8 tiros (2 a puerta)",
+      "correccion": ""
+    },
+    {
+      "texto": "Mbappé recortó en el 69'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Real Madrid 69', Kylian Mbappé; el Alavés ya iba 0-2 (22', 61')",
+      "correccion": ""
+    },
+    {
+      "texto": "Bellingham acabó expulsado en el 88'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cabecera: expulsado Jude Bellingham; crónica: amarilla en el 74' y roja en el 88'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Alavés subió al 7.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Alavés antes 9.º, después 7.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid siguió 2.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Real Madrid antes y después 2.º",
+      "correccion": ""
+    }
+  ]
+}

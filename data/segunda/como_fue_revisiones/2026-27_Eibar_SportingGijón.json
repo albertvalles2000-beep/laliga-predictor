@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Eibar_SportingGijón",
+  "huella": "4162300c27f8b9206b3e2da848a64e85f3deb01c2457eafd41f469fad93aa0f1",
+  "hecha": "2026-12-21T08:55:21.683980+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Eibar remató 18 veces en Ipurua y no marcó (0-0)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Eibar 0-0 Sporting, tiros Eibar 18 (9); crónica: en Ipurua",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sporting apenas tiró entre los palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Sporting 14 tiros, 2 a puerta",
+      "correccion": ""
+    },
+    {
+      "texto": "Arbilla vio la roja en el 75'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cabecera: expulsado Anaitz Arbilla; cronología ESPN: Red Card 75'",
+      "correccion": ""
+    },
+    {
+      "texto": "Ferrari vio la roja en el 82'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cabecera: expulsado Andrés Ferrari; cronología ESPN: Red Card 82'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sporting llegó a seis partidos sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: rachas, Sporting Gijón 6 partidos sin ganar",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar subió al 7.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: antes 8.º, después 7.º",
+      "correccion": ""
+    }
+  ]
+}

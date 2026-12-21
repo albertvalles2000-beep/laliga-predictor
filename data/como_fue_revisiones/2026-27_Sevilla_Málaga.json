@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_Sevilla_Málaga",
+  "huella": "163b81e733fa21e49252924cb7753072820de8f3040f942422534e99138a3415",
+  "hecha": "2026-12-21T08:55:34.049944+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Sevilla goleó 6-1 al Málaga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Sevilla 6-1 Málaga",
+      "correccion": ""
+    },
+    {
+      "texto": "Dos goles de Rubén Vargas, el primero en el 8'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Rubén Vargas (Sevilla, 2), goles en 8'; crónica: Vargas abrió en el 8 y marcó en el 68'",
+      "correccion": ""
+    },
+    {
+      "texto": "Kike Salas empató en propia puerta en el 13'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Málaga 13' (propia puerta); crónica: propia puerta de Kike Salas",
+      "correccion": ""
+    },
+    {
+      "texto": "Suazo puso el 2-1 en el 30'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: 30' Sevilla, Gabriel Suazo; crónica: Suazo devolvió la ventaja en el 30",
+      "correccion": ""
+    },
+    {
+      "texto": "Tras el descanso marcaron Fofana, Vargas, Peque e Isaac Romero",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: 50', 68', 81', 85' con descanso 2-1; crónica: Fofana 50', Vargas 68', Peque 81', Isaac Romero 85'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sevilla siguió 5.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: antes 5.º, después 5.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga, colista, encadenó cinco derrotas",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Málaga 20.º; rachas: 5 derrotas seguidas",
+      "correccion": ""
+    }
+  ]
+}

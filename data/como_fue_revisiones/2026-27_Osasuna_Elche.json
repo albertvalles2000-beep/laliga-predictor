@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Osasuna_Elche",
+  "huella": "767e5eae19b896f0785406d6ce1ca92d96af29ab94532e894f0f0b4568c707a3",
+  "hecha": "2026-12-21T08:53:52.501393+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Aimar Oroz marcó en el 3'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Osasuna 3', Aimar Oroz",
+      "correccion": ""
+    },
+    {
+      "texto": "Un gol que el árbitro anuló y el VAR dio por bueno",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: jugada que el árbitro anuló por fuera de juego y el VAR dio por buena",
+      "correccion": ""
+    },
+    {
+      "texto": "Budimir hizo el 2-0 de penalti en el 50'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Osasuna 50', Ante Budimir; crónica: de penalti",
+      "correccion": ""
+    },
+    {
+      "texto": "Sergio Herrera paró los cuatro tiros a puerta del Elche",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera: Elche 15 (4); crónica: Sergio Herrera los paró todos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Elche sumó cinco partidos sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas: Elche, 5 partidos sin ganar",
+      "correccion": ""
+    },
+    {
+      "texto": "Osasuna subió al 11.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Osasuna antes 14.º, después 11.º",
+      "correccion": ""
+    }
+  ]
+}

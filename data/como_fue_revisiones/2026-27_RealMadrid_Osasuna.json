@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_RealMadrid_Osasuna",
+  "huella": "440bc1addd44b3397b120bab515fdc43467f5167b10680c7b6750233737ac596",
+  "hecha": "2026-12-21T08:55:34.051408+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Mbappé abrió el marcador de penalti en el 23'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: Mbappé de penalti en el 23'; cronología: 23' Penalty - Scored",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid despidió el año en el Bernabéu",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: último partido del año en el Bernabéu (y titulares de Mundo Deportivo del paquete)",
+      "correccion": ""
+    },
+    {
+      "texto": "5-0 a Osasuna",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Real Madrid 5-0 Osasuna",
+      "correccion": ""
+    },
+    {
+      "texto": "Tras el descanso marcaron Bernardo Silva, Güler, Vinícius y Espí",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: 51', 69', 77', 87' con descanso 1-0; cronología: Bernardo Silva 51', Güler 69', Vinícius 77', Espí 87'",
+      "correccion": ""
+    },
+    {
+      "texto": "Vinícius, con un disparo a la escuadra",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: disparo a la escuadra desde fuera del área; cronología: shot from outside the box to the top right corner",
+      "correccion": ""
+    },
+    {
+      "texto": "Osasuna no tiró ni una vez a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera: Osasuna 7 tiros (0 a puerta)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid siguió 2.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: antes 2.º, después 2.º",
+      "correccion": ""
+    }
+  ]
+}

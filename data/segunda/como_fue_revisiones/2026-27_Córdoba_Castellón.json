@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_Córdoba_Castellón",
+  "huella": "92316ce9cc76468da1d3ae056c56044ebadbf590d03fbef58143d23c4d35cdc0",
+  "hecha": "2026-12-21T08:55:21.683825+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Percan adelantó al Córdoba en el 43'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Córdoba 43', goleador Percan",
+      "correccion": ""
+    },
+    {
+      "texto": "Juanjo empató antes del descanso con un remate desde lejos",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Castellón 46' (45+2), al descanso 1-1; crónica: «En el 45+2', Juanjo Nieto empató con un remate de primeras desde lejos»",
+      "correccion": ""
+    },
+    {
+      "texto": "En la segunda parte el líder marcó tres más",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Castellón 52', 71', 86'; Castellón antes 1.º",
+      "correccion": ""
+    },
+    {
+      "texto": "Suero marcó de penalti en el 52'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica del paquete: «Suero adelantó al líder de penalti en el 52'»",
+      "correccion": ""
+    },
+    {
+      "texto": "Jakobsen y Camara marcaron los otros dos",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: goleadores Adam Jakobsen y Ousmane Camara; crónica: 71' y 86'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón llegó a 43 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: después 1.º con 43 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón llegó a tres victorias seguidas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: rachas, Castellón 3 victorias seguidas",
+      "correccion": ""
+    }
+  ]
+}

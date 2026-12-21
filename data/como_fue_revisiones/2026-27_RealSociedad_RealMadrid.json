@@ -1,0 +1,63 @@
+{
+  "match_id": "2026-27_RealSociedad_RealMadrid",
+  "huella": "4ab71bcefe0576d7f98389d6b5da7758ce25186938f9136dd65bf9b3e4b7d49e",
+  "hecha": "2026-12-21T08:53:52.500610+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Al descanso iba 0-0",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: al descanso 0-0",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid marcó los cuatro goles en la segunda parte",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Real Madrid 51', 65', 71', 77'; final 0-4",
+      "correccion": ""
+    },
+    {
+      "texto": "Camavinga abrió en el 51'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: Camavinga (51')",
+      "correccion": ""
+    },
+    {
+      "texto": "Rüdiger cabeceó un servicio de Güler",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: Rüdiger de cabeza tras un servicio de Güler (65')",
+      "correccion": ""
+    },
+    {
+      "texto": "Güler marcó de falta directa",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: Güler de falta directa (71')",
+      "correccion": ""
+    },
+    {
+      "texto": "Vinícius cerró la goleada",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: Vinícius (76'), cabecera 77', último gol",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid subió al 2.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Real Madrid antes 3.º, después 2.º",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real encadenó tres derrotas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas: Real Sociedad, 3 derrotas seguidas",
+      "correccion": ""
+    }
+  ]
+}

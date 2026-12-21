@@ -1,0 +1,63 @@
+{
+  "match_id": "2026-27_RayoVallecano_Levante",
+  "huella": "aa23d435586ff814b6853bf4a8a7597bbcd549a602cb3945300731b233930823",
+  "hecha": "2026-12-21T08:53:52.500972+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Con mucha niebla en Vallecas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: 2-1 para el Rayo, con mucha niebla en Vallecas",
+      "correccion": ""
+    },
+    {
+      "texto": "De Frutos marcó en el 24'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Rayo 24'; crónica: De Frutos marcó en el 24'",
+      "correccion": ""
+    },
+    {
+      "texto": "Álvaro García hizo el 2-0 en el 57'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Rayo 57'; crónica: Álvaro García hizo el segundo en el 57'",
+      "correccion": ""
+    },
+    {
+      "texto": "Etta Eyong recortó de cabeza en el 79'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Levante 79', Etta Eyong; crónica: de cabeza",
+      "correccion": ""
+    },
+    {
+      "texto": "El Rayo remató 24 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera: Rayo 24 (7)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Rayo subió al 11.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Rayo antes 14.º, después 11.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante, 18.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Levante después 18.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante sumó seis partidos sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas: Levante, 6 partidos sin ganar",
+      "correccion": ""
+    }
+  ]
+}

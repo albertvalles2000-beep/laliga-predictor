@@ -1,0 +1,42 @@
+{
+  "match_id": "2026-27_Albacete_Mallorca",
+  "huella": "379d28e5671b3fdc4bfed84fcdb6246a594d2d7dda810af15b5a368ec4951ea2",
+  "hecha": "2026-12-21T08:55:21.685477+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Cerdà adelantó al Mallorca en el 24'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Mallorca 24', goleador Josep Cerdà",
+      "correccion": ""
+    },
+    {
+      "texto": "Mariño hizo seis paradas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Crónica del paquete: «Mariño hizo seis paradas»; estadística oficial del paquete de la crónica: paradas 6 / 0",
+      "correccion": ""
+    },
+    {
+      "texto": "El suplente Agus Medina empató de penalti en el 87'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Albacete 87', goleador Agus Medina; crónica: «el suplente Agus Medina igualó de penalti en el 87'»",
+      "correccion": ""
+    },
+    {
+      "texto": "El árbitro revisó en el monitor la falta de Darder",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica del paquete: «tras una falta de Darder que el árbitro pitó al verla en el monitor»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Mallorca subió al 5.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: antes 7.º, después 5.º",
+      "correccion": ""
+    }
+  ]
+}

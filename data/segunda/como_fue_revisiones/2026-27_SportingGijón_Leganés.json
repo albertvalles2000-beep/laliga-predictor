@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_SportingGijón_Leganés",
+  "huella": "65ea97ac9a1a138c35ab1a2e48eaae967d34507dd05d3a5dca8e6cbe9ae51669",
+  "hecha": "2026-12-21T08:55:21.685895+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Al Sporting le bastaron cuatro remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Sporting 4 tiros (3 a puerta), 3-0",
+      "correccion": ""
+    },
+    {
+      "texto": "Gaspar Campos y Pablo Vázquez marcaron en el 23' y el 27'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Sporting 23' y 27'; cronología ESPN: Gaspar Campos 23', Pablo Vázquez 27'",
+      "correccion": ""
+    },
+    {
+      "texto": "Antonio Casas cerró el 3-0 en el 71'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Sporting 71', goleador Antonio Casas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sporting subió al 10.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: antes 13.º, después 10.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Leganés tuvo más el balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Crónica del paquete: «acabó con el 58 %»; posesión del local 42 %",
+      "correccion": ""
+    },
+    {
+      "texto": "El Leganés siguió 17.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: antes y después 17.º",
+      "correccion": ""
+    }
+  ]
+}

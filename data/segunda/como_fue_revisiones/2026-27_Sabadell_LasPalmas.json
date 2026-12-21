@@ -1,0 +1,42 @@
+{
+  "match_id": "2026-27_Sabadell_LasPalmas",
+  "huella": "abcda58b906fdea5276267395c2c48289dabd1ecf3205e9c4fabbf19b5840e25",
+  "hecha": "2026-12-21T08:55:21.685340+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Manu Fuster adelantó a Las Palmas en el 55' con una jugada individual",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Las Palmas 55', goleador Manu Fuster; crónica: «con una jugada individual»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sabadell remontó con un cabezazo de Urri en el 80'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Sabadell 80', goleador Urri; crónica: «empató de cabeza en un córner en el 80'»",
+      "correccion": ""
+    },
+    {
+      "texto": "Óbolo marcó en el 85'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Sabadell 85', goleador Nikolai Óbolo; resultado 2-1",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sabadell sumó cinco partidos sin perder",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: rachas, Sabadell 5 partidos sin perder",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sabadell subió al 11.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: antes 14.º, después 11.º",
+      "correccion": ""
+    }
+  ]
+}

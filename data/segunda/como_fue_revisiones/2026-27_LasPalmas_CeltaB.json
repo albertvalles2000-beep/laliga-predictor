@@ -1,0 +1,42 @@
+{
+  "match_id": "2026-27_LasPalmas_CeltaB",
+  "huella": "2d2b67272e57d3b84b4858a13cfa8ea01a8bdc93024b8790414aa8ad1af4575d",
+  "hecha": "2026-12-21T08:55:21.683253+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Iván Jaime dio en el poste con 0-0",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica del paquete: «Con 0-0, Iván Jaime había dado en el poste»",
+      "correccion": ""
+    },
+    {
+      "texto": "El primer gol no llegó hasta el 86', de Ángel Arcos para el Celta B",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Celta B 86', goleador Ángel Arcos; al descanso 0-0",
+      "correccion": ""
+    },
+    {
+      "texto": "Jefté empató de cabeza en el 90', tras un córner",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Las Palmas 90', goleador Jefté; crónica: «empató de cabeza tras un córner en el 90'»",
+      "correccion": ""
+    },
+    {
+      "texto": "El filial siguió en descenso, 19.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Celta B antes 20.º, después 19.º (zona de descenso)",
+      "correccion": ""
+    },
+    {
+      "texto": "El filial llegó a nueve partidos sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: rachas, Celta B 9 partidos sin ganar",
+      "correccion": ""
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_RayoVallecano_Málaga",
+  "huella": "5ceb53518ced82b66215f823dc0f1e089341913d8108cdc29d505d4de7103e5c",
+  "hecha": "2026-12-21T08:55:34.052412+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Adrián Niño adelantó al Málaga en el 3'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Málaga 3', Adrián Niño",
+      "correccion": ""
+    },
+    {
+      "texto": "Un gol en propia puerta de Alfonso Herrero igualó en el 23'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Rayo 23' (propia puerta); crónica y cronología: Own Goal by Alfonso Herrero",
+      "correccion": ""
+    },
+    {
+      "texto": "El Rayo remontó con goles de Pedrosa y De Frutos en el 50' y el 52'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Rayo 50', 52'; cronología: Pedrosa 50', De Frutos 52'",
+      "correccion": ""
+    },
+    {
+      "texto": "Niño hizo el 3-2 en el 82'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Málaga 82'; Adrián Niño (2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga, en el estreno de Paco López",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: en el estreno de Paco López",
+      "correccion": ""
+    },
+    {
+      "texto": "Sumó siete derrotas seguidas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Málaga, 7 derrotas seguidas",
+      "correccion": ""
+    }
+  ]
+}

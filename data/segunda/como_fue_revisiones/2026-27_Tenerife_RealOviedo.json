@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Tenerife_RealOviedo",
+  "huella": "7249cf2927f36381bd07cfeacfe19cef0a753c8b03c43fcb0cd5bd5501b93641",
+  "hecha": "2026-12-21T08:55:21.686054+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Enric Gallego estrelló un remate en el palo en el 14'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica del paquete: remate de Enric Gallego al palo en el primer cuarto de hora; El Comercio (directo): «Min. 14 ¡Al palo el 'Tete'! Córner botado por derecha que remata Enric Gallego a la madera»",
+      "correccion": ""
+    },
+    {
+      "texto": "Aarón Escandell sacó el rechace sobre la línea",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica del paquete: «dio en el palo y Aarón Escandell sacó el balón sobre la línea»; El Comercio (directo, 14'): «sacando Aarón en la línea posteriormente»",
+      "correccion": ""
+    },
+    {
+      "texto": "La segunda parte fue lenta",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Crónica del paquete: «La segunda parte fue lenta»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Oviedo apenas inquietó a Dani Martín",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Oviedo 9 tiros, 3 a puerta; crónica: «el Oviedo apenas inquietó a Dani Martín»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Oviedo se llevó un punto (0-0)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Tenerife 0-0 Real Oviedo",
+      "correccion": ""
+    },
+    {
+      "texto": "El punto lo subió al 11.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Oviedo antes 12.º, después 11.º",
+      "correccion": ""
+    }
+  ]
+}

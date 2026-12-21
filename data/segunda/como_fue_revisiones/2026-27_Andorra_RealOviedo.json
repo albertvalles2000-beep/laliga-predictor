@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Andorra_RealOviedo",
+  "huella": "d1e8d5d1ce4dbb4c9bf5873eb2448a47df317e6ca60038b503f5ccb68bf2c70b",
+  "hecha": "2026-12-21T08:54:56.050464+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Un disparo de Hugo López a la escuadra en el 23'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: Andorra 23'; crónica: disparo desde la frontal a la escuadra",
+      "correccion": ""
+    },
+    {
+      "texto": "El Andorra ganó 1-0 al Oviedo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Andorra 1-0 Real Oviedo",
+      "correccion": ""
+    },
+    {
+      "texto": "El Andorra remató 18 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros: Andorra 18 (8)",
+      "correccion": ""
+    },
+    {
+      "texto": "Escandell tuvo que hacer siete paradas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Crónica: Escandell hizo siete paradas; ESPN: 7 paradas del Oviedo",
+      "correccion": ""
+    },
+    {
+      "texto": "El Andorra subió al 20.º, aún en descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Andorra antes 21.º, después 20.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Oviedo siguió 12.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Oviedo antes 12.º, después 12.º",
+      "correccion": ""
+    }
+  ]
+}

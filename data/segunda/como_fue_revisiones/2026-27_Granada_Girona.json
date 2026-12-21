@@ -1,0 +1,42 @@
+{
+  "match_id": "2026-27_Granada_Girona",
+  "huella": "68e112600fdb16c0f410b2ba4cd8738f5a323c5c3572a5016c987afb819d15f5",
+  "hecha": "2026-12-21T08:55:21.684140+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Se jugó en Los Cármenes y acabó 0-0",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Granada 0-0 Girona; crónica: Los Cármenes",
+      "correccion": ""
+    },
+    {
+      "texto": "Alcaraz mandó fuera un penalti en el 43'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica del paquete: «Alcaraz mandó fuera un penalti en el 43'»",
+      "correccion": ""
+    },
+    {
+      "texto": "Bamba estrelló un tiro en el palo tras el descanso",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica del paquete: «Tras el descanso, Bamba estrelló un disparo en el palo»",
+      "correccion": ""
+    },
+    {
+      "texto": "Gazzaniga paró con el pie ante Marqués",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica del paquete: «Gazzaniga sacó con el pie un mano a mano a Marqués»",
+      "correccion": ""
+    },
+    {
+      "texto": "El 0-0 dejó al Granada 3.º y al Girona 4.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: después Granada 3.º, Girona 4.º",
+      "correccion": ""
+    }
+  ]
+}

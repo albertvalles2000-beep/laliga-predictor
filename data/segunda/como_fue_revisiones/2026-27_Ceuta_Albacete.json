@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_Ceuta_Albacete",
+  "huella": "9b8a94a5f9fc36afd8d62485be0e327ebd84104f678519cdb203e2928d916821",
+  "hecha": "2026-12-21T08:54:56.051034+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Pedro López paró los siete tiros a puerta del Albacete",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros a puerta: Albacete 7; crónica: el portero del Ceuta paró los siete",
+      "correccion": ""
+    },
+    {
+      "texto": "El Ceuta sacó un 0-0",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Ceuta 0-0 Albacete",
+      "correccion": ""
+    },
+    {
+      "texto": "Su primera portería a cero de la temporada",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: portería a cero por primera vez en la temporada; partidos del Ceuta en la base: encajó en los 16 anteriores",
+      "correccion": ""
+    },
+    {
+      "texto": "Roberto González se quedó solo ante él en el 36' y la echó fuera",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: en el 36, Roberto González se quedó solo ante él y la echó fuera",
+      "correccion": ""
+    },
+    {
+      "texto": "El Ceuta cortó ocho derrotas seguidas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: cortó una racha de ocho derrotas seguidas; Granada-Ceuta: 8 derrotas seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "Sigue último",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Ceuta después 22.º",
+      "correccion": ""
+    },
+    {
+      "texto": "Lleva diez partidos sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Ceuta, 10 partidos sin ganar",
+      "correccion": ""
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Barcelona_AtléticodeMadrid",
+  "huella": "5ff2c4dfdae809da92aa17bdea558719b5e8248c5b8410374d59cbcc7fc6dfb0",
+  "hecha": "2026-12-21T08:53:52.500483+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Raphinha abrió el marcador de penalti en el 27'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Barcelona 27'; crónica: Raphinha abrió de penalti (27')",
+      "correccion": ""
+    },
+    {
+      "texto": "Lamine Yamal hizo el 2-0 en el 50'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Barcelona 50'; crónica: Lamine Yamal (50')",
+      "correccion": ""
+    },
+    {
+      "texto": "Jonathan David recortó en el 88'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Atlético 88', Jonathan David; final 2-1",
+      "correccion": ""
+    },
+    {
+      "texto": "Ya sin tiempo para más",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça encadenó cinco victorias",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas: Barcelona, 5 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça sacó ocho puntos al Atlético, 2.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: después Barcelona 1.º con 42, Atlético 2.º con 34",
+      "correccion": ""
+    }
+  ]
+}

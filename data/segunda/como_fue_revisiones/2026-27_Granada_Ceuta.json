@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_Granada_Ceuta",
+  "huella": "d4cb58290d47902f4ab494dc219e0f92d098f7ebc63e418f057b4799a51ff5bf",
+  "hecha": "2026-12-21T08:54:56.050232+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Goles de Gumbau, Jorge Pascual y Arnaiz",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Goleadores: Gumbau, Jorge Pascual Medina, Arnaiz (Granada)",
+      "correccion": ""
+    },
+    {
+      "texto": "Dos de ellos de penalti",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: dos penaltis (60' y 90'+7'); ESPN: Gumbau y Arnaiz de penalti",
+      "correccion": ""
+    },
+    {
+      "texto": "El Granada ganó 3-1 al Ceuta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Granada 3-1 Ceuta",
+      "correccion": ""
+    },
+    {
+      "texto": "El tanto visitante, en el 68', fue en propia puerta de Pampín",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: Ceuta 68' (propia puerta); crónica: Pampín, 68'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Granada subió al 3.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Granada antes 5.º, después 3.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Granada lleva ocho partidos sin perder",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Granada, 8 partidos sin perder",
+      "correccion": ""
+    },
+    {
+      "texto": "El Ceuta, último, encadenó ocho derrotas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Clasificación: Ceuta 22.º; rachas: 8 derrotas seguidas",
+      "correccion": ""
+    }
+  ]
+}

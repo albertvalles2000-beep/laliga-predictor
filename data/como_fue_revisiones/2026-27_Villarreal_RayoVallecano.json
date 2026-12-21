@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Villarreal_RayoVallecano",
+  "huella": "9eae070d2d2d68feea91cf840e2b81614d725d7b60d1e14a3276af7234d58111",
+  "hecha": "2026-12-21T08:55:34.051140+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Pépé adelantó al Villarreal en el 18'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Villarreal 18', Nicolas Pépé",
+      "correccion": ""
+    },
+    {
+      "texto": "El Rayo se quedó con diez en el 81' por la segunda amarilla a Pedro Díaz",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cabecera: expulsado Pedro Díaz; cronología: 81' Second yellow card to Pedro Díaz",
+      "correccion": ""
+    },
+    {
+      "texto": "Pape Gueye, que había empezado en el banquillo",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: suplente de inicio; cronología: entra en el 75' por Comesaña",
+      "correccion": ""
+    },
+    {
+      "texto": "Pape Gueye sentenció el 2-0 desde fuera del área en el añadido",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: en el 90+1 con un disparo desde fuera del área; cronología: 90'+1' shot from outside the box",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal encadenó tres victorias",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Villarreal, 3 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal subió al 6.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: antes 8.º, después 6.º",
+      "correccion": ""
+    }
+  ]
+}

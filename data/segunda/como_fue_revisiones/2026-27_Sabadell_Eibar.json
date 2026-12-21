@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Sabadell_Eibar",
+  "huella": "0edb51788fa24f432febd5aad10c29336b43b16b35496129e82784934f65ebeb",
+  "hecha": "2026-12-21T08:54:56.050669+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Sabadell remató 14 veces y sacó diez córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros: Sabadell 14; córners 10-3",
+      "correccion": ""
+    },
+    {
+      "texto": "No pasó del 0-0 ante el Eibar",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Sabadell 0-0 Eibar",
+      "correccion": ""
+    },
+    {
+      "texto": "Las ocasiones más claras fueron visitantes",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: las ocasiones más claras fueron del Eibar",
+      "correccion": ""
+    },
+    {
+      "texto": "Fuoli le ganó dos mano a mano al Eibar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: Fuoli le ganó un mano a mano a Martón y otro a Bautista",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sabadell suma ocho partidos sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Sabadell, 8 partidos sin ganar",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar subió al 4.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Eibar antes 5.º, después 4.º",
+      "correccion": ""
+    }
+  ]
+}

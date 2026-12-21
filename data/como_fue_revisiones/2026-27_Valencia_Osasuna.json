@@ -1,0 +1,42 @@
+{
+  "match_id": "2026-27_Valencia_Osasuna",
+  "huella": "d2ab71666749340307eafe38edea9924d1c150e873da22a728065e85e3be8569",
+  "hecha": "2026-12-21T08:53:52.500288+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Los dos goles salieron del banquillo",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: Rubén García había entrado en el 58' y Hugo Duro en el 68'",
+      "correccion": ""
+    },
+    {
+      "texto": "Rubén García adelantó a Osasuna en el 63', cinco minutos después de entrar",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Osasuna 63', Rubén García; crónica: había entrado en el 58'",
+      "correccion": ""
+    },
+    {
+      "texto": "Hugo Duro empató en el 74', seis después de saltar al campo",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Valencia 74', Hugo Duro; crónica: había entrado en el 68'",
+      "correccion": ""
+    },
+    {
+      "texto": "Osasuna subió al 10.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Osasuna antes 14.º, después 10.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valencia subió al 16.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Valencia antes 17.º, después 16.º",
+      "correccion": ""
+    }
+  ]
+}

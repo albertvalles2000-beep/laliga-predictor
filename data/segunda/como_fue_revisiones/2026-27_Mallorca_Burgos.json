@@ -1,0 +1,42 @@
+{
+  "match_id": "2026-27_Mallorca_Burgos",
+  "huella": "572754836a8a90201485bde74ff175a287b72e4b8c8be9230e86303856d7f5ab",
+  "hecha": "2026-12-21T08:55:21.684289+00:00",
+  "afirmaciones": [
+    {
+      "texto": "John Donald marcó de cabeza en el 22', en un córner de Pablo Torre",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Mallorca 22', goleador John Donald; crónica: cabezazo en un córner que botó Pablo Torre",
+      "correccion": ""
+    },
+    {
+      "texto": "El Mallorca jugó con diez desde el 70' por la roja directa a Fuentes",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cabecera: expulsado Fuentes; cronología ESPN: Red Card 70'; crónica: roja directa",
+      "correccion": ""
+    },
+    {
+      "texto": "Aguantó gracias a Arnau Tenas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica del paquete: «aguantó con diez gracias a Arnau Tenas, que hizo cuatro paradas»",
+      "correccion": ""
+    },
+    {
+      "texto": "Ganó 1-0",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Mallorca 1-0 Burgos",
+      "correccion": ""
+    },
+    {
+      "texto": "Saltó del 7.º al 3.º puesto, por delante del Burgos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Mallorca antes 7.º, después 3.º; Burgos después 6.º",
+      "correccion": ""
+    }
+  ]
+}

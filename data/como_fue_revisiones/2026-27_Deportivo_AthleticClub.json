@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_Deportivo_AthleticClub",
+  "huella": "861fe578df874bb1f02b526c5196f142c7b70b96e01a5d5edb34d89dcda119e3",
+  "hecha": "2026-12-21T08:55:34.051321+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Nsongo puso por delante al Dépor en el 19'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Deportivo 19', Bil Nsongo",
+      "correccion": ""
+    },
+    {
+      "texto": "Tras un malentendido entre Paredes y Unai Simón",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: tras un mal entendimiento entre Paredes y Unai Simón fuera del área",
+      "correccion": ""
+    },
+    {
+      "texto": "El 1-0 aguantó hasta el 85'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: descanso 1-0; Athletic 85' (propia puerta)",
+      "correccion": ""
+    },
+    {
+      "texto": "Villares desvió a su portería un cabezazo de Sancet tras un córner",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: Villares desvió a su portería en el 85' un cabezazo de Sancet a la salida de un córner; cronología: Own Goal by Diego Villares",
+      "correccion": ""
+    },
+    {
+      "texto": "El Athletic remató 25 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera: Athletic Club 25 tiros",
+      "correccion": ""
+    },
+    {
+      "texto": "El Athletic subió al 6.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Athletic antes 7.º, después 6.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Dépor subió al 11.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Deportivo antes 12.º, después 11.º",
+      "correccion": ""
+    }
+  ]
+}

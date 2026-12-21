@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Granada_Tenerife",
+  "huella": "7005b638ca6d366fe6762a4c0bf2261d25845bdb804beb3f63dfdc1c8678d3a7",
+  "hecha": "2026-12-21T08:55:21.682605+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Tenerife ganó en Los Cármenes (0-2)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Granada 0-2 Tenerife; crónica: «ganó 0-2 en Los Cármenes»",
+      "correccion": ""
+    },
+    {
+      "texto": "Krdzalic marcó en el 10'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Tenerife 10', goleador Krdzalic; crónica",
+      "correccion": ""
+    },
+    {
+      "texto": "Fabricio marcó de cabeza en el 86'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Tenerife 86'; crónica: «Fabricio cerró el partido de cabeza en el 86'»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Granada remató 20 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: tiros Granada 20 (5)",
+      "correccion": ""
+    },
+    {
+      "texto": "Dani Martín paró los cinco tiros a puerta del Granada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: 5 a puerta y 0 goles del Granada; crónica: «Dani Martín los paró todos»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Tenerife subió del 15.º al 11.º puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: antes 15.º, después 11.º",
+      "correccion": ""
+    }
+  ]
+}

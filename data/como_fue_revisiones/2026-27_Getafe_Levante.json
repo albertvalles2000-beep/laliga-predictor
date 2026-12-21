@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_Getafe_Levante",
+  "huella": "6911d137e28885a4184d898e2d84bdd48280990dc72883ab9eea5be5cf5eb52a",
+  "hecha": "2026-12-21T08:55:34.052329+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Enes Ünal había entrado en el 66'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: había entrado en el 66'; cronología: 66' Enes Ünal por Iván Azón",
+      "correccion": ""
+    },
+    {
+      "texto": "Ünal marcó de penalti en el 90+1'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Getafe 90', Enes Ünal; crónica y cronología: 90'+1' Penalty - Scored",
+      "correccion": ""
+    },
+    {
+      "texto": "Después de que Munuera Montero revisara una mano en el monitor",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: después de que Munuera Montero revisara en el monitor una mano en el área del Levante",
+      "correccion": ""
+    },
+    {
+      "texto": "Un minuto después Nacho Pérez vio la segunda amarilla",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cabecera: expulsado Nacho Pérez; crónica: un minuto después; cronología: 90'+2' segunda amarilla",
+      "correccion": ""
+    },
+    {
+      "texto": "El Getafe subió al 16.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Getafe antes 18.º, después 16.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante cayó al 18.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Levante antes 17.º, después 18.º",
+      "correccion": ""
+    },
+    {
+      "texto": "Con ocho partidos sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Levante, 8 partidos sin ganar",
+      "correccion": ""
+    }
+  ]
+}

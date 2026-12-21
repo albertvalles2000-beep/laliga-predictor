@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Almería_SportingGijón",
+  "huella": "21ede0fbd10c0c64f4ac7016e0f0a2a6f98b076a1640d210c355365771c5ce7d",
+  "hecha": "2026-12-21T08:54:56.050065+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Quim Junyent marcó en el 30' el único gol",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: Almería 30'; goleador Quim Junyent",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería ganó 1-0 al Sporting",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Almería 1-0 Sporting Gijón",
+      "correccion": ""
+    },
+    {
+      "texto": "Tres tiros a puerta por equipo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros a puerta: Almería 3, Sporting 3",
+      "correccion": ""
+    },
+    {
+      "texto": "El líder sumó su cuarta victoria seguida",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Clasificación: Almería 1.º; rachas: 4 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "Llegó a 38 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Almería después 38 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sporting siguió 10.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Sporting antes 10.º, después 10.º",
+      "correccion": ""
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Cádiz_Sabadell",
+  "huella": "138ae750f59172609c2202f2febf93f06aca8e13b9cdd8b4ed4aef6dc9b92846",
+  "hecha": "2026-12-21T08:55:21.683044+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Cádiz ganaba 2-0 al descanso",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: al descanso 2-0",
+      "correccion": ""
+    },
+    {
+      "texto": "Ibon Sánchez marcó en el 11'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Cádiz 11'; crónica: Ibon Sánchez en el 11'",
+      "correccion": ""
+    },
+    {
+      "texto": "Cordero marcó de penalti",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica del paquete: «Antoñito Cordero, de penalti por una mano de Codina, en el 38'»; cabecera: Cádiz 39'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sabadell empató en tres minutos, con Ribeiro en el 54' y Codina en el 57'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Sabadell 54' y 57', goleadores Ribeiro y Codina; crónica",
+      "correccion": ""
+    },
+    {
+      "texto": "El Cádiz siguió en descenso, 20.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: antes 21.º, después 20.º (los cuatro últimos descienden)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sabadell llegó a nueve partidos sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: rachas, Sabadell 9 partidos sin ganar",
+      "correccion": ""
+    }
+  ]
+}

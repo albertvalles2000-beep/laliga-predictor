@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_Córdoba_LasPalmas",
+  "huella": "d22cee24daf4be6da98760c832a02a5d8a2349baeea0d675ed663a0fb4a000ab",
+  "hecha": "2026-12-21T08:54:56.051335+00:00",
+  "afirmaciones": [
+    {
+      "texto": "0-0 al descanso",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Al descanso: 0-0",
+      "correccion": ""
+    },
+    {
+      "texto": "Percan marcó dos goles en diez minutos, en el 54' y el 64'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: 54', 64'; goleador Percan (2); crónica: Percan en el 54 y en el 64",
+      "correccion": ""
+    },
+    {
+      "texto": "4-1 del Córdoba ante Las Palmas",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Córdoba 4-1 Las Palmas",
+      "correccion": ""
+    },
+    {
+      "texto": "Villodres hizo el 3-1 en el 69'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: 69'; crónica: Kevin Villodres hizo el 3-1 en el 69",
+      "correccion": ""
+    },
+    {
+      "texto": "Carracedo cerró la cuenta en el 90+8'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: 90' (sin añadido); crónica y ESPN: 90+8",
+      "correccion": ""
+    },
+    {
+      "texto": "El Córdoba encadenó tres victorias",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Córdoba, 3 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Córdoba subió al 5.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Córdoba antes 8.º, después 5.º",
+      "correccion": ""
+    }
+  ]
+}

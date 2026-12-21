@@ -1,0 +1,42 @@
+{
+  "match_id": "2026-27_Castellón_Eibar",
+  "huella": "af3c15a6349761e604b10515da3eae85f3d704c425fe4d8e63f19bfb3334cc94",
+  "hecha": "2026-12-21T08:55:21.682117+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Suero adelantó al Castellón en el 6'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Castellón 6'; crónica: Suero en el 6'",
+      "correccion": ""
+    },
+    {
+      "texto": "Antonio Gala hizo el 2-0 en el 24'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: Castellón 24', al descanso 2-0; crónica: Gala en el 24'",
+      "correccion": ""
+    },
+    {
+      "texto": "El 2-0 llegó al final de una contra conducida por Suero",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica del paquete: «al final de un contragolpe que condujo el propio Suero»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón se puso líder con 40 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: después 1.º con 40 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón llegó a ocho partidos sin perder",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: rachas, Castellón 8 partidos sin perder",
+      "correccion": ""
+    }
+  ]
+}

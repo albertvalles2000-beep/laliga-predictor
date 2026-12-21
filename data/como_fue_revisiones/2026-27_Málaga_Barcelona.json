@@ -1,0 +1,63 @@
+{
+  "match_id": "2026-27_Málaga_Barcelona",
+  "huella": "dfb3b5d8947e2280beb37b1eb4a42dc93c715aac858db55ac4022ee9c389a737",
+  "hecha": "2026-12-21T08:55:34.050927+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Dos goles de Fermín López",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Fermín López (Barcelona, 2); crónica: 15' y 33'",
+      "correccion": ""
+    },
+    {
+      "texto": "Un penalti de Raphinha en el añadido",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica: Raphinha 0-3 de penalti en el 45+4; cronología: 45'+4' Penalty - Scored",
+      "correccion": ""
+    },
+    {
+      "texto": "0-3 al descanso en La Rosaleda",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: descanso 0-3; crónica: en La Rosaleda",
+      "correccion": ""
+    },
+    {
+      "texto": "Gabriel Jesus marcó otros dos",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Gabriel Jesus (Barcelona, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "Adeyemi cerró el 0-6 en el 85'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: 85' último gol; crónica y cronología: Adeyemi 85'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça, líder con 48 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Barcelona después 1.º con 48 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça encadenó siete victorias",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Barcelona, 7 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga, seis derrotas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Málaga, 6 derrotas seguidas",
+      "correccion": ""
+    }
+  ]
+}

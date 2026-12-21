@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Levante_Racing",
+  "huella": "bdfeef80272770ca6af69d5e41b8eb280376065a031e62f6f6153acb8edcd348",
+  "hecha": "2026-12-21T08:53:52.499020+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Iván Romero adelantó al Levante en el 42'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Levante 42', goleador Iván Romero; descanso 1-0",
+      "correccion": ""
+    },
+    {
+      "texto": "El Racing remontó tras el descanso con goles en el 66', el 81' y el 90'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Racing 66', 81', 90'; final 1-3; crónica: el último en el descuento",
+      "correccion": ""
+    },
+    {
+      "texto": "Pablo García hizo dos y Zabiri, el otro",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Pablo García (Racing, 2), Yassir Zabiri (Racing)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Racing encadenó tres victorias",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas: Racing, 3 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Racing subió al 6.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Racing antes 7.º, después 6.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante llegó a cinco partidos sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas: Levante, 5 partidos sin ganar",
+      "correccion": ""
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Espanyol_CeltadeVigo",
+  "huella": "a599b94ce6abd1704fa2d34327dce318f7ce7d4c711d513ba0505bf7ccb32ce7",
+  "hecha": "2026-12-21T08:55:34.051645+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Javi Hernández marcó su primer gol en Primera en el 16'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Espanyol 16', Javi Hernandez; crónica: su primer gol en Primera",
+      "correccion": ""
+    },
+    {
+      "texto": "Moriba, cinco minutos después de salir, empató en el 84'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Celta 84', Ilaix Moriba; cronología: entra en el 79'",
+      "correccion": ""
+    },
+    {
+      "texto": "En el añadido, con Febas expulsado en la jugada",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cabecera: expulsado Aleix Febas; crónica: Febas vio la segunda amarilla en un penalti; cronología: 90'+4' segunda amarilla",
+      "correccion": ""
+    },
+    {
+      "texto": "Puado falló un penalti, se repitió y lo volvió a fallar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica: penalti que Puado falló, se repitió y volvió a fallar; cronología 90'+7' Penalty missed; AS: «falló dos veces el penalti del añadido»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Espanyol llegó a seis partidos sin perder",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Espanyol, 6 partidos sin perder",
+      "correccion": ""
+    },
+    {
+      "texto": "El Celta, a siete sin ganar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Rachas: Celta de Vigo, 7 partidos sin ganar",
+      "correccion": ""
+    }
+  ]
+}

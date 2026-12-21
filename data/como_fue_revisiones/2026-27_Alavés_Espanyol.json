@@ -1,0 +1,49 @@
+{
+  "match_id": "2026-27_Alavés_Espanyol",
+  "huella": "f87933015fa8abae5c2b083f31613b4a13e7f883bbc67e45b6b704e2928ae912",
+  "hecha": "2026-12-21T08:53:52.500716+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Boyé adelantó al Alavés de penalti en el 11'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Alavés 11', Lucas Boyé; crónica: un penalti en cada extremo, Boyé lo transformó en el 11'",
+      "correccion": ""
+    },
+    {
+      "texto": "Riedel empató de cabeza en el 43'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Espanyol 43'; crónica: Riedel empató de cabeza en el 43'",
+      "correccion": ""
+    },
+    {
+      "texto": "Roberto Fernández puso el 1-2 en el 76'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Espanyol 76'; crónica: Roberto Fernández puso el 1-2 en el 76'",
+      "correccion": ""
+    },
+    {
+      "texto": "Toni Martínez igualó de penalti en el 90+4'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Alavés 90' (sin añadido); crónica: Toni Martínez empató en el 90+4 de penalti; final 2-2",
+      "correccion": ""
+    },
+    {
+      "texto": "Después de la roja a El Hilali",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cabecera: expulsado Omar El Hilali; crónica: empató después de la roja a El Hilali",
+      "correccion": ""
+    },
+    {
+      "texto": "El Espanyol llegó a cinco partidos sin perder",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas: Espanyol, 5 partidos sin perder",
+      "correccion": ""
+    }
+  ]
+}

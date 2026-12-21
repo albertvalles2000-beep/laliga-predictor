@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_RealSociedad_Sevilla",
+  "huella": "08e16480e86d7720f0d1d5b558b938ad4c9576f32a6d62967d8c37e7366aeb15",
+  "hecha": "2026-12-21T08:53:52.500202+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Sevilla se fue al descanso con 0-2",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: al descanso 0-2",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real marcó en el 49'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Real Sociedad 49', 90'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sevilla sentenció en el 84' y el 90'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: Sevilla 2', 37', 84', 90'; final 2-4",
+      "correccion": ""
+    },
+    {
+      "texto": "Marcaron Fofana, Felix Correia, Rubén Vargas e Isaac Romero",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cabecera: goleadores del Sevilla Youssouf Fofana, Felix Correia, Rubén Vargas, Isaac Romero",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sevilla marcó cuatro en solo nueve tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera: Sevilla 9 tiros (7)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sevilla subió al 5.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Sevilla antes 9.º, después 5.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sevilla alcanzó a la Real en 22 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: después Real Sociedad 22 y Sevilla 22",
+      "correccion": ""
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "match_id": "2026-27_Eldense_Girona",
+  "huella": "ab3db9a2ed37d6b44fa0e5ae0973c6a0c80f27d80ae654789284ceeaca680e0d",
+  "hecha": "2026-12-21T08:54:56.049791+00:00",
+  "afirmaciones": [
+    {
+      "texto": "Al Girona le duró siete minutos el gol del 2'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Minutos: Girona 2', Eldense 9'",
+      "correccion": ""
+    },
+    {
+      "texto": "Desde el 25' el Girona jugó con diez por la roja a Pishchur",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Expulsados: Pishchur; crónica y ESPN: 25'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eldense remató 30 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros: Eldense 30 (13)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eldense ganó 3-2",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cabecera: Eldense 3-2 Girona",
+      "correccion": ""
+    },
+    {
+      "texto": "Dos goles de Roberto López",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Goleadores: Roberto López (Eldense, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eldense subió al 13.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Eldense antes 16.º, después 13.º",
+      "correccion": ""
+    },
+    {
+      "texto": "El Girona siguió 3.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Girona antes 3.º, después 3.º",
+      "correccion": ""
+    }
+  ]
+}
