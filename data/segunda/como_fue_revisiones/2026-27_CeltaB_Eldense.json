@@ -1,0 +1,43 @@
+{
+  "match_id": "2026-27_CeltaB_Eldense",
+  "huella": "7000b52f0ec2a25413bd9a6aad59afb57120e5b671d7b5956925b7b9da1b4ad2",
+  "hecha": "2026-12-21T22:38:04.731209+00:00",
+  "afirmaciones": [
+    {
+      "texto": "El Eldense remontó en Vigo y ganó 1-3 al Celta B",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: Celta B 1-3 Eldense, primer gol del Celta B (26'); narración MD: Abanca-Balaídos"
+    },
+    {
+      "texto": "Álvaro Marín adelantó al filial en el 26'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Paquete: Alvaro Marin (Celta B), 26'; cronología: 26' Goal"
+    },
+    {
+      "texto": "Roberto López empató en el 38'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Paquete: Eldense 38'; cronología: 38' Goal, Roberto López"
+    },
+    {
+      "texto": "Roberto López dio el 1-2 a Manu Nieto en el 41'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 41' Goal, Manuel Nieto; la asistencia no está en el paquete de «Cómo fue», pero la confirman la narración MD 41' («Asistencia de Roberto López») y la crónica de MD («el goleador asistió a Manu Nieto»)"
+    },
+    {
+      "texto": "Roberto López sentenció en el 48'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Paquete: Eldense 48', Roberto López 2 goles; cronología: 48' Goal (1-3)"
+    },
+    {
+      "texto": "El Celta B suma diez partidos de Liga sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Paquete: «Celta B, 10 partidos sin ganar»; crónica MD: «décima jornada consecutiva sin ganar»"
+    }
+  ]
+}

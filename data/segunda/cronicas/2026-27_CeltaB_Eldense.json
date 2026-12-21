@@ -1,0 +1,18 @@
+{
+  "cronica": "**Previsión:** Partido abierto y sin favorito claro, con el balón casi a medias, remates en las dos áreas y goles en las dos porterías. Se esperaba que el partido se decidiera en la puntería de un Eldense que fuera de Elda remata menos y acierta poco, ante un filial que concede mucho y llevaba nueve partidos de Liga sin ganar.\n\n**Resultado:** El Eldense ganó 1-3 en Vigo y remontó antes del descanso. Álvaro Marín adelantó al Celta B en el 26', tras un pase de Meixús a la espalda de la defensa, y Roberto López empató en el 38' con una vaselina y dio el 1-2 a Manu Nieto en el 41'. Roberto López cerró la remontada en el 48', tras una jugada de todo el equipo. Nieto había entrado en el 4' por Rastrojo, que se lesionó nada más empezar. El Eldense remató 15 veces por 13 del Celta B. A puerta, cuatro a tres. En la quiniela salió el 2, el signo con algo más de opciones, porque el Eldense aprovechó casi todo lo que tuvo.\n\n**Comparación:** El balón se repartió a medias y el Eldense remató algo más que el Celta B, 15 por 13, cuando se esperaba un número de remates parecido. La puntería del Eldense lejos de Elda, que era la gran duda, fue mucho mejor de lo previsto. Llegaba con cinco goles en nueve salidas y en Vigo marcó tres con cuatro tiros a puerta. El filial se vino abajo al recibir el empate y encajó dos goles en tres minutos, el riesgo que se apuntaba por su racha sin ganar, que ya llega a diez partidos de Liga. Hubo cuatro goles, uno más de los que se esperaban, y seis tarjetas.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Celta B tuvo el 50 % del balón (se esperaba al menos el 41 %)",
+    "El Celta B remató 13 veces (al menos 10) y puso tres a puerta (al menos tres)",
+    "El Eldense remató 15 veces (al menos ocho), más que el Celta B, y puso cuatro entre los palos (como mucho seis)",
+    "Ocho córners entre los dos (al menos siete) y seis tarjetas (al menos cuatro)",
+    "Marcaron los dos y salió el 2 de la quiniela, el signo con algo más de opciones"
+  ],
+  "fallamos": [
+    "La puntería del Eldense fuera de casa: llegaba con cinco goles en nueve salidas y en Vigo marcó tres con cuatro tiros a puerta"
+  ],
+  "revision": "a8b14d90b1b5bbf7debd9e3682ead68fbdfec86a1e24f7ec87b2664a312feddd",
+  "match_id": "2026-27_CeltaB_Eldense",
+  "created_at": "2026-12-21T22:38:26.011233+00:00",
+  "sha256": "cc6ec81d6962e6697bdcf99be6acba98e220ac0b696efeae3a39bf23af9f12fa"
+}

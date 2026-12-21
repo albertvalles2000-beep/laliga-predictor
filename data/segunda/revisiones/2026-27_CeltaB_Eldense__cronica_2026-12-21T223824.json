@@ -1,0 +1,225 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Partido abierto y sin favorito claro",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Partido abierto y sin favorito, con sitio para el empate»; probabilidades 34 % · 26 % · 40 %"
+    },
+    {
+      "texto": "Se esperaba el balón casi a medias",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «se espera un reparto casi a medias»"
+    },
+    {
+      "texto": "Se esperaban remates en las dos áreas y goles en las dos porterías",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Los dos llegarán al área» y «Lo más probable es que haya goles en las dos porterías»"
+    },
+    {
+      "texto": "Se esperaba que se decidiera en la puntería de un Eldense que fuera de Elda remata menos y acierta poco",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el Eldense, fuera, remata menos que en su campo y acierta poco. Se decide en esa puntería…»"
+    },
+    {
+      "texto": "El filial concede mucho",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el filial concede muchos remates», casi 15 tiros por partido"
+    },
+    {
+      "texto": "El Celta B llevaba nueve partidos de Liga sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Previa: «El Celta B lleva nueve partidos de Liga sin ganar»"
+    },
+    {
+      "texto": "El Eldense ganó 1-3 en Vigo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final Celta B 1 - 3 Eldense; narración MD: Estadio Abanca-Balaídos"
+    },
+    {
+      "texto": "Remontó antes del descanso",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Al descanso 1-2 tras ir 1-0 abajo (26')"
+    },
+    {
+      "texto": "Álvaro Marín adelantó al Celta B en el 26'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 26' Goal, Alvaro Marin (RC Celta Fortuna)"
+    },
+    {
+      "texto": "El gol de Marín llegó tras un pase de Meixús a la espalda de la defensa",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Narración MD 26': «Asistencia de Pablo Meixús tras un contraataque»; crónica MD: «balón en largo de Meixús» aprovechando un error defensivo, «ante la salida a la desesperada de Ramón Vila»; AS: «despiste de Smand»"
+    },
+    {
+      "texto": "Roberto López empató en el 38' con una vaselina",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 38' Goal, Roberto López; crónica MD: «espectacular vaselina en el mano a mano con Coke Carrillo»; AS: «un tanto de Roberto López de vaselina»"
+    },
+    {
+      "texto": "Roberto López dio el 1-2 a Manu Nieto en el 41'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 41' Goal, Manuel Nieto; narración MD 41': «Asistencia de Roberto López»; crónica MD: «en el 41, el goleador asistió a Manu Nieto»"
+    },
+    {
+      "texto": "Roberto López cerró la remontada en el 48', tras una jugada de todo el equipo",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 48' Goal, Roberto López (1-3); crónica MD: «Roberto López culminó una jugada coral de su equipo»"
+    },
+    {
+      "texto": "Nieto entró en el 4' por Rastrojo, que se lesionó nada más empezar",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 4' Substitution Manuel Nieto por Jorge Rastrojo; narración MD: juego detenido en el 2' por lesión de Rastrojo, cambio en el 4' «debido a una lesión»"
+    },
+    {
+      "texto": "El Eldense remató 15 veces por 13 del Celta B",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 13 / 15"
+    },
+    {
+      "texto": "A puerta, cuatro a tres",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 3 / 4"
+    },
+    {
+      "texto": "En la quiniela salió el 2, el signo con algo más de opciones",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Resultado 1-3; probabilidades publicadas: Eldense 40 % (el más alto)"
+    },
+    {
+      "texto": "El Eldense aprovechó casi todo lo que tuvo",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; apoyada en tres goles con cuatro tiros a puerta (estadística oficial)"
+    },
+    {
+      "texto": "El balón se repartió a medias",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 50 % (49,6)"
+    },
+    {
+      "texto": "El Eldense remató algo más que el Celta B, 15 por 13",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 13 / 15"
+    },
+    {
+      "texto": "Se esperaba un número de remates parecido",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Se esperan unos 13 tiros del Celta B y 12 del Eldense»; lectura punto por punto: Celta B ~12,8 y Eldense ~12,9"
+    },
+    {
+      "texto": "La puntería del Eldense lejos de Elda era la gran duda",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Se decide en esa puntería…»"
+    },
+    {
+      "texto": "La puntería del Eldense fue mucho mejor de lo previsto",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; tres goles con cuatro tiros a puerta frente a un equipo que fuera «acierta poco» (previa)"
+    },
+    {
+      "texto": "El Eldense llegaba con cinco goles en nueve salidas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Previa: «ha ganado dos de sus nueve salidas y ha marcado cinco goles»"
+    },
+    {
+      "texto": "En Vigo marcó tres con cuatro tiros a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Marcador 1-3; estadística oficial: Eldense 4 a puerta"
+    },
+    {
+      "texto": "El filial se vino abajo al recibir el empate y encajó dos goles en tres minutos",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: empate de Roberto López en el 38' y 1-2 de Manuel Nieto en el 41'; AS: «le dieron la vuelta en tan solo tres minutos»"
+    },
+    {
+      "texto": "Venirse abajo era el riesgo que se apuntaba por su racha sin ganar",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde puede fallar»: «Nueve partidos sin ganar pesan, y un filial joven en descenso puede venirse abajo al primer golpe»"
+    },
+    {
+      "texto": "La racha sin ganar del Celta B ya llega a diez partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Previa: nueve sin ganar + derrota de hoy; crónica MD: «su décima jornada consecutiva sin ganar»"
+    },
+    {
+      "texto": "Hubo cuatro goles, uno más de los que se esperaban",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Marcador 1-3; previa: «el total está en el filo de los tres» (redondeo razonable)"
+    },
+    {
+      "texto": "Hubo seis tarjetas",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Estadística oficial: amarillas 2 / 4, rojas 0 / 0; tesis 7 real 6"
+    },
+    {
+      "texto": "Acertamos: el Celta B tuvo el 50 % del balón (se esperaba al menos el 41 %)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto], real 49,6"
+    },
+    {
+      "texto": "Acertamos: el Celta B remató 13 veces (al menos 10) y puso tres a puerta (al menos tres)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 y 3 [acierto], reales 13 y 3"
+    },
+    {
+      "texto": "Acertamos: el Eldense remató 15 veces (al menos ocho), más que el Celta B, y puso cuatro entre los palos (como mucho seis)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 y 5 [acierto], reales 15 y 4; lectura ✓ «Eldense tira tanto o más que Celta B»"
+    },
+    {
+      "texto": "Acertamos: ocho córners entre los dos (al menos siete) y seis tarjetas (al menos cuatro)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 y 7 [acierto], reales 8 y 6; estadística oficial córners 4 / 4"
+    },
+    {
+      "texto": "Acertamos: marcaron los dos y salió el 2 de la quiniela, el signo con algo más de opciones",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Marcador 1-3; previa: «goles en las dos porterías»; probabilidades: Eldense 40 %"
+    },
+    {
+      "texto": "Fallamos: la puntería del Eldense fuera de casa; llegaba con cinco goles en nueve salidas y en Vigo marcó tres con cuatro tiros a puerta",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: cinco goles en nueve salidas y «acierta poco»; estadística oficial: 4 a puerta, 3 goles; ninguna tesis ni punto de la lectura sobre sus goles que la contradiga"
+    }
+  ],
+  "resumen": "Segunda vuelta: 36 afirmaciones comprobadas, todas ok u opinión; las dos frases nuevas de «Comparación» («cuando se esperaba un número de remates parecido» y «se vino abajo al recibir el empate y encajó dos goles en tres minutos») están bien y no queda nada que corregir.",
+  "match_id": "2026-27_CeltaB_Eldense",
+  "clase": "cronica",
+  "huella": "a8b14d90b1b5bbf7debd9e3682ead68fbdfec86a1e24f7ec87b2664a312feddd",
+  "hecha": "2026-12-21T22:38:24.601733+00:00"
+}
