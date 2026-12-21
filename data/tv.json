@@ -254,6 +254,18 @@
     "El encuentro entre el Athletic y el Betis se podrá ver en directo por televisión a través de DAZN."
    ],
    "error": null
+  },
+  "https://www.estadiodeportivo.com/futbol/primera-division/athletic-betis-horario-canal-y-donde-ver-hoy-en-tv-y-online-el-partido-de-la-jornada-17-en-laliga-ea-sports-20261221-552666.html": {
+   "src": "Estadio Deportivo",
+   "fecha": "2026-12-21T14:45",
+   "titulo": "Athletic - Betis: horario, canal y dónde ver hoy en TV y online el partido de la jornada 17 en LaLiga EA Sports",
+   "canales": [
+    "DAZN"
+   ],
+   "frases": [
+    "Este partido de la decimoséptima jornada del campeonato nacional de liga será retransmitido en directo por la televisión de pago, en concreto por el canal DAZN LaLiga, sintonizable a través de la propia plataforma de DAZN, tanto en su versión web como en su aplicación para dispositivos móviles; así "
+   ],
+   "error": null
   }
  },
  "partidos": {
@@ -314,10 +326,14 @@
      [
       "Marca",
       "https://www.marca.com/futbol/primera-division/2026/12/21/athletic-betis-horario-ver-hoy-tv-online-partido-laliga-ea-sports.html"
+     ],
+     [
+      "Estadio Deportivo",
+      "https://www.estadiodeportivo.com/futbol/primera-division/athletic-betis-horario-canal-y-donde-ver-hoy-en-tv-y-online-el-partido-de-la-jornada-17-en-laliga-ea-sports-20261221-552666.html"
      ]
     ]
    },
-   "visto": "2026-12-21T12:39"
+   "visto": "2026-12-21T16:39"
   }
  }
 }

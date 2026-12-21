@@ -14,7 +14,107 @@
   "sid": "f-401882428",
   "ko": "2027-01-10T21:00:00",
   "pc": true,
-  "porque": "El Athletic parte con un 48 % de opciones.",
+  "porque": "El Athletic gana más de lo que pierde: si empatan, se devuelve.",
   "nivel": ""
+ },
+ "md": 15,
+ "pc": true,
+ "scorers": [
+  {
+   "player": "Clàudia Pina",
+   "team": "Barcelona",
+   "goals": 14,
+   "assists": 4,
+   "pj": 12,
+   "mpg": 51,
+   "pid": "295641"
+  },
+  {
+   "player": "Synne Jensen",
+   "team": "Atlético Madrid",
+   "goals": 10,
+   "assists": 0,
+   "pj": 13,
+   "mpg": 97,
+   "pid": "252358"
+  },
+  {
+   "player": "Caroline Graham Hansen",
+   "team": "Barcelona",
+   "goals": 8,
+   "assists": 9,
+   "pj": 13,
+   "mpg": 91,
+   "pid": "253699"
+  },
+  {
+   "player": "Felicia Schröder",
+   "team": "Real Madrid",
+   "goals": 8,
+   "assists": 1,
+   "pj": 10,
+   "mpg": 69,
+   "pid": "374921"
+  },
+  {
+   "player": "Marisa",
+   "team": "Deportivo",
+   "goals": 5,
+   "assists": 1,
+   "pj": 8,
+   "mpg": 109,
+   "pid": "377249"
+  }
+ ],
+ "assisters": [
+  {
+   "player": "Ewa Pajor",
+   "team": "Barcelona",
+   "assists": 10,
+   "pid": "282874"
+  },
+  {
+   "player": "Caroline Graham Hansen",
+   "team": "Barcelona",
+   "assists": 9,
+   "pid": "253699"
+  },
+  {
+   "player": "Patri Guijarro",
+   "team": "Barcelona",
+   "assists": 6,
+   "pid": "264734"
+  }
+ ],
+ "cifras": {
+  "liga": "Primera",
+  "temporada": "LF-2026-27",
+  "partidos": 112,
+  "goles": 336,
+  "local": 49,
+  "empates": 26,
+  "fuera": 37,
+  "cero": 61,
+  "goleadas": 20,
+  "remontadas": 15,
+  "descuento": 32,
+  "con_minuto": 112
+ },
+ "jornada": {
+  "md": 14,
+  "stats": [
+   8,
+   18,
+   1,
+   4,
+   3
+  ],
+  "mayor": {
+   "home": "Granada",
+   "away": "Athletic Club",
+   "hg": 0,
+   "ag": 2,
+   "empate": false
+  }
  }
 }
