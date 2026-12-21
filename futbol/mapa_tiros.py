@@ -91,6 +91,14 @@ def estadisticas_html(season: str = "", cuerpo: bool = False) -> str:
             miles = lambda v: f"{int(v):,}".replace(",", ".")
             g = int((sh.resultado == "gol").sum())
             resumen = f"{miles(len(sh))} tiros y {miles(g)} goles esta temporada"
+            try:   # 21/12/2026: la cabecera de Estadísticas cuenta los goles de los marcadores (521); los tiros, los de jugadores (504)
+                _m = _rp.MATCHES_REF.get("m")
+                _mm = _m[(_m.season == season) & _m.played] if _m is not None else None
+                _pp = int((_mm.fthg + _mm.ftag).sum()) - g if _mm is not None and len(_mm) else 0
+                if _pp > 0:
+                    resumen += " (sin el gol en propia puerta)" if _pp == 1 else f" (sin {'los ' + N.letra9(miles(_pp))} en propia puerta)"
+            except Exception:
+                pass
             vc = sh.dropna(subset=["jugador"]).groupby("jugador").size().sort_values(ascending=False)
             if len(vc):
                 nom = vc.index[0]

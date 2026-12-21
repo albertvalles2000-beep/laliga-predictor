@@ -32,6 +32,7 @@ from .tema import fm_i as _tema_fm   # cuadrito de la racha con su globo (18/12/
 
 DAYS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
 MONTHS = ["", "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+_MESES_L = ["", "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 MARKET_NAMES = {"1X2": "Resultado 1X2", "OU25": "Más/menos 2,5 goles", "BTTS": "Ambos marcan",
                 "OU15": "Más/menos 1,5", "OU35": "Más/menos 3,5", "CORNERS95": "Córners ±9,5",
                 "CARDS45": "Tarjetas ±4,5"}
@@ -2275,7 +2276,7 @@ def _casa_parts(market, outcome, home: str, away: str) -> tuple[str, str]:
         side, sg, n = m.groups()
         if o == "no":   # «Racing +1,5: No» es lo mismo que «Betis -1,5»
             side, sg = ("V" if side == "L" else "L"), ("-" if sg == "+" else "+")
-        return "Hándicap asiático", f"{eq(side)} {sg}{n},5"
+        return "Hándicap asiático", f"{eq(side)}\u00a0{sg}{n},5"   # espacio duro: la línea no se queda sola en el renglón de abajo (21/12/2026)
     m = _re.match(r"(H1_|H2_)?TOT(\d+)\.5$", k)
     if m:
         txt = f"{'Más' if o == 'más' else 'Menos'} de {m[2]},5 goles"
@@ -2864,7 +2865,7 @@ def busca_data_js(matches, page: str = "") -> str:
             if tr.get("t") != season:
                 return {}
             return {k: tr[k] for k in ("gol", "asi", "min", "sv") if tr.get(k)}
-        idx += sorted(([x["n"], x["e"], f"j/{pid}", x.get("c") or "", "", _pv(x)] for pid, x in J.items()), key=lambda r: r[0])
+        idx += sorted(([x["n"], nombres.corto(x["e"]), f"j/{pid}", x.get("c") or "", "", _pv(x)] for pid, x in J.items()), key=lambda r: r[0])
     except (OSError, ValueError, KeyError):
         pass
     return f"<script>window.LAB_BUSCA = {json.dumps(idx, ensure_ascii=False, separators=(',', ':'))};</script>"
@@ -3453,7 +3454,7 @@ def fut_body(r, matches: pd.DataFrame) -> str:
         import urllib.parse as _up
         jn = pd.to_numeric(x.matchday, errors="coerce")
         pie = (f"Jornada {int(jn)} · " if pd.notna(jn) else "") + f"{x.date.day} de {MESES_L[x.date.month - 1]}"
-        der.append(f"<div class='panel fut-ida'><h3>La ida</h3><a class='fid' href='#a/{_up.quote(x.match_id)}'>"
+        der.append(f"<div class='panel fut-ida'><h3>La ida</h3><a class='fid' href='#{slug(x.match_id)}-final'>"
                    f"<span class='fid-e'>{crests.img(x.home, 34)}<b>{e(nombres.corto(x.home))}</b></span>"
                    f"<span class='fid-m'>{int(x.fthg)}<i></i>{int(x.ftag)}</span>"
                    f"<span class='fid-e fid-v'><b>{e(nombres.corto(x.away))}</b>{crests.img(x.away, 34)}</span>"
@@ -3611,7 +3612,7 @@ def billete_html(mid: str, home: str, away: str, when: str, res: dict | None = N
            or "<p class='note'>En este partido ninguna apuesta llega al listón de la recomendada.</p>")
     go = f"<a class='apm-go' href='#{ir}'>Ver el partido →</a>" if ir else ""
     # 20/12/2026 (C9): dentro de la ficha del partido la franja azul con los equipos y la fecha repite la cabecera: sale sin ella
-    cab = (f"<div class='apm-h'>{crests.img(home, 44)}<div class='apm-t'><b>{e(home)} – {e(away)}</b>"
+    cab = (f"<div class='apm-h'>{crests.img(home, 44)}<div class='apm-t'><b>{nombres.doble(home)} – {nombres.doble(away)}</b>"
            f"<small>{e(when)}</small></div>{crests.img(away, 44)}{go}</div>") if cabecera else ""
     return f"<div class='apm{cls}'{attrs}>{cab}{rec}"
 
@@ -3677,12 +3678,19 @@ def apuestas_html(res: dict) -> str:
     if cur is not None:   # la jornada en curso primero; las anteriores (partidos aplazados) al final
         mds = [m for m in mds if m >= cur] + [m for m in mds if m < cur]
     blocks, opts = [], ""
+    jug_pk = None
+    if pasadas:
+        try:
+            jug_pk = _picks_jugadas(M_)
+        except Exception as ex:
+            print(f"[aviso] apuestas de lo jugado de la jornada: {ex}")
     opt_de = {}   # jornada -> <option>; salen en orden de jornada, y se abre la de hoy
     # si a la jornada en curso le queda un partido, debajo va ya la siguiente (aprobado el 14/12/2026)
     junta = len(mds) > 1 and cur is not None and mds[0] == cur and mds[1] > mds[0] and int((t.md == mds[0]).sum()) == 1
     _vis = lambda i: "" if i == 0 or (junta and i == 1) else " hidden"
-    _tit = lambda i, m: (f"Queda de la jornada {m}" if junta and i == 0 else f"Jornada {m} · elige un partido" if junta and i == 1
-                         else "Elige un partido")
+    _tit = lambda i, m, nj=0: (f"Queda de la jornada {m}" if junta and i == 0 and not nj else f"Jornada {m} · elige un partido" if junta and i <= 1
+                               else "Elige un partido")
+    _cif_pend = lambda n, m: f"{'partido por jugar' if n == 1 else 'partidos por jugar'} en la jornada {m}"   # la cifra de la cabecera cambia con la jornada elegida
     for i, m in enumerate(mds):
         tm = t[t.md == m].copy()
         tm["k"] = tm.match_id.map(ko)
@@ -3691,11 +3699,26 @@ def apuestas_html(res: dict) -> str:
         aplazado = cur is not None and m < cur
         opt_de[m] = f"<option value='a{m}'{' selected' if i == 0 else ''}>Jornada {m}{' · aplazado' if aplazado else ''}</option>"
         chips, panels = "", ""
-        for k, r in enumerate(tm.itertuples()):
+        # 21/12/2026: los partidos ya jugados de una jornada en curso salen también (casilla con el marcador y la recomendada con su
+        # cuota; el resultado, dentro del billete), mezclados con los que faltan por orden de hora
+        items = [(r, None) for r in tm.itertuples()]
+        if jug_pk is not None:
+            for r in pasadas.get(m, []):
+                rec_ = recomendacion_jugada_html(r.match_id, r.home, r.away, M_)
+                if rec_:
+                    items.append((r, rec_))
+        items.sort(key=lambda it: (ko.get(it[0].match_id) if ko.get(it[0].match_id) is not None else pd.Timestamp(it[0].date).tz_localize("Europe/Madrid")))
+        on_i = next((j for j, it in enumerate(items) if it[1] is None), 0)    # se abre el primero que falta por jugar
+        n_jug = sum(1 for it in items if it[1] is not None)
+        for k, (r, rec_j) in enumerate(items):
+            on = k == on_i
+            if rec_j is not None:
+                c_, p_ = _apuesta_jugada_pieza(r, rec_j, ko, M_, jug_pk, on)
+                chips += c_; panels += p_
+                continue
             sid_ = slug(r.match_id)
             kk = ko.get(r.match_id)
             when = (f"{fdate(kk)} · {kk:%H:%M}" if kk is not None and (kk.hour or kk.minute) else fdate(kk if kk is not None else r.date))
-            on = k == 0
             recs = recomendadas(r.match_id, res)
             # 21/12/2026 (P7): en la casilla, bajo los equipos, la recomendada del partido y su cuota, con el vocabulario de las casas;
             # sin recomendada, la casilla queda como antes
@@ -3732,9 +3755,9 @@ def apuestas_html(res: dict) -> str:
                          f"<td>{_c(r.odds)}</td></tr>" for r in v.sort_values("ev", ascending=False).itertuples()) if not v.empty else ""
         J = JD.get(m, {})
         if config.SEGUNDA:   # en Segunda solo las dos recomendaciones de cada partido (sin cuotas reales no hay «con valor»)
-            blocks.append(f"""<div class="ad" data-ad="a{m}"{_vis(i)}>
+            blocks.append(f"""<div class="ad" data-ad="a{m}"{_vis(i)} data-n="{len(tm)}" data-cif="{_cif_pend(len(tm), m)}">
 {pick_of_day(J.get('prev', [])) if J.get('prev') and not (junta and i == 0) and len(tm) > 1 else ''}
-<section><div class="sub-h"><h2>{_tit(i, m)}</h2></div>
+<section><div class="sub-h"><h2>{_tit(i, m, n_jug)}</h2></div>
 <div class="apks" role="group" aria-label="Partidos de la jornada">{chips}</div>
 {panels}
 </section>
@@ -3744,9 +3767,9 @@ def apuestas_html(res: dict) -> str:
         _mas_ap = ('<details class="ap-more"><summary>Otras apuestas de la jornada</summary>\n' + f"""<section><div class="sub-h"><h2>Combinadas de varios partidos</h2></div>{('<div class="ab-cs">' + cb_html + '</div>') if cb_html else f"<p class='note'>{cb_vacio}</p>"}</section>
 <section><div class="sub-h"><h2>Simples con valor</h2></div>{('<div class="tbl-wrap"><table><thead><tr><th class="l">Partido</th><th class="l">Apuesta</th><th>Cuota</th></tr></thead><tbody>' + v_html + '</tbody></table></div>') if v_html else "<p class='note'>Esta jornada ninguna se paga mejor de lo que debería.</p>"}</section>
 """ + "</details>") if (cb_html or v_html) else ""
-        blocks.append(f"""<div class="ad" data-ad="a{m}"{_vis(i)}>
+        blocks.append(f"""<div class="ad" data-ad="a{m}"{_vis(i)} data-n="{len(tm)}" data-cif="{_cif_pend(len(tm), m)}">
 {pick_of_day(J.get('prev', [])) if J.get('prev') and not (junta and i == 0) and len(tm) > 1 else ''}
-<section><div class="sub-h"><h2>{_tit(i, m)}</h2></div>
+<section><div class="sub-h"><h2>{_tit(i, m, n_jug)}</h2></div>
 <div class="apks" role="group" aria-label="Partidos de la jornada">{chips}</div>
 {panels}
 </section>
@@ -3796,41 +3819,55 @@ def _apuestas_pasadas(M_) -> dict:
         return {}
 
 
-def _apuestas_jugada_html(m: int, filas: list, ko: dict, M_, visible: bool = False) -> str:
-    """Una jornada jugada en Apuestas (21/12/2026): la rejilla con los escudos, el marcador final y la recomendada con su cuota
-    (sin etiqueta de acertada o fallada), y, al elegir un partido, su billete con «La recomendada» y «Con más cuota» y su resultado
-    (la pieza de «Nuestra recomendación» de la ficha jugada). Sin recuentos ni porcentajes de acierto."""
-    import json as _json
-    from . import crests
+def _picks_jugadas(M_):
+    """Las recomendadas guardadas antes del inicio de cada partido (la última por partido y tipo), como en `_apuestas_pasadas`."""
     lv = _live_picks(M_)
     pk = lv[es_recomendada(lv, recap.REC_DESDE)]
     pk = recap.pre_kickoff(pk, M_) if len(pk) else pk
-    pk = pk.sort_values("created_at").drop_duplicates(["match_id", "ptype"], keep="last") if len(pk) else pk
+    return pk.sort_values("created_at").drop_duplicates(["match_id", "ptype"], keep="last") if len(pk) else pk
+
+
+def _apuesta_jugada_pieza(r, rec: str, ko: dict, M_, pk, on: bool) -> tuple[str, str]:
+    """(casilla, billete) de un partido jugado en Apuestas: escudos con el marcador final y la recomendada con su cuota
+    (sin etiqueta de acertada o fallada); el billete lleva el resultado (la pieza de «Nuestra recomendación» de la ficha jugada)."""
+    import json as _json
+    from . import crests
+    sid_ = slug(r.match_id)
+    kk = ko.get(r.match_id)
+    when = (f"{fdate(kk)} · {kk:%H:%M}" if kk is not None and (kk.hour or kk.minute) else fdate(kk if kk is not None else r.date))
+    marc = f"{int(r.fthg)}<i>-</i>{int(r.ftag)}"
+    x0 = pk[(pk.match_id == r.match_id) & (pk.ptype == "recomendada")] if len(pk) else pk
+    _rc = ""
+    if len(x0):
+        x = x0.iloc[-1]
+        legs = _json.loads(x.legs)
+        if len(legs) == 1:
+            _rc = (f"<span class='apk-r'><b>{e(_sel_text(legs[0]['market'], legs[0]['outcome'], r.home, r.away))}</b>"
+                   f"<em>{_c(x.odds)}</em></span>")
+    chip = (f"<button type='button' class='apk apk-j' data-m='{sid_}' aria-pressed='{'true' if on else 'false'}'>"
+            f"<span class='apk-c'>{crests.img(r.home, 34)}<b class='apk-s'>{marc}</b>{crests.img(r.away, 34)}</span>"
+            f"<span class='apk-n'>{e(nombres.corto(r.home))}<br>{e(nombres.corto(r.away))}</span>{_rc}<small>{e(when)}</small></button>")
+    panel = (f"<div class='apm apm-jug' data-m='{sid_}'{'' if on else ' hidden'}>"
+             f"<div class='apm-h'>{crests.img(r.home, 44)}<div class='apm-t'><b>{nombres.doble(r.home)} <span class='apm-sc'>{marc}</span> {nombres.doble(r.away)}</b>"
+             f"<small>{e(when)} · final</small></div>{crests.img(r.away, 44)}<a class='apm-go' href='#{sid_}-final'>Ver el partido →</a></div>{rec}</div>")
+    return chip, panel
+
+
+def _apuestas_jugada_html(m: int, filas: list, ko: dict, M_, visible: bool = False) -> str:
+    """Una jornada jugada en Apuestas (21/12/2026): la rejilla con los escudos, el marcador final y la recomendada con su cuota
+    (sin etiqueta de acertada o fallada), y, al elegir un partido, su billete con «La recomendada» y «Con más cuota» y su resultado.
+    Solo salen los partidos que tuvieron recomendación. Sin recuentos ni porcentajes de acierto."""
+    pk = _picks_jugadas(M_)
     filas = sorted(filas, key=lambda r: (ko.get(r.match_id) if ko.get(r.match_id) is not None else pd.Timestamp(r.date).tz_localize("Europe/Madrid"), r.home))
     chips, panels = "", ""
-    for k, r in enumerate(filas):
-        sid_ = slug(r.match_id)
-        kk = ko.get(r.match_id)
-        when = (f"{fdate(kk)} · {kk:%H:%M}" if kk is not None and (kk.hour or kk.minute) else fdate(kk if kk is not None else r.date))
-        on = k == 0
-        marc = f"{int(r.fthg)}<i>-</i>{int(r.ftag)}"
-        x0 = pk[(pk.match_id == r.match_id) & (pk.ptype == "recomendada")] if len(pk) else pk
-        _rc = ""
-        if len(x0):
-            x = x0.iloc[-1]
-            legs = _json.loads(x.legs)
-            if len(legs) == 1:
-                _rc = (f"<span class='apk-r'><b>{e(_sel_text(legs[0]['market'], legs[0]['outcome'], r.home, r.away))}</b>"
-                       f"<em>{_c(x.odds)}</em></span>")
-        chips += (f"<button type='button' class='apk apk-j' data-m='{sid_}' aria-pressed='{'true' if on else 'false'}'>"
-                  f"<span class='apk-c'>{crests.img(r.home, 34)}<b class='apk-s'>{marc}</b>{crests.img(r.away, 34)}</span>"
-                  f"<span class='apk-n'>{e(nombres.corto(r.home))}<br>{e(nombres.corto(r.away))}</span>{_rc}<small>{e(when)}</small></button>")
-        rec = (recomendacion_jugada_html(r.match_id, r.home, r.away, M_)
-               or "<p class='note'>En este partido no hubo recomendación.</p>")
-        panels += (f"<div class='apm apm-jug' data-m='{sid_}'{'' if on else ' hidden'}>"
-                   f"<div class='apm-h'>{crests.img(r.home, 44)}<div class='apm-t'><b>{e(r.home)} <span class='apm-sc'>{marc}</span> {e(r.away)}</b>"
-                   f"<small>{e(when)} · final</small></div>{crests.img(r.away, 44)}<a class='apm-go' href='#{sid_}'>Ver el partido →</a></div>{rec}</div>")
-    return (f"""<div class="ad" data-ad="a{m}"{'' if visible else ' hidden'}>
+    n = 0
+    for r in filas:
+        rec = recomendacion_jugada_html(r.match_id, r.home, r.away, M_)
+        if not rec:
+            continue
+        c_, p_ = _apuesta_jugada_pieza(r, rec, ko, M_, pk, n == 0)
+        chips += c_; panels += p_; n += 1
+    return (f"""<div class="ad" data-ad="a{m}"{'' if visible else ' hidden'} data-n="{n}" data-cif="{'partido con recomendación' if n == 1 else 'partidos con recomendación'} en la jornada {m}">
 <section><div class="sub-h"><h2>Jornada {m} · elige un partido</h2></div>
 <div class="apks" role="group" aria-label="Partidos de la jornada">{chips}</div>
 {panels}
@@ -4022,8 +4059,7 @@ def meeting_link_ligero(pm) -> str:
     txt = f"{e(pm.home)} {int(pm.fthg)}-{int(pm.ftag)} {e(pm.away)} · {pm.date:%m/%Y}"
     m = MATCHES_REF.get("m")
     if m is not None and pm.season == m[m.played].season.max():
-        import urllib.parse as _up
-        return f"<a class='hl' href='#a/{_up.quote(pm.match_id)}'>{txt} <span>Ver el partido →</span></a>"
+        return f"<a class='hl' href='#{slug(pm.match_id)}-final'>{txt} <span>Ver el partido →</span></a>"   # la ficha de la temporada, no el archivo (21/12/2026)
     eid = _espn_event(pm.match_id)
     return (f"<a class='hl' href='https://www.espn.com/soccer/match/_/gameId/{eid}' target='_blank' rel='noopener'>{txt} <span>Ver crónica →</span></a>"
             if eid else txt)
@@ -4731,15 +4767,16 @@ def cpl_html(sim: pd.DataFrame) -> str:
                      + (f"<small class='cpd'>{e(_d)}</small>" if _d else "") + "</span>"
                      f"<span class='cpb'><i class='a' style='width:{a_:.1f}%'></i><i class='f' style='left:{a_:.1f}%;width:{max(0.0, f_ - a_):.1f}%'></i>"
                      f"<em style='left:{f_:.1f}%'>{r.puntos_esperados:.0f}</em></span><span class='chs'>{chips(r)}</span></div>")
-        # C31 (20/12/2026): debajo del título, tras qué jornada se calculó (la última que está entera); en el móvil, la explicación corta
+        # C31 (20/12/2026): debajo del título, hasta qué día llegan las cifras. 21/12/2026: antes decía «Tras la jornada 16» y las barras
+        # usaban los puntos de hoy (la 17 a medias y partidos adelantados); ahora dice lo que enseña
         tras_ = ""
         try:
             mm_ = MATCHES_REF.get("m")
             if mm_ is not None:
-                x_ = mm_[mm_.season == mm_[mm_.played].season.max()].assign(_md=lambda d: pd.to_numeric(d.matchday, errors="coerce")).dropna(subset=["_md"])
-                comp_ = x_.groupby("_md").played.apply(lambda v: bool(v.astype(bool).all()))
-                if comp_.any():
-                    tras_ = f"<p class='cpl-tras'>Tras la jornada {int(comp_[comp_].index.max())}</p>"
+                x_ = mm_[mm_.season == mm_[mm_.played].season.max()]
+                ult_ = pd.to_datetime(x_[x_.played.astype(bool)].date).max()
+                if pd.notna(ult_):
+                    tras_ = f"<p class='cpl-tras'>Con lo jugado hasta el {ult_.day} de {_MESES_L[ult_.month]}</p>"
         except Exception:
             tras_ = ""
         return (f"""<section><div class="sub-h"><h2>Cómo puede acabar la liga</h2></div>{tras_}
@@ -4864,8 +4901,11 @@ def temporada_html(matches: pd.DataFrame, sim: pd.DataFrame) -> str:
         _lk = lambda t_: f"<a class='tx-a' href='#{crests.tslug(t_)}'>{e(nombres.corto(t_))}</a>"
         if len(top) > 1:
             _d = tot[top[0]] - tot[top[1]]
-            _res_carrera = (f"{_lk(top[0])}, {_d} punto{'' if _d == 1 else 's'} por delante de {_lk(top[1])}" if _d else
-                            f"{_lk(top[0])} y {_lk(top[1])}, empatados a {tot[top[0]]} puntos")
+            _pre = lambda t_, f_: f_(t_)[:-len(nombres.corto(t_))]   # el artículo, sin el nombre: «el », «la », «del », «de la »
+            _lka = lambda t_, f_: f"{_pre(t_, f_)}{_lk(t_)}"
+            _res_carrera = (f"{_lka(top[0], nombres.el)}, {nombres.letra9(f'{_d} punto' + ('' if _d == 1 else 's'))} por delante {_lka(top[1], nombres.del_)}" if _d else
+                            f"{_lka(top[0], nombres.el)} y {_lka(top[1], nombres.el)}, empatados a {nombres.letra9(f'{tot[top[0]]} puntos')}")
+            _res_carrera = _res_carrera[:1].upper() + _res_carrera[1:]   # «El Barça, ocho puntos…» (empieza frase)
         else:
             _res_carrera = ""
         cols = {t: CAT[i] for i, t in enumerate(top)}   # paleta validada, en orden fijo (dos clubes de blanco no pueden compartir color)
@@ -5248,12 +5288,12 @@ def baja_vuelta(b: dict) -> str:
                 h = x["hasta"]
     except Exception:
         pass
-    if not h:
-        return ""
+    if not h:   # sin fecha, pero el motivo dice que no vuelve en lo que queda de curso (21/12/2026)
+        return "Vuelta prevista: la próxima temporada" if "resto de la temporada" in baja_motivo(b).lower() else ""
     MES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
     d = pd.Timestamp(h)
     if (d.month, d.day) == (6, 30):
-        return "" if "temporada" in baja_motivo(b).lower() else "Fuera el resto de la temporada"
+        return "Vuelta prevista: la próxima temporada" if "temporada" in baja_motivo(b).lower() else "Fuera el resto de la temporada"
     v = d + pd.Timedelta(days=1)
     if v.day == 1:
         return f"Vuelta prevista: {MES[v.month - 1]}"
@@ -5626,7 +5666,7 @@ def standings_html(matches: pd.DataFrame) -> str:
                    f"<td>{st[t]['pj']}</td><td>{format(st[t]['dg'], '+d') if st[t]['dg'] else '0'}</td><td class='p'>{st[t]['pts']}</td></tr>" for i, t in enumerate(order, 1))
     names = ("Ascenso directo", "Promoción", "Descenso") if config.SEGUNDA else ("Champions", "Europa", "Descenso")   # como en Temporada
     leg = "".join(f"<span><i class='{c}'></i>{e(nm)}</span>" for c, nm in zip(("z1", "z2", "z3"), names))
-    return (f"<div class='box stand' id='clasificacion'><h4>Clasificación<em class='cl-hoy' hidden> de hoy</em></h4><table><thead><tr><th>#</th><th class='l'>Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead>"
+    return (f"<div class='box stand' id='clasificacion'><h4><b style='font:inherit'>Clasificación<em class='cl-hoy' hidden> de hoy</em></b></h4><table><thead><tr><th>#</th><th class='l'>Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead>"
             f"<tbody>{rows}</tbody></table><div class='leg'>{leg}</div></div>")
 
 
@@ -7459,7 +7499,7 @@ def _enlaza_nombres(t: str, equipos) -> str:
         for w in set(n.split()):
             cuenta.setdefault(w, set()).add(pid)
     for w, pids in cuenta.items():
-        if (len(pids) == 1 and len(w) >= 5 and w[0].isupper() and w not in cand and w not in ("Junior", "Filho", "Neto")
+        if (len(pids) == 1 and len(w) >= 4 and w[0].isupper() and w not in cand and w not in ("Junior", "Filho", "Neto")
                 and not any(w in c for c in clubes)):
             cand[w] = next(iter(pids))
     # 20/12/2026: un apellido con partícula («De Jong», «Le Normand», «van Dijk») se enlaza entero cuando la partícula va delante
@@ -9316,7 +9356,12 @@ JORNADAS_JS = r"""
 (() => {
   const sel = document.getElementById("asel");   // con una sola jornada no hay selector (B8, 20/12/2026), pero los partidos se siguen eligiendo
   if (!sel && !document.querySelector(".apk")) return;
-  const show = v => { document.querySelectorAll(".ad").forEach(b => { b.hidden = b.dataset.ad !== v; }); sel.value = v; };
+  const cif = document.querySelector(".vst-ap .vst-n > div");   // la cifra de la cabecera dice lo de la jornada elegida
+  const show = v => {
+    document.querySelectorAll(".ad").forEach(b => { b.hidden = b.dataset.ad !== v; }); sel.value = v;
+    const d = document.querySelector('.ad[data-ad="' + v + '"]');
+    if (cif && d && d.dataset.cif) { cif.firstElementChild.textContent = d.dataset.n; cif.lastElementChild.textContent = d.dataset.cif; }
+  };
   if (sel) {
     sel.addEventListener("change", () => show(sel.value));
     document.querySelectorAll("[data-ad-d]").forEach(b => b.addEventListener("click", () => {
@@ -9424,16 +9469,18 @@ document.addEventListener("click", ev => {
 <script>
 (function () {
   function apply(t) {
-    const k = +t.dataset.key, asc = t.dataset.asc === "1", lim = +t.dataset.limit || 0, all = t.dataset.all === "1";
+    // 21/12/2026: «Ver 25 más» abre las filas de 25 en 25 (antes «Ver todos» abría las 509 de golpe); `extra` es lo ya abierto
+    const extra = +t.dataset.extra || 0, lim0 = +t.dataset.limit || 0, lim = lim0 ? lim0 + extra : 0, total = t.tBodies[0].rows.length;
+    const k = +t.dataset.key, asc = t.dataset.asc === "1", all = lim ? lim >= total : false;
     const sec = t.closest(".st-sec"), sel = sec && sec.querySelector(".st-team"), team = sel ? sel.value : "";
     const tb = t.tBodies[0], rows = Array.from(tb.rows);
     rows.sort((a, b) => { const va = +a.cells[k].dataset.v, vb = +b.cells[k].dataset.v; return asc ? va - vb : vb - va; });
     let i = 0;
     rows.forEach(r => { tb.appendChild(r); const ok = !team || r.dataset.team === team; if (ok) i++;
-      r.hidden = !ok || (lim && !all && !team && i > lim); r.cells[0].textContent = ok ? i : ""; r.classList.toggle("pod", ok && i <= 3);
+      r.hidden = !ok || (lim && !team && i > lim); r.cells[0].textContent = ok ? i : ""; r.classList.toggle("pod", ok && i <= 3);
       Array.from(r.cells).forEach((c, j) => c.classList.toggle("on", j === k)); });
     t.querySelectorAll("th[data-k]").forEach(th => { const on = +th.dataset.k === k; th.classList.toggle("on", on); if (on) th.setAttribute("aria-sort", asc ? "ascending" : "descending"); else th.removeAttribute("aria-sort"); });
-    const more = sec && sec.querySelector(".st-more"); if (more) { more.hidden = !lim || !!team; more.textContent = all ? "Ver menos" : "Ver todos"; }
+    const more = sec && sec.querySelector(".st-more"); if (more) { more.hidden = !lim || !!team || total <= lim0; more.dataset.menos = all ? "1" : ""; more.textContent = all ? "Ver menos" : "Ver " + Math.min(25, total - lim) + " más"; }
     if (t._col) t._col.value = String(k);
     if (sec) sec.querySelectorAll(".st-q button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.q === k ? "true" : "false"));
   }
@@ -9461,7 +9508,8 @@ document.addEventListener("click", ev => {
     const q = ev.target.closest(".st-q button");
     if (q) { const t = q.closest(".st-sec").querySelector("table.sortt"); t.dataset.key = q.dataset.q; t.dataset.asc = "0"; apply(t); return; }
     const m = ev.target.closest(".st-more");
-    if (m) { const t = m.closest(".st-sec").querySelector("table.sortt"), abre = t.dataset.all !== "1"; t.dataset.all = abre ? "1" : "0"; apply(t);
+    if (m) { const t = m.closest(".st-sec").querySelector("table.sortt"), abre = !m.dataset.menos;
+      t.dataset.extra = abre ? String((+t.dataset.extra || 0) + 25) : "0"; apply(t);
       if (!abre) m.closest(".st-sec").scrollIntoView({block: "start"}); }
   });
   document.addEventListener("change", ev => { const s = ev.target.closest(".st-team"); if (s) apply(s.closest(".st-sec").querySelector("table.sortt")); });
@@ -10083,18 +10131,18 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     _pv = lambda v: ("&gt;99" if v >= 0.995 else f"{100 * v:.0f}") + "<small>%</small>"   # nunca un 100 % que no es seguro
     if sim is not None and not sim.empty:
         S_ = sim.sort_values("campeon", ascending=False)
-        c_t.append((_pv(S_.campeon.iloc[0]), f"{S_.equipo.iloc[0]}, campeón"))
+        c_t.append((_pv(S_.campeon.iloc[0]), f"{nombres.oficial(S_.equipo.iloc[0])}, campeón"))
         if S_.campeon.iloc[1] >= 0.005:
-            c_t.append((_pv(S_.campeon.iloc[1]), f"{S_.equipo.iloc[1]}, campeón"))
+            c_t.append((_pv(S_.campeon.iloc[1]), f"{nombres.oficial(S_.equipo.iloc[1])}, campeón"))
         D_ = sim.sort_values("descenso", ascending=False)
-        c_t.append((_pv(D_.descenso.iloc[0]), f"{D_.equipo.iloc[0]}, descenso"))
+        c_t.append((_pv(D_.descenso.iloc[0]), f"{nombres.oficial(D_.equipo.iloc[0])}, descenso"))
     st_temporada = vstage(temp_n, "La <b>temporada</b>", c_t)
     st_est = vstage(temp_n, "Las <b>estadísticas</b>", est_cifras(matches), wide=True)
     c_e = [(str(LC.get("equipos", "")), "equipos en la liga")]
     if LC.get("usados"):
         c_e.append((str(LC["usados"]), "jugadores han jugado esta temporada"))
     if LC.get("ataque"):
-        c_e.append((f"{LC['ataque'][1]}<small>goles</small>", f"{LC['ataque'][0]}, mejor ataque"))
+        c_e.append((f"{LC['ataque'][1]}<small>goles</small>", f"{nombres.oficial(LC['ataque'][0])}, mejor ataque"))
     st_equipos = vstage(temp_n, "Los <b>equipos</b>", c_e)
     from . import banderas as _bd_mod
     _bd_css = _bd_mod.css()      # banderas SVG de los países que salen en este panel (19/12/2026)

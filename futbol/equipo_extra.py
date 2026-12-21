@@ -132,7 +132,7 @@ def _href_partido(mid: str, fichas: set, riv: str, jugado: bool = False) -> str:
     sl = R.slug(mid)
     if jugado:
         return f"#{sl}-final" if f"{sl}-final" in fichas else f"#a/{urllib.parse.quote(mid)}"
-    return f"#{sl}" if sl in fichas else f"#{_tslug(riv)}"
+    return f"#{sl}" if sl in fichas else (f"#{sl}-prox" if f"{sl}-prox" in fichas else f"#{_tslug(riv)}")
 
 
 def queda_html(team: str, matches: pd.DataFrame, fichas: set) -> str:
@@ -298,6 +298,10 @@ def _racha(R_: list[dict], ok) -> tuple[int, int, int]:
     return mejor
 
 
+def _may(t: str) -> str:
+    return t[:1].upper() + t[1:]
+
+
 def momentos(team: str, matches: pd.DataFrame) -> list[dict]:
     """Los momentos de la temporada de un equipo: lista de dicts (`et`, `r` partido, `txt`, `kind`), de seis o siete."""
     R_ = _filas(team, matches)
@@ -307,25 +311,30 @@ def momentos(team: str, matches: pd.DataFrame) -> list[dict]:
     usados: set = set()
 
     def add(et, r, txt, kind):
-        out.append({"et": et, "r": r, "txt": txt, "kind": kind}); usados.add(r["mid"])
+        # 21/12/2026: un partido sale una sola vez (el Rayo 2-1 era a la vez mayor victoria, mejor racha y remontada): si ya está, se unen
+        for o in out:
+            if o["r"]["mid"] == r["mid"]:
+                o["ets"].append(et); o["txts"].append(txt); o["kinds"].append(kind)
+                return
+        out.append({"et": et, "ets": [et], "r": r, "txt": txt, "txts": [txt], "kind": kind, "kinds": [kind]}); usados.add(r["mid"])
 
     add("Primer partido", R_[0], "Así empezó la temporada.", "ini")
     gan = [r for r in R_ if r["k"] == "G"]
     if gan:
         r = max(gan, key=lambda x: (x["gf"] - x["ga"], x["gf"], x["date"]))
-        add("Mayor victoria", r, f"Ganó por {r['gf'] - r['ga']} {'gol' if r['gf'] - r['ga'] == 1 else 'goles'} de diferencia.", "vic")
+        add("Mayor victoria", r, N.letra9(f"Ganó por {r['gf'] - r['ga']} {'gol' if r['gf'] - r['ga'] == 1 else 'goles'} de diferencia."), "vic")
     per = [r for r in R_ if r["k"] == "P"]
     if per:
         r = min(per, key=lambda x: (x["gf"] - x["ga"], -x["ga"], x["date"]))
-        add("Peor derrota", r, f"Perdió por {r['ga'] - r['gf']} {'gol' if r['ga'] - r['gf'] == 1 else 'goles'} de diferencia.", "der")
+        add("Peor derrota", r, N.letra9(f"Perdió por {r['ga'] - r['gf']} {'gol' if r['ga'] - r['gf'] == 1 else 'goles'} de diferencia."), "der")
     # mejor racha: victorias seguidas (tres o más) o, si no, partidos sin perder (cuatro o más)
     nv, i0, i1 = _racha(R_, lambda r: r["k"] == "G")
     nu, u0, u1 = _racha(R_, lambda r: r["k"] != "P")
     if nv >= 3 or (nv >= 2 and nu < 4):
-        tx = f"{N.letra9(str(nv))} victorias seguidas, de la jornada {R_[i0]['j']} a la {R_[i1]['j']}." if R_[i0]["j"] and R_[i1]["j"] else f"{N.letra9(str(nv))} victorias seguidas."
+        tx = f"{_may(N.letra9(str(nv)))} victorias seguidas, de la jornada {R_[i0]['j']} a la {R_[i1]['j']}." if R_[i0]["j"] and R_[i1]["j"] else f"{_may(N.letra9(str(nv)))} victorias seguidas."
         add("Mejor racha", R_[i1], tx, "racha")
     elif nu >= 4:
-        tx = f"{N.letra9(str(nu))} partidos sin perder, de la jornada {R_[u0]['j']} a la {R_[u1]['j']}." if R_[u0]["j"] and R_[u1]["j"] else f"{N.letra9(str(nu))} partidos sin perder."
+        tx = f"{_may(N.letra9(str(nu)))} partidos sin perder, de la jornada {R_[u0]['j']} a la {R_[u1]['j']}." if R_[u0]["j"] and R_[u1]["j"] else f"{_may(N.letra9(str(nu)))} partidos sin perder."
         add("Mejor racha", R_[u1], tx, "racha")
     # remontada: ganar yendo por detrás (si no hay, un empate yendo por detrás)
     cb = [r for r in R_ if r["peor"] is not None and r["peor"] < 0 and r["k"] == "G"]
@@ -336,7 +345,7 @@ def momentos(team: str, matches: pd.DataFrame) -> list[dict]:
     if cb:
         r = min(cb, key=lambda x: (x["peor"], -x["date"].toordinal()))
         d = -r["peor"]
-        add(et_cb, r, f"Llegó a ir {d} {'gol' if d == 1 else 'goles'} por detrás y " + ("ganó." if r["k"] == "G" else "empató."), "rem")
+        add(et_cb, r, N.letra9(f"Llegó a ir {d} {'gol' if d == 1 else 'goles'} por detrás y " + ("ganó." if r["k"] == "G" else "empató.")), "rem")
     # el gol más tardío que dio puntos: el último gol suyo del partido, si sin él habría sumado menos
     tard = None
     for r in R_:
@@ -353,7 +362,12 @@ def momentos(team: str, matches: pd.DataFrame) -> list[dict]:
     # el partido con más goles, si no es ninguno de los anteriores
     mg = max(R_, key=lambda x: (x["gf"] + x["ga"], x["date"]))
     if mg["gf"] + mg["ga"] >= 5 and mg["mid"] not in usados:
-        add("Partido con más goles", mg, f"{mg['gf'] + mg['ga']} goles entre los dos.", "goles")
+        add("Partido con más goles", mg, _may(N.letra9(f"{mg['gf'] + mg['ga']} goles entre los dos.")), "goles")
+    for o in out:   # un partido, una tarjeta: «Mayor victoria, mejor racha y remontada»
+        if len(o["ets"]) > 1:
+            ets = [o["ets"][0]] + [x[:1].lower() + x[1:] for x in o["ets"][1:]]
+            o["et"] = ", ".join(ets[:-1]) + " y " + ets[-1]
+            o["txt"] = " ".join(o["txts"])
     return out
 
 
@@ -370,9 +384,9 @@ def momentos_html(team: str, matches: pd.DataFrame, fichas: set) -> str:
     from . import crests
     from . import report as R
     ms = momentos(team, matches)
-    if len(ms) < 3:
+    if sum(len(m["kinds"]) for m in ms) < 3:
         return ""
-    por = {m["kind"]: m for m in ms}
+    por = {k: m for m in ms for k in m["kinds"]}
     partes = []
     if "vic" in por:
         r = por["vic"]["r"]
@@ -381,7 +395,7 @@ def momentos_html(team: str, matches: pd.DataFrame, fichas: set) -> str:
         r = por["der"]["r"]
         partes.append(f"su peor derrota, un {_marcador(r)} {_donde(r)}")
     if "racha" in por:
-        partes.append("su mejor racha, " + por["racha"]["txt"].split(",")[0].rstrip(".").lower())
+        partes.append("su mejor racha, " + por["racha"]["txts"][por["racha"]["kinds"].index("racha")].split(",")[0].rstrip(".").lower())
     if len(partes) > 1:
         partes = partes[:-2] + [f"{partes[-2]}; y {partes[-1]}"] if len(partes) > 2 else [f"{partes[0]} y {partes[1]}"]
     res = ("Esta temporada: " + "; ".join(partes) + ".") if partes else "Los momentos que más han marcado su temporada."
@@ -652,6 +666,7 @@ CSS = """
 .ee-t td.d b { font: 400 17px var(--titular, "Anton", sans-serif); min-width: 40px; text-align: right; }
 .ee-bd { width: 90px; height: 8px; background: #eef2f6; display: inline-block; } .ee-bd i { display: block; height: 100%; background: #12263a; box-shadow: inset 0 -2px 0 #f0b23e; }
 .ee-tc-w { overflow-x: auto; margin-bottom: 8px; }
+.ee-tc > p.note { margin: 0; padding: 6px 18px 16px; }   /* el pie, con aire respecto a los bordes de la caja (21/12/2026) */
 .ee-t2 th:first-child { background: transparent; } .ee-t2 tbody th { text-align: left; font-weight: 600; padding: 8px; border-bottom: 1px solid #e3e9ef; color: #12263a; }
 .ee-t2 td { font: 400 17px var(--titular, "Anton", sans-serif); }
 .ee-te tbody th { text-align: left; padding: 9px 8px; border-bottom: 1px solid #e3e9ef; font-weight: 600; color: #12263a; } .ee-te tbody th small { display: block; font: 500 11.5px var(--display, sans-serif); color: var(--muted, #5a6673); }

@@ -32,6 +32,7 @@ OUT = config.ROOT / "data" / "entrenadores_historial.json"
 HUECOS = config.ROOT / "data" / "entrenadores_historial_huecos.json"   # etapas que Wikidata no tiene bien (fechas de solo año), una por club, con su fuente
 MAX_DIAS = 30
 _C: dict = {}
+PANEL_EQUIPOS: set | None = None   # los equipos del panel que se compila (los pone equipos.build)
 
 # Clubes cuyo Q no está en data/entrenadores.json (Ceuta y Real Sociedad B) o está mal (Málaga: ahí figura el filial
 # «Atlético Malagueño»). Se buscan en la misma consulta por la etiqueta del club en español.
@@ -494,7 +495,8 @@ def _ancla(x: dict, team: str) -> str:
     from .equipos import ent_id
     if x.get("ahora"):
         return ent_id(team)
-    cand = {a for n, a, t in _enlaces(team) if _misma_persona(n, x["entrenador"])}
+    # solo los equipos de este panel: los de Segunda no tienen ficha en el de Primera (y al revés); si no, su ficha corta
+    cand = {a for n, a, t in _enlaces(team) if (PANEL_EQUIPOS is None or t in PANEL_EQUIPOS) and _misma_persona(n, x["entrenador"])}
     if len(cand) == 1:
         return next(iter(cand))
     k = _clave(x)

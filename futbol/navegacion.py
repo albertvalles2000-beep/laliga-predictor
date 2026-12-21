@@ -37,7 +37,8 @@ def _cuando(r) -> str:
 
 
 def _selector(teams: list[str], cls: str = "") -> str:
-    ops = "".join(f"<option value='{crests.tslug(t)}'>{_e(t)}</option>" for t in teams)
+    from . import nombres
+    ops = "".join(f"<option value='{crests.tslug(t)}'>{_e(nombres.oficial(t))}</option>" for t in sorted(teams, key=lambda t: nombres.oficial(t).lower()))   # el nombre de LaLiga («FC Barcelona»)
     return f"<select class='tu-s{(' ' + cls) if cls else ''}' aria-label='Elige tu equipo'><option value=''>Elige equipo…</option>{ops}</select>"
 
 
@@ -62,6 +63,7 @@ def build(matches: pd.DataFrame, fichas: set) -> tuple[str, str]:
             fs = R.slug(r.match_id)
             dentro = (f"<small>Próximo</small><b>{_e(r.away if casa else r.home)}</b>"
                       f"<span>{_e(_cuando(r))}{' · ' if _cuando(r) else ''}{'en casa' if casa else 'fuera'}</span>")
+            fs = fs if fs in fichas else (fs + "-prox" if fs + "-prox" in fichas else fs)   # la ficha del partido sin jugar se llama «p-…-prox»
             prox = (f"<a class='tu-pr' href='#{fs}'>{dentro}</a>" if fs in fichas else f"<span class='tu-pr'>{dentro}</span>")
         cifras = (f"<strong>{st['pos']}.º</strong> · {st['pts']} puntos · {pj} partidos" if st else f"{pj} partidos")
         tpls.append(f"<template class='tu-t' data-t='{sl}'><a class='tu-cr' href='#{sl}' aria-label='{_e(t)}'>{crests.img(t, 46)}</a>"
@@ -227,3 +229,6 @@ JS_PILDORA = r"""<script>(() => {
 from . import indice as _indice
 CSS += _indice.CSS
 JS += _indice.JS
+from . import flechas as _flechas   # filas con desplazamiento: degradado en el borde y flechas (21/12/2026)
+CSS += _flechas.CSS
+JS += _flechas.JS

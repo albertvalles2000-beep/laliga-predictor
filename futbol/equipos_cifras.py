@@ -364,7 +364,7 @@ JS = r"""<script>
         + CF.map(cf => `<td${cl(cf.k)}>${fmt(valor(x.t, cf, stB.lado, stB.modo, 'todos'), dec(cf, cf.sinT ? 'm' : stB.modo), cf.pct)}</td>`).join('')
         + `<td${cl('cs')}>${x.o.cs}</td></tr>`;
     });
-    return h + '</tbody></table></div><p class="note">Toca una columna para ordenar; otra vez, al revés. Pts y porterías a cero son de toda la temporada. En «Lo que le hacen», cada cifra es la del rival en los partidos de ese equipo.</p>';
+    return h + '</tbody></table></div><p class="note">Toca una columna para ordenar; otra vez, al revés. Pts y porterías a cero son de toda la temporada.</p>';
   }
   let tbHecha = false;
   const pintaB = () => { const w = q('eqc-tb'); if (w) { w.innerHTML = tabla(); tbHecha = true; } };
