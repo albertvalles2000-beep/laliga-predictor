@@ -929,14 +929,14 @@ details.pl-dd[open] > .pl-in { animation: plIn .28s ease backwards; }
   font: 400 13.5px/1.15 "Anton", var(--display, sans-serif) !important; letter-spacing: .03em; padding: 9px 14px !important; }
 .lx-prev > summary:hover .lx-ver { background: #1d3d5c !important; } .lx-prev[open] .lx-ver::after { font-family: "Anton", var(--display, sans-serif); }
 /* enlaces de texto que llevan a otra parte: mayúsculas pequeñas en azul marino con raya ámbar (como «Leer la previa completa») */
-.kr-go, a.ldr-more, a.h2x-cr, a.cpa-go, .cb-ctl button.cb-swap {
+.kr-go, a.ldr-more, a.h2x-cr, a.cpa-go, a.j5-ir, .cb-ctl button.cb-swap {
   color: #12263a !important; background: none !important; font: 700 12px var(--display, sans-serif) !important; text-transform: uppercase !important;
   letter-spacing: .07em !important; text-decoration: none !important; }
 .kr-go { justify-self: start; margin: 0 14px 14px; padding: 0 0 3px !important; box-shadow: inset 0 -2px 0 #f0b23e; }
 a.ldr-more { box-shadow: none; } a.ldr-more:hover { background: #f3f6fa !important; }
-a.h2x-cr, a.cpa-go, .cb-ctl button.cb-swap { display: inline-flex !important; border: 0 !important; cursor: pointer; align-items: center; min-height: 32px; padding: 0 0 2px !important; margin-left: 0 !important;
+a.h2x-cr, a.cpa-go, a.j5-ir, .cb-ctl button.cb-swap { display: inline-flex !important; border: 0 !important; cursor: pointer; align-items: center; min-height: 32px; padding: 0 0 2px !important; margin-left: 0 !important;
   box-shadow: inset 0 -2px 0 #f0b23e !important; border-radius: 0 !important; }
-a.h2x-cr:hover, a.cpa-go:hover, .cb-ctl button.cb-swap:hover { background: rgba(18,38,58,.07) !important; transform: none !important; }
+a.h2x-cr:hover, a.cpa-go:hover, a.j5-ir:hover, .cb-ctl button.cb-swap:hover { background: rgba(18,38,58,.07) !important; transform: none !important; }
 /* 2 · recuadros de colores pastel: blanco con raya ámbar a la izquierda (como «Lo más seguro del partido») */
 .ax-fallar, p.verdict, .verdict.v2, .verdict.v0 { background: #fff !important; border: 0 !important; border-left: 4px solid #f0b23e !important; border-radius: 0 !important;
   box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 10px 24px -20px rgba(18,38,58,.45); }

@@ -446,3 +446,13 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
     última al abrir) · El calendario que le queda · La liga jornada a jornada.
   - Con boceto antes: «Cómo juega cada uno» que se entienda más, y en la ficha jugada una «Línea del partido» más visual,
     quizá fundida con «El partido en cifras» y «Los onces».
+  - Horarios (pedido suyo): las jornadas siguientes salen con su día y hora en cuanto LaLiga los publica (ESPN con hora
+    válida, `ingest.apply_espn_horarios`, 28 días; fixtures.csv manda en la semana que cubre).
+- Bocetos del 21/12/2026 (tarde, página «Bocetos del 21/12»):
+  - **«Cómo juega cada uno» = C «Cada equipo, en una línea», con un selector común**: los dos bloques (uno por equipo, con
+    su frase) a la vez, una sola fila de etiquetas para los dos, y al elegir una sale la cifra de cada uno para
+    compararlos, con una línea arriba que dice quién sale ganando (o quién hace más, si es solo una forma de jugar).
+  - **Ficha del partido jugado = C «El partido sobre el campo»**: los dos onces en el campo y un reloj de 0' a 90' que se
+    arrastra (marcador, goles, tarjetas y cambios sobre el campo; empieza en el 90' y solo se reproduce al pulsar «Ver el
+    partido»), las cifras al lado y los cambios debajo. Sustituye a «La línea del partido», «El partido en cifras», «Los
+    onces» y «Los cambios» en un solo bloque.

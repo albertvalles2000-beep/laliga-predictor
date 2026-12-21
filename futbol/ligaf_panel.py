@@ -1229,8 +1229,8 @@ a.lf-idl .fl { color: var(--ambar, #f0b23e); font-style: normal; flex: none; }
 .lf-sub { margin: 18px 0 8px; } .lf-sub:first-child { margin-top: 0; }
 /* tarjetas de Equipos sin foto de campo (Liga F no tiene): la franja de color, más baja; el escudo y el puesto caben igual */
 .tm-c .ph.lf { aspect-ratio: auto; height: 84px; }
-/* Jornada en el móvil: «A una amarilla» detrás de «Rachas», para que la clasificación no quede empujada hacia abajo */
-@media (max-width: 960px) { .jgrid { display: flex; flex-direction: column; gap: 14px; } .jgrid > .jmain, .jgrid > .jside { display: contents; } .jgrid .jmain > .apc { order: 9; } }
+/* Jornada en el móvil: las dos columnas se sueltan en una sola */
+@media (max-width: 960px) { .jgrid { display: flex; flex-direction: column; gap: 14px; } .jgrid > .jmain, .jgrid > .jside { display: contents; } }
 /* ficha de jugadora */
 .lfj-h .fh-n { color: #fff; }
 .lfj-c { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
@@ -1444,12 +1444,6 @@ def build() -> str:
         st_jornada = R.vstage(temp_n, f"Jornada <b>{md_def}</b>", c_j, extra=nav, tid="jtitle")
         paron = paron_html(M)      # los resultados de la última jornada mientras la siguiente no tenga hora (21/12/2026)
         lado = _ley_lf(R.standings_html(M)) + R.leaders_html(M)
-        # 20/12/2026: «A una amarilla» (con su estilo) pasa debajo de la lista de partidos: la columna de la derecha se quedaba
-        # 1.500 px más larga que la de la izquierda
-        _i = lado.find("<div class='box ldr apc'>")
-        debajo = ""
-        if _i >= 0:
-            lado, debajo = lado[:_i], lado[_i:]
         # Temporada
         c_t = []
         if not sim.empty:
@@ -1534,7 +1528,6 @@ def build() -> str:
   <div class="jgrid"><div class="jmain">
   <section id="jornadas">{blocks}</section>
   <p class="note">Las probabilidades salen de los goles que marca y encaja cada equipo en sus últimos partidos y de la ventaja de jugar en casa.</p>
-  {debajo}
   </div>
   <aside class="jside">{lado}</aside></div>
 </div>
