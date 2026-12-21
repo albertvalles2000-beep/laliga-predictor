@@ -10155,7 +10155,8 @@ def _sin_modelo(t: str) -> str:
             fr = _re.split(r"(?<=[.!?])\s+", ln)
             # las frases con el reparto del 1 X 2 («un 23 % al empate», «a la victoria local») salen
             fr = [x for x in fr if not (_re.search(r"\bmodelo\b", x, _re.I) and _re.search(
-                r"%\s+(?:al|del|para el|a la|de la)\s+(?:empate|victoria)|%\s+(?:a|para)\s+(?:la\s+)?victoria|reparte el partido|\bX\b", x, _re.I))]
+                r"%\s+(?:al|del|para el|a la|de la)\s+(?:empate|victoria)|%\s+(?:a|para)\s+(?:la\s+)?victoria|reparte el partido|\bX\b"
+                r"|opciones de ganar|%\s+de\s+(?:opciones|victoria)|apartarse de", x, _re.I))]
             ln = " ".join(fr)
             if not ln.strip() or _re.fullmatch(r"[-\s*]*", ln):
                 continue
