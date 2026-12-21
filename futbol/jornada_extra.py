@@ -477,7 +477,12 @@ def arbitros_html(infos: list, matches: pd.DataFrame) -> str:
     k = len(filas)
     cuantos = ("Un partido con árbitro designado" if k == 1 else f"{_n9(k).capitalize()} partidos con árbitro designado" if k < 10 else f"{k} partidos con árbitro designado")
     linea = e(cuantos)
-    if len(con) >= 2:
+    if k == 1:   # B3 (20/12/2026): con uno solo, el partido y su árbitro a la vista
+        _x, _n1, _ = filas[0]
+        linea = f"{e(N.corto(_x['home']))} – {e(N.corto(_x['away']))}: {_arb.arb_a(_n1)}"
+    elif k <= 3:
+        linea = " · ".join(f"{e(N.corto(_x['home']))} – {e(N.corto(_x['away']))}: {_arb.arb_a(_n1)}" for _x, _n1, _ in filas)
+    elif len(con) >= 2:
         top = max(con, key=lambda t: t[2]["am"])
         linea += f" · Más amarillas por partido: {_arb.arb_a(top[1])} ({_coma(top[2]['am'])})"
     pie = f"<p class='jx-ley'><i></i><span>Media de la liga: <b>{_coma(avg)}</b> amarillas por partido</span></p>"

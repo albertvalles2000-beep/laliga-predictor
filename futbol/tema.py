@@ -920,6 +920,7 @@ details.nwm .nwm-c { background: #f0b23e !important; color: #12263a !important; 
 details.pl-dd > summary + * { margin-top: 12px; }
 /* lo secundario plegado (20/12/2026): línea de resumen a la vista y contenido que entra suave al abrir */
 p.pl-res { margin: 4px 0 0; font: 500 14px/1.4 var(--body, sans-serif); color: #12263a; text-align: left; }
+.box > p.pl-res { margin: 0; padding: 10px 12px 0; text-align: left; }   /* en las cajas de la columna (Rachas, A una amarilla) la línea no pega al borde */
 details.pl-dd[open] > .pl-in { animation: plIn .28s ease backwards; }
 @keyframes plIn { from { opacity: 0; transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { details.pl-dd[open] > .pl-in { animation: none; } }
@@ -1015,6 +1016,11 @@ i.lu-g + i.lu-g { margin-left: 2px; }
 .tu-sel .tu-x { flex: none; min-width: 44px; min-height: 44px; }
 @media (max-width: 560px) { .tu-sel { gap: 8px !important; padding: 6px 4px 6px 12px !important; } .tu-sel .tu-l { max-width: 64px; font-size: 11px !important; line-height: 1.15 !important; } }
 body:has(#tu-eq:not([hidden]) .tu-sel:not([hidden])) .tu-eqv { display: none !important; }
+/* B27 (20/12/2026): sin equipo elegido, la franja es fina: una línea con el nombre y el desplegable pequeño (no uno azul a todo el ancho) */
+.tu-sel { padding: 3px 4px 3px 14px !important; gap: 12px !important; }
+.tu-sel select { flex: 0 1 230px !important; width: auto; }
+.tu-sel .tu-x { margin-left: auto; margin-block: -4px; }
+@media (min-width: 561px) { .tu-sel select.tu-s { height: 32px !important; min-height: 0 !important; font-size: 13px !important; padding-block: 0 !important; } .tu-sel .tu-x { min-height: 40px; } }
 /* 5 · la letra de lectura en las listas de texto del partido jugado */
 .surp li { font-family: var(--lectura) !important; }
 /* cabecera del partido: la racha nunca encima del nombre (pasaba sin la línea del puesto, en la jornada 1) */

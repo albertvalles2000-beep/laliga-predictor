@@ -577,7 +577,9 @@ def _tarjeta(t: str, st: dict, matches: pd.DataFrame, season: str, hoy) -> str:
     if len(nx):
         r = nx.iloc[0]
         casa = r.home == t
-        prox = f"<span class='nx'>Próximo: <b>{e(r.away if casa else r.home)}</b> · {'en casa' if casa else 'fuera'}</span>"
+        from .navegacion import _cuando
+        dia = _cuando(r).split(" · ")[0]   # B26 (20/12/2026): con el día, como «Sigue a tu equipo»
+        prox = f"<span class='nx'>Próximo: <b>{e(r.away if casa else r.home)}</b>{(' · ' + e(dia)) if dia else ''} · {'en casa' if casa else 'fuera'}</span>"
     pos = f"<span class='p'>{st['pos']}</span>" if st else ""
     cifras = f"<span class='m'><em>{st['pts']}</em> pts · {pj} PJ</span>" if st else ""
     return (f"<a class='tm-c' href='#{tslug(t)}'>{ph}{pos}<span class='bd'>{crests.img(t, 64)}<b>{N.doble(t)}</b>{cifras}"

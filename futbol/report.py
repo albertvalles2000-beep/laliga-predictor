@@ -757,6 +757,13 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .st-pl-s i { font-style: normal; color: #ffd28a; }
 .st-pl-d { padding: 14px 16px 16px; border-top: 1px solid var(--line); }
 .st-pl-d.entra { animation: stpl-in .3s cubic-bezier(.2,.7,.2,1) backwards; }
+/* B1 (20/12/2026): tira del partido ya jugado, con los goleadores y el paso a la crónica */
+.st-pl-g { display: grid; gap: 5px; min-width: 0; }
+.st-pl-g small { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: #4f5b67; }
+.pj-eq { display: flex; align-items: flex-start; gap: 7px; min-width: 0; font: 500 14px/1.3 var(--body); }
+.pj-eq .cr { flex: none; margin-top: 1px; } .pj-n { min-width: 0; } .pj-n .nw { color: #4f5b67; font-weight: 700; }
+.st-pl-j .st-pl-r > a.st-pl-cr { white-space: nowrap; justify-content: center; font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .05em; }
+@media (max-width: 760px) { .st-pl-j .st-pl-r { grid-template-columns: minmax(0, 1fr) !important; } .st-pl-j .st-pl-r > * + * { border-left: 0; border-top: 1px solid var(--line); } }
 @keyframes stpl-in { from { opacity: 0; transform: translateY(-6px); } }
 .st-pl-d .bj-f { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 18px; }
 .st-pl-d .bjt h5 { font-size: 13.5px; gap: 7px; margin-bottom: 7px; }
@@ -779,6 +786,19 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .st-nav { display: flex; gap: 0; margin: 16px 0 4px; border-bottom: 2px solid var(--navy); }
 .st-nav a { padding: 8px 14px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); text-decoration: none; }
 .st-nav a:hover { background: var(--navy); color: #fff; }
+/* B19 (20/12/2026): el índice de Estadísticas, fijo bajo la barra como el menú de apartados de la ficha de jugador */
+html body nav.st-nav { position: sticky; top: var(--ab-h, 0px); z-index: 15; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 0;
+  margin: 16px 0 14px; border-bottom: 0; background: #1b3550; box-shadow: 0 10px 18px -14px rgba(8,18,30,.7); }
+nav.st-nav::-webkit-scrollbar { display: none; }
+html body nav.st-nav a { position: relative; flex: none; display: flex; align-items: center; min-height: 46px; padding: 0 15px; white-space: nowrap; background: none;
+  font: 700 12.5px var(--display); letter-spacing: .12em; text-transform: uppercase; color: #b3c1d0 !important; transition: color .15s, background-color .15s; }
+nav.st-nav a::after { content: ""; position: absolute; left: 15px; right: 15px; bottom: 7px; height: 3px; background: #f0b23e; transform: skewX(-24deg) scaleX(0); transition: transform .2s; }
+html body nav.st-nav a:hover { color: #fff !important; background: rgba(255,255,255,.06); }
+html body nav.st-nav a.on { color: #fff !important; } nav.st-nav a.on::after { transform: skewX(-24deg) scaleX(1); }
+nav.st-nav a:focus-visible { outline: 2px solid #f0b23e; outline-offset: -2px; }
+.st-sec { scroll-margin-top: calc(var(--ab-h, 0px) + 58px); }
+@media (max-width: 760px) { html body nav.st-nav { margin-inline: -16px; padding-inline: 4px; } html body nav.st-nav a { min-height: 44px; padding: 0 12px; letter-spacing: .08em; } nav.st-nav a::after { left: 12px; right: 12px; } }
+@media (prefers-reduced-motion: reduce) { nav.st-nav a, nav.st-nav a::after { transition: none; } }
 .st-sec { margin-top: 14px; } .st-sec h2 { margin: 0 0 10px; font: 700 22px var(--display); color: var(--navy); text-transform: uppercase; }
 .st-ctl { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .st-q { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--navy); }
@@ -1153,6 +1173,7 @@ footer, footer p, footer .note { max-width: none !important; }
 .ldr li .n { color: var(--muted); font-size: 12px; } .ldr li b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ldr li em { font: 700 15px var(--display); font-style: normal; color: var(--navy); }
 .ldr li:first-child em { font-size: 18px; }
+.cl-hoy { font-style: normal; }
 .box h4 span { float: right; font-weight: 500; color: var(--navy-ink); text-transform: none; letter-spacing: 0; font-size: 12px; }
 .ldr .rachas li { grid-template-columns: 78px 18px minmax(0, 1fr) auto; }
 .ldr .rk { font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .03em; padding: 2px 5px; text-align: center; }
@@ -1680,6 +1701,13 @@ body { overflow-x: clip; }
   .vst-n, .vst-w .vst-n { justify-self: stretch; justify-content: flex-start; margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
   .vst-n div, .vst-n div:first-child, .vst-n div:last-child { padding: 0 0 0 10px; border-left: 2px solid rgba(140,196,245,.35); }
   .vst-n b { font-size: 22px; } .vst-n span { font-size: 11.5px; max-width: none; } .vst-pitch { width: 420px; right: -160px; } }
+/* B7 (20/12/2026): en el móvil «Jornada 17» salía dos veces (título y selector): el título queda solo para lectores de pantalla y el selector hace de título */
+@media (max-width: 860px) {
+  .vst-jor .vst-in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "k" "x" "n"; }
+  .vst-jor .vst-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .vst-jor .vst-x { justify-self: stretch; } .vst-jor .jnav-w { align-items: flex-start; }
+  .vst-jor .jnav { width: 100%; } .vst-jor .jnav select { flex: 1; min-width: 0; max-width: none !important; height: 44px; font: 700 26px/1 var(--display); text-transform: uppercase; letter-spacing: -.01em; padding: 0 12px; }
+}
 @media (max-width: 420px) { .vst-t { font-size: 28px; } .vst .jnav select { max-width: 116px; } .vst-in, .vst-w .vst-in { column-gap: 12px; } }   /* con los botones de 44 px la fila no cabía en 390 */
 @media (prefers-reduced-motion: reduce) { .vst-dot { animation: none; } }
 """
@@ -3103,7 +3131,9 @@ def fx_row(sid: str, hour: str, home: str, away: str, probs, date, score=None, e
     elif probs and all(v == v for v in probs):
         k = int(np.argmax(probs))
         q3 = pct3(probs)     # los tres suman 100 (11/12/2026: 81/12/8)
-        mid = "".join(f"<span class='o{' on' if i == k else ''}'><small>{lab}</small>{q3[i]}%</span>" for i, lab in enumerate("1X2"))
+        # B30 (20/12/2026): si dos signos empatan en lo que se ve (37 % y 37 %), los dos van resaltados y salen en la fila del móvil
+        _mx = max(q3)
+        mid = "".join(f"<span class='o{' on' if q3[i] == _mx else ''}'><small>{lab}</small>{q3[i]}%</span>" for i, lab in enumerate("1X2"))
         mid = f"<span class='ox'>{mid}</span>"
         cls = ""
     else:
@@ -3564,27 +3594,30 @@ def apuestas_html(res: dict) -> str:
         J = JD.get(m, {})
         if config.SEGUNDA:   # en Segunda solo las dos recomendaciones de cada partido (sin cuotas reales no hay «con valor»)
             blocks.append(f"""<div class="ad" data-ad="a{m}"{_vis(i)}>
-{pick_of_day(J.get('prev', [])) if J.get('prev') and not (junta and i == 0) else ''}
+{pick_of_day(J.get('prev', [])) if J.get('prev') and not (junta and i == 0) and len(tm) > 1 else ''}
 <section><div class="sub-h"><h2>{_tit(i, m)}</h2></div>
 <div class="apks" role="group" aria-label="Partidos de la jornada">{chips}</div>
 {panels}
-<p class="note">{REC_NOTA}</p></section>
+</section>
 </div>""")
             continue
+        # B10 (20/12/2026): sin combinadas ni simples con valor no sale el desplegable (antes se abría para decir que no había nada)
+        _mas_ap = ('<details class="ap-more"><summary>Otras apuestas de la jornada</summary>\n' + f"""<section><div class="sub-h"><h2>Combinadas de varios partidos</h2></div>{('<div class="ab-cs">' + cb_html + '</div>') if cb_html else f"<p class='note'>{cb_vacio}</p>"}</section>
+<section><div class="sub-h"><h2>Simples con valor</h2></div>{('<div class="tbl-wrap"><table><thead><tr><th class="l">Partido</th><th class="l">Apuesta</th><th>Cuota</th></tr></thead><tbody>' + v_html + '</tbody></table></div>') if v_html else "<p class='note'>Esta jornada ninguna se paga mejor de lo que debería.</p>"}</section>
+""" + "</details>") if (cb_html or v_html) else ""
         blocks.append(f"""<div class="ad" data-ad="a{m}"{_vis(i)}>
-{pick_of_day(J.get('prev', [])) if J.get('prev') and not (junta and i == 0) else ''}
+{pick_of_day(J.get('prev', [])) if J.get('prev') and not (junta and i == 0) and len(tm) > 1 else ''}
 <section><div class="sub-h"><h2>{_tit(i, m)}</h2></div>
 <div class="apks" role="group" aria-label="Partidos de la jornada">{chips}</div>
 {panels}
-<p class="note">{REC_NOTA}</p></section>
-<details class="ap-more"><summary>Otras apuestas de la jornada</summary>
-<section><div class="sub-h"><h2>Combinadas de varios partidos</h2></div>{('<div class="ab-cs">' + cb_html + '</div>') if cb_html else f"<p class='note'>{cb_vacio}</p>"}</section>
-<section><div class="sub-h"><h2>Simples con valor</h2></div>{('<div class="tbl-wrap"><table><thead><tr><th class="l">Partido</th><th class="l">Apuesta</th><th>Cuota</th></tr></thead><tbody>' + v_html + '</tbody></table></div>') if v_html else "<p class='note'>Esta jornada ninguna se paga mejor de lo que debería.</p>"}</section>
-</details>
+</section>
+{_mas_ap}
 </div>""")
     nav = (f"<div class='jnav' role='group' aria-label='Elegir jornada'><button type='button' data-ad-d='-1' aria-label='Anterior'>‹</button>"
            f"<select id='asel' aria-label='Jornada'>{opts}</select><button type='button' data-ad-d='1' aria-label='Siguiente'>›</button></div>")
-    return nav + "".join(blocks) + """<p class="note">Solo salen partidos por jugar. La cuota es una estimación: la de tu casa de apuestas puede ser algo distinta.</p>"""
+    # B8 (20/12/2026): con una sola jornada no hay selector; B12: las dos notas propias, en una
+    return ((nav if len(mds) > 1 else "") + "".join(blocks)
+            + f"""<p class="note">{REC_NOTA} Solo salen partidos por jugar. La cuota es una estimación: la de tu casa de apuestas puede ser algo distinta.</p>""")
 
 
 def leaders_html(matches: pd.DataFrame) -> str:
@@ -3611,7 +3644,7 @@ def leaders_html(matches: pd.DataFrame) -> str:
             li = "".join(f"<li><span class='n'>{i}</span>{crests.img(x.team, 16)}<a class='pl' href='#j/{_pid(pid)}'>{e(_acentos(x.player, pid))}</a><em>{int(x.v)}</em></li>"
                          for i, (pid, x) in enumerate(filas[1:], 2))
             return (f"<div class='box ldr ld1'><h4>{title}<span>{unit}</span></h4>{lider}<ol>{li}</ol>"
-                    f"<a class='ldr-more' href='#v-estadisticas'>Todas las estadísticas →</a></div>")
+                    f"<a class='ldr-more' href='#v-estadisticas' data-st-q='{'Goleadores' if col == 'totalGoals' else 'Asistentes'}'>Todas las estadísticas →</a></div>")
         out += top("totalGoals", "Pichichi", "goles") + top("goalAssists", "Asistencias", "asist.")
     except Exception:
         pass
@@ -3628,7 +3661,7 @@ def leaders_html(matches: pd.DataFrame) -> str:
             n += 1
         return n
     from .equipos import tslug
-    items = []
+    items, mejores = [], {}
     for lab, ok, word in (("Sin perder", "GE", "sin perder"), ("Ganando", "G", "victorias seguidas"),
                           ("Sin ganar", "EP", "sin ganar"), ("Perdiendo", "P", "derrotas seguidas")):
         top = sorted(((run(res[t], ok), t) for t in res), key=lambda x: (-x[0], x[1]))[:3] if res else []
@@ -3636,6 +3669,7 @@ def leaders_html(matches: pd.DataFrame) -> str:
         if not top:
             continue
         up = "G" in ok
+        mejores[lab] = top[0]
         filas = ""
         for n, t in top:
             chips = "".join(f"<i class='f{k}'></i>" for k in res[t][-n:][-12:])
@@ -3644,7 +3678,17 @@ def leaders_html(matches: pd.DataFrame) -> str:
         sub = "" if word.lower() == lab.lower() else f"<small>{word}</small>"   # «Sin perder · sin perder» repetía el título
         items.append(f"<div class='rc {'up' if up else 'dn'}'><h5>{lab}{sub}</h5>{filas}</div>")
     if items:
-        out += f"<div class='box ldr rcs'><h4>Rachas<span>partidos seguidos</span></h4>{_pleg('Ver las rachas', ''.join(items))}</div>"
+        # B3 (20/12/2026): una línea a la vista con lo principal, la mejor y la peor racha («Barça, 8 victorias seguidas · Málaga, 17 sin ganar»)
+        _fr = []
+        for lab_, pal_ in (("Ganando", "victorias seguidas"), ("Sin ganar", "sin ganar")):
+            if lab_ in mejores:
+                n_, t_ = mejores[lab_]
+                _fr.append(f"<a class='tx-a' href='#{tslug(t_)}'>{e(nombres.corto(t_))}</a>, {n_} {pal_}")
+        if not _fr:
+            for lab_, (n_, t_) in list(mejores.items())[:1]:
+                _fr.append(f"<a class='tx-a' href='#{tslug(t_)}'>{e(nombres.corto(t_))}</a>, {n_} {lab_.lower()}")
+        out += (f"<div class='box ldr rcs'><h4>Rachas<span>partidos seguidos</span></h4>"
+                f"{_pleg('Ver las rachas', ''.join(items), ' · '.join(_fr))}</div>")
     out += apercibidos_liga_html(matches) + estados_css(matches)
     return out
 
@@ -3722,8 +3766,21 @@ def apercibidos_liga_html(matches: pd.DataFrame) -> str:
         filas.append(f"<div class='apc-t'><a class='apc-e' href='#{tslug(t)}'>{crests.img(t, 24)}<b>{e(nombres.corto(t))}</b></a>{riv}<div class='apc-js'>{js}</div></div>")
     if not filas:
         return ""
+    # B3 (20/12/2026): a la vista, cuántos son y los equipos que juegan primero
+    _con = {t for t in st if any(w.get("titularidades", 0) >= 0.3 for w in st[t].get("apercibidos", []))}
+    _nj = sum(len([w for w in st[t].get("apercibidos", []) if w.get("titularidades", 0) >= 0.3][:6]) for t in _con)
+    _pri = []
+    for z in pend.itertuples():
+        for t in (z.home, z.away):
+            if t in _con and t not in _pri:
+                _pri.append(t)
+        if len(_pri) >= 2:
+            break
+    _res = f"{_nj} jugadores a una amarilla de la sanción en {len(_con)} equipos" if _nj != 1 else f"Un jugador a una amarilla de la sanción"
+    if _pri:
+        _res += " · Juegan primero: " + " y ".join(f"<a class='tx-a' href='#{tslug(t)}'>{e(nombres.corto(t))}</a>" for t in _pri[:2])
     return (f"<div class='box ldr apc'><h4>A una amarilla<span>apercibidos</span></h4>"
-            + _pleg("Ver los apercibidos", "".join(filas) + "<p class='apc-n'>Jugadores habituales a los que una amarilla más les cuesta un partido de sanción.</p>") + "</div>")
+            + _pleg("Ver los apercibidos", "".join(filas) + "<p class='apc-n'>Jugadores habituales a los que una amarilla más les cuesta un partido de sanción.</p>", _res) + "</div>")
 
 
 CRON_NEEDED: set = set()
@@ -4301,7 +4358,7 @@ def estadisticas_html(matches: pd.DataFrame) -> str:
                         for c, lab in (("g", "Goleadores"), ("a", "Asistentes"), ("ga", "Goles + asist."), ("st", "Tiros a puerta"), ("y", "Amarillas"), ("mins", "Minutos")))
         ptab = f"""<section class="panel st-sec" id="est-jugadores"><h2>Jugadores</h2>
 <div class="st-ctl"><div class="st-q">{quick}</div><select class="st-team" aria-label="Filtrar por equipo">{opts}</select></div>
-<div class="tblw"><table class="sortt" data-limit="25" data-key="5"><thead><tr><th>#</th><th class="l">Jugador</th><th class="l">Equipo</th>{ths}</tr></thead>
+<div class="tblw"><table class="sortt" data-limit="10" data-key="5"><thead><tr><th>#</th><th class="l">Jugador</th><th class="l">Equipo</th>{ths}</tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>
 <button type="button" class="st-more">Ver todos</button>
 <p class="note"><span class="nt-pc">Pulsa en cualquier columna para ordenar.</span><span class="nt-mv">Elige en el desplegable el dato por el que ordenar.</span> Datos de las actas de cada partido de la temporada.</p></section>"""
@@ -4321,9 +4378,9 @@ def estadisticas_html(matches: pd.DataFrame) -> str:
                          f"<td data-v='{-x.g90:.3f}'>{num(x.g90, 2)}</td><td data-v='{(x.pc if x.pc == x.pc else 0):.3f}'>{num(100 * x.pc, 1) + ' %' if x.pc == x.pc else '–'}</td>"
                          f"<td data-v='{x.cs}'>{int(x.cs)}</td></tr>" for x in ga.sort_values("sv", ascending=False).itertuples())
             gtab = f"""<section class="panel st-sec" id="est-porteros"><h2>Porteros</h2>
-<div class="tblw"><table class="sortt" data-limit="0" data-key="4"><thead><tr><th>#</th><th class="l">Portero</th><th class="l">Equipo</th>
+<details class="pl-dd"><summary>Ver la tabla completa</summary><div class="pl-in"><div class="tblw"><table class="sortt" data-limit="0" data-key="4"><thead><tr><th>#</th><th class="l">Portero</th><th class="l">Equipo</th>
 <th data-k="3">PJ</th><th data-k="4" aria-sort="descending">Paradas</th><th data-k="5">Encajados</th><th data-k="6" title="Ordenar: menos encajados por 90'">Goles / 90'</th>
-<th data-k="7">% paradas</th><th data-k="8">Porterías a cero</th></tr></thead><tbody>{gr}</tbody></table></div></section>"""
+<th data-k="7">% paradas</th><th data-k="8">Porterías a cero</th></tr></thead><tbody>{gr}</tbody></table></div></div></details></section>"""
     except Exception:
         pass
     # equipos: «Equipos en cifras» (20/12/2026, boceto A): ranking por cifra a la vista y la tabla completa plegada
@@ -4337,13 +4394,35 @@ def estadisticas_html(matches: pd.DataFrame) -> str:
     out_st = _tx.estadisticas(f"{nav}{ptab}{gtab}{ttab}", matches)
     try:   # el mapa de tiros C (17/12/2026), entre los jugadores y los porteros (solo Primera, que tiene dónde fue cada tiro)
         from . import mapa_tiros as _mt
-        mt = _mt.estadisticas_html() if _mt.datos(str(matches[matches.played].season.max())) else ""
+        mt = _mt.estadisticas_html(str(matches[matches.played].season.max())) if _mt.datos(str(matches[matches.played].season.max())) else ""
         k0 = '<section class="panel st-sec" id="est-porteros">'
         if mt and k0 in out_st:
             out_st = out_st.replace(k0, mt + k0, 1).replace("<a href='#est-porteros'>Porteros</a>", "<a href='#est-mapa'>Tiros</a><a href='#est-porteros'>Porteros</a>", 1)
     except Exception as ex:
         print(f"[aviso] mapa de tiros en Estadísticas: {ex}")
+    # B19 (20/12/2026): el índice lleva todos los apartados, en el orden de la página, y se queda fijo al bajar
+    _lab = {"jugadores": "Jugadores", "rematadores": "Rematadores", "carrera": "Carrera del pichichi", "trofeos": "Trofeos", "forma": "En forma",
+            "records": "Récords", "mapa": "Tiros", "porteros": "Porteros", "evitados": "Goles evitados", "comparador": "Comparador", "equipos": "Equipos"}
+    _ids = [i_ for i_ in re.findall(r"<section[^>]*\bid=[\"'](est-[a-z]+)[\"']", out_st) if i_[4:] in _lab]
+    if len(_ids) > 1:
+        _nv = "<nav class='st-nav' aria-label='Apartados de Estadísticas'>" + "".join(f"<a href='#{i_}'>{_lab[i_[4:]]}</a>" for i_ in _ids) + "</nav>"
+        out_st = re.sub(r"<nav class='st-nav'>.*?</nav>", lambda _m: _nv, out_st, count=1, flags=re.S) + ST_NAV_JS
     return out_st
+
+
+ST_NAV_JS = """<script>(() => {   // el apartado que se lee se marca en el índice fijo (B19, 20/12/2026)
+  const nav = document.querySelector(".st-nav"); if (!nav || nav.dataset.js) return; nav.dataset.js = "1";
+  const as = [...nav.querySelectorAll("a")], secs = as.map(a => document.getElementById(a.getAttribute("href").slice(1)));
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)"); let act = -1, raf = 0;
+  const marca = i => { if (i === act) return; act = i; as.forEach((a, k) => { a.classList.toggle("on", k === i); if (k === i) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    const b = as[i]; if (b && nav.scrollWidth > nav.clientWidth) nav.scrollTo({left: b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: quieto.matches ? "auto" : "smooth"}); };
+  const calcula = () => { raf = 0; const v = nav.closest(".view"); if (!v || v.hidden) return;
+    const base = nav.getBoundingClientRect().bottom + 24; let k = 0; secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= base) k = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = as.length - 1; marca(k); };
+  const pide = () => { if (!raf) raf = requestAnimationFrame(calcula); };
+  addEventListener("scroll", pide, {passive: true}); addEventListener("hashchange", () => setTimeout(pide, 120)); document.addEventListener("click", () => setTimeout(pide, 150));
+  pide();
+})();</script>"""
 
 
 def _evo_css() -> str:
@@ -4371,14 +4450,15 @@ def cpl_html(sim: pd.DataFrame) -> str:
         tope = max(10, int(np.ceil(float(S.puntos_esperados.max()) / 10.0)) * 10)
         def pc_(v):
             return "más del 99 %" if v >= 0.995 else ("menos del 1 %" if v < 0.01 else f"{100 * v:.0f} %")
+        # B16 (20/12/2026): nada de «menos del 1 %»: solo se etiqueta lo que se juega el equipo
         def chips(r):
             c, t4, de = float(r.campeon), float(r.zona1), float(r.descenso)
             out_ = ""
-            if c >= 0.005:
+            if c >= 0.01:
                 out_ += f"<span class='ch c'>Campeón {pc_(c)}</span>"
-            if t4 >= 0.005 and (c < 0.005 or config.SEGUNDA):     # en Segunda, el ascenso importa aunque pueda ser campeón
+            if t4 >= 0.01 and (c < 0.01 or config.SEGUNDA):     # en Segunda, el ascenso importa aunque pueda ser campeón
                 out_ += f"<span class='ch t'>{top_lab} {pc_(t4)}</span>"
-            if de >= 0.005:
+            if de >= 0.01:
                 out_ += f"<span class='ch d'>Desciende {pc_(de)}</span>"
             return out_
         rows = ""
@@ -4427,9 +4507,17 @@ def temporada_html(matches: pd.DataFrame, sim: pd.DataFrame) -> str:
         top = sorted(tot, key=lambda t: (-tot[t], -dg_.get(t, 0), -gf_.get(t, 0), t))[:6]
         n = max(len(v) for v in pts.values())
         series = {t: [(i, float(sum(pts[t][:i + 1]))) for i in range(len(pts[t]))] for t in top}
+        # B13 (20/12/2026): a la vista, quién va primero y cuánto saca
+        _lk = lambda t_: f"<a class='tx-a' href='#{crests.tslug(t_)}'>{e(nombres.corto(t_))}</a>"
+        if len(top) > 1:
+            _d = tot[top[0]] - tot[top[1]]
+            _res_carrera = (f"{_lk(top[0])}, {_d} punto{'' if _d == 1 else 's'} por delante de {_lk(top[1])}" if _d else
+                            f"{_lk(top[0])} y {_lk(top[1])}, empatados a {tot[top[0]]} puntos")
+        else:
+            _res_carrera = ""
         cols = {t: CAT[i] for i, t in enumerate(top)}   # paleta validada, en orden fijo (dos clubes de blanco no pueden compartir color)
         out.append(f"""<section><div class="sub-h"><h2>La carrera por arriba</h2></div>
-<p class="lead2">Puntos acumulados jornada a jornada de los seis primeros.</p>{_pleg("Ver la carrera por arriba", f"<div class='lc-d'>{line_svg(series, [f'J{i + 1}' for i in range(n)], '', 330, cols, zero=False, escudos=True, w=1000)}</div><div class='lc-m'>{line_svg(series, [f'J{i + 1}' for i in range(n)], '', 380, cols, zero=False, w=400)}</div>")}</section>""")
+{_pleg("Ver la carrera por arriba", f"<p class='lead2'>Puntos acumulados jornada a jornada de los seis primeros.</p><div class='lc-d'>{line_svg(series, [f'J{i + 1}' for i in range(n)], '', 330, cols, zero=False, escudos=True, w=1000)}</div><div class='lc-m'>{line_svg(series, [f'J{i + 1}' for i in range(n)], '', 380, cols, zero=False, w=400)}</div>", _res_carrera)}</section>""")
         out.append(_tx.tabla_tiempo_html(matches))
         # 3. ataque, defensa y forma
         gf, ga, pj = {}, {}, {}
@@ -4449,8 +4537,15 @@ def temporada_html(matches: pd.DataFrame, sim: pd.DataFrame) -> str:
             return (f"<div class='box gl{' mal' if mal else ''}'><h4>{title}<small>{sub}</small></h4>"
                     f"<a class='gl-1' href='#{crests.tslug(t0)}'>{crests.img(t0, 64)}<span><b>{e(nombres.corto(t0))}</b><em>{fmt(val(t0))}</em></span></a><ol>{li}</ol></div>")
         one = lambda v: f"{v:.1f}".replace(".", ",")
+        _lk2 = lambda t_: f"<a class='tx-a' href='#{crests.tslug(t_)}'>{e(nombres.corto(t_))}</a>"
+        # B13 (20/12/2026): a la vista, el primero de cada lista
+        _res_goles = " · ".join(x for x in (
+            f"Más goles: {_lk2(att[0])} {one(gf[att[0]] / pj[att[0]])} por partido" if att else "",
+            f"Menos goleado: {_lk2(dfn[0])} {one(ga[dfn[0]] / pj[dfn[0]])}" if dfn else "",
+            f"En forma: {_lk2(hot[0])}, {form[hot[0]]} puntos" if hot else "",
+            f"En crisis: {_lk2(cold[0])}, {form[cold[0]]}" if cold else "") if x)
         out.append(f"""<section><div class="sub-h"><h2>Goles y forma</h2></div>
-{_pleg("Ver goles y forma", f"<div class='tgrid gls'>{lst('Más goleadores', att, lambda t: gf[t] / pj[t], one, 'goles por partido')}{lst('Menos goleados', dfn, lambda t: ga[t] / pj[t], one, 'goles en contra por partido')}{lst('En forma', hot, lambda t: form[t], str, 'puntos en los últimos 5')}{lst('En crisis', cold, lambda t: form[t], str, 'puntos en los últimos 5', True)}</div>")}</section>""")
+{_pleg("Ver goles y forma", f"<div class='tgrid gls'>{lst('Más goleadores', att, lambda t: gf[t] / pj[t], one, 'goles por partido')}{lst('Menos goleados', dfn, lambda t: ga[t] / pj[t], one, 'goles en contra por partido')}{lst('En forma', hot, lambda t: form[t], str, 'puntos en los últimos 5')}{lst('En crisis', cold, lambda t: form[t], str, 'puntos en los últimos 5', True)}</div>", _res_goles)}</section>""")
         # 20/12/2026: «Récords de la temporada» ya está en Estadísticas (forma_records.py); aquí no se repite
         out.append(_tx.remontadas_html(matches))
     # archivo de «Así fue la jornada»: un bloque de tarjetas por jornada cerrada, las más recientes a la vista y el resto plegado
@@ -5186,7 +5281,7 @@ def standings_html(matches: pd.DataFrame) -> str:
                    f"<td>{st[t]['pj']}</td><td>{format(st[t]['dg'], '+d') if st[t]['dg'] else '0'}</td><td class='p'>{st[t]['pts']}</td></tr>" for i, t in enumerate(order, 1))
     names = ("Ascenso directo", "Promoción", "Descenso") if config.SEGUNDA else ("Champions", "Europa", "Descenso")   # como en Temporada
     leg = "".join(f"<span><i class='{c}'></i>{e(nm)}</span>" for c, nm in zip(("z1", "z2", "z3"), names))
-    return (f"<div class='box stand' id='clasificacion'><h4>Clasificación</h4><table><thead><tr><th>#</th><th class='l'>Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead>"
+    return (f"<div class='box stand' id='clasificacion'><h4>Clasificación<em class='cl-hoy' hidden> de hoy</em></h4><table><thead><tr><th>#</th><th class='l'>Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead>"
             f"<tbody>{rows}</tbody></table><div class='leg'>{leg}</div></div>")
 
 
@@ -5287,6 +5382,29 @@ def plegado_html(mid: str, home: str, away: str, bj: list | None, pm, news: tupl
         peso.append("1.25fr")
     cols = " ".join(f"minmax(0, {w})" for w in peso)
     return f"<div class='st-pl'><div class='st-pl-r' style='grid-template-columns:{cols}'>{''.join(cells)}</div>{det}</div>"
+
+
+def jugado_html(mid: str, sid: str, home: str, away: str, score) -> str:
+    """Tira de debajo del Partido de la jornada cuando ya se ha jugado (20/12/2026, B1 de la revisión): lo de antes del partido
+    (cara a cara, bajas, titular) ya no vale, así que enseña los goleadores con su minuto y el paso a la crónica."""
+    from . import crests, analyst
+    try:
+        gh, ga = _goles_cabecera(mid, home, away, score)
+    except Exception:
+        gh, ga = [], []
+    def lado(t, g):
+        if not g:
+            return ""
+        return f"<span class='pj-eq'>{crests.img(t, 18)}<span class='pj-n'>{' · '.join(g)}</span></span>"
+    cuerpo = lado(home, gh) + lado(away, ga) or "<span class='pj-n'>Sin goles</span>"
+    try:
+        cr = bool(analyst.load_cronica(mid))
+    except Exception:
+        cr = False
+    enlace = (f"<a class='q-lnk st-pl-cr' href='#{sid}' data-ft-go='cronica'>Leer la crónica →</a>" if cr else
+              f"<a class='q-lnk st-pl-cr' href='#{sid}'>Ver el partido →</a>")
+    return (f"<div class='st-pl st-pl-j'><div class='st-pl-r' style='grid-template-columns:minmax(0,1fr) auto'>"
+            f"<div class='st-pl-g'><small>Goles</small>{cuerpo}</div>{enlace}</div></div>")
 
 
 FEATURED = config.DATA_DIR / "partido_jornada.json"
@@ -5429,8 +5547,11 @@ def hero_html(x: dict | None, res: dict, label: str = "Partido de la jornada", l
                     bj.append(b)
             bj = bajas_con_registro(bj, home, away, ko if ko is not None and ko == ko else pd.Timestamp.now())
         prev_m = m[m.played & (m.match_id != mid) & (((m.home == home) & (m.away == away)) | ((m.home == away) & (m.away == home)))].sort_values("date").tail(1)
-        foot_html = plegado_html(mid, home, away, bj if score is None else None, prev_m.iloc[0] if len(prev_m) else None,
-                                 _headline_src(home, away))
+        if score is not None:   # B1 (20/12/2026): jugado, la tira ya no habla de antes del partido
+            foot_html = jugado_html(mid, x["sid"], home, away, score)
+        else:
+            foot_html = plegado_html(mid, home, away, bj, prev_m.iloc[0] if len(prev_m) else None,
+                                     _headline_src(home, away))
     attrs = (f' data-href="#{x["sid"]}" role="link" tabindex="0" aria-label="Ver la ficha de {e(home)} - {e(away)}"' if link else "")
     side_html = side if side is not None else ""
     return photo_hero(home, away, label, when, (f'<div class="hsc">{score[0]}<i>-</i>{score[1]}</div>' if score is not None else
@@ -6866,8 +6987,9 @@ def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
     lead = ". ".join(frases) + ("." if frases else "")
     chips_html = "".join(x[5] for x in sorted(historias, key=lambda t_: -t_[0]))
     return (f"<article class='np'><div class='np-kick'>Jornada {md} · El balance</div><h3>{e(head)}</h3>"
-            + _pleg("Ver el balance de la jornada", f"<p class='np-lead'>{e(lead)}</p>"
-                    + (f"<h4 class='an-h'>Los partidos <span class='nd'>· de lo más llamativo a lo más tranquilo</span></h4><div class='np-cs'>{chips_html}</div>" if chips_html else ""))
+            + _pleg("Ver el balance de la jornada", (f"<p class='np-lead'>{e('. '.join(frases[1:]) + '.')}</p>" if len(frases) > 1 else "")
+                    + (f"<h4 class='an-h'>Los partidos <span class='nd'>· de lo más llamativo a lo más tranquilo</span></h4><div class='np-cs'>{chips_html}</div>" if chips_html else ""),
+                    e(frases[0] + ".") if frases else "")   # B3: la primera frase, a la vista
             + "</article>")
 
 
@@ -8725,11 +8847,14 @@ RELDATE_JS = r"""<script>
 JORNADAS_JS = r"""
 <script>
 (() => {
-  const sel = document.getElementById("asel"); if (!sel) return;
+  const sel = document.getElementById("asel");   // con una sola jornada no hay selector (B8, 20/12/2026), pero los partidos se siguen eligiendo
+  if (!sel && !document.querySelector(".apk")) return;
   const show = v => { document.querySelectorAll(".ad").forEach(b => { b.hidden = b.dataset.ad !== v; }); sel.value = v; };
-  sel.addEventListener("change", () => show(sel.value));
-  document.querySelectorAll("[data-ad-d]").forEach(b => b.addEventListener("click", () => {
-    const i = sel.selectedIndex + Number(b.dataset.adD); if (i >= 0 && i < sel.options.length) show(sel.options[i].value); }));
+  if (sel) {
+    sel.addEventListener("change", () => show(sel.value));
+    document.querySelectorAll("[data-ad-d]").forEach(b => b.addEventListener("click", () => {
+      const i = sel.selectedIndex + Number(b.dataset.adD); if (i >= 0 && i < sel.options.length) show(sel.options[i].value); }));
+  }
   document.addEventListener("click", ev => {   // elegir partido dentro de la jornada
     const b = ev.target.closest(".apk"); if (!b) return;
     const box = b.closest(".ad");
@@ -8754,6 +8879,19 @@ document.addEventListener("click", ev => {
   const box = b.closest(".seg");
   box.querySelectorAll(".seg-tabs button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
   box.querySelectorAll(".seg-p").forEach(x => { x.hidden = x.dataset.k !== b.dataset.k; });
+});
+document.addEventListener("click", ev => {   // «Todas las estadísticas» del Pichichi y las Asistencias: abre Jugadores ya ordenado por esa cifra (B23, 20/12/2026)
+  const a = ev.target.closest("a[data-st-q]"); if (!a) return;
+  setTimeout(() => { const sec = document.getElementById("est-jugadores"); if (!sec) return;
+    const b = [...sec.querySelectorAll(".st-q button")].find(x => x.textContent.trim() === a.dataset.stQ);
+    const sel = sec.querySelector(".st-team"); if (sel && sel.value) { sel.value = ""; sel.dispatchEvent(new Event("change", {bubbles: true})); }
+    if (b) b.click(); sec.scrollIntoView({block: "start"}); }, 150);
+});
+document.addEventListener("click", ev => {   // «Leer la crónica» desde la tira del Partido de la jornada: abre la ficha y su pestaña (B1, 20/12/2026)
+  const a = ev.target.closest("a[data-ft-go]"); if (!a) return;
+  const id = (a.getAttribute("href") || "").slice(1), k = a.dataset.ftGo; let n = 0;
+  const t = setInterval(() => { const d = document.getElementById(id), b = d && d.querySelector('.fnav button[data-ft="' + k + '"]');
+    if (b && !d.hidden) { clearInterval(t); b.click(); } else if (++n > 20) clearInterval(t); }, 40);
 });
 document.addEventListener("click", ev => {
   const go = ev.target.closest(".go-tab"); if (!go) return;
@@ -8884,6 +9022,7 @@ document.addEventListener("keydown", ev => {
     blocks.forEach(b => { b.hidden = b.dataset.jd !== v; });
     sel.value = v;
     const t = document.getElementById("jtitle"); if (t) t.innerHTML = "Jornada <b>" + (parseInt(v, 10) || "") + "</b>";
+    const ch = document.querySelector("#clasificacion .cl-hoy"); if (ch) ch.hidden = !now || !now.dataset.j || v === now.dataset.j;   // B6: otra jornada, la tabla sigue siendo la de hoy
     const i = sel.selectedIndex;
     btn(-1).disabled = i <= 0; btn(1).disabled = i >= sel.options.length - 1;
     if (now) now.hidden = !now.dataset.j || v === now.dataset.j;
@@ -9447,7 +9586,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     if LC.get("total"):
         c_j.append((f"{LC['jugados']}<small>/{LC['total']}</small>", "partidos jugados"))
     jn = jnav_html.split("<!--JBLOCKS-->")[0] if "<!--JBLOCKS-->" in jnav_html else ""
-    st_jornada = vstage(temp_n, f"Jornada <b>{md}</b>", c_j, extra=jn, tid="jtitle")
+    st_jornada = vstage(temp_n, f"Jornada <b>{md}</b>", c_j, extra=jn, tid="jtitle", cls="vst-jor")
     try:
         cur_md = jornada_actual()
     except Exception:

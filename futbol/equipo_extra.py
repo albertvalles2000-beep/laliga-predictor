@@ -180,7 +180,13 @@ def tabla_calendario_html(matches: pd.DataFrame, fichas: set | None = None) -> s
               f"<th>Ocho primeros</th><th class='d'>Rivales: puntos por partido</th></tr></thead><tbody>{filas}</tbody></table></div>"
               "<p class='note'>Del calendario más duro al más fácil. La dureza es la media de los puntos por partido de cada rival que le falta, "
               "contando los que suma como local si juega en su campo y como visitante si juega fuera. «Ocho primeros» son los de hoy.</p></div>")
-    return (f"<section><div class='sub-h'><h2>El calendario que le queda a cada equipo</h2></div>"
+    # B13 (20/12/2026): a la vista, el calendario más duro y el más fácil
+    def _de(t):   # «del Osasuna», con el nombre pulsable
+        d_, c_ = N.del_(t), N.corto(t)
+        pre = d_[:-len(c_)] if d_.endswith(c_) else "de "
+        return f"{e(pre)}<a class='tx-a' href='#{_tslug(t)}'>{e(c_)}</a>"
+    res = f"<p class='pl-res'>El más duro, el {_de(con[0])} · el más fácil, el {_de(con[-1])}</p>"
+    return (f"<section><div class='sub-h'><h2>El calendario que le queda a cada equipo</h2></div>{res}"
             f"<details class='pl-dd'><summary>Ver la tabla de calendarios</summary>{cuerpo}</details></section>")
 
 

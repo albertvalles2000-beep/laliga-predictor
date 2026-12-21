@@ -265,9 +265,20 @@ def tabla_tiempo_html(matches: pd.DataFrame) -> str:
     nombres = ("Ascenso directo", "Promoción", "Descenso") if config.SEGUNDA else ("Champions", "Europa", "Descenso")
     ley = "".join(f"<span><i class='{c}'></i>{x}</span>" for c, x in zip(("z1", "z2", "z3"), nombres))
     data = {"l": [c[0] for c in cortes], "t": pasos, "z": z}
-    return f"""<section id="t-tiempo"><div class="sub-h"><h2>La tabla en el tiempo</h2></div>
-<p class="lead2">Mueve la barra o pulsa «Reproducir» y los equipos suben y bajan hasta el puesto que tenían al acabar cada jornada.</p>
-<details class="pl-dd pl-s"><summary>Ver la tabla en el tiempo</summary><div class="pl-in"><div class="box tx-tt"><div class="tx-ctl"><button type="button" class="tx-btn tx-play" aria-pressed="false"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true" style="vertical-align:-1px;margin-right:6px"><path d="M1 .5 9.5 5.5 1 10.5Z" fill="currentColor"/></svg>Reproducir</button>
+    # B13 (20/12/2026): a la vista, la mayor subida de la temporada (entre dos jornadas seguidas)
+    mejor = None
+    for j in range(1, len(pasos)):
+        if not (str(cortes[j][0]).startswith("J") and str(cortes[j][0])[1:].isdigit() and int(str(cortes[j][0])[1:]) >= 5):   # «Hoy» junta partidos sueltos; y las primeras jornadas mueven la tabla entera
+            continue
+        antes = {r[0]: i for i, r in enumerate(pasos[j - 1])}
+        for i, r in enumerate(pasos[j]):
+            d = antes.get(r[0], i) - i
+            if d > 0 and (mejor is None or d > mejor[0]):
+                mejor = (d, r[0], cortes[j][0], i + 1)
+    res = (f"<p class='pl-res'>La mayor subida: {_eq(mejor[1])}, {_pl(mejor[0], 'puesto', 'puestos')} de golpe en la jornada {e(str(mejor[2])[1:])}</p>"
+           if mejor else "")
+    return f"""<section id="t-tiempo"><div class="sub-h"><h2>La tabla en el tiempo</h2></div>{res}
+<details class="pl-dd pl-s"><summary>Ver la tabla en el tiempo</summary><div class="pl-in"><p class="lead2">Mueve la barra o pulsa «Reproducir» y los equipos suben y bajan hasta el puesto que tenían al acabar cada jornada.</p><div class="box tx-tt"><div class="tx-ctl"><button type="button" class="tx-btn tx-play" aria-pressed="false"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true" style="vertical-align:-1px;margin-right:6px"><path d="M1 .5 9.5 5.5 1 10.5Z" fill="currentColor"/></svg>Reproducir</button>
 <input type="range" min="0" max="{len(pasos) - 1}" value="{len(pasos) - 1}" step="1" aria-label="Jornada"><span class="tx-jj">{cortes[-1][0]}</span></div>
 <div class="tx-tt-b" style="height:{n * 28}px">{filas}</div>
 <div class="tx-ley">{ley}</div>
@@ -382,10 +393,11 @@ def remontadas_html(matches: pd.DataFrame) -> str:
            + bloque("p", "Al que más se le escapa", q, _pl(R[q]["p"], "punto", "puntos"), R[q]["pp"], "−"))
     nota = (f"Cuentan {len(G)} de los {len(p)} partidos: del resto no tenemos el minuto de cada gol."
             if len(G) < len(p) else "Cuentan todos los partidos jugados.")
-    return f"""<section id="t-remontadas"><div class="sub-h"><h2>Puntos remontados y puntos que se escapan</h2></div>
-<p class="lead2">Remontados: los que sumó un equipo en partidos en los que fue por detrás en el marcador. Escapados: los que perdió en
-partidos en los que fue por delante.</p>
-<details class="pl-dd pl-s"><summary>Ver remontados y escapados</summary><div class="pl-in"><div class="box tx-duo">{duo}<p class="tx-nota">{nota}</p></div></div></details></section>"""
+    res = (f"<p class='pl-res'>{_eq(g)}, {_pl(R[g]['g'], 'punto remontado', 'puntos remontados')} y {R[g]['p']} escapados</p>" if g == q else
+           f"<p class='pl-res'>{_eq(g)}, {_pl(R[g]['g'], 'punto remontado', 'puntos remontados')} · a {_eq(q)} se le escapan {R[q]['p']}</p>")   # B13 (20/12/2026)
+    return f"""<section id="t-remontadas"><div class="sub-h"><h2>Puntos remontados y puntos que se escapan</h2></div>{res}
+<details class="pl-dd pl-s"><summary>Ver remontados y escapados</summary><div class="pl-in"><p class="lead2">Remontados: los que sumó un equipo en partidos en los que fue por detrás en el marcador. Escapados: los que perdió en
+partidos en los que fue por delante.</p><div class="box tx-duo">{duo}<p class="tx-nota">{nota}</p></div></div></details></section>"""
 
 
 # ----------------------------------------------------------------------------- 50 · la pelea por subir (Segunda)
