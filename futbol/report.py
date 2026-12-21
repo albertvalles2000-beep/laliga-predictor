@@ -9970,7 +9970,10 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         if "target" in res:   # la instantánea puede ser anterior a algún resultado
             done = set(matches[matches.played].match_id)
             res["target"] = res["target"][~res["target"].match_id.isin(done)]
-    else:
+        if "target" in res and res["target"].empty:   # la instantánea era de un prepartido ya jugado (parón): se recalcula
+            print("[aviso] los partidos de la predicción guardada ya se han jugado: se recalcula con la jornada siguiente")
+            fast, res = False, None
+    if not (fast and SNAP.exists()):
         recap.settle_pending(matches)
         if res is None:
             res = engine.predict_upcoming(days_ahead=days_ahead, store=True, lo=lo, hi=hi)
@@ -10010,7 +10013,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     drift = recap.drift_markets(hist, min_n=300) if not hist.empty else pd.DataFrame()
     played = matches[matches.played]
     target = res["target"]
-    md = int(target.matchday.min())
+    md = int(target.matchday.min()) if len(target) and target.matchday.notna().any() else int(played.matchday.max())
     _cat = res["catalog"][res["catalog"].market != "_PARAM"]
     n_sel = int(_cat[_cat.match_id.isin(target.match_id)].groupby("match_id").size().median()) if len(_cat) else 0
     seg = bt_sum[bt_sum.tipo == "seguro"] if not bt_sum.empty else pd.DataFrame()
