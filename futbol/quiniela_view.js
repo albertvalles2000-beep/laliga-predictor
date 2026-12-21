@@ -216,7 +216,8 @@
           el.title = `Pronóstico: ${pct(x.p)} de acertarlo`; });
         const tk = jd.querySelector(".tk-pr[data-pr]");
         if (tk) { const pl = (tk.textContent.match(/ · Pleno al 15: .*$/) || [""])[0];
-          tk.innerHTML = `<b>Nuestro pronóstico</b> · ${esc(nom(st.d, st.t))} (${ap.toLocaleString("es-ES")} apuestas) · aciertos esperados ${dec1(ps.reduce((a, b) => a + b, 0))} de ${N} · 12 o más: ${P14(ge(N - 2))}${esc(pl)}`; }
+          const cuerpo = (st.d || st.t) ? nom(st.d, st.t) : "sin dobles";
+          tk.innerHTML = `<b>Nuestro pronóstico:</b> ${esc(cuerpo)}, ${ap.toLocaleString("es-ES")} ${ap === 1 ? "apuesta" : "apuestas"}${esc(pl)}`; }
       }
       try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (_) {}
     }

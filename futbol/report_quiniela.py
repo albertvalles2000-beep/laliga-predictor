@@ -662,10 +662,10 @@ def jornadas_q_html() -> str:
         R_ = j.get("resumen")
         con_pron = sum(1 for r in j["filas"] if r["n"] <= 14 and r.get("signo") and r.get("p")) >= 14   # con 2 de 14 no hay resumen
         if R_ and R_.get("esperados") is not None and con_pron:   # sin signos (jornada de partidos europeos) no hay resumen
-            doce = (R_.get("al_menos") or {}).get(12) or (R_.get("al_menos") or {}).get("12")
-            resumen_html = (f"<div class='tk-pr' data-pr='1'><b>Nuestro pronóstico</b> · {R_['dobles']} dobles ({R_['apuestas']} apuestas) · "
-                            f"aciertos esperados {R_['esperados']:.1f} de {R_['n']}".replace(".", ",")
-                            + (f" · 12 o más: {_p_fina(doce)}" if doce else "")
+            nd, na = int(R_.get("dobles") or 0), int(R_.get("apuestas") or 1)
+            cuerpo = (f"{nd} {'doble' if nd == 1 else 'dobles'}, {na} {'apuesta' if na == 1 else 'apuestas'}" if nd
+                      else f"sin dobles, {na} {'apuesta' if na == 1 else 'apuestas'}")
+            resumen_html = (f"<div class='tk-pr' data-pr='1'><b>Nuestro pronóstico:</b> {cuerpo}"
                             + (f" · Pleno al 15: {e(R_['pleno'][0])}" if R_.get("pleno") else "") + "</div>")
         else:
             resumen_html = ""
