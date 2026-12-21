@@ -155,7 +155,7 @@ def build() -> str:
         if not x.played:
             M = LF.model(fdf, x.date)
             p = list(LF.probs(M, x.home, x.away)[:3]) if M else None
-            up.append({"lg": "f", "home": x.home, "away": x.away, "ko": x.date, "score": None, "p": p, "pc": bool(x.pc), "href": _url("f", f"f-{x.id}")})
+            up.append({"lg": "f", "home": x.home, "away": x.away, "ko": x.date, "score": None, "p": p, "pc": bool(x.pc), "fid": x.id, "href": _url("f", f"f-{x.id}")})
     for x in fdf[fdf.played].tail(8).itertuples():
         try:
             M = LF.model(fdf, x.date)
@@ -167,6 +167,46 @@ def build() -> str:
     up = sorted([x for x in up if x["ko"] >= now - pd.Timedelta(hours=2)], key=lambda x: (bool(x.get("pc")), x["ko"]))
     done = sorted(done, key=lambda x: x["ko"], reverse=True)
     up_lg = {lg: [x for x in up if x["lg"] == lg][:8] for lg in ("1", "2", "f")}
+
+    # ---------- «Próximos partidos» (21/12/2026): todos los que vienen con día y hora, hasta el final de la jornada siguiente ----------
+    # Primera y Segunda salen del calendario (jornada en curso y la siguiente); los que aún no tienen hora, fuera. La Liga F no
+    # trae número de jornada: se cuenta por los partidos de cada equipo (los que aún se juegan por confirmar quedan fuera).
+    from .recap import kickoff_utc
+    prox_lg: dict = {"1": [], "2": [], "f": []}
+    for lg, P, path in (("1", P1, config.ROOT / "data" / "futbol.db"), ("2", P2, config.ROOT / "data" / "segunda" / "futbol.db")):
+        if not path.exists() or not P.get("md"):
+            continue
+        with sqlite3.connect(path) as con:
+            m = pd.read_sql("SELECT match_id, matchday, date, time, home, away FROM matches WHERE played = 0 AND time IS NOT NULL AND time != '' "
+                            "AND season = (SELECT MAX(season) FROM matches WHERE played = 1)", con)
+        m["date"] = pd.to_datetime(m.date)
+        m["matchday"] = pd.to_numeric(m.matchday, errors="coerce")
+        m = m[m.matchday.notna() & (m.matchday <= int(P["md"]) + 1)]
+        if m.empty:
+            continue
+        m["ko"] = kickoff_utc(m).dt.tz_convert(TZ)
+        ya = {x.get("mid"): x for x in up if x["lg"] == lg}
+        for r in m.itertuples():
+            if pd.isna(r.ko) or r.ko < now - pd.Timedelta(hours=2):
+                continue
+            x = dict(ya.get(r.match_id) or {"lg": lg, "mid": r.match_id, "home": r.home, "away": r.away, "ko": r.ko, "score": None, "p": None,
+                                            "href": _url(lg, slug(r.match_id) + "-prox")})
+            x["md"] = int(r.matchday)
+            prox_lg[lg].append(x)
+        prox_lg[lg].sort(key=lambda x: (x["ko"], x["home"]))
+    _veces: dict = {}
+    _jf = {}
+    for x in fdf.sort_values("date").itertuples():
+        n = max(_veces.get(x.home, 0), _veces.get(x.away, 0)) + 1
+        _veces[x.home] = _veces[x.away] = n
+        _jf[x.id] = n
+    _pf = [x for x in up_todos if x["lg"] == "f" and not x.get("pc") and x["ko"] >= now - pd.Timedelta(hours=2)]
+    for x in _pf:
+        x["md"] = _jf.get(x["fid"])
+    _pf = [x for x in _pf if x.get("md")]
+    if _pf:
+        _m0 = min(x["md"] for x in _pf)
+        prox_lg["f"] = sorted([x for x in _pf if x["md"] <= _m0 + 1], key=lambda x: x["ko"])
     done_lg = {lg: [x for x in done if x["lg"] == lg][:6] for lg in ("1", "2", "f")}
 
     def tag(lg):
@@ -178,6 +218,15 @@ def build() -> str:
             return ""
         return ("<span class='pbar'>" + "".join(f"<i class='{k}' style='flex:{v:.3f}'></i>" for k, v in zip(("h", "d", "a"), p)) + "</span>"
                 "<span class='pnums'>" + "".join(f"<b>{v}%</b>" for v in _pct3(p)) + "</span>")
+
+    def _canales_tv(lg, mid):
+        """El canal de la prensa, solo si dos medios coinciden (futbol/tv.py); la Liga F aún no tiene fuente."""
+        if lg == "f" or not mid:
+            return []
+        ruta = config.ROOT / "data" / ("segunda/" if lg == "2" else "") / "tv.json"
+        if ruta not in _TV:
+            _TV[ruta] = (_load(ruta) or {}).get("partidos", {})
+        return list((_TV[ruta].get(mid) or {}).get("canales") or [])
 
     def card_up(x):
         k = x["ko"]
@@ -194,16 +243,13 @@ def build() -> str:
         pc = lambda i: (f"<em class='pc{' fav' if i == fav else ''}'>{q3[i]}%</em>" if p else "")
         otra = f"<span class='mc-o'>Jornada {x['otra']}</span>" if x.get("otra") else ""
         probs = (f"<div class='mc-p'><span>{pc(0)}</span><span><small>Empate</small>{pc(1)}</span><span>{pc(2)}</span></div>" if p else "")
-        # 21/12/2026: la cuenta atrás va dentro de la primera tarjeta de la liga que aún no ha empezado (el navegador elige cuál);
-        # ya no hay un bloque aparte con el mismo partido
-        cd = ""
-        if not x.get("pc") and (k.hour or k.minute):
-            caja = lambda u, t: f"<span><b data-u='{u}'>00</b><small>{t}</small></span>"
-            cd = (f"<span class='mc-cd' data-ko='{k.tz_convert('UTC'):%Y-%m-%dT%H:%M:%SZ}' hidden><span class='mc-cd-k'>Empieza en</span>"
-                  f"<span class='cd-t' aria-hidden='true'>{caja('d', 'días')}{caja('h', 'horas')}{caja('m', 'min')}{caja('s', 'seg')}</span></span>")
-        return (f"<a class='mc' href='{e(x['href'])}' target='_top'><div class='mc-top'><span{dd}>{when}</span>{otra}</div>"
+        # 21/12/2026: la franja lleva la jornada («Jornada 17 · Hoy · 21:00»; en tarjeta estrecha, «J17») y, si dos medios lo dan, el canal
+        jl = f"<span class='mc-j'><i class='jl'>Jornada </i><i class='js'>J</i>{x['md']}</span> · " if x.get("md") else ""
+        cs = _canales_tv(x["lg"], x.get("mid"))
+        tv = f"<span class='mc-o mc-tv' title='Dónde verlo'>{e(' · '.join(cs))}</span>" if cs else ""
+        return (f"<a class='mc' href='{e(x['href'])}' target='_top'><div class='mc-top'><span{dd}>{jl}{when}</span>{otra}{tv}</div>"
                 f"<div class='mc-t'><span>{img(x['home'], 44, x['lg'])}<b>{e(_nc(x['home'], x['lg']))}</b></span><em>vs</em>"
-                f"<span>{img(x['away'], 44, x['lg'])}<b>{e(_nc(x['away'], x['lg']))}</b></span></div>{cd}{probs}</a>")
+                f"<span>{img(x['away'], 44, x['lg'])}<b>{e(_nc(x['away'], x['lg']))}</b></span></div>{probs}</a>")
 
     def card_done(x):
         g = x["score"]
@@ -505,40 +551,27 @@ def build() -> str:
             if xs:
                 out_ += f"<div class='lgb' data-lg='{lg}' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{_caja(xs, render, cls)}</div>"
         return out_
-    up_html = por_liga(up_lg, card_up, "strip")
+    def _prox(xs, render, cls="pgrid"):
+        """Los ocho primeros a la vista y el resto en el plegable de la casa."""
+        caja = lambda L: f"<div class='{cls}'>{''.join(render(x) for x in L)}</div>"
+        return caja(xs[:8]) + (_pleg("Ver más partidos", caja(xs[8:])) if len(xs) > 8 else "")
+    up_html = "".join(f"<div class='lgb' data-lg='{lg}' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{_prox(prox_lg[lg], card_up)}</div>"
+                      for lg in ("1", "2", "f") if prox_lg.get(lg))
 
-    # ---------- «Fútbol en la tele» (W5, aprobado el 18/12/2026): la semana de las tres ligas con hora y canal ----------
-    def _canales_tv(lg, mid):
-        """El canal de la prensa, solo si dos medios coinciden (futbol/tv.py); la Liga F aún no tiene fuente."""
-        if lg == "f" or not mid:
-            return []
-        ruta = config.ROOT / "data" / ("segunda/" if lg == "2" else "") / "tv.json"
-        if ruta not in _TV:
-            _TV[ruta] = (_load(ruta) or {}).get("partidos", {})
-        return list((_TV[ruta].get(mid) or {}).get("canales") or [])
-    tele_html = ""
-    semana = [x for x in up if x["ko"] <= now + pd.Timedelta(days=7) and not x.get("pc")]
-    if semana and not any(_canales_tv(x["lg"], x.get("mid")) for x in semana):
-        semana = []      # ni un canal en toda la semana: mejor nada que doce «Canal por confirmar»
-    if semana:
-        dias = {}
-        for x in semana:
-            dias.setdefault(x["ko"].strftime("%Y-%m-%d"), []).append(x)
-        bloques = []
-        for i, (d_, xs) in enumerate(sorted(dias.items())):
-            filas = []
-            for x in sorted(xs, key=lambda z: (z["ko"], z["lg"])):
-                k = x["ko"]
-                hora = f"<time datetime='{k.isoformat()}' class='tvh'>{k:%H:%M}</time>" if (k.hour or k.minute) else "<span class='tvh tvp'>Por confirmar</span>"
-                cs = _canales_tv(x["lg"], x.get("mid"))
-                can = ("".join(f"<b class='tvc'>{e(c)}</b>" for c in cs) if cs else "<span class='tvc tvp'>Canal por confirmar</span>")
-                filas.append(f"<a class='tvr' href='{e(x['href'])}' target='_top'>{hora}{tag(x['lg'])}"
-                             f"<span class='tvm'>{img(x['home'], 24, x['lg'])}<span>{e(_nc(x['home'], x['lg']))}</span><em>vs</em>"
-                             f"<span>{e(_nc(x['away'], x['lg']))}</span>{img(x['away'], 24, x['lg'])}</span><span class='tvcs'>{can}</span></a>")
-            bloques.append(f"<div class='tvd' style='--i:{i}'><h3>{e(_day_label(xs[0]['ko']))}</h3>{''.join(filas)}</div>")
-        tele_html = ("<details class='tv'><summary><span class='tv-a'>Ver la semana en la tele</span><span class='tv-z'>Ocultar</span>"
-                     f"<span class='tv-c'>{len(semana)} partidos</span></summary><div class='tv-in'>{''.join(bloques)}"
-                     "<p class='note'>Hora de España. El canal sale cuando dos medios lo dan igual; la Liga F, de momento, sin canal.</p></div></details>")
+    # ---------- cuenta atrás hasta el próximo partido de la liga elegida (el navegador elige cuál y la mueve) ----------
+    # 21/12/2026: vuelve el bloque grande «Próximo partido», justo bajo el selector de liga y encima de «Próximos partidos»
+    def cd_item(x):
+        k = x["ko"]
+        caja = lambda u, t: f"<span><b data-u='{u}'>00</b><small>{t}</small></span>"
+        return (f"<a class='cd' href='{e(x['href'])}' target='_top' data-ko='{k.tz_convert('UTC'):%Y-%m-%dT%H:%M:%SZ}' hidden>"
+                f"<span class='cd-b'><span class='cd-k'>Próximo partido</span>"
+                f"<span class='cd-m'>{img(x['home'], 34, x['lg'])}<b>{e(_nc(x['home'], x['lg']))}</b><i>-</i>"
+                f"<b>{e(_nc(x['away'], x['lg']))}</b>{img(x['away'], 34, x['lg'])}</span>"
+                f"<span class='cd-w' data-day='{k:%Y-%m-%d}'><span class='dl'>{e(_day_label(k).split(' de ')[0])}</span> · {k:%H:%M}</span></span>"
+                f"<span class='cd-t' aria-hidden='true'>{caja('d', 'días')}{caja('h', 'horas')}{caja('m', 'min')}{caja('s', 'seg')}</span></a>")
+    cd_html = "".join(
+        f"<div class='cdw' data-lg='{lg}' style='--c:{LG[lg][1]}'>{''.join(cd_item(x) for x in xs)}</div>"
+        for lg in ("1", "2", "f") for xs in [prox_lg.get(lg) or []] if xs)
 
     # ---------- la jornada en historias (aprobada el 11/12/2026; estilo B «Cartel con foto», aprobado el 17/12/2026): la foto
     # del estadio arriba con la cifra o el marcador en grande y, debajo, en blanco, el gráfico y una frase; las pantallas sin
@@ -1259,8 +1292,8 @@ def build() -> str:
     <button type="button" data-lg="2" aria-pressed="false" style="--c:#3fc1c9"><b>Segunda</b><span>Fichas, apuestas y clasificación</span></button>
     <button type="button" data-lg="f" aria-pressed="false" style="--c:#b48ce6"><b>Liga F</b><span>Quién llega mejor a cada partido</span></button>
   </div>
+  {cd_html}
   {f'<section><h2 class="pt-h">Próximos partidos</h2>{up_html}</section>' if up_html else ''}
-  {f'<section id="tele"><h2 class="pt-h">Fútbol en la tele</h2>{tele_html}</section>' if tele_html else ''}
   {f'<section><h2 class="pt-h">Resultados y crónicas</h2>{res_html}</section>' if res_html else ''}
   <section><h2 class="pt-h">Clasificaciones</h2><div class="tbs">{tables}</div></section>
   {f'<section><h2 class="pt-h">Goleadores</h2><div class="gss">{sc}</div></section>' if sc else ''}
@@ -1456,15 +1489,16 @@ document.addEventListener("click", ev => {
   b.animate(P.map((q, i) => ({ transform: "translate(" + q[0] + "px," + q[1] + "px)", offset: L[i] / L[L.length - 1] })),
             { duration: 1800, delay: 1550, easing: "ease-in-out", fill: "forwards" });
 })();
-// cuenta atrás: dentro de la primera tarjeta de cada liga que aún no ha empezado; al llegar a cero pasa a la siguiente
+// cuenta atrás: el primer partido de cada liga que aún no ha empezado; al llegar a cero pasa al siguiente
 (() => {
-  const fs = [...document.querySelectorAll(".strip")].filter(f => f.querySelector(".mc-cd")); if (!fs.length) return;
+  const ws = [...document.querySelectorAll(".cdw")]; if (!ws.length) return;
   const pad = n => String(n).padStart(2, "0");
   const tick = () => {
     const now = Date.now();
-    fs.forEach(f => {
+    ws.forEach(w => {
       let cur = null;
-      f.querySelectorAll(".mc-cd").forEach(a => { const on = !cur && Date.parse(a.dataset.ko) > now; a.hidden = !on; if (on) cur = a; });
+      w.querySelectorAll(".cd").forEach(a => { const on = !cur && Date.parse(a.dataset.ko) > now; a.hidden = !on; if (on) cur = a; });
+      w.classList.toggle("vacio", !cur);
       if (!cur) return;
       let s = Math.floor((Date.parse(cur.dataset.ko) - now) / 1000);
       const d = Math.floor(s / 86400); s -= d * 86400;
@@ -1764,27 +1798,17 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 .strip { display: grid; grid-auto-flow: column; grid-auto-columns: 220px; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
 .mc { scroll-snap-align: start; display: grid; gap: 10px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); }
 .mc { transition: transform .16s, box-shadow .16s, border-color .16s; }
-/* cuenta atrás dentro de la primera tarjeta de «Próximos partidos» (21/12/2026) */
-.mc-cd[hidden] { display: none; }
-.mc-cd { display: grid; gap: 6px; padding: 9px 10px 8px; background: var(--navy); color: #fff; }
-.mc-cd-k { font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .14em; color: var(--sky); }
-.cd-t { display: flex; gap: 4px; } .cd-t span { flex: 1; display: grid; justify-items: center; gap: 2px; padding: 5px 2px 4px; background: rgba(255,255,255,.09); }
+.cdw { margin: 14px 0 22px; } .cdw.vacio { display: none; } .cd[hidden] { display: none; }
+.cd { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 26px; align-items: center; padding: 16px 20px; background: var(--navy); color: #fff;
+  text-decoration: none; border-left: 6px solid var(--c); transition: transform .15s, box-shadow .15s; }
+.cd:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(8, 24, 44, .22); } .cd:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.cd-b { display: grid; gap: 6px; min-width: 0; } .cd-k { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .12em; color: var(--sky); }
+.cd-m { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font: 700 26px/1.05 var(--display); text-transform: uppercase; letter-spacing: -.005em; }
+.cd-m i { font-style: normal; color: var(--sky); } .cd-m img { flex: none; } .cd-w { font-size: 13.5px; color: #c9d6e2; }
+.cd-t { display: flex; gap: 8px; } .cd-t span { display: grid; justify-items: center; gap: 4px; min-width: 62px; padding: 9px 6px 7px; background: rgba(255,255,255,.09); }
 .cd-t span[hidden] { display: none; }
-.cd-t b { font: 700 22px/1 var(--display); font-variant-numeric: tabular-nums; } .cd-t small { font: 600 9px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--sky); }
-.tv summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--navy, #12263a); color: #fff; cursor: pointer; font: 400 20px var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .02em; }
-.tv summary::-webkit-details-marker { display: none; } .tv summary::after { content: "▾"; margin-left: auto; color: #f0b23e; transition: transform .25s; } .tv[open] summary::after { transform: rotate(180deg); }
-.tv .tv-z, .tv[open] .tv-a { display: none; } .tv[open] .tv-z { display: inline; }
-.tv summary .tv-a, .tv summary .tv-z { color: #fff; }   /* otra regla las teñía de azul marino sobre azul marino */
-.tv-c { padding: 2px 9px; font: 700 12px var(--body); text-transform: none; letter-spacing: 0; color: #12263a; background: #f0b23e; }
-.tv-in { padding: 6px 0 4px; background: #fff; box-shadow: 0 2px 10px rgba(18,38,58,.08); }
-.tvd h3 { margin: 14px 18px 6px; font: 700 12px var(--etiqueta, var(--body)); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.tvr { display: grid; grid-template-columns: 62px 74px minmax(0, 1fr) minmax(120px, auto); align-items: center; gap: 12px; padding: 9px 18px; border-top: 1px solid var(--line, #eef1f5); color: inherit; text-decoration: none; }
-.tvr:hover { background: #f5f7fa; } .tvh { font: 400 21px/1 var(--titular, "Anton", sans-serif); color: #12263a; font-variant-numeric: tabular-nums; } .tvh.tvp { font: 600 11px var(--body); color: var(--muted); }
-.tvm { display: flex; align-items: center; gap: 8px; min-width: 0; font: 600 14.5px var(--body); } .tvm span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .tvm em { font-style: normal; font-size: 12px; color: var(--muted); }
-.tvcs { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; } .tvc { padding: 3px 9px; font: 700 12px var(--body); color: #fff; background: #12263a; border-bottom: 2px solid #f0b23e; } .tvc.tvp { color: var(--muted); background: none; border: 0; font-weight: 500; }
-.tv .note { margin: 10px 18px 6px; }
-@media (max-width: 640px) { .tvr { grid-template-columns: 52px minmax(0, 1fr); gap: 4px 10px; padding: 9px 12px; } .tvr .lgt { grid-column: 2; justify-self: start; } .tvm { grid-column: 2; } .tvcs { grid-column: 2; justify-content: flex-start; } .tvh { grid-row: 1 / span 3; } }
-@media (prefers-reduced-motion: no-preference) { .tv[open] .tvd { animation: mv-up .45s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--i, 0) * 80ms); } }
+.cd-t b { font: 700 32px/1 var(--display); font-variant-numeric: tabular-nums; } .cd-t small { font: 600 10.5px var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--sky); }
+@media (max-width: 640px) { .cd { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; } .cd-m { font-size: 21px; } .cd-t span { flex: 1; min-width: 0; } .cd-t b { font-size: 27px; } }
 .lgsel { position: sticky; top: var(--ab, 0px); z-index: 15; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
   padding: 10px 0; margin: 4px 0 -6px; background: var(--bg); }
 /* «Estás viendo» en tres pestañas grandes (opción B de los bocetos, 9/12/2026); al quedarse fijas arriba se encogen */
@@ -1987,12 +2011,34 @@ body .j5k-d i { color: #f0b23e !important; }
 body .j5k p { text-align: justify; hyphens: auto; }
 body .j5-go { display: inline-flex !important; align-items: center; gap: 8px; margin-top: 10px !important; padding: 10px 14px; background: #12263a; color: #fff !important; text-decoration: none !important; }
 body .j5-go:hover { background: #1d4468; }
-/* cuenta atrás de la tarjeta, en el azul marino de la apuesta (9/12/2026; dentro de la tarjeta desde el 21/12) */
-body .mc-cd { margin: 0 14px; background: radial-gradient(120% 200% at 100% 0, #1d4468 0%, #12263a 60%); border-bottom: 3px solid #f0b23e; }
-body .mc-cd-k { color: #f0b23e; }
-body .cd-t span { background: rgba(255,255,255,.07); border: 1px solid rgba(140,196,245,.2); }
-body .cd-t b { font: 400 22px/1 var(--titular); color: #fff; }
-body .cd-t small { color: #f0b23e; font: 700 9px var(--display); letter-spacing: .1em; }
+/* próximo partido con la cuenta atrás, en el bloque azul marino de la apuesta (9/12/2026) */
+body .cd { padding: 18px 22px; background: radial-gradient(120% 200% at 100% 0, #1d4468 0%, #12263a 60%); border-bottom: 4px solid #f0b23e;
+  box-shadow: 0 14px 30px -22px rgba(18,38,58,.6); gap: 14px 30px; }
+body .cd-k { display: flex; align-items: center; gap: 8px; color: #f0b23e; font: 700 11.5px var(--display); letter-spacing: .16em; }
+body .cd-k::before { content: ""; width: 9px; height: 16px; background: #f0b23e; transform: skewX(-14deg); }
+body .cd-m { gap: 8px 14px; font: 400 clamp(26px, 3.2vw, 36px)/1 var(--titular); letter-spacing: .01em; }
+body .cd-m img, body .cd-m .cr { width: 44px; height: 44px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.4)); transition: transform .2s; }
+body .cd:hover .cd-m img, body .cd:hover .cd-m .cr { transform: scale(1.08); }
+body .cd-m i { color: #f0b23e; font-size: .6em; }
+body .cd-w { color: #b3c1d0; font-size: 13.5px; }
+body .cd-t { gap: 8px; }
+body .cd-t span { min-width: 70px; padding: 11px 8px 9px; background: rgba(255,255,255,.07); border: 1px solid rgba(140,196,245,.2); border-bottom: 3px solid #f0b23e; }
+body .cd-t b { font: 400 38px/1 var(--titular); color: #fff; }
+body .cd-t small { color: #f0b23e; font: 700 10.5px var(--display); letter-spacing: .12em; }
+@media (max-width: 640px) { body .cd { padding: 16px; } body .cd-m img, body .cd-m .cr { width: 34px; height: 34px; } body .cd-t span { min-width: 0; } body .cd-t b { font-size: 30px; } }
+/* «Próximos partidos» (21/12/2026): todos los que vienen, en rejilla; la jornada y el canal van en la franja azul marino */
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.pgrid + .pleg, .pgrid + details { margin-top: 12px; }
+.pgrid .mc { container-type: inline-size; min-width: 0; }
+.mc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.mc-top > span:first-child { min-width: 0; }
+.mc-j i { font-style: normal; } .mc-j .js { display: none; }
+.mc-top .mc-tv { margin-left: auto; max-width: 100%; text-transform: none; font: 700 11px/1.2 var(--body); letter-spacing: 0; }
+@container (max-width: 239px) { .mc-j .jl { display: none; } .mc-j .js { display: inline; } }
+@media (max-width: 640px) {
+  .pgrid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 220px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: thin; }
+  .pgrid .mc { scroll-snap-align: start; }
+}
 /* goleadores con la «tabla de pizarra» de Estadísticas (9/12/2026): cabecera azul marino, puesto en letra estrecha con el
    podio en etiqueta ámbar, la cifra en grande y una barra fina */
 body .gsb { border: 0; border-top: 5px solid var(--lc); box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); }
