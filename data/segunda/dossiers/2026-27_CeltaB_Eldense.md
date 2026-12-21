@@ -2,10 +2,10 @@
 Árbitro: Gorka Etayo Herrera (5.1 tarjetas y 27.6 faltas por partido, 50% victorias locales, 34 partidos)
 
 ## Modelo y mercado
-- 1X2 final: 37% / 26% / 37% · solo modelo (sin cuotas): 40% / 30% / 31%
-- +2,5: 52% · ambos marcan: 58%
-- Córners esperados [5.263334226747451, 4.664599197891697] · tarjetas [2.9219485829975547, 3.1370793114932622] · faltas totales 28.381683707888506 · tiros [13.135341507107471, 12.142459181411311]
-- Cuotas 1X2 [2.55, 3.24, 2.54] · +2,5 1.82 · movimiento: {'desde': '2026-12-18T16:41', 'hasta': '2026-12-20T21:56', 'cuota_local': [np.float64(2.55), np.float64(2.55)], 'cuota_empate': [np.float64(3.24), np.float64(3.24)], 'cuota_visitante': [np.float64(2.54), np.float64(2.54)], 'cambio_prob_local_pp': np.float64(0.0)}
+- 1X2 final: 34% / 26% / 40% · solo modelo (sin cuotas): 40% / 29% / 30%
+- +2,5: 49% · ambos marcan: 56%
+- Córners esperados [5.197013859552785, 4.56494239306863] · tarjetas [2.8110299268147374, 3.1102311494693913] · faltas totales 28.922099740887457 · tiros [13.240274809020827, 11.78924461649845]
+- Cuotas 1X2 [2.55, 3.24, 2.54] · +2,5 1.82 · movimiento: {'desde': '2026-12-18T16:41', 'hasta': '2026-12-21T18:52', 'cuota_local': [np.float64(2.55), np.float64(2.55)], 'cuota_empate': [np.float64(3.24), np.float64(3.24)], 'cuota_visitante': [np.float64(2.54), np.float64(2.54)], 'cambio_prob_local_pp': np.float64(0.0)}
 
 ## Cómo llegan
 - Celta B: 16/11 en Albacete 0-1 P | 22/11 vs Valladolid 1-1 E | 30/11 en Real Oviedo 2-2 E | 06/12 vs Mallorca 0-1 P | 12/12 en Las Palmas 1-1 E
@@ -38,20 +38,24 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Celta B ~46 %; tiros esperados Celta B 12,8 · Eldense 13,0.
-- Marca primero el Celta B (46 %): Tendría mucho ganado (el Celta B gana 6 de cada 10 veces), pero el Eldense empata o remonta en el 40 % de los casos. Por delante, el Celta B suele echarse atrás y genera un 21 % menos de peligro.
-- Marca primero el Eldense (49 %): Tendría mucho ganado (el Eldense gana 6 de cada 10 veces), pero el Celta B empata o remonta en el 41 % de los casos. Por delante, el Eldense suele echarse atrás y genera un 35 % menos de peligro. El Celta B aprieta cuando pierde y genera un 21 % más de peligro.
-- Sin goles (5 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.
+- Arranque: posesión esperada de Celta B ~46 %; tiros esperados Celta B 12,8 · Eldense 12,9.
+- Marca primero el Celta B (43 %): Tendría mucho ganado (el Celta B gana 6 de cada 10 veces), pero el Eldense empata o remonta en el 42 % de los casos. Por delante, el Celta B suele echarse atrás y genera un 21 % menos de peligro.
+- Marca primero el Eldense (51 %): Tendría mucho ganado (el Eldense gana 6 de cada 10 veces), pero el Celta B empata o remonta en el 37 % de los casos. Por delante, el Eldense suele echarse atrás y genera un 35 % menos de peligro. El Celta B aprieta cuando pierde y genera un 21 % más de peligro.
+- Sin goles (6 %): El primer gol puede tardar. En un 26 % de los casos no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Celta B: corners_local: media 5,2 · ≥3: 83 % · ≥5: 55 % · ≥7: 29 % | tiros_local: media 12,8 · ≥10: 73 % · ≥12: 57 % · ≥14: 40 %
-- Eldense: corners_visitante: media 4,8 · ≥2: 92 % · ≥4: 66 % · ≥6: 36 % | tiros_visitante: media 13,0 · ≥11: 67 % · ≥13: 50 % · ≥15: 35 %
+- Celta B: corners_local: media 5,1 · ≥3: 83 % · ≥5: 54 % · ≥7: 28 % | tiros_local: media 12,8 · ≥10: 74 % · ≥12: 57 % · ≥14: 41 %
+- Eldense: corners_visitante: media 4,8 · ≥2: 91 % · ≥4: 65 % · ≥6: 35 % | tiros_visitante: media 12,9 · ≥10: 74 % · ≥12: 58 % · ≥14: 41 %
 
-## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Celta B': '3-4-3', 'Eldense': '4-4-2'}
-- Celta B: Coke Carrillo (G), Alvaro Marin (F), Adrià Capdevila (CM-L), Anxo Rodríguez (CD-R), Frank Germain Jonathan Miller (RM), Enrique Ribes (CD), Ángel Arcos (CF-L), Joel Lopez Salguero (CD-L), Aldrine Kibet (CF-R), Jan Oliveras (LM), Pablo Meixús (CM-R)
-- Eldense: Ramon Vila (G), Justin Smith (CM-L), Floris Smand (CD-R), Marcos Bustillo (CM-R), Iker Ortega (CD-L), David Ruiz Montero (LB), Jordi Martín (RM), Pau Cabanes (LM), Roberto López (CF-R), Álex Ibarrondo (RB), Manuel Nieto (CF-L)
+## Once (once confirmado (ESPN)) · formación habitual {'Celta B': '3-4-3', 'Eldense': '4-4-2'}
+- Celta B: Coke Carrillo (G), Pablo Meixús (CM-R), Joel Lopez Salguero (CD-L), Enrique Ribes (CD), Stefan Bajcetic (CM-L), Mateo Sobral (CM-L), Jan Oliveras (LM), Frank Germain Jonathan Miller (RM), Alvaro Marin (F), Óscar Marcos (CF-L), Hugo Cuenca (CM-R)
+- Eldense: Ramon Vila (G), Iker Ortega (CD-L), Floris Smand (CD-R), David Ruiz Montero (LB), Álex Ibarrondo (RB), Justin Smith (CM-L), Marcos Bustillo (CM-R), Jordi Martín (RM), Fidel (AM-R), Roberto López (CF-R), Jorge Rastrojo (AM-L)
 
 ## Convocatoria y bajas
-**ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
+Lista oficial del partido (ESPN): manda sobre cualquier noticia. Quien está en el banquillo es suplente, no baja.
+- Celta B · once: Coke Carrillo, Pablo Meixús, Joel Lopez Salguero, Enrique Ribes, Stefan Bajcetic, Mateo Sobral, Jan Oliveras, Frank Germain Jonathan Miller, Alvaro Marin, Óscar Marcos, Hugo Cuenca
+  banquillo: Marcos González, Angel Davila Outerelo, Vladimir Silva, Alexis Olmedo, Adrià Capdevila, Jorge Pérez-Lafuente Rey, Noah Rodríguez Guallar, Aldrine Kibet, Caio Albado Barone
+- Eldense · once: Ramon Vila, Iker Ortega, Floris Smand, David Ruiz Montero, Álex Ibarrondo, Justin Smith, Marcos Bustillo, Jordi Martín, Fidel, Roberto López, Jorge Rastrojo
+  banquillo: Carlos Guirao, Javier Olaizola, Aingeru Olabarrieta, Dinis Rodrigues, Juan Palomares, Álex Serra, Julien Yanda, Borja Calvo, Juan Larios, Manuel Nieto, Waldo Rubio, Javier Martínez
 - Bajas registradas de Celta B: ninguna
 - Bajas registradas de Eldense: ninguna
 
@@ -60,36 +64,36 @@
 - Eldense · sancionados: ninguno · apercibidos: ninguno relevante
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
-- Atacan Celta B por banda R: Frank Germain Jonathan Miller 1.9 rec  VS  David Ruiz Montero 1.1 com / 0.21 am, Pau Cabanes 1.5 com / 0.23 am (riesgo tarjeta 0.811)
-- Atacan Celta B por banda L: Jan Oliveras 0.7 rec  VS  Jordi Martín 1.8 com / 0.35 am, Álex Ibarrondo 0.8 com / 0.27 am (riesgo tarjeta 0.461)
-- Atacan Eldense por banda R: Jordi Martín 1.2 rec  VS  Jan Oliveras 1.7 com / 0.30 am (riesgo tarjeta 0.36)
-- Atacan Eldense por banda L: Pau Cabanes 1.6 rec  VS  Frank Germain Jonathan Miller 1.0 com / 0.19 am (riesgo tarjeta 0.309)
+- Atacan Celta B por banda R: Frank Germain Jonathan Miller 1.9 rec  VS  David Ruiz Montero 1.1 com / 0.21 am, Jordi Martín 1.8 com / 0.35 am (riesgo tarjeta 1.044)
+- Atacan Eldense por banda R: Fidel 1.4 rec  VS  Jan Oliveras 1.7 com / 0.30 am (riesgo tarjeta 0.417)
+- Atacan Celta B por banda L: Jan Oliveras 0.7 rec  VS  Álex Ibarrondo 0.8 com / 0.27 am, Fidel 0.9 com / 0.23 am (riesgo tarjeta 0.372)
+- Atacan Eldense por banda L: Jordi Martín 1.2 rec  VS  Frank Germain Jonathan Miller 1.0 com / 0.19 am (riesgo tarjeta 0.226)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Celta B · amenaza: Alvaro Marin (2.5 tiros/90, 0.49 goles/90), Ángel Arcos (2.3 tiros/90, 0.18 goles/90), Aldrine Kibet (1.9 tiros/90, 0.29 goles/90) · provocan faltas: Frank Germain Jonathan Miller (1.9 faltas recibidas/90), Ángel Arcos (1.6 faltas recibidas/90) · tarjetas: Adrià Capdevila (0.45 amarillas/90), Joel Lopez Salguero (0.38 amarillas/90), Anxo Rodríguez (0.35 amarillas/90)
-- Eldense · amenaza: Manuel Nieto (3.1 tiros/90, 0.25 goles/90), Roberto López (2.8 tiros/90, 0.29 goles/90), Pau Cabanes (1.5 tiros/90, 0.06 goles/90) · provocan faltas: Pau Cabanes (1.6 faltas recibidas/90), Manuel Nieto (1.4 faltas recibidas/90) · tarjetas: Justin Smith (0.42 amarillas/90), Iker Ortega (0.38 amarillas/90), Jordi Martín (0.35 amarillas/90)
+- Celta B · amenaza: Alvaro Marin (2.5 tiros/90, 0.49 goles/90), Óscar Marcos (2.3 tiros/90, 0.23 goles/90), Hugo Cuenca (1.9 tiros/90, 0.05 goles/90) · provocan faltas: Óscar Marcos (2.1 faltas recibidas/90), Frank Germain Jonathan Miller (1.9 faltas recibidas/90) · tarjetas: Hugo Cuenca (0.39 amarillas/90), Joel Lopez Salguero (0.38 amarillas/90), Óscar Marcos (0.33 amarillas/90)
+- Eldense · amenaza: Roberto López (2.8 tiros/90, 0.29 goles/90), Jorge Rastrojo (2.1 tiros/90, 0.34 goles/90), Fidel (1.4 tiros/90, 0.16 goles/90) · provocan faltas: Jorge Rastrojo (1.6 faltas recibidas/90), Justin Smith (1.4 faltas recibidas/90) · tarjetas: Justin Smith (0.42 amarillas/90), Iker Ortega (0.38 amarillas/90), Jordi Martín (0.35 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.4 · ≥1: 74% · ≥2: 39% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- goles_local: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
 - goles_visitante: media 1.4 · ≥1: 74% · ≥2: 39% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 51% · ≥4: 29% · ≥5: 14% · ≥6: 6%
-- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 13.1 · ≥9: 87% · ≥11: 72% · ≥13: 53% · ≥15: 35% · ≥17: 20% · ≥19: 11%
-- tiros_visitante: media 12.1 · ≥8: 88% · ≥10: 73% · ≥12: 53% · ≥14: 35% · ≥16: 20% · ≥18: 10%
-- tiros_puerta_local: media 4.3 · ≥2: 93% · ≥3: 80% · ≥4: 62% · ≥5: 43% · ≥6: 26% · ≥7: 14%
-- tiros_puerta_visitante: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 38% · ≥6: 23% · ≥7: 12%
-- corners_local: media 5.3 · ≥3: 87% · ≥4: 75% · ≥5: 59% · ≥6: 43% · ≥7: 29% · ≥8: 18%
-- corners_visitante: media 4.7 · ≥2: 93% · ≥3: 82% · ≥4: 66% · ≥5: 49% · ≥6: 33% · ≥7: 21%
-- corners_total: media 9.9 · ≥7: 84% · ≥8: 75% · ≥9: 64% · ≥10: 52% · ≥11: 41% · ≥12: 30%
-- tarjetas_local: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 34% · ≥5: 17% · ≥6: 8%
-- tarjetas_visitante: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 61% · ≥4: 38% · ≥5: 21% · ≥6: 10%
-- tarjetas_total: media 6.1 · ≥4: 85% · ≥5: 72% · ≥6: 56% · ≥7: 40% · ≥8: 26% · ≥9: 16%
-- faltas_total: media 28.4 · ≥24: 82% · ≥26: 70% · ≥28: 55% · ≥30: 41% · ≥32: 27% · ≥34: 17%
-- posesion_local: media 46.7 · ≥36: 93% · ≥41: 79% · ≥46: 56% · ≥51: 31% · ≥56: 13% · ≥61: 4%
-- ambos_marcan: 58%
-- resultado: 1 37% · X 26% · 2 37%
+- goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%
+- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 13.2 · ≥9: 88% · ≥11: 73% · ≥13: 54% · ≥15: 36% · ≥17: 21% · ≥19: 11%
+- tiros_visitante: media 11.8 · ≥9: 79% · ≥10: 70% · ≥11: 60% · ≥12: 50% · ≥13: 40% · ≥14: 31%
+- tiros_puerta_local: media 4.5 · ≥2: 94% · ≥3: 82% · ≥4: 66% · ≥5: 47% · ≥6: 29% · ≥7: 17%
+- tiros_puerta_visitante: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 38% · ≥6: 22% · ≥7: 12%
+- corners_local: media 5.2 · ≥3: 87% · ≥4: 74% · ≥5: 58% · ≥6: 42% · ≥7: 28% · ≥8: 17%
+- corners_visitante: media 4.6 · ≥2: 93% · ≥3: 81% · ≥4: 65% · ≥5: 47% · ≥6: 31% · ≥7: 19%
+- corners_total: media 9.8 · ≥7: 83% · ≥8: 73% · ≥9: 62% · ≥10: 50% · ≥11: 39% · ≥12: 29%
+- tarjetas_local: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%
+- tarjetas_visitante: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 60% · ≥4: 38% · ≥5: 20% · ≥6: 10%
+- tarjetas_total: media 5.9 · ≥3: 93% · ≥4: 84% · ≥5: 70% · ≥6: 54% · ≥7: 38% · ≥8: 25%
+- faltas_total: media 28.9 · ≥24: 84% · ≥26: 73% · ≥28: 59% · ≥30: 45% · ≥32: 31% · ≥34: 19%
+- posesion_local: media 45.5 · ≥35: 93% · ≥40: 78% · ≥45: 55% · ≥50: 30% · ≥55: 12% · ≥60: 3%
+- ambos_marcan: 56%
+- resultado: 1 34% · X 26% · 2 40%
 
 ## Cara a cara
 - (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

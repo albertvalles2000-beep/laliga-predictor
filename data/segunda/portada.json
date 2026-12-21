@@ -62,9 +62,9 @@
    "ko": "2026-12-21 20:30:00+01:00",
    "score": null,
    "p": [
-    0.370862284020951,
-    0.2577434426913596,
-    0.3713942732876894
+    0.33907202649977247,
+    0.2641437996334354,
+    0.39678417386679204
    ]
   },
   {
@@ -1052,14 +1052,14 @@
   "mid": "2026-27_CeltaB_Eldense",
   "home": "Celta B",
   "away": "Eldense",
-  "label": "Doble oportunidad: Eldense o empate",
-  "prob": 0.6291377159790491,
-  "fair": 1.589477112246917,
-  "odds": 1.5181775011520873,
+  "label": "Doble oportunidad: Celta B o empate",
+  "prob": 0.6032158261332079,
+  "fair": 1.6577814385446352,
+  "odds": 1.5821238169261655,
   "real": false,
   "value": false,
   "sid": "p-2026-27-celtab-eldense",
-  "porque": "El Eldense gana o empata algo más de seis de cada diez veces.",
+  "porque": "Al Celta B le vale el empate.",
   "nivel": ""
  },
  "apuestas": {
@@ -2484,7 +2484,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-21T18:46:10.292866+01:00",
+ "updated": "2026-12-21T19:57:12.629812+01:00",
  "datos": [
   {
    "t": "Castellón",
