@@ -40,12 +40,12 @@
   "away": "Atlético Madrid",
   "market": "HCP_L+1.5",
   "outcome": "sí",
-  "label": "Hándicap asiático: Alavés +1,5",
+  "label": "Hándicap asiático: Alavés +1,5",
   "prob": 0.6458050187681955,
   "odds": 1.5004149703935088,
   "ko": "2027-01-31T21:00:00",
   "jornada": 18,
-  "at": "2026-12-18T14:40:20.533804"
+  "at": "2026-12-21T18:46:55.082809"
  },
  "401882394": {
   "home": "Espanyol",
@@ -100,12 +100,12 @@
   "away": "Barcelona",
   "market": "HCP_L+2.5",
   "outcome": "sí",
-  "label": "Hándicap asiático: Athletic +2,5",
+  "label": "Hándicap asiático: Athletic +2,5",
   "prob": 0.6382609549304035,
   "odds": 1.5173014534307003,
   "ko": "2027-03-21T19:00:00",
   "jornada": 23,
-  "at": "2026-12-18T14:40:20.533804"
+  "at": "2026-12-21T18:46:55.082809"
  },
  "401882354": {
   "home": "Dux Logroño",
