@@ -22,6 +22,7 @@ from . import markets as mk
 from . import afavor as _af   # «A favor y en contra» (A y B, 19/12/2026)
 from . import mercados_ui as _mkui   # «Todos los mercados» de la ficha: buscador, etiquetas y filas (G+H, 19/12/2026)
 from . import porque as _pq   # el porqué de cada apuesta, 19/12/2026
+from . import como_juega as _cj   # «Cómo juega cada uno» C: dos bloques y un selector común (21/12/2026)
 from . import temporada_extra as _tx
 from . import web as _web   # modo web (LAB_WEB=1): enlaces, interno aparte y almacén propio
 from . import crests as _crx
@@ -6632,6 +6633,7 @@ DYN_JS = r"""<script>
   prepara(document); (window.__secIni = window.__secIni || []).push(prepara);
 })();
 </script>"""
+DYN_JS += "<script>(() => {" + _cj.JS + "})();</script>"   # selector común de «Cómo juega cada uno» (delegación de eventos, un solo script)
 
 
 def site_footer(fuentes: str) -> str:
@@ -8388,9 +8390,13 @@ def lectura_html(match_id: str, played: bool = False, partes: bool = False, pg=N
     # 20/12/2026 (C2): de qué partidos sale la comparación, en la entradilla
     _base = ("" if not (_na_ and _nb_) else
              f"<p class='lx-base'>En sus últimos {_na_ if _na_ == _nb_ else f'{_na_} y {_nb_}'} partidos, frente a la media de la liga; los más recientes pesan más.</p>")
-    P["momentos_body"] = (f"{_base}<div class='lx'><div class='lx-hd'><b>{e(na)}</b><span>comparado con la liga</span><b>{e(nb)}</b></div>"
-                          "<p class='lx-ley'><span class='lx-k'><i class='good'></i>Mejor que la media de la liga</span><span class='lx-k'><i class='mid'></i>En la media</span><span class='lx-k'><i class='bad'></i>Peor</span></p>"   # leyenda (14/12/2026)
-                          f"{''.join(blocks)}</div>" + (f"<div class='axc-st'><h4 class='an-h'>Según el marcador</h4>{est}</div>" if est else ""))
+    _cjb = _cj.html_bloque(L, na, nb)   # 21/12/2026 (opción C): dos bloques y un selector común; con menos de tres aspectos, como antes
+    if _cjb:
+        P["momentos_body"] = f"{_base}{_cjb}"
+    else:
+        P["momentos_body"] = (f"{_base}<div class='lx'><div class='lx-hd'><b>{e(na)}</b><span>comparado con la liga</span><b>{e(nb)}</b></div>"
+                              "<p class='lx-ley'><span class='lx-k'><i class='good'></i>Mejor que la media de la liga</span><span class='lx-k'><i class='mid'></i>En la media</span><span class='lx-k'><i class='bad'></i>Peor</span></p>"   # leyenda (14/12/2026)
+                              f"{''.join(blocks)}</div>" + (f"<div class='axc-st'><h4 class='an-h'>Según el marcador</h4>{est}</div>" if est else ""))
     # 20/12/2026, orden nuevo de la ficha, aprobado por el usuario: las tarjetas pueden salir cortas (sin el párrafo), porque el
     # texto de la previa va debajo de cada sección
     for _sf, _corto in (("", False), ("_corto", True)):
@@ -9950,7 +9956,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700&display=swap">
-<style>{_bd_css}{CSS}{_arb.CSS}{_ej.CSS}{_je.CSS}{_pn.CSS}{_qt.CSS}{_evo_css()}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_mt_css}{_ec_css}{_fx.CSS}{_fx.COL_CSS}{_fx.DEST_CSS}{_mkui.CSS}{_pq.CSS_PORQUE}
+<style>{_bd_css}{CSS}{_arb.CSS}{_ej.CSS}{_je.CSS}{_pn.CSS}{_qt.CSS}{_evo_css()}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_mt_css}{_ec_css}{_fx.CSS}{_fx.COL_CSS}{_fx.DEST_CSS}{_mkui.CSS}{_pq.CSS_PORQUE}{_cj.CSS}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }}</style>
 {appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + '<!--INT--><a href="#v-interno" data-view="interno" class="tab-int">Interno</a><!--/INT-->', buscar=True)}

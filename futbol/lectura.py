@@ -917,8 +917,11 @@ def lectura(match_id: str, once: dict | None = None) -> dict | None:
                     gu["once"][t] = {"fuera": fuera, "xg_antes": antes, "xg_despues": gu["esperado"][t]["xg"]}
     except Exception:
         pass
+    # la liga en cada cifra (media y extremos de los equipos de las dos últimas temporadas): la escala de «Cómo juega cada uno»
+    liga = {c: {"media": float(ref[c].mean()), "min": float(ref[c].min()), "max": float(ref[c].max())}
+            for c in ref.columns if ref[c].notna().any()}
     return {"match_id": match_id, "home": r.home, "away": r.away, "perfiles": perfiles, "cruces": cx[:4], "guion": gu,
-            "vigilar": [_vigilar(c) for c in cx[:3]], "raw": {"A": A, "B": B}}
+            "vigilar": [_vigilar(c) for c in cx[:3]], "raw": {"A": A, "B": B}, "liga": liga}
 
 
 def markdown(L: dict) -> str:
