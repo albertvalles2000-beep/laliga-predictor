@@ -9088,7 +9088,7 @@ JORNADAS_JS = r"""
 <script>
 document.addEventListener("click", ev => {
   const b = ev.target.closest(".seg-tabs button"); if (!b) return;
-  const box = b.closest(".seg");
+  const box = b.closest(".seg"); if (!box) return;
   box.querySelectorAll(".seg-tabs button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
   box.querySelectorAll(".seg-p").forEach(x => { x.hidden = x.dataset.k !== b.dataset.k; });
 });
