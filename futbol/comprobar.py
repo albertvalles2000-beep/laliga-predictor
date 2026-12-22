@@ -453,9 +453,15 @@ def combinadas_sin_handicap(out: list) -> None:
             out.append(("ok", lg, "Ninguna combinada por jugar lleva hándicap asiático."))
 
 
+def sincronia(out: list) -> None:
+    """Cada dato, igual en todas las páginas publicadas y en todos sus sitios (futbol/sincronia.py)."""
+    from . import sincronia as S
+    S.comprobar(out)
+
+
 def run(verbose: bool = True) -> list:
     out: list = []
-    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, bajas_al_dia, tarjetas, entrenadores_lista, convocatorias, prepartidos_programados, apuestas_coherentes, combinadas_sin_handicap):
+    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, bajas_al_dia, tarjetas, entrenadores_lista, convocatorias, prepartidos_programados, apuestas_coherentes, combinadas_sin_handicap, sincronia):
         try:
             f(out)
         except Exception as ex:
