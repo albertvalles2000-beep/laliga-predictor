@@ -461,5 +461,13 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   sobre granate si está sancionado, «+» blanco sobre rojo si está lesionado—; las **tarjetas rectangulares** quedan solo
   para lo que pasó en el partido. No se vuelve a la tarjeta como icono de apercibido o sancionado.
   Desde el 22/12/2026 el «!» sale **solo en las fichas de partidos por jugar** («en los rankings no pondría los logos de
-  apercibido… solo en las fichas del partido»): ni en Estadísticas, ni en Equipos, ni en las fichas de jugador. Y las
-  **bajas, siempre al día**: el refresco avisa de las desfasadas («Bajas al día» en las comprobaciones).
+  apercibido… solo en las fichas del partido»): ni en Estadísticas, ni en Equipos, ni en las fichas de jugador; y va junto al
+  nombre, **no sobre la camiseta en el once dibujado** (lo quitó el mismo día). Y las **bajas, siempre al día**: el refresco avisa de las desfasadas («Bajas al día» en las comprobaciones).
+- Ideas del 22/12/2026 (cinco bocetos): **sí** a **«¿Quién es?»** («me gusta mucho, un juego para adivinar datos, pero tiene
+  que estar currado; si tiene que ser una mierda no lo quiero»: se le enseña un prototipo jugable antes de ponerlo en la web)
+  y a **«Fichajes»** (quién llega y quién se va, con la regla de fuentes de las bajas). **No** (no se vuelven a proponer) a
+  «¿Y si…?», «Qué se juega cada uno» y la página de la Copa del Rey («quedaría cutre, porque no tenemos todos los datos de
+  todos los equipos»).
+- Lo que más le importa de la web (22/12/2026, cuando le propuse secciones nuevas): que vaya **fluida**, que los **datos
+  carguen rápido**, que **todo esté sincronizado**, algo de movimiento que mole y que **el motor funcione mejor**, antes que
+  enseñar cosas nuevas.
