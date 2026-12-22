@@ -1066,6 +1066,8 @@ CSS = """
 .cp-rec li:nth-child(1) { border-left-color: var(--good); } .cp-rec li:nth-child(3) { border-left-color: var(--bad); }
 .cp-l .cp-v { color: var(--navy); display: inline-flex; } .cp-l .cp-r { display: inline-flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cp-l b { font: 700 13px var(--display); white-space: nowrap; } .cp-l small { color: var(--muted); font-size: 11px; white-space: nowrap; }
+/* móvil: el rival largo («Gimnástica Torrelavega») pasa a dos líneas en vez de cortarse */
+@media (max-width: 760px) { .cp-l .cp-r { white-space: normal; overflow-wrap: break-word; hyphens: manual; line-height: 1.25; } .cp-l .cp-r > * { flex: none; } }
 .tm-v { color: var(--navy); white-space: nowrap; } .tm-v .ico { margin-right: 6px; } .tm-v span { font-size: 13px; color: var(--muted); }
 .tm-res { text-align: right; white-space: nowrap; }
 .rs { display: inline-block; min-width: 72px; text-align: center; padding: 3px 8px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .03em; }

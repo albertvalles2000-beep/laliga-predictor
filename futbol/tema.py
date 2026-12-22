@@ -146,6 +146,11 @@ a.potd .pgo { grid-column: 3; grid-row: 1 / span 2; color: #12263a !important; b
   .ph-img.ft::after { background: linear-gradient(0deg, rgba(11,24,38,.94) 0%, rgba(11,24,38,.55) 55%, rgba(11,24,38,.45) 100%) !important; }
   .tm-h.ft::after { background: linear-gradient(180deg, rgba(11,24,38,.82) 0%, rgba(11,24,38,.6) 60%, rgba(11,24,38,.8) 100%) !important; }
 }
+/* móvil: la foto (la mitad de arriba) se funde en el azul marino justo en su borde de abajo; la línea de cifras, a la izquierda */
+@media (max-width: 760px) {
+  .tm-h.ft::after { background: linear-gradient(180deg, rgba(11,24,38,.82) 0%, rgba(11,24,38,.66) 30%, var(--navy) 50%) !important; }
+  html body .tm-h .tm-hi > p:not(.tm-meta) { text-align: left !important; hyphens: manual !important; -webkit-hyphens: manual !important; }
+}
 /* repaso visual del 11/12/2026: los bloques de las fichas (partido, equipo, jugador, entrenador) con el formato de .panel:
    blancos, sin borde, con la sombra y la marca ámbar inclinada en el título (sin el cuadrado numerado) */
 .axc { background: var(--surface) !important; border: 0 !important; border-radius: 0 !important;

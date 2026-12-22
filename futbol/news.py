@@ -146,11 +146,28 @@ def es_ingles(t: str) -> bool:
     return en >= 2 and en > sum(1 for x in w if x in _ES)
 
 
+_RX_SECCION: list = []
+
+
+def _otra_seccion(sm: str) -> bool:
+    """¿La entradilla dice que es de otra sección del club? («el Barça de fútbol sala», «el conjunto de balonmano»).
+    Que solo nombre otro deporte («el pabellón de baloncesto») no basta."""
+    if not _RX_SECCION:
+        al = {a for t in set(MARCA_SLUG) | set(NOMBRES) for a in (*NOMBRES.get(t, [t]), *_aliases(t))}
+        quien = "|".join(re.escape(a) for a in sorted(al, key=len, reverse=True))
+        _RX_SECCION.append(re.compile(rf"(?<![{_L}\d])(?:{quien}|(?i:equipo|conjunto|secci[oó]n))\s+(?i:de\s+(?:f[uú]tbol[\s-]+sala|"
+                                      r"baloncesto|balonmano|hockey\s+(?:patines|hierba)|voleibol))\b"))
+    # sin etiquetas (también la que queda a medias al recortar la entradilla) y con entidades y &nbsp; resueltos
+    t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*(?:>|$)", "", sm or "")))
+    return bool(_RX_SECCION[0].search(t))
+
+
 def mostrable(x: dict) -> bool:
     """¿Se puede enseñar esta noticia como noticia de su equipo? Fuera las páginas de servicio, las otras secciones y
     filiales, y, en los canales generales, las que no nombran al equipo en el titular."""
     t, team = limpia(x.get("title") or ""), x.get("team") or ""
-    if not t or es_ingles(t) or _NO_NOTICIA.search(t) or _OTRA.search(t) or _ellas(limpia(x.get("summary") or "")):
+    if not t or es_ingles(t) or _NO_NOTICIA.search(t) or _OTRA.search(t) or _ellas(limpia(x.get("summary") or "")) \
+            or _otra_seccion(x.get("summary") or ""):
         return False
     if x.get("source") in PROPIAS:      # del canal del equipo solo se quita lo que habla de su filial
         return not (team in _FILIAL and re.search(_FILIAL[team], t) and not nombra(team, t))
