@@ -6319,39 +6319,7 @@ def ficha_header(r, dia: str, *, hora: str = "", ko=None, score=None, estado: st
             f"<div class='fh-row'>{team(home, 'h', gh)}{cen}{team(away, 'a', ga)}</div>{bot}</div>{hist}</header>")
 
 
-def _ap_once(mid, home: str, away: str) -> set:
-    """Los que están a una amarilla de la sanción y juegan su próximo partido (los mismos que llevan el «!» junto al nombre)."""
-    from . import sanciones
-    m = MATCHES_REF.get("m")
-    try:
-        if id(m) not in _APERC:
-            _APERC.clear()
-            _APERC[id(m)] = sanciones.status(m)
-        pend = m[~m.played.astype(bool)].sort_values("date")
-    except Exception:
-        return set()
-    out = set()
-    for t in (home, away):
-        q = pend[(pend.home == t) | (pend.away == t)]
-        if len(q) and q.iloc[0].match_id == mid:
-            out |= {_plano_n(w["jugador"]) for w in _APERC[id(m)].get(t, {}).get("apercibidos", [])}
-    return out
-
-
-def _plano_n(n) -> str:
-    return re.sub(r"[^a-z ]", "", unicodedata.normalize("NFD", str(n)).lower())
-
-
-def lu_apercibido(name: str, x: float, y: float, k: float, ap: set | None) -> str:
-    """El círculo ámbar con «!» azul marino sobre la camiseta, dentro del dibujo (en un SVG no sirve el icono en CSS)."""
-    if not ap or _plano_n(name) not in ap:
-        return ""
-    cx, cy = x + 11 * k, y - 9 * k
-    return (f"<g class='lu-ap'><title>A una amarilla de la sanción</title><circle cx='{cx:.0f}' cy='{cy:.0f}' r='{6 * k:.1f}' style='fill:#f0b23e;stroke:none'/>"
-            f"<text x='{cx:.0f}' y='{cy + 3.2 * k:.1f}' text-anchor='middle' style='fill:#12263a;stroke:none;font:700 {9 * k:.1f}px var(--body)'>!</text></g>")
-
-
-def lineup_card(home: str, away: str, xi: dict, names: dict, formation: dict, title: str, uid: str, mid: str | None = None, ap: set | None = None) -> str:
+def lineup_card(home: str, away: str, xi: dict, names: dict, formation: dict, title: str, uid: str, mid: str | None = None) -> str:
     """El estadio dibujado con los dos onces (vertical en el móvil). Con `mid` (partido jugado), las tarjetas, los goles
     y los cambios encima de cada jugador y la lista de cambios debajo (14/12/2026)."""
     from . import crests
@@ -6359,8 +6327,8 @@ def lineup_card(home: str, away: str, xi: dict, names: dict, formation: dict, ti
     if xi and xi.get("home") and xi.get("away"):
         inc = incidencias(mid) if mid else None
         cap = f"{e(home)} {e(str(fm.get('home') or ''))} · {e(away)} {e(str(fm.get('away') or ''))}"
-        body = (f"<div class='lu-h'>{lineup_stadium_svg(home, away, xi, names, fm, uid, inc, ap)}</div>"
-                f"<div class='lu-v'>{pitch_svg(_Names(names), xi, home, away, fm, tag='m' + uid, inc=inc, ap=ap)}</div>"
+        body = (f"<div class='lu-h'>{lineup_stadium_svg(home, away, xi, names, fm, uid, inc)}</div>"
+                f"<div class='lu-v'>{pitch_svg(_Names(names), xi, home, away, fm, tag='m' + uid, inc=inc)}</div>"
                 f"<p class='lu-cap'>{cap}</p>{lu_cambios(home, away, inc)}")
     else:
         body = f"<div class='lu-h lu-only'>{stadium_svg(crests.color(home), uid)}</div><p class='lu-cap'>Alineaciones aún no disponibles.</p>"
@@ -6473,7 +6441,7 @@ def _sin_choques(P: list) -> None:
             break
 
 
-def lineup_stadium_svg(home: str, away: str, xi: dict, names: dict, formation: dict, uid: str, inc: dict | None = None, ap: set | None = None) -> str:
+def lineup_stadium_svg(home: str, away: str, xi: dict, names: dict, formation: dict, uid: str, inc: dict | None = None) -> str:
     """El estadio dibujado con los dos onces encima: el local ataca hacia la derecha y el visitante hacia la izquierda."""
     from . import crests
     kh, ka = crests.kits_for(home, away)
@@ -6510,7 +6478,7 @@ def lineup_stadium_svg(home: str, away: str, xi: dict, names: dict, formation: d
     for q in P:
         x, y, short = q["x"], q["y"], q["short"]
         g.append(f"<a href='#j/{_pid(q['pid'])}' class='lu-a'><g><title>{e(q['name'] + lu_titulo(q['name'], inc, q['sd']))} · ver su ficha</title><path d='{shirt}' transform='translate({x:.0f} {y:.0f}) scale(1.25)' fill='{q['fill']}' "
-                 f"stroke='rgba(0,0,0,.55)' stroke-width='1'/>{lu_marcas(q['name'], x, y, inc, 1.25, q['sd'])}{lu_apercibido(q['name'], x, y, 1.25, ap)}<text x='{x:.0f}' y='{y + q['dy']:.0f}' text-anchor='middle' class='lu-n{' sm' if len(short) > 9 else ''}'>{e(short)}</text></g></a>")
+                 f"stroke='rgba(0,0,0,.55)' stroke-width='1'/>{lu_marcas(q['name'], x, y, inc, 1.25, q['sd'])}<text x='{x:.0f}' y='{y + q['dy']:.0f}' text-anchor='middle' class='lu-n{' sm' if len(short) > 9 else ''}'>{e(short)}</text></g></a>")
     # solo el césped (sin gradas): ocupa menos y los nombres se leen mejor
     return base.replace('viewBox="0 0 1000 600"', 'viewBox="146 66 708 468"').replace("</svg>", "".join(g) + "</svg>")
 
@@ -8105,7 +8073,7 @@ def match_views(res) -> tuple[str, str]:
         _head = ficha_header(r, _day_label(pd.Timestamp(r.date)), hora=hour, ko=ko_es.get(r.match_id),
                              p=(h, dr, a) if h == h else None, hist=_hb) + _hov
         _lu = lineup_card(r.home, r.away, xi, (an.name if an is not None else {}), fm_xi, (src.split(" (")[0] if src else "Alineaciones"),
-                          slug(r.match_id)[2:], ap=_ap_once(r.match_id, r.home, r.away))
+                          slug(r.match_id)[2:])
         _quini = (f'<p class="verdict v2"><b>Quiniela: {quiniela_sign(h, dr, a)[0]}</b> · {pct(quiniela_sign(h, dr, a)[1])} de acertar</p>'
                   if config.SEGUNDA and h == h else "")
         # 20/12/2026, orden nuevo de la ficha, aprobado por el usuario: el Resumen va en filas de dos bloques (ordenador) que se apilan
@@ -8926,7 +8894,7 @@ def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = N
         out.append(cap(n, "Cómo juega cada uno", "", LX["momentos_body"]))
     # 6 · los onces (las bajas ya están en el Resumen)
     if xi:
-        left = f"<div class='ax-pitch'><h4 class='an-h'>{e(src)}</h4>{pitch_svg(an, xi, home, away, fm_xi, ap=_ap_once(r.match_id, home, away))}</div>"
+        left = f"<div class='ax-pitch'><h4 class='an-h'>{e(src)}</h4>{pitch_svg(an, xi, home, away, fm_xi)}</div>"
         right = f"<h4 class='an-h'>Duelos por banda</h4>{duels_html(an, xi, home, away)}"
         n += 1
         out.append(cap(n, "Los onces", "", f"<div class='ax-xi'>{left}<div class='ax-duel'>{right}</div></div>", "ax-lu"))
@@ -10432,7 +10400,7 @@ def _lines(players: list, formation) -> list[list]:
     return [gk] + [sorted(l, key=lambda p: _lat(p[1])) for l in lines if l]
 
 
-def pitch_svg(an, xi: dict, home: str, away: str, formation: dict | None = None, tag: str = "", inc: dict | None = None, ap: set | None = None) -> str:
+def pitch_svg(an, xi: dict, home: str, away: str, formation: dict | None = None, tag: str = "", inc: dict | None = None) -> str:
     """Pizarra vertical: local abajo atacando hacia arriba, visitante arriba atacando hacia abajo."""
     W, H = 420, 670
     m = 14
@@ -10496,7 +10464,7 @@ def pitch_svg(an, xi: dict, home: str, away: str, formation: dict | None = None,
             for q in fila:
                 pid, pos, x, name, short = q["pid"], q["pos"], q["x"], q["name"], q["short"]
                 parts.append(f"<a href='#j/{_pid(pid)}' class='lu-a'><g><title>{e(name)}{' · ' + jugadores.POS[pos] if jugadores.POS.get(pos) else ''}{e(lu_titulo(name, inc, sd))} · ver su ficha</title>"
-                             f"<path d='{shirt}' transform='translate({x:.0f} {y:.0f})' fill='{gk[sd] if (pos or '') == 'G' else f'url(#kit-{sd}-{uid})'}' stroke='rgba(0,0,0,.45)' stroke-width='1'/>{lu_marcas(name, x, y, inc, 1.0, sd)}{lu_apercibido(name, x, y, 1.0, ap)}"
+                             f"<path d='{shirt}' transform='translate({x:.0f} {y:.0f})' fill='{gk[sd] if (pos or '') == 'G' else f'url(#kit-{sd}-{uid})'}' stroke='rgba(0,0,0,.45)' stroke-width='1'/>{lu_marcas(name, x, y, inc, 1.0, sd)}"
                              f"<text x='{x:.0f}' y='{y + q['dy']:.0f}' text-anchor='middle' class='pl'>{e(short)}</text></g></a>")
         fm = formation.get(sd) or "–"
         ty = H - 7 if sd == "home" else 17
