@@ -3,8 +3,8 @@
 Pestañas Jornada, Temporada, Estadísticas y Equipos (sin Apuestas ni Interno), con la barra, la marca, «Sigue a tu equipo»,
 el buscador y la píldora del móvil de Primera. Liga F va sin apuestas y sin recuentos nuestros.
 
-- Jornada: cabecera con cifras y el selector de jornadas, «Partido de la jornada» con los colores de los dos clubes (no hay
-  fotos de sus campos), el 1 X 2 en casillas y el último cara a cara; la lista «Suave fina» de cada jornada; a la derecha,
+- Jornada: cabecera con cifras y el selector de jornadas, «Partido de la jornada» con la foto del estadio del club que
+  juega en casa (desde el 22/12/2026), el 1 X 2 en casillas y el último cara a cara; la lista «Suave fina» de cada jornada; a la derecha,
   la clasificación con flechas y zonas, el Pichichi, las asistencias y las rachas en cuadritos.
 - Ficha del partido: cabecera «Estadio» sin foto, vídeo oficial (canal de Liga F en YouTube), la línea del partido, el
   partido en cifras, los onces y los cambios (jugados); cómo llegan, lo que esperamos, la forma, el cara a cara y la ida.
@@ -349,10 +349,35 @@ def _cuando(x, hora: bool = True) -> str:
     return _dia(x.date) + (f" · {x.date:%H:%M}" if hora and not x.played else "")
 
 
+# Foto del «Partido de la jornada» (22/12/2026, pedido suyo: «hay que poner alguna imagen como en Primera y Segunda»): la
+# del estadio del club, siempre interior y con césped. Con `True`, juega ahí de verdad y se dice el nombre del campo; con
+# `False` juega en su ciudad deportiva y el nombre no sale, para no dar por hecho dónde se juega. Quien no tiene foto lleva
+# la neutra (césped y banderín, sin letras de ningún club).
+FOTO_CAMPO = {
+    "Athletic Club": ("athletic-club--3.jpg", False), "Barcelona": ("barcelona--2.jpg", False),
+    "Real Madrid": ("real-madrid.jpg", False), "Atlético Madrid": ("atletico-de-madrid.jpg", False),
+    "Espanyol": ("espanyol.jpg", False), "Sevilla": ("sevilla.jpg", False), "Valencia": ("valencia.jpg", False),
+    "Granada": ("granada.jpg", False), "Alavés": ("alaves--3.jpg", "Mendizorroza"), "Deportivo": ("deportivo--2.jpg", "Riazor"),
+    "Eibar": ("eibar--2.jpg", "Ipurua"), "Tenerife": ("tenerife.jpg", "Heliodoro Rodríguez López"),
+    "Real Sociedad": ("real-sociedad-b--2.jpg", "Zubieta"),
+}
+FOTO_NEUTRA = "eldense.jpg"
+NEUTRA_CSS = "--bs:128% auto;--bp:12% 100%;--bsm:auto 150%;--bpm:22% 100%;"   # al césped: arriba hay un rótulo del ayuntamiento
+
+
+def _foto_campo(t: str) -> tuple[str, str]:
+    """(foto, nombre del campo o «») del equipo que juega en casa. Sin fichero, la neutra; sin ella, nada (color del club)."""
+    from . import fotos
+    fn, campo = FOTO_CAMPO.get(t, (FOTO_NEUTRA, False))
+    if not (fotos.DIR / fn).exists():
+        fn, campo = FOTO_NEUTRA, False
+    return (fn if (fotos.DIR / fn).exists() else ""), campo or ""
+
+
 def hero_html(M, x, tab: dict) -> str:
     """«Partido de la jornada» en el bloque «Estadio» de Primera (18/12/2026, «Liga F como Primera»): los equipos apilados
-    con su escudo y su nombre, el 1 X 2 en Anton sobre la barra (o el marcador) y, como no hay fotos de sus campos, el
-    color de los dos clubes de fondo. Debajo, la franja de Primera: cómo llega cada uno y el último enfrentamiento."""
+    con su escudo y su nombre, el 1 X 2 en Anton sobre la barra (o el marcador) y, desde el 22/12/2026, la foto del estadio
+    del club que juega en casa (`FOTO_CAMPO`), con el mismo encuadre y velo que en Primera. Debajo, la franja de Primera: cómo llega cada uno y el último enfrentamiento."""
     h, a = x.home, x.away
     when = _cuando(x)
     def eq(t):
@@ -369,12 +394,16 @@ def hero_html(M, x, tab: dict) -> str:
             txt = "".join(f"<span class='{k}'><b>{q[i]} %</b><small>{e(t)}</small></span>"
                           for i, (k, t) in enumerate(zip(("h", "d", "a"), (_corto(h), "Empate", _corto(a)))))
             strip = f"<div class='ph-pr'><div class='ph-bar'>{bar}</div><div class='ph-pl'>{txt}</div></div>"
-    # oscurecido: con el dorado del Madrid o el naranja del Valencia el blanco no se leería
-    bg = (f"background:linear-gradient(118deg,color-mix(in srgb,{_color(h)} 55%,#0e1a26) 0%,#0e1a26 46%,#0e1a26 72%,"
+    from . import fotos
+    fn, campo = _foto_campo(h)
+    # sin foto, el color oscurecido: con el dorado del Madrid o el naranja del Valencia el blanco no se leería
+    enc = NEUTRA_CSS if fn == FOTO_NEUTRA else fotos.estilo(fn, 2.4, 1.1) if fn else ""
+    bg = f"{enc}--ft:url(fotos/{fn})" if fn else (f"background:linear-gradient(118deg,color-mix(in srgb,{_color(h)} 55%,#0e1a26) 0%,#0e1a26 46%,#0e1a26 72%,"
           f"color-mix(in srgb,{_color(a)} 55%,#0e1a26) 128%)")
     hero = (f"<a class='ph-hero lnk noside lf-ph' href='#{_sid(x.match_id)}' aria-label='Ver la ficha de {e(h)} - {e(a)}'>"
-            f"<div class='ph-img' style=\"{bg}\"><div class='ph-ov'><div class='ph-lab'><span>Partido de la jornada</span><span>{e(when)}</span></div>"
-            f"{eq(h)}<div class='ph-mid'>{mid}</div>{eq(a)}{strip}</div></div></a>")
+            f"<div class='ph-img{' ft' if fn else ''}' style=\"{bg}\"><div class='ph-ov'><div class='ph-lab'><span>Partido de la jornada</span><span>{e(when)}</span></div>"
+            f"{eq(h)}<div class='ph-mid'>{mid}</div>{eq(a)}{strip}</div>"
+            f"{f'<span class=ph-st>{e(campo)}</span>' if campo else ''}</div></a>")
     # franja de debajo, como la de Primera (no hay bajas registradas en Liga F: va cómo llega cada una)
     def llega(t, side):
         return (f"<div><span class='st-pl-u'>{_chips(M, t, x.date, side)}</span>"
@@ -1202,7 +1231,6 @@ CSS_LF = """
 @media (max-width: 700px) { .jmain .apc { grid-template-columns: minmax(0, 1fr); } }
 /* 21/12/2026: en el móvil la nota de las probabilidades va al final, no encima del partido de la jornada */
 @media (max-width: 960px) { .jgrid > .jmain > .note { order: 12; } }
-/* Liga F (17/12/2026): «Partido de la jornada» con los colores de los dos clubes, sin foto */
 /* «Partido de la jornada» en el bloque «Estadio» de Primera (18/12/2026): enlace entero, sin subrayado */
 /* cabecera de equipo con el color del club (no hay fotos de sus campos), como la de Primera con foto (18/12/2026) */
 header.tm-h.lf-tmh { background: linear-gradient(110deg, color-mix(in srgb, var(--c) 55%, #0e1a26) 0%, #12263a 48%, #0e1a26 100%) !important; }

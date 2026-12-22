@@ -320,7 +320,8 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   la **C**: en los textos cortos en tarjeta («Así fue cada jornada», «Así fue la jornada» y las crónicas de la Portada)
   los **equipos y los marcadores van en negrita** (`jornada_resumen.resalta`, clase `b.k`); no eligió el arranque en
   mayúsculas ni la letra capitular; y **Liga F como Primera**: «Partido de la jornada» en el bloque «Estadio»
-  (sin fotos de sus campos: el color de los clubes, oscurecido), «Cómo fue», los onces en el campo (ESPN da el sistema),
+  (desde el 22/12/2026 con foto, porque el color difuminado no le gustó: la del estadio del club, `FOTO_CAMPO` en
+  `futbol/ligaf_panel.py`; el nombre del campo solo si juegan ahí), «Cómo fue», los onces en el campo (ESPN da el sistema),
   cabecera de equipo con el color del club, textos en femenino (`FEMENINO_TODO`) y «Sin hora» en la fila. ESPN no da
   entrenadores ni árbitra en Liga F: no se pueden poner. Las clasificaciones se quedan como están.
   Billete de Apuestas (19/12/2026, boceto aprobado): la recomendada grande en Anton con raya ámbar, «Con más cuota» en
