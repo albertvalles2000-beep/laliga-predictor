@@ -136,7 +136,8 @@ def _goles(r, before) -> list[tuple[int, int, str]]:
         return f" y es el {pos}.º máximo goleador{con}"
 
     for t in (r.home, r.away):
-        fuera = {x["jugador"] for x in _bj.active_for(t, b)}
+        from . import fichajes as _fc
+        fuera = {x["jugador"] for x in _bj.active_for(t, b)} | _fc.se_fue(t, b)
         g = ps[ps.team == t].groupby("player").totalGoals.sum()
         for p, n in g.items():
             n = int(n)
@@ -499,6 +500,8 @@ def datos(r, matches: pd.DataFrame) -> list[dict]:
         fuera_ = {t: {x["jugador"] for x in _bj.active_for(t, b)} for t in (r.home, r.away)}
     except Exception:
         fuera_ = {r.home: set(), r.away: set()}
+    from . import fichajes as _fc          # ni los que ya se han ido
+    fuera_ = {t: v | _fc.se_fue(t, b) for t, v in fuera_.items()}
     proximo = {}
     for t, o, v in ((r.home, r.away, "home"), (r.away, r.home, "away")):
         antes = fut[((fut.home == t) | (fut.away == t)) & (pd.to_datetime(fut.date) < pd.to_datetime(r.date))]

@@ -710,7 +710,8 @@ def _goleadores(team: str, season: str, n: int = 2) -> list[tuple[str, str, int]
         ps["pid"] = ps.player_id.map(_pid)
         return ps.groupby(["team", "pid"]).agg(n=("player", "first"), g=("totalGoals", "sum"), m=("minutes", "sum")).reset_index()
     a = _cache(("gol", season), f)
-    x = a[(a.team == team) & (a.g > 0)].sort_values(["g", "m"], ascending=[False, True]).head(n)
+    from . import fichajes          # va en lo que viene: sin quien ya no está
+    x = a[(a.team == team) & (a.g > 0) & ~a.n.isin(fichajes.se_fue(team))].sort_values(["g", "m"], ascending=[False, True]).head(n)
     return [(r.n, r.pid, int(r.g)) for r in x.itertuples()]
 
 

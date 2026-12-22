@@ -212,8 +212,9 @@ def clear(team: str | None = None) -> None:
 
 
 def active_for(team: str, match_date: pd.Timestamp) -> list[dict]:
-    return [b for b in load() if b["equipo"] == team and pd.Timestamp(b["desde"]) <= match_date + pd.Timedelta(days=1)
-            and sigue(b, match_date)]
+    from . import fichajes          # el que se ha ido del equipo (22/12/2026) ya no es baja suya
+    return fichajes.sin_idos([b for b in load() if b["equipo"] == team and pd.Timestamp(b["desde"]) <= match_date + pd.Timedelta(days=1)
+                              and sigue(b, match_date)], match_date)
 
 
 def multipliers(home: str, away: str, match_date: pd.Timestamp,
