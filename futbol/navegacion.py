@@ -217,11 +217,12 @@ JS_PILDORA = r"""<script>(() => {
   };
   addEventListener("hashchange", () => setTimeout(marca, 0)); marca();
   let y0 = scrollY;
-  addEventListener("scroll", () => {
-    const y = scrollY, fin = innerHeight + y >= document.documentElement.scrollHeight - 40;
-    if (Math.abs(y - y0) < 6) return;
-    p.classList.toggle("hide", y > y0 && y > 80 && !fin); y0 = y;
-  }, {passive: true});
+  (window.__labSc = window.__labSc || []).push({pinta: (_, s) => {
+    const y = s.y, fin = s.vh + y >= s.alto - 40;
+    if (!s.movil || Math.abs(y - y0) < 6) return;
+    const esc = y > y0 && y > 80 && !fin; y0 = y;
+    if (p.classList.contains("hide") !== esc) p.classList.toggle("hide", esc);
+  }});
 })();</script>"""
 
 

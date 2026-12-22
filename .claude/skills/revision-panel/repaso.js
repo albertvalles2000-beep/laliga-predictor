@@ -19,7 +19,7 @@ const ENV = '<!doctype html><meta charset=utf-8><meta name=viewport content="wid
         const ov = document.documentElement.scrollWidth - W;
         const fuera = [...document.querySelectorAll('body *')].filter(e => vis(e) && !e.closest('.tabs, .tbl-wrap, .jp-es, .tk-v, [style*="overflow"], svg') && e.getBoundingClientRect().right > W + 2 && getComputedStyle(e).position !== 'fixed').slice(0, 3).map(e => e.tagName + '.' + e.className);
         const img = [...document.images].filter(i => vis(i) && i.complete && !i.naturalWidth).length;
-        const vacios = [...document.querySelectorAll('.panel, .box, .axc, section.detail:not([hidden])')].filter(e => vis(e) && e.innerText.trim().length < 3 && !e.querySelector('svg, img, canvas')).length;
+        const vacios = [...document.querySelectorAll('.panel, .box, .axc, section.detail:not([hidden])')].filter(e => vis(e) && !e.closest('details:not([open])') && e.innerText.trim().length < 3 && !e.querySelector('svg, img, canvas')).length;
         const texto = document.body.innerText; const raros = (texto.match(/\b(undefined|NaN|null|None|nan)\b|\{\w+\}|\$\{/g) || []).slice(0, 5);
         const alto = document.documentElement.scrollHeight; return { ov, fuera, img, vacios, raros, alto }; });
       const mal = r.ov > 0 || r.img || r.vacios || r.raros.length || r.alto < 500;

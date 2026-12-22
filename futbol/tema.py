@@ -360,7 +360,31 @@ html.lb-pt.lb-on .appbar { transform: none; box-shadow: 0 10px 22px -16px rgba(8
 @media (prefers-reduced-motion: reduce) { .appbar, .ab-mini { transition: none; animation: none; } }
 """
 
-JS = """<script>(() => {
+JS = """<script>(() => {   // LabScroll (22/12/2026): un solo oyente de desplazamiento de la ventana y un solo cuadro por paso
+  // Cada bloque se apunta con (window.__labSc = window.__labSc || []).push({lee, pinta}), antes o después de este script.
+  // En cada cuadro se hacen primero TODAS las lecturas (lee(s), con s = {y, dy, vh, alto, movil}) y después TODAS las
+  // escrituras (pinta(dato, s)): así el navegador recalcula la página una vez y no una por bloque.
+  if (window.LabScroll) return;
+  const H = [], mq = matchMedia("(max-width: 760px)");
+  let raf = 0, y0 = scrollY, vh = 0, alto = 0, viejo = true;
+  const cuadro = () => {
+    raf = 0;
+    if (viejo) { vh = innerHeight; alto = document.documentElement.scrollHeight; viejo = false; }
+    const y = scrollY, s = { y, dy: y - y0, vh, alto, movil: mq.matches }; y0 = y;
+    const d = H.map(h => { try { return h.lee ? h.lee(s) : undefined; } catch (e) { console.error(e); return null; } });
+    H.forEach((h, i) => { try { if (h.pinta) h.pinta(d[i], s); } catch (e) { console.error(e); } });
+  };
+  const pide = () => { if (!raf) raf = requestAnimationFrame(cuadro); };
+  const caduca = () => { viejo = true; };
+  addEventListener("scroll", pide, { passive: true });
+  addEventListener("resize", caduca);
+  if ("ResizeObserver" in window) new ResizeObserver(caduca).observe(document.body || document.documentElement);
+  else addEventListener("scroll", caduca, { passive: true });
+  const add = h => { H.push(h); };
+  (window.__labSc || []).forEach(add);
+  window.__labSc = { push: add };
+  window.LabScroll = { add, pide };
+})();</script><script>(() => {
   if (!document.documentElement.lang) document.documentElement.lang = 'es';
   // lo que casa con «sel» en las ramas a la vista: se baja desde <body> saltando lo oculto ([hidden]), para no recorrer
   // las fichas cerradas (en Primera son más de 300.000 elementos y cada repaso costaba medio segundo en un móvil)
@@ -405,21 +429,27 @@ JS_BARRA = """<script>(() => {      // barra que se comprime al bajar y barra de
   const mq = matchMedia("(max-width: 760px)"), quieto = matchMedia("(prefers-reduced-motion: reduce)");
   const portada = !!document.querySelector(".pf-dn");
   const arriba = ev => { ev.preventDefault(); root.classList.remove("ab-min"); scrollTo({top: 0, behavior: quieto.matches ? "auto" : "smooth"}); };
+  let hT = null, hV = null;
   const setH = () => {
     const tH = top ? top.offsetHeight : 0; let v;
-    root.style.setProperty("--abt-h", tH + "px");
+    if (tH !== hT) { hT = tH; root.style.setProperty("--abt-h", tH + "px"); }
     if (portada) v = root.classList.contains("lb-on") ? bar.offsetHeight : 0;
     else if (mq.matches) v = root.classList.contains("ab-min") && sub ? sub.offsetHeight : 0;   // en el móvil la franja va fija y solo al bajar
     else v = root.classList.contains("ab-min") ? bar.offsetHeight - tH : bar.offsetHeight;
-    root.style.setProperty("--ab-h", v + "px");
+    if (v !== hV) { hV = v; root.style.setProperty("--ab-h", v + "px"); }
   };
   window.LabAbH = setH;
+  // las medidas solo cambian si cambia el tamaño de la barra (o su clase, abajo): no se mide en cada paso
+  if ("ResizeObserver" in window) { const ro = new ResizeObserver(setH); [bar, top, sub].forEach(el => el && ro.observe(el)); }
+  const sc = (window.__labSc = window.__labSc || []);
   if (portada) {
     root.classList.add("lb-pt");
     const b = bar.querySelector(".brand-pt"); if (b) b.addEventListener("click", arriba);
     const hero = document.querySelector(".pf-dn").parentElement;
-    const mira = () => { root.classList.toggle("lb-on", hero.getBoundingClientRect().bottom < 90); setH(); };
-    addEventListener("scroll", mira, {passive: true}); addEventListener("resize", mira); mira();
+    const lee = () => hero.getBoundingClientRect().bottom < 90;
+    const pinta = on => { if (on === root.classList.contains("lb-on")) return; root.classList.toggle("lb-on", on); setH(); };
+    const mira = () => { pinta(lee()); setH(); };
+    sc.push({ lee, pinta }); addEventListener("resize", mira); mira();
     const ls = bar.querySelector(".lg-switch");      // si las ligas no caben, un degradado al borde derecho avisa de que hay más
     if (ls) {
       const mas = () => ls.classList.toggle("lg-mas", ls.scrollWidth > ls.clientWidth + 1 && ls.scrollLeft + ls.clientWidth < ls.scrollWidth - 2);
@@ -433,16 +463,16 @@ JS_BARRA = """<script>(() => {      // barra que se comprime al bajar y barra de
     m.innerHTML = marca.innerHTML; m.addEventListener("click", arriba);
     sub.querySelector(".ab-in").prepend(m);
   }
-  let last = scrollY, acc = 0;
-  const mueve = () => {
-    const y = scrollY, d = y - last; last = y;
-    if (mq.matches) root.classList.toggle("ab-min", y > (top ? top.offsetHeight : 0));
-    else if (y < 90) { root.classList.remove("ab-min"); acc = 0; }
-    else if (d > 0) { acc = Math.max(0, acc) + d; if (acc > 40) root.classList.add("ab-min"); }
-    else { acc = Math.min(0, acc) + d; if (acc < -60) root.classList.remove("ab-min"); }
-    setH();
-  };
-  addEventListener("scroll", mueve, {passive: true}); addEventListener("resize", setH); setH();
+  let acc = 0;
+  sc.push({ pinta: (_, s) => {
+    const y = s.y, d = s.dy, antes = root.classList.contains("ab-min"); let min = antes;
+    if (mq.matches) min = y > (hT === null ? 0 : hT);
+    else if (y < 90) { min = false; acc = 0; }
+    else if (d > 0) { acc = Math.max(0, acc) + d; if (acc > 40) min = true; }
+    else if (d < 0) { acc = Math.min(0, acc) + d; if (acc < -60) min = false; }
+    if (min !== antes) { root.classList.toggle("ab-min", min); setH(); }
+  } });
+  addEventListener("resize", setH); setH();
 })();</script>"""
 
 # Movimiento en toda la web (9/12/2026, «en todo lo que podamos poner animaciones, pongámoslas»). Solo con
@@ -462,6 +492,9 @@ CSS_MOV = """
   .mv-on > .mv-i .fm > i, .fh .fm > i { animation: mv-pop .34s cubic-bezier(.3,1.5,.5,1) backwards;
     animation-delay: calc(var(--i, 0) * 45ms + 220ms + var(--k, 0) * 55ms); }
   @keyframes mv-pop { from { opacity: 0; transform: scale(.3); } }
+  /* los cuadritos con letra llevan opacity !important: animar ahí la opacidad no se veía y dejaba la animación en el hilo principal */
+  .mv-on > .mv-i .fm > i[data-l], .fh .fm > i[data-l] { animation-name: mv-pop-r; }
+  @keyframes mv-pop-r { from { transform: scale(.3); } }
   /* ficha del partido: los escudos entran por los lados, la hora o el marcador crece y la barra de probabilidades se llena */
   .fh-t.h > .cr { animation: mv-izq .6s cubic-bezier(.2,.7,.2,1) backwards .05s; }
   .fh-t.a > .cr { animation: mv-der .6s cubic-bezier(.2,.7,.2,1) backwards .05s; }
@@ -495,9 +528,12 @@ CSS_MOV = """
   i.mv-pl.f { animation: mv-flap .3s ease-in; }
   @keyframes mv-flap { 50% { transform: rotateX(85deg); filter: brightness(.55); } }
   /* clasificación (opción B de la 1): la flecha de quien se ha movido aparece y late tres veces */
-  .mv-on > .mv-i .mvp:not(.eq) { animation: mv-pop .45s cubic-bezier(.3,1.6,.5,1) backwards, mv-lat 1.2s ease-in-out 3;
-    animation-delay: calc(var(--i, 0) * 35ms + 350ms), calc(var(--i, 0) * 35ms + 850ms); }
-  @keyframes mv-lat { 50% { transform: scale(1.18); } }
+  .mv-on > .mv-i .mvp:not(.eq) { animation: mv-lat 4.1s cubic-bezier(.3,1.6,.5,1) calc(var(--i, 0) * 35ms + 350ms) backwards; }
+  @keyframes mv-lat {   /* una sola animación (con dos a la vez el navegador no la llevaba al hilo de composición): aparece y late 3 veces */
+    0% { opacity: 0; transform: scale(.3); } 11% { opacity: 1; transform: scale(1); animation-timing-function: ease-in-out; }
+    27% { transform: scale(1.18); animation-timing-function: ease-in-out; } 41% { transform: scale(1); animation-timing-function: ease-in-out; }
+    56% { transform: scale(1.18); animation-timing-function: ease-in-out; } 71% { transform: scale(1); animation-timing-function: ease-in-out; }
+    85% { transform: scale(1.18); animation-timing-function: ease-in-out; } 100% { opacity: 1; transform: scale(1); } }
   /* gráficos de líneas (opción B de la 3): todas las líneas se dibujan de un trazo y los escudos y cifras salen al final */
   .lchart.mv-s .ln { stroke-dasharray: 1; }
   .lchart.mv-s:not(.mv-on) .ln { stroke-dashoffset: 1; }
@@ -517,6 +553,18 @@ CSS_MOV = """
   .mv-tl:hover > .mv-br { opacity: 1; }
   /* al pulsar, lo pulsable se hunde un poco */
   a.fx:active, .tm-c:active, .lgsel button:active, .fnav button:active, .tabs a:active { transform: scale(.985); transition-duration: .06s; }
+}
+/* 22/12/2026: la foto del estadio, con profundidad: mientras la cabecera sale por arriba, la foto baja un poco (24 px como
+   mucho) y parece ir más despacio que la página. Arriba del todo no cambia nada, y el hueco que deja queda ya fuera de la
+   vista. Usa `translate`, que no pisa el acercamiento (`transform`) del Partido de la jornada */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fh-ph.ft, .tm-h.ft, .ph-img.ft { view-timeline: --mv-foto block; }
+    .fh-ph.ft::before, .tm-h.ft::before { animation: mv-hondo linear; animation-timeline: --mv-foto; animation-range: exit; }
+    .ph-img.ft::before { animation: mv-ken 7s cubic-bezier(.2,.6,.3,1) backwards, mv-hondo linear;
+      animation-timeline: auto, --mv-foto; animation-range: normal, exit; }
+    @keyframes mv-hondo { to { translate: 0 24px; } }
+  }
 }
 """
 

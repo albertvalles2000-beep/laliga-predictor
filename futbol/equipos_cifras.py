@@ -159,7 +159,7 @@ def seccion(pl: pd.DataFrame, tb: pd.DataFrame, extra: dict | None = None) -> st
 <div class="eqc-rows" id="eqc-rows">{filas}</div>
 <div class="eqc-ley"><span><i class="a"></i>Los tres primeros</span><span><i class="m"></i>Media de la liga</span></div>
 {tabla}
-<p class="note">«Le hacen» es la cifra del rival en los partidos de ese equipo (las faltas que le hacen, los córners que le sacan…). La posesión y la precisión de pase son medias de cada partido. Cada media cuenta solo los partidos de los que hay dato. La forma son los puntos de los últimos cinco partidos; los puntos remontados, los que suma un equipo en partidos en los que fue por detrás, y los que se le escapan, los que pierde en partidos en los que fue por delante (cuentan los partidos de los que tenemos el minuto de cada gol).</p>
+<details class="pl-dd eqc-nota"><summary>Cómo se cuenta cada cifra</summary><div class="pl-in"><p class="note">«Le hacen» es la cifra del rival en los partidos de ese equipo (las faltas que le hacen, los córners que le sacan…). La posesión y la precisión de pase son medias de cada partido. Cada media cuenta solo los partidos de los que hay dato. La forma son los puntos de los últimos cinco partidos; los puntos remontados, los que suma un equipo en partidos en los que fue por detrás, y los que se le escapan, los que pierde en partidos en los que fue por delante (cuentan los partidos de los que tenemos el minuto de cada gol).</p></div></details>
 <script type="application/json" id="eqc-datos">{blob.replace("</", "<\\/")}</script></section>"""
 
 

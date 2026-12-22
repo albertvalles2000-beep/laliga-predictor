@@ -1516,8 +1516,10 @@ document.addEventListener("click", ev => {
   let ini = "1"; try { ini = localStorage.getItem("lab-liga") || "1"; } catch (e) {}
   if (!["1", "2", "f"].includes(ini)) ini = "1";
   sel.addEventListener("click", ev => { const b = ev.target.closest("button[data-lg]"); if (b) poner(b.dataset.lg, true); });
-  function pega() { const t = parseFloat(sel.style.getPropertyValue("--ab")) || 0; sel.classList.toggle("pegado", sel.getBoundingClientRect().top <= t + 1 && scrollY > 0); }
-  addEventListener("scroll", pega, {passive: true});
+  const lee = () => sel.getBoundingClientRect().top <= (parseFloat(sel.style.getPropertyValue("--ab")) || 0) + 1 && scrollY > 0;
+  const pinta = on => { if (sel.classList.contains("pegado") !== on) sel.classList.toggle("pegado", on); };
+  function pega() { pinta(lee()); }
+  (window.__labSc = window.__labSc || []).push({lee, pinta});
   alto(); window.addEventListener("resize", alto); poner(ini, false); pega();
 })();
 // pizarra de la cabecera: el balón sigue los pases una sola vez y se queda junto a la portería
@@ -1711,8 +1713,9 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 .mast { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k k" "t t" "s n"; column-gap: 28px; align-items: end; }
 .mast-txt { display: contents; } .mast-k { grid-area: k; justify-self: start; } .mast-t { grid-area: t; } .mast-s { grid-area: s; align-self: start; } .mast-n { grid-area: n; }
 .mast-k { display: inline-flex; align-items: center; gap: 9px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .14em; color: var(--sky); }
-.mast-dot { width: 8px; height: 8px; border-radius: 50% !important; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61,220,132,.6); animation: pulso 2.2s infinite; }
-@keyframes pulso { 70% { box-shadow: 0 0 0 8px rgba(61,220,132,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); } }
+.mast-dot { width: 8px; height: 8px; border-radius: 50% !important; background: #3ddc84; position: relative; }
+.mast-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(61,220,132,.6); opacity: 0; pointer-events: none; animation: pulso 2.2s infinite; }
+@keyframes pulso { 0% { transform: scale(1); opacity: 1; } 70%, 100% { transform: scale(3); opacity: 0; } }
 .mast-t { margin: 6px 0 14px; font: 700 clamp(40px, 6.4vw, 80px)/.95 var(--brand); text-transform: uppercase; letter-spacing: -.01em; }
 .mast-t b { color: transparent; background: linear-gradient(90deg, #8cc4f5, #d6ecff 60%, #8cc4f5); -webkit-background-clip: text; background-clip: text; }
 .mast-s { margin: 0; max-width: 50ch; font-size: 16px; line-height: 1.45; color: #c6d4e1; }
@@ -1738,7 +1741,7 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 .tk-i:hover { background: rgba(140,196,245,.10); }
 .tk-lg { font: 700 10px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--c); border: 1px solid var(--c); padding: 1px 5px; margin-right: 2px; }
 .tk-s { font: 700 15px var(--display); color: #fff; background: rgba(255,255,255,.10); padding: 1px 8px; } .tk-s i { font-style: normal; margin: 0 3px; color: var(--sky); }
-@media (prefers-reduced-motion: reduce) { .tk-r { animation: none; } .tk-v { overflow-x: auto; } .tk-dup { display: none; } .mast-dot { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tk-r { animation: none; } .tk-v { overflow-x: auto; } .tk-dup { display: none; } .mast-dot::after { animation: none; } }
 .pt-h { margin: 0 0 14px; font: 700 30px/1 var(--display); color: var(--navy); text-transform: uppercase; letter-spacing: -.005em; display: flex; align-items: center; gap: 12px; }
 .pt-h::before { content: ""; flex: none; width: 9px; height: 26px; background: var(--accent); transform: skewX(-16deg); }
 .pt-h::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, var(--navy), var(--line-2) 40%, transparent); }
@@ -2007,9 +2010,10 @@ body[data-lg] .pt .lgb > h3, body[data-lg] .pt .tb > h3, body[data-lg] .pt .gsb 
 .gr-b { height: 8px; background: #edf0f3; } .gr-b i { display: block; height: 100%; background: var(--lc); } .gr-b.a i { background: #5fb3c9; }
 .gr em { font: 700 20px var(--display); font-style: normal; color: var(--navy); text-align: right; }
 .gr:hover b { text-decoration: underline; }
-.gs-more { display: block; margin: 0 16px 14px; padding: 9px 12px; text-align: center; border: 1.5px solid var(--lc); color: var(--lc);
-  font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .05em; text-decoration: none; transition: background .15s, color .15s; }
-.gs-more:hover { background: var(--lc); color: #fff; }
+/* «Todas las estadísticas» es un enlace de paso (22/12/2026), separado del botón «Ver más goleadores» */
+.gs-more { display: inline-flex; align-items: center; justify-self: start; min-height: 32px; margin: 16px 16px 14px; padding: 0 0 2px; color: #12263a;
+  font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .07em; text-decoration: none; box-shadow: inset 0 -2px 0 #f0b23e; }
+.gs-more:hover { background: rgba(18,38,58,.07); }
 @media (max-width: 1100px) { .tiles, .nws { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tbs, .gss { grid-template-columns: 1fr; }
   .mast { grid-template-columns: 1fr; grid-template-areas: "k" "t" "s" "n"; row-gap: 0; } .mast-n { margin-top: 18px; } .mast-n div { flex: 1; width: auto; } }
 @media (max-width: 860px) { .pt-hero { grid-template-columns: 1fr; } }
@@ -2114,9 +2118,6 @@ body .gr-i { justify-self: center; font: 400 19px/1 var(--titular); color: #1226
 body .gr .gr-i.pod { background: #f0b23e; padding: 4px 8px; transform: skewX(-10deg); }
 body .gr em { font: 400 26px/1 var(--titular); color: #12263a; }
 body .gr-b { height: 5px; background: #e6ebf0; } body .gr-b i { background: #1d5ea8; } body .gr-b.a i { background: #3f9fb5; }
-body .gs-more { display: flex; justify-content: space-between; align-items: center; border: 0; background: #12263a; color: #fff; padding: 11px 16px; letter-spacing: .08em; }
-body .gs-more::after { content: "→"; color: #f0b23e; font-size: 16px; transition: transform .2s; }
-body .gs-more:hover { background: #1d4468; color: #fff; } body .gs-more:hover::after { transform: translateX(4px); }
 @media (max-width: 560px) { body .gr { grid-template-columns: 30px 24px minmax(0, 1fr) 50px 34px; gap: 8px; } body .gr-h { grid-template-columns: 30px minmax(0, 1fr) auto; } }
 /* accesos a las ligas, formato «Pizarra azul» (elegido el 9/12/2026): azul marino un punto más claro que el fondo de la
    cabecera, borde fino de luz para que se separen de él, nombre en letra estrecha y la raya de cada liga abajo */

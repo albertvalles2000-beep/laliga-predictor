@@ -408,7 +408,7 @@
       1
      ],
      [
-      "En propia",
+      "En propia puerta",
       1
      ]
     ],
@@ -551,7 +551,7 @@
       1
      ],
      [
-      "En propia",
+      "En propia puerta",
       1
      ]
     ]
@@ -1135,7 +1135,7 @@
       1
      ],
      [
-      "En propia",
+      "En propia puerta",
       1
      ]
     ],
@@ -1176,7 +1176,7 @@
     ],
     [
      [
-      "En propia",
+      "En propia puerta",
       1
      ]
     ]
@@ -1347,7 +1347,7 @@
       1
      ],
      [
-      "En propia",
+      "En propia puerta",
       1
      ]
     ]
@@ -1445,7 +1445,7 @@
       1
      ],
      [
-      "En propia",
+      "En propia puerta",
       1
      ]
     ],
@@ -1863,7 +1863,7 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-22T11:08:06.658600+01:00",
+ "updated": "2026-12-22T16:38:59.568249+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -1917,7 +1917,7 @@
   },
   {
    "t": "Real Madrid",
-   "k": "7,1 córneres por partido",
+   "k": "7,1 córners por partido",
    "txt": "nadie bota tantos."
   },
   {

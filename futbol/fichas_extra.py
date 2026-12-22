@@ -242,7 +242,7 @@ def mapa_tiros_html(team: str, season: str) -> str:
             dots += ("</g>" if tanda >= 0 else "") + f"<g style='--i:{3 * (20 * i // n)}'>"
             tanda = 20 * i // n
         dg = f" data-g='{e(_dato_gol(r, r.jugador))}'" if r.resultado == "gol" else ""
-        dots += f"<circle class='d-{k}' cx='{r.y:.1f}' cy='{(100 - r.x) * 1.2:.1f}' r='{rad}'{dg}/>"
+        dots += f"<circle class='d-{k}' cx='{100 - r.y:.1f}' cy='{(100 - r.x) * 1.2:.1f}' r='{rad}'{dg}/>"
     dots += "</g>" if tanda >= 0 else ""
     fuera_campo = int((t.x < 50).sum())
     nota = "Cada punto es un tiro de Liga de esta temporada. Pasa el ratón o toca un gol para ver cómo fue."
@@ -670,7 +670,8 @@ def tira_items(r) -> list[tuple[str, str, str]]:
         it.append((_ic_clima(r), c["clima"][0], c["clima"][1]))
     if "descanso" in c:
         a, b = c["descanso"]
-        it.append((IC["cama"], f"{a} y {b}\u00a0días", "de descanso"))
+        it.append((IC["cama"], f"{a}\u00a0{'día' if str(a) == '1' else 'días'}", "de descanso los dos") if str(a) == str(b)
+                  else (IC["cama"], f"{a} y {b}\u00a0días", "de descanso"))
     if "viaje" in c:
         it.append((IC["ruta"], f"{_mil(c['viaje'])}\u00a0km", f"viaje {N.del_(r.away)}"))
     it.append((IC["pito"], c["arbitro"], "árbitro") if c["arbitro"] else (IC["pito"], "", ARB_PEND))
@@ -1378,7 +1379,7 @@ def jugadores_extra(out: dict, db_path, season: str) -> None:
         tiros, goles = [], []
         for t, n, g in trozos:
             p = g[g.x.notna()]
-            tiros += [[round(float(r.x), 1), round(float(r.y), 1), cod.get(r.resultado, "f")]
+            tiros += [[round(float(r.x), 1), round(100 - float(r.y), 1), cod.get(r.resultado, "f")]   # y alta = izquierda de quien ataca: al revés en pantalla
                       + ([_dato_gol(r)] if r.resultado == "gol" else []) for r in p.itertuples()]
             gl = g[g.resultado == "gol"]
             goles += [(int(r.minuto), r, [int(r.minuto) + 1 if r.minuto < 90 else 90, r.rival, r.cuerpo, r.situacion, r.zona,
@@ -2310,7 +2311,7 @@ JS = r"""<script>
   }
   document.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse' && (golOn || ev.target.closest('.fe-mt svg'))) buscaGol(ev); });
   document.addEventListener('pointerdown', buscaGol);
-  addEventListener('scroll', quitaGol, {passive: true});
+  addEventListener('scroll', () => { if (golOn) quitaGol(); }, {passive: true});
   addEventListener('hashchange', quitaGol);
 
   // 44 · comparar con otro jugador: el de la ficha a la izquierda y el elegido a la derecha
@@ -2965,22 +2966,28 @@ COL_JS = r"""<script>
     if (t === 'Previsto y real') t = 'Lo que esperábamos y lo que pasó';   // el bloque del final de la crónica (21/12/2026) es el de ese botón
     const k = c ? [...c.querySelectorAll('.lc-p')].map(x => x.dataset.t).find(x => t.startsWith(x)) || t : t;
     TIT.set(s, k); return k; };
-  const activo = () => [...document.querySelectorAll('.lc-col')].find(c => c.offsetParent);
-  let pend = false;
-  const mira = () => {
-    pend = false;
-    const col = activo(); if (!col) return;
-    if (!col.classList.contains('vis')) { col.classList.add('vis'); cuenta(col.querySelector('.lc-p.on') || col); }
+  const columnas = document.getElementsByClassName('lc-col');   // colección viva
+  const activo = () => { for (const c of columnas) if (c.offsetParent) return c; return null; };
+  let pend = false;      // mientras se desplaza solo tras pulsar una etiqueta, no se toca
+  const lee = s => {
+    if (pend) return null;
+    const col = activo(); if (!col) return null;
     const W = col.closest('.lc-wrap'), secs = [...W.querySelectorAll(W.dataset.sec || '.ax > .axc')];
-    const y = innerHeight * 0.42; let t = null;
-    for (const s of secs) { if (s.getBoundingClientRect().top < y) t = tit(s); }
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && secs.length) t = tit(secs[secs.length - 1]);
+    const y = s.vh * 0.42; let t = null;
+    for (const x of secs) { if (x.getBoundingClientRect().top < y) t = tit(x); }
+    if (s.vh + s.y >= s.alto - 4 && secs.length) t = tit(secs[secs.length - 1]);
     const ps = [...col.querySelectorAll('.lc-p')].map(x => x.dataset.t);
     if (t && !ps.includes(t)) { const i = secs.findIndex(s => tit(s) === t);
       for (let j = i; j >= 0; j--) { const tt = tit(secs[j]); if (ps.includes(tt)) { t = tt; break; } } }
-    pon(col, ps.includes(t) ? t : ps[0]);
+    return [col, ps.includes(t) ? t : ps[0]];
   };
-  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(mira); } }, {passive: true});
+  const pinta = d => {
+    if (!d) return;
+    const [col, t] = d;
+    if (!col.classList.contains('vis')) { col.classList.add('vis'); cuenta(col.querySelector('.lc-p.on') || col); }
+    pon(col, t);
+  };
+  (window.__labSc = window.__labSc || []).push({lee, pinta});
   document.addEventListener('click', ev => {
     const b = ev.target.closest('.lc-ch button'); if (b) {
       const col = b.closest('.lc-col'), t = b.dataset.t;
@@ -2989,7 +2996,7 @@ COL_JS = r"""<script>
       if (s) { if (window.__abreDet) window.__abreDet(s); pend = true; scrollTo({top: s.getBoundingClientRect().top + scrollY - 140, behavior: RM ? 'auto' : 'smooth'}); setTimeout(() => { pend = false; }, 900); }
       return;
     }
-    if (ev.target.closest('.fnav [data-ft="analisis"], .fnav [data-ft="cronica"]')) setTimeout(mira, 80);
+    if (ev.target.closest('.fnav [data-ft="analisis"], .fnav [data-ft="cronica"]')) setTimeout(() => window.LabScroll && window.LabScroll.pide(), 80);
   });
   const reloj = () => document.querySelectorAll('.lc-cd[data-ko]').forEach(c => {
     if (!c.offsetParent) return;

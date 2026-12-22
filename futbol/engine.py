@@ -8,7 +8,7 @@ from . import config, db
 from .dc import DixonColes, markets_from_matrix
 from .evaluate import realized
 from .features import build_features
-from . import bajas, learning, picks, recap
+from . import bajas, fuerza, learning, picks, recap
 from . import markets as mk
 from .ml import STATS, MLModels
 
@@ -138,7 +138,9 @@ def train_and_predict(feats: pd.DataFrame, matches: pd.DataFrame, targets_df: pd
             cache.put("ml-meta", "x", {"sig": sig, "date": str(ref_date), "n": len(train)})
     teams = sorted(set(targets_df.home) | set(targets_df.away))
     dc = DixonColes().fit(matches, ref_date, current_teams=teams)
-    rows = blend(dc_predict(dc, targets_df), ml.predict(targets_df), weights)
+    # córners de Primera: el modelo mezclado con la fuerza de ataque y defensa de cada equipo (futbol/fuerza.py)
+    mlr = fuerza.mezcla(ml.predict(targets_df), targets_df, matches, ref_date)
+    rows = blend(dc_predict(dc, targets_df), mlr, weights)
     return rows, ml, dc
 
 

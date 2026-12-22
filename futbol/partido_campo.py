@@ -17,12 +17,17 @@ esconde. Las dos orientaciones (horizontal y vertical) comparten los mismos elem
 uno y compartido (delegación de eventos); cada ficha se engancha al montarse (`window.__secIni`) o, en las fichas cortas, al
 llegar su bloque (`LabPC.init`). Los datos del reloj van en `data-pc`.
 
+«El gol a tiza» (22/12/2026): en Primera, al reproducir o al tocar un gol, el tiro se dibuja sobre el campo como en una
+pizarra, desde donde se disparó hasta el palo por el que entró (`_tiros_gol`). El JavaScript crea el dibujo la primera vez que
+hace falta. Sin posición segura (propia puerta, Segunda, Liga F) no hay trazo: solo se resalta a quien marca.
+
 Lo usan Primera, Segunda y Liga F: reciben los datos ya normalizados (once, nombres, sistema e `incidencias`).
 """
 from __future__ import annotations
 
 import html
 import json
+import math
 import re
 import unicodedata
 
@@ -135,6 +140,73 @@ def _jugadores(R, xi, names, fm, inc, pids, etq) -> list:
     return P
 
 
+# ------------------------------------------------------------------------------------------------- el gol a tiza
+
+_TIROS: dict = {}      # (base, temporada) → {partido: [(lado del campo, clave del nombre, minuto, x, y, palo)]}
+_PALOS = {"bottom left corner": 0, "top left corner": 0, "bottom right corner": 2, "top right corner": 2,
+          "centre of the goal": 1, "high centre of the goal": 1}
+
+
+def _tiros_gol(R, season: str) -> dict:
+    """Los goles de una temporada con el punto del disparo y por dónde entraron (0 el palo izquierdo de quien tira, 1 el
+    centro, 2 el derecho). La posición sale de `pbp_shots` (x hacia la portería que se ataca; y alta = izquierda de quien
+    ataca) y el palo, de la frase de la narración («to the bottom left corner»). Una sola lectura por temporada."""
+    from . import config
+    clave = (str(config.DB_PATH), season)
+    if clave in _TIROS:
+        return _TIROS[clave]
+    out: dict = {}
+    try:
+        sh = R.db.query("SELECT s.match_id, s.side, s.jugador, s.minuto, s.x, s.y, e.event_id FROM pbp_shots s JOIN espn_events e "
+                        "ON e.match_id = s.match_id WHERE s.season=? AND s.resultado='gol' AND s.x IS NOT NULL AND s.y IS NOT NULL",
+                        (season,))
+    except Exception:
+        sh = None
+    if sh is not None and len(sh):
+        for (mid, eid), g in sh.groupby(["match_id", "event_id"]):
+            try:
+                plays = json.loads((config.RAW_DIR / "espn_pbp" / f"{R_pid(eid)}.json").read_text(encoding="utf-8"))["plays"]
+            except Exception:
+                continue
+            for s in g.itertuples():
+                iguales = [p for p in plays if ("Goal" in p["t"] or p["t"] == "Penalty - Scored") and "Own" not in p["t"]
+                           and not p["t"].startswith("VAR") and (p.get("who") or [None])[0] == s.jugador and p.get("x") == s.x and p.get("y") == s.y]
+                if not iguales:
+                    continue
+                pl = min(iguales, key=lambda p: abs((p.get("sec") or 0) / 60 - s.minuto))
+                f = re.findall(r"(?:to|in) the ([a-z ]*?(?:corner|goal))\b", pl.get("txt") or "")
+                if not f or f[-1] not in _PALOS:
+                    continue
+                # el minuto, el de la narración («90'+3'»), como el del reloj: en la tabla el añadido se queda en 45 o 90
+                out.setdefault(mid, []).append((s.side, _k(s.jugador), _min(pl.get("min")) or math.ceil(s.minuto), round(float(s.x), 1), round(float(s.y), 1), _PALOS[f[-1]]))
+    _TIROS[clave] = out
+    return out
+
+
+def _goles_pc(ev: list, P: list, tiros: list) -> list:
+    """Los goles del reloj: [minuto, «h»/«a», quién marca (su puesto en la lista del campo, o -1)] y, si el tiro casa con
+    seguridad (mismo lado, mismo nombre y un minuto de margen), también x, y, palo."""
+    libres = list(tiros)
+    out = []
+    for z in ev:
+        if z["k"] != "g":
+            continue
+        m, s, q = z["m"], z["s"], _k(z.get("q") or "")
+        lado = "home" if s == "h" else "away"
+        autor = {"home": "away", "away": "home"}[lado] if z.get("pp") else lado
+        idx = next((i for i, p in enumerate(P) if p["sd"] == autor and _k(p["name"]) == q and p["f"] <= m <= p["t"]), -1)
+        g = [m, s, idx]
+        if not z.get("pp"):
+            c = [t for t in libres if t[0] == lado and abs(t[2] - m) <= 1      # «Marc Scuri» y «Marc Scuri Martí» son el mismo
+                 and (t[1] == q or q.startswith(t[1] + " ") or t[1].startswith(q + " "))]
+            if c:
+                t = min(c, key=lambda t: abs(t[2] - m))
+                libres.remove(t)
+                g += [t[3], t[4], t[5]]
+        out.append(g)
+    return out
+
+
 def _marcador_en(goles: list, hasta: int) -> tuple[int, int]:
     h = sum(1 for m, s, *_ in goles if s == "h" and m <= hasta)
     a = sum(1 for m, s, *_ in goles if s == "a" and m <= hasta)
@@ -166,7 +238,7 @@ def _eventos(inc: dict, etq: dict) -> list[dict]:
             t = f"{mn} · Gol de {q}" + (" (de penalti)" if x.get("pen") else "")
             ev.append({"m": m, "s": s, "k": "g", "t": t, "q": q})
         elif k == "pp":
-            ev.append({"m": m, "s": s, "k": "g", "t": f"{mn} · Gol en propia puerta de {q}", "q": q})
+            ev.append({"m": m, "s": s, "k": "g", "t": f"{mn} · Gol en propia puerta de {q}", "q": q, "pp": True})
         elif k == "A":
             ev.append({"m": m, "s": s, "k": "a", "t": f"{mn} · Amarilla a {q}"})
         elif k == "R":
@@ -242,7 +314,8 @@ def _marca_html(g: list) -> str:
     return f"<button type='button' class='pc-rk k-{z['k']}' data-at='{z['m']}' data-tip='{t}' aria-label='{t}' style='--pp:{{p:.4f}}'>{ic}{n}</button>"
 
 
-def bloque_html(R, *, home: str, away: str, score, xi: dict, names: dict, fm: dict, inc: dict, stats: list, pids: dict) -> str:
+def bloque_html(R, *, home: str, away: str, score, xi: dict, names: dict, fm: dict, inc: dict, stats: list, pids: dict,
+                tiros: list | None = None) -> str:
     """El bloque entero (sin título): campo + cifras, reloj y «Los cambios». Vacío si no hay once de los dos."""
     from . import crests
     if not (xi and len(xi.get("home") or []) >= 9 and len(xi.get("away") or []) >= 9):
@@ -254,7 +327,7 @@ def bloque_html(R, *, home: str, away: str, score, xi: dict, names: dict, fm: di
     fin = (int(score[0]), int(score[1])) if score else (0, 0)
     T = max([90] + [z["m"] for z in ev] + [p["f"] for p in P])
     T = min(T, 130)
-    goles = [[z["m"], z["s"]] for z in ev if z["k"] == "g"]
+    goles = _goles_pc(ev, P, tiros or [])
     kh, ka = crests.kits_for(home, away)
     gh, ga = R._gk_colors(kh, ka)
     estilo = f"--kh:{_kit_bg(kh)};--ka:{_kit_bg(ka)};--gh:{_hex(gh)};--ga:{_hex(ga)}"
@@ -265,7 +338,9 @@ def bloque_html(R, *, home: str, away: str, score, xi: dict, names: dict, fm: di
            f"<span class='a'><em>{e(str(sist('away')))}</em><b>{e(R.nombres.corto(away))}</b>{crests.img(away, 22)}</span></div>")
     tv = lambda t, sd: f"<div class='pc-tv {sd}'>{crests.img(t, 22)}<b>{e(R.nombres.corto(t))}</b><em>{e(str(sist('home' if sd == 'h' else 'away')))}</em></div>"
     ley = ("<p class='pc-leg'><span><i class='pc-bl'></i>Gol</span><span><i class='pc-cd y'></i>Amarilla</span><span><i class='pc-cd r'></i>Roja</span>"
-           "<span><b class='pc-n md'>7</b>Nota</span><span><i class='pc-en'>▲</i>Entra (minuto)</span></p>")
+           "<span><b class='pc-n md'>7</b>Nota</span><span><i class='pc-en'>▲</i>Entra (minuto)</span>"
+           + ("<span><svg class='pc-lt' viewBox='0 0 34 14' aria-hidden='true'><path d='M5 10Q17 1 30 5'/><path d='M2 7l6 6M8 7l-6 6'/></svg>"
+              "Desde dónde se disparó</span>" if any(len(g) > 3 for g in goles) else "") + "</p>")
     campo = (f"<div class='pc-pw'>{cab}{tv(away, 'a')}<div class='pc-pitch' role='group' aria-label='Los dos onces en el campo'><div class='pc-fi'>{jug}</div></div>{tv(home, 'h')}</div>")
     cif = (f"<aside class='pc-st' aria-label='Cifras del partido'><small class='pc-fin'>Al final del partido</small><div class='pc-sth'><span class='h'>{crests.img(home, 22)}<b>{e(R.nombres.corto(home))}</b></span>"
            f"<span class='a'><b>{e(R.nombres.corto(away))}</b>{crests.img(away, 22)}</span></div>{_stats_html(stats)}</aside>" if stats else "")
@@ -335,7 +410,8 @@ def bloque_partido(R, r) -> str:
     pids = {n: R_pid(i) for n, i in zip(ps.player, ps.player_id) if i == i}
     pids.update({(sd, n): R_pid(i) for n, i, sd in zip(ps.player, ps.player_id, ps.side) if i == i})
     return bloque_html(R, home=r.home, away=r.away, score=(int(r.fthg), int(r.ftag)), xi=X[0], names=X[1], fm=X[2],
-                       inc=R.incidencias(r.match_id), stats=cifras(r), pids=pids)
+                       inc=R.incidencias(r.match_id), stats=cifras(r), pids=pids,
+                       tiros=_tiros_gol(R, r.match_id[:7]).get(r.match_id))
 
 
 def bloque_lf(R, x, r: dict, inc: dict) -> str:
@@ -430,6 +506,18 @@ CSS = """
 .pc-leg { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin: 10px 0 0; font: 700 11px var(--etiqueta, var(--display)); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .pc-leg span { display: inline-flex; align-items: center; gap: 6px; } .pc-leg .pc-bl { width: 15px; height: 15px; } .pc-leg .pc-cd { width: 9px; height: 13px; }
 .pc-leg .pc-n { position: static; font-size: 9px; width: 17px; height: 17px; border-radius: 50%; padding: 0; } .pc-leg .pc-en { font-style: normal; display: inline-flex; align-items: center; padding: 2px 5px; border-radius: 6px; box-shadow: 0 0 0 1px rgba(0,0,0,.25); color: #1e7a3c; font-size: 8px; }
+/* «El gol a tiza»: el dibujo va sobre el césped y debajo de los jugadores */
+.pc-tz { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pc-tz path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pc-tz .so { stroke: rgba(6,32,16,.5); stroke-width: 6; }
+.pc-tz .ti { stroke: #f0b23e; stroke-width: 3.8; }
+.pc-tz .gr { stroke: #ffe9bd; stroke-width: 1; opacity: .85; }
+.pc-tz .red { stroke: #fff; stroke-width: 1.8; opacity: 0; }
+.pc-tz .bal circle { fill: #fff; stroke: #12263a; stroke-width: 1.6; } .pc-tz .bal circle + circle { fill: #12263a; stroke: none; }
+.pc-p > i.pc-aro { position: absolute; left: 50%; top: 50%; width: 1.7em; height: 1.7em; margin: -.85em 0 0 -.85em; box-sizing: border-box; border: 3px solid #f0b23e; border-radius: 50% !important; pointer-events: none; }
+.pc-ct { transform-origin: left center; }
+.pc-leg .pc-lt { width: 34px; height: 16px; padding: 1px 0; background: #2f7a45; fill: none; stroke: #f0b23e; stroke-width: 2; stroke-linecap: round; }
+.pc-leg .pc-lt path:first-child { stroke-dasharray: 4 4; }
 /* en estrecho, el campo se pone en vertical: el local abajo atacando hacia arriba */
 @container (max-width: 559px) {
   .pc-pitch { aspect-ratio: 360 / 540; --s: 8.3cqw; --nm: 11px; max-width: 420px; margin: 0 auto; background-image: url("data:image/svg+xml,__GV__"); }
@@ -482,7 +570,7 @@ html body .pc-rk { border-radius: 50% !important; }
 .pc-sl input::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--pc-amb); border: 4px solid var(--pc-navy); }
 .pc-hl { position: absolute; top: 4px; bottom: 4px; width: 0; border-left: 2px dashed rgba(240,178,62,.95); z-index: 2; pointer-events: none; left: calc(var(--pad) + (100% - 2 * var(--pad)) * var(--pp)); }
 .pc-tks { position: relative; height: 18px; }
-.pc-tk { position: absolute; top: 0; transform: translateX(-50%); font: 500 10.5px var(--display); color: #7c8896; left: calc(var(--pad) + (100% - 2 * var(--pad)) * var(--pp)); white-space: nowrap; }
+.pc-tk { position: absolute; top: 0; transform: translateX(-50%); font: 500 10.5px var(--display); color: #5a6673; left: calc(var(--pad) + (100% - 2 * var(--pad)) * var(--pp)); white-space: nowrap; }
 .pc-tk.ht { font-weight: 700; color: var(--pc-navy); } .pc-tk.ht::after { content: " · descanso"; }
 /* «Los cambios» se ilumina con el reloj */
 .elp .lu-cb { margin: 0; }
@@ -491,6 +579,7 @@ html body .pc-rk { border-radius: 50% !important; }
   box-shadow: 0 10px 24px -8px rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .12s; text-align: left; } .pc-tip.on { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .pc-mk:not([hidden]) { animation: pc-pop .28s backwards; } .pc-p.sub:not([hidden]) { animation: pc-in .3s backwards; }
+  .pc-p > i.pc-aro { animation: pc-aro .4s cubic-bezier(.3,1.5,.5,1) backwards; } @keyframes pc-aro { from { transform: scale(.4); opacity: 0; } }
   @keyframes pc-pop { from { transform: scale(.2); opacity: 0; } } @keyframes pc-in { from { opacity: 0; transform: translate(-50%, -50%) scale(.6); } }
 }
 @media (max-width: 860px) { .pc-top { grid-template-columns: minmax(0, 1fr); } }
@@ -512,7 +601,7 @@ JS = r"""<script>
 (() => {   /* 21/12/2026 · «El partido»: el reloj, uno solo para todas las fichas (delegación de eventos); cada ficha se engancha al montarse */
   const ST = new WeakMap(); let tip = null, tt = 0;
   const $ = (r, s) => [...r.querySelectorAll(s)];
-  const pad = n => n;
+  const QUIETO = matchMedia("(prefers-reduced-motion: reduce)");
   function layout(root) {      /* los iconos del reloj que se pisan, uno encima de otro (depende del ancho) */
     const s = ST.get(root); if (!s) return;
     const px = parseFloat(getComputedStyle(s.trk).getPropertyValue("--pad")) || 18, T = s.D.T;
@@ -526,6 +615,13 @@ JS = r"""<script>
       });
       row.style.setProperty("--rh", (Math.max(ult.length, 1) * 38 + 6) + "px");
     });
+    mide(root);
+  }
+  function mide(root) {        /* el campo en horizontal o en vertical: se mide aquí, no en cada paso del reloj */
+    const s = ST.get(root), w = s.campo.clientWidth, h = s.campo.clientHeight; if (!w) return;
+    const v = h > w; if (s.vert === v) return;
+    const antes = s.vert; s.vert = v;
+    if (antes !== undefined) { stop(s); if (s.svg) { s.svg.remove(); s.svg = null; } limpia(s); s.key = ""; render(root, s.m); }
   }
   function init(top) {
     const base = top && top.querySelectorAll ? top : document;
@@ -533,31 +629,171 @@ JS = r"""<script>
     raices.forEach(root => {
       if (ST.has(root) || !root.querySelector(".pc-sl input")) return;
       let D; try { D = JSON.parse(root.dataset.pc); } catch (e) { return; }
-      const s = { D, m: D.T, timer: null, trk: root.querySelector(".pc-trk"), inp: root.querySelector(".pc-sl input"), ct: root.querySelector(".pc-ct"), ce: root.querySelector(".pc-ce"),
-        btn: root.querySelector(".pc-play"), pls: $(root, ".pc-p"), mks: $(root, ".pc-mk"), cc: $(root, ".lu-cb li[data-at]"), rk: $(root, ".pc-rk"), filas: $(root, ".pc-mr") };
+      const de = (el, k) => +el.dataset[k];
+      const s = { D, m: D.T, timer: null, playing: false, seq: null, key: "", puestos: [],
+        trk: root.querySelector(".pc-trk"), inp: root.querySelector(".pc-sl input"), ct: root.querySelector(".pc-ct"), ce: root.querySelector(".pc-ce"),
+        campo: root.querySelector(".pc-pitch"), btn: root.querySelector(".pc-play"), filas: $(root, ".pc-mr"),
+        pls: $(root, ".pc-p").map(el => ({ el, f: de(el, "f"), o: de(el, "o"), r: el.dataset.r ? +el.dataset.r : null, v: !el.hidden, x: false })),
+        mks: $(root, ".pc-mk").map(el => ({ el, at: de(el, "at"), v: !el.hidden })),
+        cc: $(root, ".lu-cb li[data-at]").map(el => ({ el, at: de(el, "at"), v: false })),
+        rk: $(root, ".pc-rk").map(el => ({ el, at: de(el, "at"), v: false })) };
       s.lab = s.btn.querySelector("span");
+      const tips = new Map(); s.rk.forEach(k => tips.set(k.at, (tips.has(k.at) ? tips.get(k.at) + "\n" : "") + k.el.dataset.tip));
+      s.tips = tips; s.mins = [...tips.keys()].sort((a, b) => a - b);
       ST.set(root, s); root.classList.add("pc-js");
       render(root, D.T);
-      if ("ResizeObserver" in window) new ResizeObserver(() => layout(root)).observe(s.trk); else layout(root);
+      if ("ResizeObserver" in window) { const ro = new ResizeObserver(() => layout(root)); ro.observe(s.trk); ro.observe(s.campo); } else layout(root);
     });
   }
-  function render(root, m) {
+  const txt = (s, k, el, v) => { if (s[k] !== v) { s[k] = v; el.textContent = v; } };
+  function marcador(s, m, h, a) {   /* si la narración no trae todos los goles, a mitad de partido no se enseña un marcador falso */
+    const sc = h + "–" + a;
+    txt(s, "tct", s.ct, m === 0 ? "Inicio" + (s.D.ok ? " · 0–0" : "") : m >= s.D.T ? "Final · " + sc : m + "'" + (s.D.ok ? " · " + sc : ""));
+  }
+  function puestos(s, m) {          /* los goles cuyo trazo se queda a la vista: los del último minuto con gol, hasta 4 después */
+    if (m >= s.D.T) return [];
+    let u = -1; s.D.g.forEach(g => { if (g[0] <= m && g[0] > u) u = g[0]; });
+    return u < 0 || m - u > 4 ? [] : s.D.g.map((g, i) => g[0] === u ? i : -1).filter(i => i >= 0);
+  }
+  function render(root, m, sinTrazo) {
     const s = ST.get(root), D = s.D; m = Math.max(0, Math.min(D.T, +m || 0)); s.m = m;
     let h = 0, a = 0; D.g.forEach(g => { if (g[0] <= m) g[1] === "h" ? h++ : a++; });
     if (m >= D.T) { h = D.f[0]; a = D.f[1]; }
-    const sc = h + "–" + a;
-    /* si la narración no trae todos los goles, a mitad de partido no se enseña un marcador que sería falso */
-    s.ct.textContent = m === 0 ? "Inicio" + (D.ok ? " · 0–0" : "") : m >= D.T ? "Final · " + sc : m + "'" + (D.ok ? " · " + sc : "");
-    s.pls.forEach(p => { p.hidden = !(m >= +p.dataset.f && m < +p.dataset.o); if (p.dataset.r) p.classList.toggle("exp", m >= +p.dataset.r); });
-    s.mks.forEach(k => { k.hidden = m < +k.dataset.at; });
-    s.cc.forEach(c => c.classList.toggle("on", m >= +c.dataset.at));
-    s.rk.forEach(k => k.classList.toggle("past", m >= +k.dataset.at));
-    let ult = null; s.rk.forEach(k => { if (+k.dataset.at <= m && (ult === null || +k.dataset.at >= ult)) ult = +k.dataset.at; });
-    s.ce.textContent = ult === null ? "Salen los onces iniciales" : s.rk.filter(k => +k.dataset.at === ult).map(k => k.dataset.tip).join("\n");
+    marcador(s, m, h, a);
+    s.pls.forEach(p => {
+      const v = m >= p.f && m < p.o; if (v !== p.v) { p.v = v; p.el.hidden = !v; }
+      if (p.r !== null) { const x = m >= p.r; if (x !== p.x) { p.x = x; p.el.classList.toggle("exp", x); } }
+    });
+    s.mks.forEach(k => { const v = m >= k.at; if (v !== k.v) { k.v = v; k.el.hidden = !v; } });
+    s.cc.forEach(c => { const v = m >= c.at; if (v !== c.v) { c.v = v; c.el.classList.toggle("on", v); } });
+    s.rk.forEach(k => { const v = m >= k.at; if (v !== k.v) { k.v = v; k.el.classList.toggle("past", v); } });
+    let u = null; for (const t of s.mins) { if (t <= m) u = t; else break; }
+    txt(s, "tce", s.ce, u === null ? "Salen los onces iniciales" : s.tips.get(u));
     s.inp.value = m; s.inp.style.setProperty("--f", (m / D.T * 100) + "%");
-    s.inp.setAttribute("aria-valuetext", (m >= D.T ? "Final" : "Minuto " + m) + (D.ok || m >= D.T ? ", marcador " + sc : ""));
+    s.inp.setAttribute("aria-valuetext", (m >= D.T ? "Final" : "Minuto " + m) + (D.ok || m >= D.T ? ", marcador " + h + "–" + a : ""));
+    const g = sinTrazo ? [] : puestos(s, m), key = g.join();
+    if (key !== s.key) { fija(s, g); s.key = key; }
   }
-  function stop(s) { if (s.timer) { clearInterval(s.timer); s.timer = null; } s.lab.textContent = "Ver el partido"; }
+
+  /* ---- «El gol a tiza»: un SVG por campo, que se crea la primera vez que hace falta ---- */
+  const NS = "http://www.w3.org/2000/svg";
+  const nodo = (tag, at, padre) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); if (padre) padre.appendChild(n); return n; };
+  function lienzo(s) {
+    if (s.vert === undefined) s.vert = s.campo.clientHeight > s.campo.clientWidth;
+    if (!s.svg) {
+      s.svg = nodo("svg", { "class": "pc-tz", viewBox: s.vert ? "0 0 360 540" : "0 0 760 500", preserveAspectRatio: "none", "aria-hidden": "true", focusable: "false" });
+      s.campo.insertBefore(s.svg, s.campo.firstChild);
+    }
+    return s.svg;
+  }
+  function limpia(s) {          /* quita trazos, balón, red y aros */
+    if (s.svg) s.svg.textContent = "";
+    s.puestos.forEach(el => el.remove()); s.puestos = [];
+  }
+  /* x: hacia la portería que se ataca (0-100); y: alta, a la izquierda de quien ataca (comprobado con la narración) */
+  function punto(s, local, x, y) {
+    if (s.vert) return local ? [10 + (100 - y) * 3.4, 10 + (100 - x) * 5.2] : [10 + y * 3.4, 10 + x * 5.2];
+    return local ? [20 + x * 7.2, 22 + (100 - y) * 4.56] : [20 + (100 - x) * 7.2, 22 + y * 4.56];
+  }
+  function curva(s, g) {       /* de donde se dispara al palo: casi recta de cerca, abierta de lejos o de lado (en metros) */
+    const local = g[1] === "h", x = g[3], y = g[4], ty = [54.2, 50, 45.8][g[5]];
+    const ax = x * 1.05, ay = y * .68, bx = 101.3 * 1.05, by = ty * .68, dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy) || 1;
+    const amp = d < 12 ? .02 : Math.min(.16, .03 + (d - 12) / 160 + Math.abs(y - 50) / 300);
+    let nx = -dy / d, ny = dx / d;
+    const fuera = Math.abs(ay - 34) > 2 ? ay - 34 : (34 - by) || 1;
+    if (ny * fuera < 0) { nx = -nx; ny = -ny; }
+    const cx = (ax + bx) / 2 + nx * amp * d, cy = (ay + by) / 2 + ny * amp * d;
+    const P0 = punto(s, local, x, y), P1 = punto(s, local, cx / 1.05, cy / .68), P2 = punto(s, local, 101.3, ty);
+    const pts = [], lon = [0];
+    for (let i = 0; i <= 60; i++) {
+      const t = i / 60, u = 1 - t;
+      pts.push([u * u * P0[0] + 2 * u * t * P1[0] + t * t * P2[0], u * u * P0[1] + 2 * u * t * P1[1] + t * t * P2[1]]);
+      if (i) lon.push(lon[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    }
+    const L = lon[60];
+    const en = l => { let i = 1; while (i < 60 && lon[i] < l) i++; const f = (l - lon[i - 1]) / ((lon[i] - lon[i - 1]) || 1);
+      return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f]; };
+    return { L, en, P0, P2, dir: s.vert ? [0, local ? -1 : 1] : [local ? 1 : -1, 0] };
+  }
+  const pt = p => p[0].toFixed(1) + " " + p[1].toFixed(1);
+  function trazo(s, g) {       /* las rayas de tiza, una a una (para dibujarlas solo se cambia su opacidad) y la cruz */
+    const c = curva(s, g), caja = nodo("g", {}, lienzo(s)), rayas = [];
+    const [x, y] = c.P0, cruz = "M" + pt([x - 7, y - 7]) + "L" + pt([x + 7, y + 7]) + "M" + pt([x + 7, y - 6.5]) + "L" + pt([x - 6.5, y + 7]);
+    nodo("path", { "class": "so", d: cruz }, caja); nodo("path", { "class": "ti", d: cruz }, caja);
+    nodo("path", { "class": "gr", d: cruz, transform: "translate(.8 -1.1)" }, caja);
+    const paso = 16, raya = 9;
+    for (let l = 11; l < c.L - 2; l += paso) {
+      const fin = Math.min(c.L, l + raya), a = c.en(l), m = c.en((l + fin) / 2), b = c.en(fin), d = "M" + pt(a) + "L" + pt(m) + "L" + pt(b);
+      const r = nodo("g", {}, caja);
+      nodo("path", { "class": "so", d }, r); nodo("path", { "class": "ti", d }, r);
+      nodo("path", { "class": "gr", d: "M" + pt(c.en(l + 1.5)) + "L" + pt(c.en(Math.max(l + 1.5, fin - 2))), transform: "translate(.8 -1.1)" }, r);
+      rayas.push({ el: r, at: l / c.L, v: true });
+    }
+    return { c, caja, rayas };
+  }
+  function aro(s, i) {
+    const p = s.D.g[i][2]; if (p < 0 || !s.pls[p]) return null;
+    const el = document.createElement("i"); el.className = "pc-aro"; el.setAttribute("aria-hidden", "true");
+    s.pls[p].el.appendChild(el); s.puestos.push(el); return el;
+  }
+  function fija(s, goles) {    /* los trazos quietos */
+    limpia(s);
+    goles.forEach(i => { if (s.D.g[i].length > 3) trazo(s, s.D.g[i]); if (QUIETO.matches) aro(s, i); });
+  }
+  function golpe(s) { if (s.ct.animate) s.ct.animate([{ transform: "scale(1)" }, { transform: "scale(1.2)", offset: .35 }, { transform: "scale(1)" }], { duration: 480, easing: "ease-out" }); }
+  function uno(s, i, q, goles) {      /* un gol: aro en quien marca, golpe del marcador y, si se sabe desde dónde, trazo, balón y red */
+    const g = s.D.g[i];
+    s.puestos.forEach(el => el.remove()); s.puestos = [];
+    aro(s, i);
+    if (s.D.ok) { let h = 0, a = 0; s.D.g.forEach((z, j) => { if (z[0] < g[0] || (z[0] === g[0] && (j <= i || goles.indexOf(j) < 0))) z[1] === "h" ? h++ : a++; }); marcador(s, g[0], h, a); }
+    golpe(s);
+    if (g.length < 4) return;
+    const { c, rayas } = trazo(s, g);
+    rayas.forEach(r => { r.v = false; r.el.style.opacity = 0; });
+    const bal = nodo("g", { "class": "bal", transform: "translate(" + pt(c.P0) + ")" }, s.svg);
+    nodo("circle", { r: 7.5 }, bal); nodo("circle", { r: 2.4 }, bal);
+    let t0 = 0;
+    const cuadro = now => {
+      t0 = t0 || now; const k = Math.min(1, (now - t0) / 550), e = 1 - Math.pow(1 - k, 1.6);
+      rayas.forEach(r => { if (!r.v && r.at <= e) { r.v = true; r.el.style.opacity = 1; } });
+      bal.setAttribute("transform", "translate(" + pt(c.en(c.L * e)) + ")");
+      if (k < 1) { q.raf = requestAnimationFrame(cuadro); return; }
+      const [x, y] = c.P2, [ux, uy] = c.dir;
+      [7, 12, 18].forEach((r, n) => {
+        const arco = nodo("path", { "class": "red", d: "M" + pt([x - uy * r, y + ux * r]) + "Q" + pt([x + ux * r * 1.5, y + uy * r * 1.5]) + " " + pt([x + uy * r, y - ux * r]) }, s.svg);
+        arco.style.transformOrigin = x + "px " + y + "px";
+        if (arco.animate) arco.animate([{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "scale(1)", offset: .35 }, { opacity: 0, transform: "scale(1.25)" }],
+                                       { duration: 620, delay: n * 90, easing: "ease-out" });
+      });
+      if (bal.animate) q.anims.push(bal.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, delay: 500, fill: "forwards" }));
+    };
+    q.raf = requestAnimationFrame(cuadro);
+  }
+  function secuencia(s, goles, fin) {   /* uno detrás de otro, un segundo y medio cada uno */
+    const q = s.seq = { t: 0, raf: 0, anims: [] }; let n = 0;
+    const sig = () => {
+      cancelAnimationFrame(q.raf);
+      if (s.svg) s.svg.querySelectorAll(".bal, .red").forEach(el => el.remove());
+      if (n >= goles.length) { s.seq = null; s.puestos.forEach(el => el.remove()); s.puestos = []; if (fin) fin(); return; }
+      uno(s, goles[n++], q, goles); q.t = setTimeout(sig, 1500);
+    };
+    sig();
+  }
+  function stop(s) {           /* corta el reloj y cualquier gol a medias */
+    if (s.timer) { clearTimeout(s.timer); s.timer = null; }
+    const cortado = !!s.seq || s.key === "tocado";
+    if (s.seq) { clearTimeout(s.seq.t); cancelAnimationFrame(s.seq.raf); s.seq.anims.forEach(a => a.cancel()); s.seq = null; if (s.ct.getAnimations) s.ct.getAnimations().forEach(a => a.cancel()); }
+    if (cortado) { limpia(s); s.key = ""; }       /* los trazos quietos no se tocan: se redibujan solo si cambian */
+    s.playing = false; txt(s, "tlab", s.lab, "Ver el partido");
+  }
+  function paso(root, s) {
+    const m = s.m + 1, goles = QUIETO.matches ? [] : s.D.g.map((g, i) => g[0] === m ? i : -1).filter(i => i >= 0);
+    const sigue = () => { if (s.m >= s.D.T) { stop(s); render(root, s.m); } else s.timer = setTimeout(() => paso(root, s), 130); };
+    render(root, m, goles.length > 0);
+    if (!goles.length) return sigue();
+    s.timer = null;
+    secuencia(s, goles, () => { s.key = goles.join(); sigue(); });
+  }
   function show(el) {
     const t = el.getAttribute("data-tip"); if (!t) return;
     if (!tip) { tip = document.createElement("div"); tip.className = "pc-tip"; tip.setAttribute("aria-hidden", "true"); document.body.appendChild(tip); }
@@ -569,21 +805,30 @@ JS = r"""<script>
   const hide = () => { if (tip) tip.classList.remove("on"); };
   document.addEventListener("input", ev => {
     const i = ev.target.closest && ev.target.closest(".pc-sl input"); if (!i) return;
-    const root = i.closest(".elp"), s = ST.get(root); if (!s) return; stop(s); render(root, i.value);
+    const root = i.closest(".elp"), s = ST.get(root); if (!s) return; const v = i.value; stop(s); render(root, v);
   });
   document.addEventListener("click", ev => {
     const t = ev.target.closest ? ev.target : null; if (!t) return;
     const b = t.closest(".pc-play");
     if (b) {
       const root = b.closest(".elp"), s = ST.get(root); if (!s) return;
-      if (s.timer) { stop(s); return; }
-      let m = s.m >= s.D.T ? 0 : s.m; render(root, m); s.lab.textContent = "Parar";
-      s.timer = setInterval(() => { m++; render(root, m); if (m >= s.D.T) stop(s); }, 130);
+      if (s.playing) { stop(s); render(root, s.m); return; }
+      const desde = s.m >= s.D.T ? 0 : s.m; stop(s); render(root, desde);
+      s.playing = true; txt(s, "tlab", s.lab, "Parar"); s.timer = setTimeout(() => paso(root, s), 130);
       return;
     }
     const k = t.closest(".pc-rk");
     if (k) {
-      const root = k.closest(".elp"), s = ST.get(root); if (s) { stop(s); render(root, k.dataset.at); }
+      const root = k.closest(".elp"), s = ST.get(root);
+      if (s) {
+        const m = +k.dataset.at, lado = k.parentElement.classList.contains("h") ? "h" : "a";
+        const goles = k.classList.contains("k-g") ? s.D.g.map((g, i) => g[0] === m && g[1] === lado ? i : -1).filter(i => i >= 0) : [];
+        stop(s); render(root, m, goles.length > 0);
+        if (goles.length) {        /* ese gol, dibujado otra vez; se queda puesto hasta que se mueva el reloj */
+          s.key = "tocado";
+          if (QUIETO.matches) fija(s, goles); else secuencia(s, goles, null);
+        }
+      }
       show(k); clearTimeout(tt); tt = setTimeout(hide, 3500); return;
     }
     if (!t.closest("[data-tip]")) hide();
@@ -592,7 +837,7 @@ JS = r"""<script>
   document.addEventListener("pointerout", ev => { if (ev.target.closest && ev.target.closest(".elp [data-tip]")) hide(); });
   document.addEventListener("focusin", ev => { const el = ev.target.closest && ev.target.closest(".pc-rk"); if (el) show(el); });
   document.addEventListener("focusout", ev => { if (ev.target.closest && ev.target.closest(".pc-rk")) hide(); });
-  addEventListener("scroll", hide, { passive: true });
+  addEventListener("scroll", () => { if (tip && tip.classList.contains("on")) hide(); }, { passive: true });
   window.LabPC = { init, render: (root, m) => { if (ST.has(root)) render(root, m); } };
   init(document); (window.__secIni = window.__secIni || []).push(init);      /* fichas que se montan al abrirlas */
 })();

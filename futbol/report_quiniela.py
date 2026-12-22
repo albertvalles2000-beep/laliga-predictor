@@ -427,7 +427,8 @@ def _q_jornadas() -> list[dict]:
             fin = (bool(x.get("final")) or de_bd or (viejo and real is not None)) if j else real is not None
             mid_, liga_ = mid_of(x["local"], x["visitante"], d)
             rows.append({**x, "p": pr, "signo": signo, "real": real, "final": fin, "mid": mid_, "liga": liga_,
-                         "href": href(x["local"], x["visitante"], d), "ko": ko_})
+                         "href": href(x["local"], x["visitante"], d), "ko": ko_,
+                         "tab": {"p": br.get("p"), "signo": br.get("signo")} if br else {}})
         mk = next((k for k, v in asign.items() if v == d), None)
         res_ = None
         if B is not None:
@@ -479,6 +480,16 @@ def mia_analisis(j: dict) -> str:
     if not mia:
         return ""
     filas = [r for r in j["filas"] if r["n"] <= 14]
+    # 22/12/2026: el análisis mide contra lo que había delante al rellenarla (las probabilidades y los signos del tablero
+    # publicado), no contra las recalculadas después; sin tablero guardado, como antes
+    nota = ""
+    if j.get("con_tablero"):
+        if any(a and r.get("p") and any(abs(round(100 * x) - round(100 * y)) >= 1 for x, y in zip(a, r["p"]))
+               for r in filas for a in [r["tab"].get("p")]):
+            nota = ("<p class='qa-n'>Las cifras de aquí son las de cuando salió la Quiniela; las de la tabla, las de justo antes "
+                    "de cada partido.</p>")
+        filas = [{**r, "p": r["tab"].get("p"), "signo_pub": r["tab"].get("signo")} for r in filas]
+    distinto = lambda r: bool(r.get("signo_pub")) and set(mia[r["n"] - 1]) != set(r["signo_pub"])
     pct_ = lambda v: f"{100 * v:.0f} %"
     nom = lambda r: f"{r['n']}. {_nq(r['local'])}–{_nq(r['visitante'])}"
     jug = [r for r in filas if r.get("final") and r.get("real")]
@@ -541,6 +552,9 @@ def mia_analisis(j: dict) -> str:
         elif top and top not in sg:
             tu = f"Te separaste del análisis: tu {e(sg)} tenía un {pct_(p_tuyo)} y el análisis prefería el {top}."
             cls = "sep"
+        elif p_tuyo is not None and distinto(r):
+            tu = f"Te separaste del análisis: tu {e(sg)} tenía un {pct_(p_tuyo)} y el análisis llevaba {e(r['signo_pub'])}."
+            cls = "sep"
         else:
             tu = "Tu signo seguía al análisis; salió lo menos probable." if p_tuyo is not None else "Sin probabilidad de este partido."
             cls = "az"
@@ -559,7 +573,10 @@ def mia_analisis(j: dict) -> str:
     if gast:
         tips.append("<b>Dobles poco útiles</b>: doblar un partido con un favorito del 60 % o más aporta poco; "
                     + ", ".join(f"{e(nom(r))} ({pct_(max(r['p']))})" for r in gast[:3]) + ".")
-    sep = [r for r in jug if r.get("p") and "1X2"[int(np.argmax(r["p"]))] not in mia[r["n"] - 1]]
+    if j.get("con_tablero"):
+        sep = [r for r in jug if distinto(r)]
+    else:
+        sep = [r for r in jug if r.get("p") and "1X2"[int(np.argmax(r["p"]))] not in mia[r["n"] - 1]]
     if sep:
         okk = sum(1 for r in sep if r in ok)
         tips.append(f"<b>Separarte del análisis</b>: lo hiciste en {_l9(len(sep))} partido{'s' if len(sep) != 1 else ''} y acertaste {_l9(okk, 'uno')}. "
@@ -575,7 +592,7 @@ def mia_analisis(j: dict) -> str:
     if com:   # fuera las frases con lo que hizo nuestra propuesta (sin recuentos nuestros en público)
         import re as _re
         com = " ".join(x for x in _re.split(r"(?<=[.!?])\s+", com) if "propuesta del análisis" not in x.lower() and "nuestra propuesta" not in x.lower())
-    return ("<section class='qa'><h3>Análisis de tu quiniela</h3>" + stats + (f"<ul>{''.join(li)}</ul>" if li else "")
+    return ("<section class='qa'><h3>Análisis de tu quiniela</h3>" + nota + stats + (f"<ul>{''.join(li)}</ul>" if li else "")
             + fallos_html + tips_html
             + (f"<div class='tk-c'><b>Comentario del análisis</b><p>{e(com)}</p></div>" if com else "") + "</section>")
 
@@ -860,6 +877,7 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
 .qsc.live {{ color: #d50f25; }}
 .qa {{ margin-top: 14px; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-top: 4px solid #d50f25; }}
 .qa h3 {{ margin: 0 0 12px; font: 700 15px var(--display); text-transform: uppercase; letter-spacing: .04em; color: #a01818; }}
+.qa-n {{ margin: -4px 0 12px; font-size: 13.5px; line-height: 1.5; color: var(--muted); text-align: justify; }}
 .qa-s {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }}
 .qa-s > div {{ display: grid; gap: 2px; padding: 10px 12px; background: #fbf6f6; }}
 .qa-s b {{ font: 700 28px/1 var(--display); color: var(--navy); }} .qa-s b small {{ font-size: 15px; color: var(--muted); }}
@@ -993,8 +1011,8 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
   .qrow.pleno .qbx, .qbx.pl {{ grid-column: 2 / -1; display: grid; grid-template-columns: repeat(4, 1fr) 6px repeat(4, 1fr); max-width: 260px; justify-self: end; margin-top: 6px; }}
   .me {{ grid-column: 2 / -1; justify-self: end; margin-top: 4px; }} .me.e {{ display: none; }}
   /* 21/12/2026: con tu quiniela, «Tú» es una columna más: un partido, una línea */
-  .qrow.mine {{ grid-template-columns: 16px minmax(0, 1fr) 28px minmax(0, 1fr) 32px 88px 30px; gap: 0 4px; }}
-  .qrow.mine .me {{ grid-column: auto; justify-self: stretch; margin-top: 0; }} .qrow.mine .me b {{ width: auto; padding: 3px 0; font-size: 13px; }}
+  .qrow.mine {{ grid-template-columns: 16px minmax(0, 1fr) 28px minmax(0, 1fr) 30px 84px 34px; gap: 0 4px; }}
+  .qrow.mine .me {{ grid-column: auto; justify-self: stretch; margin-top: 0; }} .qrow.mine .me b {{ flex: 1; width: auto; min-width: 0; padding: 3px 0; font-size: 13px; }}
   .qrow.mine .me.e {{ display: block; visibility: hidden; }} .qrow.mine .qt b {{ font-size: 12.5px; }}
   .qrow.mine.pleno .me {{ grid-column: 2 / -1; justify-self: center; margin-top: 6px; display: flex; gap: 8px; }} .qrow.mine.pleno .me b {{ width: 60px; }} .qrow.mine.pleno .me.e {{ display: none; }} }}
 @media (max-width: 600px) {{
@@ -1004,6 +1022,9 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
 }}
 /* colores oficiales de la Quiniela: rojo sobre blanco, sin el azul del resto del panel (11/12/2026) */
 html:root {{ --accent: #c8102e; --accent-ink: #fff; }}
+/* la cabecera roja subía 32 px cuando el contenido solo deja 22 px: la barra fija le comía el borde de arriba (22/12/2026) */
+.vst.vst-q {{ margin-top: -22px; }}
+@media (max-width: 600px) {{ .vst.vst-q .vst-in {{ padding-top: 18px; }} }}
 .view > section > .sec-head h2, section > .sec-head h2 {{ font-family: var(--titular) !important; font-weight: 400 !important; letter-spacing: .02em; text-transform: uppercase; }}
 .view > section > .sec-head h2::before {{ background: #d50f25 !important; }}
 td.l a, .qtab a, .qtab2 a, .qp-r .pt a {{ color: inherit; text-decoration: none; border-radius: 3px; transition: background-color .15s, box-shadow .15s; }}
