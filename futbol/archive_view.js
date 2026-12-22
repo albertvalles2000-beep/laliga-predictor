@@ -82,6 +82,8 @@
         <div class="stat"><span class="v">${rok}/${rng.filter(x => x.h !== 2).length}</span><span class="l">estadísticas dentro del margen amplio</span></div></div>`, body, n: items.length};
   }
 
+  // el «Volver» de la ficha del archivo (sin origen, este; con origen lo reescribe show(): LabVuelta)
+  const atras = () => INT ? '<a class="back" href="#archivo-sec"><i class="fl">←</i> Archivo</a>' : '<a class="back" href="#inicio"><i class="fl">←</i> Todos los partidos</a>';
   function render(el, mid, m, info, sel, opts = {}, pn = null) {
     const [id, date, season, md, H, A] = info;
     const R = reading(m, H, A), st = m.st || [], e = m.e || [];
@@ -98,7 +100,7 @@
       const g = valid.filter(x => x.p >= a && x.p < b);
       return `<tr><td class="l">${Math.round(100 * a)}–${Math.min(100, Math.round(100 * b))}\u202f%</td><td>${g.length}</td><td>${g.filter(x => x.r === 1).length}</td><td>${d1(g.reduce((s, x) => s + x.p, 0))}</td></tr>`;
     }).join("");
-    const head = opts.header === false ? "" : `${INT ? '<a class="back" href="#archivo-sec">← Archivo</a>' : '<a class="back" href="#v-equipos" onclick="history.back(); return false">← Volver</a>'}
+    const head = opts.header === false ? "" : `${atras()}
       <div class="dhead"><span class="eyebrow">${fd(date)} · ${esc(season)} · Jornada ${md ?? "–"}${m.ref ? " · " + esc(m.ref) : ""}</span>
       <h2 class="dtitle">${esc(H)} <span class="vs">${fmt(m.s[0], m.s[1])}</span> ${esc(A)}</h2>
       <p class="note">${m.s[2] != null ? `Descanso ${m.s[2]}–${m.s[3]} · ` : ""}${m.src === "live" ? "Pronóstico en vivo, emitido antes del partido." :
@@ -168,15 +170,19 @@
   }
 
   async function open(mid, el, opts) {
+    const turno = el._t = (el._t || 0) + 1;   // si mientras carga se abre otra cosa, esta ya no pinta (22/12/2026)
     el.innerHTML = `<p class="note">Cargando…</p>`;
+    const aviso = txt => { el.innerHTML = `${opts.header === false ? "" : atras()}<p class="note">${txt}</p>`; if (window.LabVuelta) window.LabVuelta(el); };
     try {
       const idx = await load("indice"), info = idx.m.find(x => x[0] === mid);
-      if (!info) { el.innerHTML = `<p class="note">Partido no encontrado en el archivo.</p>`; return; }
+      if (!info) { aviso("Partido no encontrado en el archivo."); return; }
       const season = await load(info[2]), m = season[mid];
-      if (!m) { el.innerHTML = `<p class="note">Este partido aún no tiene predicciones liquidadas.</p>`; return; }
+      if (el._t !== turno) return;
+      if (!m) { aviso("Este partido aún no tiene predicciones liquidadas."); return; }
       render(el, mid, m, info, idx.sel, opts, idx.pn);
+      if (window.LabVuelta) window.LabVuelta(el);
     } catch (err) {
-      el.innerHTML = `<p class="note">No se pudo cargar el archivo (${esc(err.message || err)}).</p>`;
+      aviso(`No se pudo cargar el archivo (${esc(err.message || err)}).`);
     }
   }
   window.LabArchive = {open};

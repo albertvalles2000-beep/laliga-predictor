@@ -47,6 +47,12 @@ Después **mira las capturas** (Read de los .png) con esta lista:
 - [ ] Las líneas llevan el nombre de cada serie al final y, al pasar el ratón, los valores (`line_svg`).
 - [ ] Ningún bloque dice «pendiente» o está vacío sin explicar por qué.
 
+## «Volver» y Atrás (si cambia la navegación)
+
+`node .claude/skills/revision-panel/volver.js reports reports/panel.html <scratchpad>/volver.json [movil]` (y `reports/segunda`,
+`reports/ligaf`): entra por un enlace de cada clase desde cada pestaña y ficha, pulsa «Volver» y Atrás, comprueba texto, página,
+pestaña, jornada y altura, y recorre las cadenas (recargar, enlace directo, doble toque). Todo tiene que salir a cero.
+
 ## 3. Textos
 
 ```
