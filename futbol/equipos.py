@@ -84,7 +84,7 @@ PERFIL = [("posesion", "Posesión", "ataque", None), ("tiros", "Tiros por partid
           ("corners", "Córners a favor", "abp", True), ("xg_abp", "xG a balón parado", "abp", True),
           ("tiros_abp_c", "Tiros a balón parado que concede", "abp", False)]
 # Orden de la ficha de equipo (P21, aprobado el 21/12/2026). «En casa y fuera» va dentro de «A favor y en contra» y «Según el marcador», dentro de «Cómo juega».
-ORDEN_EQUIPO = ("30", "partidos", "plantilla", "queda", "afavor", "juega", "donde", "Mapa de tiros", "Cuándo marca y cuándo encaja", "contra",
+ORDEN_EQUIPO = ("30", "partidos", "plantilla", "fichajes", "queda", "afavor", "juega", "donde", "Mapa de tiros", "Cuándo marca y cuándo encaja", "contra",
                 "alturas", "momentos", "penaltis", "De dónde son", "ent", "hist", "prensa")
 # P16 (21/12/2026): lo que «A favor y en contra» ya compara con la liga no se repite en «Cómo juega»
 PERFIL_EN_AFAVOR = {"posesion", "tiros", "tiros_c", "xg", "xg_c", "fueras_juego_provocados", "corners"}   # y las de «El equipo en 30 segundos»
@@ -469,18 +469,27 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
         a["grp"] = [lin.get(pid.get(i, ""), "") for i in a.index]
         ORD = {"POR": 0, "DEF": 1, "MED": 2, "DEL": 3}
         NOMG = {"POR": "Porteros", "DEF": "Defensas", "MED": "Centrocampistas", "DEL": "Delanteros"}
+        from . import fichajes
+        idos = fichajes.salida(team)
         grupos = ""
         for gname, x in sorted(a.groupby("grp"), key=lambda kv: ORD.get(kv[0], 9)):
             cards = ""
             for i, y in x.sort_values(["min", "tit"], ascending=False).iterrows():
                 pid_ = pid.get(i, "")
+                ido = idos.get(i)          # se ha ido en este mercado (22/12/2026): sus partidos siguen contando
                 extra = " · ".join(t for t in [f"{int(y.goles)} {'gol' if int(y.goles) == 1 else 'goles'}" if y.goles else "",
                                                f"{int(y.asis)} asist." if y.asis else ""] if t)
                 cards += (f"<a class='pj' href='#j/{pid_}'>{B.span(pid_)}<span class='pj-t'><b>{e(i)}</b>"
-                          f"<small>{_tit_txt(int(y.pj), int(y.tit))}{(' · ' + extra) if extra else ''}</small></span></a>")
+                          f"<small>{_tit_txt(int(y.pj), int(y.tit))}{(' · ' + extra) if extra else ''}"
+                          + (f" · <em class='fc-fuera'>Se fue {e(fichajes.al(ido['a']))}</em>" if ido else "") + "</small></span></a>")
             grupos += f"<h4 class='an-h pl-gh'>{e(NOMG.get(gname, 'Otros'))}</h4><div class='pj-grid'>{cards}</div>"
         B_["plantilla"] = R._cap("@@N@@", "La plantilla", f"{bajas_linea(team)}<div class='ld-grid'>{lideres}</div>{R._pleg('Ver toda la plantilla', grupos)}"
                                  f"<p class='note'>Por minutos jugados en Liga esta temporada.</p>")
+    try:      # «Fichajes de invierno» (22/12/2026), pegado a la plantilla
+        from . import fichajes_ui
+        B_["fichajes"] = fichajes_ui.equipo_html(team, set(matches[matches.season == season].home))
+    except Exception as ex:
+        print(f"[aviso] fichajes de {team}: {ex}")
     for tit, body in FX.equipo_tras_plantilla(team, ps):
         B_[tit] = R._cap("@@N@@", tit, R._pleg("Ver de dónde son", body, e(res_fx.get(tit, ""))))
     try:      # los lanzadores de penaltis (W4, aprobado el 18/12/2026)
@@ -632,7 +641,15 @@ def build(matches: pd.DataFrame, fichas: set, proximas: set | None = None) -> tu
             pass
     _salto = "".join(f"<a href='#tm-{tslug(t)}'>{crests.img(t, 30)}<span>{e(N.corto(t))}</span></a>" for t in order)
     view = (f"<nav class='tm-salto' aria-label='Ir a un equipo'><span class='tm-sh'>Ir a un equipo</span><div class='tm-sg'>{_salto}</div></nav>"
+            "@@FICHAJES@@"
             f"<div class='tm-grid'>{''.join(_tarjeta(t, S[t], matches, season, today, _ent.get(t)) for t in order)}</div>")
+    try:      # «Fichajes de invierno» (22/12/2026): entre la rejilla de escudos y las tarjetas; sin nada apuntado, nada
+        from . import fichajes_ui
+        view = view.replace("@@FICHAJES@@", fichajes_ui.equipos_html(order))
+        pages.insert(0, fichajes_ui.recursos())
+    except Exception as ex:
+        print(f"[aviso] fichajes: {ex}")
+    view = view.replace("@@FICHAJES@@", "")
     try:      # «Comparar dos equipos» y los estilos de los bloques nuevos (equipo_extra.py, 20/12/2026)
         from . import equipo_extra as _ee
         view += _ee.comparador_html(matches, T)
@@ -1193,6 +1210,7 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
 .jp-ic { flex: none; display: inline-grid; place-items: center; background: #c0392b; }
 .jp-est-les .jp-ic { width: 18px; height: 18px; border-radius: 50%; } .jp-est-les .jp-ic::before { content: "+"; color: #fff; font: 700 16px/1 var(--display); margin-top: -1px; }
 .jp-est .est-c { display: none; }
+.jp-fch { margin: 10px 0 0; padding-left: 10px; border-left: 3px solid #f0b23e; color: #fff; font: 700 13px/1.35 var(--display); letter-spacing: .03em; }
 .jp-est-san .jp-ic { width: 18px; height: 18px; border-radius: 50%; background: #7d2318; } .jp-est-san .jp-ic::before { content: "S"; color: #fff; font: 700 13px/1 var(--display); }
 /* en la ficha de jugador y en la de equipo, las líneas de resumen de los plegables van justificadas (20/12/2026) */
 #jugador-ver .pl-res, .detail.team .pl-res { text-align: justify; }

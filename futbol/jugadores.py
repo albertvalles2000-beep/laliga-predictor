@@ -157,7 +157,28 @@ _LIMPIO = {"Athletic Club Sparta Praga": "Sparta de Praga", "AC Sparta Praga": "
            "Real Unión Club": "Real Unión", "Arenas Club de Getxo": "Arenas de Getxo", "Sociedad Cultural Deportiva Durango": "Durango",
            "Unió Esportiva Cornellá": "Cornellà", "Unió Esportiva Cornellà": "Cornellà", "Extremadura UD": "Extremadura",
            "Club Recreativo Granada": "Recreativo Granada", "Gernika Club": "Gernika", "Sestao River Club": "Sestao River",
-           "Real Zaragoza": "Real Zaragoza"}
+           "Real Zaragoza": "Real Zaragoza",
+           # 22/12/2026: los que quedaban con el nombre legal. El de Suazo es Colo-Colo, el de Chile
+           "Colo Colo de Futebol e Regatas": "Colo-Colo", "Clube de Regatas do Flamengo": "Flamengo", "Sociedade Esportiva Palmeiras": "Palmeiras",
+           "Sport Club Corinthians Paulista": "Corinthians", "Sport Club Internacional": "Internacional", "Coritiba Foot Ball Club": "Coritiba",
+           "Club Social y Deportivo Defensa y Justicia": "Defensa y Justicia", "Club Estudiantes de La Plata": "Estudiantes de La Plata",
+           "Asociación Atlética Argentinos Juniors": "Argentinos Juniors", "Defensor Sporting Club": "Defensor Sporting", "Monagas Sport Club": "Monagas",
+           "Llaneros S.A": "Llaneros", "Club Santos Laguna": "Santos Laguna", "Club Tijuana": "Tijuana", "Orlando City Soccer Club": "Orlando City",
+           "Clube Desportivo Primeiro de Agosto": "Primeiro de Agosto", "Association de la Jeunesse Auxerroise": "Auxerre", "AJ Auxerre": "Auxerre",
+           "Amiens Sporting Club": "Amiens", "Le Havre Athletic Club Association": "Le Havre", "Le Havre AC": "Le Havre", "Angers SCO": "Angers",
+           "Stade Malherbe Caen": "Caen", "Stade Rennais FC B": "Rennes B", "Stade Rennais": "Rennes", "OGC Niza": "Niza", "OGC Nice II": "Niza B",
+           "Girondins de Burdeos": "Burdeos", "Girondins de Bordeaux II": "Burdeos B", "Istres Ouest Provence": "Istres",
+           "F. K. Partizan Belgrado": "Partizán", "Estrella Roja de Belgrado": "Estrella Roja", "FK Shajtar Donetsk": "Shajtar Donetsk",
+           "FK Rabotnički": "Rabotnički", "FK Sarajevo": "Sarajevo", "Fudbalski Klub Velež Mostar": "Velež Mostar", "Dnipro Dnipropetrovsk": "Dnipro",
+           "Istra 1961": "Istra", "Olimpija de Liubliana": "Olimpija", "RFC Seraing": "Seraing", "Royal Excel Mouscron": "Mouscron",
+           "Royale Union Saint-Gilloise": "Union Saint-Gilloise", "Racing White Daring Molenbeek": "Molenbeek", "Unione Sampdoria": "Sampdoria",
+           "Como 1907": "Como", "Livorno 1915": "Livorno", "Pistoiese 1921": "Pistoiese", "Reggina 1914": "Reggina", "Varese 1910": "Varese",
+           "Pergocrema 1932": "Pergocrema", "TSV Eintracht Braunschweig": "Eintracht Braunschweig", "Sportvereinigung Ried": "Ried",
+           "Vitória de Guimaraes": "Vitória de Guimarães", "Associació Esportiva Prat": "Prat", "Associaciò Granollers Esportiva": "Granollers",
+           "Club Polideportivo Ejido": "Poli Ejido", "Unión Balompédica Conquense": "Conquense", "Unión Popular de Langreo": "Langreo",
+           "Peña Deportiva Santa Eulalia": "Peña Deportiva", "Club Marino de Luanco": "Marino de Luanco", "Club Gimnàstic de Manresa": "Manresa",
+           "Tianjin Jinmen Tiger": "Tianjin", "Mouloudia Club d'Alger": "MC Argel", "Wolverhampton Wanderers": "Wolverhampton",
+           "Brighton & Hove Albion": "Brighton", "Preston North End": "Preston", "Real Betis (cantera)": "Real Betis (cantera)"}
 _SIG = {"Manchester City": "MCI", "Manchester United": "MUN", "Borussia Dortmund": "BVB", "Saint-Étienne": "ASSE", "PSG": "PSG", "Marsella": "OM",
         "Bayern de Múnich": "FCB", "River Plate": "RIV", "Boca Juniors": "BOC",
         "Sporting de Portugal": "SCP"}
@@ -784,6 +805,14 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
         _fd.estados_jugadores(out, LIGAS[liga_actual], season)    # lesionado, de baja o sancionado, junto al nombre (C24, 20/12/2026)
     except Exception as ex:
         print(f"[aviso] fichas de jugador, goles y bajas: {ex}")
+    try:   # «Cedido al Málaga desde el 21 de diciembre» (fichajes, 22/12/2026)
+        from . import fichajes
+        for pid_, rec in out.items():
+            f_ = fichajes.ultimo(pid_)
+            if f_:
+                rec["fch"] = fichajes.frase_ficha(f_)
+    except Exception as ex:
+        print(f"[aviso] fichas de jugador, fichajes: {ex}")
     try:   # «Goles evitados» de los porteros (porteros.py, 20/12/2026; solo Primera, donde hay narración jugada a jugada)
         from . import porteros as _pt
         _pt.jugadores(out, LIGAS[liga_actual], season)
@@ -976,7 +1005,7 @@ VISOR_JS = r"""
       const base = S.k === "les" ? "Lesionado" : "De baja";
       const f = S.v && S.v >= new Date().toISOString().slice(0, 10) ? `${+S.v.slice(8, 10)} ${MES[+S.v.slice(5, 7) - 1].slice(0, 3)} ${S.v.slice(0, 4)}` : "";
       return f ? `${base} · <span class="est-l">vuelta prevista ${f}</span><span class="est-c">vuelta: ${f}</span>` : base; })();
-    const estado = stTxt ? `<span class="jp-est jp-est-${J.st.k === "san" ? "san" : "les"}" title="${esc(J.st.m || "")}"><i class="jp-ic" aria-hidden="true"></i><span>${stTxt}</span></span>` : "";
+    const estado = (stTxt ? `<span class="jp-est jp-est-${J.st.k === "san" ? "san" : "les"}" title="${esc(J.st.m || "")}"><i class="jp-ic" aria-hidden="true"></i><span>${stTxt}</span></span>` : "") + (J.fch ? `<p class="jp-fch">${esc(J.fch)}</p>` : "");
     // las líneas que se ven sin abrir «De dónde viene» y «temporada a temporada» (C25, 20/12/2026)
     const aa = y => y == null ? "" : String(y);
     const resRecorrido = (() => {   // una frase: cuántos clubes antes del de ahora y desde cuándo está; solo con lo que hay

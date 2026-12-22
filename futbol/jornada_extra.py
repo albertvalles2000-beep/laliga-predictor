@@ -113,7 +113,8 @@ def _bajas(bj: list, team: str) -> dict:
 def _goleador(P: dict, team: str, bj: list):
     """(el máximo goleador disponible del equipo, el que lo era y es baja o None)."""
     ps = P["ps"]
-    x = ps[ps.team == team]
+    from . import fichajes
+    x = ps[(ps.team == team) & ~ps.player.isin(fichajes.se_fue(team))]
     if x.empty:
         return None, None
     g = x.groupby("player_id").agg(player=("player", "last"), goles=("totalGoals", "sum"), asis=("goalAssists", "sum"),
@@ -135,7 +136,8 @@ def _goleador(P: dict, team: str, bj: list):
 def _portero(P: dict, team: str, bj: list):
     """(el portero que jugará, el titular si es baja o None): el de más minutos que no sea baja."""
     ps = P["ps"]
-    x = ps[ps.team == team]
+    from . import fichajes
+    x = ps[(ps.team == team) & ~ps.player.isin(fichajes.se_fue(team))]
     ids = set(x[x.pos == "G"].player_id)
     if not ids:
         return None, None

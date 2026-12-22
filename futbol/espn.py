@@ -258,7 +258,10 @@ def auto_bajas(home: str, away: str, kickoff: pd.Timestamp, season_start: pd.Tim
         xi_k = {_clave_nombre(n) for n in xi}
         conv_k = {_clave_nombre(n) for n in conv}
         u = usage(team, kickoff, season_start)
+        from . import fichajes
         for r in u.itertuples():
+            if not fichajes.sigue_en(team, r.jugador, kickoff):      # ya no está en el equipo: no es baja
+                continue
             if r.rate >= 0.6 and r.jugador not in xi and _clave_nombre(r.jugador) not in xi_k:
                 imp = "clave" if (r.rate >= 0.85 or r.pos == "POR") else "titular"
                 out.append({"equipo": team, "jugador": r.jugador, "pos": r.pos, "importancia": imp,

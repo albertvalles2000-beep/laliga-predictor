@@ -85,6 +85,10 @@ def status(matches: pd.DataFrame | None = None, ps: pd.DataFrame | None = None) 
             if a % 5 == 4 and pl not in {s["jugador"] for s in susp}:
                 warn.append({"jugador": pl, "amarillas": int(a), "titularidades": float(usage.get(pl, 0))})
         out[team] = {"sancionados": susp, "apercibidos": sorted(warn, key=lambda w: -w["titularidades"])}
+    from . import fichajes          # el que se ha ido no está sancionado ni apercibido en su antiguo equipo (22/12/2026)
+    for team, d in out.items():
+        for k in ("sancionados", "apercibidos"):
+            d[k] = [x for x in d[k] if fichajes.sigue_en(team, x["jugador"])]
     return out
 
 

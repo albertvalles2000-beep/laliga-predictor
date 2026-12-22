@@ -116,7 +116,9 @@ def resumen(team: str, season: str, jl) -> str:
     if not este:
         o = L[0]
         return f"Penaltis: esta temporada aún no ha tirado ninguno; la pasada, {jl(o['n'], team)}, {_de_l(o['g'], o['tot'])}."
-    o = max(este, key=lambda z: (z["tot"], z["g"]))
+    from . import fichajes
+    idos = fichajes.se_fue(team)          # la frase habla de quien sigue; si se han ido todos, del que más tiró
+    o = max([z for z in este if z["n"] not in idos] or este, key=lambda z: (z["tot"], z["g"]))
     s = f"Penaltis: {jl(o['n'], team)}, {_de_l(o['g'], o['tot'])} esta temporada"
     if len(este) > 1:
         s += f"; el equipo, {_de_l(sum(z['g'] for z in este), sum(z['tot'] for z in este))}"
@@ -131,9 +133,13 @@ def equipo_html(team: str, season: str, jl) -> tuple[str, str] | None:
         return None
     T = _tabla()
     este = T[(T.team == team) & (T.season == season)]
+    from . import fichajes
+    idos = fichajes.se_fue(team)
     filas = []
     for i, o in enumerate(L):
         etq = "<em class='pn-e'>La temporada pasada</em>" if o["pasada"] else ("<em class='pn-e a'>El último</em>" if i == 0 else "")
+        if o["n"] in idos:
+            etq = "<em class='pn-e'>Ya no está</em>"
         filas.append(_fila(o, team, jl, i, etq))
     if len(este):
         g = int((este.resultado == "gol").sum())

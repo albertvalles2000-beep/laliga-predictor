@@ -354,6 +354,11 @@ def build_features(matches: pd.DataFrame, use_context: bool = True, lineups: dic
                         out_players.setdefault(t, set()).add(x["jugador"])
             except Exception:
                 pass
+            from . import fichajes   # los que se han ido (22/12/2026): fuera del once probable
+            for t in set(matches[~matches.played].home) | set(matches[~matches.played].away):
+                idos = fichajes.se_fue(t)
+                if idos:
+                    out_players.setdefault(t, set()).update(idos)
             F, an, PR = analysis.build(ps, tb, matches, lineups, player_rows=True, out_players=out_players)
             LAST["out_players"] = out_players
             LAST["an"], LAST["lineups"], LAST["player_rows"] = an, lineups or {}, PR

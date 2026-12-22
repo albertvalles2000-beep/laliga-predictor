@@ -85,7 +85,8 @@ previsión de un partido que ya ha empezado.
      `bajas add` ni `arbitro`).
    - `python -m futbol [--liga 2] report --rapido` y publica otra vez esos paneles.
 5. **Cierre**: `python -m futbol publicado`, commit con lista explícita de ficheros (con `data/arbitros.json`,
-   `cuotas_api.json` y `avisos_bajas.json` de cada liga si cambiaron), push y memoria con
+   `cuotas_api.json` y `avisos_bajas.json` de cada liga si cambiaron, y `data/fichajes.json` con
+   `data/fichajes_hist.jsonl` si se apuntó algún fichaje), push y memoria con
    `persist('Prepartido automático')` (y con `LIGA=2` si hubo Segunda). Después, la sección 1.
 6. Respuesta: tres o cuatro líneas por partido (once y sistema, bajas reales y suplentes destacados, árbitro, la
    lectura en una frase y la recomendación), y qué se quedó sin hacer y por qué.

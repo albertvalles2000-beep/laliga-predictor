@@ -46,7 +46,7 @@ JS = r"""<script>(() => {   // índice de apartados de las fichas de equipo y de
   if (window.LabIx) return;
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
   const CORTO = {
-    "El equipo en 30 segundos": "En 30 segundos", "El partido en 30 segundos": "En 30 segundos", "Sus partidos": "Partidos", "La plantilla": "Plantilla",
+    "El equipo en 30 segundos": "En 30 segundos", "El partido en 30 segundos": "En 30 segundos", "Sus partidos": "Partidos", "La plantilla": "Plantilla", "Fichajes de invierno": "Fichajes",
     "Lo que le queda": "Lo que le queda", "Por dónde ataca": "Por dónde ataca", "Cuándo marca y cuándo encaja": "Cuándo marca",
     "Contra los de arriba y los de abajo": "Contra arriba y abajo", "Momentos de la temporada": "Momentos", "Sus entrenadores": "Entrenadores",
     "En la prensa esta semana": "Prensa", "En la prensa esa semana": "Prensa", "En la prensa": "Prensa",

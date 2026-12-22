@@ -3417,7 +3417,11 @@ def _goleador(team: str):
             cur = m[m.played].season.max()
             ps = db.query("SELECT team, player, totalGoals FROM player_stats WHERE match_id LIKE ?", (f"{cur}_%",))
             g = ps.groupby(["team", "player"]).totalGoals.sum().reset_index().sort_values(["team", "totalGoals"], ascending=[True, False])
+            from . import fichajes as _fc
             for t, x in g.groupby("team"):
+                x = x[~x.player.isin(_fc.se_fue(t))]      # el que se ha ido ya no es su goleador
+                if x.empty:
+                    continue
                 top = x.iloc[0]
                 _GOLEADOR[t] = (str(top.player), int(top.totalGoals)) if top.totalGoals > 0 else None
         except Exception:
@@ -3474,7 +3478,8 @@ def fut_body(r, matches: pd.DataFrame) -> str:
                    f"<span class='fid-e fid-v'><b>{e(nombres.corto(x.away))}</b>{crests.img(x.away, 34)}</span>"
                    f"<span class='fid-p'>{pie} · <u>Ver el partido →</u></span></a></div>")
     try:
-        bj = [b for b in _bj.load() if b.get("equipo") in (H, A) and b.get("hasta") and _bj.sigue(b, r.date)]
+        from . import fichajes as _fc
+        bj = _fc.sin_idos([b for b in _bj.load() if b.get("equipo") in (H, A) and b.get("hasta") and _bj.sigue(b, r.date)], r.date)
     except Exception:
         bj = []
     if bj:
@@ -3979,7 +3984,8 @@ def estados_css(matches: pd.DataFrame) -> str:
     hoy = pd.Timestamp.now().normalize()
     pid = lambda n, t: (re.search(r"href='#j/([^']+)'", jl(n, t)) or [None, None])[1]
     les, san, ape = set(), set(), set()
-    for b in BJ.load():
+    from . import fichajes as _fc
+    for b in _fc.sin_idos(BJ.load()):
         if not BJ.sigue(b, hoy):
             continue
         k = pid(b.get("jugador"), b.get("equipo"))
@@ -5047,7 +5053,8 @@ def team_facts(team: str, before, venue: str = "") -> list[str]:
     try:
         ps = db.load_table("player_stats")
         ids = set(m[(m.season == cur) & m.played & ((m.home == team) | (m.away == team)) & (m.date < pd.Timestamp(before))].match_id)
-        gs = ps[ps.match_id.isin(ids) & (ps.team == team)].groupby("player").totalGoals.sum().sort_values(ascending=False)
+        from . import fichajes as _fc
+        gs = ps[ps.match_id.isin(ids) & (ps.team == team) & ~ps.player.isin(_fc.se_fue(team))].groupby("player").totalGoals.sum().sort_values(ascending=False)
         if len(gs) and gs.iloc[0] >= 2:
             facts.append((2.1, f"Su máximo goleador: {gs.index[0]}, con {int(gs.iloc[0])} goles"))
     except Exception:
@@ -5361,7 +5368,8 @@ def bajas_con_registro(bj: list, home: str, away: str, fecha) -> list:
         ya = {(b.get("equipo"), b.get("jugador")) for b in bj}
         extra = [dict(b) for t in (home, away) for b in _bj.active_for(t, f)
                  if (b.get("equipo"), b.get("jugador")) not in ya]
-        return list(bj) + extra
+        from . import fichajes as _fc          # la predicción guardada puede ser anterior a la salida
+        return _fc.sin_idos(list(bj) + extra, f)
     except Exception:
         return bj
 
@@ -8026,7 +8034,8 @@ def match_views(res) -> tuple[str, str]:
         if lu:
             xi = {"home": lu["home"], "away": lu["away"]}; src = "Once confirmado"
         elif an is not None:
-            ex = LAST.get("out_players", {})
+            from . import fichajes as _fc      # la predicción guardada puede ser anterior a la salida
+            ex = {t: set(LAST.get("out_players", {}).get(t) or ()) | _fc.se_fue(t) for t in (r.home, r.away)}
             xi = {sd: [(i, an.pos.get(i)) for i in an.once_probable(t, ex.get(t))] for sd, t in (("home", r.home), ("away", r.away))}
             src = "Once probable"
         else:
@@ -10528,6 +10537,8 @@ def players_html(pt: pd.DataFrame, match_id: str, home: str, away: str, partes: 
     if pt is None or pt.empty:
         return ""
     g = pt[pt.match_id == match_id]
+    from . import fichajes as _fc      # «Marcará» y los demás: sin quien ya no está (22/12/2026)
+    g = g[[_fc.sigue_en(home if s_ == "home" else away, n_) for s_, n_ in zip(g.side, g.jugador)]]
     if g.empty:
         return ""
     tabs, panes, tres = [], [], ("", "")
