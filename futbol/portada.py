@@ -1516,8 +1516,10 @@ document.addEventListener("click", ev => {
   let ini = "1"; try { ini = localStorage.getItem("lab-liga") || "1"; } catch (e) {}
   if (!["1", "2", "f"].includes(ini)) ini = "1";
   sel.addEventListener("click", ev => { const b = ev.target.closest("button[data-lg]"); if (b) poner(b.dataset.lg, true); });
-  function pega() { const t = parseFloat(sel.style.getPropertyValue("--ab")) || 0; sel.classList.toggle("pegado", sel.getBoundingClientRect().top <= t + 1 && scrollY > 0); }
-  addEventListener("scroll", pega, {passive: true});
+  const lee = () => sel.getBoundingClientRect().top <= (parseFloat(sel.style.getPropertyValue("--ab")) || 0) + 1 && scrollY > 0;
+  const pinta = on => { if (sel.classList.contains("pegado") !== on) sel.classList.toggle("pegado", on); };
+  function pega() { pinta(lee()); }
+  (window.__labSc = window.__labSc || []).push({lee, pinta});
   alto(); window.addEventListener("resize", alto); poner(ini, false); pega();
 })();
 // pizarra de la cabecera: el balón sigue los pases una sola vez y se queda junto a la portería
@@ -1711,8 +1713,9 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 .mast { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k k" "t t" "s n"; column-gap: 28px; align-items: end; }
 .mast-txt { display: contents; } .mast-k { grid-area: k; justify-self: start; } .mast-t { grid-area: t; } .mast-s { grid-area: s; align-self: start; } .mast-n { grid-area: n; }
 .mast-k { display: inline-flex; align-items: center; gap: 9px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .14em; color: var(--sky); }
-.mast-dot { width: 8px; height: 8px; border-radius: 50% !important; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61,220,132,.6); animation: pulso 2.2s infinite; }
-@keyframes pulso { 70% { box-shadow: 0 0 0 8px rgba(61,220,132,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); } }
+.mast-dot { width: 8px; height: 8px; border-radius: 50% !important; background: #3ddc84; position: relative; }
+.mast-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(61,220,132,.6); opacity: 0; pointer-events: none; animation: pulso 2.2s infinite; }
+@keyframes pulso { 0% { transform: scale(1); opacity: 1; } 70%, 100% { transform: scale(3); opacity: 0; } }
 .mast-t { margin: 6px 0 14px; font: 700 clamp(40px, 6.4vw, 80px)/.95 var(--brand); text-transform: uppercase; letter-spacing: -.01em; }
 .mast-t b { color: transparent; background: linear-gradient(90deg, #8cc4f5, #d6ecff 60%, #8cc4f5); -webkit-background-clip: text; background-clip: text; }
 .mast-s { margin: 0; max-width: 50ch; font-size: 16px; line-height: 1.45; color: #c6d4e1; }
@@ -1738,7 +1741,7 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 .tk-i:hover { background: rgba(140,196,245,.10); }
 .tk-lg { font: 700 10px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--c); border: 1px solid var(--c); padding: 1px 5px; margin-right: 2px; }
 .tk-s { font: 700 15px var(--display); color: #fff; background: rgba(255,255,255,.10); padding: 1px 8px; } .tk-s i { font-style: normal; margin: 0 3px; color: var(--sky); }
-@media (prefers-reduced-motion: reduce) { .tk-r { animation: none; } .tk-v { overflow-x: auto; } .tk-dup { display: none; } .mast-dot { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tk-r { animation: none; } .tk-v { overflow-x: auto; } .tk-dup { display: none; } .mast-dot::after { animation: none; } }
 .pt-h { margin: 0 0 14px; font: 700 30px/1 var(--display); color: var(--navy); text-transform: uppercase; letter-spacing: -.005em; display: flex; align-items: center; gap: 12px; }
 .pt-h::before { content: ""; flex: none; width: 9px; height: 26px; background: var(--accent); transform: skewX(-16deg); }
 .pt-h::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, var(--navy), var(--line-2) 40%, transparent); }

@@ -67,7 +67,7 @@
     const valid = items.filter(x => x.h !== 2), ok = valid.filter(x => x.h === 1).length;
     const exp = valid.reduce((s, x) => s + x.p, 0);
     const rng = items.filter(x => x.t === "rango"), rok = rng.filter(x => x.h === 1).length;
-    const row = x => `<li class="pq"><span class="${x.h === 2 ? "nd" : x.h ? "res-win" : "res-lose"}">${x.h === 2 ? "·" : x.h ? "✓" : "✗"}</span>
+    const row = x => `<li class="arq"><span class="${x.h === 2 ? "nd" : x.h ? "res-win" : "res-lose"}">${x.h === 2 ? "·" : x.h ? "✓" : "✗"}</span>
       <div><b>${esc(x.n)}</b>: ${x.t === "rango" ? `lo esperado <b>${x.moda}</b> · lo normal ${x.lo50}–${x.hi50} · margen amplio ${esc(x.txt)}` : esc(x.txt)}
       <span class="nd">(${pct(x.p)})${x.t === "rango" && x.real != null ? ` · hubo <b>${x.real}</b>` : ""}</span></div></li>`;
     const groups = {};

@@ -201,6 +201,7 @@ def competiciones(team: str) -> list[dict]:
                 z = _zona(tab["zona"], cerrada)
                 detalle = (nombres.letra9(f"{tab['pts']} puntos en {tab['pj']} partidos") + (f" · {z[:1].lower() + z[1:]}" if z else "")
                            + ("" if cerrada else (lambda q: f" · le queda{'' if q == 1 else 'n'} {nombres.letra9(str(q))}")(EURO_PJ[comp] - tab['pj'])))
+                detalle = detalle[:1].upper() + detalle[1:]
                 ok = (False if "eliminat" in tab["zona"] else True) if cerrada else None
         elif ult is not None:
             g = ganador(ult)

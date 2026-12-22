@@ -31,6 +31,15 @@ def bajas_linea(team: str) -> str:
         L = BJ.active_for(team, pd.Timestamp.now().normalize())
     except Exception:
         L = []
+    try:    # y los sancionados del próximo partido, por el mismo camino que la ficha del partido (`sanciones.status`)
+        from . import sanciones
+        m = R.MATCHES_REF.get("m")
+        if id(m) not in R._APERC:
+            R._APERC.clear()
+            R._APERC[id(m)] = sanciones.status(m)
+        L = list(L) + sanciones.as_bajas(team, R._APERC[id(m)])
+    except Exception as ex:
+        print(f"[aviso] sancionados de {team}: {ex}")
     vistos, it = set(), ""
     for b in L:
         if b["jugador"] in vistos:
@@ -1019,7 +1028,7 @@ CSS = """
 .en-h h2 { line-height: 1.15; padding-top: .08em; }
 .en-k4 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
 .en-k4 div { display: grid; padding: 10px 12px; background: #fff; border: 0; border-top: 3px solid var(--navy); box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 12px 24px -18px rgba(18,38,58,.5); }   /* 21/12/2026: blanco con sombra, sin borde fino */
-.en-k4 b { font: 700 26px/1.1 var(--display); color: var(--navy); } .en-k4 small { color: var(--muted); font-size: 12px; }
+.en-k4 b { font: 700 26px/1.1 var(--display); color: var(--navy); } .en-k4 small { color: var(--muted); font-size: 12px; text-align: left; }
 .en-bar { display: flex; height: 26px; gap: 2px; border-radius: 5px; overflow: hidden; }
 .en-bar i { display: grid; place-items: center; font: 700 12.5px var(--display); font-style: normal; color: #fff; min-width: 0; }
 .en-bar i.fE { background: #9aa6b2; }
@@ -1308,7 +1317,8 @@ a.tz.rG, a.tz.rE, a.tz.rP { box-shadow: none; } a.tz.rG *, a.tz.rE *, a.tz.rP * 
 a.tz.pend b { font: 700 12px/16px var(--display); color: var(--fg); }
 a.tz.nx { box-shadow: inset 0 0 0 3px #f0b23e; }
 a.tz { position: relative; } a.tz .tz-adl { position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%); font: 700 8.5px/1 var(--body); text-transform: uppercase; letter-spacing: .05em; color: #12263a !important; background: #f0b23e; padding: 2px 4px; white-space: nowrap; }
-a.tz.adl { margin-bottom: 6px; } a.tz .tz-lc { display: none; }
+a.tz.adl { padding-bottom: 17px; } a.tz .tz-lc { display: none; }
+a.tz .tz-adl { bottom: 3px; } a.tz .tz-adl span { color: #12263a; }
 a.tz:hover { transform: translateY(-3px); box-shadow: 0 8px 16px -10px rgba(18,38,58,.6); } a.tz.nx:hover { box-shadow: inset 0 0 0 3px #f0b23e, 0 8px 16px -10px rgba(18,38,58,.6); }
 @media (max-width: 960px) { .tz-row { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .tz-row { grid-template-columns: repeat(6, minmax(0, 1fr)); } .tz-ley { margin-left: 0; } a.tz .tz-ll { display: none; } a.tz .tz-lc { display: inline; } }   /* «Adelantado» no cabe en la casilla del móvil (20/12/2026) */

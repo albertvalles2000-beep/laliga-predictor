@@ -565,6 +565,7 @@ CSS = """
 .jx-ult a.hl { font: 500 13.5px/1.35 var(--body); } .jx-ult i { font: 500 13px var(--body); color: var(--muted); }
 /* la jornada en extremos y los árbitros */
 .jx-ext, .jx-arb { margin: 0 0 14px; }
+.jd > .jx-ext, .jd > .jx-arb { margin-top: 14px; }
 .jx-an, .jx-an a, .jx-an small { text-align: left !important; text-align-last: left; hyphens: manual; word-spacing: normal; }   /* una celda de nombre no es redacción: no se justifica (21/12/2026) */
 .jx-gr { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .jx-r { min-width: 0; display: grid; gap: 8px; align-content: start; }

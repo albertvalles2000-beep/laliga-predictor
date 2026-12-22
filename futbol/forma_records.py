@@ -123,7 +123,7 @@ def forma_html(matches: pd.DataFrame) -> str:
                 f"<div class='box ldr ld1 fm-box'><h4>Los cinco últimos partidos<span>nota media</span></h4>{lider}"
                 f"<div class='fm-list'>{vistas}</div>{mas}"
                 f"<p class='tx-nota'>La nota es la de cada partido en la web, de 4 a 10. Cuentan los partidos de 30 minutos o más, y solo entran los que han jugado alguno "
-                f"de los dos últimos de su equipo. Pasa el ratón por una casilla para ver el partido.</p></div></section>")
+                f"de los dos últimos de su equipo. Pasa el ratón o toca una casilla para ver el partido.</p></div></section>")
     return _go()
 
 

@@ -26,8 +26,13 @@ CSS = """
 .ix-nav button.on { color: #fff; } .ix-nav button.on::after { transform: skewX(-24deg) scaleX(1); }
 .ix-nav button:focus-visible { outline: 2px solid #f0b23e; outline-offset: -2px; }
 .ax > .ix-w { margin-top: -6px; }
+@media (min-width: 961px) {   /* los bloques que solo son una frase y un botón, en dos columnas; el que se abre, a todo el ancho */
+  .detail > .ax:has(> .axc-m) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .detail > .ax:has(> .axc-m) > * { grid-column: 1 / -1; }
+  .detail > .ax > .axc-m:not(:has(details[open])) { grid-column: auto; }
+}
 @media (max-width: 760px) {
-  .ix-w { margin-inline: -16px; } .ix-nav { padding-inline: 4px; }
+  .ix-w { margin-inline: -16px; width: calc(100% + 32px); max-width: none; } .ix-nav { padding-inline: 4px; }
   .ix-nav button { min-height: 44px; padding: 0 12px; letter-spacing: .08em; } .ix-nav button::after { left: 12px; right: 12px; }
   .ix-w:has(> .ix-nav.baja) { transform: translateY(-100%); box-shadow: none; }   /* al bajar se esconde tras la barra de pestañas (no tapa el texto); al subir vuelve */
 }
@@ -86,13 +91,14 @@ JS = r"""<script>(() => {   // índice de apartados de las fichas de equipo y de
     const w = nav.parentNode; if (w && w._flAct) w._flAct(); };   // las flechas de ordenador (flechas.py)
   const desplazado = d => { const f = d.querySelector(":scope > .fnav"); return abh() + (f ? f.offsetHeight : 0); };   // lo que tapan las barras fijas, sin el índice
 
-  const calcula = nav => {
-    const bl = nav._bl || []; if (!bl.length || !nav.isConnected) return;
+  const cual = (nav, s) => {   // solo lee: el apartado que toca marcar, o -1
+    const bl = nav._bl || []; if (!bl.length || !nav.isConnected) return -1;
     const base = nav.getBoundingClientRect().bottom + 24; let k = 0;
     let kt = -1e9; bl.forEach((x, i) => { const t = x[1].getBoundingClientRect().top; if (t <= base && t > kt + 4) { k = i; kt = t; } });   // a dos columnas, el de la izquierda al empatar (21/12/2026)
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = bl.length - 1;
-    marca(nav, k);
+    const fin = s ? s.vh + s.y >= s.alto - 4 : innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    return fin ? bl.length - 1 : k;
   };
+  const calcula = nav => { const k = cual(nav); if (k >= 0) marca(nav, k); };
 
   // monta (o actualiza) el índice de una ficha abierta
   const monta = d => {
@@ -126,8 +132,19 @@ JS = r"""<script>(() => {   // índice de apartados de las fichas de equipo y de
     borde(nav); calcula(nav);
   };
 
-  const abiertas = () => [...document.querySelectorAll(".detail:not([hidden])")];
-  const refresca = () => abiertas().forEach(monta);
+  // equipo y jugador: marca de dos en dos los bloques seguidos que solo son una frase y un botón (el suelto queda entero)
+  const pares = d => {
+    const ax = d.querySelector(":scope > .ax"); if (!ax || !(esEquipo(d) || d.id === "jugador-ver")) return;
+    const corto_ = x => x.matches("section.axc") && !!x.querySelector(":scope > details.pl-dd") && [...x.children].every(c => c.matches("header, p, details.pl-dd"));
+    let run = [];
+    const cierra = () => { run.forEach((x, i) => x.classList.toggle("axc-m", i < run.length - run.length % 2)); run = []; };
+    [...ax.children].filter(visible).forEach(x => { if (corto_(x)) run.push(x); else { cierra(); x.classList.remove("axc-m"); } });
+    cierra();
+  };
+
+  const fichas = document.getElementsByClassName("detail");   // colección viva: no se recorre la página en cada paso
+  const abiertas = () => { const r = []; for (const d of fichas) if (!d.hidden) r.push(d); return r; };
+  const refresca = () => abiertas().forEach(d => { pares(d); monta(d); });
   const luego = (...ms) => ms.forEach(t => setTimeout(refresca, t));
 
   // al abrir una ficha (también al volver a una ya abierta) y al cambiar de pestaña
@@ -137,14 +154,19 @@ JS = r"""<script>(() => {   // índice de apartados de las fichas de equipo y de
   (window.__secIni = window.__secIni || []).push(() => luego(80, 500));   // fichas que se montan al abrirlas
   luego(300, 1200);
 
-  // un único oyente de desplazamiento: solo atiende a la ficha abierta, así al salir de ella no queda nada enganchado
-  let raf = 0, y0 = scrollY;
-  const mira = () => { raf = 0;
-    const y = scrollY, baja = y > y0 && y > 120, sube = y < y0 - 4; if (Math.abs(y - y0) >= 4) y0 = y;
-    abiertas().forEach(d => { const nav = d.querySelector(".ix-nav"); if (!nav) return;
-      if (!nav._bloq) calcula(nav);
-      if (matchMedia("(max-width: 760px)").matches) { if (baja && !nav._bloq) nav.classList.add("baja"); else if (sube) nav.classList.remove("baja"); } else nav.classList.remove("baja"); }); };
-  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(mira); }, {passive: true});
+  // en el cuadro común de LabScroll (tema.py): solo atiende a la ficha abierta, así al salir de ella no queda nada enganchado
+  let y0 = scrollY;
+  (window.__labSc = window.__labSc || []).push({
+    lee: s => abiertas().map(d => d.querySelector(".ix-nav")).filter(Boolean).map(nav => [nav, nav._bloq ? -1 : cual(nav, s)]),
+    pinta: (l, s) => {
+      const y = s.y, baja = y > y0 && y > 120, sube = y < y0 - 4; if (Math.abs(y - y0) >= 4) y0 = y;
+      l.forEach(([nav, k]) => {
+        if (k >= 0) marca(nav, k);
+        let esc = nav.classList.contains("baja");
+        if (!s.movil || sube) esc = false; else if (baja && !nav._bloq) esc = true;
+        if (esc !== nav.classList.contains("baja")) nav.classList.toggle("baja", esc);
+      });
+    }});
   addEventListener("scrollend", () => abiertas().forEach(d => { const n = d.querySelector(".ix-nav"); if (n && n._bloq) { clearTimeout(n._t); n._bloq = 0; calcula(n); } }), {passive: true});
   window.LabIx = {monta, refresca};
 })();</script>"""

@@ -373,7 +373,7 @@ JS = r"""<script>
     svg.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse') busca(ev); });
     svg.addEventListener('pointerdown', busca);
     svg.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') quitaLento(); });
-    addEventListener('scroll', quita, {passive: true}); addEventListener('hashchange', quita);
+    addEventListener('scroll', () => { if (on) quita(); }, {passive: true}); addEventListener('hashchange', quita);
     dibuja();
   }
   const arranca = caja => { if (caja.dataset.ok) return; caja.dataset.ok = '1';

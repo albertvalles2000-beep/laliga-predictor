@@ -979,11 +979,12 @@ VISOR_JS = r"""
     const estado = stTxt ? `<span class="jp-est jp-est-${J.st.k === "san" ? "san" : "les"}" title="${esc(J.st.m || "")}"><i class="jp-ic" aria-hidden="true"></i><span>${stTxt}</span></span>` : "";
     // las líneas que se ven sin abrir «De dónde viene» y «temporada a temporada» (C25, 20/12/2026)
     const aa = y => y == null ? "" : String(y);
-    const resRecorrido = (() => {
-      const et = RC.map(x => { const nm = x.s ? `<a class="jp-tl" href="#${esc(x.s)}">${esc(x.nh || x.n)}</a>` : esc(x.nh || x.n);
-        const yy = x.t === "hoy" ? (x.d ? `desde ${x.d}` : "") : x.d ? (x.h && x.h !== x.d ? `${x.d}&#8211;${x.h}` : aa(x.d)) : "";
-        return nm + (yy ? ` (${yy})` : ""); });
-      return (et.length > 6 ? "&#8230; &#8250; " + et.slice(-6).join(" &#8250; ") : et.join(" &#8250; ")) + ".";
+    const resRecorrido = (() => {   // una frase: cuántos clubes antes del de ahora y desde cuándo está; solo con lo que hay
+      const eh = String(J.eh || J.e), de = eh.startsWith("el ") ? "del " + eh.slice(3) : "de " + eh;
+      const n = new Set(antes.map(x => plano(x.nh || x.n))).size, d = hoyR.d;
+      if (!n) return `En ${esc(eh)}${d ? " desde " + d : ""}.`;
+      const cu = pl9(n, "club", "clubes");
+      return `${cu.charAt(0).toUpperCase() + cu.slice(1)} antes ${esc(de)}${d ? ", adonde llegó en " + d : ""}.`;
     })();
     const resTemporadas = (() => {
       const lg = [...new Set(J.tr.map(r => LIGA[r.l] || r.l))].sort((a, b) => a === "Primera" ? -1 : b === "Primera" ? 1 : 0);
@@ -1031,15 +1032,17 @@ VISOR_JS = r"""
         marca(+b.dataset.i); el.scrollIntoView({behavior: quieto.matches ? "auto" : "smooth", block: "start"}); });
       // El apartado marcado es el último cuyo comienzo ya ha pasado por debajo del menú (la barra de arriba y el propio menú);
       // se recalcula en cada desplazamiento y, tras pulsar un botón, cuando termina el desplazamiento suave
-      if (window.__jpSc) window.removeEventListener("scroll", window.__jpSc);
-      let bloq = 0, pend = 0;
-      const calcula = () => { pend = 0; if (!nav.isConnected) return;
+      let bloq = 0;
+      const lee = s => { if (!nav.isConnected || nav.closest("[hidden]")) return -1;
         const base = nav.getBoundingClientRect().bottom + 24;
         let k = 0; apart.forEach((x, i) => { if (x[1].getBoundingClientRect().top <= base) k = i; });
-        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = apart.length - 1;
-        marca(k); };
-      window.__jpSc = () => { if (bloq || pend) return; pend = requestAnimationFrame(calcula); };
-      window.addEventListener("scroll", window.__jpSc, {passive: true});
+        const fin = s ? s.vh + s.y >= s.alto - 4 : innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+        return fin ? apart.length - 1 : k; };
+      const calcula = () => { const k = lee(); if (k >= 0) marca(k); };
+      window.__jpSc = {lee: s => bloq ? -1 : lee(s), pinta: k => { if (k >= 0) marca(k); }};
+      if (!window.__jpReg) { window.__jpReg = 1;   // un solo apunte: atiende a la ficha de jugador que esté montada
+        (window.__labSc = window.__labSc || []).push({lee: s => { const j = window.__jpSc; return j ? [j, j.lee(s)] : null; },
+          pinta: d => { if (d) d[0].pinta(d[1]); }}); }
       const suelta = () => { bloq = 0; calcula(); };
       nav.addEventListener("click", () => { bloq = 1; clearTimeout(window.__jpT); window.__jpT = setTimeout(suelta, quieto.matches ? 80 : 1100); });
       if (window.__jpSE) window.removeEventListener("scrollend", window.__jpSE);

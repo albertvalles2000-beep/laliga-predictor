@@ -867,6 +867,7 @@ def mapa_html(matches: pd.DataFrame) -> str:
     if canarias:
         nota += " Canarias va en el recuadro de abajo a la izquierda."
     return f"""<section id="eq-mapa"><div class="sub-h"><h2>La liga en el mapa</h2></div>
+<p class="ee-ln">Los kilómetros de cada equipo en sus viajes de Liga, sobre el mapa.</p>
 <details class="tx-fold"><summary><span class="tx-ver">Ver el mapa de viajes</span><span class="tx-ocu">Ocultar el mapa</span></summary>
 <div class="tx-fold-b box tx-mapb"><div class="tx-map"><svg viewBox="0 0 {W} {H}" aria-hidden="true">{fondo}<g class="tx-lns"></g></svg>{pins}
 <script type="application/json" class="tx-d">{_js(data)}</script></div>

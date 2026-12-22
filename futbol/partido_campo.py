@@ -837,7 +837,7 @@ JS = r"""<script>
   document.addEventListener("pointerout", ev => { if (ev.target.closest && ev.target.closest(".elp [data-tip]")) hide(); });
   document.addEventListener("focusin", ev => { const el = ev.target.closest && ev.target.closest(".pc-rk"); if (el) show(el); });
   document.addEventListener("focusout", ev => { if (ev.target.closest && ev.target.closest(".pc-rk")) hide(); });
-  addEventListener("scroll", hide, { passive: true });
+  addEventListener("scroll", () => { if (tip && tip.classList.contains("on")) hide(); }, { passive: true });
   window.LabPC = { init, render: (root, m) => { if (ST.has(root)) render(root, m); } };
   init(document); (window.__secIni = window.__secIni || []).push(init);      /* fichas que se montan al abrirlas */
 })();

@@ -632,7 +632,9 @@ def comparador_html(matches: pd.DataFrame, T: pd.DataFrame | None = None) -> str
     orden = [_tslug(t) for t in c["orden"] if _tslug(t) in D]
     ops = "".join(f"<option value='{k}'>{e(D[k]['n'])}</option>" for k in sorted(orden, key=lambda k: D[k]["n"]))
     js = json.dumps({"d": D, "o": orden}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    return (f"<section class='ee-cmp-w'><details class='pl-dd ee-cmp'><summary>Comparar dos equipos</summary><div class='ee-cmp-in'>"
+    return (f"<section class='ee-cmp-w'><div class='sub-h'><h2>Comparar dos equipos</h2></div>"
+            "<p class='ee-ln'>Dos equipos lado a lado, con sus cifras de Liga de esta temporada.</p>"
+            f"<details class='pl-dd ee-cmp'><summary>Ver la comparación</summary><div class='ee-cmp-in'>"
             f"<div class='ee-pk'><select class='ee-sa' aria-label='Primer equipo'>{ops}</select><span>VS</span><select class='ee-sb' aria-label='Segundo equipo'>{ops}</select></div>"
             "<div class='ee-vh'></div><div class='ee-vs'></div>"
             "<p class='note'>Liga de esta temporada. La cifra mejor de cada fila va subrayada en ámbar; en goles en contra, amarillas, rojas y derrotas, menos es mejor.</p>"
@@ -647,6 +649,7 @@ CSS = """
 .ee-k3 small { font: 700 11px/1.2 var(--display, sans-serif); letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #5a6673); }
 .ee-c3-l { font: 700 11px/1.2 var(--display, sans-serif); letter-spacing: .06em; text-transform: uppercase; color: #12263a; box-shadow: inset 0 -3px 0 #f0b23e; justify-self: start; padding-bottom: 2px; }
 .ee-c3-l em { font-style: normal; color: var(--muted, #5a6673); letter-spacing: .02em; }
+@media (max-width: 600px) { .ee-c3-l em { display: block; } }   /* «En medio 7.º-14.º» a la altura de las otras dos */
 .ee-c3-n { font: 600 12.5px var(--display, sans-serif); color: #12263a; margin-top: 2px; }
 .ee-ln { margin: 0 0 6px; font: 500 14px/1.45 var(--body, sans-serif); color: #14202b; text-align: justify; }   /* la letra de los resúmenes de al lado (21/12/2026) */
 .ee-ln b { color: #12263a; }
