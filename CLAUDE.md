@@ -460,3 +460,6 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   antes del partido va en **círculo** —«!» azul marino sobre ámbar si está a una amarilla de la sanción, «S» blanca
   sobre granate si está sancionado, «+» blanco sobre rojo si está lesionado—; las **tarjetas rectangulares** quedan solo
   para lo que pasó en el partido. No se vuelve a la tarjeta como icono de apercibido o sancionado.
+  Desde el 22/12/2026 el «!» sale **solo en las fichas de partidos por jugar** («en los rankings no pondría los logos de
+  apercibido… solo en las fichas del partido»): ni en Estadísticas, ni en Equipos, ni en las fichas de jugador. Y las
+  **bajas, siempre al día**: el refresco avisa de las desfasadas («Bajas al día» en las comprobaciones).
