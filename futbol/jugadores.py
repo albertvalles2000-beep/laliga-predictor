@@ -1022,7 +1022,7 @@ VISOR_JS = r"""
       return `${mil(tot.pj)} ${tot.pj === 1 ? "partido" : "partidos"} en ${lista(lg)} desde ${esc(J.tr[J.tr.length - 1].t)}.`;
     })();
     // «Volver» sin origen (enlace directo o compartido): a su equipo; con origen lo reescribe show() (LabVuelta, report.py)
-    host.innerHTML = `<a class="back" href="#${J.s ? esc(J.s) : "v-equipos"}"><i class="fl">←</i> ${J.s ? "Volver a " + esc(J.e) : "Todos los equipos"}</a>
+    host.innerHTML = `<a class="back" href="#${J.s ? esc(J.s) : "v-equipos"}"><i class="fl">←</i> ${J.s ? "Volver " + esc(/^el /.test(J.eh || "") ? "al " + J.eh.slice(3) : "a " + (J.eh || J.e)) : "Todos los equipos"}</a>
       <header class="jp-h" style="--c:${esc(J.k || "#f0b23e")}">
         ${J.s ? `<a class="jp-ph" href="#${J.s}" title="Ver ${esc(J.eh || J.e)}" aria-label="Ver ${esc(J.eh || J.e)}">` : `<div class="jp-ph">`}${J.f ? `<img src="${J.f}" width="150" height="150" alt="" title="Foto: ${esc(J.fc || "Wikimedia Commons")}">` : cr(J.c, 110)}${J.s ? "</a>" : "</div>"}
         <div class="jp-id"><p class="jp-eq">${tl(J.eo || J.e, J.s, J.c, 22)}<span>${esc(J.l)}</span>${B.nac ? `<span class="jp-nac">${B.nfl ? `<i class="bdr bdr-${esc(B.nfl)}" role="img" aria-label="${esc(B.nac)}"></i>` : ""}${esc(B.nac)}</span>` : ""}</p><h2 class="jp-n">${esc(J.n)}</h2>${estado}

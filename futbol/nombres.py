@@ -83,6 +83,12 @@ def el_club(n: str) -> str:
     return ("la " if n in FEMENINO or n in FEM_FUERA else "el ") + n
 
 
+def al(n: str) -> str:
+    """«al Málaga», «a la Juventus», «a Osasuna»."""
+    t = el_club(n)
+    return "al " + t[3:] if t.startswith("el ") else "a " + t
+
+
 def articulo(n: str) -> str:
     """Artículo de un club escrito de cualquier forma (de la casa, corto u oficial): «el», «la» o «» (Osasuna, Las Palmas)."""
     n = str(n or "").strip()

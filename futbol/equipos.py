@@ -549,7 +549,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
     for x in out[1:]:
         cuerpo += re.sub(r"@@N@@", lambda _: str(next(num)), x)
     out = [head, cuerpo]
-    return (f"<section class='detail team' id='{tslug(team)}' hidden><a class='back' href='#v-equipos'>← Todos los equipos</a>"
+    return (f"<section class='detail team' id='{tslug(team)}' data-al='{e(N.al(team))}' hidden><a class='back' href='#v-equipos'>← Todos los equipos</a>"
             f"<div class='ax'>{''.join(out)}</div><a class='back' href='#v-equipos'>← Todos los equipos</a></section>")
 
 
@@ -956,7 +956,7 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
         out.append(R._cap("", "Su trayectoria en los banquillos",
                           f"{tot_ep}<ol class='jp-rcs'>{''.join(li)}</ol><p class='note'>La barra marca lo que duró cada etapa."
                           + (f" {e(_ep.NOTA_ETAPAS)}" if es_ep else "") + "</p>"))
-    return (f"<section class='detail team coach' id='{ent_id(team)}' hidden><a class='back' href='#{tslug(team)}'>← {e(N.corto(team))}</a>"
+    return (f"<section class='detail team coach' id='{ent_id(team)}' hidden><a class='back' href='#{tslug(team)}'>← Volver {e(N.al(team))}</a>"
             + "".join(out) + "</section>")
 
 

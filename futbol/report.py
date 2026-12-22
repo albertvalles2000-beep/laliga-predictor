@@ -9661,7 +9661,7 @@ JS = r"""
     quietas(cont || home);
     coloca(() => window.scrollTo({top: s.y || 0, behavior: "instant"}));
   };
-  // adónde se vuelve, dicho: «Volver al partido», «Volver a Athletic», «Volver a la jornada»…
+  // adónde se vuelve, dicho: «Volver al partido», «Volver al Athletic», «Volver a la jornada»…
   const TAB = {jornada: "a la jornada", apuestas: "a Apuestas", temporada: "a Temporada", estadisticas: "a Estadísticas", equipos: "a Equipos", interno: "a Interno"};
   const origen = o => {
     const f = o.id.startsWith("j/") || o.id.startsWith("a/"), el = f ? null : document.getElementById(o.id);
@@ -9671,7 +9671,7 @@ JS = r"""
     if (o.id.startsWith("j/")) a = window.LF_J ? "a la jugadora" : "al jugador";
     else if (el && el.classList.contains("coach")) a = "al entrenador";
     else if (el && el.classList.contains("team")) { const n = el.querySelector("h2"), c = n && n.querySelector(".nm-ct");   // el nombre corto (el h2 lleva los dos)
-      a = "a " + (c || n ? (c || n).textContent.trim() : "el equipo"); }
+      a = el.dataset.al || "a " + (c || n ? (c || n).textContent.trim() : "el equipo"); }
     else if (el && el.classList.contains("ref")) a = "al árbitro";
     else if (el && el.classList.contains("cpa")) a = "a Cómo puede acabar";
     return {et: "Volver " + a, dv: o.v, hr: o.h};
@@ -10314,7 +10314,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
                    ".int-liga b{background:var(--marino,#13294b);color:#fff}.int-liga a{background:#fff;color:var(--marino,#13294b);box-shadow:0 1px 3px rgba(0,0,0,.12);text-decoration:none}"
                    ".int-liga a:hover{background:#eef2f7}</style>")
             completo = completo.replace('<div class="jh"><h1>Interno</h1></div>', '<div class="jh"><h1>Interno</h1></div>' + sel, 1)
-            completo = completo.replace("</body>", "<script>if(!location.hash||location.hash=='#')location.replace('#v-interno');</script></body>", 1)
+            completo = completo.replace("</title>", "</title><script>if(!location.hash||location.hash=='#')location.replace('#v-interno');</script>", 1)
         (interno / "panel.html").write_text(final(completo), encoding="utf-8")
     from . import fotos
     fotos.copy_to(config.REPORTS_DIR)

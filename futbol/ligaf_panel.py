@@ -1101,7 +1101,7 @@ def team_page(R, M, t, tab, ps: pd.DataFrame) -> str:
     out.append(plant_cap)
     if af_body:
         out.append(R._cap("", "A favor y en contra", af_body))
-    return (f"<section class='detail team' id='{crests.tslug(t)}' hidden><a class='back' href='#v-equipos'>← Todos los equipos</a>"
+    return (f"<section class='detail team' id='{crests.tslug(t)}' data-al='{e(nombres.al(t))}' hidden><a class='back' href='#v-equipos'>← Todos los equipos</a>"
             f"<div class='ax'>{''.join(out)}</div><a class='back' href='#v-equipos'>← Todos los equipos</a></section>")
 
 
@@ -1167,7 +1167,7 @@ JUG_JS = r"""<script>
     const j = D[id];
     // «Volver» sin origen (enlace directo): a su equipo; con origen lo reescribe show() (LabVuelta, report.py, 22/12/2026)
     const eq0 = j && EQ[j.t];
-    const vuelta = eq0 && eq0[3] ? `<a class="back" href="#${esc(eq0[3])}"><i class="fl">←</i> Volver a ${esc(eq0[1])}</a>` : `<a class="back" href="#v-equipos"><i class="fl">←</i> Todos los equipos</a>`;
+    const vuelta = eq0 && eq0[3] ? `<a class="back" href="#${esc(eq0[3])}"><i class="fl">←</i> Volver ${esc(eq0[4])}</a>` : `<a class="back" href="#v-equipos"><i class="fl">←</i> Todos los equipos</a>`;
     if (!j) { v.innerHTML = vuelta + "<p class='note'>No tenemos la ficha de esta jugadora.</p>"; if (window.LabVuelta) window.LabVuelta(v); return; }
     const P = j.p, por = j.l === "POR";
     const s = k => P.reduce((a, x) => a + (x[k] > 0 ? x[k] : 0), 0);
@@ -1555,7 +1555,7 @@ def build() -> str:
             sv = sum(max(x[13], 0) for x in j["p"]) if j["l"] == "POR" else 0
             pv_ = {k: v for k, v in (("gol", g_), ("asi", a_), ("min", mn), ("sv", sv)) if v}
             idx.append([j["n"], f"Jugadora · {_corto(j['t'])}", f"j/{pid}", hashlib.md5(j["t"].encode()).hexdigest()[:8], "", pv_])
-        eqd = {t: [hashlib.md5(t.encode()).hexdigest()[:8], _corto(t), _color(t), crests.tslug(t)] for t in tab}
+        eqd = {t: [hashlib.md5(t.encode()).hexdigest()[:8], _corto(t), _color(t), crests.tslug(t), nombres.al(t)] for t in tab}
         for t in tab:
             _img(t, 22)
         busca = (f"<script>window.LAB_BUSCA = {json.dumps(idx, ensure_ascii=False, separators=(',', ':'))};"

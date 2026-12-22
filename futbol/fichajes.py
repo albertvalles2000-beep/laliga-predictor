@@ -311,8 +311,7 @@ def condiciones(f: dict) -> str:
 def al(n: str) -> str:
     """«al Málaga», «a la Juventus», «a Osasuna»."""
     from . import nombres as N
-    t = N.el_club(n)
-    return "al " + t[3:] if t.startswith("el ") else "a " + t
+    return N.al(n)
 
 
 def frase_ficha(f: dict) -> str:
