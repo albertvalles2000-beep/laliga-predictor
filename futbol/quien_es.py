@@ -335,12 +335,20 @@ DE_LA_LISTA = {"Real Madrid": "Madrid", "Barcelona": "Barça", "Atlético de Mad
                "Deportivo": "Dépor"}
 
 
+# el país con el que se le recuerda, cuando la fuente pone otro delante (Marcelo, con bandera de España) o uno que no es
+SELECCION = {"Marcelo": ["Brasil"], "Diego Costa": ["España", "Brasil"], "Ivan Rakitić": ["Croacia"], "Frédéric Kanouté": ["Malí"],
+             "Alfredo Di Stéfano": ["Argentina", "España"], "Ladislao Kubala": ["Hungría", "España"], "Davor Šuker": ["Croacia"],
+             "Predrag Mijatović": ["Montenegro"], "Milinko Pantić": ["Serbia"],
+             "Miroslav Đukić": ["Serbia"], "Robert Prosinečki": ["Croacia"], "Ariel Ibagaza": ["Argentina"], "Vicente Engonga": ["España"],
+             "Donato": ["Brasil", "España"], "Catanha": ["Brasil", "España"], "Juan Antonio Pizzi": ["España", "Argentina"]}
+
+
 def _llano(s: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c)).lower()
 
 
 def _siglas(n: str) -> str:
-    s = "".join(w[0] for w in n.split() if w[0].isupper())[:3]
+    s = "".join(w[0] for w in re.split(r"[\s-]+", n) if w[:1].isupper())[:3]
     return s if len(s) > 1 else n[:3].upper()
 
 
@@ -397,7 +405,7 @@ def _leyenda(e: dict, carrera: list | None, orden: int) -> dict:
     nacido = int(e["fn"][:4])
     corto = DE_LA_LISTA.get(e["club"], e["club"])
     club = next(n for c, _, n in CLUBES.values() if c == corto)
-    nac = [PAIS.get(p, p) for p in (e["dep"] or e["nac"])]
+    nac = SELECCION.get(e["n"]) or [PAIS.get(p, p) for p in (e["dep"] or e["nac"])]
     nac = list(dict.fromkeys(p for p in nac if p in CONTINENTE))
     cm = e["cm"] if 155 <= e["cm"] <= 210 else 0
     x = {"q": e["q"], "n": e["n"], "fn": e["fn"], "pos": PUESTOS.index(e["pos"]), "nac": nac, "cm": cm, "club": club,
@@ -747,7 +755,7 @@ button { cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .q-marca { display:flex; align-items:center; gap:6px; white-space:nowrap; font:400 21px/1 "Bebas Neue",var(--titular); letter-spacing:.05em; text-transform:uppercase; color:var(--navy); }
 .q-marca b { font-weight:400; color:#8a5a00; }
 .q-logo { width:26px; height:auto; color:var(--navy); overflow:visible; }
-.q-h { display:flex; align-items:center; flex-wrap:wrap; gap:4px 16px; margin-top:4px; }
+.q-h { display:flex; align-items:center; flex-wrap:wrap; gap:4px 16px; margin-top:12px; }
 h1 { display:flex; align-items:center; gap:12px; margin:0; white-space:nowrap; font:400 48px/1.1 var(--titular); letter-spacing:.01em; text-transform:uppercase; color:var(--navy); }
 h1::before, h2::before { content:""; flex:none; width:9px; height:.78em; background:var(--ambar); transform:skewX(-16deg); }
 .q-fecha { font:700 12px/1.2 var(--etiqueta); letter-spacing:.13em; text-transform:uppercase; color:var(--muted); }
@@ -897,7 +905,7 @@ h2::before { width:7px; }
 .q-cifras b { display:block; font:400 32px/1.15 var(--titular); color:var(--navy); }
 .q-cifras.ley { grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.7fr); }
 .q-cifras.ley div:last-child b { white-space:nowrap; }
-.q-cifras span { font:700 10px/1.2 var(--etiqueta); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+.q-cifras span { display:block; font:700 10px/1.2 var(--etiqueta); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
 .q-fin .q-car { margin:0 0 12px; }
 .q-fin .q-disco { box-shadow:0 0 0 1px var(--line-2), 0 0 0 4px #fff; }
 .q-bots { display:flex; flex-wrap:wrap; gap:8px; }
@@ -975,8 +983,9 @@ h2::before { width:7px; }
 @media (max-width:430px) {
   .q-cifras.ley div:last-child b { font-size:23px; line-height:36px; }
   .q-cara { padding:12px 12px 14px; }
+  .q-quienf .q-ec { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }   /* el club ya se ve en el escudo; en el móvil bajaba de línea */
   .q-bots .q-b { flex:1 1 140px; }
-  .q-fin .q-par { flex-basis:calc(100% / min(var(--c,6), 6)); }
+  .q-fin .q-par { flex-basis:calc(100% / var(--m,5)); }
 }
 @media (max-width:374px) { .q-nav button { padding:0 3px; font-size:12px; letter-spacing:.02em; white-space:normal; line-height:1.1; } .q-marca { font-size:17px; } h1 { font-size:31px; } .q-nav .q-comob { flex-basis:32px; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
@@ -1373,7 +1382,7 @@ function apellido(n) {
   while (i > 1 && /^(de|del|der|den|van|von|da|das|do|dos|di|el|la|le|al)$/i.test(w[i - 1])) i--;
   return w.slice(i).join(" ");
 }
-const columnas = n => n <= 6 ? Math.max(n, 4) : Math.ceil(n / Math.ceil(n / 7));
+const columnas = (n, tope) => n <= tope ? Math.max(n, 4) : Math.ceil(n / Math.ceil(n / tope));   // filas parejas: siete en el móvil, 4 y 3
 function ayuda() {                                   /* la única ayuda: con dos intentos por delante y con uno */
   const quedan = MAX - P.i.length, el = $("#pista");
   el.hidden = !!P.fin || quedan > 2;
@@ -1446,7 +1455,7 @@ function final(anim) {
   const res = gano ? "¡Gol! Acertado en " + P.i.length + " de " + MAX : "No entró. Era…";
   const alt = x.cm ? (x.cm / 100).toFixed(2).replace(".", ",") : "–";
   const enLiga = !f.de ? "–" : !f.a ? f.de + "–hoy" : f.a !== f.de ? f.de + "–" + f.a : String(f.de);
-  const cif = ley ? [[x.fn.slice(0, 4) || "–", "Nació"], [alt, "Altura"], [x.clubes ?? "–", "Clubes de la Liga"], [enLiga, "En la Liga"]]
+  const cif = ley ? [[x.fn.slice(0, 4) || "–", "Nació"], [alt, "Altura"], [x.clubes ?? "–", "Clubes de la Liga"], [enLiga, "En España"]]
     : [[edad(x.fn) ?? "–", "Edad"], [alt, "Altura"], [f.pj, "Partidos"], [x.gol, "Goles"], [f.nm ? f.nm.toFixed(1).replace(".", ",") : "–", "Nota"]];
   document.querySelectorAll(".q-fila.vacia").forEach(e => e.remove());
   $(".q-grid").classList.add("acabada");
@@ -1456,9 +1465,9 @@ function final(anim) {
   const cuando = P.modo === "hoy" ? larga(P.f) : ley ? "Leyendas" : "De Primera";
   $("#fin").innerHTML = '<div class="q-giro' + (anim ? " anim" : "") + '"><article class="q-cara" style="--club:#12263a" aria-label="El jugador escondido">'
     + '<div class="q-res' + (gano ? "" : " mal") + '"><span>' + res + "</span><span>" + cuando + "</span></div>"
-    + '<div class="q-quienf">' + escudo + '<div><h3 tabindex="-1" id="nombre">' + esc(x.n) + "</h3><p>" + bandera + "<span>" + esc(lista(x.nac)) + "</span><span>·</span><span>" + esc(E.puestos[x.pos]) + "</span><span>·</span><span>" + esc(eq[0]) + "</span></p></div></div>"
+    + '<div class="q-quienf">' + escudo + '<div><h3 tabindex="-1" id="nombre">' + esc(x.n) + "</h3><p>" + bandera + "<span>" + esc(lista(x.nac)) + "</span><span>·</span><span>" + esc(E.puestos[x.pos]) + "</span><span class='q-ec'>·</span><span class='q-ec'>" + esc(eq[0]) + "</span></p></div></div>"
     + '<div class="q-cifras' + (ley ? " ley" : "") + '" style="--n:' + cif.length + '">' + cif.map(c => "<div><b>" + c[0] + "</b><span>" + c[1] + "</span></div>").join("") + "</div>"
-    + '<ol class="q-car" style="--c:' + columnas(f.fila.length) + '" aria-label="Su carrera">' + f.fila.map(e => parada(e, true, false, 0)).join("") + "</ol>"
+    + '<ol class="q-car" style="--c:' + columnas(f.fila.length, 7) + ';--m:' + columnas(f.fila.length, 5) + '" aria-label="Su carrera">' + f.fila.map(e => parada(e, true, false, 0)).join("") + "</ol>"
     + '<div class="q-bots">' + (ley ? "" : '<a class="q-b" target="_top" href="' + E.ficha + P.pid + '">Ver su ficha</a>')
     + '<button type="button" class="q-b am" id="comp">' + IC_COMP + "<span>Compartir</span></button>"
     + '<button type="button" class="q-b" id="otra" data-l="' + P.liga + '">' + otra + "</button>"

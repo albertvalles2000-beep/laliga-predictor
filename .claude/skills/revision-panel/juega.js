@@ -175,7 +175,7 @@ async function revisa(p, m) { const d = await desborde(p); comprueba(d.pagina <=
     const n23 = await p.evaluate(id => new Map(__quien.jugadores('L')).get(id), e.pid);
     await prueba(p, n23); await p.waitForTimeout(1500); await p.evaluate(() => scrollTo(0, 0));
     await foto(p, ancho + '-23-leyenda-ganada'); await foto(p, ancho + '-23-leyenda-ganada-entera', true); await revisa(p, 'leyenda ganada');
-    comprueba((await p.locator('a.q-b').count()) === 0 && (await p.textContent('.q-cifras')).includes('Clubes de la Liga') && (await p.textContent('#fin')).split('En la Liga').length === 2, 'ficha de leyenda');
+    comprueba((await p.locator('a.q-b').count()) === 0 && (await p.textContent('.q-cifras')).includes('Clubes de la Liga') && (await p.textContent('#fin')).split('En España').length === 2, 'ficha de leyenda');
     comprueba((await p.evaluate(() => __quien.texto())).startsWith('¿Quién es? · leyenda · 23 de diciembre · 4 de 8\n'), 'compartir leyenda');
     st = await p.evaluate(() => JSON.parse(localStorage.getItem('quien-es/v2')).st);
     comprueba(st.r === 2 && st.mr === 2, 'racha de dos días ' + JSON.stringify(st));
