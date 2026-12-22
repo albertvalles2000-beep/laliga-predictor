@@ -752,5 +752,48 @@
     ],
     "motivo": "Tercera operación de la rodilla derecha; en rehabilitación hasta bien entrado 2027",
     "hasta": "2027-01-31"
+  },
+  {
+    "equipo": "Athletic Club",
+    "jugador": "Beñat Prados",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://as.com/futbol/videos/dejo-en-silencio-a-todo-san-mames-la-impactante-secuencia-de-la-lesion-de-benat-prados-f202612-v/",
+    "fuentes": [
+      "https://as.com/futbol/videos/dejo-en-silencio-a-todo-san-mames-la-impactante-secuencia-de-la-lesion-de-benat-prados-f202612-v/",
+      "https://www.elcorreo.com/athletic/lagrimas-prados-lesion-rodilla-temer-peor-20261221230519-nt.html",
+      "https://www.marca.com/futbol/bilbao-athletic/2026/12/21/lesion-prados-enmudecio-san-mames.html"
+    ],
+    "motivo": "Lesión en la rodilla, pendiente de pruebas"
+  },
+  {
+    "equipo": "Celta de Vigo",
+    "jugador": "Carl Starfelt",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://www.infobae.com/espana/agencias/2026/12/21/starfelt-sufre-una-lesion-en-los-isquiotibiales-derechos/",
+    "fuentes": [
+      "https://www.infobae.com/espana/agencias/2026/12/21/starfelt-sufre-una-lesion-en-los-isquiotibiales-derechos/",
+      "https://comuniate.com/noticias/39854/el-celta-confirma-la-lesion-de-starfelt",
+      "https://www.jornadaperfecta.com/blog/starfelt-lesion-celta/"
+    ],
+    "motivo": "Lesión muscular en los isquiotibiales de la pierna derecha, pendiente de pruebas"
+  },
+  {
+    "equipo": "Rayo Vallecano",
+    "jugador": "Florian Lejeune",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://www.infobae.com/espana/agencias/2026/12/18/lejeune-estara-de-baja-por-una-lesion-muscular-dos-o-tres-semanas/",
+    "fuentes": [
+      "https://www.infobae.com/espana/agencias/2026/12/18/lejeune-estara-de-baja-por-una-lesion-muscular-dos-o-tres-semanas/",
+      "https://comuniate.com/noticias/39857/benat-san-jose-desvela-el-tiempo-de-baja-de-lejeune",
+      "https://unionrayo.es/lejeune-estara-entre-dos-y-tres-semanas-de-baja-y-alemao-es-duda-ante-el-malaga/"
+    ],
+    "motivo": "Lesión muscular en la parte posterior del muslo izquierdo; dos o tres semanas desde el 18 de diciembre",
+    "hasta": "2027-01-01"
   }
 ]
