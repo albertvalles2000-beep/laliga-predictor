@@ -108,7 +108,8 @@ def calc(team: str, season: str, kind: str, fecha) -> dict:
         return vacio
     ss = (season, _anterior(season))
     x = T[(T.team == team) & T.season.isin(ss) & T.quien.notna()]
-    pl = _pn._plantilla(team, season)
+    from . import fichajes as _fc          # solo quien sigue en el equipo (22/12/2026)
+    pl = _pn._plantilla(team, season) - _fc.se_fue(team, fecha)
     out: dict = {}
     for r in x.itertuples():
         if r.quien not in pl:

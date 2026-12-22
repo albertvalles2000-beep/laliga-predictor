@@ -142,7 +142,7 @@ class Analyzer:
                 row[f"{p}_xi_cards"] = sum(self.per90(i, "yellowCards") for i in ids)
                 prev = self.last_xi.get(team)
                 row[f"{p}_rotations"] = float(len(set(ids) - prev)) if prev else np.nan
-                top = self.probable_xi(team)
+                top = self.probable_xi(team, (self.__dict__.get("idos") or {}).get(team))
                 row[f"{p}_regulars_out"] = float(len(set(top) - set(ids))) if len(top) == 11 else np.nan
             fm = formation.get(sd)
             if isinstance(fm, str) and fm:
@@ -312,6 +312,9 @@ def build_played(ps: pd.DataFrame, tb: pd.DataFrame, matches: pd.DataFrame):
 def pending_rows(an: "Analyzer", matches: pd.DataFrame, lineups: dict | None, out_players: dict | None):
     """Variables de los partidos pendientes con el once confirmado (si lo hay) o el probable."""
     rows, PR = [], []
+    from . import fichajes
+    # el que se ha ido no es un «habitual que falta» (22/12/2026). Solo para lo que viene: el histórico no se toca
+    an.idos = {t: fichajes.se_fue(t) for t in set(matches[~matches.played].home) | set(matches[~matches.played].away)}
     for r in matches[~matches.played].itertuples():
         lu = (lineups or {}).get(r.match_id)
         if lu:
@@ -327,6 +330,7 @@ def pending_rows(an: "Analyzer", matches: pd.DataFrame, lineups: dict | None, ou
                   for sd, t in (("home", r.home), ("away", r.away))}
         rows.append({"match_id": r.match_id, **an.features(r.home, r.away, xi, fm)})
         PR += an.player_rows(r.match_id, xi)
+    del an.idos
     return pd.DataFrame(rows), pd.DataFrame(PR)
 
 

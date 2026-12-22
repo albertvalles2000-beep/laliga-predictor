@@ -239,6 +239,38 @@ def cmd_detector_bajas(args):
     print(detector_bajas.informe(dias=args.dias))
 
 
+def cmd_fichajes(args):
+    """Fichajes del mercado (futbol/fichajes.py): apuntar, quitar y listar."""
+    from . import fichajes
+    if args.accion == "add":
+        falta = [x for x in ("jugador", "de", "a", "tipo", "pos", "fecha") if not getattr(args, x)]
+        if falta:
+            print("Faltan: " + ", ".join(falta) + ' (fichajes add "<jugador>" --de … --a … --tipo … --pos … --fecha AAAA-MM-DD --fuente …)')
+            return
+        try:
+            f = fichajes.add(args.jugador, args.de, args.a, args.tipo, args.pos, puesto=args.puesto, fecha=args.fecha,
+                             fuentes_=args.fuente, hasta=args.hasta, opcion=args.opcion, precio=args.precio, pid=args.pid)
+        except ValueError as ex:
+            print(ex)
+            return
+        print(f"Apuntado: {f['jugador']} ({f['pos']}), {f['de']} → {f['a']}, {fichajes.condiciones(f)}, {f['fecha']}"
+              + (f", ficha {f['pid']}" if f.get("pid") else ", sin ficha en la base") + ". Ejecuta `report --rapido` de las dos ligas.")
+    elif args.accion == "quitar":
+        if not (args.jugador and args.motivo):
+            print('Uso: python -m futbol fichajes quitar "<jugador>" --motivo "<por qué>" [--de …] [--a …]')
+            return
+        n = fichajes.quitar(args.jugador, args.motivo, de=args.de, a=args.a)
+        print(f"Quitados: {n}." if n else "No encuentro ese fichaje (mira `fichajes lista`).")
+    else:
+        fichajes.imprimir()
+
+
+def cmd_detector_fichajes(args):
+    """Titulares de prensa que dan un fichaje por hecho, contados con la regla de fuentes."""
+    from . import detector_fichajes
+    print(detector_fichajes.informe(dias=args.dias))
+
+
 def cmd_prepartidos(args):
     """Prepartidos automáticos: qué turnos hay, cuáles faltan por programar y cuáles sobran."""
     from . import prepartidos
@@ -1484,6 +1516,15 @@ def main(argv=None):
     s.add_argument("--sin-red", action="store_true", help="no descarga actas nuevas"); s.set_defaults(f=cmd_tarjetas)
     s = sub.add_parser("update"); s.add_argument("--dias", type=int, default=10); odds_args(s)
     s.add_argument("--offline", action="store_true"); s.set_defaults(f=cmd_update)
+    s = sub.add_parser("fichajes", help="altas y bajas del mercado: lista | add | quitar")
+    s.add_argument("accion", nargs="?", default="lista", choices=["lista", "add", "quitar"]); s.add_argument("jugador", nargs="?")
+    for o in ("de", "a", "tipo", "pos", "puesto", "fecha", "hasta", "precio", "pid", "motivo"):
+        s.add_argument(f"--{o}")
+    s.add_argument("--opcion", choices=["si", "no"], help="opción de compra en una cesión")
+    s.add_argument("--fuente", action="append", help="enlace (se repite; una oficial vale sola, de prensa tres medios)")
+    s.set_defaults(f=cmd_fichajes)
+    s = sub.add_parser("detector-fichajes", help="fichajes que la prensa ya da por hechos (no apunta nada)")
+    s.add_argument("--dias", type=float, default=8); s.set_defaults(f=cmd_detector_fichajes)
     s = sub.add_parser("report"); s.add_argument("--dias", type=int, default=10); odds_args(s)
     s.add_argument("--rapido", action="store_true", help="re-pinta con la última predicción (tras escribir una previa)")
     s.set_defaults(f=cmd_report)

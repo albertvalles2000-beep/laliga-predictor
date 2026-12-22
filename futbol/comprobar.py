@@ -243,7 +243,8 @@ def bajas_al_dia(out: list) -> None:
         m = _matches(path)
         info = m.set_index("match_id")
         items = lee(base / "bajas.json")
-        activas = [b for b in items if BJ.sigue(b, hoy)]
+        from . import fichajes
+        activas = fichajes.sin_idos([b for b in items if BJ.sigue(b, hoy)])
         de_baja = {(b["equipo"], BJ.norm(b["jugador"])) for b in activas}
         desc: dict = {}
         for d in lee(base / "bajas_descartes.json"):
@@ -328,6 +329,17 @@ def bajas_al_dia(out: list) -> None:
                         + "; ".join(casos[:12]) + (f"; y {n - 12} más" if n > 12 else "") + "."))
         else:
             out.append(("ok", lg, "Bajas al día: nada que mirar."))
+
+
+def fichajes_al_dia(out: list) -> None:
+    """Fichajes que la prensa ya da en tres medios (o un club en su web) y no están apuntados (22/12/2026)."""
+    from . import detector_fichajes
+    pasan = [x for x in detector_fichajes.detecta(8) if x["vale"]]
+    if pasan:
+        out.append(("aviso", "Mercado", f"Fichajes: {len(pasan)} por apuntar ({'; '.join(x['jugador'] for x in pasan[:12])}). "
+                    "Mira `python -m futbol detector-fichajes`."))
+    else:
+        out.append(("ok", "Mercado", "Fichajes al día: nada por apuntar."))
 
 
 def tarjetas(out: list) -> None:
@@ -461,7 +473,7 @@ def sincronia(out: list) -> None:
 
 def run(verbose: bool = True) -> list:
     out: list = []
-    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, bajas_al_dia, tarjetas, entrenadores_lista, convocatorias, prepartidos_programados, apuestas_coherentes, combinadas_sin_handicap, sincronia):
+    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, bajas_al_dia, fichajes_al_dia, tarjetas, entrenadores_lista, convocatorias, prepartidos_programados, apuestas_coherentes, combinadas_sin_handicap, sincronia):
         try:
             f(out)
         except Exception as ex:

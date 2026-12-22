@@ -29,6 +29,11 @@ description: Compilar, comprobar y publicar los paneles del Laboratorio (Primera
 Aviso «Bajas sin fuente»: no impide publicar. Se busca la noticia que la confirma y se registra con su enlace
 (`bajas add … --fuente`; una oficial basta, de prensa hacen falta tres medios distintos), o se quita la baja; mientras siga abierto, va en «Lo que no he podido comprobar».
 
+Aviso «Fichajes: N por apuntar»: `python -m futbol detector-fichajes`, leer los artículos y apuntarlo con
+`fichajes add "<jugador>" --de … --a … --tipo … --pos … --puesto … --fecha AAAA-MM-DD --fuente …` (una oficial vale sola, de
+prensa tres medios; el precio, solo si lo dice una oficial). Se recompilan las dos ligas y `data/fichajes.json` con
+`data/fichajes_hist.jsonl` van en el commit.
+
 Se repite `comprobar` hasta que no quede ningún error que dependa de nosotros.
 
 ## 3. Publicar

@@ -784,6 +784,14 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
         _fd.estados_jugadores(out, LIGAS[liga_actual], season)    # lesionado, de baja o sancionado, junto al nombre (C24, 20/12/2026)
     except Exception as ex:
         print(f"[aviso] fichas de jugador, goles y bajas: {ex}")
+    try:   # «Cedido al Málaga desde el 21 de diciembre» (fichajes, 22/12/2026)
+        from . import fichajes
+        for pid_, rec in out.items():
+            f_ = fichajes.ultimo(pid_)
+            if f_:
+                rec["fch"] = fichajes.frase_ficha(f_)
+    except Exception as ex:
+        print(f"[aviso] fichas de jugador, fichajes: {ex}")
     try:   # «Goles evitados» de los porteros (porteros.py, 20/12/2026; solo Primera, donde hay narración jugada a jugada)
         from . import porteros as _pt
         _pt.jugadores(out, LIGAS[liga_actual], season)
@@ -976,7 +984,7 @@ VISOR_JS = r"""
       const base = S.k === "les" ? "Lesionado" : "De baja";
       const f = S.v && S.v >= new Date().toISOString().slice(0, 10) ? `${+S.v.slice(8, 10)} ${MES[+S.v.slice(5, 7) - 1].slice(0, 3)} ${S.v.slice(0, 4)}` : "";
       return f ? `${base} · <span class="est-l">vuelta prevista ${f}</span><span class="est-c">vuelta: ${f}</span>` : base; })();
-    const estado = stTxt ? `<span class="jp-est jp-est-${J.st.k === "san" ? "san" : "les"}" title="${esc(J.st.m || "")}"><i class="jp-ic" aria-hidden="true"></i><span>${stTxt}</span></span>` : "";
+    const estado = (stTxt ? `<span class="jp-est jp-est-${J.st.k === "san" ? "san" : "les"}" title="${esc(J.st.m || "")}"><i class="jp-ic" aria-hidden="true"></i><span>${stTxt}</span></span>` : "") + (J.fch ? `<p class="jp-fch">${esc(J.fch)}</p>` : "");
     // las líneas que se ven sin abrir «De dónde viene» y «temporada a temporada» (C25, 20/12/2026)
     const aa = y => y == null ? "" : String(y);
     const resRecorrido = (() => {   // una frase: cuántos clubes antes del de ahora y desde cuándo está; solo con lo que hay

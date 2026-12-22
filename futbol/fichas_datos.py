@@ -357,7 +357,8 @@ def estados_jugadores(out: dict, db_path, season: str) -> int:
 
     hoy = pd.Timestamp.now().normalize()
     n = 0
-    for b in BJ.load():
+    from . import fichajes
+    for b in fichajes.sin_idos(BJ.load()):
         if not BJ.sigue(b, hoy):
             continue
         pid = busca(b.get("equipo"), b.get("jugador") or "")
