@@ -4,7 +4,13 @@ const { chromium } = require('playwright'); const fs = require('fs');
   const c = await b.newContext({ viewport: { width: 1280, height: 900 } }); const p = await c.newPage();
   await c.route('**/*', r => { const u = r.request().url(); if (u === 'http://x/') return r.fulfill({ contentType: 'text/html', body: '<!doctype html><meta charset=utf-8><body style="margin:0">' + html }); if (u.startsWith('http://x/')) return r.abort(); return r.continue(); });
   await p.goto('http://x/'); await p.waitForTimeout(2500);
-  await p.evaluate(() => document.querySelectorAll('template[data-sec]').forEach(t => t.replaceWith(t.content)));   // las fichas que se montan al abrirlas, también
+  await p.evaluate(() => {   // las fichas y las jornadas que viajan como texto (futbol/diferido.py) y se montan al abrirlas, también
+    const lee = t => t.slice(0, -4).split(t.slice(-4, -3)).join('<');   // cada texto acaba en su marca y «fin»
+    document.querySelectorAll('script[type="text/x-sec"]').forEach(s => {
+      const d = document.createElement('template'); d.innerHTML = lee(s.textContent);
+      if (s.dataset.sec) document.querySelector('template[data-sec="' + CSS.escape(s.dataset.sec) + '"]').replaceWith(d.content); else s.replaceWith(d.content);
+      s.remove(); });
+  });
   const res = await p.evaluate((um) => {
     const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
     const px = s => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = '#000'; cv.fillStyle = s; cv.fillRect(0, 0, 1, 1); const d = cv.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };

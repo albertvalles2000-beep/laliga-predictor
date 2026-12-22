@@ -28,6 +28,8 @@ OFICIALES = ["Athletic Club", "Atlético de Madrid", "Celta de Vigo", "Rayo Vall
 
 def texto_visible(path: str) -> str:
     s = open(path, encoding="utf-8").read()
+    # las fichas y jornadas que viajan como texto (futbol/diferido.py) también se leen: cada una acaba en su marca y «fin»
+    s = re.sub(r'<script type="text/x-sec"[^>]*>(.*?)</script>', lambda m: m.group(1)[:-4].replace(m.group(1)[-4], "<"), s, flags=re.S)
     s = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", s, flags=re.S | re.I)
     s = re.sub(r"<[^>]+>", "\n", s)
     return html.unescape(s)

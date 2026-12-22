@@ -1463,7 +1463,7 @@ def build() -> str:
     from . import navegacion as NAV
     from . import equipos as EQ
     from . import equipos_cifras as ECC
-    from . import tema, ligaf_videos
+    from . import tema, ligaf_videos, diferido
     _LFCR.clear()
     try:
         _LFCR.update(json.loads((LF.DIR / "crests.json").read_text()))
@@ -1625,7 +1625,7 @@ def build() -> str:
     from . import fotos
     page = fotos.solo_usadas(page)
     page = tema.aplicar(page)
-    page = R.diferir_fichas(page)
+    page = diferido.diferir(page)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
     n_g = sum(1 for x in Rs.values() if x.get("ok"))

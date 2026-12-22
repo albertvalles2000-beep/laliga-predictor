@@ -11,8 +11,9 @@ description: Revisión de un panel del Laboratorio antes de publicarlo, después
 
 ## 2. Capturas y comprobaciones automáticas
 
-**Fichas montadas al abrirlas** (`FICHAS_DIFERIDAS` en `futbol/report.py`, 11/12/2026): en Primera y Segunda cada ficha
-cerrada (partido, crónica, equipo, entrenador) va en un `<template data-sec="id">` y no existe en la página hasta que se
+**Fichas montadas al abrirlas** (`futbol/diferido.py`, `FICHAS_DIFERIDAS` en `futbol/report.py`): en Primera, Segunda,
+Liga F e Interno cada ficha cerrada (partido, crónica, equipo, entrenador) deja un ancla `<template data-sec="id">` y viaja
+como texto al final del documento, igual que las jornadas ocultas (dentro de su caja); no existen en la página hasta que se
 abre. Un script que prepare algo dentro de las fichas al cargar tiene que hacerlo con una función que reciba la raíz,
 llamarla con `document` y apuntarla en `window.__secIni` (`(window.__secIni = window.__secIni || []).push(fn)`), sin
 repetir el trabajo si ya se hizo; para buscar una ficha por su id se usa `LabSec(id)` (la monta si hace falta) o
