@@ -1384,7 +1384,7 @@ def _datos_extra(p: pd.DataFrame, eqs, liga: str, st: dict) -> list[dict]:
         por_partido("hs", "as_", " tiros por partido", "nadie remata tanto.", "nadie concede tan pocos.", nombre_c=" tiros recibidos por partido")
 
     def corners():
-        por_partido("hc", "ac", " córneres por partido", "nadie bota tantos.", "")
+        por_partido("hc", "ac", " córners por partido", "nadie bota tantos.", "")
 
     def xg():
         por_partido("hxg", "axg", " goles esperados", "por partido: nadie genera tantas ocasiones.",
@@ -1691,8 +1691,7 @@ a.tx-rr:hover .tx-rb { box-shadow: 0 8px 18px -10px rgba(18,38,58,.8); }
 
 CSS_CIFRAS = """
 .tx-cf-grid { display: flex; flex-wrap: wrap; gap: 10px; }
-.tx-cf-grid > div { background: #12263a; color: #fff; padding: 16px 14px 14px; position: relative; overflow: hidden; min-width: 0; flex: 1 1 140px; box-sizing: border-box; }
-.tx-cf-grid > div::after { content: ""; position: absolute; left: 14px; bottom: 0; width: 34px; height: 4px; background: #f0b23e; transform: skewX(-20deg); }
+.tx-cf-grid > div { background: #12263a; color: #fff; padding: 16px 14px 14px; position: relative; overflow: hidden; min-width: 0; flex: 1 1 140px; box-sizing: border-box; border-bottom: 4px solid #f0b23e; }
 .tx-cf-grid b { display: block; font: 400 44px/1 var(--titular, "Anton", sans-serif); letter-spacing: .01em; color: #fff; }
 .tx-cf-grid span { font: 500 13px var(--display, "Roboto Condensed", sans-serif); color: #c7d2dc; display: block; margin-top: 6px; }
 .tx-cf-grid .wide { flex-basis: 100%; } .tx-cf-grid .wide .k { margin: 0; }

@@ -550,7 +550,7 @@ def jornada_view(R, M, Rs, md_def: int) -> str:
         days = days.replace('<span class="tm pc"><small>Hora</small>por confirmar</span>',
                             '<span class="tm pc" title="Hora por confirmar">Sin hora</span>')
         potd = R.potd_html(PK.get(md), img=_img, nombre=_corto)
-        blocks.append(f"<div class='jd' data-jd='{md}'{'' if md == md_def else ' hidden'}>{hero_html(M, h, tab) if h is not None else ''}{potd}<div class='jdays'>{days}</div></div>")
+        blocks.append(f"<div class='jd' data-jd='{md}' id='jornada-{md}'{'' if md == md_def else ' hidden'}>{hero_html(M, h, tab) if h is not None else ''}{potd}<div class='jdays'>{days}</div></div>")
     opts = "".join(f"<option value='{m}'{' selected' if m == md_def else ''}>Jornada {m}</option>" for m in mds)
     nav = (f"<div class='jnav-w'><button type='button' class='jnow' data-j='{md_def}' hidden>↺ Ir a la actual</button>"
            f"<div class='jnav' role='group' aria-label='Elegir jornada'><button type='button' data-d='-1' aria-label='Jornada anterior'>‹</button>"

@@ -2007,9 +2007,10 @@ body[data-lg] .pt .lgb > h3, body[data-lg] .pt .tb > h3, body[data-lg] .pt .gsb 
 .gr-b { height: 8px; background: #edf0f3; } .gr-b i { display: block; height: 100%; background: var(--lc); } .gr-b.a i { background: #5fb3c9; }
 .gr em { font: 700 20px var(--display); font-style: normal; color: var(--navy); text-align: right; }
 .gr:hover b { text-decoration: underline; }
-.gs-more { display: block; margin: 0 16px 14px; padding: 9px 12px; text-align: center; border: 1.5px solid var(--lc); color: var(--lc);
-  font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .05em; text-decoration: none; transition: background .15s, color .15s; }
-.gs-more:hover { background: var(--lc); color: #fff; }
+/* «Todas las estadísticas» es un enlace de paso (22/12/2026), separado del botón «Ver más goleadores» */
+.gs-more { display: inline-flex; align-items: center; justify-self: start; min-height: 32px; margin: 16px 16px 14px; padding: 0 0 2px; color: #12263a;
+  font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .07em; text-decoration: none; box-shadow: inset 0 -2px 0 #f0b23e; }
+.gs-more:hover { background: rgba(18,38,58,.07); }
 @media (max-width: 1100px) { .tiles, .nws { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tbs, .gss { grid-template-columns: 1fr; }
   .mast { grid-template-columns: 1fr; grid-template-areas: "k" "t" "s" "n"; row-gap: 0; } .mast-n { margin-top: 18px; } .mast-n div { flex: 1; width: auto; } }
 @media (max-width: 860px) { .pt-hero { grid-template-columns: 1fr; } }
@@ -2114,9 +2115,6 @@ body .gr-i { justify-self: center; font: 400 19px/1 var(--titular); color: #1226
 body .gr .gr-i.pod { background: #f0b23e; padding: 4px 8px; transform: skewX(-10deg); }
 body .gr em { font: 400 26px/1 var(--titular); color: #12263a; }
 body .gr-b { height: 5px; background: #e6ebf0; } body .gr-b i { background: #1d5ea8; } body .gr-b.a i { background: #3f9fb5; }
-body .gs-more { display: flex; justify-content: space-between; align-items: center; border: 0; background: #12263a; color: #fff; padding: 11px 16px; letter-spacing: .08em; }
-body .gs-more::after { content: "→"; color: #f0b23e; font-size: 16px; transition: transform .2s; }
-body .gs-more:hover { background: #1d4468; color: #fff; } body .gs-more:hover::after { transform: translateX(4px); }
 @media (max-width: 560px) { body .gr { grid-template-columns: 30px 24px minmax(0, 1fr) 50px 34px; gap: 8px; } body .gr-h { grid-template-columns: 30px minmax(0, 1fr) auto; } }
 /* accesos a las ligas, formato «Pizarra azul» (elegido el 9/12/2026): azul marino un punto más claro que el fondo de la
    cabecera, borde fino de luz para que se separen de él, nombre en letra estrecha y la raya de cada liga abajo */
