@@ -77,7 +77,7 @@
     "desde": "2026-12-10",
     "fuente": "https://www.libertaddigital.com/deportes/futbol/2026-11-13/el-comite-de-disciplina-castiga-a-owono-con-12-partidos-por-su-entrada-a-jesus-de-miguel-7491447/",
     "motivo": "Sancionado doce partidos por una entrada a Jesús de Miguel",
-    "hasta": "2027-01-31"
+    "hasta": "2027-01-23"
   },
   {
     "equipo": "Andorra",
@@ -100,26 +100,6 @@
     "hasta": "2026-12-28"
   },
   {
-    "equipo": "Córdoba",
-    "jugador": "Adilson Mendes",
-    "pos": "MED",
-    "importancia": "rotacion",
-    "desde": "2026-12-14",
-    "fuente": "https://cordopolis.eldiario.es/deportes/ccf/cadiz-cf-cordoba-cf-posibles-alineaciones-altas-bajas_1_13702387.html",
-    "motivo": "Lesión de larga duración; vuelta prevista a principios de 2027",
-    "hasta": "2026-12-31"
-  },
-  {
-    "equipo": "Tenerife",
-    "jugador": "José León",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-14",
-    "fuente": "https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/",
-    "motivo": "Lesionado; baja más larga que la de Mateu",
-    "hasta": "2026-12-29"
-  },
-  {
     "equipo": "Real Oviedo",
     "jugador": "Chris Ramos",
     "pos": "DEL",
@@ -127,6 +107,355 @@
     "desde": "2026-12-14",
     "fuente": "https://www.elgoldigital.com/futbol/oviedo/chris-ramos-rotura-cruzado-oviedo/",
     "motivo": "Rotura del ligamento cruzado de la rodilla derecha",
-    "hasta": "2026-12-31"
+    "hasta": "2027-06-30"
+  },
+  {
+    "equipo": "Celta B",
+    "jugador": "Anxo Rodríguez",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://rccelta.es/equipos/celta-fortuna/parte-medico",
+    "motivo": "Rotura fibrilar en el bíceps femoral izquierdo"
+  },
+  {
+    "equipo": "Celta B",
+    "jugador": "Seyni Ndiaye",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://rccelta.es/equipos/celta-fortuna/parte-medico",
+    "motivo": "Rotura fibrilar en el isquiotibial izquierdo"
+  },
+  {
+    "equipo": "Celta B",
+    "jugador": "Pablo Gavián",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://rccelta.es/equipos/celta-fortuna/parte-medico",
+    "motivo": "Rotura del ligamento cruzado anterior de la rodilla derecha; operado el 17 de noviembre",
+    "hasta": "2027-05-01"
+  },
+  {
+    "equipo": "Celta B",
+    "jugador": "Bernard Somuah",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://rccelta.es/equipos/celta-fortuna/parte-medico",
+    "motivo": "Rotura de la sindesmosis del tobillo izquierdo; operado"
+  },
+  {
+    "equipo": "Celta B",
+    "jugador": "Anthony Khayat",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://rccelta.es/equipos/celta-fortuna/parte-medico",
+    "motivo": "Rotura del ligamento cruzado anterior de la rodilla izquierda; operado, unos ocho meses de baja",
+    "hasta": "2027-01-28"
+  },
+  {
+    "equipo": "Eldense",
+    "jugador": "Pau Cabanes",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://alicanteplaza.es/alicanteplaza/deportesalicante/pau-cabanes-dice-adios-a-la-temporada-y-el-cd-eldense-ya-tiene-otra-razon-para-fichar-en-enero",
+    "fuentes": [
+      "https://alicanteplaza.es/alicanteplaza/deportesalicante/pau-cabanes-dice-adios-a-la-temporada-y-el-cd-eldense-ya-tiene-otra-razon-para-fichar-en-enero",
+      "https://www.infobae.com/espana/agencias/2026/12/15/pau-cabanes-podria-decir-adios-a-la-temporada-por-otra-lesion-de-rodilla/",
+      "https://plazadeportiva.valenciaplaza.com/plazadeportiva/futbol/el-cd-eldense-pierde-tres-puntos-y-al-bueno-de-pau-cabanes"
+    ],
+    "motivo": "Rotura del ligamento cruzado de la rodilla izquierda; fuera toda la temporada",
+    "hasta": "2027-06-30"
+  },
+  {
+    "equipo": "Castellón",
+    "jugador": "Amir Saipi",
+    "pos": "POR",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.cdcastellon.com/actualidad/noticia/parte-medico-saipi",
+    "fuentes": [
+      "https://www.cdcastellon.com/actualidad/noticia/parte-medico-saipi",
+      "https://www.infobae.com/espana/agencias/2026/12/20/el-castellon-pierde-al-portero-saipi-por-una-lesion-en-la-rodilla-derecha/",
+      "https://castellonplaza.com/castellonplaza/deportes4966/el-castellon-gana-con-sufrimiento-al-granada-y-se-dispara-en-el-liderato"
+    ],
+    "motivo": "Lesión del ligamento lateral interno y del menisco de la rodilla derecha"
+  },
+  {
+    "equipo": "Mallorca",
+    "jugador": "Manu Morlanes",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://www.rcdmallorca.es/noticias/parte-medico-manu-morlanes-y-antoniu-roca",
+    "fuentes": [
+      "https://www.rcdmallorca.es/noticias/parte-medico-manu-morlanes-y-antoniu-roca",
+      "https://www.ultimahora.es/deportes/real-mallorca/2026/12/17/2771347/problema-central-mallorca-para-albacete.html"
+    ],
+    "motivo": "Lesión en los ligamentos del tobillo izquierdo; larga duración"
+  },
+  {
+    "equipo": "Mallorca",
+    "jugador": "Antoniu Roca",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.rcdmallorca.es/noticias/parte-medico-manu-morlanes-y-antoniu-roca",
+    "fuentes": [
+      "https://www.rcdmallorca.es/noticias/parte-medico-manu-morlanes-y-antoniu-roca",
+      "https://www.ultimahora.es/deportes/real-mallorca/2026/12/17/2771347/problema-central-mallorca-para-albacete.html"
+    ],
+    "motivo": "Lesión en los isquiotibiales de la pierna izquierda; larga duración"
+  },
+  {
+    "equipo": "Real Oviedo",
+    "jugador": "Dani Calvo",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://www.realoviedo.es/noticias/alcance-de-la-lesion-de-dani-calvo",
+    "fuentes": [
+      "https://www.realoviedo.es/noticias/alcance-de-la-lesion-de-dani-calvo",
+      "https://www.infobae.com/espana/agencias/2026/12/19/el-tenerife-recibe-al-oviedo-que-busca-su-segundo-triunfo-seguido-con-raul/"
+    ],
+    "motivo": "Lesión del complejo posteromedial de la rodilla izquierda; operado"
+  },
+  {
+    "equipo": "Tenerife",
+    "jugador": "Gerard Valentín",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/",
+    "fuentes": [
+      "https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/",
+      "https://www.infobae.com/espana/agencias/2026/12/19/el-tenerife-recibe-al-oviedo-que-busca-su-segundo-triunfo-seguido-con-raul/",
+      "https://deporpress.com/a-despedir-el-ano-con-buen-sabor-de-boca-en-el-heliodoro/",
+      "https://www.jornadaperfecta.com/segunda/lesionados"
+    ],
+    "motivo": "Lesionado"
+  },
+  {
+    "equipo": "Tenerife",
+    "jugador": "Víctor Moreno",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/",
+    "fuentes": [
+      "https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/",
+      "https://www.infobae.com/espana/agencias/2026/12/19/el-tenerife-recibe-al-oviedo-que-busca-su-segundo-triunfo-seguido-con-raul/",
+      "https://deporpress.com/a-despedir-el-ano-con-buen-sabor-de-boca-en-el-heliodoro/",
+      "https://www.jornadaperfecta.com/segunda/lesionados"
+    ],
+    "motivo": "Lesionado"
+  },
+  {
+    "equipo": "Tenerife",
+    "jugador": "Grant-Leon Ranos",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/",
+    "fuentes": [
+      "https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/",
+      "https://www.infobae.com/espana/agencias/2026/12/19/el-tenerife-recibe-al-oviedo-que-busca-su-segundo-triunfo-seguido-con-raul/",
+      "https://deporpress.com/a-despedir-el-ano-con-buen-sabor-de-boca-en-el-heliodoro/",
+      "https://www.jornadaperfecta.com/segunda/lesionados"
+    ],
+    "motivo": "Lesionado"
+  },
+  {
+    "equipo": "Granada",
+    "jugador": "Ángelo García",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.infobae.com/espana/agencias/2026/12/19/el-castellon-quiere-cerrar-2026-mas-lider-y-el-granada-recortar-distancia-con-el-ascenso/",
+    "fuentes": [
+      "https://www.infobae.com/espana/agencias/2026/12/19/el-castellon-quiere-cerrar-2026-mas-lider-y-el-granada-recortar-distancia-con-el-ascenso/",
+      "https://www.vavel.com/es/futbol/2026/12/19/segunda-division/1284518-el-cd-castellon-quiere-seguir-haciendo-historia.html",
+      "https://www.jornadaperfecta.com/segunda/lesionados"
+    ],
+    "motivo": "Lesionado"
+  },
+  {
+    "equipo": "Granada",
+    "jugador": "Diego Pampín",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://www.infobae.com/espana/agencias/2026/12/19/el-castellon-quiere-cerrar-2026-mas-lider-y-el-granada-recortar-distancia-con-el-ascenso/",
+    "fuentes": [
+      "https://www.infobae.com/espana/agencias/2026/12/19/el-castellon-quiere-cerrar-2026-mas-lider-y-el-granada-recortar-distancia-con-el-ascenso/",
+      "https://www.vavel.com/es/futbol/2026/12/19/segunda-division/1284518-el-cd-castellon-quiere-seguir-haciendo-historia.html",
+      "https://www.jornadaperfecta.com/segunda/lesionados"
+    ],
+    "motivo": "Lesionado"
+  },
+  {
+    "equipo": "Córdoba",
+    "jugador": "Jacobo Martí",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.infobae.com/espana/agencias/2026/12/18/duelo-de-rachas-opuestas-entre-la-real-sociedad-b-y-el-cordoba/",
+    "fuentes": [
+      "https://www.infobae.com/espana/agencias/2026/12/18/duelo-de-rachas-opuestas-entre-la-real-sociedad-b-y-el-cordoba/",
+      "https://cordopolis.eldiario.es/deportes/ccf/real-sociedad-b-cordoba-cf-posibles-alineaciones-altas-bajas_1_13748246.html",
+      "https://www.jornadaperfecta.com/segunda/lesionados"
+    ],
+    "motivo": "Lesión de larga duración"
+  },
+  {
+    "equipo": "Córdoba",
+    "jugador": "Franck Fomeyem",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.infobae.com/espana/agencias/2026/12/18/duelo-de-rachas-opuestas-entre-la-real-sociedad-b-y-el-cordoba/",
+    "fuentes": [
+      "https://www.infobae.com/espana/agencias/2026/12/18/duelo-de-rachas-opuestas-entre-la-real-sociedad-b-y-el-cordoba/",
+      "https://cordopolis.eldiario.es/deportes/ccf/real-sociedad-b-cordoba-cf-posibles-alineaciones-altas-bajas_1_13748246.html",
+      "https://www.jornadaperfecta.com/segunda/lesionados"
+    ],
+    "motivo": "Lesión de larga duración"
+  },
+  {
+    "equipo": "Real Sociedad B",
+    "jugador": "Ekain Orobengoa",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.infobae.com/espana/agencias/2026/12/18/duelo-de-rachas-opuestas-entre-la-real-sociedad-b-y-el-cordoba/",
+    "fuentes": [
+      "https://www.infobae.com/espana/agencias/2026/12/18/duelo-de-rachas-opuestas-entre-la-real-sociedad-b-y-el-cordoba/",
+      "https://cordopolis.eldiario.es/deportes/ccf/real-sociedad-b-cordoba-cf-posibles-alineaciones-altas-bajas_1_13748246.html",
+      "https://www.jornadaperfecta.com/segunda/lesionados"
+    ],
+    "motivo": "Lesión de larga duración"
+  },
+  {
+    "equipo": "Córdoba",
+    "jugador": "Daniel Budesca",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://www.infobae.com/espana/agencias/2026/12/18/duelo-de-rachas-opuestas-entre-la-real-sociedad-b-y-el-cordoba/",
+    "fuentes": [
+      "https://www.infobae.com/espana/agencias/2026/12/18/duelo-de-rachas-opuestas-entre-la-real-sociedad-b-y-el-cordoba/",
+      "https://www.cope.es/programas/tiempo-de-juego/noticias/sanse-saca-punto-cordoba-media-hora-20261219_3497298.html",
+      "https://www.jornadaperfecta.com/segunda/sancionados"
+    ],
+    "motivo": "Sancionado un partido por acumulación de cinco amarillas",
+    "hasta": "2027-01-03"
+  },
+  {
+    "equipo": "Cádiz",
+    "jugador": "Iuri Tabatadze",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.infobae.com/espana/agencias/2026/12/19/andorra-y-cadiz-un-duelo-entre-dos-rivales-directos-por-evitar-el-descenso/",
+    "fuentes": [
+      "https://www.infobae.com/espana/agencias/2026/12/19/andorra-y-cadiz-un-duelo-entre-dos-rivales-directos-por-evitar-el-descenso/",
+      "https://www.canalsur.es/noticias/deportes/futbol/lucha-permanencia-cadiz-escenifica-andorra_1_1462883.html",
+      "https://cadizdirecto.com/cadiz/el-cadiz-cf-despide-un-2026-para-olvidar-con-una-final-ante-el-fc-andorra",
+      "https://www.portalcadista.com/cadizcf-equipo/56806-el-cadiz-ya-pone-fecha-al-regreso-de-tabatadze"
+    ],
+    "motivo": "Rotura del cruzado y del menisco de la rodilla derecha"
+  },
+  {
+    "equipo": "Cádiz",
+    "jugador": "Cristian Gutiérrez",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.cadizcf.com/noticias/parte-medico-cristian-gutierrez",
+    "fuentes": [
+      "https://www.cadizcf.com/noticias/parte-medico-cristian-gutierrez",
+      "https://www.infobae.com/espana/agencias/2026/12/19/andorra-y-cadiz-un-duelo-entre-dos-rivales-directos-por-evitar-el-descenso/",
+      "https://www.canalsur.es/noticias/deportes/futbol/lucha-permanencia-cadiz-escenifica-andorra_1_1462883.html",
+      "https://cadizdirecto.com/cadiz/el-cadiz-cf-despide-un-2026-para-olvidar-con-una-final-ante-el-fc-andorra"
+    ],
+    "motivo": "Esguince de grado II del ligamento deltoideo del tobillo"
+  },
+  {
+    "equipo": "Las Palmas",
+    "jugador": "Enrique Clemente",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.udlaspalmas.net/2026/12/09/la-union-deportiva-ya-pone-el-foco-en-el-celta-fortuna/",
+    "fuentes": [
+      "https://www.udlaspalmas.net/2026/12/09/la-union-deportiva-ya-pone-el-foco-en-el-celta-fortuna/",
+      "https://www.canarias7.es/deportes/ud-las-palmas/sanchez-frena-euforia-ambicion-hablamos-ascenso-ganar-20261205102406-nt.html",
+      "https://www.eldiario.es/canariasahora/Deportes/futbol/sandro-ramirez-rafa-cruz-24-convocados-sabadell-palmas_1_13747956.html"
+    ],
+    "motivo": "Meniscopatía de la rodilla izquierda; tratamiento conservador"
+  },
+  {
+    "equipo": "Valladolid",
+    "jugador": "Guille Bueno",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.realvalladolid.es/noticias/escriba-previa-j15-celta-fortuna-real-valladolid",
+    "fuentes": [
+      "https://www.realvalladolid.es/noticias/escriba-previa-j15-celta-fortuna-real-valladolid",
+      "https://www.eldiadevalladolid.com/noticia/z62a53fb1-aade-4e23-93e319b7b4311286/202611/guille-bueno-comienza-a-ver-la-luz-al-final-del-tunel"
+    ],
+    "motivo": "Rotura del cruzado, del colateral y del menisco; volverá a competir en la segunda vuelta",
+    "hasta": "2027-01-16"
+  },
+  {
+    "equipo": "Albacete",
+    "jugador": "Antonio Puertas",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.albacetebalompie.es/noticias/parte-medico-or-antonio-puertas",
+    "fuentes": [
+      "https://www.eldigitaldealbacete.com/2026/11/25/el-movimiento-para-fichar-en-enero-que-el-albacete-no-descarta-hacer/",
+      "https://www.infobae.com/espana/agencias/2026/10/30/el-albacete-a-por-su-segundo-triunfo-consecutivo-ante-el-sabadell/",
+      "https://www.albacetebalompie.es/noticias/parte-medico-or-antonio-puertas"
+    ],
+    "motivo": "Rotura del cruzado de la rodilla derecha; la recuperación va más lenta de lo previsto"
+  },
+  {
+    "equipo": "Sporting Gijón",
+    "jugador": "Konrad de la Fuente",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.realsporting.com/noticias/parte-medico-konrad-de-la-fuente",
+    "fuentes": [
+      "https://www.realsporting.com/noticias/parte-medico-konrad-de-la-fuente",
+      "https://killerasturias.com/noticias/el-regreso-de-konrad-ya-tiene-horizonte",
+      "https://www.infobae.com/espana/agencias/2026/12/19/el-leganes-viaja-a-terreno-maldito-ante-un-sporting-que-trata-de-cortar-su-mala-racha/",
+      "https://www.soysportinguista.com/2026/12/el-dia-dia-del-sporting-previa-del_01312527705.html",
+      "https://www.infobae.com/espana/agencias/2026/12/04/el-sporting-prepara-el-duelo-contra-el-granada-con-tres-bajas-y-tres-dudas/"
+    ],
+    "motivo": "Artroscopia en la rodilla derecha; vuelta prevista en febrero",
+    "hasta": "2027-01-31"
+  },
+  {
+    "equipo": "Sporting Gijón",
+    "jugador": "Manu Rodríguez",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://killerasturias.com/noticias/otra-mas-en-el-sporting-manu-rodriguez-pasa-por-quirofano",
+    "fuentes": [
+      "https://killerasturias.com/noticias/otra-mas-en-el-sporting-manu-rodriguez-pasa-por-quirofano",
+      "https://www.infobae.com/espana/agencias/2026/12/04/el-sporting-prepara-el-duelo-contra-el-granada-con-tres-bajas-y-tres-dudas/",
+      "https://www.infobae.com/espana/agencias/2026/12/19/el-leganes-viaja-a-terreno-maldito-ante-un-sporting-que-trata-de-cortar-su-mala-racha/",
+      "https://www.soysportinguista.com/2026/12/el-dia-dia-del-sporting-previa-del_01312527705.html"
+    ],
+    "motivo": "Luxación del hombro derecho; operado"
   }
 ]

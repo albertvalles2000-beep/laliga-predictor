@@ -160,16 +160,6 @@
     "hasta": "2026-12-31"
   },
   {
-    "equipo": "Elche",
-    "jugador": "Facundo Buonanotte",
-    "pos": "MED",
-    "importancia": "rotacion",
-    "desde": "2026-12-11",
-    "fuente": "https://www.futbolfantasy.com/laliga/noticias/156303-buonanotte-sancionado-con-tres-partidos-de-liga-tras-su-expulsion-en-copa",
-    "motivo": "Sancionado tres partidos por una roja en la Copa",
-    "hasta": "2027-01-09"
-  },
-  {
     "equipo": "Levante",
     "jugador": "Oriol Rey",
     "pos": "MED",
@@ -207,7 +197,7 @@
     "desde": "2026-12-14",
     "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261211/1004261847/flick-da-ultima-hora-sobre-lesionados-apunta-dos-regresos-cercanos.html",
     "motivo": "Lesión en el gemelo",
-    "hasta": "2026-12-31"
+    "hasta": "2027-01-02"
   },
   {
     "equipo": "Barcelona",
@@ -215,9 +205,13 @@
     "pos": "DEL",
     "importancia": "rotacion",
     "desde": "2026-12-14",
-    "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261211/1004261847/flick-da-ultima-hora-sobre-lesionados-apunta-dos-regresos-cercanos.html",
-    "motivo": "Rotura del ligamento cruzado",
-    "hasta": "2026-12-31"
+    "fuente": "https://www.fcbarcelona.com/en/news/4558328/roony-bardghji-surgery-a-success",
+    "fuentes": [
+      "https://www.fcbarcelona.com/en/news/4558328/roony-bardghji-surgery-a-success",
+      "https://www.fcbarcelona.com/en/news/4557677/roony-bardghji-injury-news/amp"
+    ],
+    "motivo": "Rotura del ligamento cruzado anterior de la rodilla derecha; operado, de seis a siete meses de baja desde agosto",
+    "hasta": "2027-02-11"
   },
   {
     "equipo": "Villarreal",
@@ -255,9 +249,15 @@
     "pos": "DEF",
     "importancia": "titular",
     "desde": "2026-12-14",
-    "fuente": "https://www.marca.com/futbol/racing-santander/2026/12/09/pablo-ramon-baja-racing-hastra-2027.html",
-    "motivo": "Lesión de larga duración",
-    "hasta": "2026-12-31"
+    "fuente": "https://www.futbolfantasy.com/laliga/noticias/153992-parte-medico-oficial-mantilla-se-rompe-el-cruzado-y-tendra-que-pasar-por-quirofano",
+    "fuentes": [
+      "https://www.futbolfantasy.com/laliga/noticias/153992-parte-medico-oficial-mantilla-se-rompe-el-cruzado-y-tendra-que-pasar-por-quirofano",
+      "https://www.comuniate.com/noticias/38809/muy-malas-noticias-con-mantilla",
+      "https://m.allfootballapp.com/amp/news/La-Liga/AS-Racing-Santander-defender-Mantilla-suffers-ACL-tear-out-for-season/5810242",
+      "https://www.fichajes.net/noticias/racing-obligado-fichar-lateral-derecho-lesion-mantilla-20261102.html"
+    ],
+    "motivo": "Rotura del ligamento cruzado anterior de la rodilla derecha; operado, fuera hasta junio",
+    "hasta": "2027-06-30"
   },
   {
     "equipo": "Celta de Vigo",
@@ -267,7 +267,7 @@
     "desde": "2026-12-14",
     "fuente": "https://www.mundodeportivo.com/futbol/celta-vigo/20261209/1004261149/comunicado-celta-vigo-iago-aspas.html",
     "motivo": "Rotura fibrilar en el bíceps femoral derecho; un mes de baja",
-    "hasta": "2027-01-03"
+    "hasta": "2027-01-04"
   },
   {
     "equipo": "Celta de Vigo",
@@ -287,7 +287,7 @@
     "desde": "2026-12-14",
     "fuente": "https://www.marca.com/futbol/real-madrid/2026/12/11/periostitis-tibial-retrasa-cuentas-asencio-regreso.html",
     "motivo": "Fractura de tibia; una periostitis retrasa su vuelta a enero",
-    "hasta": "2026-12-31"
+    "hasta": "2027-01-31"
   },
   {
     "equipo": "Real Madrid",
@@ -399,5 +399,358 @@
     ],
     "motivo": "Rotura del ligamento colateral medial de la rodilla izquierda",
     "hasta": "2027-01-27"
+  },
+  {
+    "equipo": "Espanyol",
+    "jugador": "Edu Expósito",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://rcdespanyol.com/es/noticia/edu-exposito,-operado-con-exito/21219",
+    "fuentes": [
+      "https://rcdespanyol.com/es/noticia/edu-exposito,-operado-con-exito/21219",
+      "https://rcdespanyol.com/es/noticia/edu-exposito-pasara-por-el-quirofano/21215"
+    ],
+    "motivo": "Luxación acromioclavicular en el hombro derecho; operado el 21 de diciembre, unos tres meses de baja",
+    "hasta": "2027-03-15"
+  },
+  {
+    "equipo": "Barcelona",
+    "jugador": "Gerard Martín",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://herqles.com/2026/12/19/gerard-martin-expulsado-barcelona-real-sociedad-derbi/",
+    "fuentes": [
+      "https://herqles.com/2026/12/19/gerard-martin-expulsado-barcelona-real-sociedad-derbi/",
+      "https://www.goal.com/en/news/gerard-martin-s-suspension-revealed-after-red-card-against-real-sociedad/blt7d9f998da1e39bb9",
+      "https://www.jornadaperfecta.com/blog/gerard-martin-expulsado-recomendacion-fantasy/",
+      "https://www.futbolfantasy.com/laliga/noticias/158076-el-barca-inicia-las-vacaciones-pendiente-de-joan-garcia-y-lamine-yamal"
+    ],
+    "motivo": "Sancionado por roja directa ante la Real Sociedad",
+    "hasta": "2027-01-02"
+  },
+  {
+    "equipo": "Atlético de Madrid",
+    "jugador": "Morten Hjulmand",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://en.atleticodemadrid.com/noticias/hjulmand-suffers-muscle-injury-to-his-left-thigh",
+    "fuentes": [
+      "https://en.atleticodemadrid.com/noticias/hjulmand-suffers-muscle-injury-to-his-left-thigh",
+      "https://www.cope.es/programas/tiempo-de-juego/noticias/atletico-pierde-hjulmand-lesion-muscular-20261217_3496107.html",
+      "https://www.futbolfantasy.com/copa-del-rey/noticias/157787-parte-medico-oficial-hjulmand-sufre-una-lesion-muscular-en-el-muslo-izquierdo",
+      "https://www.futbolfantasy.com/laliga/noticias/158216-el-atletico-inicia-las-vacaciones-pendiente-de-julian-lvarez-sorloth-lookman-baena-y-hjulmand"
+    ],
+    "motivo": "Lesión muscular en el muslo izquierdo; de 18 a 20 días de baja desde el 16 de diciembre",
+    "hasta": "2027-01-03"
+  },
+  {
+    "equipo": "Levante",
+    "jugador": "Nacho Pérez",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://www.jornadaperfecta.com/blog/sancionados-laliga-j18-26-27/",
+    "fuentes": [
+      "https://www.jornadaperfecta.com/blog/sancionados-laliga-j18-26-27/",
+      "https://www.elgoldigital.com/futbol/getafe-cf/getafe-levante-resultado-cronica-enes-unal-penalti-jornada-17/",
+      "https://www.soccernews.com/matches/getafe-cf-vs-levante-ud-primera-division-2026-27-564789/",
+      "https://www.spacemoney.com.br/esportes/getafe-levante-penalti-acrescimos/"
+    ],
+    "motivo": "Sancionado un partido por doble amarilla ante el Getafe",
+    "hasta": "2027-01-02"
+  },
+  {
+    "equipo": "Málaga",
+    "jugador": "Dani Lorenzo",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://www.comuniate.com/noticias/39720/dani-lorenzo-parte-medico-oficial-y-tiempo-estimado-de-baja",
+    "fuentes": [
+      "https://www.comuniate.com/noticias/39720/dani-lorenzo-parte-medico-oficial-y-tiempo-estimado-de-baja",
+      "https://futbolfantasy.com/laliga/noticias/158000-el-malaga-ultima-la-visita-al-rayo-con-siete-al-margen-y-adri-lopez-con-el-grupo",
+      "https://magazine.comunio.es/parte-medico-los-lesionados-de-la-jornada-16-3/",
+      "https://www.futbolfantasy.com/laliga/lesionados"
+    ],
+    "motivo": "Lesión muscular en el sóleo de la pierna izquierda; de tres a cuatro semanas desde el 14 de diciembre",
+    "hasta": "2027-01-04"
+  },
+  {
+    "equipo": "Málaga",
+    "jugador": "Julen Lobete",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.malagacf.com/en/news/parte-medico-de-lobete",
+    "fuentes": [
+      "https://www.malagacf.com/en/news/parte-medico-de-lobete",
+      "https://www.futbolfantasy.com/laliga/lesionados"
+    ],
+    "motivo": "Lesión del ligamento cruzado anterior y del colateral medial de la rodilla izquierda; operado",
+    "hasta": "2027-03-31"
+  },
+  {
+    "equipo": "Málaga",
+    "jugador": "Aarón Ochoa",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.malagacf.com/en/news/aaron-ochoa-operado-con-exito",
+    "fuentes": [
+      "https://www.malagacf.com/en/news/aaron-ochoa-operado-con-exito",
+      "https://futbolfantasy.com/laliga/noticias/158000-el-malaga-ultima-la-visita-al-rayo-con-siete-al-margen-y-adri-lopez-con-el-grupo"
+    ],
+    "motivo": "Lesión del menisco externo de la rodilla derecha; operado"
+  },
+  {
+    "equipo": "Málaga",
+    "jugador": "Rafa Garrido",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://www.comuniate.com/noticias/38947/golpe-durisimo-para-el-malaga",
+    "fuentes": [
+      "https://www.comuniate.com/noticias/38947/golpe-durisimo-para-el-malaga",
+      "https://www.flashscore.com.mx/noticias/futbol-laliga-malaga-cf-rafita-parte-medico-tipo-lesion-tiempo-baja/CjUFnuWI/",
+      "https://www.fichajes.net/noticias/opciones-malaga-cubrir-baja-rafita-20261110.html",
+      "https://futbolfantasy.com/laliga/noticias/158000-el-malaga-ultima-la-visita-al-rayo-con-siete-al-margen-y-adri-lopez-con-el-grupo"
+    ],
+    "motivo": "Lesión en el tendón conjunto de los isquiotibiales de la pierna izquierda; de tres a cuatro meses desde el 7 de noviembre",
+    "hasta": "2027-02-07"
+  },
+  {
+    "equipo": "Racing",
+    "jugador": "Iñigo Vicente",
+    "pos": "DEL",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://www.futbolfantasy.com/laliga/noticias/158014-nigo-vicente-se-pierde-el-partido-contra-el-athletic-por-acumulacion-de-tarjetas",
+    "fuentes": [
+      "https://www.futbolfantasy.com/laliga/noticias/158014-nigo-vicente-se-pierde-el-partido-contra-el-athletic-por-acumulacion-de-tarjetas",
+      "https://www.deia.eus/athletic/2026/12/19/inigo-vicente-sancion-partido-el-sardinero-athletic-11874673.html",
+      "https://www.elgoldigital.com/futbol/racing-de-santander/inigo-vicente-baja-racing-athletic-quinta-amarilla",
+      "https://bilbaohiria.com/deportes/inigo-vicente-sancion-quinta-amarilla-racing-athletic",
+      "https://www.jornadaperfecta.com/blog/sancionados-laliga-j18-26-27/"
+    ],
+    "motivo": "Sancionado un partido por acumulación de cinco amarillas",
+    "hasta": "2027-01-03"
+  },
+  {
+    "equipo": "Villarreal",
+    "jugador": "Santi Comesaña",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://www.futbolfantasy.com/laliga/noticias/158037-comesana-ve-la-quinta-amarilla-y-se-pierde-el-partido-contra-el-sevilla",
+    "fuentes": [
+      "https://www.futbolfantasy.com/laliga/noticias/158037-comesana-ve-la-quinta-amarilla-y-se-pierde-el-partido-contra-el-sevilla",
+      "https://www.jornadaperfecta.com/blog/sancionados-laliga-j18-26-27/",
+      "https://www.infobae.com/espana/agencias/2026/12/19/1-3-el-villarreal-asalta-el-sadar-y-se-afianza-en-la-lucha-por-europa/"
+    ],
+    "motivo": "Sancionado un partido por acumulación de cinco amarillas",
+    "hasta": "2027-01-03"
+  },
+  {
+    "equipo": "Villarreal",
+    "jugador": "Alassane Diatta",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.flashscore.es/noticias/futbol-laliga-alassane-diatta-operado-finlandia-lesion-muscular/Y7oNne6m/",
+    "fuentes": [
+      "https://www.flashscore.es/noticias/futbol-laliga-alassane-diatta-operado-finlandia-lesion-muscular/Y7oNne6m/",
+      "https://beninwebtv.bj/villarreal-alassane-diatta-opere-de-la-cuisse-gauche/",
+      "https://www.futbolfantasy.com/laliga/noticias/157843-renato-veiga-queda-descartado-para-la-visita-del-villarreal-a-osasuna",
+      "https://www.futbolfantasy.com/laliga/lesionados"
+    ],
+    "motivo": "Lesión en los isquiotibiales de la pierna izquierda; operado, al menos cinco meses de baja desde el 5 de noviembre",
+    "hasta": "2027-03-31"
+  },
+  {
+    "equipo": "Villarreal",
+    "jugador": "Nathan Saliba",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.comuniate.com/noticias/39317/nathan-saliba-parte-medico-oficial-y-tiempo-estimado-de-baja",
+    "fuentes": [
+      "https://www.comuniate.com/noticias/39317/nathan-saliba-parte-medico-oficial-y-tiempo-estimado-de-baja",
+      "https://officialpress.es/nathan-saliba-sera-operado-del-tobillo-y-podria-estar-hasta-tres-meses-de-baja-en-el-villarreal-cf/",
+      "https://www.uniindia.com/sports/sports-football-champions-league-villarreal-saliba-injury/256216",
+      "https://www.futbolfantasy.com/laliga/noticias/157843-renato-veiga-queda-descartado-para-la-visita-del-villarreal-a-osasuna"
+    ],
+    "motivo": "Lesión de ligamentos en el tobillo izquierdo; operado, unos tres meses de baja desde el 24 de noviembre",
+    "hasta": "2027-02-15"
+  },
+  {
+    "equipo": "Alavés",
+    "jugador": "Facundo Garcés",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://kirolakeitb.eus/en/football/teams/alaves/2026/09/08/facundo-garces-suffers-rupture-of-the-cruciate-ligament-of-his-right-knee/",
+    "fuentes": [
+      "https://kirolakeitb.eus/en/football/teams/alaves/2026/09/08/facundo-garces-suffers-rupture-of-the-cruciate-ligament-of-his-right-knee/",
+      "https://www.comuniate.com/noticias/37817/garces-se-rompe-el-cruzado-cuando-estaba-a-semanas-de-volver",
+      "https://www.gasteizhoy.com/garces-alaves-cruzado-lesion/",
+      "https://www.futbolfantasy.com/laliga/noticias/157865-el-alaves-se-ejercita-sin-guevara-ni-novoa-y-sigue-pendiente-de-boye"
+    ],
+    "motivo": "Rotura del ligamento cruzado anterior de la rodilla derecha",
+    "hasta": "2027-03-31"
+  },
+  {
+    "equipo": "Alavés",
+    "jugador": "Mikel Rodríguez",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.comuniate.com/noticias/37744/el-alaves-encaja-un-golpe-inesperado-con-mikel-rodriguez",
+    "fuentes": [
+      "https://www.comuniate.com/noticias/37744/el-alaves-encaja-un-golpe-inesperado-con-mikel-rodriguez",
+      "https://www.elgoldigital.com/futbol/alaves/alaves-mikel-rodriguez-garces-lesion-entrenamiento-2026/",
+      "https://m.allfootballapp.com/amp/news/La-Liga/Alaves-suffers-second-ACL-tear-in-a-week-with-two-players-injured/5290241",
+      "https://www.jornadaperfecta.com/blog/mikel-rodriguez-lesion-rodilla-alaves/"
+    ],
+    "motivo": "Rotura del ligamento cruzado anterior de la rodilla derecha; de seis a ocho meses desde el 3 de septiembre",
+    "hasta": "2027-03-03"
+  },
+  {
+    "equipo": "Osasuna",
+    "jugador": "Enzo Boyomo",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://www.infobae.com/espana/agencias/2026/12/19/1-3-el-villarreal-asalta-el-sadar-y-se-afianza-en-la-lucha-por-europa/",
+    "fuentes": [
+      "https://www.infobae.com/espana/agencias/2026/12/19/1-3-el-villarreal-asalta-el-sadar-y-se-afianza-en-la-lucha-por-europa/",
+      "https://navarra.okdiario.com/deportes/osasuna/cronica-partido-futbol-osasuna-villarreal-estadio-sadar-pamplona/20261219202733671659.html",
+      "https://www.futbolfantasy.com/laliga/noticias/158038-boyomo-ve-la-roja-y-apunta-a-perderse-la-visita-a-la-real-sociedad",
+      "https://www.jornadaperfecta.com/blog/sancionados-laliga-j18-26-27/"
+    ],
+    "motivo": "Sancionado por roja directa ante el Villarreal",
+    "hasta": "2027-01-02"
+  },
+  {
+    "equipo": "Osasuna",
+    "jugador": "Jon Moncayola",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://www.futbolfantasy.com/laliga/noticias/158039-moncayola-ve-la-quinta-amarilla-y-se-pierde-la-visita-a-la-real-sociedad",
+    "fuentes": [
+      "https://www.futbolfantasy.com/laliga/noticias/158039-moncayola-ve-la-quinta-amarilla-y-se-pierde-la-visita-a-la-real-sociedad",
+      "https://www.jornadaperfecta.com/blog/sancionados-laliga-j18-26-27/",
+      "https://www.infobae.com/espana/agencias/2026/12/19/1-3-el-villarreal-asalta-el-sadar-y-se-afianza-en-la-lucha-por-europa/"
+    ],
+    "motivo": "Sancionado un partido por acumulación de cinco amarillas",
+    "hasta": "2027-01-02"
+  },
+  {
+    "equipo": "Rayo Vallecano",
+    "jugador": "Luiz Felipe",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.comuniate.com/noticias/38482/luiz-felipe-baja-el-resto-de-temporada-por-una-rotura-del-cruzado",
+    "fuentes": [
+      "https://www.comuniate.com/noticias/38482/luiz-felipe-baja-el-resto-de-temporada-por-una-rotura-del-cruzado",
+      "https://www.flashscore.es/noticias/futbol-laliga-luiz-felipe-no-jugara-esta-temporada-rotura-cruzado/boulyra5/",
+      "https://www.latribuna.hn/2026/10/17/luiz-felipe-se-pierde-toda-la-temporada/",
+      "https://www.futbolfantasy.com/laliga/lesionados"
+    ],
+    "motivo": "Rotura del ligamento cruzado anterior de la rodilla derecha; fuera toda la temporada",
+    "hasta": "2027-05-31"
+  },
+  {
+    "equipo": "Getafe",
+    "jugador": "Juanmi",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.cope.es/programas/tiempo-de-juego/noticias/juanmi-vuelve-operarse-rodilla-ano-jugar-getafe-valora-pedir-baja-medica-laliga-20261211_3492573.html",
+    "fuentes": [
+      "https://www.cope.es/programas/tiempo-de-juego/noticias/juanmi-vuelve-operarse-rodilla-ano-jugar-getafe-valora-pedir-baja-medica-laliga-20261211_3492573.html",
+      "https://www.eldesmarque.com/futbol/liga-1a-division/20261211/juanmi-jimenez-escribe-nueva-pagina-calvario-explica-desaparacion_18_020945471.html",
+      "https://www.futbolfantasy.com/laliga/noticias/157123-juanmi-vuelve-a-pasar-por-quirofano-y-el-getafe-estudia-solicitar-su-baja-medica",
+      "https://www.rotowire.com/soccer/player/juanmi-19055"
+    ],
+    "motivo": "Operado otra vez de la rodilla el 10 de diciembre; sin fecha de vuelta"
+  },
+  {
+    "equipo": "Atlético de Madrid",
+    "jugador": "Alexander Sørloth",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.futbolfantasy.com/laliga/noticias/158216-el-atletico-inicia-las-vacaciones-pendiente-de-julian-lvarez-sorloth-lookman-baena-y-hjulmand",
+    "fuentes": [
+      "https://www.futbolfantasy.com/laliga/noticias/158216-el-atletico-inicia-las-vacaciones-pendiente-de-julian-lvarez-sorloth-lookman-baena-y-hjulmand",
+      "https://www.sportaragon.com/futbol-aragon/lesion-sorloth-que-tiene-cuanto-tiempo-estara-baja-que-partidos-pierde/20261127131639163751.html",
+      "https://www.comuniate.com/noticias/39366/sorloth-vuelve-a-frenarse-lesion-muscular-cuando-regresa"
+    ],
+    "motivo": "Lesión muscular en la pierna derecha; aún no ha vuelto con el grupo"
+  },
+  {
+    "equipo": "Espanyol",
+    "jugador": "Àlex Calatrava",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.eldesmarque.com/futbol/liga-1a-division/20261118/grave-lesion-espanyol-rotura-cruzado-adios-temporada_18_020750535.html",
+    "fuentes": [
+      "https://www.eldesmarque.com/futbol/liga-1a-division/20261118/grave-lesion-espanyol-rotura-cruzado-adios-temporada_18_020750535.html",
+      "https://www.catalunyapress.es/articulo/deportes/2026-11-19/6097632-perdida-durisima-rcd-espanyol-fichaje-estrella-dice-adios-toda-temporada",
+      "https://el1900.com/el-centro-del-campo-urgencia-monchi-en-enero-espanyol"
+    ],
+    "motivo": "Rotura del ligamento cruzado de la rodilla izquierda; operado, fuera el resto de la temporada",
+    "hasta": "2027-05-31"
+  },
+  {
+    "equipo": "Getafe",
+    "jugador": "Orel Mangala",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://www.futbolfantasy.com/laliga/noticias/158208-el-getafe-inicia-las-vacaciones-pendiente-de-mangala-y-kiko-femenia",
+    "fuentes": [
+      "https://www.futbolfantasy.com/laliga/noticias/158208-el-getafe-inicia-las-vacaciones-pendiente-de-mangala-y-kiko-femenia",
+      "https://www.comuniate.com/noticias/39702/ultima-hora-mangala-baja-en-el-getafe-por-lesion-muscular",
+      "https://www.flashscore.com.ar/noticias/futbol-laliga-getafe-mangala-lesion-muscular/886GTood/",
+      "https://www.jornadaperfecta.com/blog/carvajal-djene-convocatoria-getafe-j17/"
+    ],
+    "motivo": "Lesión muscular en la pierna izquierda"
+  },
+  {
+    "equipo": "Athletic Club",
+    "jugador": "Unai Egiluz",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.futbolfantasy.com/laliga/noticias/157637-egiluz-trabaja-a-pleno-rendimiento-en-la-recta-final-de-su-recuperacion",
+    "fuentes": [
+      "https://www.futbolfantasy.com/laliga/noticias/157637-egiluz-trabaja-a-pleno-rendimiento-en-la-recta-final-de-su-recuperacion",
+      "https://futbolfantasy.com/laliga/noticias/158099-yuri-completa-la-sesion-y-terzic-solo-tiene-tres-bajas-ante-el-betis",
+      "https://bilbaohiria.com/deportes/convocatoria-athletic-deportivo-laporte-berenguer-vivian-riazor",
+      "https://www.jornadaperfecta.com/blog/lesionados-j17-26-27/"
+    ],
+    "motivo": "Recaída de la rotura del cruzado; operado en junio, aún sin alta"
+  },
+  {
+    "equipo": "Valencia",
+    "jugador": "Diego López",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://www.futbolfantasy.com/laliga/noticias/158219-el-valencia-volvera-el-28-de-diciembre-pendiente-de-dieng-y-diego-lopez",
+    "fuentes": [
+      "https://www.futbolfantasy.com/laliga/noticias/158219-el-valencia-volvera-el-28-de-diciembre-pendiente-de-dieng-y-diego-lopez",
+      "https://www.eldesmarque.com/futbol/liga-1a-division/20261007/diego-lopez-tercera-operacion-posible_18_020379792.html",
+      "https://www.deportevalenciano.com/2026/10/07/diego-lopez-somete-tercera-operacion-rodilla"
+    ],
+    "motivo": "Tercera operación de la rodilla derecha; en rehabilitación hasta bien entrado 2027",
+    "hasta": "2027-01-31"
   }
 ]
