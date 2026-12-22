@@ -55,13 +55,14 @@ Fallos de **lectura** (lo nuestro; candidatos a probar con experimento-motor):
 
 | Fuente | Partidos | Aciertan el signo | Nosotros, mismos partidos | Desacuerdos: razón ellos / nosotros |
 |---|---|---|---|---|
-| Foresportia | 6 | 50 % | 83 % | 0 / 2 de 2 |
+| Foresportia | 7 | 43 % | 86 % | 0 / 3 de 3 |
 | Stats Insider | 4 | 50 % | 50 % | 0 / 0 de 0 |
 | Statz | 4 | 50 % | 75 % | 0 / 1 de 2 |
 | Forebet | 1 | 100 % | 100 % | 0 / 0 de 0 |
 | The Football Faithful | 1 | 0 % | 0 % | 0 / 0 de 0 |
 
 Últimos desacuerdos:
+- 2026-12-21 Athletic Club - Real Betis: Foresportia X, nosotros 1, salió 1 → acertó nosotros (Reparto casi a tercios con una ligera ventaja del Athletic en casa; el 1-1 es el marcador más probable.)
 - 2026-12-20 Getafe - Levante: Foresportia X, nosotros 1, salió 1 → acertó nosotros (Partido muy igualado para el modelo: 1,19 goles esperados frente a 1,06 y el 0-0 como marcador más probable.)
 - 2026-12-20 Rayo Vallecano - Málaga: Foresportia X, nosotros 1, salió 1 → acertó nosotros (Ventaja corta para el Rayo: 1,38 goles esperados frente a 0,97, con el 1-1 como marcador más probable.)
 - 2026-12-05 Racing - Deportivo: Statz X, nosotros 1, salió 2 → acertó nadie (Partido igualado con goles de los dos)
@@ -75,13 +76,12 @@ sirve: lo que para antes de publicar y lo que llega a publicarse, frente a las p
 ### Primera
 
 Revisiones pasadas: 79 (partidos: 28). 3474 afirmaciones comprobadas (44 por revisión), 51 falsas y 22 sin fuente paradas antes de publicar.
-Crónicas: 35 revisiones, 1330 afirmaciones comprobadas y 8 paradas antes de publicar.
+Crónicas: 36 revisiones, 1365 afirmaciones comprobadas y 8 paradas antes de publicar.
 
 Errores de hecho que llegaron a publicarse (bajas dadas a quien estaba en la lista oficial, más los apuntados a mano):
-- Con revisión: 3 errores publicados en 2 de 27 previas.
+- Con revisión: 3 errores publicados en 2 de 28 previas.
 - Selladas sin revisión por falta de tiempo: ninguna jugada todavía.
 - Antes del revisor (referencia): 4 errores publicados en 2 de 9 previas.
-- Por jugar: 1 revisadas y 0 sin revisar.
 
 Detalle:
 - 2026-12-09 Rayo Vallecano - Athletic Club [revisada]: Gorka Guruzeta (Athletic Club) está CONVOCADO (banquillo): es suplente, no baja: «Guruzeta no está, con una rotura del ligamento cruzado.»
@@ -105,13 +105,12 @@ Lo último que paró el revisor:
 ### Segunda
 
 Revisiones pasadas: 81 (partidos: 34). 3122 afirmaciones comprobadas (39 por revisión), 70 falsas y 33 sin fuente paradas antes de publicar.
-Crónicas: 43 revisiones, 1518 afirmaciones comprobadas y 13 paradas antes de publicar.
+Crónicas: 44 revisiones, 1554 afirmaciones comprobadas y 13 paradas antes de publicar.
 
 Errores de hecho que llegaron a publicarse (bajas dadas a quien estaba en la lista oficial, más los apuntados a mano):
-- Con revisión: 3 errores publicados en 2 de 33 previas.
+- Con revisión: 3 errores publicados en 2 de 34 previas.
 - Selladas sin revisión por falta de tiempo: ninguna jugada todavía.
 - Antes del revisor (referencia): 2 errores publicados en 1 de 2 previas.
-- Por jugar: 1 revisadas y 0 sin revisar.
 
 Detalle:
 - 2026-12-05 Andorra - Real Oviedo [revisada]: Youness Lachhab (Real Oviedo) está CONVOCADO (banquillo): es suplente, no baja: «No tendrá a Lachhab, sancionado por la quinta amarilla, y Samu Rodríguez está apercibido.»
@@ -149,6 +148,7 @@ Lo último que paró el revisor:
 - derbi|tarjetas-faltas · desde 2026-12-20 (0 semanas) · Tarjetas en el derbi clásico (11 pares): real/esperado 1,19 (157 derbis 2015-27), f 1,17 y 1,22, ECM de los derbis −17,9 % (2024-26) y −4,3 % (2022-24), log-verosimilitud +3,7 y +2,3 %, mejor en 9 de 12 temporadas: ×1,20 en el modelo desde el 20/12/2026. Misma comunidad autónoma: descartado (sin los clásicos, 1,01). Faltas: descartado (−0,48 % en 2022-24, a 0,02 del umbral); pista: faltas ×1,05-1,10 en el clásico. · `derbi|tarjetas-faltas`
 - final-temporada|tarjetas-faltas · desde 2026-12-20 (0 semanas) · Adoptado solo en Primera (aprobado por el usuario el 20/12/2026): tarjetas × 0,934 desde la jornada 32 de 38 (ml.FINAL_TARJETAS). Prueba: en Primera el modelo se pasa en tarjetas solo al final (real − esperado −0,33 ±0,09 por partido en 32-38 frente a −0,00 / −0,04 / −0,03; real/esperado 0,935); V1 f 0,921 y 0,887, ECM de las últimas jornadas −3,39 % (2024-26) y −1,31 % (2022-24), log-verosimilitud +0,99 y +0,45 %, 9 de 11 temporadas, ajustado con 2015-22 → 2022-26 −2,16 %. Segunda y faltas: no (falla en Segunda; faltas Primera +8,5 % en 2022-24). · `final-temporada|tarjetas-faltas`
 - hora|faltas · desde 2026-12-20 (0 semanas) · Primera, faltas × hora y día (ECM del grupo, prueba 2024-26 / 2022-24): 14:00 ×1,034 (−3,31 / −3,18 %), noche ×0,975 (−2,25 / −1,38 %), entre semana ×0,985 (−1,43 / −2,90 %); las tres a la vez −1,29 / −1,06 % en todos los partidos y −4,0 % en 2026-27. Frenadas: tarjetas entre semana y córners de las 14:00 en Primera (empeoran en 2026-27) y tiros de noche en Segunda (nivel del azar). Goles, más/menos y factor campo: no. · `hora|faltas`
+- modelo|corners-fuerza-por-equipo · desde 2026-12-22 (0 semanas) · Solo Primera, 22/12/2026: córners con la fuerza de ataque y defensa de cada equipo (Poisson, peso 0,5, vida 365 días). ECM −1,9 % en 2015-19 y −1,2 % en 2019-22, sin usar antes; el primer intento (2022-26) falló la calibración en su lectura más estricta. En Segunda, para probar con los partidos que quedan de 2026-27. · `modelo|corners-fuerza-por-equipo`
 
 ## Probados y descartados
 - lectura|posesion-extremos · desde 2026-12-02 (0 semanas) · Estirar la posesión en choques extremos: Primera −0,6/+0,6 %, Segunda +0,6/−0,5 % de error absoluto fuera de muestra (la real se va 1-1,6 puntos más lejos en los partidos más desequilibrados, pero es ruido frente al error típico de 6,5) · `lectura|posesion-extremos`
@@ -190,6 +190,8 @@ Lo último que paró el revisor:
 - arranque|1X2 · desde 2026-12-20 (0 semanas) · Jornadas 1-4 (prueba 2024-26 / 2022-24). Primera: el favorito gana más de lo previsto también al arrancar (54,4 % con 51,7 %; 59,5 % con 50,6 %); 1X2 con temperatura τ 1,43 y 1,05, log-loss +1,24 / −0,29 %; más/menos 2,5 +0,84 / 0,00 %; mezcla con bet365 −0,21 / −0,06 %. Segunda: τ 1,01 y 0,30, +0,08 / +2,49 %; más/menos +2,18 / +5,74 %. Recuentos × f: cambian de sentido entre periodos (tarjetas del visitante en Primera 1,17 / 0,85, ECM +24,6 / +12,2 %). Casi pasan en Primera tiros del visitante ×1,03 (−0,96 / −0,71 %, log-verosimilitud peor en 2024-26) y córners del local ×0,95 (−0,44 / −0,65 %): pista para el arranque de 2027-28. · `arranque|1X2`
 - forma|1X2 · desde 2026-12-20 (0 semanas) · Forma (puntos o dif. de goles de los últimos 5) sobre el 1X2 y el más/menos 2,5 del backtest, ajuste 2022-24 → prueba 2024-26 y al revés. Primera: beta +0,11/+0,18, log-loss −0,02/−0,01 % (V2 −0,04/−0,03 %), 2015-22 +0,02 %; más/menos −0,03/+0,17 %. Segunda: beta −0,33/−0,00, +0,07/0,00 % (V2 cambia de signo, +0,19/+0,05 %); más/menos +0,56/−0,01 %. Sobre bet365, igual. Umbral −0,3 % en los dos periodos: no pasa; el modelo ya usa ppg5/gf5/ga5 · `forma|1X2`
 - lectura|campo-por-equipo · desde 2026-12-21 (0 semanas) · Cociente casa/fuera propio de cada equipo (últimos 38 partidos, frente al de la liga, contraído (n·r+k)/(n+k) y ^γ) sobre la cifra del panel; k y γ elegidos en un periodo y probados en el otro. Tiros, ECM: Primera −0,05 % (2024-26) y −0,12 % (2022-24), log-verosimilitud +0,0006; Segunda +0,10 % y 0,00 % (γ 0). Posesión: Primera +0,03 % y 0,00 %, Segunda 0,00 % y +0,36 %. 2026-27 tiros −0,38/−0,31 % (Primera), −0,21/0,00 % (Segunda). Ninguna de 72 celdas de prueba llega a −0,5 %. · `lectura|campo-por-equipo`
+- modelo|como-aprende · desde 2026-12-22 (0 semanas) · Ocho semillas, más árboles o las dos ligas juntas: ninguna cifra llega al umbral (22/12/2026). · `modelo|como-aprende`
+- modelo|puerta-fuerza-por-equipo · desde 2026-12-22 (0 semanas) · Tiros a puerta con la misma idea, 22/12/2026: el error baja (−2,0 y −2,9 %) pero la calibración empeora (+1,2 y +0,7 puntos, límite 0,5). Sin más intentos. · `modelo|puerta-fuerza-por-equipo`
 
 ## Ya no aparecen
 - Primera · fallos por contexto (motivación y entorno): 4 en las últimas 4 semanas. Ejemplo: Elche - Sevilla, En el debut de Pepe Contreras, el Elche tuvo el 61 % del balón y tiró 14 veces por 9 del Sevilla, que se quedó en 3 a puerta; 0-0 todo el partido · desde 2026-12-14 (1 semanas) · `causa|Primera|contexto`
