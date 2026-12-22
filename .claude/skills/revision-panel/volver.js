@@ -66,7 +66,7 @@ const ESPERADO = () => {
   if (d.id === 'jugador-ver') return 'Volver ' + (window.LF_J ? 'a la jugadora' : 'al jugador');
   const c = d.classList;
   if (c.contains('coach')) return 'Volver al entrenador';
-  if (c.contains('team')) { const h = d.querySelector('h2'), n = h.querySelector('.nm-ct') || h; return 'Volver a ' + n.textContent.trim(); }
+  if (c.contains('team')) { const h = d.querySelector('h2'), n = h.querySelector('.nm-ct') || h; return 'Volver ' + (d.dataset.al || 'a ' + n.textContent.trim()); }   // «al Barça», «a la Real Sociedad»
   if (c.contains('ref')) return 'Volver al árbitro';
   if (c.contains('cpa')) return 'Volver a Cómo puede acabar';
   return 'Volver al partido';
@@ -280,7 +280,7 @@ async function cadenas(b, F) {
     if (e.det || e.vista !== 'jornada' || e.y > M) F2.push('«Todos los partidos» va a ' + (e.det || e.vista) + ' ' + e.y);
     await carga(p, F.jug.replace('j/', 'j-')); await p.waitForTimeout(600);
     t = await p.evaluate(TEXTO);
-    if (!/^Volver a ./.test(t && t[0])) F2.push('jugador dice «' + t + '»');
+    if (!/^Volver al? ./.test(t && t[0])) F2.push('jugador dice «' + t + '»');
     await volver(p); await p.waitForTimeout(800); e = await estado(p);
     if (!/^t-/.test(e.det || '') || e.y > M) F2.push('«Volver a su equipo» va a ' + (e.det || e.vista) + ' ' + e.y);
     return F2;
