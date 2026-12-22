@@ -10,6 +10,8 @@ tres medios distintos.
     python -m futbol fichajes quitar "Sergio Akieme" --motivo "…"
     python -m futbol detector-fichajes --dias 8     (propone lo que la prensa ya da por hecho; no apunta nada)
 
+La `--fecha` es el día en que deja un equipo y pasa al otro: si se anuncia antes de que se vaya, la del día que se va.
+
 `se_fue(equipo)` da quién ya no está en un equipo: con eso el que se ha ido deja de salir en lo que viene (once probable,
 mercados de jugador, «En juego hoy», «Quién los tira», bajas y sancionados). Sus partidos y goles siguen en las estadísticas.
 """

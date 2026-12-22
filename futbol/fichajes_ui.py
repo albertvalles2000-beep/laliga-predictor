@@ -47,7 +47,7 @@ def _fila(f: dict, panel: set) -> str:
     return (f"<li class='fc-mv'><span class='fc-tag {'fc-in' if llega else 'fc-out'}'>{'Llega' if llega else 'Se va'}</span>"
             f"<span class='fc-who'><b>{nom}</b><small>{e(puesto)}</small></span>"
             f"<span class='fc-club'><em>{lado}</em>{_club(otro, panel)}</span>"
-            f"<span class='fc-cond'>{e(fichajes.condiciones(f))} · {e(fichajes.dia(f['fecha']))}</span></li>")
+            f"<span class='fc-cond'><span>{e(fichajes.condiciones(f))}</span><i> · </i><span>{e(fichajes.dia(f['fecha']))}</span></span></li>")
 
 
 def _lista(team: str, panel: set, hoy=None) -> str:
@@ -126,6 +126,7 @@ a.fc-cl:hover { background: rgba(240,178,62,.28); }
 .fc-bdg { display: inline-grid; place-items: center; flex: none; width: var(--s); height: var(--s); border-radius: 50%; background: #1b3550; color: #fff; }
 .fc-bdg b { font: 700 calc(var(--s) * .34)/1 var(--display); letter-spacing: .02em; }
 .fc-cond { grid-area: cond; font-size: 13px; color: #40505f; line-height: 1.4; }
+.fc-cond i { font-style: normal; }
 .fc-fuera { font-style: normal; font-weight: 700; color: #b8322a; }
 @container (min-width: 720px) {   /* a lo ancho (un solo equipo, o la ficha del equipo), todo en una línea */
   .fc-mv { grid-template-columns: 62px minmax(0, 1.1fr) minmax(0, .8fr) minmax(0, 1.6fr); grid-template-areas: "tag who club cond"; gap: 4px 18px; }
@@ -134,6 +135,7 @@ a.fc-cl:hover { background: rgba(240,178,62,.28); }
 @container (max-width: 400px) {
   .fc-mv { grid-template-columns: 62px minmax(0, 1fr); grid-template-areas: "tag who" ". club" ". cond"; }
   .fc-club { justify-content: flex-start; }
+  .fc-cond i { display: none; } .fc-cond > span { display: block; }      /* la condición y, debajo, el día */
 }
 @media (max-width: 760px) {
   .fc-cl, .fc-eqh { min-height: 44px; }
