@@ -457,5 +457,35 @@
       "https://www.soysportinguista.com/2026/12/el-dia-dia-del-sporting-previa-del_01312527705.html"
     ],
     "motivo": "Luxación del hombro derecho; operado"
+  },
+  {
+    "equipo": "Córdoba",
+    "jugador": "Adilson Mendes",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-22",
+    "fuente": "https://cordopolis.eldiario.es/deportes/ccf/revulsivo-extremo-izquierdo-dilema-resolver-cordoba-cf_1_13750278.html",
+    "fuentes": [
+      "https://cordopolis.eldiario.es/deportes/ccf/revulsivo-extremo-izquierdo-dilema-resolver-cordoba-cf_1_13750278.html",
+      "https://cordopolis.eldiario.es/deportes/ccf/real-sociedad-b-cordoba-cf-posibles-alineaciones-altas-bajas_1_13748246.html",
+      "https://www.infobae.com/espana/agencias/2026/12/18/duelo-de-rachas-opuestas-entre-la-real-sociedad-b-y-el-cordoba/",
+      "https://www.jornadaperfecta.com/segunda/lesionados"
+    ],
+    "motivo": "Rotura del ligamento cruzado de la rodilla izquierda; en la fase final de la recuperación, sin fecha de vuelta"
+  },
+  {
+    "equipo": "Tenerife",
+    "jugador": "José León",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/",
+    "fuentes": [
+      "https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/",
+      "https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/",
+      "https://www.infobae.com/espana/agencias/2026/12/19/el-tenerife-recibe-al-oviedo-que-busca-su-segundo-triunfo-seguido-con-raul/",
+      "https://deporpress.com/a-despedir-el-ano-con-buen-sabor-de-boca-en-el-heliodoro/"
+    ],
+    "motivo": "Lesión muscular; baja más larga que las tres o cuatro semanas de Mateu"
   }
 ]

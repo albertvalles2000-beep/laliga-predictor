@@ -160,10 +160,12 @@ def add(team: str, player: str, pos: str, importance: str, fuente: str | None = 
     if hasta:       # fecha de vuelta que da la fuente: la baja no caduca antes
         item["hasta"] = _fecha(hasta)
     items = load()
-    for i, b in enumerate(items):   # 22/12/2026: ya de baja, se actualiza en su sitio (no se duplica) y conserva `desde`
+    # 22/12/2026: ya de baja, se actualiza en su sitio (no se duplica). `desde` pasa a hoy (desde cuándo consta tal como
+    # está ahora; el alta original queda en el historial): con el viejo, `expire` borraba las que no llevan fecha de vuelta
+    for i, b in enumerate(items):
         if canonical(b["equipo"]) == item["equipo"] and norm(b["jugador"]) == norm(player):
             base = {k: v for k, v in b.items() if k not in ("fuente", "fuentes", "motivo", "hasta")}
-            items[i] = {**base, **item, "jugador": b["jugador"], "desde": b.get("desde") or item["desde"]}
+            items[i] = {**base, **item, "jugador": b["jugador"]}
             save(items)
             registrar_hist("cambio", items[i])
             return items[i]
