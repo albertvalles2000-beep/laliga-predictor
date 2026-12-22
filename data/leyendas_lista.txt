@@ -1,0 +1,357 @@
+# nombre|año de nacimiento|puesto (P C LD LI MC MP E D)|club de Primera con el que se le recuerda. De memoria: se comprueba con la fuente
+Alfredo Di Stéfano|1926|D|RM
+Ferenc Puskás|1927|D|RM
+Paco Gento|1933|E|RM
+Raymond Kopa|1931|E|RM
+Amancio Amaro|1939|E|RM
+Pirri|1945|MC|RM
+Santillana|1952|D|RM
+Juanito|1954|E|RM
+José Antonio Camacho|1955|LI|RM
+Vicente del Bosque|1950|MC|RM
+Paul Breitner|1951|MC|RM
+Günter Netzer|1944|MP|RM
+Jorge Valdano|1955|D|RM
+Emilio Butragueño|1963|D|RM
+Míchel|1963|E|RM
+Rafael Martín Vázquez|1965|MC|RM
+Manolo Sanchís|1965|C|RM
+Paco Buyo|1958|P|RM
+Hugo Sánchez|1958|D|RM
+Gheorghe Hagi|1965|MP|RM
+Robert Prosinečki|1969|MP|RM
+Iván Zamorano|1967|D|RM
+Michael Laudrup|1964|MP|BAR
+Luis Enrique|1970|MC|BAR
+Fernando Redondo|1969|MC|RM
+Fernando Hierro|1968|C|RM
+Raúl|1977|D|RM
+Davor Šuker|1968|D|SEV
+Predrag Mijatović|1969|D|RM
+Roberto Carlos|1973|LI|RM
+Clarence Seedorf|1976|MC|RM
+Christian Panucci|1973|LD|RM
+Bodo Illgner|1967|P|RM
+Christian Karembeu|1970|MC|RM
+Fernando Morientes|1976|D|RM
+Guti|1976|MP|RM
+Iker Casillas|1981|P|RM
+Míchel Salgado|1975|LD|RM
+Iván Helguera|1975|C|RM
+Claude Makélélé|1973|MC|RM
+Steve McManaman|1972|E|RM
+Luís Figo|1972|E|BAR
+Zinedine Zidane|1972|MP|RM
+Ronaldo Nazário|1976|D|RM
+David Beckham|1975|E|RM
+Michael Owen|1979|D|RM
+Robinho|1984|E|RM
+Júlio Baptista|1981|MP|SEV
+Antonio Cassano|1982|D|RM
+Ruud van Nistelrooy|1976|D|RM
+Fabio Cannavaro|1973|C|RM
+Pepe|1983|C|RM
+Marcelo|1988|LI|RM
+Sergio Ramos|1986|C|RM
+Gonzalo Higuaín|1987|D|RM
+Fernando Gago|1986|MC|RM
+Wesley Sneijder|1984|MP|RM
+Arjen Robben|1984|E|RM
+Rafael van der Vaart|1983|MP|RM
+Klaas-Jan Huntelaar|1983|D|RM
+Cristiano Ronaldo|1985|E|RM
+Kaká|1982|MP|RM
+Karim Benzema|1987|D|RM
+Xabi Alonso|1981|MC|RM
+Álvaro Arbeloa|1983|LD|RM
+Mesut Özil|1988|MP|RM
+Ángel Di María|1988|E|RM
+Sami Khedira|1987|MC|RM
+Fábio Coentrão|1988|LI|RM
+Raphaël Varane|1993|C|RM
+Luka Modrić|1985|MC|RM
+Gareth Bale|1989|E|RM
+Casemiro|1992|MC|RM
+Toni Kroos|1990|MC|RM
+James Rodríguez|1991|MP|RM
+Keylor Navas|1986|P|RM
+Nacho Fernández|1990|C|RM
+Lucas Vázquez|1991|LD|RM
+Eden Hazard|1991|E|RM
+José Antonio Reyes|1983|E|SEV
+Ladislao Kubala|1927|D|BAR
+Sándor Kocsis|1929|D|BAR
+Luis Suárez Miramontes|1935|MP|BAR
+Antoni Ramallets|1924|P|BAR
+César Rodríguez|1920|D|BAR
+Johan Cruyff|1947|D|BAR
+Carles Rexach|1947|E|BAR
+Johan Neeskens|1951|MC|BAR
+Juan Manuel Asensi|1949|MC|BAR
+Migueli|1951|C|BAR
+Hans Krankl|1953|D|BAR
+Allan Simonsen|1952|E|BAR
+Quini|1949|D|SPO
+Bernd Schuster|1959|MC|BAR
+Diego Maradona|1960|MP|BAR
+Steve Archibald|1956|D|BAR
+Gary Lineker|1960|D|BAR
+Mark Hughes|1963|D|BAR
+Andoni Zubizarreta|1961|P|BAR
+José Mari Bakero|1963|MP|BAR
+Txiki Begiristain|1964|E|BAR
+Pep Guardiola|1971|MC|BAR
+Ronald Koeman|1963|C|BAR
+Hristo Stoichkov|1966|D|BAR
+Romário|1966|D|BAR
+Julio Salinas|1962|D|BAR
+Guillermo Amor|1967|MC|BAR
+Albert Ferrer|1970|LD|BAR
+Sergi Barjuán|1971|LI|BAR
+Miguel Ángel Nadal|1966|C|BAR
+Abelardo Fernández|1970|C|BAR
+Rivaldo|1972|MP|BAR
+Patrick Kluivert|1976|D|BAR
+Frank de Boer|1970|C|BAR
+Phillip Cocu|1970|MC|BAR
+Marc Overmars|1973|E|BAR
+Vítor Baía|1969|P|BAR
+Carles Puyol|1978|C|BAR
+Xavi Hernández|1980|MC|BAR
+Andrés Iniesta|1984|MC|BAR
+Víctor Valdés|1982|P|BAR
+Ronaldinho|1980|E|BAR
+Deco|1977|MP|BAR
+Samuel Eto'o|1981|D|BAR
+Ludovic Giuly|1976|E|BAR
+Henrik Larsson|1971|D|BAR
+Rafael Márquez|1979|C|BAR
+Giovanni van Bronckhorst|1975|LI|BAR
+Juliano Belletti|1976|LD|BAR
+Edmílson|1976|C|BAR
+Lionel Messi|1987|D|BAR
+Thierry Henry|1977|D|BAR
+Éric Abidal|1979|LI|BAR
+Yaya Touré|1983|MC|BAR
+Dani Alves|1983|LD|BAR
+Gerard Piqué|1987|C|BAR
+Seydou Keita|1980|MC|BAR
+Sergio Busquets|1988|MC|BAR
+Pedro Rodríguez|1987|E|BAR
+David Villa|1981|D|VAL
+Zlatan Ibrahimović|1981|D|BAR
+Javier Mascherano|1984|C|BAR
+Cesc Fàbregas|1987|MC|BAR
+Alexis Sánchez|1988|E|BAR
+Jordi Alba|1989|LI|BAR
+Neymar|1992|E|BAR
+Luis Suárez|1987|D|BAR
+Ivan Rakitić|1988|MC|SEV
+Bojan Krkić|1990|D|BAR
+Javier Saviola|1981|D|BAR
+Philippe Coutinho|1992|MP|BAR
+Arturo Vidal|1987|MC|BAR
+Samuel Umtiti|1993|C|BAR
+Edgar Davids|1973|MC|BAR
+Claudio Bravo|1983|P|RSO
+Eiður Guðjohnsen|1978|D|BAR
+Gianluca Zambrotta|1977|LD|BAR
+Lilian Thuram|1972|C|BAR
+Gaizka Mendieta|1974|MC|VAL
+Luis Aragonés|1938|MP|ATM
+José Eulogio Gárate|1944|D|ATM
+Adelardo Rodríguez|1939|MC|ATM
+Paulo Futre|1966|E|ATM
+Manolo Sánchez Delgado|1965|D|ATM
+Kiko Narváez|1972|D|ATM
+José Luis Pérez Caminero|1967|MC|ATM
+Milinko Pantić|1966|MP|ATM
+Diego Simeone|1970|MC|ATM
+José Francisco Molina|1970|P|ATM
+Christian Vieri|1973|D|ATM
+Jimmy Floyd Hasselbaink|1972|D|ATM
+Juan Carlos Valerón|1975|MP|DEP
+Fernando Torres|1984|D|ATM
+Maxi Rodríguez|1981|MC|ATM
+Diego Forlán|1979|D|ATM
+Sergio Agüero|1988|D|ATM
+Simão Sabrosa|1979|E|ATM
+Luis Amaranto Perea|1979|C|ATM
+David de Gea|1990|P|ATM
+Radamel Falcao|1986|D|ATM
+Diego Costa|1988|D|ATM
+Arda Turan|1987|E|ATM
+Diego Godín|1986|C|ATM
+Juanfran Torres|1985|LD|ATM
+Gabi Fernández|1983|MC|ATM
+Filipe Luís|1985|LI|ATM
+Raúl García|1986|MP|ATH
+Miranda|1984|C|ATM
+Mario Mandžukić|1986|D|ATM
+Tiago Mendes|1981|MC|ATM
+Telmo Zarra|1921|D|ATH
+Agustín Gaínza|1922|E|ATH
+José Ángel Iribar|1943|P|ATH
+Txetxu Rojo|1947|E|ATH
+Dani Ruiz-Bazán|1951|D|ATH
+Andoni Goikoetxea|1956|C|ATH
+Julen Guerrero|1974|MP|ATH
+Joseba Etxeberria|1977|E|ATH
+Ismael Urzaiz|1971|D|ATH
+Andoni Iraola|1982|LD|ATH
+Fernando Llorente|1985|D|ATH
+Javi Martínez|1988|MC|ATH
+Aritz Aduriz|1981|D|ATH
+Markel Susaeta|1987|E|ATH
+Iker Muniain|1992|E|ATH
+Bixente Lizarazu|1969|LI|ATH
+Luis Arconada|1954|P|RSO
+Jesús María Satrústegui|1954|D|RSO
+Roberto López Ufarte|1958|E|RSO
+Jesús María Zamora|1955|MC|RSO
+Meho Kodro|1967|D|RSO
+John Aldridge|1958|D|RSO
+Valeri Karpin|1969|E|RSO
+Francisco Javier de Pedro|1973|E|RSO
+Darko Kovačević|1973|D|RSO
+Nihat Kahveci|1979|D|RSO
+Xabi Prieto|1983|E|RSO
+Carlos Vela|1989|E|RSO
+Mario Kempes|1954|D|VAL
+Fernando Gómez Colomer|1965|MC|VAL
+Lubo Penev|1966|D|VAL
+Claudio López|1974|D|VAL
+Miguel Ángel Angulo|1977|E|VAL
+Santiago Cañizares|1969|P|VAL
+Roberto Ayala|1973|C|VAL
+Carlos Marchena|1979|C|VAL
+David Albelda|1977|MC|VAL
+Rubén Baraja|1975|MC|VAL
+Vicente Rodríguez|1981|E|VAL
+Pablo Aimar|1979|MP|VAL
+John Carew|1979|D|VAL
+Francisco Rufete|1976|E|VAL
+Joaquín Sánchez|1981|E|BET
+David Silva|1986|MP|VAL
+Juan Mata|1988|MP|VAL
+Éver Banega|1988|MC|SEV
+Roberto Soldado|1985|D|VAL
+Álvaro Negredo|1985|D|SEV
+Raúl Albiol|1985|C|VAL
+Rinat Dasáyev|1957|P|SEV
+Toni Polster|1964|D|SEV
+Andrés Palop|1973|P|SEV
+Frédéric Kanouté|1977|D|SEV
+Luís Fabiano|1980|D|SEV
+Adriano Correia|1984|LI|SEV
+Renato Dirnei|1979|MC|SEV
+Antonio Puerta|1984|LI|SEV
+Jesús Navas|1985|E|SEV
+Carlos Bacca|1986|D|SEV
+Kevin Gameiro|1987|D|SEV
+Wissam Ben Yedder|1990|D|SEV
+Julien Escudé|1979|C|SEV
+Javi Navarro|1974|C|SEV
+Rafael Gordillo|1957|LI|BET
+Julio Cardeñosa|1949|MC|BET
+Poli Rincón|1957|D|BET
+José Ramón Esnaola|1946|P|BET
+Alfonso Pérez|1972|D|BET
+Finidi George|1971|E|BET
+Denílson|1977|E|BET
+Robert Jarni|1968|LI|BET
+Marcos Assunção|1976|MC|BET
+Rubén Castro|1981|D|BET
+Ricardo Oliveira|1980|D|BET
+Bebeto|1964|D|DEP
+Mauro Silva|1968|MC|DEP
+Fran González|1969|MP|DEP
+Donato|1962|MC|DEP
+Miroslav Đukić|1966|C|DEP
+Djalminha|1970|MP|DEP
+Roy Makaay|1975|D|DEP
+Diego Tristán|1976|D|DEP
+Noureddine Naybet|1970|C|DEP
+Jacques Songo'o|1964|P|DEP
+Walter Pandiani|1976|D|DEP
+Albert Luque|1978|D|DEP
+Joan Capdevila|1978|LI|DEP
+Víctor Sánchez del Amo|1976|E|DEP
+Javier Manjarín|1969|E|DEP
+Aleksandr Mostovói|1968|MP|CEL
+Mazinho|1966|MC|CEL
+Gustavo López|1973|E|CEL
+Catanha|1972|D|CEL
+Haim Revivo|1972|MP|CEL
+Nayim|1966|MC|ZAR
+Juan Eduardo Esnáider|1973|D|ZAR
+Juan Señor|1958|MC|ZAR
+Miguel Pardeza|1965|D|ZAR
+Gabriel Milito|1980|C|ZAR
+Diego Milito|1979|D|ZAR
+Rubén Gracia Cani|1981|MP|ZAR
+Gustavo Poyet|1967|MC|ZAR
+Savo Milošević|1973|D|ZAR
+Juan Román Riquelme|1978|MP|VIL
+Marcos Senna|1976|MC|VIL
+Juan Pablo Sorín|1976|LI|VIL
+Santi Cazorla|1984|MP|VIL
+Robert Pirès|1973|MP|VIL
+Giuseppe Rossi|1987|D|VIL
+Nilmar|1984|D|VIL
+Bruno Soriano|1984|MC|VIL
+Raúl Tamudo|1977|D|ESP
+Iván de la Peña|1976|MC|ESP
+Thomas N'Kono|1956|P|ESP
+Carlos Kameni|1984|P|ESP
+Mauricio Pochettino|1972|C|ESP
+Luis García Fernández|1981|MP|ESP
+Ricardo Zamora|1901|P|RM
+Dani Güiza|1980|D|MLL
+Ariel Ibagaza|1976|MP|MLL
+Jovan Stanković|1971|E|MLL
+Carlos Roa|1969|P|MLL
+Juan Arango|1980|E|MLL
+Vicente Engonga|1965|MC|MLL
+Pedro Munitis|1975|E|RAC
+Nikola Žigić|1980|D|RAC
+Salva Ballesta|1975|D|RAC
+Jan Urban|1962|D|OSA
+Juan Carlos Ablanedo|1963|P|SPO
+Antonio Maceda|1957|C|SPO
+Carlos Muñoz|1961|D|OVI
+Viktor Onopko|1969|C|OVI
+Julio Dely Valdés|1967|D|MLG
+Juan Antonio Pizzi|1968|D|TEN
+Juanele|1971|E|TEN
+Felipe Miñambres|1965|MC|TEN
+Carlos Valderrama|1961|MP|VLD
+Mágico González|1958|MP|CAD
+Javi Moreno|1974|D|ALV
+Cosmin Contra|1975|LD|ALV
+Jordi Cruyff|1974|MP|ALV
+Pauleta|1973|D|SAL
+José Luis Zalazar|1963|MP|ALB
+Christopher Ohen|1970|D|COM
+Roberto Abbondanzieri|1972|P|GET
+Jérémy Toulalan|1983|MC|MLG
+Germán Dévora|1943|MP|LPA
+Miguel Brindisi|1950|MP|LPA
+Felipe Caicedo|1988|D|LEV
+José Luis Chilavert|1965|P|ZAR
+René Higuita|1966|P|VLD
+Andreas Brehme|1960|LI|ZAR
+Laurent Blanc|1965|C|BAR
+Emmanuel Petit|1970|MC|BAR
+Nicolas Anelka|1979|D|RM
+Lassana Diarra|1985|MC|RM
+Ezequiel Garay|1986|C|VAL
+Shinji Okazaki|1986|D|HUE
+Takashi Inui|1988|E|EIB
+Shunsuke Nakamura|1978|MP|ESP
+Jerzy Dudek|1973|P|RM
+Diego López|1981|P|VIL
+João Félix|1999|D|ATM
+Saúl Ñíguez|1994|MC|ATM
+Marco Asensio|1996|E|RM
+Ousmane Dembélé|1997|E|BAR

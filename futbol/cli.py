@@ -511,7 +511,7 @@ def cmd_analisis(args):
 
 PANELES = {   # fichero generado → artefacto publicado
     "reports/portada/panel.html": "h", "reports/panel.html": "1", "reports/segunda/panel.html": "2",
-    "reports/ligaf/panel.html": "f", "reports/quiniela/panel.html": "q"}
+    "reports/ligaf/panel.html": "f", "reports/quiniela/panel.html": "q", "reports/quien-es/panel.html": "g"}
 
 
 def _hashes() -> dict:
@@ -542,6 +542,7 @@ def cmd_refrescar(args):
              ("Panel de Segunda", py + ["--liga", "2", "report", "--rapido"]),
              ("Quiniela", py + ["quiniela-panel"]),
              ("Liga F", py + ["ligaf"]),
+             ("¿Quién es?", py + ["quien-es"]),
              ("Portada", py + ["portada"])]
     if k:
         print(f"Refresco de Primera, Segunda y la Portada aplazado: el prepartido automático del turno de las {prepartidos.madrid(k)} "
@@ -915,6 +916,11 @@ def cmd_lectura_backtest(args):
     seasons = args.temporadas.split(",")
     print(lectura.valor_lectura(seasons).to_string())
     lectura.backtest(seasons)
+
+
+def cmd_quien_es(args):
+    from . import quien_es
+    print(f"¿Quién es?: {quien_es.build()}")
 
 
 def cmd_portada(args):
@@ -1395,6 +1401,7 @@ def main(argv=None):
     s = sub.add_parser("verificar"); s.set_defaults(f=cmd_verificar)
     s = sub.add_parser("ligaf", help="panel sencillo de Liga F"); s.set_defaults(f=cmd_ligaf)
     s = sub.add_parser("portada", help="portada común (Al Segundo Palo)"); s.set_defaults(f=cmd_portada)
+    s = sub.add_parser("quien-es", help="el juego diario «¿Quién es?»"); s.set_defaults(f=cmd_quien_es)
     s = sub.add_parser("jugadas", help="narración jugada a jugada y tablas del motor de lectura"); s.add_argument("--desde", default=None); s.set_defaults(f=cmd_jugadas)
     s = sub.add_parser("lectura", help="lectura de un partido por momentos del juego"); s.add_argument("partido"); s.set_defaults(f=cmd_lectura)
     s = sub.add_parser("lectura-backtest", help="calidad de la lectura en temporadas pasadas"); s.add_argument("temporadas"); s.set_defaults(f=cmd_lectura_backtest)
@@ -1474,7 +1481,7 @@ def main(argv=None):
     s = sub.add_parser("web-api", help="almacén de la web propia en 127.0.0.1:LAB_API_PORT (8790), bajo /api/")
     s.add_argument("--puerto", type=int); s.add_argument("--host", default="127.0.0.1"); s.set_defaults(f=cmd_web_api)
     s = sub.add_parser("publicar-web", help="copia lo compilado con LAB_WEB=1 a LAB_WEB_DIR (por defecto /var/www/laboratorio)")
-    s.add_argument("--paneles", help="primera,segunda,ligaf,quiniela,portada (sin nada, todas)")
+    s.add_argument("--paneles", help="primera,segunda,ligaf,quiniela,quien-es,portada (sin nada, todas)")
     s.add_argument("--destino", help="carpeta de la web (por defecto LAB_WEB_DIR)"); s.set_defaults(f=cmd_publicar_web)
     s = sub.add_parser("web-doc", help="lee o cambia un documento del almacén de la web (p. ej. marcar un boleto leído)")
     s.add_argument("espacio", choices=["primera", "segunda", "quiniela"]); s.add_argument("coleccion"); s.add_argument("id")

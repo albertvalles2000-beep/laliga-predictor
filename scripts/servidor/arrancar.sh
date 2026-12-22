@@ -22,7 +22,7 @@ paso "Narración y cifras de jugadores"
 python -m futbol jugadas --desde 2026-27; python -m futbol --liga 2 jugadas --desde 2026-27
 paso "Páginas: Primera, Segunda, Quiniela, Liga F y Portada"
 python -m futbol report && python -m futbol --liga 2 report && python -m futbol quiniela-panel \
-  && python -m futbol ligaf && python -m futbol portada || exit 1
+  && python -m futbol ligaf && python -m futbol quien-es && python -m futbol portada || exit 1
 paso "Comprobaciones"
 python -m futbol comprobar || true
 paso "Copiar la web a $LAB_WEB_DIR"
