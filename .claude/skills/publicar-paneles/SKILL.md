@@ -11,7 +11,7 @@ description: Compilar, comprobar y publicar los paneles del Laboratorio (Primera
   Quiniela, Liga F y Portada), pasa las comprobaciones y termina con «Paneles cambiados (republicar): …». Lee la
   salida entera.
 - A mano (tras cambiar código): `python -m futbol report --rapido`, `python -m futbol --liga 2 report --rapido`,
-  `python -m futbol quiniela-panel`, `python -m futbol ligaf`, `python -m futbol portada`. Con una predicción nueva
+  `python -m futbol quiniela-panel`, `python -m futbol ligaf`, `python -m futbol quien-es`, `python -m futbol portada`. Con una predicción nueva
   guardada, `report` sin `--rapido`.
 - Si se tocó el diseño o los textos, antes de publicar pasa la skill **revision-panel**.
 
@@ -43,6 +43,7 @@ cada fichero a una carpeta **nueva** del scratchpad (`mkdir -p` y `cp`; nunca `r
 | Segunda | `reports/segunda/panel.html` | https://claude.ai/artifact/8impMVJBH8xbATmmEG8X2u | `archivo/<temporada>.json` ← `reports/segunda/archivo/<temporada>.json`, `archivo/indice.json` ← `reports/segunda/archivo/indice.json`, `jugadores/<temporada>.json` ← `reports/segunda/jugadores/<temporada>.json`, `onces/<temporada>.json` ← `reports/segunda/onces/<temporada>.json` |
 | Quiniela | `reports/quiniela/panel.html` | https://claude.ai/artifact/2n5rtnrdgKVNrygcYhJWQJ | — |
 | Liga F | `reports/ligaf/panel.html` | https://claude.ai/artifact/D2WLo9ErCsoj71wFR5vHpD | — |
+| ¿Quién es? | `reports/quien-es/panel.html` | https://claude.ai/artifact/PJ5oLTjJnQXV4jo3oVnAmp | — (si al compilar cambió `data/quien_es.json`, que alarga el calendario, va en el commit) |
 | Portada | `reports/portada/panel.html` | https://claude.ai/artifact/W6hoLAXbx7qz45Zkb2Zet5 | cada `fotos/<equipo>.jpg` que nombre la página (las noticias llevan la foto del estadio del equipo): `grep -o "fotos/[a-z0-9-]*\.jpg" reports/portada/panel.html \| sort -u`, desde `reports/portada/fotos/` |
 
 **Fotos de estadios.** Hay hasta tres por estadio (`<equipo>.jpg`, `--2`, `--3`); qué foto usa la ficha de partido, la Portada y la ficha de equipo, y el encuadre de cada una, lo dice `data/fotos/encuadres.json` (`fotos.variante`, `fotos.estilo`). Primera, Segunda y Portada nombran fotos: si una es nueva, ha cambiado o el panel no la tenía publicada, se añade a `files` del panel que la nombra (`grep -o "fotos/[a-z0-9-]*\.jpg" <panel> | sort -u`, comparado con `action: list`, `scope: files` del artifact); las que ya están publicadas y no han cambiado no hace falta reenviarlas.

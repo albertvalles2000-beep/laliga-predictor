@@ -4,7 +4,7 @@ Se enciende con la variable de entorno LAB_WEB=1 al compilar (`LAB_WEB=1 python 
 ella todo sale exactamente como para claude.ai. Con ella:
 
 - Los enlaces entre páginas van a rutas del dominio (config.WEB_URLS): Portada «/», Primera «/primera/», Segunda
-  «/segunda/», Liga F «/ligaf/» y Quiniela «/quiniela/». El botón Compartir copia la dirección completa del dominio.
+  «/segunda/», Liga F «/ligaf/», Quiniela «/quiniela/» y «¿Quién es?» «/quien-es/». El botón Compartir copia la dirección completa del dominio.
 - Primera y Segunda salen sin la pestaña Interno, sin «Partido completo» y sin recuentos nuestros (lo que va entre
   <!--INT--> y <!--/INT-->); la versión completa se escribe en reports[/segunda]/interno/panel.html. La Quiniela pública
   sale sin los boletos del usuario ni los formularios; la completa, en reports/quiniela/interno/panel.html.
@@ -117,10 +117,10 @@ def documento(page: str, interno: bool = False) -> str:
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Publicar en el servidor: `python -m futbol publicar-web [--paneles primera,segunda,ligaf,quiniela,portada]`
+# Publicar en el servidor: `python -m futbol publicar-web [--paneles primera,segunda,ligaf,quiniela,quien-es,portada]`
 # --------------------------------------------------------------------------------------------------------------------
 R = config.ROOT / "reports"
-PANELES = ("primera", "segunda", "ligaf", "quiniela", "portada")
+PANELES = ("primera", "segunda", "ligaf", "quiniela", "quien-es", "portada")
 _FOTO = re.compile(r"fotos/([a-z0-9-]+\.jpg)")
 _A_INTERNO = re.compile(r"""(href=["'])/(primera|segunda|quiniela)/""")
 
@@ -216,6 +216,9 @@ def _prepara(panel: str, tmp: Path) -> dict[str, list[str]]:
         html = _pagina(R / "ligaf" / "panel.html", panel)
         d = escribe("ligaf", html)
         hecho["/ligaf/"] = ["index.html"] + [f"fotos/{n}" for n in _fotos_de(html, R / "fotos", d)]
+    elif panel == "quien-es":
+        escribe("quien-es", _pagina(R / "quien-es" / "panel.html", panel))
+        hecho["/quien-es/"] = ["index.html"]
     elif panel == "portada":
         html = _pagina(R / "portada" / "panel.html", panel)
         (tmp / "_raiz").mkdir(parents=True, exist_ok=True)

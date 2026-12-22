@@ -1274,6 +1274,9 @@ def build() -> str:
                    "<button type='button' class='dd-f' data-d='1' aria-label='Dato siguiente'></button></span>")   # 10/12/2026: «una flechita para ir pasando»
         dato = (f"<section class='dd' aria-label='El dato' aria-live='polite'><h2 class='dd-h'>El dato</h2><div class='dd-v'>{sl_}</div>"
                 f"{f'<div class=dd-r><div class=dd-ry>{rayas}</div>{flechas}</div>' if len(dd_xs) > 1 else ''}</section>")
+    # «¿Quién es?» (22/12/2026): la franja que lleva al juego, justo debajo de «El dato»
+    from . import quien_es as _qe
+    juego = _qe.franja_html(_url("g")) if _url("g") else ""
     # ---------- la temporada en cifras (28A, 10/12/2026): debajo de la clasificación, se cuentan solas al llegar ----------
     try:
         from . import temporada_extra as _tx
@@ -1315,6 +1318,7 @@ def build() -> str:
 <div class="stage" id="pt-sigue">{PITCH_SVG}<div class="stage-in">
   {'' if full else mast}
   {dato}
+  {juego}
   <div class="pt-top">
   <section class="pt-hero">
     <div class="pt-hl">{hero}</div>

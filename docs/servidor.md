@@ -234,6 +234,10 @@ su - laboratorio -c "~/laliga-predictor/scripts/servidor/tareas.sh"
 Desde ese momento todo se hace en el servidor: actualización lunes y jueves, quiniela los viernes, refrescos, post
 partido, sanciones los miércoles, prepartidos 50 minutos antes de cada partido y resultados al acabar.
 
+## «¿Quién es?»
+
+El juego diario es una página más (`/quien-es/`, `python -m futbol quien-es`) y se compila con el refresco, antes que la Portada. El calendario de escondidos está en `data/quien_es.json` (versionado y revuelto; los días ya puestos no cambian y se alarga solo). Los datos de las leyendas, en `data/leyendas.json`: solo se vuelven a pedir a mano (`python -m futbol.leyendas`).
+
 ## Datos de los equipos siempre al día
 
 Plan aprobado por el usuario el 20/12/2026.
