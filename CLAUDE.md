@@ -468,6 +468,10 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   y a **«Fichajes»** (quién llega y quién se va, con la regla de fuentes de las bajas). **No** (no se vuelven a proponer) a
   «¿Y si…?», «Qué se juega cada uno» y la página de la Copa del Rey («quedaría cutre, porque no tenemos todos los datos de
   todos los equipos»).
+- **«¿Quién es?», aprobado tras jugarlo** (22/12/2026: «sí, pon el quién es en la portada»): franja en la Portada debajo de
+  «El dato» que lleva a su página (https://claude.ai/artifact/PJ5oLTjJnQXV4jo3oVnAmp). Con dos cambios suyos: **fallar no
+  destapa clubes** (la carrera solo sale al final) y juegan **solo jugadores de Primera y leyendas** que hayan pasado por la
+  Liga, nada de Segunda.
 - Lo que más le importa de la web (22/12/2026, cuando le propuse secciones nuevas): que vaya **fluida**, que los **datos
   carguen rápido**, que **todo esté sincronizado**, algo de movimiento que mole y que **el motor funcione mejor**, antes que
   enseñar cosas nuevas.
