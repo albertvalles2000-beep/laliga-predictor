@@ -518,6 +518,18 @@ CSS_MOV = """
   /* al pulsar, lo pulsable se hunde un poco */
   a.fx:active, .tm-c:active, .lgsel button:active, .fnav button:active, .tabs a:active { transform: scale(.985); transition-duration: .06s; }
 }
+/* 22/12/2026: la foto del estadio, con profundidad: mientras la cabecera sale por arriba, la foto baja un poco (24 px como
+   mucho) y parece ir más despacio que la página. Arriba del todo no cambia nada, y el hueco que deja queda ya fuera de la
+   vista. Usa `translate`, que no pisa el acercamiento (`transform`) del Partido de la jornada */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fh-ph.ft, .tm-h.ft, .ph-img.ft { view-timeline: --mv-foto block; }
+    .fh-ph.ft::before, .tm-h.ft::before { animation: mv-hondo linear; animation-timeline: --mv-foto; animation-range: exit; }
+    .ph-img.ft::before { animation: mv-ken 7s cubic-bezier(.2,.6,.3,1) backwards, mv-hondo linear;
+      animation-timeline: auto, --mv-foto; animation-range: normal, exit; }
+    @keyframes mv-hondo { to { translate: 0 24px; } }
+  }
+}
 """
 
 def pleg(boton: str, body: str, resumen: str = "", cls: str = "") -> str:
