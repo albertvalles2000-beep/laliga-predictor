@@ -1805,7 +1805,7 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 .bjt li { position: relative; padding-left: 14px; display: grid; gap: 1px; font-size: 14px; line-height: 1.3; }
 .bjt li::before { content: ""; position: absolute; left: 0; top: .5em; width: 6px; height: 6px; border-radius: 50%; background: var(--bad); }
 .bjap { margin: 9px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px; font-size: 13.5px; line-height: 1.35; }
-.bjap i { flex: none; display: inline-grid; place-items: center; width: 13px; height: 13px; border-radius: 50%; background: #f0b23e; transform: translateY(1px); } .bjap i::before { content: "!"; color: #12263a; font: 700 11px/1 var(--display); }
+.bjap i { flex: none; display: inline-grid; place-items: center; width: 13px; height: 13px; border-radius: 50% !important; background: #f0b23e; transform: translateY(1px); } .bjap i::before { content: "!"; color: #12263a; font: 700 11px/1 var(--display); }
 .bjap small { font: 700 11px var(--cond, var(--display)); letter-spacing: .06em; text-transform: uppercase; color: #8a6a00; }
 .bjap span { min-width: 0; text-align: left; } .bjap b { font-weight: 600; }
 .bjt li b { font-weight: 600; } .bjt li b .pl { font: inherit; } .bjt li span { font-size: 12.5px; color: var(--muted); } .bjt-0 { margin: 0; font-size: 13px; color: var(--muted); }
@@ -1825,7 +1825,6 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 .bjc.ls .bji { background: #c0392b; border-radius: 50% !important; } .bjc.ls .bji::before, .bjc.ls .bji::after { content: ""; position: absolute; background: #fff; border-radius: 1px; }
 .bjc.ls .bji::before { width: 14px; height: 4px; } .bjc.ls .bji::after { width: 4px; height: 14px; }
 .bjc.rj .bji { background: #7d2318; border-radius: 50% !important; } .bjc.rj .bji::before { content: "S"; color: #fff; font: 700 15px/1 var(--display); }
-.bjc.rj.am .bji { background: #f0b23e; } .bjc.rj.am .bji::before { content: "!"; color: #12263a; font-size: 17px; }
 .bjc.ot .bji::before { content: ""; width: 12px; height: 3px; border-radius: 2px; background: #5b6b7b; }
 .bjv { font-style: normal; text-align: center; background: #fdecc8; color: var(--navy); border-radius: 4px; padding: 3px 7px 4px; font: 700 12px/1.15 var(--display); box-shadow: inset 0 -2px 0 #e0a030; white-space: nowrap; }
 .bjv small { display: block; font: 600 9.5px var(--display); text-transform: uppercase; letter-spacing: .05em; color: #6b4a08; }
@@ -5385,7 +5384,7 @@ def bajas_equipos(bj: list, equipos: list, vacio: bool = True, aperc: dict | Non
             if vu:
                 mo = _re_plazo.sub("", mo).strip() or mo
             low = mo.lower()
-            tipo = ("rj am" if "amarilla" in low else "rj" if re.search(r"sanci|roja", low) else
+            tipo = ("rj" if re.search(r"sanci|roja|amarilla", low) else
                     "ls" if re.search(r"lesi|rotura|esguince|molesti|operad|rodilla|muscul|fractura|tobillo|isquio|gemelo|recaída|sobrecarga|pubalgia|ligamento|menisco|cruzado|fibrilar|golpe", low)
                     else "ot")
             vt = ""

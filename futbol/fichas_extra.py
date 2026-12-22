@@ -1059,7 +1059,7 @@ def _h2h(home: str, away: str, m: pd.DataFrame, exclude: str, n: int = 5) -> pd.
 def _icono_baja(txt: str) -> tuple[str, str]:
     low = txt.lower()
     if "ancion" in low or "anción" in low or "roja" in low or "amarilla" in low:
-        return "red", "▮"
+        return "red", "S"
     if "lesi" in low or "rotura" in low or "esguince" in low or "molestia" in low or "operad" in low or "rodilla" in low or "muscular" in low:
         return "inj", "+"
     return "out", "–"
@@ -1747,7 +1747,7 @@ a.fe-st-a:hover { background: rgba(255,255,255,.14); box-shadow: 0 0 0 3px rgba(
 .hs-bj-p b { display: block; font: 600 14px var(--display); color: #fff; } .hs-bj-p small { display: block; font: 500 12.5px/1.35 var(--display); color: #b6c5d4; }
 .hs-bj-p b a.fe-st-a { color: #fff; }
 .hs-ic { width: 24px; height: 24px; flex: none; display: grid; place-items: center; font: 700 14px/1 var(--display); }
-.hs-ic.red { color: #ff6b63; background: rgba(224,65,60,.2); } .hs-ic.inj { color: #fff; background: #b3362b; } .hs-ic.out { color: #cbd8e5; background: rgba(255,255,255,.12); }
+.hs-ic.red { color: #fff; background: #7d2318; border-radius: 50% !important; } .hs-ic.inj { color: #fff; background: #c0392b; border-radius: 50% !important; } .hs-ic.out { color: #cbd8e5; background: rgba(255,255,255,.12); }
 .hs-bj-0 { margin: 4px 0 2px; font: 500 13px var(--display); color: #a9bacb; }
 /* 7 · el contexto */
 .hs-cxs { display: grid; gap: 14px; }
