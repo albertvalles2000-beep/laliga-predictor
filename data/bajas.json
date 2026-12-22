@@ -759,13 +759,15 @@
     "pos": "MED",
     "importancia": "rotacion",
     "desde": "2026-12-22",
-    "fuente": "https://as.com/futbol/videos/dejo-en-silencio-a-todo-san-mames-la-impactante-secuencia-de-la-lesion-de-benat-prados-f202612-v/",
+    "fuente": "https://www.futbolfantasy.com/laliga/noticias/158308-parte-medico-oficial-de-prados-gerenabarrena-y-ruiz-de-galarreta",
     "fuentes": [
-      "https://as.com/futbol/videos/dejo-en-silencio-a-todo-san-mames-la-impactante-secuencia-de-la-lesion-de-benat-prados-f202612-v/",
-      "https://www.elcorreo.com/athletic/lagrimas-prados-lesion-rodilla-temer-peor-20261221230519-nt.html",
-      "https://www.marca.com/futbol/bilbao-athletic/2026/12/21/lesion-prados-enmudecio-san-mames.html"
+      "https://www.futbolfantasy.com/laliga/noticias/158308-parte-medico-oficial-de-prados-gerenabarrena-y-ruiz-de-galarreta",
+      "https://www.cope.es/emisoras/pais-vasco/deportes-vizcaya/noticias/benat-prados-rompe-ligamento-cruzado-revive-pesadilla-athletic-club-20261222_3498765.html",
+      "https://kirolakeitb.eus/es/futbol/equipos/athletic-club/2026/12/22/benat-prados-tiene-roto-el-ligamento-cruzado-anterior-la-rodilla-derecha/",
+      "https://dxtcampeon.elidealgallego.com/deportivo/depor/2026-12-22/plaga-de-lesiones-en-la-medular-del-athletic-a-dos-semanas-de-la-visita-del-depor-en-copa-898254.html"
     ],
-    "motivo": "Lesión en la rodilla, pendiente de pruebas"
+    "motivo": "Rotura del ligamento cruzado anterior de la rodilla derecha; previsiblemente fuera lo que queda de temporada",
+    "hasta": "2027-06-30"
   },
   {
     "equipo": "Celta de Vigo",
@@ -795,5 +797,35 @@
     ],
     "motivo": "Lesión muscular en la parte posterior del muslo izquierdo; dos o tres semanas desde el 18 de diciembre",
     "hasta": "2027-01-01"
+  },
+  {
+    "equipo": "Athletic Club",
+    "jugador": "Iñigo Ruiz de Galarreta",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://www.futbolfantasy.com/laliga/noticias/158308-parte-medico-oficial-de-prados-gerenabarrena-y-ruiz-de-galarreta",
+    "fuentes": [
+      "https://www.futbolfantasy.com/laliga/noticias/158308-parte-medico-oficial-de-prados-gerenabarrena-y-ruiz-de-galarreta",
+      "https://www.cope.es/emisoras/pais-vasco/deportes-vizcaya/noticias/benat-prados-rompe-ligamento-cruzado-revive-pesadilla-athletic-club-20261222_3498765.html",
+      "https://kirolakeitb.eus/es/futbol/equipos/athletic-club/2026/12/22/benat-prados-tiene-roto-el-ligamento-cruzado-anterior-la-rodilla-derecha/",
+      "https://dxtcampeon.elidealgallego.com/deportivo/depor/2026-12-22/plaga-de-lesiones-en-la-medular-del-athletic-a-dos-semanas-de-la-visita-del-depor-en-copa-898254.html"
+    ],
+    "motivo": "Lesión muscular moderada en el bíceps femoral de la pierna derecha"
+  },
+  {
+    "equipo": "Athletic Club",
+    "jugador": "Beñat Gerenabarrena",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-22",
+    "fuente": "https://www.futbolfantasy.com/laliga/noticias/158308-parte-medico-oficial-de-prados-gerenabarrena-y-ruiz-de-galarreta",
+    "fuentes": [
+      "https://www.futbolfantasy.com/laliga/noticias/158308-parte-medico-oficial-de-prados-gerenabarrena-y-ruiz-de-galarreta",
+      "https://www.cope.es/emisoras/pais-vasco/deportes-vizcaya/noticias/benat-prados-rompe-ligamento-cruzado-revive-pesadilla-athletic-club-20261222_3498765.html",
+      "https://kirolakeitb.eus/es/futbol/equipos/athletic-club/2026/12/22/benat-prados-tiene-roto-el-ligamento-cruzado-anterior-la-rodilla-derecha/",
+      "https://dxtcampeon.elidealgallego.com/deportivo/depor/2026-12-22/plaga-de-lesiones-en-la-medular-del-athletic-a-dos-semanas-de-la-visita-del-depor-en-copa-898254.html"
+    ],
+    "motivo": "Esguince del ligamento lateral interno de la rodilla izquierda"
   }
 ]

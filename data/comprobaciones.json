@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-22T11:16:40.347189+01:00",
+ "hecho": "2026-12-22T18:37:41.477117+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -22,9 +22,14 @@
    "texto": "Probabilidades coherentes en 11 partidos (última predicción)."
   },
   {
+   "nivel": "aviso",
+   "donde": "Noticias de Primera",
+   "texto": "Datos de hace 9 h (límite 6 h)."
+  },
+  {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las 60 bajas registradas tienen su fuente."
+   "texto": "Las 63 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
@@ -34,7 +39,7 @@
   {
    "nivel": "aviso",
    "donde": "Primera",
-   "texto": "Bajas al día: 7 casos por mirar a mano (7 se retiraron lesionados sin baja): Athletic Club · Iñigo Ruiz de Galarreta: se retiró lesionado en el 27' ante el Betis (21/12); Athletic Club · Beñat Gerenabarrena: se retiró lesionado en el 56' ante el Betis (21/12); Real Betis · Héctor Bellerín: se retiró lesionado en el 61' ante el Athletic (21/12); Celta de Vigo · Carl Starfelt: se retiró lesionado en el 45' ante el Atlético (20/12); Elche · Pedro Bigas: se retiró lesionado en el 41' ante el Alavés (20/12); Rayo Vallecano · Jozhua Vertrouwd: se retiró lesionado en el 69' ante el Villarreal (12/12); Rayo Vallecano · Florian Lejeune: se retiró lesionado en el 83' ante el Villarreal (12/12)."
+   "texto": "Bajas al día: 6 casos por mirar a mano (5 se retiraron lesionados sin baja, 1 baja vence antes de su partido): Athletic Club · Iñigo Ruiz de Galarreta: se retiró lesionado en el 27' ante el Betis (21/12); Rayo Vallecano · Florian Lejeune: la baja vence el 1/1 y juega el 2/1; comprobar si sigue fuera; Athletic Club · Beñat Gerenabarrena: se retiró lesionado en el 56' ante el Betis (21/12); Real Betis · Héctor Bellerín: se retiró lesionado en el 61' ante el Athletic (21/12); Elche · Pedro Bigas: se retiró lesionado en el 41' ante el Alavés (20/12); Rayo Vallecano · Jozhua Vertrouwd: se retiró lesionado en el 69' ante el Villarreal (12/12)."
   },
   {
    "nivel": "ok",
@@ -85,6 +90,21 @@
    "nivel": "ok",
    "donde": "Segunda",
    "texto": "Ninguna combinada por jugar lleva hándicap asiático."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Primera",
+   "texto": "Sincronía: 1319 datos iguales en todos los sitios donde salen."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Segunda",
+   "texto": "Sincronía: 1515 datos iguales en todos los sitios donde salen."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Liga F",
+   "texto": "Sincronía: 930 datos iguales en todos los sitios donde salen."
   }
  ]
 }
