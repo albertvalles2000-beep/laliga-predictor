@@ -123,6 +123,12 @@ def fetch(verbose: bool = True) -> list[dict]:
             else:
                 x.pop("visto", None)
         saved[j["fecha"]] = j
+    # la hora solo sirve mientras se juega: con 3 días o más (el «viejo» de report_quiniela.py) la jornada está terminada aunque
+    # la fuente no la marque, y sin quitarla el fichero cambiaba en cada lectura
+    for j in saved.values():
+        if (today - _dt.date.fromisoformat(j["fecha"])).days >= 3:
+            for x in j["partidos"]:
+                x.pop("visto", None)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(saved, ensure_ascii=False, indent=1))
     if verbose:

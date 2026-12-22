@@ -482,7 +482,12 @@ def mia_analisis(j: dict) -> str:
     filas = [r for r in j["filas"] if r["n"] <= 14]
     # 22/12/2026: el análisis mide contra lo que había delante al rellenarla (las probabilidades y los signos del tablero
     # publicado), no contra las recalculadas después; sin tablero guardado, como antes
+    nota = ""
     if j.get("con_tablero"):
+        if any(a and r.get("p") and any(abs(round(100 * x) - round(100 * y)) >= 1 for x, y in zip(a, r["p"]))
+               for r in filas for a in [r["tab"].get("p")]):
+            nota = ("<p class='qa-n'>Las cifras de aquí son las de cuando salió la Quiniela; las de la tabla, las de justo antes "
+                    "de cada partido.</p>")
         filas = [{**r, "p": r["tab"].get("p"), "signo_pub": r["tab"].get("signo")} for r in filas]
     distinto = lambda r: bool(r.get("signo_pub")) and set(mia[r["n"] - 1]) != set(r["signo_pub"])
     pct_ = lambda v: f"{100 * v:.0f} %"
@@ -587,7 +592,7 @@ def mia_analisis(j: dict) -> str:
     if com:   # fuera las frases con lo que hizo nuestra propuesta (sin recuentos nuestros en público)
         import re as _re
         com = " ".join(x for x in _re.split(r"(?<=[.!?])\s+", com) if "propuesta del análisis" not in x.lower() and "nuestra propuesta" not in x.lower())
-    return ("<section class='qa'><h3>Análisis de tu quiniela</h3>" + stats + (f"<ul>{''.join(li)}</ul>" if li else "")
+    return ("<section class='qa'><h3>Análisis de tu quiniela</h3>" + nota + stats + (f"<ul>{''.join(li)}</ul>" if li else "")
             + fallos_html + tips_html
             + (f"<div class='tk-c'><b>Comentario del análisis</b><p>{e(com)}</p></div>" if com else "") + "</section>")
 
@@ -872,6 +877,7 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
 .qsc.live {{ color: #d50f25; }}
 .qa {{ margin-top: 14px; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-top: 4px solid #d50f25; }}
 .qa h3 {{ margin: 0 0 12px; font: 700 15px var(--display); text-transform: uppercase; letter-spacing: .04em; color: #a01818; }}
+.qa-n {{ margin: -4px 0 12px; font-size: 13.5px; line-height: 1.5; color: var(--muted); text-align: justify; }}
 .qa-s {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }}
 .qa-s > div {{ display: grid; gap: 2px; padding: 10px 12px; background: #fbf6f6; }}
 .qa-s b {{ font: 700 28px/1 var(--display); color: var(--navy); }} .qa-s b small {{ font-size: 15px; color: var(--muted); }}

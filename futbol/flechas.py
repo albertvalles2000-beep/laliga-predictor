@@ -9,9 +9,9 @@ from __future__ import annotations
 CSS = """
 /* filas con desplazamiento horizontal: degradado en el borde y flechas en ordenador (21/12/2026) */
 .fl-w:not(.ix-w) { position: relative; }
-.fl-r.fl-mas-d { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); }
-.fl-r.fl-mas-i { -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(270deg, #000 calc(100% - 44px), transparent); }
-.fl-r.fl-mas-d.fl-mas-i { -webkit-mask-image: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent); }
+.flx-r.fl-mas-d { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); }
+.flx-r.fl-mas-i { -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(270deg, #000 calc(100% - 44px), transparent); }
+.flx-r.fl-mas-d.fl-mas-i { -webkit-mask-image: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent); }
 .fl-b { position: absolute; z-index: 6; top: 50%; width: 38px; height: 38px; margin-top: -19px; display: none; place-items: center; padding: 0; cursor: pointer;
   border-radius: 50%; border: 1px solid rgba(240,178,62,.75); background: rgba(18,38,58,.94); box-shadow: 0 6px 16px -6px rgba(8,18,30,.7); transition: transform .15s, background-color .15s; }
 .fl-b svg { width: 18px; height: 18px; fill: none; stroke: #f0b23e; stroke-width: 2.6; stroke-linecap: square; }
@@ -34,7 +34,7 @@ JS = r"""<script>(() => {   // filas con desplazamiento horizontal: degradado en
     w.classList.toggle("fl-i", i); w.classList.toggle("fl-d", d); r.classList.toggle("fl-mas-i", i); r.classList.toggle("fl-mas-d", d);
   };
   const fila = (r, w) => {
-    if (!r || r._fl) return; r._fl = 1; r.classList.add("fl-r");
+    if (!r || r._fl) return; r._fl = 1; r.classList.add("flx-r");
     if (!w) { w = document.createElement("div"); w.className = "fl-w"; r.parentNode.insertBefore(w, r); w.appendChild(r); }
     else w.classList.add("fl-w");
     [-1, 1].forEach(d => {
