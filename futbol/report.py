@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 from . import b365, config, db, engine, evaluate, jugadores, nombres, recap
+from . import diferido   # fichas y jornadas ocultas como texto, para que el panel se abra antes (22/12/2026)
 from . import penaltis as _pn   # lanzadores de penaltis (W4, 18/12/2026)
 from . import quien_tira as _qt   # «Quién los tira» en Todos los mercados (19/12/2026)
 from . import en_juego as _ej   # «En juego hoy» (c8, 18/12/2026)
@@ -9372,13 +9373,14 @@ RELDATE_JS = r"""<script>
 (function () {   // «Hoy» y «Mañana» se calculan al abrir la página, no al generarla
   const d0 = new Date(), iso = x => x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
   const today = iso(d0), tom = iso(new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + 1));
-  document.querySelectorAll("[data-day]").forEach(el => {
+  const dias = root => root.querySelectorAll("[data-day]").forEach(el => {
     const lab = el.dataset.day === today ? "Hoy" : (el.dataset.day === tom ? "Mañana" : "");
     const rel = el.querySelector(".rel"), dl = el.querySelector(".dl");
     if (rel && lab) { rel.textContent = lab; rel.hidden = false; }
     if (dl && lab) dl.textContent = lab;
     el.classList.toggle("today", lab === "Hoy");
   });
+  dias(document);
   const vivos = root => { const now = Date.now();   // partido empezado y todavía sin resultado en el panel
     root.querySelectorAll(".pp-auto[data-ko]").forEach(x => { const t = Date.parse(x.dataset.ko); if (!isNaN(t) && now > t - 50 * 60000) x.hidden = true; });
     root.querySelectorAll("a.fx[data-ko]").forEach(a => {
@@ -9414,7 +9416,7 @@ RELDATE_JS = r"""<script>
     } catch (e) {}
   });
   cuenta(); tz(); setInterval(cuenta, 30000);
-  (window.__secIni = window.__secIni || []).push(root => { vivos(root); cuenta(root); tz(root); });   // fichas que se montan al abrirlas
+  (window.__secIni = window.__secIni || []).push(root => { dias(root); vivos(root); cuenta(root); tz(root); });   // fichas y jornadas que se montan al abrirlas
   const D = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"], M = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   document.querySelectorAll("[data-today]").forEach(el => { el.textContent = D[d0.getDay()] + " " + d0.getDate() + " de " + M[d0.getMonth()]; });
 })();
@@ -9472,7 +9474,7 @@ document.addEventListener("click", ev => {   // «Leer la crónica» desde la ti
   const a = ev.target.closest("a[data-ft-go]"); if (!a) return;
   const id = (a.getAttribute("href") || "").slice(1), k = a.dataset.ftGo; let n = 0;
   const t = setInterval(() => { const d = document.getElementById(id), b = d && d.querySelector('.fnav button[data-ft="' + k + '"]');
-    if (b && !d.hidden) { clearInterval(t); b.click(); } else if (++n > 20) clearInterval(t); }, 40);
+    if (b && !d.hidden) { clearInterval(t); b.click(); } else if (!(window.LabSec && window.LabSec.pendiente(id)) && ++n > 20) clearInterval(t); }, 40);
 });
 document.addEventListener("click", ev => {
   const go = ev.target.closest(".go-tab"); if (!go) return;
@@ -9605,7 +9607,7 @@ document.addEventListener("keydown", ev => {
   const blocks = Array.from(document.querySelectorAll(".jd"));
   const btn = d => document.querySelector(`.jnav button[data-d="${d}"]`);
   const show = v => {
-    blocks.forEach(b => { b.hidden = b.dataset.jd !== v; });
+    blocks.forEach(b => { if (b.dataset.jd === v && window.LabSec) window.LabSec.jornada(b); b.hidden = b.dataset.jd !== v; });   // las ocultas viajan como texto
     sel.value = v;
     const t = document.getElementById("jtitle"); if (t) t.innerHTML = "Jornada <b>" + (parseInt(v, 10) || "") + "</b>";
     const ch = document.querySelector("#clasificacion .cl-hoy"); if (ch) ch.hidden = !now || !now.dataset.j || v === now.dataset.j;   // B6: otra jornada, la tabla sigue siendo la de hoy
@@ -9675,6 +9677,7 @@ JS = r"""
     // un enlace guardado antes del partido (la Quiniela, uno compartido) lleva a la ficha del partido ya jugado
     const hay = window.LabSec ? window.LabSec.hay : x => !!document.getElementById(x);   // la ficha puede seguir en su <template>
     if (id && !hay(id) && hay(id + "-final")) id += "-final";
+    if (window.LabSec) { if (window.LabSec.pendiente(id)) { window.LabSec.espera(); return; } window.LabSec.quita(); }   // aún no ha llegado: se abre al terminar de cargar
     if (!home.hidden) { posLista[prev || ""] = scrollY; posHome = {y: scrollY, v: window.__lastView}; }   // por dónde iba en la lista, para volver ahí con «Atrás» (17/12/2026) y con «← Todos los partidos» (20/12/2026)
     // 20/12/2026: llegar a la ficha que está en lo alto de la pila solo es «volver» si se vuelve de verdad (el enlace «Volver»
     // o el botón Atrás del navegador); si se pulsa un escudo o un nombre que lleva al mismo sitio (jugador → su equipo, partido
@@ -9949,73 +9952,9 @@ _re_int = re.compile(r"<!--INT-->.*?<!--/INT-->", re.S)
 # escribe aparte en `interno/panel.html`.
 PANEL_UNICO = False   # 18/12/2026: Interno sale de los paneles; la versión completa se publica en una página aparte, solo del dueño
 
-# Fichas montadas al abrirlas (punto 29, aprobado el 11/12/2026). Cada ficha cerrada (partido, crónica, equipo,
-# entrenador) va dentro de un <template data-sec="id"> y el navegador no la monta hasta que se abre: en un móvil con el
-# procesador frenado, Primera pasó de 5,4 s a 4,2 s hasta estar lista y de 223.000 a 61.000 elementos vivos.
-# Lo que preparaba las fichas al cargar se apunta en window.__secIni y se repite con cada ficha que se monta.
+# Fichas montadas al abrirlas (punto 29, aprobado el 11/12/2026) y, desde el 22/12/2026, como texto al final del documento
+# junto con las jornadas ocultas: ver futbol/diferido.py.
 FICHAS_DIFERIDAS = True
-
-LAB_SEC_JS = r"""<script>
-(() => {   // fichas montadas al abrirlas: window.LabSec(id) devuelve la ficha y, si sigue en su <template>, la monta antes
-  const tp = new Map(); let listo = false;
-  const busca = id => listo ? tp.get(id) : document.querySelector('template[data-sec="' + CSS.escape(id) + '"]');
-  const LabSec = window.LabSec = id => {
-    if (!id) return null;
-    const el = document.getElementById(id); if (el) return el;
-    const t = busca(id); if (!t || !t.isConnected) return null;
-    tp.delete(id);
-    const f = t.content, sec = f.firstElementChild;
-    t.replaceWith(f);
-    (window.__secIni || []).forEach(fn => { try { fn(sec); } catch (e) { console.error(e); } });   // lo que se preparaba al cargar
-    return sec;
-  };
-  LabSec.hay = id => !!(id && (document.getElementById(id) || busca(id)));
-  LabSec.listo = () => { document.querySelectorAll("template[data-sec]").forEach(t => tp.set(t.dataset.sec, t)); listo = true; };
-  // al cambiar el #, antes que nadie: los demás scripts ya encuentran la ficha montada
-  addEventListener("hashchange", () => {
-    let id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
-    if (id && !LabSec(id)) LabSec(id + "-final");
-  });
-})();
-</script>"""
-
-_re_sec_tag = re.compile(r"<script\b[^>]*>.*?</script\s*>|<style\b[^>]*>.*?</style\s*>|<!--.*?-->|<section\b[^>]*>|</section\s*>",
-                         re.S | re.I)
-_re_sec_id = re.compile(r"""\bid=(["'])([^"']+)\1""")
-_re_sec_cls = re.compile(r"""\bclass=(["'])([^"']*)\1""")
-_SEC_FIJAS = {"jugador-ver", "archivo-ver"}   # contenedores que se rellenan al abrir un jugador o un partido del archivo
-
-
-def diferir_fichas(page: str) -> str:
-    """Envuelve cada ficha cerrada de primer nivel (<section class="detail…" id=… hidden>) en un <template data-sec>,
-    pone LAB_SEC_JS antes de la primera y avisa al acabar la última (LabSec.listo)."""
-    out, pos, depth, start, sid, n = [], 0, 0, -1, "", 0
-    for m in _re_sec_tag.finditer(page):
-        tok = m.group(0)
-        if not tok.startswith("<section") and not tok.startswith("</section"):
-            continue
-        if tok.startswith("</"):
-            depth -= 1
-            if depth == 0 and start >= 0:
-                if n == 0:
-                    out.append(page[pos:start] + LAB_SEC_JS)
-                else:
-                    out.append(page[pos:start])
-                out.append(f'<template data-sec="{sid}">' + page[start:m.end()] + "</template>")
-                pos, start, n = m.end(), -1, n + 1
-            continue
-        if depth == 0:
-            c, i = _re_sec_cls.search(tok), _re_sec_id.search(tok)
-            if (c and "detail" in c.group(2).split() and i and i.group(2) not in _SEC_FIJAS
-                    and re.search(r"\shidden(?=[\s>=/])", tok)):
-                start, sid = m.start(), i.group(2)
-        depth += 1
-    if not n:
-        return page
-    out.append(page[pos:])
-    page = "".join(out)
-    k = page.rfind("</template>") + len("</template>")
-    return page[:k] + "<script>LabSec.listo();</script>" + page[k:]
 
 
 def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: dict | None = None,
@@ -10318,15 +10257,14 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     page = tema.aplicar(_cr.with_crests(es_texto(es_decimals(page))))   # barra y cabeceras de marca, lectura sobre claro
     page = con_acentos(page)                                               # «Álvaro Marín» en todas partes, no «Alvaro Marin»
     page = page.replace("En cada partido, <b>La recomendada</b>", "En cada partido, <b>la recomendada</b>")   # 13/12/2026: en las fichas de Segunda salía con mayúscula
-    if FICHAS_DIFERIDAS:
-        page = diferir_fichas(page)
     completo = page.replace("<!--INT-->", "").replace("<!--/INT-->", "")
+    final = diferido.diferir if FICHAS_DIFERIDAS else (lambda h: h)   # lo último: fichas y jornadas ocultas, como texto
     if PANEL_UNICO and not config.WEB:   # modo web (LAB_WEB=1): siempre la pública y la interna por separado
-        path.write_text(completo, encoding="utf-8")
+        path.write_text(final(completo), encoding="utf-8")
     else:
         # Dos salidas del mismo panel: la pública, sin la pestaña Interno ni recuentos nuestros (lo que va entre las
         # marcas INT), y la completa, que solo se publica en la página privada del dueño (6/12/2026).
-        path.write_text(_re_int.sub("", page), encoding="utf-8")
+        path.write_text(final(_re_int.sub("", page)), encoding="utf-8")
         interno = config.REPORTS_DIR / "interno"
         interno.mkdir(parents=True, exist_ok=True)
         liga_ = "Segunda" if config.SEGUNDA else "Primera"
@@ -10342,7 +10280,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
                    ".int-liga a:hover{background:#eef2f7}</style>")
             completo = completo.replace('<div class="jh"><h1>Interno</h1></div>', '<div class="jh"><h1>Interno</h1></div>' + sel, 1)
             completo = completo.replace("</body>", "<script>if(!location.hash||location.hash=='#')location.replace('#v-interno');</script></body>", 1)
-        (interno / "panel.html").write_text(completo, encoding="utf-8")
+        (interno / "panel.html").write_text(final(completo), encoding="utf-8")
     from . import fotos
     fotos.copy_to(config.REPORTS_DIR)
     return str(path)

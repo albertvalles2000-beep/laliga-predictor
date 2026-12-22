@@ -4,6 +4,10 @@ import html
 import re
 import sys
 from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))   # la raíz del repositorio
+from futbol.diferido import deshacer  # noqa: E402
 
 # frases que suenan a máquina o hablan de cómo trabajamos, no del partido
 MULETILLAS = [
@@ -28,6 +32,7 @@ OFICIALES = ["Athletic Club", "Atlético de Madrid", "Celta de Vigo", "Rayo Vall
 
 def texto_visible(path: str) -> str:
     s = open(path, encoding="utf-8").read()
+    s = deshacer(s)   # las fichas y jornadas que viajan como texto también se leen
     s = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", s, flags=re.S | re.I)
     s = re.sub(r"<[^>]+>", "\n", s)
     return html.unescape(s)
