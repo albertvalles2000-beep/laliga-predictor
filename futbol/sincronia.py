@@ -7,7 +7,6 @@ cuenta como diferencia (salvo las apuestas y el canal en los sitios que siempre 
 """
 from __future__ import annotations
 
-import html
 import json
 import re
 import sqlite3
@@ -17,7 +16,7 @@ from collections import Counter, defaultdict
 import pandas as pd
 from lxml import etree
 
-from . import config
+from . import config, diferido   # las fichas y jornadas que viajan como texto se leen con diferido.deshacer
 
 ROOT = config.ROOT
 # (fichero dentro de reports/, nombre que se enseña, liga del fichero; None = lleva varias)
@@ -27,26 +26,9 @@ PAGINAS = (("panel.html", "Primera", "1"), ("segunda/panel.html", "Segunda", "2"
 LIGAS = {"1": "Primera", "2": "Segunda", "F": "Liga F"}
 MESES = ("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
 SIN_HORA, NADA = "sin hora", "(no sale)"
-_RE_XSEC = re.compile(r"""<script\b[^>]*type=["']text/x-sec["'][^>]*data-sec=["']([^"']+)["'][^>]*>(.*?)</script>""", re.S)
-
-
-def abrir_fichas(texto: str) -> str:
-    """Las fichas cerradas, listas para leer. Hoy van en <template data-sec>, que el lector ya recorre; si pasan a
-    <script type="text/x-sec"> con el contenido escapado, se deshace aquí (único sitio que hay que tocar)."""
-    if "text/x-sec" not in texto:
-        return texto
-
-    def abre(m):
-        c = m.group(2)
-        c = html.unescape(c) if c.lstrip().startswith("&lt;") else c.replace("<\\/", "</")
-        return f'<template data-sec="{m.group(1)}">{c}</template>'
-
-    return _RE_XSEC.sub(abre, texto)
-
-
 def _arbol(texto: str):
     # el árbol simple de lxml (sin las clases de lxml.html), que es bastante más rápido con páginas de 17 MB
-    return etree.fromstring(abrir_fichas(texto).encode("utf-8"), etree.HTMLParser(encoding="utf-8", huge_tree=True))
+    return etree.fromstring(diferido.deshacer(texto).encode("utf-8"), etree.HTMLParser(encoding="utf-8", huge_tree=True))
 
 
 def _txt(el) -> str:

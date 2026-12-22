@@ -6,7 +6,8 @@
   · cada jornada oculta (div.jd) se queda con su caja vacía y el HTML, como texto, dentro;
   · las reglas de los escudos que solo usa lo diferido pasan a un <style> delante de las fichas.
 `window.LabSec(id)` monta una ficha y `LabSec.jornada(caja)`, una jornada; lo que preparaba las fichas al cargar se apunta en
-window.__secIni y se repite con cada cosa que se monta. En un móvil, el navegador analizaba 12 MB de fichas sin abrir."""
+window.__secIni y se repite con cada cosa que se monta. En un móvil, el navegador analizaba 12 MB de fichas sin abrir.
+Quien lee un panel compilado desde Python (sincronía, textos) usa `deshacer(page)`."""
 from __future__ import annotations
 
 import json
@@ -77,6 +78,35 @@ _RE_STYLE = re.compile(r"<style\b[^>]*>.*?</style\s*>", re.S | re.I)
 
 def _a_texto(h: str, marca: str) -> str:
     return re.sub(r"<(?=/script|!--)", marca, h, flags=re.I) + marca + _FIN
+
+
+_RE_TEXTO = re.compile(r'''<script type="text/x-sec"(?: data-sec="([^"]*)")?>(.*?)</script>''', re.S)
+_RE_ANCLA = re.compile(r'''<template data-sec="([^"]*)"></template>''')
+
+
+def _de_texto(c: str) -> str:
+    """El HTML de un texto: sin su marca y «fin» del final, y con los «<» en su sitio."""
+    return c[:-4].replace(c[-4], "<") if c.endswith(_FIN) and c[-4:-3] in _MARCAS else c
+
+
+def deshacer(page: str) -> str:
+    """Lo contrario de `diferir`, para leer un panel sin navegador: cada jornada vuelve a su caja y cada ficha, a su ancla."""
+    if 'type="text/x-sec"' not in page:
+        return page
+    fichas: dict[str, str] = {}
+
+    def saca(m: re.Match) -> str:
+        if m.group(1) is None:   # una jornada oculta: ya está en su sitio
+            return _de_texto(m.group(2))
+        fichas[m.group(1)] = _de_texto(m.group(2))
+        return ""
+
+    def pon(m: re.Match) -> str:
+        h = fichas.pop(m.group(1), None)
+        return m.group(0) if h is None else f'<template data-sec="{m.group(1)}">{h}</template>'
+
+    page = _RE_ANCLA.sub(pon, _RE_TEXTO.sub(saca, page))
+    return page + "".join(f'<template data-sec="{k}">{h}</template>' for k, h in fichas.items())   # sin ancla: al final
 
 
 def _fichas(page: str) -> list[tuple[int, int, str]]:
