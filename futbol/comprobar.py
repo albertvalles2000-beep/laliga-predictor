@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from itertools import zip_longest
 
 import pandas as pd
 import requests
@@ -38,6 +39,14 @@ def _table(m: pd.DataFrame) -> dict:
             d[0] += 1
             d[1] += 3 if gf > ga else (1 if gf == ga else 0)
     return st
+
+
+def lee_dict(p) -> dict:
+    """Un JSON que es un objeto; vacío si no está o no se lee."""
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
 
 
 def standings(out: list) -> None:
@@ -207,6 +216,120 @@ def bajas_sin_fuente(out: list) -> None:
             out.append(("ok", lg, f"Las {len(items)} bajas registradas tienen su fuente."))
 
 
+# motivos de larga duración o vagos: una baja así que vence antes del próximo partido hay que volver a mirarla
+_LARGA = ("no vuelve", "hasta 2027", "este ano", "larga duracion", "cruzado", "temporada", "fractura", "rotura", "operad")
+
+
+def bajas_al_dia(out: list) -> None:
+    """Las bajas, siempre al día (22/12/2026). Avisa de lo que hay que mirar a mano: (a) quien se retiró lesionado en
+    los últimos 10 días y no tiene baja; (b) bajas que vencen antes de que su equipo vuelva a jugar y pueden seguir;
+    (c) jugadores de baja que han jugado después. Lo ya mirado se silencia con `bajas descartar` (en (b), hasta que
+    la baja vuelva a cambiar)."""
+    from . import bajas as BJ, nombres
+    from .teams import canonical
+    hoy = pd.Timestamp.now(tz="Europe/Madrid").tz_localize(None).normalize()
+    fc = lambda d: f"{d.day}/{d.month}"
+
+    def lee(p):
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return []
+
+    for lg, path in DBS.items():
+        if not path.exists():
+            continue
+        base = path.parent
+        m = _matches(path)
+        info = m.set_index("match_id")
+        items = lee(base / "bajas.json")
+        activas = [b for b in items if BJ.sigue(b, hoy)]
+        de_baja = {(b["equipo"], BJ.norm(b["jugador"])) for b in activas}
+        desc: dict = {}
+        for d in lee(base / "bajas_descartes.json"):
+            k = (d["equipo"], BJ.norm(d["jugador"]))
+            desc[k] = max(desc.get(k, pd.Timestamp.min), pd.Timestamp(d["fecha"]))
+        visto = lambda k, fecha: k in desc and desc[k] >= fecha
+        rival = lambda r, t: nombres.el(r.away if r.home == t else r.home)
+        with sqlite3.connect(path) as con:
+            events = con.execute("SELECT event_id, match_id FROM espn_events").fetchall()
+            jugado = pd.read_sql("SELECT match_id, team, player, minutes FROM player_stats WHERE minutes > 0", con)
+        por_jugador: dict = {}   # (equipo, nombre completo) → partidos en los que ha jugado
+        for x in jugado.itertuples():
+            if x.match_id in info.index:
+                por_jugador.setdefault((x.team, BJ.norm(x.player)), []).append((info.loc[x.match_id].date, x.match_id, x.minutes))
+        cambio: dict = {}        # (equipo, nombre) → última alta o cambio en el historial
+        try:
+            lineas = (base / "bajas_hist.jsonl").read_text(encoding="utf-8").splitlines()
+        except OSError:
+            lineas = []
+        for h in (json.loads(l) for l in lineas if l.strip()):
+            if h.get("evento") in ("alta", "cambio"):
+                k = (h["equipo"], BJ.norm(h["jugador"]))
+                cambio[k] = max(cambio.get(k, pd.Timestamp.min), pd.Timestamp(h["t"]).normalize())
+        # (a) lesionados en los últimos 10 días sin baja apuntada y que no han vuelto a jugar
+        recientes = set(m[m.played & (m.date >= hoy - pd.Timedelta(days=10))].match_id)
+        lesionados = []
+        for ev, mid in events:
+            if mid not in recientes:
+                continue
+            r = info.loc[mid]
+            for k in lee_dict(base / "raw" / "espn" / f"sum_{ev}.json").get("keyEvents") or []:
+                parts = k.get("participants") or []   # entra, sale
+                if ((k.get("type") or {}).get("text") != "Substitution" or len(parts) < 2
+                        or "because of an injury" not in (k.get("text") or "")):
+                    continue
+                t = canonical((k.get("team") or {}).get("displayName", ""))
+                n = (parts[1].get("athlete") or {}).get("displayName") or ""
+                key = (t, BJ.norm(n))
+                if key in de_baja or visto(key, r.date) or any(v[0] > r.date for v in por_jugador.get(key, [])):
+                    continue
+                mn = (k.get("clock") or {}).get("displayValue") or ""
+                lesionados.append((r.date, f"{t} · {n}: se retiró lesionado en el {mn} ante {rival(r, t)} ({fc(r.date)})"))
+        lesionados = [x for _, x in sorted(lesionados, key=lambda v: v[0], reverse=True)]
+        vencen, jugaron = [], []
+        # (b) vencen antes del próximo partido y pueden seguir fuera
+        pend = m[~m.played & (m.date >= hoy)].sort_values("date")
+        for b in items:
+            if not b.get("hasta"):
+                continue
+            t, fin = b["equipo"], pd.Timestamp(b["hasta"])
+            q = pend[(pend.home == t) | (pend.away == t)]
+            if q.empty:
+                continue
+            prox = q.date.iloc[0].normalize()
+            if fin >= prox:
+                continue
+            key = (t, BJ.norm(b["jugador"]))
+            if visto(key, max(cambio.get(key, pd.Timestamp.min), pd.Timestamp(b.get("desde") or hoy))):
+                continue
+            motivo = BJ.norm(b.get("motivo"))
+            if any(x in motivo for x in _LARGA) or (prox - fin).days <= 3:
+                vencen.append(f"{t} · {b['jugador']}: la baja vence el {fc(fin)} y juega el {fc(prox)}; comprobar si sigue fuera")
+        # (c) de baja y han jugado después de apuntarla (nombre completo, nunca el apellido solo)
+        for b in activas:
+            key = (b["equipo"], BJ.norm(b["jugador"]))
+            desde = pd.Timestamp(b.get("desde") or hoy)
+            tras = sorted(v for v in por_jugador.get(key, []) if v[0] > desde)
+            if tras:
+                fecha, mid, mins = tras[-1]
+                if not visto(key, fecha):
+                    jugaron.append(f"{b['equipo']} · {b['jugador']}: figura de baja y jugó {int(mins)}' ante "
+                                 f"{rival(info.loc[mid], b['equipo'])} ({fc(fecha)})")
+        tipos = [(lesionados, "se retiró lesionado sin baja", "se retiraron lesionados sin baja"),
+                 (vencen, "baja vence antes de su partido", "bajas vencen antes de su partido"),
+                 (jugaron, "de baja jugó", "de baja jugaron")]
+        # en la lista entran alternados, para que un tipo no tape a los demás
+        casos = [x for fila in zip_longest(*(L for L, _, _ in tipos)) for x in fila if x]
+        if casos:
+            n = len(casos)
+            cuantos = ", ".join(f"{len(L)} {uno if len(L) == 1 else varios}" for L, uno, varios in tipos if L)
+            out.append(("aviso", lg, f"Bajas al día: {n} {'caso' if n == 1 else 'casos'} por mirar a mano ({cuantos}): "
+                        + "; ".join(casos[:12]) + (f"; y {n - 12} más" if n > 12 else "") + "."))
+        else:
+            out.append(("ok", lg, "Bajas al día: nada que mirar."))
+
+
 def tarjetas(out: list) -> None:
     """Las tarjetas se contrastan con las actas de la RFEF (`python -m futbol [--liga 2] tarjetas`)."""
     for lg, path in (("Primera", ROOT / "data" / "actas" / "contraste.json"), ("Segunda", ROOT / "data" / "segunda" / "actas" / "contraste.json")):
@@ -332,7 +455,7 @@ def combinadas_sin_handicap(out: list) -> None:
 
 def run(verbose: bool = True) -> list:
     out: list = []
-    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, tarjetas, entrenadores_lista, convocatorias, prepartidos_programados, apuestas_coherentes, combinadas_sin_handicap):
+    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, bajas_al_dia, tarjetas, entrenadores_lista, convocatorias, prepartidos_programados, apuestas_coherentes, combinadas_sin_handicap):
         try:
             f(out)
         except Exception as ex:

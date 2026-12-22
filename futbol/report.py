@@ -3942,8 +3942,8 @@ def leaders_html(matches: pd.DataFrame) -> str:
 
 def estados_css(matches: pd.DataFrame) -> str:
     """W16 de la investigación de webs (aprobado el 18/12/2026): un icono junto al nombre de cada jugador en todas las
-    listas del panel (Pichichi, tablas de Estadísticas, comparador, fichas): cruz roja si está lesionado, tarjeta roja si está sancionado y
-    amarilla si está a una amarilla de la sanción. Va en CSS (una regla por jugador sobre su enlace #j/…), sin recorrer la
+    listas del panel (Pichichi, tablas de Estadísticas, comparador, fichas): «+» si está lesionado y «S» si está
+    sancionado; el «!» de apercibido, solo en la ficha de un partido sin jugar (22/12/2026). Va en CSS (una regla por jugador sobre su enlace #j/…), sin recorrer la
     página. Las dudas no salen: solo apuntamos bajas confirmadas."""
     from . import bajas as BJ, sanciones
     try:
@@ -3977,9 +3977,14 @@ def estados_css(matches: pd.DataFrame) -> str:
     if les:
         css += (sel(les) + "{content:'+';content:'+' / 'Lesionado';position:static!important;inset:auto!important;display:inline-grid;place-items:center;width:13px;height:13px;margin-left:5px;"
                 "border-radius:50%;background:#c0392b;color:#fff;font:700 11px/1 var(--display);vertical-align:1px;text-decoration:none}")
-    for S, ch, bg, fg, alt in ((san, "S", "#7d2318", "#fff", "Sancionado"), (ape, "!", "#f0b23e", "#12263a", "A una amarilla de la sanción")):
+    # 22/12/2026 (pedido del usuario): el «!» de apercibido solo dentro de la ficha de un partido sin jugar (Primera y
+    # Segunda: section id «p-…» sin «-final»; Liga F: id «f-…» sin la clase «jugada»), nunca en rankings ni fichas de equipo
+    previa = ":is(section.detail[id^='p-']:not([id$='-final']),section.detail[id^='f-']:not(.jugada)) "
+    sel_ape = lambda S: ",".join(previa + x for x in sel(S).split(","))
+    for S, ch, bg, fg, alt, donde in ((san, "S", "#7d2318", "#fff", "Sancionado", sel),
+                                      (ape, "!", "#f0b23e", "#12263a", "A una amarilla de la sanción", sel_ape)):
         if S:
-            css += (sel(S) + f"{{content:'{ch}';content:'{ch}' / '{alt}';position:static!important;inset:auto!important;display:inline-grid;place-items:center;width:13px;height:13px;margin-left:5px;"
+            css += (donde(S) + f"{{content:'{ch}';content:'{ch}' / '{alt}';position:static!important;inset:auto!important;display:inline-grid;place-items:center;width:13px;height:13px;margin-left:5px;"
                     f"border-radius:50%;background:{bg};color:{fg};font:700 {10 if ch == 'S' else 11}px/1 var(--display);vertical-align:1px;text-decoration:none}}")
     if not css:
         return ""

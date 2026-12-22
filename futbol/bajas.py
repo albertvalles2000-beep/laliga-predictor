@@ -7,6 +7,8 @@ Mientras no haya una fuente automática de alineaciones accesible, las bajas se 
     python -m futbol bajas add "Valencia" "Mosquera" DEF titular --fuente <enlace> --motivo "Rotura de ligamento" --hasta 2027-03-15
     python -m futbol bajas hasta "Valencia" "Mosquera" 2027-03-15      (pone o cambia la fecha de vuelta de una baja ya apuntada)
     python -m futbol bajas list
+    python -m futbol bajas descartar "Valencia" "Mosquera" --motivo "El club dice que no es nada" [--fuente <enlace>]
+        (un caso ya mirado de «Bajas al día», en `comprobar`: no se vuelve a avisar de los partidos anteriores a hoy)
     python -m futbol bajas historial [<jugador>]      (historial de bajas: altas, cambios y fines; solo crece)
     python -m futbol bajas clear
 
@@ -20,6 +22,7 @@ fuente): entonces sigue hasta esa fecha aunque el equipo juegue (pedido el 10/12
 from __future__ import annotations
 
 import json
+import unicodedata
 
 import pandas as pd
 
@@ -136,6 +139,11 @@ def sigue(b: dict, fecha) -> bool:
     return f.normalize() <= pd.Timestamp(b["hasta"])
 
 
+def norm(s: str) -> str:
+    """Nombre sin tildes ni mayúsculas, para comparar jugadores."""
+    return " ".join("".join(c for c in unicodedata.normalize("NFKD", str(s or "")) if not unicodedata.combining(c)).lower().split())
+
+
 def add(team: str, player: str, pos: str, importance: str, fuente: str | None = None, motivo: str | None = None,
         hasta: str | None = None, fuentes: list[str] | None = None) -> dict:
     pos, importance = pos.upper(), importance.lower().replace("ó", "o")
@@ -151,8 +159,15 @@ def add(team: str, player: str, pos: str, importance: str, fuente: str | None = 
         item["motivo"] = motivo.strip().rstrip(".")
     if hasta:       # fecha de vuelta que da la fuente: la baja no caduca antes
         item["hasta"] = _fecha(hasta)
-    items = load() + [item]
-    save(items)
+    items = load()
+    for i, b in enumerate(items):   # 22/12/2026: ya de baja, se actualiza en su sitio (no se duplica) y conserva `desde`
+        if canonical(b["equipo"]) == item["equipo"] and norm(b["jugador"]) == norm(player):
+            base = {k: v for k, v in b.items() if k not in ("fuente", "fuentes", "motivo", "hasta")}
+            items[i] = {**base, **item, "jugador": b["jugador"], "desde": b.get("desde") or item["desde"]}
+            save(items)
+            registrar_hist("cambio", items[i])
+            return items[i]
+    save(items + [item])
     registrar_hist("alta", item)
     return item
 
@@ -169,6 +184,22 @@ def set_hasta(team: str, player: str, hasta: str) -> int:
     if n:
         save(items)
     return n
+
+
+def descartar(team: str, player: str, motivo: str, fuente: str | None = None) -> dict:
+    """Apunta en `data/[segunda/]bajas_descartes.json` un caso de «Bajas al día» ya mirado, con la fecha de hoy."""
+    item = {"equipo": canonical(team), "jugador": player, "motivo": motivo.strip(),
+            "fecha": pd.Timestamp.today().strftime("%Y-%m-%d")}
+    if fuente:
+        item["fuente"] = fuente
+    path = PATH.with_name("bajas_descartes.json")
+    try:
+        items = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        items = []
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(items + [item], ensure_ascii=False, indent=2), encoding="utf-8")
+    return item
 
 
 def clear(team: str | None = None) -> None:

@@ -298,11 +298,14 @@ def cmd_bajas(args):
         if not ok:      # 14/12/2026: una oficial vale sola; de prensa, tres medios distintos (si no, es «duda» y no se apunta)
             print(f"No se apunta la baja de {args.jugador}: {por}. Mientras tanto es duda.")
             return
+        from .teams import canonical
+        ya = any(canonical(x["equipo"]) == canonical(args.equipo) and bajas.norm(x["jugador"]) == bajas.norm(args.jugador)
+                 for x in bajas.load())
         b = bajas.add(args.equipo, args.jugador, args.pos, args.importancia, fuente=_fu.principal(fs), motivo=args.motivo,
                       hasta=args.hasta, fuentes=fs)
         if not b.get("motivo"):
             print("[aviso] Sin --motivo: en el panel saldrá «Baja confirmada». Apunta qué tiene («Lesión en la rodilla», «Sancionado»…).")
-        print(f"Añadida: {b['jugador']} ({b['equipo']}, {b['pos']}, {b['importancia']}, {b.get('motivo') or 'sin motivo'}, fuente: {b.get('fuente') or 'ninguna'}"
+        print(f"{'Actualizada' if ya else 'Añadida'}: {b['jugador']} ({b['equipo']}, {b['pos']}, {b['importancia']}, {b.get('motivo') or 'sin motivo'}, fuente: {b.get('fuente') or 'ninguna'}"
               + (f", vuelta prevista {b['hasta']}" if b.get('hasta') else "") + "). "
               f"Ejecuta `prepartido` o `predict` para recalcular.")
     elif args.accion == "list":
@@ -330,6 +333,12 @@ def cmd_bajas(args):
         print(f"{len(hs)} línea(s).")
     elif args.accion == "sembrar":      # una vez: reconstruye el pasado desde git y siembra las vigentes (idempotente)
         print(f"Reconstruidas desde git: {bajas.reconstruir_hist_git()} · sembradas (vigentes): {bajas.sembrar_hist()}.")
+    elif args.accion == "descartar":      # bajas descartar <equipo> <jugador> --motivo «por qué»: caso ya mirado
+        if not (args.equipo and args.jugador and args.motivo):
+            print("Uso: python -m futbol bajas descartar \"<equipo>\" \"<jugador>\" --motivo \"<por qué>\" [--fuente <enlace>]")
+            return
+        b = bajas.descartar(args.equipo, args.jugador, args.motivo, fuente=(args.fuente or [None])[0])
+        print(f"Descartado: {b['jugador']} ({b['equipo']}), {b['motivo']}.")
     elif args.accion == "clear":
         bajas.clear(args.equipo)
         print("Bajas eliminadas.")
@@ -1335,7 +1344,7 @@ def main(argv=None):
     s.add_argument("--atras", type=float, default=0)
     s.add_argument("--turno", metavar="INICIO"); s.set_defaults(f=cmd_prepartidos)
     s = sub.add_parser("mercados"); s.add_argument("equipo"); s.set_defaults(f=cmd_mercados)
-    s = sub.add_parser("bajas"); s.add_argument("accion", choices=["add", "list", "hasta", "historial", "sembrar", "clear"])
+    s = sub.add_parser("bajas"); s.add_argument("accion", choices=["add", "list", "hasta", "historial", "sembrar", "descartar", "clear"])
     s.add_argument("equipo", nargs="?"); s.add_argument("jugador", nargs="?")
     s.add_argument("pos", nargs="?", default="DEL"); s.add_argument("importancia", nargs="?", default="titular")
     s.add_argument("--fuente", action="append", help="enlace que confirma la baja; se repite por cada fuente. Una oficial (RFEF, LaLiga, el "
