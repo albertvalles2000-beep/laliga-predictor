@@ -236,7 +236,7 @@ partido, sanciones los miércoles, prepartidos 50 minutos antes de cada partido 
 
 ## «¿Quién es?»
 
-El juego diario es una página más (`/quien-es/`, `python -m futbol quien-es`) y se compila con el refresco, antes que la Portada. El calendario de escondidos está en `data/quien_es.json` (versionado y revuelto; los días ya puestos no cambian y se alarga solo). Los datos de las leyendas, en `data/leyendas.json`: solo se vuelven a pedir a mano (`python -m futbol.leyendas`).
+El juego diario es una página más (`/quien-es/`, `python -m futbol quien-es`) y se compila con el refresco, antes que la Portada. El calendario de escondidos está en `data/quien_es.json` (versionado y revuelto; los días ya puestos no cambian y se alarga solo). Los datos de las leyendas, en `data/leyendas.json`: solo se vuelven a pedir a mano (`python -m futbol.leyendas`). Solo salen escondidas las de `data/leyendas_carreras.txt`, con la carrera repasada a mano; para añadir una, se repasa antes su carrera entera.
 
 ## Datos de los equipos siempre al día
 

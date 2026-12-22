@@ -166,7 +166,7 @@ async function revisa(p, m) { const d = await desborde(p); comprueba(d.pagina <=
     comprueba(await p.isVisible('#nuevo'), 'a medianoche ofrece el nuevo');
     await p.click('#nuevo'); let e = await estado(p);
     comprueba(e.pid !== pid && e.liga === 'L' && !e.i.length && (await p.textContent('#fecha')) === '23 de diciembre · hoy, leyenda', 'día nuevo ' + JSON.stringify(e));
-    comprueba((await p.textContent('#paselbl')) === 'Una leyenda espera al segundo palo' && (await p.textContent('#cab')).includes('Nació'), 'columnas de leyenda');
+    comprueba((await p.textContent('#paselbl')) === 'Una leyenda espera al segundo palo' && (await p.textContent('#cab')).includes('Nació') && (await p.textContent('#cab')).includes('Clubes') && !(await p.textContent('#cab')).includes('Goles'), 'columnas de leyenda');
     await p.waitForTimeout(500); await p.evaluate(() => scrollTo(0, 0)); await foto(p, ancho + '-20-leyenda-inicio');
     await p.click('#q'); await p.fill('#q', 'ra'); await p.waitForTimeout(300); await foto(p, ancho + '-21-leyenda-buscador'); await p.press('#q', 'Escape');
     const l3 = await nombres(p, 'L', 3, e.pid, 2);
@@ -175,7 +175,7 @@ async function revisa(p, m) { const d = await desborde(p); comprueba(d.pagina <=
     const n23 = await p.evaluate(id => new Map(__quien.jugadores('L')).get(id), e.pid);
     await prueba(p, n23); await p.waitForTimeout(1500); await p.evaluate(() => scrollTo(0, 0));
     await foto(p, ancho + '-23-leyenda-ganada'); await foto(p, ancho + '-23-leyenda-ganada-entera', true); await revisa(p, 'leyenda ganada');
-    comprueba((await p.locator('a.q-b').count()) === 0 && (await p.textContent('#fin')).includes('En la Liga:'), 'ficha de leyenda');
+    comprueba((await p.locator('a.q-b').count()) === 0 && (await p.textContent('.q-cifras')).includes('Clubes de la Liga') && (await p.textContent('#fin')).split('En la Liga').length === 2, 'ficha de leyenda');
     comprueba((await p.evaluate(() => __quien.texto())).startsWith('¿Quién es? · leyenda · 23 de diciembre · 4 de 8\n'), 'compartir leyenda');
     st = await p.evaluate(() => JSON.parse(localStorage.getItem('quien-es/v2')).st);
     comprueba(st.r === 2 && st.mr === 2, 'racha de dos días ' + JSON.stringify(st));

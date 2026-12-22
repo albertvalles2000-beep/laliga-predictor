@@ -1,0 +1,156 @@
+# Leyendas que pueden ser «el escondido» de «¿Quién es?», de más a menos conocidas, con su carrera repasada a mano el 22/12/2026
+# (la fuente trae etapas que no son: Di Stéfano en Boca, Kaká en el Flamengo, Vela en la Real hasta 2025…).
+# Nombre como en data/leyendas_lista.txt | Club años > Club años …   Años de dos cifras: 04-21, un solo año 99, y «23-» si sigue.
+# Solo salen de aquí. Para añadir una, se repasa antes su carrera entera.
+Lionel Messi | Barça 04-21 > PSG 21-23 > Inter Miami 23-
+Andrés Iniesta | Barça 02-18 > Vissel Kobe 18-23 > Emirates Club 23-24
+Raúl | Madrid 94-10 > Schalke 04 10-12 > Al-Sadd 12-14 > New York Cosmos 14-15
+Cristiano Ronaldo | Sporting CP 02-03 > Manchester United 03-09 > Madrid 09-18 > Juventus 18-21 > Manchester United 21-22 > Al-Nassr 23-
+Fernando Torres | Atlético 01-07 > Liverpool 07-11 > Chelsea 11-15 > Milan 14-16 > Atlético 15-18 > Sagan Tosu 18-19
+Ronaldinho | Grêmio 98-01 > PSG 01-03 > Barça 03-08 > Milan 08-10 > Flamengo 11-12 > Atlético Mineiro 12-14 > Querétaro 14-15 > Fluminense 15
+Iker Casillas | Madrid 99-15 > Oporto 15-20
+Joaquín Sánchez | Betis 00-06 > Valencia 06-11 > Málaga 11-13 > Fiorentina 13-15 > Betis 15-23
+Zinedine Zidane | Cannes 89-92 > Burdeos 92-96 > Juventus 96-01 > Madrid 01-06
+David Villa | Sporting 01-03 > Zaragoza 03-05 > Valencia 05-10 > Barça 10-13 > Atlético 13-14 > Melbourne City 14 > New York City 15-18 > Vissel Kobe 19-20
+Diego Maradona | Argentinos Juniors 76-81 > Boca Juniors 81-82 > Barça 82-84 > Napoli 84-91 > Sevilla 92-93 > Newell’s 93-94 > Boca Juniors 95-97
+Xavi Hernández | Barça 98-15 > Al-Sadd 15-19
+Samuel Eto'o | Leganés 97-98 > Madrid 97-00 > Espanyol 99 > Mallorca 00-04 > Barça 04-09 > Inter 09-11 > Anzhí 11-13 > Chelsea 13-14 > Everton 14-15 > Sampdoria 15 > Antalyaspor 15-18 > Konyaspor 18 > Qatar SC 18-19
+Sergio Ramos | Sevilla 03-05 > Madrid 05-21 > PSG 21-23 > Sevilla 23-24 > Monterrey 25
+Aritz Aduriz | Aurrera de Vitoria 99-00 > Athletic 02-03 > Burgos 03-04 > Valladolid 04-05 > Athletic 05-08 > Mallorca 08-10 > Valencia 10-12 > Athletic 12-20
+Ronaldo Nazário | Cruzeiro 93-94 > PSV 94-96 > Barça 96-97 > Inter 97-02 > Madrid 02-07 > Milan 07-08 > Corinthians 09-11
+Carles Puyol | Barça 99-14
+David Beckham | Manchester United 92-03 > Preston 95 > Madrid 03-07 > LA Galaxy 07-12 > Milan 09-10 > PSG 13
+Alfredo Di Stéfano | River Plate 45-46 > Huracán 46 > River Plate 47-49 > Millonarios 49-53 > Madrid 53-64 > Espanyol 64-66
+Gerard Piqué | Manchester United 04-08 > Zaragoza 06-07 > Barça 08-22
+Luis Suárez | Nacional 05-06 > Groningen 06-07 > Ajax 07-11 > Liverpool 11-14 > Barça 14-20 > Atlético 20-22 > Nacional 22 > Grêmio 23 > Inter Miami 24-
+Luis Enrique | Sporting 89-91 > Madrid 91-96 > Barça 96-04
+Karim Benzema | Lyon 04-09 > Madrid 09-23 > Al-Ittihad 23-26 > Al-Hilal 26
+Jesús Navas | Sevilla 03-13 > Manchester City 13-17 > Sevilla 17-24
+Johan Cruyff | Ajax 64-73 > Barça 73-78 > Los Angeles Aztecs 79 > Washington Diplomats 80-81 > Levante 81 > Ajax 81-83 > Feyenoord 83-84
+Roberto Carlos | União São João 91-93 > Palmeiras 93-95 > Inter 95-96 > Madrid 96-07 > Fenerbahçe 07-09 > Corinthians 10-11 > Anzhí 11-12 > Delhi Dynamos 15
+Juan Carlos Valerón | Las Palmas 95-97 > Mallorca 97-98 > Atlético 98-00 > Dépor 00-13 > Las Palmas 13-16
+Sergio Busquets | Barça 08-23 > Inter Miami 23-25
+Luka Modrić | Zrinjski 03-04 > Dinamo Zagreb 03-08 > Inter Zaprešić 04-05 > Tottenham 08-12 > Madrid 12-25 > Milan 25-
+Neymar | Santos 09-13 > Barça 13-17 > PSG 17-23 > Al-Hilal 23-25 > Santos 25-
+Xabi Alonso | Real Sociedad 99-04 > Eibar 00-01 > Liverpool 04-09 > Madrid 09-14 > Bayern 14-17
+Santi Cazorla | Villarreal 03-06 > Recreativo 06-07 > Villarreal 07-11 > Málaga 11-12 > Arsenal 12-18 > Villarreal 18-20 > Al-Sadd 20-23 > Oviedo 23-26
+Hugo Sánchez | Pumas 76-81 > San Diego Sockers 79-80 > Atlético 81-85 > Madrid 85-92 > América 92-93 > Rayo 93-94 > Atlante 94-95 > Linz 95-96 > Dallas 96 > Celaya 97
+Marcelo | Fluminense 05-06 > Madrid 07-22 > Olympiacos 22-23 > Fluminense 23-24
+Diego Forlán | Independiente 97-02 > Manchester United 02-04 > Villarreal 04-07 > Atlético 07-11 > Inter 11-12 > Internacional 12-14 > Cerezo Osaka 14-15 > Peñarol 15-16 > Mumbai City 16 > Kitchee 18
+Rivaldo | Santa Cruz 91-92 > Mogi Mirim 92-93 > Corinthians 93-94 > Palmeiras 94-96 > Dépor 96-97 > Barça 97-02 > Milan 02-03 > Cruzeiro 04 > Olympiacos 04-07 > AEK Atenas 07-08 > Bunyodkor 08-10 > São Paulo 11 > Kabuscorp 12 > São Caetano 13 > Mogi Mirim 14-15
+Quini | Ensidesa 67-68 > Sporting 68-80 > Barça 80-84 > Sporting 84-87
+Pep Guardiola | Barça 90-01 > Brescia 01-02 > Roma 02-03 > Brescia 03 > Al-Ahli Doha 03-05 > Dorados de Sinaloa 05-06
+Emilio Butragueño | Madrid 84-95 > Celaya 95-98
+Luís Figo | Sporting CP 89-95 > Barça 95-00 > Madrid 00-05 > Inter 05-09
+David Silva | Valencia 04-10 > Eibar 04-05 > Celta 05-06 > Manchester City 10-20 > Real Sociedad 20-23
+Sergio Agüero | Independiente 03-06 > Atlético 06-11 > Manchester City 11-21 > Barça 21
+Santiago Cañizares | Madrid 88-92 > Elche 90-91 > Mérida 91-92 > Celta 92-94 > Madrid 94-98 > Valencia 98-08
+Romário | Vasco da Gama 85-88 > PSV 88-93 > Barça 93-95 > Flamengo 95-99 > Valencia 96-97 > Vasco da Gama 00-02 > Fluminense 02-04 > Al-Sadd 03 > Vasco da Gama 05-06 > Miami FC 06 > Adelaide United 06 > Vasco da Gama 07
+Rubén Castro | Las Palmas 01-04 > Albacete 04-05 > Dépor 04-10 > Racing 06 > Nàstic 07 > Huesca 08-09 > Rayo 09-10 > Betis 10-18 > Guizhou 17 > Las Palmas 18-20 > Cartagena 20-22 > Málaga 22-23
+Hristo Stoichkov | Hebros 82-84 > CSKA Sofía 84-90 > Barça 90-95 > Parma 95-96 > Barça 96-98 > CSKA Sofía 98 > Al-Nassr 98 > Kashiwa Reysol 98-99 > Chicago Fire 00-02 > D.C. United 03
+José Ángel Iribar | Athletic 62-80
+Gareth Bale | Southampton 06-07 > Tottenham 07-13 > Madrid 13-22 > Tottenham 20-21 > Los Ángeles FC 22
+Diego Costa | Penafiel 06 > Braga 06-07 > Celta 07-08 > Albacete 08-09 > Valladolid 09-10 > Atlético 10-14 > Rayo 12 > Chelsea 14-17 > Atlético 18-20 > Atlético Mineiro 21 > Wolverhampton 22-23 > Botafogo 23 > Grêmio 24
+Fernando Hierro | Valladolid 87-89 > Madrid 89-03 > Al-Rayyan 03-04 > Bolton 04-05
+Diego Godín | Cerro 03-06 > Nacional 06-07 > Villarreal 07-10 > Atlético 10-19 > Inter 19-20 > Cagliari 20-22 > Atlético Mineiro 22 > Vélez 22-23
+Raúl Tamudo | Espanyol 97-10 > Alavés 98 > Lleida 99 > Real Sociedad 10-11 > Rayo 11-12 > Pachuca 12 > Rayo 13 > Sabadell 13-15
+Toni Kroos | Bayern 07-14 > Bayer Leverkusen 09-10 > Madrid 14-24
+Mario Kempes | Instituto 72-73 > Rosario Central 74-76 > Valencia 76-81 > River Plate 81-82 > Valencia 82-84 > Hércules 84-86 > First Vienna 86-87 > St. Pölten 87-90 > Kremser 90-92
+Juan Román Riquelme | Boca Juniors 96-02 > Barça 02-03 > Villarreal 03-07 > Boca Juniors 07-14 > Argentinos Juniors 14
+Andoni Zubizarreta | Alavés 80-81 > Athletic 81-86 > Barça 86-94 > Valencia 94-98
+Frédéric Kanouté | Lyon 97-00 > West Ham 00-03 > Tottenham 03-05 > Sevilla 05-12 > Beijing Guoan 12-13
+Víctor Valdés | Barça 02-14 > Manchester United 15-16 > Standard Lieja 16 > Middlesbrough 16-17
+Ferenc Puskás | Honvéd 43-56 > Madrid 58-66
+Fernando Morientes | Albacete 93-95 > Zaragoza 95-97 > Madrid 97-05 > Mónaco 03-04 > Liverpool 05-06 > Valencia 06-09 > Marsella 09-10
+Dani Ruiz-Bazán | Barakaldo 72-74 > Athletic 74-86
+Gabi Fernández | Atlético 04-07 > Getafe 04-05 > Zaragoza 07-11 > Atlético 11-18 > Al-Sadd 18-20
+Roy Makaay | Vitesse 93-97 > Tenerife 97-99 > Dépor 99-03 > Bayern 03-07 > Feyenoord 07-10
+Paco Gento | Rayo Cantabria 51-52 > Racing 52-53 > Madrid 53-71
+Ivan Rakitić | Basilea 05-07 > Schalke 04 07-11 > Sevilla 11-14 > Barça 14-20 > Sevilla 20-24 > Al-Shabab 24 > Hajduk Split 24-25
+José Antonio Camacho | Madrid 74-89
+Vicente Rodríguez | Levante 97-00 > Valencia 00-11 > Brighton 11-13
+Michael Laudrup | Brøndby 82-83 > Lazio 83-85 > Juventus 85-89 > Barça 89-94 > Madrid 94-96 > Vissel Kobe 96-97 > Ajax 97-98
+Kiko Narváez | Cádiz 91-93 > Atlético 93-01 > Extremadura 02
+Guti | Madrid 95-10 > Beşiktaş 10-11
+Diego Tristán | Mallorca 99-00 > Dépor 00-06 > Mallorca 06-07 > Livorno 07-08 > West Ham 08-09 > Cádiz 09-10
+Luis Arconada | Real Sociedad 74-89
+Deco | Corinthians 96-97 > Alverca 97-98 > Salgueiros 98-99 > Oporto 99-04 > Barça 04-08 > Chelsea 08-10 > Fluminense 10-13
+Radamel Falcao | River Plate 05-09 > Oporto 09-11 > Atlético 11-13 > Mónaco 13-19 > Manchester United 14-15 > Chelsea 15-16 > Galatasaray 19-21 > Rayo 21-24 > Millonarios 24-
+Míchel | Madrid 82-96 > Celaya 96-97
+David Albelda | Valencia 96-13 > Villarreal 96-97 > Villarreal 98-99
+Carlos Vela | Arsenal 05-12 > Celta 06 > Salamanca 06-07 > Osasuna 07-08 > West Bromwich 11 > Real Sociedad 11-17 > Los Ángeles FC 18-24
+Juan Mata | Valencia 07-11 > Chelsea 11-14 > Manchester United 14-22 > Galatasaray 22-23 > Vissel Kobe 23-24 > Western Sydney 24-25 > Melbourne Victory 25-26
+Telmo Zarra | Erandio 39-40 > Athletic 40-55 > Indautxu 55-56 > Barakaldo 56-57
+José Antonio Reyes | Sevilla 00-04 > Arsenal 04-07 > Madrid 06-07 > Atlético 07-12 > Benfica 08-09 > Sevilla 12-16 > Espanyol 16-17 > Córdoba 18 > Xinjiang Tianshan 18 > Extremadura 19
+Gaizka Mendieta | Castellón 91-92 > Valencia 93-01 > Lazio 01-04 > Barça 02-03 > Middlesbrough 03-08
+Santillana | Racing 70-71 > Madrid 71-88
+Julen Guerrero | Athletic 92-06
+Henrik Larsson | Högaborg 88-92 > Helsingborg 92-93 > Feyenoord 93-97 > Celtic 97-04 > Barça 04-06 > Helsingborg 06-09 > Manchester United 07
+Djalminha | Flamengo 89-93 > Guarani 93-95 > Shimizu S-Pulse 94 > Palmeiras 96-97 > Dépor 97-04 > Austria Viena 02-03 > América 04
+Marcos Senna | Rio Branco 97-99 > América-SP 99-00 > Corinthians 00-01 > Juventude 01 > São Caetano 02 > Villarreal 02-13 > New York Cosmos 13-15
+Manolo Sanchís | Madrid 83-01
+Zlatan Ibrahimović | Malmö 99-01 > Ajax 01-04 > Juventus 04-06 > Inter 06-09 > Barça 09-10 > Milan 10-12 > PSG 12-16 > Manchester United 16-18 > LA Galaxy 18-19 > Milan 20-23
+Rubén Baraja | Valladolid 93-96 > Atlético 99-00 > Valencia 00-10
+Raúl García | Osasuna 04-07 > Atlético 07-15 > Osasuna 11-12 > Athletic 15-24
+Patrick Kluivert | Ajax 94-97 > Milan 97-98 > Barça 98-04 > Newcastle 04-05 > Valencia 05-06 > PSV 06-07 > Lille 07-08
+Darko Kovačević | Proleter Zrenjanin 92-94 > Estrella Roja 94-95 > Sheffield Wednesday 95-96 > Real Sociedad 96-99 > Juventus 99-01 > Lazio 01 > Real Sociedad 01-07 > Olympiacos 07-09
+Luís Fabiano | Ponte Preta 97-00 > Rennes 00-02 > São Paulo 01-04 > Oporto 04-05 > Sevilla 05-11 > São Paulo 11-15 > Tianjin Quanjian 16-17 > Vasco da Gama 17
+Vicente del Bosque | Castellón 70-71 > Córdoba 71-72 > Castellón 72-73 > Madrid 73-84
+Kaká | São Paulo 01-03 > Milan 03-09 > Madrid 09-13 > Milan 13-14 > São Paulo 14 > Orlando City 15-17
+Thierry Henry | Mónaco 94-99 > Juventus 99 > Arsenal 99-07 > Barça 07-10 > New York Red Bulls 10-14 > Arsenal 12
+Fernando Llorente | Athletic 05-13 > Juventus 13-15 > Sevilla 15-16 > Swansea 16-17 > Tottenham 17-19 > Napoli 20 > Udinese 21 > Eibar 21-22
+Iván Zamorano | Cobresal 85-88 > St. Gallen 88-90 > Sevilla 90-92 > Madrid 92-96 > Inter 96-01 > América 01-03 > Colo-Colo 03
+Ronald Koeman | Groningen 80-83 > Ajax 83-86 > PSV 86-89 > Barça 89-95 > Feyenoord 95-97
+Fran González | Dépor 88-05
+Predrag Mijatović | Budućnost 87-89 > Partizán 89-93 > Valencia 93-96 > Madrid 96-99 > Fiorentina 99-02 > Levante 02-03
+Gonzalo Higuaín | River Plate 05-07 > Madrid 07-13 > Napoli 13-16 > Juventus 16-20 > Milan 18-19 > Chelsea 19 > Inter Miami 20-22
+Joseba Etxeberria | Real Sociedad 94-95 > Athletic 95-10
+Diego Simeone | Vélez 87-90 > Pisa 90-92 > Sevilla 92-94 > Atlético 94-97 > Inter 97-99 > Lazio 99-03 > Atlético 03-05 > Racing Club 05-06
+Ruud van Nistelrooy | Den Bosch 93-97 > Heerenveen 97-98 > PSV 98-01 > Manchester United 01-06 > Madrid 06-10 > Hamburgo 10-11 > Málaga 11-12
+Claude Makélélé | Nantes 91-97 > Marsella 97-98 > Celta 98-00 > Madrid 00-03 > Chelsea 03-08 > PSG 08-11
+Mauro Silva | Guarani 87-89 > Bragantino 90-92 > Dépor 92-05
+Pedro Rodríguez | Barça 08-15 > Chelsea 15-20 > Roma 20-21 > Lazio 21-26
+Bernd Schuster | Colonia 78-80 > Barça 80-88 > Madrid 88-90 > Atlético 90-93 > Bayer Leverkusen 93-96 > Pumas 96-97
+Iván de la Peña | Barça 95-98 > Lazio 98-02 > Marsella 99-00 > Barça 00-01 > Espanyol 02-11
+Raúl Albiol | Valencia 03-09 > Getafe 04-05 > Madrid 09-13 > Napoli 13-19 > Villarreal 19-25 > Pisa 25-26
+José Mari Bakero | Real Sociedad 80-88 > Barça 88-97 > Veracruz 97
+Jordi Alba | Nàstic 08-09 > Valencia 09-12 > Barça 12-23 > Inter Miami 23-25
+Aleksandr Mostovói | Spartak de Moscú 87-91 > Benfica 92-93 > Caen 93-94 > Estrasburgo 94-96 > Celta 96-04 > Alavés 05
+Cesc Fàbregas | Arsenal 03-11 > Barça 11-14 > Chelsea 14-19 > Mónaco 19-22 > Como 22-23
+Nihat Kahveci | Beşiktaş 97-02 > Real Sociedad 02-06 > Villarreal 06-09 > Beşiktaş 09-11
+Iker Muniain | Athletic 09-24 > San Lorenzo 24-25
+Fernando Redondo | Argentinos Juniors 85-90 > Tenerife 90-94 > Madrid 94-00 > Milan 00-04
+Pablo Aimar | River Plate 96-00 > Valencia 01-06 > Zaragoza 06-08 > Benfica 08-13 > Johor 13-14 > River Plate 15
+Paulo Futre | Sporting CP 83-84 > Oporto 84-87 > Atlético 87-93 > Benfica 93 > Marsella 93 > Reggiana 93-95 > Milan 95-96 > West Ham 96 > Atlético 97-98 > Yokohama Flügels 98
+Roberto Soldado | Madrid 05-08 > Osasuna 06-07 > Getafe 08-10 > Valencia 10-13 > Tottenham 13-15 > Villarreal 15-17 > Fenerbahçe 17-19 > Granada 19-21 > Levante 21-23
+Andrés Palop | Valencia 97-05 > Villarreal 97-99 > Sevilla 05-13 > Bayer Leverkusen 13-14
+Gheorghe Hagi | Farul Constanza 82-83 > Sportul 83-87 > Steaua 87-90 > Madrid 90-92 > Brescia 92-94 > Barça 94-96 > Galatasaray 96-01
+Casemiro | São Paulo 10-13 > Madrid 13-22 > Oporto 14-15 > Manchester United 22-26 > Inter Miami 26-
+Raphaël Varane | Lens 10-11 > Madrid 11-21 > Manchester United 21-24 > Como 24
+Alfonso Pérez | Madrid 90-95 > Betis 95-00 > Barça 00-02 > Marsella 02 > Betis 02-05
+Valeri Karpin | CSKA Moscú 88 > Fakel 89 > Spartak de Moscú 90-94 > Real Sociedad 94-96 > Valencia 96-97 > Celta 97-02 > Real Sociedad 02-05
+Míchel Salgado | Celta 95-99 > Salamanca 96-97 > Madrid 99-09 > Blackburn 09-12
+Juanfran Torres | Madrid 04-06 > Espanyol 05-06 > Osasuna 06-11 > Atlético 11-19 > São Paulo 19-21
+Ladislao Kubala | Ferencváros 45-46 > Slovan Bratislava 46-48 > Vasas 48-49 > Barça 51-61 > Espanyol 63-65 > Zúrich 66-67 > Toronto Falcons 67
+Ángel Di María | Rosario Central 05-07 > Benfica 07-10 > Madrid 10-14 > Manchester United 14-15 > PSG 15-22 > Juventus 22-23 > Benfica 23-25 > Rosario Central 25-
+Mesut Özil | Schalke 04 06-08 > Werder Bremen 08-10 > Madrid 10-13 > Arsenal 13-21 > Fenerbahçe 21-22 > İstanbul Başakşehir 22-23
+Marc Overmars | Go Ahead Eagles 90-91 > Willem II 91-92 > Ajax 92-97 > Arsenal 97-00 > Barça 00-04 > Go Ahead Eagles 08-09
+Xabi Prieto | Real Sociedad 03-18
+Fabio Cannavaro | Napoli 92-95 > Parma 95-02 > Inter 02-04 > Juventus 04-06 > Madrid 06-09 > Juventus 09-10 > Al-Ahli Dubái 10-11
+Javier Saviola | River Plate 98-01 > Barça 01-07 > Mónaco 04-05 > Sevilla 05-06 > Madrid 07-09 > Benfica 09-12 > Málaga 12-13 > Olympiacos 13-14 > Hellas Verona 14-15 > River Plate 15
+Rafael Gordillo | Betis 76-85 > Madrid 85-92 > Betis 92-95 > Écija 95-96
+Éric Abidal | Mónaco 00-02 > Lille 02-04 > Lyon 04-07 > Barça 07-13 > Mónaco 13-14 > Olympiacos 14
+Amancio Amaro | Dépor 58-62 > Madrid 62-76
+Robert Pirès | Metz 93-98 > Marsella 98-00 > Arsenal 00-06 > Villarreal 06-10 > Aston Villa 10-11 > Goa 14
+Miguel Ángel Nadal | Mallorca 87-91 > Barça 91-99 > Mallorca 99-05
+Lubo Penev | CSKA Sofía 84-89 > Valencia 89-95 > Atlético 95-96 > Compostela 96-98 > Celta 98-99 > CSKA Sofía 00-01 > Lokomotiv Plovdiv 02
+Julio Salinas | Athletic 82-86 > Atlético 86-88 > Barça 88-94 > Dépor 94-95 > Sporting 95-97 > Yokohama Marinos 97-98 > Alavés 98-00
+Davor Šuker | Osijek 84-89 > Dinamo Zagreb 89-91 > Sevilla 91-96 > Madrid 96-99 > Arsenal 99-00 > West Ham 00-01 > 1860 Múnich 01-03
+Claudio López | Racing Club 92-96 > Valencia 96-00 > Lazio 00-04 > América 04-07 > Racing Club 07-08 > Kansas City 08-09 > Colorado Rapids 10
+Txetxu Rojo | Athletic 65-82
+Gary Lineker | Leicester 78-85 > Everton 85-86 > Barça 86-89 > Tottenham 89-92 > Nagoya Grampus 93-94
+Javier Mascherano | River Plate 03-05 > Corinthians 05-06 > West Ham 06-07 > Liverpool 07-10 > Barça 10-18 > Hebei 18-19 > Estudiantes 19-20
+Jorge Valdano | Newell’s 73-75 > Alavés 75-79 > Zaragoza 79-84 > Madrid 84-87
+Migueli | Cádiz 70-73 > Barça 73-88
+Wesley Sneijder | Ajax 02-07 > Madrid 07-09 > Inter 09-13 > Galatasaray 13-17 > Niza 17-18 > Al-Gharafa 18-19
+Carles Rexach | Condal 65-67 > Barça 67-81

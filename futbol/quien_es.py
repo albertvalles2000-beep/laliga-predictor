@@ -2,7 +2,8 @@
 
 Hay un escondido cada día y alternan: uno de Primera de ahora y, al siguiente, una leyenda que pasó por Primera.
 
-    datos()                    -> los de Primera (reports/jugadores) y las leyendas (data/leyendas.json)
+    datos()                    -> los de Primera (reports/jugadores) y las leyendas (data/leyendas.json; las
+                                  que pueden salir, con su carrera en data/leyendas_carreras.txt)
     calendario(D, previo, hoy) -> fecha → escondido; se alarga solo y nunca cambia un día ya puesto (data/quien_es.json)
     build()                    -> compila la página        (python -m futbol quien-es)
     franja_html()              -> la franja de la Portada que lleva al juego
@@ -29,6 +30,7 @@ REPORTS = config.ROOT / "reports"
 SALIDA = REPORTS / "quien-es" / "panel.html"
 CALENDARIO = config.ROOT / "data" / "quien_es.json"
 LEYENDAS = config.ROOT / "data" / "leyendas.json"
+CARRERAS = config.ROOT / "data" / "leyendas_carreras.txt"
 SEMILLA = "al-segundo-palo/quien-es/2"
 CLAVE = "segundopalo"
 DESDE = dt.date(2026, 12, 22)      # primer día: uno de Primera; el siguiente, leyenda, y así
@@ -293,8 +295,6 @@ CLUBES = {
     "Q726810": ("Real Unión", "el Real Unión", "Real Unión"), "Q856024": ("Europa", "el Europa", "Europa"),
     "Q582342": ("Cultural", "la Cultural", "Cultural Leonesa"), "Q12308": ("Xerez", "el Xerez", "Xerez"),
 }
-FILIALES = re.compile(r"(?i)\b(juvenil|cantera|academy|academia|youth|sub-?\d+|castilla|mestalla|atlètic|promesas|vetusta|fortuna|"
-                      r"ilicitano|basconia|bilbao athletic)\b|[\s«\"'](B|C|II)[\"'»]?$|(?<=\w) Atlético( Club)?$")
 # los nombres de país de la fuente que aquí se dicen de otra manera
 PAIS = {"Reino de los Países Bajos": "Países Bajos", "República Popular China": "China", "Chequia": "República Checa",
         "República de Irlanda": "Irlanda", "República de Macedonia": "Macedonia del Norte", "Reino de Dinamarca": "Dinamarca",
@@ -309,39 +309,34 @@ PAIS = {"Reino de los Países Bajos": "Países Bajos", "República Popular China
 CONTINENTE.update({"Yugoslavia": "Europa", "Bulgaria": "Europa", "Liberia": "África", "Surinam": "América",
                    "Trinidad y Tobago": "América", "Jamaica": "América", "Luxemburgo": "Europa", "Estonia": "Europa",
                    "Letonia": "Europa", "Lituania": "Europa", "Bielorrusia": "Europa", "El Salvador": "América"})
-# cómo se dicen los clubes de fuera (la fuente da el nombre legal entero)
-FUERA_DICHO = {
-    "Football Club Internazionale Milano": "Inter", "Fútbol Club Internacional de Milán": "Inter", "Juventus Football Club": "Juventus",
-    "Associazione Calcio Milan": "Milan", "Società Sportiva Calcio Napoli": "Napoli", "Associazione Sportiva Roma": "Roma",
-    "Società Sportiva Lazio": "Lazio", "Paris Saint-Germain Football Club": "PSG", "Fútbol Club Bayern de Múnich": "Bayern",
-    "Bayern de Múnich": "Bayern", "Manchester United Football Club": "Manchester United", "Manchester City Football Club": "Manchester City",
-    "Liverpool Football Club": "Liverpool", "Arsenal Football Club": "Arsenal", "Chelsea Football Club": "Chelsea",
-    "Tottenham Hotspur Football Club": "Tottenham", "Sport Lisboa e Benfica": "Benfica", "Futebol Clube do Porto": "Oporto",
-    "Sporting Clube de Portugal": "Sporting CP", "Ajax de Ámsterdam": "Ajax", "Club Atlético River Plate": "River Plate",
-    "Club Atlético Boca Juniors": "Boca", "Club de Regatas Vasco da Gama": "Vasco da Gama", "Santos Futebol Clube": "Santos",
-    "São Paulo Futebol Clube": "São Paulo", "Clube de Regatas do Flamengo": "Flamengo", "Sport Club Corinthians Paulista": "Corinthians",
-    "Sociedade Esportiva Palmeiras": "Palmeiras", "Grêmio Foot-Ball Porto Alegrense": "Grêmio", "Olympique de Marsella": "Marsella",
-    "Olympique de Lyon": "Lyon", "Association Sportive de Monaco Football Club": "Mónaco", "AS Mónaco FC": "Mónaco",
-    "Asociación Atlética Argentinos Juniors": "Argentinos Juniors", "Club Atlético Newell’s Old Boys": "Newell’s",
-    "Club Atlético Huracán": "Huracán", "Unione Calcio Sampdoria": "Sampdoria", "Antalyaspor Kulübü": "Antalyaspor",
-    "Al-Sadd Sports Club": "Al-Sadd", "Feyenoord Rotterdam": "Feyenoord", "Club Universidad Nacional": "Pumas",
-    "Anzhí Majachkalá": "Anzhí", "Clube Atlético Mineiro": "Atlético Mineiro", "Sociedad Deportiva Erandio Club": "Erandio", "Sociedad Deportiva Indautxu": "Indautxu",
-    "ACF Fiorentina": "Fiorentina",
+# el nombre corto de data/leyendas_carreras.txt → el nombre con el que está guardado el escudo (crests y escudos_fuera).
+# Solo si es el mismo club: un parecido no vale (Sockers no es San Diego FC, Al-Ahli de Doha no es el saudí).
+ESCUDO = {
+    "PSG": "PSG", "Inter Miami": "Inter Miami CF", "Al-Nassr": "Al Nassr", "Milan": "Milan", "Oporto": "FC Porto",
+    "Burdeos": "Bordeaux", "Melbourne City": "Melbourne City FC", "New York City": "New York City FC", "Inter": "Internazionale",
+    "Ajax": "Ajax Amsterdam", "Lyon": "Lyon", "Al-Ittihad": "Al Ittihad", "Al-Hilal": "Al Hilal", "Feyenoord": "Feyenoord Rotterdam",
+    "Fenerbahçe": "Fenerbahce", "Tottenham": "Tottenham Hotspur", "Bayern": "Bayern Munich", "Roma": "AS Roma",
+    "Groningen": "FC Groningen", "Adelaide United": "Adelaide United FC", "Cartagena": "FC Cartagena",
+    "Chicago Fire": "Chicago Fire FC", "Los Ángeles FC": "LAFC", "Wolverhampton": "Wolverhampton Wanderers",
+    "West Ham": "West Ham United", "Mónaco": "AS Monaco", "Marsella": "Marseille", "Basilea": "FC Basel", "Al-Shabab": "Al Shabab",
+    "Brighton": "Brighton & Hove Albion", "Brøndby": "Brøndby IF", "Beşiktaş": "Besiktas", "West Bromwich": "West Bromwich Albion",
+    "Western Sydney": "Western Sydney Wanderers FC", "Austria Viena": "Austria Vienna", "Malmö": "Malmö FF", "Newcastle": "Newcastle United",
+    "Rennes": "Stade Rennais", "Orlando City": "Orlando City SC", "New York Red Bulls": "Red Bull New York", "Swansea": "Swansea City",
+    "Colo-Colo": "Colo Colo", "Den Bosch": "FC Den Bosch", "Hamburgo": "Hamburg SV", "Colonia": "FC Cologne",
+    "Spartak de Moscú": "Spartak Moscow", "Estrasburgo": "Strasbourg", "CSKA Moscú": "CSKA Moscow", "Fakel": "Fakel Voronezh",
+    "Blackburn": "Blackburn Rovers", "Ferencváros": "Ferencvaros", "Zúrich": "FC Zürich", "İstanbul Başakşehir": "Istanbul Basaksehir",
+    "Yokohama Marinos": "Yokohama F. Marinos", "1860 Múnich": "TSV 1860 Munich", "Kansas City": "Sporting Kansas City", "Dallas": "FC Dallas",
+    "Leicester": "Leicester City", "Niza": "Nice", "Newell’s": "Newell's Old Boys", "Atlético Mineiro": "Atlético-MG",
+    "Pumas": "Pumas UNAM", "Vélez": "Vélez Sarsfield", "Estudiantes": "Estudiantes de La Plata", "Instituto": "Instituto (Córdoba)",
+    "Standard Lieja": "Standard Liege", "Bolton": "Bolton Wanderers", "Preston": "Preston North End", "Nàstic": "Gimnàstic de Tarragona",
 }
-_SOBRA = re.compile(r"(?i)\b(football club|fútbol club|futbol club|futebol clube|club de fútbol|club de futbol|associazione calcio|"
-                    r"associazione sportiva|unione sportiva|club deportivo|sporting club|soccer club|fussball-club|fußball-club|"
-                    r"sociedade esportiva|esporte clube|f\.? ?c\.?|a\.? ?c\.?|c\.? ?f\.?|a\.? ?s\.?|s\.? ?c\.?)(?=\s|$|,)")
+# cómo se llama en la lista (data/leyendas_lista.txt) el club que en CLUBES lleva el nombre corto
+DE_LA_LISTA = {"Real Madrid": "Madrid", "Barcelona": "Barça", "Atlético de Madrid": "Atlético", "Real Betis": "Betis",
+               "Deportivo": "Dépor"}
 
 
 def _llano(s: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c)).lower()
-
-
-def _dicho(nombre: str) -> str:
-    if nombre in FUERA_DICHO:
-        return FUERA_DICHO[nombre]
-    n = re.sub(r"\s+", " ", _SOBRA.sub(" ", nombre)).strip(" ,.-")
-    return n or nombre
 
 
 def _siglas(n: str) -> str:
@@ -349,82 +344,125 @@ def _siglas(n: str) -> str:
     return s if len(s) > 1 else n[:3].upper()
 
 
-def _escudos_fuera():
-    """Busca el escudo de un club de fuera por su nombre dicho (solo coincidencias enteras)."""
-    idx = {}
-    for nombre, uri in crests.load_fuera().items():
-        idx.setdefault(_llano(_dicho(nombre)), (nombre, uri))
-    return lambda n: idx.get(_llano(n))
+def carreras() -> list:
+    """Las carreras repasadas a mano (data/leyendas_carreras.txt), de más a menos conocidas: [(nombre, [(club, año en que
+    llegó, año en que se fue o None si sigue)])]. Solo estas leyendas pueden salir escondidas."""
+    def año(a: str) -> int:           # de 40 para arriba, 19xx; y un 20xx que aún no ha llegado es también 19xx («39»)
+        return int(a) + (1900 if int(a) >= 40 or 2000 + int(a) > DESDE.year + 1 else 2000)
+    out = []
+    for ln in CARRERAS.read_text(encoding="utf-8").splitlines():
+        if not ln.strip() or ln.startswith("#"):
+            continue
+        nombre, resto = ln.split("|")
+        etapas = []
+        for trozo in resto.split(">"):
+            m = re.fullmatch(r"(.+?)\s+(\d\d)(-(\d\d)?)?", trozo.strip())
+            if not m:
+                raise ValueError(f"data/leyendas_carreras.txt, {nombre.strip()}: no se entiende «{trozo.strip()}»")
+            d = año(m[2])
+            etapas.append((m[1], d, d if not m[3] else año(m[4]) if m[4] else None))
+        out.append((nombre.strip(), etapas))
+    return out
 
 
-def _leyenda(e: dict, escudos, fuera_de) -> dict:
-    """Lo que se sabe de una leyenda: sus cifras en los clubes de Primera, su carrera y lo que le falta para poder salir."""
+def _de_primera(club: str, desde: int) -> str | None:
+    """El nombre del escudo de un club español que ha estado en Primera, o None. El Burgos y el Extremadura de ahora son
+    otros clubes que los que jugaron en Primera."""
+    if (club == "Burgos" and desde >= 1995) or (club == "Extremadura" and desde >= 2007):
+        return None
+    return next((n for c, _, n in CLUBES.values() if c == club), None)
+
+
+def _escudo_de(club: str, desde: int) -> tuple[str, str]:
+    """(identificador, data URI) del escudo de un club de una carrera, o ("", "") y va con sus siglas."""
+    nuestro = _de_primera(club, desde)
+    if nuestro in crests.load():
+        return "x-" + crests.tslug(nuestro)[2:], crests.load()[nuestro]
+    if club == "Burgos":
+        guardado = "Burgos"
+    elif club == "Extremadura":
+        guardado = "Extremadura UD" if desde >= 2007 else ""
+    else:
+        guardado = ESCUDO.get(club, club)
+    for fuente in (crests.load_fuera(), crests.load()):
+        if guardado in fuente:
+            return "f-" + crests.tslug(guardado)[2:], fuente[guardado]
+    return "", ""
+
+
+def _leyenda(e: dict, carrera: list | None, orden: int) -> dict:
+    """Lo que se sabe de una leyenda. De la fuente, nacimiento, altura y país; el club que se enseña, el de nuestra lista.
+    Con carrera repasada puede salir escondida; sin ella solo se puede probar, y ni eso si la fuente no tiene ninguna
+    etapa en ese club (así caen los homónimos)."""
     nacido = int(e["fn"][:4])
-    etapas, suyas = [], []
-    for s in e["etapas"]:
-        if s["sel"] or not s["t"] or re.match(r"Q\d+$", s["t"]) or s["t"].lower().startswith("selección"):
-            continue
-        d, h, pj, g = s["d"], s["h"], s["pj"], s["g"]
-        club = CLUBES.get(s["q"])
-        juvenil = bool(re.search(r"(?i)juvenil|cantera|academy|academia|youth|sub-?\d", s["t"])) or (
-            pj is None and h is not None and h - nacido <= 18)
-        filial = not juvenil and not club and bool(FILIALES.search(s["t"]))
-        if juvenil:
-            continue
-        if club:
-            suyas.append(s)
-            corto, _, cn = club
-            cid = "x-" + crests.tslug(cn)[2:]
-            if cn in escudos:
-                escudos_usados = escudos[cn]
-            else:
-                escudos_usados = ""
-            etapas.append([d, h, corto, cid if escudos_usados else "", _siglas(cn), "", _nucleo(corto), cid])
-        else:
-            n = _dicho(s["t"])
-            f = fuera_de(n)
-            etapas.append([d, h, n, "f-" + crests.tslug(f[0])[2:] if f else "", _siglas(n), "fil" if filial else "",
-                           _nucleo(n), ""])
-    claves = {_llano(c) for s in suyas for c in (CLUBES[s["q"]][0], CLUBES[s["q"]][2])}
-    # un filial no sale si está el primer equipo (lo dice su propio nombre: «… Barcelona "C"», «Real Madrid Castilla»)
-    etapas = [x for x in etapas if not (x[5] == "fil" and any(k in _llano(x[2]) or k in FILIAL_DE.get(_llano(x[2]), "")
-                                                             for k in claves))]
-    etapas.sort(key=lambda x: (x[0] or 0, x[1] or 9999))
-    vistas = [x for x in etapas if x[0]]
-    fila: list = []
-    for x in vistas:
-        if fila and fila[-1][2] == x[2]:
-            a = fila[-1]
-            a[1] = None if a[1] is None or x[1] is None else max(a[1], x[1])
-        else:
-            fila.append(list(x[:6]))
-    por_club: dict = {}
-    for s in suyas:
-        k = CLUBES[s["q"]][2]
-        por_club[k] = por_club.get(k, 0) + (s["pj"] or 0)
-    mas = max(por_club, key=lambda k: por_club[k]) if por_club and max(por_club.values()) else e["club"]
-    enteras = bool(suyas) and all(s["pj"] is not None and s["g"] is not None and s["d"] for s in suyas)
-    pj = sum(s["pj"] or 0 for s in suyas) if enteras else None
-    gol = sum(s["g"] or 0 for s in suyas) if enteras else None
+    corto = DE_LA_LISTA.get(e["club"], e["club"])
+    club = next(n for c, _, n in CLUBES.values() if c == corto)
     nac = [PAIS.get(p, p) for p in (e["dep"] or e["nac"])]
     nac = list(dict.fromkeys(p for p in nac if p in CONTINENTE))
-    desde = min((s["d"] for s in suyas if s["d"]), default=None)
-    hasta = max((s["h"] for s in suyas if s["h"]), default=None)
-    falta = None
-    if not enteras:
-        falta = "faltan partidos, goles o años en algún club de Primera"
-    elif pj < 30:
-        falta = "menos de 30 partidos"
-    elif not 155 <= e["cm"] <= 210:
-        falta = "sin altura"
-    elif not nac:
-        falta = "sin país"
-    elif not fila or any(x[5] != "hoy" and not x[1] for x in fila[:-1]):
-        falta = "etapa sin final"
-    return {"q": e["q"], "n": e["n"], "fn": e["fn"], "pos": PUESTOS.index(e["pos"]), "nac": nac, "cm": e["cm"] if 155 <= e["cm"] <= 210 else 0,
-            "club": mas, "gol": gol, "pj": pj, "de": desde, "a": hasta, "fila": fila,
-            "paso": sorted({crests.tslug(CLUBES[s["q"]][2]) for s in suyas}), "falta": falta,
-            "fama": e["enlaces"] + (pj or 0) / 6 + (25 if "España" in nac else 0), "enlaces": e["enlaces"]}
+    cm = e["cm"] if 155 <= e["cm"] <= 210 else 0
+    x = {"q": e["q"], "n": e["n"], "fn": e["fn"], "pos": PUESTOS.index(e["pos"]), "nac": nac, "cm": cm, "club": club,
+         "fila": [], "paso": [], "de": None, "a": None, "clubes": None, "falta": None, "fuera": None,
+         "fama": e["enlaces"] + (25 if "España" in nac else 0)}
+    if carrera is None:
+        clubes, en_el_suyo = set(), False
+        for s in e["etapas"]:
+            c = CLUBES.get(s["q"])
+            if not c or s["sel"]:
+                continue
+            en_el_suyo = en_el_suyo or c[2] == club
+            d, h = s["d"], s["h"]
+            if d and not (h is not None and h - nacido <= 18) and d - nacido <= 42:
+                clubes.add(c[0])
+        x["clubes"] = len(clubes) or None
+        x["fuera"] = ("sin ninguna etapa en " + corto + " en la fuente" if not en_el_suyo else
+                      "sin altura" if not cm else "sin país" if not nac else None)
+        x["falta"] = "no está en data/leyendas_carreras.txt"
+        return x
+    primera = [(c, d, h) for c, d, h in carrera if _de_primera(c, d)]
+    x["clubes"] = len({c for c, _, _ in primera})
+    x["paso"] = sorted({crests.tslug(_de_primera(c, d)) for c, d, _ in primera})
+    x["de"] = min((d for _, d, _ in primera), default=None)
+    x["a"] = None if any(h is None for _, _, h in primera) else max((h for _, _, h in primera), default=None)
+    x["fila"] = [[d, h, c, _escudo_de(c, d)[0], _siglas(c), ""] for c, d, h in carrera]
+    x["falta"] = "sin altura" if not cm else "sin país" if not nac else None
+    x["fuera"] = x["falta"]                       # sin esos datos no hay casillas que comparar: tampoco se prueba
+    x["fama"] = 2000 - orden                      # la fama es el orden del fichero
+    return x
+
+
+def _las_leyendas(activos: list, colores: dict) -> tuple[dict, dict, dict, dict]:
+    """(la liga «L», escudos, banderas, {pid: por qué no puede salir o no está})."""
+    orden = {n: (i, c) for i, (n, c) in enumerate(carreras())}
+    fichas, fuera, equipos, jug, cr, bd = {}, {}, {}, [], {}, {}
+    for e in json.loads(LEYENDAS.read_text(encoding="utf-8"))["j"]:
+        if _en_activo(e, activos):
+            continue
+        i, carrera = orden.get(e["n"], (0, None))
+        x = _leyenda(e, carrera, i)
+        pid = "L" + x["q"][1:]
+        if x["fuera"]:
+            fuera[pid] = f"{x['n']}: {x['fuera']}"
+            continue
+        club = x["club"]
+        clave = crests.tslug(club)
+        corto, eh = next((c, a) for c, a, n in CLUBES.values() if n == club)
+        cid, uri = _escudo_de(corto, 1980)
+        if uri:
+            cr[cid] = uri
+        equipos.setdefault(clave, [corto, corto, eh, cid, _siglas(corto)])
+        fl = banderas.codigo(x["nac"][0])
+        if fl:
+            bd[fl] = banderas.uri(fl)
+        jug.append([pid, x["n"], clave, x["pos"], x["nac"], fl, x["fn"], x["cm"], x["clubes"], round(x["fama"])])
+        for c, d, _ in carrera or []:
+            cid2, uri2 = _escudo_de(c, d)
+            if uri2:
+                cr[cid2] = uri2
+        if not x["falta"]:
+            color = next((v for s, v in colores.items() if s == clave), "")
+            fichas[pid] = {"de": x["de"], "a": x["a"], "k": color or COLOR.get(club, "#9a6a12"), "fama": x["fama"],
+                           "fila": x["fila"], "paso": [(s, "") for s in x["paso"]]}
+    return {"equipos": equipos, "j": jug, "fichas": fichas}, cr, bd, fuera
 
 
 def _en_activo(e: dict, activos: list) -> bool:
@@ -472,43 +510,9 @@ def datos(hoy: dt.date) -> dict:
     cr, bd = dict(J["cr"]), dict(J["bd"])
     P = {"equipos": equipos, "j": jug, "fichas": fichas}
 
-    # leyendas
-    escudos = crests.load()
-    fuera_de = _escudos_fuera()
-    ley, lf, lfuera, equipos_l, ljug = [], {}, {}, {}, []
-    for e in json.loads(LEYENDAS.read_text(encoding="utf-8"))["j"]:
-        if _en_activo(e, activos):
-            continue
-        x = _leyenda(e, escudos, fuera_de)
-        ley.append(x)
-    for x in ley:
-        pid = "L" + x["q"][1:]
-        club = x["club"]
-        clave = crests.tslug(club)
-        corto, eh = next(((c, a) for c, a, n in CLUBES.values() if n == club), (club, club))
-        cid = "x-" + clave[2:]
-        if club in escudos:
-            cr[cid] = escudos[club]
-        equipos_l.setdefault(clave, [corto, corto, eh, cid if club in escudos else "", _siglas(club)])
-        fl = banderas.codigo(x["nac"][0]) if x["nac"] else ""
-        if fl:
-            bd[fl] = banderas.uri(fl)
-        ljug.append([pid, x["n"], clave, x["pos"], x["nac"], fl, x["fn"], x["cm"], x["gol"], round(x["fama"])])
-        for et in x["fila"]:
-            cid2 = et[3]
-            if cid2.startswith("x-"):
-                nom = next(n for _, _, n in CLUBES.values() if crests.tslug(n)[2:] == cid2[2:])
-                cr[cid2] = escudos[nom]
-            elif cid2.startswith("f-"):
-                f = fuera_de(et[2])
-                cr[cid2] = f[1]
-        if x["falta"]:
-            lfuera[pid] = f"{x['n']}: {x['falta']}"
-        else:
-            color = next((v for s, v in colores.items() if s == clave), "")
-            lf[pid] = {"pj": x["pj"], "de": x["de"], "a": x["a"], "k": color or COLOR.get(club, "#9a6a12"), "fama": x["fama"],
-                       "fila": x["fila"], "paso": [(s, "") for s in x["paso"]]}
-    L = {"equipos": equipos_l, "j": ljug, "fichas": lf}
+    L, cr_l, bd_l, lfuera = _las_leyendas(activos, colores)
+    cr.update(cr_l)
+    bd.update(bd_l)
     return {"ligas": {"P": P, "L": L}, "cr": cr, "bd": bd, "fuera": {"P": fuera, "L": lfuera}}
 
 
@@ -518,6 +522,7 @@ COLOR = {"Deportivo": "#1d5fb4", "R. Zaragoza": "#2456a6", "Tenerife": "#3a6fc0"
 
 # ---------------------------------------------------------------------------------------------------- el calendario
 FAMOSOS, SIN_REPETIR, POR_CLUB = 30, 90, 5
+PRIMERAS = 36        # las leyendas de los primeros días salen de las primeras líneas de data/leyendas_carreras.txt
 
 
 def clase(f: dt.date) -> str:
@@ -538,7 +543,8 @@ def _lee(s: str):
 
 def calendario(D: dict, previo: dict | None, hoy: dt.date, dias: int = DIAS) -> dict:
     """{fecha: {pid, copia}}. La «copia» guarda la ficha del día por si el jugador deja de estar en los datos. Cada clase
-    empieza por sus treinta más conocidos. Nunca se cambia un día ya puesto."""
+    empieza por sus treinta más conocidos (las leyendas, treinta de las primeras líneas del fichero, y después se va
+    abriendo de dos en dos). Nunca se cambia un día ya puesto."""
     cal = dict(previo or {})
     if not cal:
         hoy = max(hoy, DESDE)
@@ -550,16 +556,16 @@ def calendario(D: dict, previo: dict | None, hoy: dt.date, dias: int = DIAS) -> 
         eq = {j[0]: j[2] for j in D["ligas"][letra]["j"]}
         cola, club = [], {}
         for pid in sorted(F, key=lambda p: (-F[p]["fama"], p)):
-            if len(cola) == FAMOSOS:
+            if len(cola) == (PRIMERAS if letra == "L" else FAMOSOS):
                 break
-            if club.get(eq[pid], 0) < POR_CLUB:
+            if letra == "L" or club.get(eq[pid], 0) < POR_CLUB:
                 cola.append(pid)
                 club[eq[pid]] = club.get(eq[pid], 0) + 1
         for intento in range(500):       # barajados sin dos seguidos del mismo club
             random.Random(f"{SEMILLA}/primeros/{letra}/{intento}").shuffle(cola)
-            if all(eq[a] != eq[b] for a, b in zip(cola, cola[1:])):
+            if all(eq[a] != eq[b] for a, b in zip(cola[:FAMOSOS], cola[1:FAMOSOS])):
                 break
-        primeros[letra] = cola
+        primeros[letra] = cola[:FAMOSOS]
     nuevo = not cal
     f = inicio
     while f < fin:
@@ -579,7 +585,12 @@ def calendario(D: dict, previo: dict | None, hoy: dt.date, dias: int = DIAS) -> 
                 veces: dict = {}
                 for v in cal.values():
                     veces[v["pid"]] = veces.get(v["pid"], 0) + 1
-                libres = sorted(p for p in F if p not in cerca and por[p][2] not in no_eq)
+                orden = sorted(F, key=lambda p: (-F[p]["fama"], p))
+                if letra == "L":
+                    orden = orden[:PRIMERAS + 2 * max(turno - FAMOSOS + 1, 0)]
+                libres = sorted(p for p in orden if p not in cerca and por[p][2] not in no_eq)
+                if not libres:           # antes que repetir a nadie, se repite club
+                    libres = sorted(p for p in orden if p not in cerca)
                 if not libres:           # con pocos: el que hace más que salió
                     ultima = {v["pid"]: fecha for fecha, v in sorted(cal.items()) if fecha < k}
                     libres = sorted(F, key=lambda p: (ultima.get(p, ""), p))[:1]
@@ -815,7 +826,6 @@ h2::before { width:7px; }
 .q-ayuda { margin:0 0 10px; padding:8px 11px; background:#fff; border-left:3px solid var(--ambar); box-shadow:0 8px 18px -14px rgba(8,16,28,.5); font:500 14px/1.45 var(--texto); }
 .q-ayuda b { font-weight:700; }
 .q-marca a { display:flex; align-items:center; gap:6px; color:inherit; text-decoration:none; }
-.q-leg { margin:0; padding:0 0 12px; font:600 13px/1.4 var(--etiqueta); letter-spacing:.09em; text-transform:uppercase; color:var(--muted); text-align:center; }
 .q-pista { margin:9px 0 0; padding-top:8px; border-top:1px solid var(--line); font:500 13px/1.45 var(--largo); color:var(--muted); }
 .q-pista b { color:var(--navy); font-weight:600; }
 
@@ -880,11 +890,13 @@ h2::before { width:7px; }
 .q-quienf { display:flex; align-items:center; gap:14px; margin:8px 0 10px; }
 .q-quienf > img { width:64px; height:64px; object-fit:contain; flex:none; }
 .q-quienf h3 { margin:0; font:400 clamp(38px,5vw,60px)/1.1 var(--titular); letter-spacing:.01em; text-transform:uppercase; color:var(--navy); overflow-wrap:anywhere; }
-.q-quienf p { margin:4px 0 0; display:flex; align-items:center; flex-wrap:wrap; gap:4px 10px; font:500 13.5px/1.3 var(--texto); color:var(--muted); }
+.q-quienf p { margin:4px 0 0; display:flex; align-items:center; justify-content:flex-start; text-align:left; flex-wrap:wrap; gap:4px 10px; font:500 13.5px/1.3 var(--texto); color:var(--muted); }
 .q-quienf p img { width:22px; height:16px; object-fit:cover; box-shadow:0 0 0 1px var(--line-2); }
 .q-cifras { display:grid; grid-template-columns:repeat(var(--n,5),1fr); border-block:1px solid var(--line); margin:0 0 10px; }
 .q-cifras div { padding:8px 4px; text-align:center; } .q-cifras div + div { border-left:1px solid var(--line); }
 .q-cifras b { display:block; font:400 32px/1.15 var(--titular); color:var(--navy); }
+.q-cifras.ley { grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.7fr); }
+.q-cifras.ley div:last-child b { white-space:nowrap; }
 .q-cifras span { font:700 10px/1.2 var(--etiqueta); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
 .q-fin .q-car { margin:0 0 12px; }
 .q-fin .q-disco { box-shadow:0 0 0 1px var(--line-2), 0 0 0 4px #fff; }
@@ -961,6 +973,7 @@ h2::before { width:7px; }
   body.q-escribe { padding-bottom:100vh; }
 }
 @media (max-width:430px) {
+  .q-cifras.ley div:last-child b { font-size:23px; line-height:36px; }
   .q-cara { padding:12px 12px 14px; }
   .q-bots .q-b { flex:1 1 140px; }
   .q-fin .q-par { flex-basis:calc(100% / min(var(--c,6), 6)); }
@@ -1021,7 +1034,7 @@ const MAX = 8;
 const L = {};
 for (const k in E.ligas) {
   const l = E.ligas[k], por = {};
-  l.j = l.j.map(a => ({ pid: a[0], n: a[1], s: a[2], pos: a[3], nac: a[4], fl: a[5], fn: a[6], cm: a[7], gol: a[8], min: a[9] }));
+  l.j = l.j.map(a => ({ pid: a[0], n: a[1], s: a[2], pos: a[3], nac: a[4], fl: a[5], fn: a[6], cm: a[7], [k === "L" ? "clubes" : "gol"]: a[8], min: a[9] }));
   l.j.forEach(j => { por[j.pid] = j; j.q = llano(j.n); });
   L[k] = { T: l.equipos, j: l.j, por, F: l.fichas };
 }
@@ -1063,7 +1076,7 @@ const CORTO = ["Portero", "Central", "Lateral<br>derecho", "Lateral<br>izquierdo
 function comparar(liga, a, b) {                      /* a: el probado; b: el escondido */
   const l = L[liga], T = l.T, f = l.F[b.pid], r = [];
   const ley = liga === "L", eq = T[a.s], cid = ley ? a.s : eq[3], paso = f.paso.filter(x => x[0] === cid);
-  if (ley) r.push(a.s === b.s ? { e: "ok", d: 0, t: "Donde más jugó fue en " + eq[2] + ", como el escondido." }
+  if (ley) r.push(a.s === b.s ? { e: "ok", d: 0, t: "Su club más recordado es " + eq[2] + ", como el del escondido." }
     : paso.length ? { e: "casi", d: 0, t: "El escondido también pasó por " + eq[2] + "." } : { e: "no", d: 0, t: "El escondido no jugó en " + eq[2] + "." });
   else if (a.s === b.s) r.push({ e: "ok", d: 0, t: "Juega en " + eq[2] + ", como el escondido." });
   else if (paso.length) r.push({ e: "casi", d: 0, t: paso.every(x => x[1] === "can" || x[1] === "fil")
@@ -1089,7 +1102,7 @@ function comparar(liga, a, b) {                      /* a: el probado; b: el esc
   if (ley) r.push(cifra(+a.fn.slice(0, 4) || null, +b.fn.slice(0, 4) || null, 3, "Nació el mismo año.", "El escondido nació después", "El escondido nació antes", "año", "años"));
   else r.push(cifra(edad(a.fn), edad(b.fn), 2, "Tiene los mismos años.", "El escondido es mayor", "El escondido es más joven", "año", "años"));
   r.push(cifra(a.cm || null, b.cm || null, 3, "Mide lo mismo.", "El escondido es más alto", "El escondido es más bajo", "centímetro", "centímetros"));
-  if (ley) r.push(cifra(a.gol, b.gol, 15, "Marcó los mismos goles en la Liga.", "El escondido marcó más", "El escondido marcó menos", "gol", "goles"));
+  if (ley) r.push(cifra(a.clubes, b.clubes, 1, "Pasó por los mismos clubes de la Liga.", "El escondido pasó por más clubes de la Liga", "El escondido pasó por menos clubes de la Liga", "club", "clubes"));
   else r.push(cifra(a.gol, b.gol, 2, "Lleva los mismos goles en Liga.", "El escondido ha marcado más", "El escondido ha marcado menos", "gol", "goles"));
   return r;
 }
@@ -1099,7 +1112,7 @@ function cifra(a, b, margen, igual, mas, menos, u, us) {
   if (!d) return { e: "ok", d: 0, v: a, t: igual };
   const casi = Math.abs(d) <= margen;
   return { e: casi ? "casi" : "no", d: d > 0 ? 1 : -1, v: a,
-    t: (d > 0 ? mas : menos) + (casi ? ", por " + num(margen) + " " + us + " como mucho." : ", por más de " + num(margen) + " " + us + ".") };
+    t: (d > 0 ? mas : menos) + (casi ? ", por " + (margen === 1 ? "un " + u : num(margen) + " " + us) + " como mucho." : ", por más de " + (margen === 1 ? "un " + u : num(margen) + " " + us) + ".") };
 }
 const lista = a => a.length > 1 ? a.slice(0, -1).join(", ") + " y " + a[a.length - 1] : a[0];
 
@@ -1108,7 +1121,7 @@ const SVG = (d, ancho) => '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="
 const MK = { ok: SVG("M1.5 6.5L4.5 9.5 10.5 2.5"), casi: SVG("M1.5 4.6q2.2-2 4.5 0t4.5 0M1.5 8.6q2.2-2 4.5 0t4.5 0", 1.7),
   "1": '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5L11 10H1z" fill="currentColor"/></svg>',
   "-1": '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.5L1 2h10z" fill="currentColor"/></svg>' };
-const COLS = { P: ["Equipo", "Puesto", "País", "Edad", "Altura", "Goles"], L: ["Club", "Puesto", "País", "Nació", "Altura", "Goles"] };
+const COLS = { P: ["Equipo", "Puesto", "País", "Edad", "Altura", "Goles"], L: ["Club", "Puesto", "País", "Nació", "Altura", "Clubes"] };
 const ESTADO = { ok: "igual", casi: "cerca", no: "no" };
 function casilla(c, i, anim) {
   const COL = COLS[P.liga];
@@ -1432,7 +1445,8 @@ function final(anim) {
   const l = L[P.liga], x = escondido(), f = l.F[P.pid], eq = l.T[x.s], gano = P.fin === 1, ley = P.liga === "L";
   const res = gano ? "¡Gol! Acertado en " + P.i.length + " de " + MAX : "No entró. Era…";
   const alt = x.cm ? (x.cm / 100).toFixed(2).replace(".", ",") : "–";
-  const cif = ley ? [[x.fn.slice(0, 4) || "–", "Nació"], [alt, "Altura"], [f.pj ?? "–", "Partidos de Liga"], [x.gol ?? "–", "Goles de Liga"]]
+  const enLiga = !f.de ? "–" : !f.a ? f.de + "–hoy" : f.a !== f.de ? f.de + "–" + f.a : String(f.de);
+  const cif = ley ? [[x.fn.slice(0, 4) || "–", "Nació"], [alt, "Altura"], [x.clubes ?? "–", "Clubes de la Liga"], [enLiga, "En la Liga"]]
     : [[edad(x.fn) ?? "–", "Edad"], [alt, "Altura"], [f.pj, "Partidos"], [x.gol, "Goles"], [f.nm ? f.nm.toFixed(1).replace(".", ",") : "–", "Nota"]];
   document.querySelectorAll(".q-fila.vacia").forEach(e => e.remove());
   $(".q-grid").classList.add("acabada");
@@ -1443,8 +1457,7 @@ function final(anim) {
   $("#fin").innerHTML = '<div class="q-giro' + (anim ? " anim" : "") + '"><article class="q-cara" style="--club:#12263a" aria-label="El jugador escondido">'
     + '<div class="q-res' + (gano ? "" : " mal") + '"><span>' + res + "</span><span>" + cuando + "</span></div>"
     + '<div class="q-quienf">' + escudo + '<div><h3 tabindex="-1" id="nombre">' + esc(x.n) + "</h3><p>" + bandera + "<span>" + esc(lista(x.nac)) + "</span><span>·</span><span>" + esc(E.puestos[x.pos]) + "</span><span>·</span><span>" + esc(eq[0]) + "</span></p></div></div>"
-    + '<div class="q-cifras" style="--n:' + cif.length + '">' + cif.map(c => "<div><b>" + c[0] + "</b><span>" + c[1] + "</span></div>").join("") + "</div>"
-    + (ley && f.de ? '<p class="q-leg">En la Liga: ' + (f.a && f.a !== f.de ? f.de + "–" + f.a : f.de) + "</p>" : "")
+    + '<div class="q-cifras' + (ley ? " ley" : "") + '" style="--n:' + cif.length + '">' + cif.map(c => "<div><b>" + c[0] + "</b><span>" + c[1] + "</span></div>").join("") + "</div>"
     + '<ol class="q-car" style="--c:' + columnas(f.fila.length) + '" aria-label="Su carrera">' + f.fila.map(e => parada(e, true, false, 0)).join("") + "</ol>"
     + '<div class="q-bots">' + (ley ? "" : '<a class="q-b" target="_top" href="' + E.ficha + P.pid + '">Ver su ficha</a>')
     + '<button type="button" class="q-b am" id="comp">' + IC_COMP + "<span>Compartir</span></button>"
