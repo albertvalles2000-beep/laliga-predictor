@@ -851,11 +851,13 @@ VISOR_JS = r"""
   window.addEventListener("hashchange", carasEquipo);
   setTimeout(carasEquipo, 400);
   async function open(id, host) {
-    const BK = window.LabBack || null;      // adónde lleva «Volver»: el sitio desde el que se entró (report.py, show())
+    const turno = host._t = (host._t || 0) + 1;   // si mientras carga se abre otra cosa, esta ya no pinta (22/12/2026)
     host.innerHTML = "<p class='note'>Cargando la ficha…</p>";
+    const aviso = txt => { host.innerHTML = `<a class="back" href="#v-equipos"><i class="fl">←</i> Todos los equipos</a><p class="note">${txt}</p>`; if (window.LabVuelta) window.LabVuelta(host); };
     let J;
-    try { J = (await cargar()).j[id]; } catch (e) { host.innerHTML = "<p class='note'>No se pudo cargar la ficha.</p>"; return; }
-    if (!J) { host.innerHTML = "<p class='note'>No tenemos datos de este jugador.</p>"; return; }
+    try { J = (await cargar()).j[id]; } catch (e) { if (host._t === turno) aviso("No se pudo cargar la ficha."); return; }
+    if (host._t !== turno) return;
+    if (!J) { aviso("No tenemos datos de este jugador."); return; }
     const act = J.tr.filter(r => r.t === J.tr[0].t);
     const K = ["pj", "ti", "min", "gol", "asi", "tir", "am", "ro", "sv", "gc", "cs"];
     const GK = J.p === "Portero" && J.tr.some(r => "sv" in r);
@@ -990,7 +992,8 @@ VISOR_JS = r"""
       const lg = [...new Set(J.tr.map(r => LIGA[r.l] || r.l))].sort((a, b) => a === "Primera" ? -1 : b === "Primera" ? 1 : 0);
       return `${mil(tot.pj)} ${tot.pj === 1 ? "partido" : "partidos"} en ${lista(lg)} desde ${esc(J.tr[J.tr.length - 1].t)}.`;
     })();
-    host.innerHTML = `<a class="back" href="${BK && BK.href ? esc(BK.href) : "#v-equipos"}"${BK && BK.href ? "" : ` onclick="history.back(); return false;"`}>${esc(BK && BK.txt ? BK.txt : "← Volver")}</a>
+    // «Volver» sin origen (enlace directo o compartido): a su equipo; con origen lo reescribe show() (LabVuelta, report.py)
+    host.innerHTML = `<a class="back" href="#${J.s ? esc(J.s) : "v-equipos"}"><i class="fl">←</i> ${J.s ? "Volver a " + esc(J.e) : "Todos los equipos"}</a>
       <header class="jp-h" style="--c:${esc(J.k || "#f0b23e")}">
         ${J.s ? `<a class="jp-ph" href="#${J.s}" title="Ver ${esc(J.eh || J.e)}" aria-label="Ver ${esc(J.eh || J.e)}">` : `<div class="jp-ph">`}${J.f ? `<img src="${J.f}" width="150" height="150" alt="" title="Foto: ${esc(J.fc || "Wikimedia Commons")}">` : cr(J.c, 110)}${J.s ? "</a>" : "</div>"}
         <div class="jp-id"><p class="jp-eq">${tl(J.eo || J.e, J.s, J.c, 22)}<span>${esc(J.l)}</span>${B.nac ? `<span class="jp-nac">${B.nfl ? `<i class="bdr bdr-${esc(B.nfl)}" role="img" aria-label="${esc(B.nac)}"></i>` : ""}${esc(B.nac)}</span>` : ""}</p><h2 class="jp-n">${esc(J.n)}</h2>${estado}
@@ -1006,6 +1009,7 @@ VISOR_JS = r"""
       ${seleccion}
       <section class="axc"><header class="axc-h"><h3>En Primera y Segunda, temporada a temporada</h3></header><p class="pl-res">${resTemporadas}</p><details class="pl-dd pl-s"><summary>Ver temporada a temporada</summary><div class="pl-in"><ol class="jp-ss${GK ? " jp-ss-gk" : ""}">${temporadas}</ol>
         <p class="note">La barra y el porcentaje son la parte de los minutos de su equipo que jugó cada temporada (con cesiones o cambios a mitad de año, frente a todos los partidos del equipo). Primera desde 2015-16 y Segunda desde 2021-22 (lo que hay en nuestras fuentes).</p></div></details></section></div>`;
+    if (window.LabVuelta) window.LabVuelta(host);
     if (window.LabFx) window.LabFx.jugador(id, J, host, cargar);   // cómo marca, mapa de tiros y comparador (fichas_extra.py)
     if (window.LabFd) window.LabFd.jugador(id, J, host);   // cómo le llegan los goles y lesiones (fichas_datos.py)
     // Menú de apartados (19/12/2026): barra fija con un botón por bloque que tenga este jugador; marca el que se lee (según el desplazamiento)
@@ -1039,15 +1043,13 @@ VISOR_JS = r"""
         const fin = s ? s.vh + s.y >= s.alto - 4 : innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
         return fin ? apart.length - 1 : k; };
       const calcula = () => { const k = lee(); if (k >= 0) marca(k); };
-      window.__jpSc = {lee: s => bloq ? -1 : lee(s), pinta: k => { if (k >= 0) marca(k); }};
+      const suelta = () => { bloq = 0; calcula(); };
+      window.__jpSc = {lee: s => bloq ? -1 : lee(s), pinta: k => { if (k >= 0) marca(k); }, fin: () => { if (bloq) { clearTimeout(window.__jpT); suelta(); } }};
       if (!window.__jpReg) { window.__jpReg = 1;   // un solo apunte: atiende a la ficha de jugador que esté montada
         (window.__labSc = window.__labSc || []).push({lee: s => { const j = window.__jpSc; return j ? [j, j.lee(s)] : null; },
-          pinta: d => { if (d) d[0].pinta(d[1]); }}); }
-      const suelta = () => { bloq = 0; calcula(); };
+          pinta: d => { if (d) d[0].pinta(d[1]); }});
+        window.addEventListener("scrollend", () => { if (window.__jpSc) window.__jpSc.fin(); }, {passive: true}); }
       nav.addEventListener("click", () => { bloq = 1; clearTimeout(window.__jpT); window.__jpT = setTimeout(suelta, quieto.matches ? 80 : 1100); });
-      if (window.__jpSE) window.removeEventListener("scrollend", window.__jpSE);
-      window.__jpSE = () => { if (bloq) { clearTimeout(window.__jpT); suelta(); } };
-      window.addEventListener("scrollend", window.__jpSE, {passive: true});
       calcula();
     }
   }

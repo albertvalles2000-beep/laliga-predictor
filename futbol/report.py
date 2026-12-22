@@ -4155,7 +4155,7 @@ def old_match_html(mid: str) -> str:
     if n_goals < int(r.fthg) + int(r.ftag):
         pass   # sin aviso técnico de goles sin autor (12/12/2026)
     return f"""<section class="detail" id="cr-{slug(mid)[2:]}" style="{cc_style(r.home, r.away)}" hidden>
-  <a class="back" href="javascript:history.back()">← Volver</a>
+  <a class="back" href="#inicio">← Todos los partidos</a>
   {match_banner(r.home, r.away, f"<span class='msc'>{int(r.fthg)}-{int(r.ftag)}</span>", f"{fdate(r.date)} · Temporada {e(str(r.season))}")}
   <div class="dgrid"><div class="dcol"><div class="panel"><h3>El partido</h3><ul class="tl">{''.join(ev) or '<li>Sin goles ni tarjetas registrados.</li>'}</ul></div>
     <div class="panel cmp"><h3>Estadísticas</h3>{cmp_head(r.home, r.away) if rows else ""}{rows}</div></div>
@@ -9611,33 +9611,103 @@ JS = r"""
 <script>
 (() => {
   const home = document.getElementById("inicio");
-  let prev = "";
-  // «Volver» lleva siempre al sitio desde el que se entró (10/12/2026): partido → equipo → entrenador → equipo → partido
-  const pila = [];
-  let nHist = 0, ultNav = 0, volverClick = false;
-  document.addEventListener("click", ev => { if (ev.target.closest && ev.target.closest("a.back")) { volverClick = true; setTimeout(() => { volverClick = false; }, 600); } }, true);
-  const etiqueta = from => {
-    if (from.startsWith("j/")) return "← Volver al jugador";
-    if (from.startsWith("a/")) return "← Volver al partido";
-    const pe = document.getElementById(from);
-    if (!pe) return "← Volver";
-    if (pe.classList.contains("coach")) return "← Volver al entrenador";
-    if (pe.classList.contains("team")) { const n = pe.querySelector("h2"), c = n && n.querySelector(".nm-ct");   // el nombre corto (el h2 lleva los dos)
-      return "← Volver a " + (c ? c.textContent.trim() : n ? n.textContent.trim() : "el equipo"); }
-    if (pe.classList.contains("ref")) return "← Volver al árbitro";
-    if (pe.classList.contains("detail")) return "← Volver al partido";
-    return "← Volver";
+  // «Volver» (22/12/2026): un solo sistema. Cada entrada del historial lleva history.state = {lab: su posición, de: la
+  // entrada de origen, dv: su pestaña, et: el texto del enlace, hr: su #}; al salir de una entrada se guarda en memoria por
+  // dónde iba (altura, pestaña del partido, jornada elegida y, en jugador y archivo, sus nodos) y al volver se pone igual.
+  // «Volver» hace history.back(), así que es lo mismo que el botón Atrás del navegador.
+  const ent = {}, conNodos = [];
+  let act = 0, sinEstado = false, pend = null, clicNav = 0, ultVolver = 0, hubo = false, forzar = 0, turno = 0;
+  const estado = () => { try { const s = history.state; return !sinEstado && s && typeof s.lab === "number" ? s : null; } catch (e) { return null; } };
+  const escribe = s => { try { history.replaceState(s, ""); sinEstado = false; } catch (e) { sinEstado = true; } };
+  const fichaAbierta = () => { for (const d of document.getElementsByClassName("detail")) if (!d.hidden) return d; return null; };
+  const foto = () => {
+    const d = fichaAbierta(), b = d && d.querySelector('.fnav [aria-selected="true"]'), t = document.querySelector('.tabs a[aria-current="page"]');
+    return {t: Date.now(), y: Math.round(scrollY), ft: b ? b.dataset.ft : null, v: window.__lastView || "jornada", tab: t ? t.dataset.view : null,
+      sel: ["jsel", "asel"].map(k => { const s = document.getElementById(k); return s ? s.value : null; })};
   };
-  const vuelta = (target, ret) => {
-    target.querySelectorAll(":scope > a.back").forEach(a => {
-      if (!a.dataset.h0) { a.dataset.h0 = a.getAttribute("href"); a.dataset.t0 = a.textContent; }
-      const usa = ret && ("#" + ret) !== a.dataset.h0 && !ret.startsWith("v-") && ret !== "inicio";
-      a.setAttribute("href", usa ? "#" + ret : a.dataset.h0); a.textContent = usa ? etiqueta(ret) : a.dataset.t0;
+  const guardaEstado = f => { const e = ent[act]; if (e && estado() && estado().lab === act) escribe({...e.st, y: f.y, ft: f.ft, v: f.v, tab: f.tab, sel: f.sel}); };
+  // lo que ya estaba a la vista no vuelve a entrar animado al volver (y no descoloca la altura)
+  const quietas = el => { if (el && el.getAnimations) el.getAnimations({subtree: true}).forEach(a => { try { if (a.effect.getComputedTiming().iterations !== Infinity) a.finish(); } catch (e) {} }); };
+  // coloca la página y lo repite mientras termina de pintarse (fotos y letras empujan lo de abajo), salvo que quien lee ya se
+  // haya movido o se haya ido a otro sitio
+  function coloca(pon, veces = [60, 250, 700, 1500]) {
+    const t = ++turno;
+    let tocado = false;
+    const quieto = () => { tocado = true; };
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(k => addEventListener(k, quieto, {once: true, passive: true}));
+    const otra = () => { if (!tocado && t === turno) pon(); };
+    pon(); requestAnimationFrame(otra); veces.forEach(ms => setTimeout(otra, ms));
+    if (document.readyState !== "complete") addEventListener("load", otra, {once: true});
+    if (document.fonts && document.fonts.ready && document.fonts.status !== "loaded") document.fonts.ready.then(otra);
+  }
+  // una ficha (partido, equipo, jugador, entrenador) se abre siempre arriba del todo (9/12/2026)
+  const arriba = () => coloca(() => { if (scrollY) window.scrollTo(0, 0); });
+  const ancla = el => coloca(() => { if (!el.closest("[hidden]")) el.scrollIntoView(); }, [250, 700, 1500, 3000]);
+  const restaura = (s, cont) => {
+    ["jsel", "asel"].forEach((k, i) => { const sel = document.getElementById(k), v = s.sel && s.sel[i];
+      if (sel && v != null && sel.value !== v) { sel.value = v; sel.dispatchEvent(new Event("change", {bubbles: true})); } });
+    const b = s.ft && cont && cont.querySelector('.fnav [data-ft="' + s.ft + '"]');
+    if (b && b.getAttribute("aria-selected") !== "true") b.click();
+    pend = null;
+    quietas(cont || home);
+    coloca(() => window.scrollTo({top: s.y || 0, behavior: "instant"}));
+  };
+  // adónde se vuelve, dicho: «Volver al partido», «Volver a Athletic», «Volver a la jornada»…
+  const TAB = {jornada: "a la jornada", apuestas: "a Apuestas", temporada: "a Temporada", estadisticas: "a Estadísticas", equipos: "a Equipos", interno: "a Interno"};
+  const origen = o => {
+    const f = o.id.startsWith("j/") || o.id.startsWith("a/"), el = f ? null : document.getElementById(o.id);
+    if (!f && !(el && el.classList.contains("detail")))
+      return {et: "Volver " + (TAB[o.v] || TAB.jornada), dv: o.v, hr: o.id && o.id !== "inicio" ? o.h : "#v-" + o.v};
+    let a = "al partido";
+    if (o.id.startsWith("j/")) a = window.LF_J ? "a la jugadora" : "al jugador";
+    else if (el && el.classList.contains("coach")) a = "al entrenador";
+    else if (el && el.classList.contains("team")) { const n = el.querySelector("h2"), c = n && n.querySelector(".nm-ct");   // el nombre corto (el h2 lleva los dos)
+      a = "a " + (c || n ? (c || n).textContent.trim() : "el equipo"); }
+    else if (el && el.classList.contains("ref")) a = "al árbitro";
+    else if (el && el.classList.contains("cpa")) a = "a Cómo puede acabar";
+    return {et: "Volver " + a, dv: o.v, hr: o.h};
+  };
+  // quien llega desde otra página nuestra (servidor propio) vuelve a ella
+  const FUERA = {"": "la Portada", primera: "Primera", segunda: "Segunda", ligaf: "Liga F", quiniela: "la Quiniela"};
+  const fuera = () => { try { const u = new URL(document.referrer);
+    return u.origin === location.origin && u.pathname !== location.pathname ? FUERA[u.pathname.split("/")[1] || ""] || null : null; } catch (e) { return null; } };
+  const vuelta = cont => {
+    const st = (ent[act] || {}).st || {};
+    cont.querySelectorAll(":scope > a.back").forEach(a => {
+      if (a.dataset.h0 === undefined) { a.dataset.h0 = a.getAttribute("href"); a.dataset.t0 = a.innerHTML; }
+      a.setAttribute("href", st.de != null ? st.hr : a.dataset.h0);
+      const txt = st.de != null ? st.et : st.fuera ? "Volver a " + st.fuera : null;
+      const h = txt ? '<i class="fl">←</i> ' + txt.replace(/&/g, "&amp;").replace(/</g, "&lt;") : a.dataset.t0;
+      if (a.innerHTML !== h) a.innerHTML = h;
     });
   };
-  const posLista = {};
-  let posHome = null;
-  const show = () => {
+  window.LabVuelta = vuelta;   // las fichas que se dibujan al abrirlas (jugador, archivo) la llaman al pintarse
+  document.addEventListener("click", ev => {
+    if (!ev.target.closest) return;
+    const a = ev.target.closest("a.back");
+    if (!a) {
+      if (ev.target.closest("a[href], .crl, .lnk")) { pend = foto(); clicNav = pend.t; guardaEstado(pend); }
+      return;
+    }
+    const st = (ent[act] || {}).st;
+    if (!st || (st.de == null && !st.fuera) || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;   // sin origen: el enlace de siempre
+    ev.preventDefault();
+    if (Date.now() - ultVolver < 450) return;   // un doble toque no salta dos veces
+    ultVolver = Date.now();
+    pend = foto(); guardaEstado(pend);
+    if (st.s) { forzar = st.o; location.hash = st.hr; return; }
+    hubo = false; history.back();
+    // si el historial no responde (iframe): en dos tiempos, para que un popstate que ya está en cola llegue antes
+    setTimeout(() => setTimeout(() => { if (!hubo && st.de != null) { forzar = st.o; location.hash = st.hr; } }, 100), 250);
+  }, true);
+  addEventListener("popstate", () => {
+    hubo = true;
+    // pulsar el enlace de donde ya se está deja la entrada sin número: se le devuelve
+    if (!estado() && ent[act] && location.hash === ent[act].h) { escribe(ent[act].st); return; }
+    if (!pend || Date.now() - pend.t > 600) pend = foto();
+  });
+  addEventListener("pagehide", () => guardaEstado(foto()));
+  const show = mismaEntrada => {
     let id = decodeURIComponent(location.hash.slice(1));
     // enlaces compartidos (ver JS_NAV en tema.py): #j-<id> es la ficha de un jugador y #x-<hex>, un partido del archivo
     if (/^j-\d+$/.test(id)) id = "j/" + id.slice(2);
@@ -9646,45 +9716,60 @@ JS = r"""
     const hay = window.LabSec ? window.LabSec.hay : x => !!document.getElementById(x);   // la ficha puede seguir en su <template>
     if (id && !hay(id) && hay(id + "-final")) id += "-final";
     if (window.LabSec) { if (window.LabSec.pendiente(id)) { window.LabSec.espera(); return; } window.LabSec.quita(); }   // aún no ha llegado: se abre al terminar de cargar
-    if (!home.hidden) { posLista[prev || ""] = scrollY; posHome = {y: scrollY, v: window.__lastView}; }   // por dónde iba en la lista, para volver ahí con «Atrás» (17/12/2026) y con «← Todos los partidos» (20/12/2026)
-    // 20/12/2026: llegar a la ficha que está en lo alto de la pila solo es «volver» si se vuelve de verdad (el enlace «Volver»
-    // o el botón Atrás del navegador); si se pulsa un escudo o un nombre que lleva al mismo sitio (jugador → su equipo, partido
-    // → su equipo) es un paso adelante y el origen se conserva. Cada entrada del historial lleva un número en history.state
-    const atras = (() => {
-      let st = null; try { st = history.state; } catch (e) {}
-      if (st && typeof st.lab === "number") { const r = st.lab < ultNav; ultNav = st.lab; return r || volverClick; }
-      try { history.replaceState({lab: ++nHist}, ""); ultNav = nHist; return volverClick; } catch (e) { return true; }
-    })();
-    volverClick = false;
-    const volviendo = !!(pila.length && pila[pila.length - 1] === id) && atras;
-    const from = prev; prev = id;
-    if (volviendo) pila.pop();
-    else if (from && from !== id) { pila.push(from); if (pila.length > 60) pila.shift(); }
-    const ret = pila[pila.length - 1] || "";
-    document.querySelectorAll(".detail").forEach(d => { d.hidden = true; });
-    if (id.startsWith("j/")) {               // ficha de jugador (se carga al abrirla)
-      const v = document.getElementById("jugador-ver");
-      home.hidden = true; v.hidden = false; arriba();
-      // «Volver» de la ficha de jugador: al sitio desde el que se entró y diciendo cuál es («← Volver al partido», «← Volver a Athletic»);
-      // sin origen (enlace directo, o llegar desde una pestaña), el «Volver» de siempre (F2, 20/12/2026)
-      window.LabBack = ret && ret !== id && !ret.startsWith("v-") && ret !== "inicio" ? {href: "#" + ret, txt: etiqueta(ret)} : null;
-      if (!document.querySelector('.tabs a[aria-current="page"]'))      // enlace directo a un jugador: pestaña Equipos
-        document.querySelectorAll(".tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.view === "equipos" ? "page" : "false"));
-      if (window.LabPlayer) window.LabPlayer.open(id.slice(2), v);
-      return;
+    // qué entrada es: la de history.state; sin número, una nueva (o, si el historial no deja escribir, la de la pila en memoria)
+    const st0 = estado(), clic = Date.now() - clicNav < 1000;
+    let n = st0 ? st0.lab : 0, nueva = false;
+    if (!n && mismaEntrada === true && act) n = act;
+    if (!n && sinEstado && !clic) n = ent[act - 1] && ent[act - 1].id === id ? act - 1 : ent[act + 1] && ent[act + 1].id === id ? act + 1 : 0;
+    if (!n) { n = act + 1; nueva = true; }
+    if (n === act && ent[act] && ent[act].id === id) { pend = null; return; }
+    const sale = n !== act && ent[act];
+    if (sale) {   // por dónde iba en la entrada que se deja
+      Object.assign(sale, pend && Date.now() - pend.t < 1500 ? pend : foto());
+      const h = sale.id.startsWith("j/") ? document.getElementById("jugador-ver") : sale.id.startsWith("a/") ? document.getElementById("archivo-ver") : null;
+      if (h && h.querySelector("a.back")) {
+        sale.nodos = [...h.childNodes]; sale.jp = window.__jpSc;
+        const i = conNodos.indexOf(sale); if (i >= 0) conNodos.splice(i, 1);
+        conNodos.push(sale); if (conNodos.length > 8) delete conNodos.shift().nodos;
+      }
     }
-    if (id.startsWith("a/")) {               // partido del archivo
-      const v = document.getElementById("archivo-ver");
-      home.hidden = true; v.hidden = false; arriba();
-      if (window.LabArchive) window.LabArchive.open(id.slice(2), v, {});
+    pend = null; turno++;
+    let e = ent[n] && ent[n].id === id ? ent[n] : null, st, vuelve = !nueva && n !== act;
+    if (nueva) {
+      for (const k in ent) if (+k >= n) delete ent[k];
+      const o = ent[forzar];
+      if (forzar && o && o.id === id) { st = {...o.st, lab: n, s: 1}; e = {...o}; vuelve = true; }   // vuelta sin historial
+      else st = act && ent[act] ? {lab: n, de: ent[act].id, o: act, ...origen(ent[act])} : {lab: n, de: null, fuera: fuera()};
+      escribe(st);
+    } else {
+      st = e ? e.st : st0 ? {...st0} : {...(ent[n] || {}).st, lab: n};
+      if (!st0 || (n === act && mismaEntrada === true)) escribe(st);
+    }
+    forzar = 0; clicNav = 0;
+    const s = e && e.y !== undefined ? e : st0 && st0.y !== undefined ? st0 : null;   // st0: lo guardado en el historial (tras recargar)
+    const volver = !!s && vuelve;
+    delete st.y; delete st.ft; delete st.v; delete st.tab; delete st.sel;
+    ent[n] = e = e || {id}; e.id = id; e.h = location.hash; e.st = st; act = n;
+    document.querySelectorAll(".detail").forEach(d => { d.hidden = true; });
+    const tabs = v => document.querySelectorAll(".tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.view === v ? "page" : "false"));
+    if (id.startsWith("j/") || id.startsWith("a/")) {   // ficha de jugador o partido del archivo (se cargan al abrirlas)
+      const esJ = id[0] === "j", v = document.getElementById(esJ ? "jugador-ver" : "archivo-ver");
+      home.hidden = true; v.hidden = false;
+      if (volver && s.tab) tabs(s.tab);
+      else if (esJ && !document.querySelector('.tabs a[aria-current="page"]')) tabs("equipos");   // enlace directo a un jugador: pestaña Equipos
+      if (volver && e.nodos) {   // los mismos nodos que se dejaron, con sus filtros y desplegables como estaban
+        v._t = (v._t || 0) + 1; v.replaceChildren(...e.nodos); if (esJ) window.__jpSc = e.jp; vuelta(v); restaura(s, v); return;
+      }
+      if (!volver) arriba();
+      const p = esJ ? window.LabPlayer && window.LabPlayer.open(id.slice(2), v) : window.LabArchive && window.LabArchive.open(id.slice(2), v, {});
+      if (volver) { const t = ++turno; Promise.resolve(p).then(() => { if (t === turno) restaura(s, v); }); }
       return;
     }
     const target = id && (window.LabSec ? window.LabSec(id) : document.getElementById(id));
     if (target && target.classList.contains("detail")) {
-      home.hidden = true; target.hidden = false; arriba(); vuelta(target, ret);
+      home.hidden = true; target.hidden = false; if (!volver) arriba(); vuelta(target);
       // la pestaña de la ficha: equipo y entrenador, Equipos; partido, Jornada (también al entrar por un enlace directo)
-      const tabDe = target.classList.contains("team") || target.classList.contains("coach") ? "equipos" : target.classList.contains("cpa") ? "temporada" : "jornada";
-      document.querySelectorAll(".tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.view === tabDe ? "page" : "false"));
+      tabs(target.classList.contains("team") || target.classList.contains("coach") ? "equipos" : target.classList.contains("cpa") ? "temporada" : "jornada");
       const lz = target.querySelector(".lu-lazy");      // ficha corta: los onces en el campo se cargan al abrirla
       if (lz && !lz.dataset.done) {
         lz.dataset.done = "1";
@@ -9693,62 +9778,35 @@ JS = r"""
       }
       const emb = target.querySelector(".arch-embed");
       if (emb && window.LabArchive && !emb.dataset.done) { emb.dataset.done = "1"; window.LabArchive.open(emb.dataset.mid, emb, {header: false}); }
+      if (volver) restaura(s, target);
     } else {
       home.hidden = false;
       const views = document.querySelectorAll(".view");
-      let v = id.startsWith("v-") ? id.slice(2) : (window.__lastView || "jornada");
+      let v = id.startsWith("v-") ? id.slice(2) : ((volver && s.v) || window.__lastView || "jornada");
       if (["modelo", "lectura", "resultados", "archivo"].includes(v)) v = "interno";   // Resultados, Lectura y Archivo viven ahora en Interno
       if (![...views].some(x => x.dataset.view === v)) v = "jornada";
       if (id && !id.startsWith("v-") && id !== "inicio") {      // ancla dentro de una vista
         const el = document.getElementById(id); const host = el && el.closest(".view"); if (host) v = host.dataset.view;
       }
+      if (volver && s.v) v = s.v;
       window.__lastView = v;
       views.forEach(x => { x.hidden = x.dataset.view !== v; });
-      document.querySelectorAll(".tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.view === v ? "page" : "false"));
-      const y0 = posLista[id || ""];
-      // «← Todos los partidos» desde una ficha abierta en la lista: vuelve a la fila de ese partido, sin animación (20/12/2026)
-      const ph = posHome;
-      if (!volviendo && atras && ph && ph.v === v && (id === "" || id === "inicio")) {
-        const fila = from && [...home.querySelectorAll("a[href]")].find(a => a.getAttribute("href") === "#" + from && a.offsetParent);
-        const ir = () => { if (fila && fila.offsetParent) fila.scrollIntoView({block: "center", behavior: "instant"}); else window.scrollTo({top: ph.y, behavior: "instant"}); };
-        requestAnimationFrame(ir); setTimeout(ir, 150);
-      }
-      else if (volviendo && y0 != null) requestAnimationFrame(() => window.scrollTo(0, y0));
+      tabs(v);
+      if (volver) restaura(s, null);
       else if (/^jornada-\d+$/.test(id)) window.scrollTo(0, 0);   // 21/12/2026: «Ver la jornada» (Temporada, Portada) deja arriba el selector de jornada
       else if (id && !id.startsWith("v-") && id !== "inicio") { const el = document.getElementById(id); if (el) ancla(el); }
-      else if (id.startsWith("v-")) window.scrollTo(0, 0);
+      else if (act > 1 || id) arriba();   // «Todos los partidos»: el navegador baja por su cuenta al ancla #inicio
     }
   };
-  // una ficha (partido, equipo, jugador, entrenador) se abre siempre arriba del todo (9/12/2026): al entrar desde otra
-  // página el navegador salta él solo al bloque del ancla cuando aparece, así que se vuelve arriba hasta que termina de cargar
-  function arriba() {
-    window.scrollTo(0, 0);
-    let tocado = false;
-    const quieto = () => { tocado = true; };
-    ["wheel", "touchstart", "keydown", "mousedown"].forEach(t => addEventListener(t, quieto, {once: true, passive: true}));
-    const otra = () => { if (!tocado && scrollY) window.scrollTo(0, 0); };
-    requestAnimationFrame(otra); [60, 250, 700, 1500].forEach(ms => setTimeout(otra, ms));
-    if (document.readyState !== "complete") addEventListener("load", otra, {once: true});
-  }
-  // ir a un ancla y volver a ella mientras la página termina de cargar (fotos y letras empujan lo de abajo),
-  // salvo que quien la lee ya se haya movido
-  function ancla(el) {
-    el.scrollIntoView();
-    let tocado = false;
-    const quieto = () => { tocado = true; };
-    ["wheel", "touchstart", "keydown", "mousedown"].forEach(t => addEventListener(t, quieto, {once: true, passive: true}));
-    const otra = () => { if (!tocado && !el.closest("[hidden]")) el.scrollIntoView(); };
-    [250, 700, 1500, 3000].forEach(ms => setTimeout(otra, ms));
-    if (document.readyState !== "complete") addEventListener("load", otra, {once: true});
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(otra);
-  }
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  window.addEventListener("hashchange", show);
+  window.addEventListener("hashchange", () => show());
   show();
   // 14/12/2026: desde la Portada, claude.ai abre el panel y le pone el ancla después (sin «hashchange»), así que se quedaba
   // en la Jornada; durante los primeros segundos se mira si el ancla cambia y, si cambia, se abre lo que pide
   { let h0 = location.hash; const t0 = Date.now();
-    const vigila = setInterval(() => { if (location.hash !== h0) { h0 = location.hash; show(); } if (Date.now() - t0 > 8000) clearInterval(vigila); }, 120); }
+    addEventListener("hashchange", () => { h0 = location.hash; });
+    // (con un respiro: si es una navegación normal, su «hashchange» ya está en cola y llega antes)
+    const vigila = setInterval(() => { if (location.hash !== h0) setTimeout(() => { if (location.hash !== h0) { h0 = location.hash; show(true); } }, 60); if (Date.now() - t0 > 8000) clearInterval(vigila); }, 120); }
   // los escudos llevan a la ficha de su equipo (si está en este panel)
   // salvo dentro de una casilla de «Sus partidos» (a.tz): la casilla entera abre el partido
   const hayT = window.LabSec ? window.LabSec.hay : x => !!document.getElementById(x);

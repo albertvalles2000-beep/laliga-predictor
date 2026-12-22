@@ -1159,21 +1159,16 @@ def jugadoras_data(M, ps: pd.DataFrame) -> dict:
 JUG_JS = r"""<script>
 (() => {   // ficha de cada jugadora de Liga F: se monta al abrirla (#j/<id>) con los datos que lleva la página
   const D = window.LF_J || {}, EQ = window.LF_EQ || {};
-  let antes = "";
-  addEventListener("hashchange", ev => { try { const h = new URL(ev.oldURL).hash.slice(1); if (h && !h.startsWith("j/")) antes = decodeURIComponent(h); } catch (_) {} });
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
   const mil = n => String(n).replace(/\B(?=(\d{3})+$)/g, ".");
   const cr = (t, s) => EQ[t] ? `<i class="cr crx crx-${EQ[t][0]}" style="--s:${s}px" aria-hidden="true"></i>` : "";
   const LIN = {POR: "Portera", DEF: "Defensa", MED: "Centrocampista", DEL: "Delantera"};
   window.LabPlayer = {open(id, v) {
     const j = D[id];
-    // «Volver» lleva siempre al sitio desde el que se entró (partido, equipo, una pestaña); si se abre por enlace directo, a su equipo (20/12/2026)
+    // «Volver» sin origen (enlace directo): a su equipo; con origen lo reescribe show() (LabVuelta, report.py, 22/12/2026)
     const eq0 = j && EQ[j.t];
-    const club = h => { const e = Object.values(EQ).find(v => v[3] === h); return e ? e[1] : ""; };
-    const etq = h => h.startsWith("f-") ? "← Volver al partido" : club(h) ? "← Volver a " + club(h) : "← Volver";
-    const vuelta = antes ? `<a class="back" href="#${esc(antes)}">${esc(etq(antes))}</a>`
-      : eq0 && eq0[3] ? `<a class="back" href="#${esc(eq0[3])}">← Volver a ${esc(eq0[1])}</a>` : `<a class="back" href="#v-equipos">← Volver</a>`;
-    if (!j) { v.innerHTML = vuelta + "<p class='note'>No tenemos la ficha de esta jugadora.</p>"; return; }
+    const vuelta = eq0 && eq0[3] ? `<a class="back" href="#${esc(eq0[3])}"><i class="fl">←</i> Volver a ${esc(eq0[1])}</a>` : `<a class="back" href="#v-equipos"><i class="fl">←</i> Todos los equipos</a>`;
+    if (!j) { v.innerHTML = vuelta + "<p class='note'>No tenemos la ficha de esta jugadora.</p>"; if (window.LabVuelta) window.LabVuelta(v); return; }
     const P = j.p, por = j.l === "POR";
     const s = k => P.reduce((a, x) => a + (x[k] > 0 ? x[k] : 0), 0);
     const pj = P.length, tit = s(8), min = s(7), gol = s(9), asi = s(10), am = s(11), ro = s(12), sv = s(13), gc = s(14);
@@ -1194,6 +1189,7 @@ JUG_JS = r"""<script>
       + `${am || ro ? `<p class="note">${am} ${am === 1 ? "amarilla" : "amarillas"}${ro ? ` y ${ro} ${ro === 1 ? "roja" : "rojas"}` : ""} esta temporada.</p>` : ""}</section>`
       + `<section class="axc"><header class="axc-h"><span class="axc-n">1</span><h3>Sus partidos</h3></header><div class="lfj-ms">${filas}</div>`
       + `<p class="note">Partidos de Liga F de esta temporada en los que jugó, el último primero. El marcador es el de su equipo.</p></section></div>${vuelta}`;
+    if (window.LabVuelta) window.LabVuelta(v);
   }};
 })();
 </script>"""
