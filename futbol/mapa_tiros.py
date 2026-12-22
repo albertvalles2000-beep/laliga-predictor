@@ -50,7 +50,8 @@ def datos(season: str, fichas: set | None = None) -> dict | None:
     for r in sh.itertuples():
         mi = float(r.minuto)
         minuto = int(mi) + 1 if r.parte == 2 else int(min(mi + 1, 45))   # el añadido va en el 45 y en el 90
-        rows.append([ei[r.team], ji.get(r.jugador, -1), round(float(r.x), 1), round(float(r.y), 1),
+        # la y va del revés (22/12/2026): en la base, y alta es la izquierda de quien ataca y el campo se dibuja atacando hacia arriba
+        rows.append([ei[r.team], ji.get(r.jugador, -1), round(float(r.x), 1), round(100 - float(r.y), 1),
                      RES.index(r.resultado) if r.resultado in RES else 2, CU.index(r.cuerpo) if r.cuerpo in CU else 3,
                      SI.index(r.situacion) if r.situacion in SI else 0, minuto, ei.get(r.rival, -1),
                      int(md.get(r.match_id, 0) or 0), ji.get(r.asistente, -1) if r.resultado == "gol" else -1, pi[r.match_id]])

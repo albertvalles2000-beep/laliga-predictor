@@ -242,7 +242,7 @@ def mapa_tiros_html(team: str, season: str) -> str:
             dots += ("</g>" if tanda >= 0 else "") + f"<g style='--i:{3 * (20 * i // n)}'>"
             tanda = 20 * i // n
         dg = f" data-g='{e(_dato_gol(r, r.jugador))}'" if r.resultado == "gol" else ""
-        dots += f"<circle class='d-{k}' cx='{r.y:.1f}' cy='{(100 - r.x) * 1.2:.1f}' r='{rad}'{dg}/>"
+        dots += f"<circle class='d-{k}' cx='{100 - r.y:.1f}' cy='{(100 - r.x) * 1.2:.1f}' r='{rad}'{dg}/>"
     dots += "</g>" if tanda >= 0 else ""
     fuera_campo = int((t.x < 50).sum())
     nota = "Cada punto es un tiro de Liga de esta temporada. Pasa el ratón o toca un gol para ver cómo fue."
@@ -1378,7 +1378,7 @@ def jugadores_extra(out: dict, db_path, season: str) -> None:
         tiros, goles = [], []
         for t, n, g in trozos:
             p = g[g.x.notna()]
-            tiros += [[round(float(r.x), 1), round(float(r.y), 1), cod.get(r.resultado, "f")]
+            tiros += [[round(float(r.x), 1), round(100 - float(r.y), 1), cod.get(r.resultado, "f")]   # y alta = izquierda de quien ataca: al revés en pantalla
                       + ([_dato_gol(r)] if r.resultado == "gol" else []) for r in p.itertuples()]
             gl = g[g.resultado == "gol"]
             goles += [(int(r.minuto), r, [int(r.minuto) + 1 if r.minuto < 90 else 90, r.rival, r.cuerpo, r.situacion, r.zona,
