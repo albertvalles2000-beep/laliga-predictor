@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-23T11:43:43.060421+01:00",
+ "hecho": "2026-12-23T12:05:52.851100+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -34,7 +34,7 @@
   {
    "nivel": "aviso",
    "donde": "Lista de la quiniela",
-   "texto": "Datos de hace 14 h (límite 12 h)."
+   "texto": "Datos de hace 15 h (límite 12 h)."
   },
   {
    "nivel": "ok",
