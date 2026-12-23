@@ -119,7 +119,7 @@ def _goles(r, before) -> list[tuple[int, int, str]]:
         ps = db.load_table("player_stats")
         mt = db.load_matches()[["match_id", "season", "date"]]
         ps = ps.merge(mt, on="match_id")
-        _CACHE[k] = ps[ps.season == r.season]
+        _CACHE[k] = N.un_nombre(ps[ps.season == r.season])      # un nombre por jugador (23/12/2026)
     ps = _CACHE[k]
     b = pd.Timestamp(before)
     b = b.tz_localize(None) if b.tzinfo else b
@@ -271,7 +271,7 @@ def _ps(season, b) -> pd.DataFrame:
         ps = db.load_table("player_stats")
         mt = db.load_matches()[["match_id", "season", "date"]]
         ps = ps.merge(mt, on="match_id")
-        _CACHE[k] = ps[ps.season == season]
+        _CACHE[k] = N.un_nombre(ps[ps.season == season])
     ps = _CACHE[k]
     return ps[pd.to_datetime(ps.date) < b]
 

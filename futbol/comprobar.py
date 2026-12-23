@@ -216,6 +216,28 @@ def bajas_sin_fuente(out: list) -> None:
             out.append(("ok", lg, f"Las {len(items)} bajas registradas tienen su fuente."))
 
 
+def bajas_repetidas(out: list) -> None:
+    """La misma persona dos veces de baja con dos nombres («Cala» / «Àlex Calatrava», 23/12/2026): contaba doble."""
+    from . import bajas as BJ
+    from .teams import canonical
+    hoy = pd.Timestamp.now(tz="Europe/Madrid").tz_localize(None).normalize()
+    for lg, path in DBS.items():
+        try:
+            items = json.loads((path.parent / "bajas.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        activas = [b for b in items if BJ.sigue(b, hoy)]
+        dobles = [f"{a['jugador']} y {b['jugador']} ({a['equipo']})"
+                  for i, a in enumerate(activas) for b in activas[i + 1:]
+                  if canonical(a["equipo"]) == canonical(b["equipo"])
+                  and BJ.es_repetida(a["equipo"], a["jugador"], b["jugador"], path)]
+        if dobles:
+            out.append(("error", lg, "Bajas repetidas, son la misma persona (deja una con `bajas quitar … --motivo`): "
+                        + "; ".join(dobles)))
+        elif activas:
+            out.append(("ok", lg, f"Ninguna baja repetida ({len(activas)})."))
+
+
 # motivos de larga duración o vagos: una baja así que vence antes del próximo partido hay que volver a mirarla
 _LARGA = ("no vuelve", "hasta 2027", "este ano", "larga duracion", "cruzado", "temporada", "fractura", "rotura", "operad")
 
@@ -465,6 +487,25 @@ def combinadas_sin_handicap(out: list) -> None:
             out.append(("ok", lg, "Ninguna combinada por jugar lleva hándicap asiático."))
 
 
+def nombres_partidos(out: list) -> None:
+    """Informativo: jugadores a los que ESPN llama de dos maneras esta temporada (la web los une por su identificador)."""
+    for lg, path in DBS.items():
+        if not path.exists():
+            continue
+        with sqlite3.connect(f"file:{path}?mode=ro", uri=True) as con:
+            temp = con.execute("SELECT MAX(season) FROM matches WHERE played=1").fetchone()[0]
+            ps = pd.read_sql("SELECT team, player, player_id FROM player_stats WHERE match_id LIKE ? AND player_id IS NOT NULL",
+                             con, params=(f"{temp}%",))
+        ps = ps.drop_duplicates()
+        n = ps.groupby("player_id").player.nunique()
+        x = ps[ps.player_id.isin(n[n > 1].index)]
+        dos = [f"{' / '.join(f'«{v}»' for v in sorted(set(g.player)))} ({', '.join(sorted(set(g.team)))})"
+               for _, g in x.groupby("player_id")]
+        texto = (f"Un jugador con dos nombres en ESPN, unido por su identificador: {len(dos)} ({'; '.join(dos)})."
+                 if dos else "Ningún jugador con dos nombres en ESPN.")
+        out.append(("ok", lg, texto))
+
+
 def sincronia(out: list) -> None:
     """Cada dato, igual en todas las páginas publicadas y en todos sus sitios (futbol/sincronia.py)."""
     from . import sincronia as S
@@ -473,7 +514,7 @@ def sincronia(out: list) -> None:
 
 def run(verbose: bool = True) -> list:
     out: list = []
-    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, bajas_al_dia, fichajes_al_dia, tarjetas, entrenadores_lista, convocatorias, prepartidos_programados, apuestas_coherentes, combinadas_sin_handicap, sincronia):
+    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, bajas_repetidas, bajas_al_dia, fichajes_al_dia, tarjetas, entrenadores_lista, convocatorias, prepartidos_programados, apuestas_coherentes, combinadas_sin_handicap, nombres_partidos, sincronia):
         try:
             f(out)
         except Exception as ex:

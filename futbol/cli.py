@@ -6,6 +6,7 @@
     python -m futbol prepartido [--horas 3]    # re-predice lo que empieza pronto (tras alineaciones)
     python -m futbol mercados "Real Madrid"    # TODOS los mercados de un partido
     python -m futbol bajas add "Real Madrid" "Mbappé" DEL clave | list | clear [equipo]
+    python -m futbol bajas quitar "Espanyol" "Àlex Calatrava" --motivo "Repetida"    # quita una sola
     python -m futbol recap [--dias 7]          # qué se acertó y qué no
     python -m futbol update                    # datos -> recap -> re-aprender -> predecir
     python -m futbol simulate
@@ -335,6 +336,15 @@ def cmd_bajas(args):
                  for x in bajas.load())
         b = bajas.add(args.equipo, args.jugador, args.pos, args.importancia, fuente=_fu.principal(fs), motivo=args.motivo,
                       hasta=args.hasta, fuentes=fs)
+        if bajas.norm(b["jugador"]) != bajas.norm(args.jugador):
+            ya = True
+            print(f"Ya estaba apuntada como «{b['jugador']}»: actualizada, no se duplica.")
+        elif not ya:
+            plantilla = bajas.plantilla(b["equipo"])
+            if bajas.norm(b["jugador"]) not in plantilla:
+                cerca = [n for n in plantilla.values() if bajas.parecidos(n, b["jugador"])]
+                if len(cerca) == 1:
+                    print(f"[aviso] En la plantilla sale como «{cerca[0]}»: apúntalo con ese nombre para que enlace con su ficha.")
         if not b.get("motivo"):
             print("[aviso] Sin --motivo: en el panel saldrá «Baja confirmada». Apunta qué tiene («Lesión en la rodilla», «Sancionado»…).")
         print(f"{'Actualizada' if ya else 'Añadida'}: {b['jugador']} ({b['equipo']}, {b['pos']}, {b['importancia']}, {b.get('motivo') or 'sin motivo'}, fuente: {b.get('fuente') or 'ninguna'}"
@@ -371,6 +381,14 @@ def cmd_bajas(args):
             return
         b = bajas.descartar(args.equipo, args.jugador, args.motivo, fuente=(args.fuente or [None])[0])
         print(f"Descartado: {b['jugador']} ({b['equipo']}), {b['motivo']}.")
+    elif args.accion == "quitar":      # bajas quitar <equipo> <jugador> --motivo «por qué»: quita una sola
+        if not (args.equipo and args.jugador and args.motivo):
+            print("Uso: python -m futbol bajas quitar \"<equipo>\" \"<jugador>\" --motivo \"<por qué>\"")
+            return
+        if bajas.quitar(args.equipo, args.jugador, args.motivo):
+            print(f"Quitada la baja de {args.jugador}. Ejecuta `prepartido` o `predict` para recalcular.")
+        else:
+            print("No encuentro esa baja (mira `bajas list`).")
     elif args.accion == "clear":
         bajas.clear(args.equipo)
         print("Bajas eliminadas.")
@@ -1382,7 +1400,7 @@ def main(argv=None):
     s.add_argument("--atras", type=float, default=0)
     s.add_argument("--turno", metavar="INICIO"); s.set_defaults(f=cmd_prepartidos)
     s = sub.add_parser("mercados"); s.add_argument("equipo"); s.set_defaults(f=cmd_mercados)
-    s = sub.add_parser("bajas"); s.add_argument("accion", choices=["add", "list", "hasta", "historial", "sembrar", "descartar", "clear"])
+    s = sub.add_parser("bajas"); s.add_argument("accion", choices=["add", "list", "hasta", "historial", "sembrar", "descartar", "quitar", "clear"])
     s.add_argument("equipo", nargs="?"); s.add_argument("jugador", nargs="?")
     s.add_argument("pos", nargs="?", default="DEL"); s.add_argument("importancia", nargs="?", default="titular")
     s.add_argument("--fuente", action="append", help="enlace que confirma la baja; se repite por cada fuente. Una oficial (RFEF, LaLiga, el "

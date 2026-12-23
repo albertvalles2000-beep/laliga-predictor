@@ -1082,7 +1082,7 @@ def team_page(R, M, t, tab, ps: pd.DataFrame) -> str:
         cero = sum(1 for x in pl.itertuples() if _res(x, t)[1] == 0)
         if cero:
             fr.append(f"{_en_letra(cero, 'portería', 'porterías', True).capitalize()} a cero.")
-        q = ps[ps.team == t].groupby("player").totalGoals.sum().sort_values(ascending=False)
+        q = nombres.un_nombre(ps[ps.team == t]).groupby("player").totalGoals.sum().sort_values(ascending=False)
         if len(q) and q.iloc[0] > 0:
             fr.append(f"Su máxima goleadora: **{q.index[0]}**, con {_en_letra(int(q.iloc[0]), 'gol', 'goles')}.")
     body = (f"<div class='ax-plan'>{R._vinetas(fr)}</div>" if fr else "") + (f"<div class='kp-row'>{kp}</div><p class='note'>Media por partido de la temporada y puesto en la liga.</p>" if kp else "")

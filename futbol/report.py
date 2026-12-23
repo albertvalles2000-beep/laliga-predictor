@@ -3420,7 +3420,7 @@ def _goleador(team: str):
         try:
             m = MATCHES_REF.get("m")
             cur = m[m.played].season.max()
-            ps = db.query("SELECT team, player, totalGoals FROM player_stats WHERE match_id LIKE ?", (f"{cur}_%",))
+            ps = nombres.un_nombre(db.query("SELECT team, player, player_id, match_id, totalGoals FROM player_stats WHERE match_id LIKE ?", (f"{cur}_%",)))
             g = ps.groupby(["team", "player"]).totalGoals.sum().reset_index().sort_values(["team", "totalGoals"], ascending=[True, False])
             from . import fichajes as _fc
             for t, x in g.groupby("team"):
@@ -5063,7 +5063,8 @@ def team_facts(team: str, before, venue: str = "") -> list[str]:
         ps = db.load_table("player_stats")
         ids = set(m[(m.season == cur) & m.played & ((m.home == team) | (m.away == team)) & (m.date < pd.Timestamp(before))].match_id)
         from . import fichajes as _fc
-        gs = ps[ps.match_id.isin(ids) & (ps.team == team) & ~ps.player.isin(_fc.se_fue(team))].groupby("player").totalGoals.sum().sort_values(ascending=False)
+        suyos = nombres.un_nombre(ps[ps.match_id.isin(ids) & (ps.team == team)])
+        gs = suyos[~suyos.player.isin(_fc.se_fue(team))].groupby("player").totalGoals.sum().sort_values(ascending=False)
         if len(gs) and gs.iloc[0] >= 2:
             facts.append((2.1, f"Su máximo goleador: {gs.index[0]}, con {int(gs.iloc[0])} goles"))
     except Exception:
@@ -7501,7 +7502,23 @@ def jl(name, team: str | None = None) -> str:
     n = str(name or "")
     pid = _PIDS.get((team, n)) if team else None
     pid = pid or _PIDS.get(("", n))
+    if not pid and team and n:
+        pid = _pid_parecido(team, n)
     return f"<a class='pl' href='#j/{pid}'>{e(n)}</a>" if pid else e(n)
+
+
+_PARECIDOS: dict = {}
+
+
+def _pid_parecido(team: str, n: str) -> str:
+    """El id del ÚNICO jugador de la plantilla que es esa persona con el nombre más largo o más corto («Pablo Gavián» /
+    «Pablo Gavián Alonso»); "" si no hay ninguno o hay dos."""
+    k = (team, n)
+    if k not in _PARECIDOS:
+        from .convocatoria import mismo
+        ids = {p for k2, p in _PIDS.items() if isinstance(k2, tuple) and k2[0] == team and mismo(n, k2[1])}
+        _PARECIDOS[k] = ids.pop() if len(ids) == 1 else ""
+    return _PARECIDOS[k]
 
 
 def _pid(x) -> str:

@@ -16,6 +16,30 @@ def corto(t: str) -> str:
     return CORTO.get(t, t)
 
 
+def un_nombre(ps):
+    """Copia de la tabla de jugadores con un solo nombre por jugador (`player_id`) y equipo: ESPN llama de dos maneras al
+    mismo según el partido («Javier Guerra» / «Javi Guerra») y, agrupando por nombre, sale dos veces y con las cifras
+    partidas. Manda el nombre con más partidos (empate, el más largo). Sin id, solo se le quitan los espacios sobrantes."""
+    import pandas as pd
+    if ps is None:
+        return ps
+    out = ps.copy()
+    if out.empty or not {"player", "player_id", "team"} <= set(out.columns):
+        return out
+    out["player"] = out.player.map(lambda v: v.strip() if isinstance(v, str) else v)
+    con = out.player_id.notna() & out.player.notna() & out.team.notna()
+    if not con.any():
+        return out
+    x = out[con]
+    g = x.groupby(["team", "player_id", "player"])
+    n = (g.match_id.nunique() if "match_id" in x.columns else g.size()).reset_index(name="n")
+    n["largo"] = n.player.str.len()
+    uno = (n.sort_values(["n", "largo", "player"], ascending=[False, False, True])
+           .drop_duplicates(["team", "player_id"]).set_index(["team", "player_id"]).player)
+    out.loc[con, "player"] = uno.reindex(pd.MultiIndex.from_frame(x[["team", "player_id"]])).to_numpy()
+    return out
+
+
 # Nombre con el que LaLiga presenta a cada club (no el legal entero): va en las cabeceras de equipo y de partido, las
 # tarjetas de Equipos y el buscador (decidido el 10/12/2026). En tablas, listados y el móvil, el corto; en los textos,
 # como se habla. Los que no están aquí se quedan como están (Celta B, Real Sociedad B…).

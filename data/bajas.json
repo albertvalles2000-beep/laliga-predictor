@@ -114,9 +114,15 @@
     "jugador": "Cala",
     "pos": "MED",
     "importancia": "rotacion",
-    "desde": "2026-12-07",
+    "desde": "2026-12-23",
     "fuente": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20261206/1004259981/monchi-obligado-mover-ficha.html",
-    "motivo": "Rotura del ligamento cruzado de la rodilla izquierda; fuera toda la temporada",
+    "fuentes": [
+      "https://www.mundodeportivo.com/futbol/rcd-espanyol/20261206/1004259981/monchi-obligado-mover-ficha.html",
+      "https://www.eldesmarque.com/futbol/liga-1a-division/20261118/grave-lesion-espanyol-rotura-cruzado-adios-temporada_18_020750535.html",
+      "https://www.catalunyapress.es/articulo/deportes/2026-11-19/6097632-perdida-durisima-rcd-espanyol-fichaje-estrella-dice-adios-toda-temporada",
+      "https://el1900.com/el-centro-del-campo-urgencia-monchi-en-enero-espanyol"
+    ],
+    "motivo": "Rotura del ligamento cruzado de la rodilla izquierda; operado, fuera toda la temporada",
     "hasta": "2027-06-30"
   },
   {
@@ -692,21 +698,6 @@
       "https://www.comuniate.com/noticias/39366/sorloth-vuelve-a-frenarse-lesion-muscular-cuando-regresa"
     ],
     "motivo": "Lesión muscular en la pierna derecha; aún no ha vuelto con el grupo"
-  },
-  {
-    "equipo": "Espanyol",
-    "jugador": "Àlex Calatrava",
-    "pos": "MED",
-    "importancia": "rotacion",
-    "desde": "2026-12-22",
-    "fuente": "https://www.eldesmarque.com/futbol/liga-1a-division/20261118/grave-lesion-espanyol-rotura-cruzado-adios-temporada_18_020750535.html",
-    "fuentes": [
-      "https://www.eldesmarque.com/futbol/liga-1a-division/20261118/grave-lesion-espanyol-rotura-cruzado-adios-temporada_18_020750535.html",
-      "https://www.catalunyapress.es/articulo/deportes/2026-11-19/6097632-perdida-durisima-rcd-espanyol-fichaje-estrella-dice-adios-toda-temporada",
-      "https://el1900.com/el-centro-del-campo-urgencia-monchi-en-enero-espanyol"
-    ],
-    "motivo": "Rotura del ligamento cruzado de la rodilla izquierda; operado, fuera el resto de la temporada",
-    "hasta": "2027-05-31"
   },
   {
     "equipo": "Getafe",

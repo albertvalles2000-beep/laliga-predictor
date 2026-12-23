@@ -443,7 +443,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
     for tit, body in FX.equipo_tras_juego(team, season):
         B_[tit] = R._cap("@@N@@", tit, R._pleg(_BTN.get(tit, "Ver " + tit.lower()), body, e(res_fx.get(tit, ""))))
     # 2 · la plantilla
-    g = ps[(ps.team == team)] if ps is not None and not ps.empty else pd.DataFrame()
+    g = N.un_nombre(ps[(ps.team == team)]) if ps is not None and not ps.empty else pd.DataFrame()
     if not g.empty:
         pid = g.groupby("player").player_id.first().astype(str)
         a = g.groupby("player").agg(pj=("match_id", "nunique"), tit=("starter", "sum"), min=("minutes", "sum"),

@@ -45,6 +45,10 @@ intervenido de una fractura facial» y salió en el 67'). Reglas:
    El motivo va siempre (lo pidió el usuario el 6/12/2026): pocas palabras y solo lo que diga la fuente («Lesión muscular en el
    muslo», «Fractura de tibia y peroné», «Lesión en la rodilla; fuera hasta 2027»). Si la fuente no concreta, «Lesionado». En el
    panel las bajas salen por equipo, con una viñeta por jugador y ese motivo debajo.
+   **Un jugador, una baja** (23/12/2026: «estás repitiendo Cala y Àlex Calatrava»): se apunta con el nombre que tiene en su
+   ficha (el de ESPN: «Cala», no «Àlex Calatrava»). `bajas add` avisa si en la plantilla sale con otro nombre y, si ya estaba
+   apuntado, lo actualiza en vez de duplicarlo; `comprobar` da error si queda alguna repetida, y una de más se quita con
+   `bajas quitar "<equipo>" "<jugador>" --motivo "<por qué>"`.
 5. `analisis` **no sella** si la previa da por baja a un convocado o a alguien sin baja confirmada (lo comprueba
    `futbol/convocatoria.py`); «sin X» con X en el banquillo es un aviso: escribe «X empieza en el banquillo».
 6. En el prepartido, con la lista oficial, se repasa la previa entera nombre por nombre; el refresco avisa

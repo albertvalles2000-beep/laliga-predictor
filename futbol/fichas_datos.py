@@ -130,6 +130,20 @@ def _ids(ps: pd.DataFrame) -> dict:
     return ids
 
 
+def _busca(ids: dict, plantel: dict, eq, nombre):
+    """El id del jugador de una baja, que se escribe a mano: por su nombre, por uno más largo o más corto o por el apellido."""
+    p = ids.get((eq, nombre)) or plantel.get(eq, {}).get(_plano(nombre))
+    if p:
+        return p
+    from .convocatoria import mismo          # nombre más largo o más corto («Pablo Gavián Alonso»), si es uno solo
+    c = {pid for nn, pid in plantel.get(eq, {}).items() if mismo(nombre, nn)}
+    if len(c) == 1:
+        return c.pop()
+    ap = _plano(nombre).split()[-1:]       # si solo cuadra el apellido y es el único así en ese equipo, vale
+    c = [pid for nn, pid in plantel.get(eq, {}).items() if ap and nn.split()[-1:] == ap]
+    return c[0] if len(c) == 1 else None
+
+
 def _plantilla(season: str, db_path, jugados: set) -> pd.DataFrame:
     ps = _q("SELECT player, player_id, team, match_id FROM player_stats WHERE match_id LIKE ?", (f"{season}%",), db_path)
     ps = ps[ps.match_id.isin(jugados)].copy()
@@ -275,13 +289,7 @@ def bajas_jugadores(out: dict, db_path, season: str, hist_path=None, hist: list[
     for t, nn, p in zip(ps.team, ps.player, ps.pid):
         plantel.setdefault(t, {})[_plano(nn)] = p
 
-    def busca(eq, nombre):
-        p = ids.get((eq, nombre)) or plantel.get(eq, {}).get(_plano(nombre))
-        if p:
-            return p
-        ap = _plano(nombre).split()[-1:]       # si solo cuadra el apellido y es el único así en ese equipo, vale
-        c = [pid for nn, pid in plantel.get(eq, {}).items() if ap and nn.split()[-1:] == ap]
-        return c[0] if len(c) == 1 else None
+    busca = lambda eq, nombre: _busca(ids, plantel, eq, nombre)
 
     mins = _q("SELECT match_id, team, player_id, minutes FROM player_stats WHERE match_id LIKE ?", (f"{season}%",), db_path)
     mins = mins[mins.minutes.fillna(0) > 0]
@@ -347,13 +355,7 @@ def estados_jugadores(out: dict, db_path, season: str) -> int:
     for t, nn, p in zip(ps.team, ps.player, ps.pid):
         plantel.setdefault(t, {})[_plano(nn)] = p
 
-    def busca(eq, nombre):
-        p = ids.get((eq, nombre)) or plantel.get(eq, {}).get(_plano(nombre))
-        if p:
-            return p
-        ap = _plano(nombre).split()[-1:]
-        c = [pid for nn, pid in plantel.get(eq, {}).items() if ap and nn.split()[-1:] == ap]
-        return c[0] if len(c) == 1 else None
+    busca = lambda eq, nombre: _busca(ids, plantel, eq, nombre)
 
     hoy = pd.Timestamp.now().normalize()
     n = 0

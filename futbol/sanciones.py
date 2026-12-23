@@ -17,7 +17,7 @@ import json
 
 import pandas as pd
 
-from . import config, db
+from . import config, db, nombres
 
 CORR = config.DATA_DIR / "tarjetas_correcciones.json"
 
@@ -63,8 +63,14 @@ def status(matches: pd.DataFrame | None = None, ps: pd.DataFrame | None = None) 
             if not f.empty:
                 extra.append({"match_id": c["match_id"], "team": c["equipo"], "player": c["jugador"], "date": f.date.iloc[0],
                               "starter": 0, "am": 1, "roja": 0})
-    if extra:
-        p = pd.concat([p, pd.DataFrame(extra)], ignore_index=True).sort_values("date")
+    # los ajustes ya están cruzados con el nombre de cada fila; ahora, un solo nombre por jugador (23/12/2026)
+    u = nombres.un_nombre(p)
+    if extra:                                                       # el del banquillo (sin id), con el mismo nombre
+        suyo = dict(zip(zip(p.team, p.player.str.strip()), u.player))
+        for x in extra:
+            x["player"] = suyo.get((x["team"], x["player"].strip()), x["player"].strip())
+        u = pd.concat([u, pd.DataFrame(extra)], ignore_index=True).sort_values("date")
+    p = u
     p["acum"] = p.groupby(["team", "player"]).am.cumsum()
     out = {}
     for team, g in p.groupby("team"):

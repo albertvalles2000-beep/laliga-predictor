@@ -7,6 +7,7 @@ Mientras no haya una fuente automática de alineaciones accesible, las bajas se 
     python -m futbol bajas add "Valencia" "Mosquera" DEF titular --fuente <enlace> --motivo "Rotura de ligamento" --hasta 2027-03-15
     python -m futbol bajas hasta "Valencia" "Mosquera" 2027-03-15      (pone o cambia la fecha de vuelta de una baja ya apuntada)
     python -m futbol bajas list
+    python -m futbol bajas quitar "Espanyol" "Àlex Calatrava" --motivo "Repetida: es Cala"    (quita una sola baja, por su nombre)
     python -m futbol bajas descartar "Valencia" "Mosquera" --motivo "El club dice que no es nada" [--fuente <enlace>]
         (un caso ya mirado de «Bajas al día», en `comprobar`: no se vuelve a avisar de los partidos anteriores a hoy)
     python -m futbol bajas historial [<jugador>]      (historial de bajas: altas, cambios y fines; solo crece)
@@ -22,6 +23,7 @@ fuente): entonces sigue hasta esa fecha aunque el equipo juegue (pedido el 10/12
 from __future__ import annotations
 
 import json
+import sqlite3
 import unicodedata
 
 import pandas as pd
@@ -144,6 +146,55 @@ def norm(s: str) -> str:
     return " ".join("".join(c for c in unicodedata.normalize("NFKD", str(s or "")) if not unicodedata.combining(c)).lower().split())
 
 
+def parecidos(a: str, b: str) -> bool:
+    """¿Pueden ser el mismo jugador? Mismo nombre, uno contenido en el otro (`convocatoria.mismo`), o uno es una sola palabra
+    de 4 letras o más con la que empieza alguna del otro («Cala» / «Àlex Calatrava», 23/12/2026). Compartir solo el nombre
+    de pila no basta («Pablo Ramon» no es «Pablo García»)."""
+    na, nb = norm(a), norm(b)
+    if na == nb:
+        return True
+    from .convocatoria import mismo          # perezoso: convocatoria importa este módulo
+    if mismo(a, b):
+        return True
+    for uno, otro in ((na.split(), nb.split()), (nb.split(), na.split())):
+        if len(uno) == 1 and len(uno[0]) >= 4 and any(p.startswith(uno[0]) for p in otro):
+            return True
+    return False
+
+
+_PLANTILLA: dict[tuple[str, str], dict[str, str]] = {}
+
+
+def plantilla(team: str, db_path=None) -> dict[str, str]:
+    """{nombre con `norm`: nombre} de los jugadores del equipo esta temporada (`player_stats`, solo lectura). Vacío si no se
+    puede leer. `db_path`: la base de otra liga; sin él, la de la liga activa."""
+    path = db_path or config.DB_PATH
+    clave = (str(path), team)
+    if clave not in _PLANTILLA:
+        try:
+            con = sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True)
+            try:
+                filas = con.execute("SELECT DISTINCT player FROM player_stats WHERE team = ? AND substr(match_id, 1, 7) = "
+                                    "(SELECT max(substr(match_id, 1, 7)) FROM player_stats)", (team,)).fetchall()
+            finally:
+                con.close()
+        except sqlite3.Error:
+            return {}
+        _PLANTILLA[clave] = {norm(n): n for n, in filas if n}
+    return _PLANTILLA[clave]
+
+
+def es_repetida(equipo: str, a: str, b: str, db_path=None) -> bool:
+    """¿Dos nombres de baja del mismo equipo son la misma persona? `parecidos` y que no sean dos fichas distintas de la
+    plantilla."""
+    if not parecidos(a, b):
+        return False
+    if norm(a) == norm(b):
+        return True
+    p = plantilla(canonical(equipo), db_path)
+    return not (norm(a) in p and norm(b) in p)
+
+
 def add(team: str, player: str, pos: str, importance: str, fuente: str | None = None, motivo: str | None = None,
         hasta: str | None = None, fuentes: list[str] | None = None) -> dict:
     pos, importance = pos.upper(), importance.lower().replace("ó", "o")
@@ -162,13 +213,16 @@ def add(team: str, player: str, pos: str, importance: str, fuente: str | None = 
     items = load()
     # 22/12/2026: ya de baja, se actualiza en su sitio (no se duplica). `desde` pasa a hoy (desde cuándo consta tal como
     # está ahora; el alta original queda en el historial): con el viejo, `expire` borraba las que no llevan fecha de vuelta
-    for i, b in enumerate(items):
-        if canonical(b["equipo"]) == item["equipo"] and norm(b["jugador"]) == norm(player):
-            base = {k: v for k, v in b.items() if k not in ("fuente", "fuentes", "motivo", "hasta")}
-            items[i] = {**base, **item, "jugador": b["jugador"]}
-            save(items)
-            registrar_hist("cambio", items[i])
-            return items[i]
+    # 23/12/2026: tampoco con otro nombre («Cala» / «Àlex Calatrava»): se actualiza la que había y conserva el suyo
+    suyas = [i for i, b in enumerate(items) if canonical(b["equipo"]) == item["equipo"]]
+    igual = [i for i in suyas if norm(items[i]["jugador"]) == norm(player)]
+    for i in igual or [i for i in suyas if es_repetida(item["equipo"], items[i]["jugador"], player)]:
+        b = items[i]
+        base = {k: v for k, v in b.items() if k not in ("fuente", "fuentes", "motivo", "hasta")}
+        items[i] = {**base, **item, "jugador": b["jugador"]}
+        save(items)
+        registrar_hist("cambio", items[i])
+        return items[i]
     save(items + [item])
     registrar_hist("alta", item)
     return item
@@ -186,6 +240,18 @@ def set_hasta(team: str, player: str, hasta: str) -> int:
     if n:
         save(items)
     return n
+
+
+def quitar(team: str, player: str, por: str) -> bool:
+    """Quita UNA baja por su nombre exacto (sin mirar tildes ni mayúsculas) y deja el «fin» en el historial. Devuelve si la
+    ha encontrado."""
+    t, items = canonical(team), load()
+    for i, b in enumerate(items):
+        if canonical(b["equipo"]) == t and norm(b["jugador"]) == norm(player):
+            save(items[:i] + items[i + 1:])
+            registrar_hist("fin", b, por=por)
+            return True
+    return False
 
 
 def descartar(team: str, player: str, motivo: str, fuente: str | None = None) -> dict:
@@ -226,8 +292,8 @@ def multipliers(home: str, away: str, match_date: pd.Timestamp,
     used = []
     for team in (home, away):
         items = active_for(team, match_date)
-        seen = {b["jugador"].lower() for b in items}
-        items += [b for b in (extra or []) if b["equipo"] == team and b["jugador"].lower() not in seen]
+        items += [b for b in (extra or []) if b["equipo"] == team
+                  and not any(es_repetida(team, r["jugador"], b["jugador"]) for r in items)]
         for b in items:
             if b.get("banquillo"):      # titular habitual que empieza en el banquillo: no es baja
                 continue
