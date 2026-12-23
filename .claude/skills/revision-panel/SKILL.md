@@ -11,7 +11,7 @@ description: Revisión de un panel del Laboratorio antes de publicarlo, después
 
 ## 2. Capturas y comprobaciones automáticas
 
-**«¿Quién es?»** (`futbol/quien_es.py`): `python3 .claude/skills/revision-panel/prueba_quien_es.py` (calendario y casillas) y, para jugarlo entero con capturas, `juega.js` (cómo lanzarlo, en su cabecera; necesita compilar con `LAB_QUIEN_PRUEBA=1` y volver a compilar sin ella).
+**«Juegos del día»** (`futbol/juegos.py`, `futbol/quien_es.py`): `python3 .claude/skills/revision-panel/prueba_juegos.py` (calendario, duelos congelados y página) y, para jugarlos enteros con capturas, `juega.js` (cómo lanzarlo, en su cabecera; necesita compilar con `LAB_JUEGOS_PRUEBA=1`, que además de la página escribe `reports/juegos/prueba.html`).
 
 **Fichas montadas al abrirlas** (`futbol/diferido.py`, `FICHAS_DIFERIDAS` en `futbol/report.py`): en Primera, Segunda,
 Liga F e Interno cada ficha cerrada (partido, crónica, equipo, entrenador) deja un ancla `<template data-sec="id">` y viaja

@@ -79,13 +79,13 @@ QUINIELA_TRIGGER = "trig_01VudQn5q2UU7o51o8kwRycg"
 PANEL_URLS = {"1": "https://claude.ai/artifact/6BRH3UBEVrzesHpeF8CBYd", "2": "https://claude.ai/artifact/8impMVJBH8xbATmmEG8X2u",
               "q": "https://claude.ai/artifact/2n5rtnrdgKVNrygcYhJWQJ", "f": "https://claude.ai/artifact/D2WLo9ErCsoj71wFR5vHpD",
               "h": "https://claude.ai/artifact/W6hoLAXbx7qz45Zkb2Zet5",
-              "g": "https://claude.ai/artifact/PJ5oLTjJnQXV4jo3oVnAmp"}          # «¿Quién es?»
+              "g": "https://claude.ai/artifact/HWowkJjhjUdrPJUMKnB3WA"}          # Juegos del día
 # Modo web (17/12/2026): con LAB_WEB=1 las páginas se compilan para el servidor propio y no para claude.ai. Los enlaces
 # entre páginas van a rutas del dominio, Primera y Segunda salen sin Interno (la versión completa se escribe aparte en
 # reports[/segunda]/interno/panel.html, igual la Quiniela con los boletos) y lo que se guardaba con claude.use va al
 # almacén propio (futbol/web_api.py). Sin la variable, todo sale como siempre. Detalle en futbol/web.py.
 WEB = os.environ.get("LAB_WEB", "").strip() == "1"
-WEB_URLS = {"h": "/", "1": "/primera/", "2": "/segunda/", "f": "/ligaf/", "q": "/quiniela/", "g": "/quien-es/"}
+WEB_URLS = {"h": "/", "1": "/primera/", "2": "/segunda/", "f": "/ligaf/", "q": "/quiniela/", "g": "/juegos/"}
 if WEB:
     PANEL_URLS = dict(WEB_URLS)
 PANEL_URL = PANEL_URLS.get(LIGA, "")

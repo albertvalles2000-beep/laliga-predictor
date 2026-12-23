@@ -1,0 +1,37 @@
+<section class="jf-s"><h2 class="pt-h">Juegos del día</h2><div class="jf">
+<a class="jf-a jf-0" href="__URL__#quien-es" target="_top"><span class="jf-f"><i style="background-image:url('fotos/__F0__');__E0__"></i></span><span class="jf-t"><b>¿Quién <em>es</em>?</b><span data-jf>Un futbolista escondido</span><u>Jugar</u></span></a>
+<a class="jf-a jf-1" href="__URL__#quien-mas" target="_top"><span class="jf-f"><i style="background-image:url('fotos/__F1__');__E1__"></i></span><span class="jf-t"><b>¿Quién <em>más</em>?</b><span>Diez duelos</span><u>Jugar</u></span></a>
+<span class="jf-r"></span></div>
+<style>
+.jf-s > .pt-h { color:#fff !important; }   /* va sobre la pizarra oscura de la cabecera */
+@property --jc { syntax:'<percentage>'; inherits:true; initial-value:50%; }
+.jf { position:relative; height:clamp(220px,21vw,270px); overflow:hidden; background:#12263a; color:#fff; isolation:isolate; --jc:50%; transition:--jc .55s cubic-bezier(.2,.75,.2,1); box-shadow:0 20px 40px -28px rgba(18,38,58,.7); container-type:inline-size; }
+.jf-a { position:absolute; inset:0; color:#fff; text-decoration:none; }
+.jf-0 { clip-path:polygon(0 0,calc(var(--jc) + 4%) 0,calc(var(--jc) - 4%) 100%,0 100%); z-index:2; }
+.jf-1 { clip-path:polygon(calc(var(--jc) + 4%) 0,100% 0,100% 100%,calc(var(--jc) - 4%) 100%); z-index:1; }
+.jf-r { position:absolute; inset:0; z-index:3; pointer-events:none; background:#f0b23e; clip-path:polygon(calc(var(--jc) + 4% - 3px) 0,calc(var(--jc) + 4% + 3px) 0,calc(var(--jc) - 4% + 3px) 100%,calc(var(--jc) - 4% - 3px) 100%); }
+.jf-f { position:absolute; top:0; bottom:0; width:62%; overflow:hidden; } .jf-0 .jf-f { left:0; } .jf-1 .jf-f { right:0; }
+.jf-f i { position:absolute; inset:0; background-repeat:no-repeat; background-size:var(--bs); background-position:var(--bp); filter:saturate(1.2) contrast(1.06) brightness(1.04); transition:transform .7s cubic-bezier(.2,.7,.2,1); }
+.jf-f::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(9,19,30,.2) 0,rgba(9,19,30,.1) 26%,rgba(9,19,30,.82) 78%,rgba(9,19,30,.92) 100%); }
+.jf-t { position:absolute; bottom:22px; display:grid; grid-template-columns:auto 1fr; align-items:center; gap:6px 16px; } .jf-0 .jf-t { left:26px; } .jf-1 .jf-t { right:26px; text-align:right; grid-template-columns:1fr auto; }
+.jf-t b { grid-column:1 / -1; font:400 clamp(34px,6.4cqw,70px)/1.12 'Anton','Arial Narrow',sans-serif; text-transform:uppercase; white-space:nowrap; text-shadow:0 4px 18px rgba(0,0,0,.6); } .jf-t em { font-style:normal; color:#f0b23e; }
+.jf-t span { font:500 17px/1.25 'Roboto Condensed','Arial Narrow',sans-serif; color:#e3eaf1; text-shadow:0 1px 6px rgba(0,0,0,.8); }
+.jf-t u { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 22px; background:#f0b23e; color:#12263a; font:400 19px/1 'Anton','Arial Narrow',sans-serif; text-transform:uppercase; text-decoration:none; justify-self:start; transition:background-color .15s; } .jf-1 .jf-t u { justify-self:end; }
+.jf-0 .jf-t u { order:-1; } .jf-0 .jf-t b { order:-2; }
+.jf-a:focus-visible { outline:none; } .jf-a:focus-visible u { outline:3px solid #fff; outline-offset:3px; }
+@media (hover:hover) { .jf:has(.jf-0:hover) { --jc:54%; } .jf:has(.jf-1:hover) { --jc:46%; } .jf-a:hover .jf-f i { transform:scale(1.05); } .jf-a:hover u { background:#ffc65a; } }
+@container (max-width:640px) {
+  .jf-0 { clip-path:polygon(0 0,calc(var(--jc) + 5%) 0,calc(var(--jc) - 5%) 100%,0 100%); } .jf-1 { clip-path:polygon(calc(var(--jc) + 5%) 0,100% 0,100% 100%,calc(var(--jc) - 5%) 100%); }
+  .jf-r { clip-path:polygon(calc(var(--jc) + 5% - 2.5px) 0,calc(var(--jc) + 5% + 2.5px) 0,calc(var(--jc) - 5% + 2.5px) 100%,calc(var(--jc) - 5% - 2.5px) 100%); }
+  .jf-f i { background-size:var(--bsm); background-position:var(--bpm); }
+  .jf-t.jf-t { bottom:14px; grid-template-columns:auto; gap:4px; } .jf-0 .jf-t { left:14px; } .jf-1 .jf-t { right:14px; }
+  .jf-t b { font-size:clamp(25px,7.9cqw,40px); } .jf-t span { font-size:14px; } .jf-t u { min-height:44px; padding:0 18px; font-size:17px; margin-top:6px; } .jf-0 .jf-t u,.jf-0 .jf-t b { order:0; }
+}
+@media (prefers-reduced-motion:reduce) { .jf,.jf-f i { transition:none; } }
+</style>
+<script>(() => {
+  const el = document.querySelector("[data-jf]"); if (!el) return;
+  const p = {}; new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).forEach(x => p[x.type] = x.value);
+  const n = Math.round((Date.parse(p.year + "-" + p.month + "-" + p.day) - Date.parse("__DESDE__")) / 864e5);
+  el.textContent = n % 2 ? "Hoy, una leyenda" : "Hoy, uno de Primera";
+})();</script></section>

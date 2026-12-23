@@ -469,17 +469,16 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   y a **«Fichajes»** (quién llega y quién se va, con la regla de fuentes de las bajas). **No** (no se vuelven a proponer) a
   «¿Y si…?», «Qué se juega cada uno» y la página de la Copa del Rey («quedaría cutre, porque no tenemos todos los datos de
   todos los equipos»).
-- **«¿Quién es?», aprobado tras jugarlo** (22/12/2026: «sí, pon el quién es en la portada»): franja en la Portada debajo de
-  «El dato» que lleva a su página (https://claude.ai/artifact/PJ5oLTjJnQXV4jo3oVnAmp). Con dos cambios suyos: **fallar no
-  destapa clubes** (la carrera solo sale al final) y juegan **solo jugadores de Primera y leyendas** que hayan pasado por la
-  Liga, nada de Segunda.
-- **«¿Quién es?», en revisión** (23/12/2026): «me parece que queda un poco cutre con las explicaciones y tal». De los tres
-  bocetos nuevos (El foco, con el jugador a contraluz; Cara a cara, dato a dato; Segundo palo, sobre un campo), «todas cutres»:
-  no se vuelven a proponer, ni nada con muñecos o siluetas dibujadas. No tenemos fotos de jugadores con licencia.
-- **Juegos del día** (23/12/2026, idea suya): un apartado con los dos juegos, «¿Quién es?» («me gustaba la idea; era cutre cómo lo
-  estabas preparando») y **«¿Quién más?»** («también me gusta»: dos estadios enfrentados y se toca a quien tiene más), y **una sola
-  partida al día de cada uno**. Prototipo jugable con los dos en https://claude.ai/artifact/HWowkJjhjUdrPJUMKnB3WA: «¿Quién es?» en
-  cinco franjas, una pista en grande en cada una y cada fallo abre la siguiente. Hasta que lo apruebe, la Portada sigue como está.
+- **Juegos del día** (23/12/2026, aprobado con el prototipo delante: «sí, ponlo en la portada con las dos mitades»): apartado en la Portada debajo
+  de «El dato», con las dos mitades para entrar a cada juego, y su página (https://claude.ai/artifact/HWowkJjhjUdrPJUMKnB3WA). **Una
+  sola partida al día de cada uno**, igual para todos. **«¿Quién es?»**: cinco franjas con una pista en grande y cada fallo abre la
+  siguiente; **no se destapan clubes** (la carrera, solo al final) y juegan **solo gente de Primera y leyendas** que pasaron por la Liga.
+  **«¿Quién más?»**: dos estadios enfrentados, se toca a quien tiene más, diez duelos. **Con amigos** (pedido suyo: «para comparar
+  resultados»): cada uno manda su resultado con un enlace de reto y al acabar se ven en la misma tabla; el resultado viaja en el
+  enlace (`#reto-…`), sin servidor. Código en `futbol/juegos.py`, `futbol/juegos_pagina.html` y `futbol/juegos_franja.html`.
+  Descartado por «cutre» (no se vuelve a proponer): la tabla de casillas con explicaciones, los bocetos El foco, Cara a cara y
+  Segundo palo, y nada con muñecos o siluetas dibujadas. No tenemos fotos de jugadores con licencia. A quien juega no se le
+  destripa quién es el escondido.
 - Liga F con fotos en todo (23/12/2026: «sí»): ficha del partido, resumen en vídeo, cabecera de equipo y tarjetas de Equipos
   (`FOTO_CAMPO` y `FOTO_NEUTRA` en `futbol/ligaf_panel.py`). La foto es la del estadio del club; el campo donde se jugó de
   verdad va con la fecha, y solo sale encima de la foto si es ese mismo campo.
