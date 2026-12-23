@@ -22,7 +22,7 @@ FIX = config.ROOT / "data" / "entrenadores_correcciones.json"
 # equipos cuyo nombre corto no basta para encontrar el club (etiqueta exacta del club en Wikidata)
 ETIQUETA = {"Deportivo": "Real Club Deportivo de A Coruña", "Atlético de Madrid": "Atlético de Madrid", "Real Madrid": "Real Madrid Club de Fútbol",
             "Ceuta": "Club Atlético de Ceuta", "Granada": "Granada Club de Fútbol", "Sevilla": "Sevilla Fútbol Club",
-            "Valencia": "Valencia Club de Fútbol"}
+            "Valencia": "Valencia Club de Fútbol", "Málaga": "Málaga Club de Fútbol", "Leganés": "Club Deportivo Leganés"}
 STOP = {"club", "futbol", "real", "deportivo", "sociedad", "union", "atletico", "sad", "balompie", "fc", "cf", "ud", "sd", "cd", "rcd"}
 
 
@@ -63,6 +63,10 @@ def actualizar(verbose: bool = True) -> dict:
         if _v(b, "alt"):
             c["alts"].add(_v(b, "alt"))
         c["coaches"][_v(b, "coachLabel")] = max(c["coaches"].get(_v(b, "coachLabel")) or "", (_v(b, "start") or "")[:10])
+    try:
+        antes = json.loads(OUT.read_text(encoding="utf-8"))
+    except Exception:
+        antes = {}
     out = {}
     for t in _equipos():
         filial = t.endswith(" B")
@@ -72,7 +76,7 @@ def actualizar(verbose: bool = True) -> dict:
         fijo = next((q_ for q_, c in clubs.items() if ETIQUETA.get(t) and c["label"] == ETIQUETA[t]), None)
         for qid, c in ({fijo: clubs[fijo]} if fijo else clubs).items():
             names = [c["label"]] + list(c["alts"])
-            is_b = '"' in c["label"] or any(x in c["label"] for x in ("Mestalla", "Promesas", "Atlètic", "Castilla"))
+            is_b = '"' in c["label"] or bool(re.search(r"\sB$", c["label"])) or any(x in c["label"] for x in ("Mestalla", "Promesas", "Atlètic", "Castilla"))
             if is_b != filial:
                 continue
             for n in names:
@@ -92,6 +96,8 @@ def actualizar(verbose: bool = True) -> dict:
             if len(co) > 1 and any(not d for _, d in co[1:]) and start < "2025-07-01":
                 continue
             out[t] = {"entrenador": name, "desde": start or None, "qid": best, "club": clubs[best]["label"]}
+        elif t in antes:   # Wikidata ya no trae a su club (23/12/2026, Leganés: salía el del filial): se queda lo de antes, que la prensa contrasta
+            out[t] = antes[t]
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     if verbose:
         print(f"Entrenadores: {len(out)} de {len(_equipos())} equipos")

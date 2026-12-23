@@ -2026,6 +2026,8 @@ body[data-lg] .pt .lgb > h3, body[data-lg] .pt .tb > h3, body[data-lg] .pt .gsb 
 .gs-more { display: inline-flex; align-items: center; justify-self: start; min-height: 32px; margin: 16px 16px 14px; padding: 0 0 2px; color: #12263a;
   font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .07em; text-decoration: none; box-shadow: inset 0 -2px 0 #f0b23e; }
 .gs-more:hover { background: rgba(18,38,58,.07); }
+.gsb > .pl-dd > summary { margin-left: 16px; }   /* el botón y el enlace, en la misma línea que el texto de la tarjeta (23/12/2026) */
+@media (min-width: 761px) { .gsb { position: relative; } .gsb > .pl-dd:not([open]) + .gs-more { position: absolute; right: 16px; bottom: 14px; margin: 0; } .gsb > .pl-dd:not([open]) { padding-bottom: 14px; } }
 @media (max-width: 1100px) { .tiles, .nws { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tbs, .gss { grid-template-columns: 1fr; }
   .mast { grid-template-columns: 1fr; grid-template-areas: "k" "t" "s" "n"; row-gap: 0; } .mast-n { margin-top: 18px; } .mast-n div { flex: 1; width: auto; } }
 @media (max-width: 860px) { .pt-hero { grid-template-columns: 1fr; } }
@@ -2070,14 +2072,14 @@ body .j5k-d i { color: #f0b23e !important; }
 .j5k-l .lcl-t > b { position: absolute; left: 0; right: 0; top: 20px; height: 2px; border-radius: 2px; background: #c9d3dc; }
 .j5k-l .lcl-t > b::after { content: ""; position: absolute; left: 50%; top: -4px; width: 1px; height: 10px; background: #8796a5; }
 .j5k-l .lcl-k { position: absolute; top: 0; width: 0; height: 42px; }
-.j5k-l .lcl-k i { position: absolute; left: -4px; top: 17px; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #12263a; }
-.j5k-l .lcl-k.r i { left: -3px; top: 16.5px; width: 6px; height: 9px; border-radius: 1px; background: #d0342c; box-shadow: none; }
+.j5k-l .lcl-k i { position: absolute; left: -4px; top: 17px; width: 8px; height: 8px; border-radius: 50% !important; background: #fff; box-shadow: 0 0 0 1.5px #12263a; }
+.j5k-l .lcl-k.r i { left: -3px; top: 16.5px; width: 6px; height: 9px; border-radius: 1px !important; background: #d0342c; box-shadow: none; }
 .j5k-l .lcl-m { position: absolute; font: 600 11px/1 var(--cond, 'Roboto Condensed', sans-serif); font-style: normal; color: #12263a; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .j5k-l .lcl-m.lcl-mc { transform: translateX(-50%); } .j5k-l .lcl-m.up { top: 2px; } .j5k-l .lcl-m.dn { bottom: 2px; }
 .j5k-l .lcl-m .lcl-ro { color: #b3261e; }
 .j5k-l .lcl-x { display: flex; justify-content: space-between; margin-top: 2px; font: 600 9.5px var(--cond, 'Roboto Condensed', sans-serif); letter-spacing: .05em; text-transform: uppercase; color: #5d6b78; }
 body .j5k p { text-align: justify; hyphens: auto; }
-body .j5-go { display: inline-flex !important; align-items: center; gap: 8px; margin-top: 10px !important; padding: 10px 14px; background: #12263a; color: #fff !important; text-decoration: none !important; }
+body .j5-go { display: inline-flex !important; align-items: center; gap: 8px; margin-top: 10px !important; padding: 10px 14px; background: #12263a; color: #fff !important; text-decoration: none !important; box-shadow: inset 0 -3px 0 #f0b23e; }
 body .j5-go:hover { background: #1d4468; }
 /* próximo partido con la cuenta atrás, en el bloque azul marino de la apuesta (9/12/2026) */
 body .cd { padding: 18px 22px; background: radial-gradient(120% 200% at 100% 0, #1d4468 0%, #12263a 60%); border-bottom: 4px solid #f0b23e;

@@ -2834,7 +2834,7 @@ COL_CSS = """
 .lc-bj > div { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 10px; background: #f4f6f9; border-radius: 8px; padding: 8px 10px; }
 .lc-bj b { font: 400 24px Anton, sans-serif; color: #12263a; } .lc-bj small { font-size: 13px; line-height: 1.3; }
 .lc-mr-h { display: flex; justify-content: space-between; margin-bottom: 4px; }
-.lc-mr { display: grid; grid-template-columns: 30px 1fr 62px 1fr 30px; align-items: center; gap: 5px; margin: 7px 0; }
+.lc-mr { display: grid; grid-template-columns: 38px 1fr 62px 1fr 38px; align-items: center; gap: 5px; margin: 7px 0; }
 .lc-mr em { font: 400 16px Anton, sans-serif; font-style: normal; text-align: center; }
 .lc-mr small { text-align: center; font-size: 12px; color: #4a5866; font-weight: 600; }
 .lc-mr span { height: 10px; background: #eef2f6; border-radius: 5px; overflow: hidden; display: flex; }
@@ -2885,8 +2885,8 @@ COL_CSS = """
 .lcl-t > b { position: absolute; left: 0; right: 0; top: 22px; height: 2px; border-radius: 2px; background: rgba(255,255,255,.45); }
 .lcl-t > b::after { content: ""; position: absolute; left: 50%; top: -4px; width: 1px; height: 10px; background: rgba(255,255,255,.6); }
 .lcl-k { position: absolute; top: 0; width: 0; height: 46px; }
-.lcl-k i { position: absolute; left: -4px; top: 19px; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #12263a; }
-.lcl-k.r i { left: -3px; top: 18.5px; width: 6px; height: 9px; border-radius: 1px; background: #e0413a; box-shadow: none; }
+.lcl-k i { position: absolute; left: -4px; top: 19px; width: 8px; height: 8px; border-radius: 50% !important; background: #fff; box-shadow: 0 0 0 1.5px #12263a; }
+.lcl-k.r i { left: -3px; top: 18.5px; width: 6px; height: 9px; border-radius: 1px !important; background: #e0413a; box-shadow: none; }
 .lcl-m { position: absolute; font: 600 10.5px/1 var(--cond, var(--display)); font-style: normal; color: #f0b23e; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .lcl-m.lcl-mc { transform: translateX(-50%); } .lcl-m.up { top: 3px; } .lcl-m.dn { bottom: 3px; }
 .lcl-m .lcl-ro { color: #ffb3ae; }

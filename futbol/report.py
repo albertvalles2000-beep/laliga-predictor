@@ -12,6 +12,7 @@ import pandas as pd
 
 from . import b365, config, db, engine, evaluate, jugadores, nombres, recap
 from . import diferido   # fichas y jornadas ocultas como texto, para que el panel se abra antes (22/12/2026)
+from . import columnas   # Jornada en ordenador: las dos columnas acaban a la par (23/12/2026)
 from . import penaltis as _pn   # lanzadores de penaltis (W4, 18/12/2026)
 from . import quien_tira as _qt   # «Quién los tira» en Todos los mercados (19/12/2026)
 from . import en_juego as _ej   # «En juego hoy» (c8, 18/12/2026)
@@ -699,7 +700,7 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .cmp-r .bars { justify-content: center; }
 .pr-p .cmp-r { grid-template-columns: 84px minmax(0, 1fr) 84px; }
 .sp-pn .surp { border: 0; padding: 0; margin: 0; background: transparent; } .sp-pn .surp > h3 { display: none; }
-.cr-p .cr-col { min-width: 0; } .cr-p .cmp-r { grid-template-columns: 60px minmax(0, 1fr) 60px; }
+.cr-p .cr-col { min-width: 0; } .cr-p .cmp-r { grid-template-columns: 72px minmax(0, 1fr) 72px; }
 .cr-p .cmp-r .va, .cr-p .cmp-r .vb { align-self: center; }
 .cmp-r .cr-rg { display: block; margin-top: 4px; font: 500 11px/1.1 var(--body); font-style: normal; color: var(--muted); letter-spacing: 0; text-transform: none; white-space: nowrap; }
 .cr-fl { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
@@ -6226,7 +6227,7 @@ def _goles_cabecera(mid: str, home: str, away: str, score) -> tuple[list[str], l
             for x in sh[sh.side == sd].sort_values("minuto").itertuples():
                 por.setdefault(x.jugador, []).append(minuto(x.minuto, x.parte, x.jugador, sd) + (" (p.)" if x.situacion == "penalti" else ""))
             # el minuto no se separa del nombre al partir la línea en el móvil (10/12/2026)
-            L = [(min(_key(m) for m in v), f"{jl(n, t)}\u00a0<span class='nw'>{', '.join(e(m) for m in v)}</span>") for n, v in por.items()]
+            L = [(min(_key(m) for m in v), f"{jl(n, t)}{chr(160) if len(v) == 1 else ' '}<span class='nw'>{', '.join(e(m) for m in v)}</span>") for n, v in por.items()]
             L += [(float(x.minuto), f"En propia puerta\u00a0<span class='nw'>{e(minuto(x.minuto))}</span>") for x in og[og.side == sd].itertuples()]
             out.append([txt for _, txt in sorted(L, key=lambda z: z[0])])
         return out[0], out[1]
@@ -10259,7 +10260,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
   <div class="jgrid"><div class="jmain">
   <section id="jornadas">{jnav_html.split("<!--JBLOCKS-->")[-1]}</section>
   </div>
-  <aside class="jside">{_lado_j}</aside></div>
+  <aside class="jside">{_lado_j}</aside></div><style>{columnas.CSS}</style><script>{columnas.JS}</script>
 </div>
 
 <div class="view" data-view="apuestas" hidden>

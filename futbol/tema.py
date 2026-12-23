@@ -217,7 +217,7 @@ html body :is(p, li, .just) { overflow-wrap: break-word; hyphens: auto; -webkit-
 html body :is(p, li, .just) :is(a.pl, a.en-a, a.tm, .nw, b, strong) { hyphens: manual; -webkit-hyphens: manual; }   /* nombres y cifras enteros */
 /* listas de datos, escenarios, notas y textos pequeños: nada por debajo de 13 px */
 html body ul.news { gap: 8px; } html body ul.news li { font-size: 14px !important; line-height: 1.5 !important; }
-html body .lx-e small { font-size: 14px !important; line-height: 1.5 !important; color: var(--fg) !important; text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
+html body .lx-e small { font-size: 14px !important; line-height: 1.5 !important; color: var(--fg) !important; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 html body :is(p.note, p.tx-nota) { font-size: 13.5px !important; line-height: 1.5 !important; }
 html body .rc-r > b { font-family: var(--body) !important; font-weight: 600 !important; font-size: 15px !important; }
 html body .mk-row span { font-size: 13.5px !important; }
@@ -289,6 +289,7 @@ a.pl:hover, a.pl:focus-visible, a.en-a:hover, a.en-a:focus-visible, a.eq-lk:hove
 .lx-cb i.d, .en-bar i.fE, .lf-bar span.d, .lf-bar span.a { color: #12263a !important; }
 /* titulares grandes en letra estrecha */
 .jh h1, .tm-h h2, .fh-n b, h1 { font-family: var(--titular) !important; font-weight: 400 !important; letter-spacing: .01em; text-transform: uppercase; }
+h1 b, h1 strong, .tm-h h2 b { font-weight: 400 !important; }   /* Anton solo tiene un grosor: con negrita el navegador la engordaba y se empastaba (23/12/2026) */
 .jh h1 { font-size: clamp(34px, 5.4vw, 60px) !important; line-height: .95; }
 .jh2 h1 { font-size: clamp(28px, 4.2vw, 46px) !important; }
 .tm-h h2 { font-size: clamp(30px, 4.6vw, 48px) !important; line-height: 1; }
@@ -301,7 +302,7 @@ img { color-scheme: normal; }
 a.tm-c:hover, .tm-c:hover, .ld:hover, a.ur:hover, .tb:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -12px rgba(18,38,58,.55); }
 :focus-visible { outline: 3px solid #2f6fbf; outline-offset: 2px; }
 /* redacción justificada (9/12/2026): lo marca el script en los párrafos y viñetas de texto largo alineados a la izquierda */
-.just { text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
+.just { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }   /* sin text-wrap: pretty: en tarjetas estrechas abría huecos entre palabras (23/12/2026) */
 .just a.pl, .just a.en-a, .just .nw { hyphens: manual; -webkit-hyphens: manual; }   /* los nombres no se parten («Rap-hinha») */
 /* bloques que entran al bajar */
 @media (prefers-reduced-motion: no-preference) {
@@ -1121,8 +1122,9 @@ a.h2x-cr:hover, a.cpa-go:hover, a.j5-ir:hover, .cb-ctl button.cb-swap:hover { ba
 /* iconos dibujados (no emoji): la amarilla, la roja y el balón, en cualquier sitio */
 i.lu-ta, i.lu-tr { display: inline-block; flex: none; width: 8px; height: 11px; border-radius: 1.5px; background: #f5c400; box-shadow: 0 0 0 .5px rgba(0,0,0,.4); vertical-align: -1px; }
 i.lu-tr { background: #d7261e; }
-i.lu-g { display: inline-block; flex: none; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle, #12263a 0 2.2px, #fff 2.6px); box-shadow: inset 0 0 0 1.5px #12263a; vertical-align: -1px; }
+i.lu-g { display: inline-block; flex: none; width: 11px; height: 11px; border-radius: 50% !important; background: radial-gradient(circle, #12263a 0 2.2px, #fff 2.6px); box-shadow: inset 0 0 0 1.5px #12263a; vertical-align: -1px; }
 i.lu-g + i.lu-g { margin-left: 2px; }
+.jp-mi { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; } .jp-mi i.lu-g + i.lu-g { margin-left: -4px; }
 .fh-tz .tz-p { white-space: nowrap; }
 /* cabecera «Estadio» en el móvil: «Tu hora…» y la fecha del partido jugado no se montan sobre las rachas ni el marcador */
 @media (max-width: 640px) {

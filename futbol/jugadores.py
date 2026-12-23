@@ -23,9 +23,14 @@ POS = {"G": "Portero", "D": "Defensa", "CD": "Central", "CD-L": "Central", "CD-R
 COLS = {"minutes": "min", "totalGoals": "gol", "goalAssists": "asi", "totalShots": "tir", "yellowCards": "am", "redCards": "ro"}
 
 
+_VISTOS: dict = {}      # id del escudo → club, para no dejar ninguno sin su imagen al guardar las fichas
+
+
 def _cid(team: str) -> str:
     """Clase del escudo en el panel (la misma que pone crests.img)."""
-    return hashlib.md5(team.encode()).hexdigest()[:8]
+    cid = hashlib.md5(team.encode()).hexdigest()[:8]
+    _VISTOS[cid] = team
+    return cid
 
 
 def _cargar() -> pd.DataFrame:
@@ -819,6 +824,13 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
         _pt.jugadores(out, LIGAS[liga_actual], season)
     except Exception as ex:
         print(f"[aviso] fichas de jugador, goles evitados: {ex}")
+    from . import crests as _cr_   # escudos de clubes que ya no están en Primera ni Segunda (Zaragoza, Alcorcón, Ibiza; 23/12/2026)
+    suyos = _cr_.load()
+    for cid, club in _VISTOS.items():
+        if cid not in esc and club not in suyos:
+            uri = _cr_.club(club)[1]
+            if uri:
+                esc[cid] = uri
     from . import banderas as _bdm   # las banderas SVG que usan las fichas de esta liga (cabecera y «Con la selección»)
     bd = {c: _bdm.uri(c) for c in sorted({x for r_ in out.values() for x in ((r_.get("b") or {}).get("nfl"), ((r_.get("b") or {}).get("sx") or {}).get("fl")) if x})}
     from pathlib import Path

@@ -32,6 +32,7 @@ import numpy as np
 import pandas as pd
 
 from . import config, crests, db, nombres
+from . import columnas   # Jornada en ordenador: las dos columnas acaban a la par (23/12/2026)
 from .tema import fm_i
 from . import ligaf as LF
 from . import web as _web   # modo web (LAB_WEB=1): dirección de «Compartir»
@@ -672,8 +673,8 @@ def _cabecera(M, x, tab_antes: dict, r: dict | None, p) -> str:
             for g in r["goles"]:
                 if (g["s"] == "h") == (side == "h"):
                     nom = "En propia puerta" if g["pp"] else g["j"]
-                    por.setdefault(nom, []).append(g["m"].replace("’", "'") + (" (p.)" if g["pen"] else ""))
-            gl = [f"{e(n) if n == 'En propia puerta' else _jl(n)}\u00a0<span class='nw'>{', '.join(e(m) for m in v)}</span>" for n, v in por.items()]
+                    por.setdefault(nom, []).append(re.sub(r"'\+(\d+)'?$", r"+\1'", g["m"].replace("’", "'")) + (" (p.)" if g["pen"] else ""))
+            gl = [f"{e(n) if n == 'En propia puerta' else _jl(n)}{chr(160) if len(v) == 1 else ' '}<span class='nw'>{', '.join(e(m) for m in v)}</span>" for n, v in por.items()]
         ps = (f"<small class='fh-ps'><em>{s[0]}.ª</em> {s[1]} pts{' antes del partido' if x.played else ''}</small>" if s and s[2] else "")
         gls = "<ul class='fh-gl'>" + "".join(f"<li>{FH_BAL}<span>{g}</span></li>" for g in gl) + "</ul>" if gl else ""
         return (f"<div class='fh-t {side}'>{_img(t, 96)}<div class='fh-tx'><a class='fh-n' href='#{crests.tslug(t)}'><b>{nombres.doble(t)}</b></a>"
@@ -1659,7 +1660,7 @@ def build() -> str:
   <section id="jornadas">{blocks}</section>
   <p class="note">Las probabilidades salen de los goles que marca y encaja cada equipo en sus últimos partidos y de la ventaja de jugar en casa.</p>
   </div>
-  <aside class="jside">{lado}</aside></div>
+  <aside class="jside">{lado}</aside></div><style>{columnas.CSS}</style><script>{columnas.JS}</script>
 </div>
 <div class="view" data-view="temporada" hidden>
   {st_temp}

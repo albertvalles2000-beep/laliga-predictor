@@ -593,7 +593,6 @@ def bloque_html(team: str, matches: pd.DataFrame) -> str:
         cur = int(s[:4])
     except Exception:
         pass
-    personas = len({x["q"] or _plano(x["nom"]) for x in es})
     hay_int = any(x["interino"] for x in es)
     seg = lambda cl, lab, ops: (f"<div class='ho-seg' role='group' aria-label='{lab}' data-k='{cl}'>"
                                 + "".join(f"<button type='button' data-v='{v}' aria-pressed='{'true' if on else 'false'}'>{e(t)}</button>" for v, t, on in ops) + "</div>")
@@ -605,7 +604,7 @@ def bloque_html(team: str, matches: pd.DataFrame) -> str:
     cuerpo = (f"<div class='ho-b' data-cur='{cur}'>{filtros}<div class='ho-l'>{filas}</div>"
               "<p class='ho-vac' hidden>Ningún entrenador con estos filtros.</p>"
               "<p class='note'>Solo partidos de liga: Primera desde el año 2000 y Segunda desde la temporada 2021-22.</p></div>")
-    boton = N.letra9(f"Ver sus {personas} entrenadores")
+    boton = "Ver todos sus entrenadores"      # sin cifra: la frase cuenta los de las diez últimas temporadas y aquí van todos
     pl = tema.pleg(boton, cuerpo, resumen(es, team, cur), "ho-dd")
     return R._cap("", "Sus entrenadores", f"<div class='ho-w'>{pl}</div>", "ho-s")
 

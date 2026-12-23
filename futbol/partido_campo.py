@@ -496,7 +496,7 @@ CSS = """
 .pc-p > .pc-ig { position: absolute; right: 52%; top: -.16em; display: flex; align-items: center; gap: .2em; padding: .14em .3em .14em .24em; white-space: nowrap; background: #fff; border-radius: .4em;
   font: 700 max(.31em, 9.5px)/1 var(--display); color: var(--pc-navy); box-shadow: 0 1px 3px rgba(0,0,0,.35); }
 .pc-p > .pc-ig i { font-style: normal; color: #1e7a3c; font-size: .8em; }
-.pc-bl { display: inline-block; border-radius: 50%; background: radial-gradient(circle, var(--pc-navy) 0 27%, #fff 30%); box-shadow: inset 0 0 0 1.5px var(--pc-navy); }
+.pc-bl { display: inline-block; border-radius: 50% !important; background: radial-gradient(circle, var(--pc-navy) 0 27%, #fff 30%); box-shadow: inset 0 0 0 1.5px var(--pc-navy); }
 .pc-bl.pp { background: radial-gradient(circle, #b3261e 0 27%, #fff 30%); box-shadow: inset 0 0 0 1.5px #b3261e; }
 .pc-cd { display: inline-block; border-radius: 1.5px; box-shadow: 0 0 0 .5px rgba(0,0,0,.45); } .pc-cd.y { background: #f5c400; } .pc-cd.r { background: #d7261e; }
 .pc-p > i.pc-bl { position: absolute; left: calc(-.46em - var(--i, 0) * .4em); bottom: -.05em; width: .46em; height: .46em; background-color: #fff; }

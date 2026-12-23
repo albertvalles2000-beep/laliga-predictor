@@ -698,13 +698,13 @@ a.eq-lk.af-k b { font-weight: 700; color: #12263a; }
 .af-gh { margin: 18px 0 0; padding: 0 0 6px; font: 400 15px/1 var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .05em; color: #12263a; border-bottom: 2px solid #12263a; }
 details.af-dd { margin-top: 14px; } details.af-dd > summary { margin-top: 0; }
 .af-gb { margin-top: 4px; }
-.af-th { display: grid; grid-template-columns: 1fr 130px 1fr; align-items: center; padding: 10px 0; border-bottom: 1px solid #e3e9f0; }
+.af-th { display: grid; grid-template-columns: minmax(0, 1fr) 118px minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #e3e9f0; }
 .af-tt { display: flex; align-items: center; gap: 12px; min-width: 0; } .af-tt.h { justify-content: flex-end; }
 .af-tt a.eq-lk { color: inherit; text-decoration: none; min-width: 0; }
 .af-tt b { font: 400 26px/1 var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .03em; color: #12263a; overflow-wrap: anywhere; }
-.af-ra { display: grid; grid-template-columns: 1fr 130px 1fr; align-items: start; padding: 14px 0; border-bottom: 1px solid #e3e9f0; }
+.af-ra { display: grid; grid-template-columns: minmax(0, 1fr) 118px minmax(0, 1fr); column-gap: 10px; align-items: start; padding: 14px 0; border-bottom: 1px solid #e3e9f0; }
 .af-g .af-ra:last-child, .af-gb .af-ra:last-child { border-bottom: 0; }
-.af-rn { align-self: center; text-align: center; font: 400 16px/1.15 var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .04em; color: #12263a; padding: 0 6px; }
+.af-rn { align-self: center; text-align: center; font: 400 15.5px/1.2 var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .03em; color: #12263a; text-wrap: balance; }
 .af-s { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .af-it { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
 .af-it.mir { flex-direction: row-reverse; }

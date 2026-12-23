@@ -26,7 +26,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 from PIL import Image
 
-from . import banderas, config, crests, fotos, nombres, quien_es as Q, tema
+from . import banderas, config, crests, fondo, fotos, nombres, quien_es as Q, tema
 
 PAGINA = Path(__file__).with_name("juegos_pagina.html")
 FRANJA = Path(__file__).with_name("juegos_franja.html")
@@ -353,7 +353,8 @@ def build() -> str:
     prueba = os.environ.get("LAB_JUEGOS_PRUEBA") == "1"
     B, pru, usadas = datos_pagina(hoy, prueba)
     html = (PAGINA.read_text(encoding="utf-8").replace("__MARCA__", tema.marca_svg("j-logo"))
-            .replace("__PORTADA__", config.PANEL_URLS["h"]))
+            .replace("__PORTADA__", config.PANEL_URLS["h"])
+            .replace("/*FONDO*/", fondo.CSS_FONDO + "\n:root { --corte: 560px !important; }"))
     html = html.replace("__D__", _js(B))          # los datos, lo último: nada de dentro se toma por una marca
     _escribe(SALIDA, html.replace("__PRUEBA__", ""))
     if prueba:

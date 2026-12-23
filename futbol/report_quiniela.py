@@ -592,9 +592,10 @@ def mia_analisis(j: dict) -> str:
     if com:   # fuera las frases con lo que hizo nuestra propuesta (sin recuentos nuestros en público)
         import re as _re
         com = " ".join(x for x in _re.split(r"(?<=[.!?])\s+", com) if "propuesta del análisis" not in x.lower() and "nuestra propuesta" not in x.lower())
+        com = _re.sub(r"\d+-\d+", lambda m: f"<span style='white-space:nowrap'>{m.group(0)}</span>", e(com))   # un marcador no se parte entre dos líneas
     return ("<section class='qa'><h3>Análisis de tu quiniela</h3>" + nota + stats + (f"<ul>{''.join(li)}</ul>" if li else "")
             + fallos_html + tips_html
-            + (f"<div class='tk-c'><b>Comentario del análisis</b><p>{e(com)}</p></div>" if com else "") + "</section>")
+            + (f"<div class='tk-c'><b>Comentario del análisis</b><p>{com}</p></div>" if com else "") + "</section>")
 
 
 # Sello propio de la pestaña (no es el logo oficial del juego): un boleto con su rejilla 1 X 2 en el trazo del logo del Laboratorio.

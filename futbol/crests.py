@@ -177,7 +177,7 @@ _COMUN = {"deportivo", "racing", "sporting", "athletic", "real", "union", "atlet
           "stade", "sport", "royal", "city", "united"}
 # nombre de Wikidata (en español) -> nombre del escudo guardado, cuando no se parecen
 _ALIAS = {"Reims": "Stade de Reims", "Rennes": "Stade Rennais", "Auxerre": "AJ Auxerre", "Wolverhampton": "Wolverhampton Wanderers",
-          "Ajax": "Ajax Amsterdam", "Zaragoza": "R. Zaragoza", "Borussia Dortmund": "B. Dortmund", "F. C. Bayern Múnich": "Bayern M.", "Bayern de Múnich": "Bayern M.",
+          "Ajax": "Ajax Amsterdam", "Zaragoza": "Real Zaragoza", "Alcorcón": "AD Alcorcón", "Ibiza": "UD Ibiza", "Borussia Dortmund": "B. Dortmund", "F. C. Bayern Múnich": "Bayern M.", "Bayern de Múnich": "Bayern M.",
           "Paris Saint-Germain FC": "PSG", "Manchester United": "Manch. United", "Sporting de Portugal": "Sporting", "Sporting Clube de Portugal": "Sporting",
           "F.K. Bodø/Glimt": "Bodoglimt", "Lille Olympique Sporting Club": "Lille", "Olympique de Lyon": "Lyon", "Club Brujas": "Brujas",
           "Napoli": "Nápoles", "SSC Napoli": "Nápoles", "Inter de Milán": "Inter De Milán", "Sporting de Gijón": "Sporting Gijón",
@@ -307,7 +307,8 @@ def reset_used() -> None:
 
 def css() -> str:
     """Reglas CSS de los escudos usados en la página (una por escudo)."""
-    base = ".crx{display:inline-block;flex:none;vertical-align:middle;width:var(--s);height:var(--s);background:center/contain no-repeat}"
+    # sin el atajo `background`: borraba la imagen de los escudos que llegan después con las fichas de jugador (23/12/2026)
+    base = ".crx{display:inline-block;flex:none;vertical-align:middle;width:var(--s);height:var(--s);background-position:center;background-size:contain;background-repeat:no-repeat}"
     return base + "".join(f".crx-{k}{{background-image:url({v})}}" for k, v in _USED.items())
 
 
