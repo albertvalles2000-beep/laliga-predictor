@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 
 import pandas as pd
@@ -826,8 +827,9 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
         print(f"[aviso] fichas de jugador, goles evitados: {ex}")
     from . import crests as _cr_   # escudos de clubes que ya no están en Primera ni Segunda (Zaragoza, Alcorcón, Ibiza; 23/12/2026)
     suyos = _cr_.load()
+    usados = set(re.findall(r'"c":"([0-9a-f]{8})"', json.dumps(out, separators=(",", ":"))))
     for cid, club in _VISTOS.items():
-        if cid not in esc and club not in suyos:
+        if cid in usados and cid not in esc and club not in suyos:
             uri = _cr_.club(club)[1]
             if uri:
                 esc[cid] = uri

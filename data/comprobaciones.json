@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-23T12:05:52.851100+01:00",
+ "hecho": "2026-12-23T13:21:05.040917+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -20,21 +20,6 @@
    "nivel": "ok",
    "donde": "Segunda",
    "texto": "Probabilidades coherentes en 11 partidos (última predicción)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Noticias de Primera",
-   "texto": "Datos de hace 15 h (límite 6 h)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Noticias de Segunda",
-   "texto": "Datos de hace 15 h (límite 12 h)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Lista de la quiniela",
-   "texto": "Datos de hace 15 h (límite 12 h)."
   },
   {
    "nivel": "ok",

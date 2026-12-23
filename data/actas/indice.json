@@ -41,7 +41,7 @@
  },
  "1": {
   "url": null,
-  "visto": 1797842791
+  "visto": 1798028599
  },
  "2": {
   "url": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J_2_0.pdf",
@@ -49,15 +49,15 @@
  },
  "6": {
   "url": null,
-  "visto": 1797842794
+  "visto": 1798028602
  },
  "8": {
   "url": null,
-  "visto": 1797842797
+  "visto": 1798028605
  },
  "23": {
   "url": null,
-  "visto": 1797842800
+  "visto": 1798028612
  },
  "15": {
   "url": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J15.pdf",
@@ -66,5 +66,9 @@
  "16": {
   "url": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf",
   "visto": 1797455051
+ },
+ "17": {
+  "url": null,
+  "visto": 1798028609
  }
 }

@@ -15,6 +15,58 @@
  },
  "rows": [
   {
+   "home": "Eibar",
+   "away": "Real Sociedad B",
+   "mid": "2026-27_Eibar_RealSociedadB",
+   "sid": "p-2026-27-eibar-realsociedadb",
+   "ko": "2027-01-02 14:00:00+01:00",
+   "score": null,
+   "p": [
+    0.6396208661965099,
+    0.19888985798320585,
+    0.16148927582028413
+   ]
+  },
+  {
+   "home": "Girona",
+   "away": "Sabadell",
+   "mid": "2026-27_Girona_Sabadell",
+   "sid": "p-2026-27-girona-sabadell",
+   "ko": "2027-01-02 16:15:00+01:00",
+   "score": null,
+   "p": [
+    0.43811166845845545,
+    0.2788646231843902,
+    0.2830237083571543
+   ]
+  },
+  {
+   "home": "Valladolid",
+   "away": "Burgos",
+   "mid": "2026-27_Valladolid_Burgos",
+   "sid": "p-2026-27-valladolid-burgos",
+   "ko": "2027-01-02 18:30:00+01:00",
+   "score": null,
+   "p": [
+    0.43125081547516714,
+    0.24393897877353016,
+    0.32481020575130287
+   ]
+  },
+  {
+   "home": "Granada",
+   "away": "Almería",
+   "mid": "2026-27_Granada_Almería",
+   "sid": "p-2026-27-granada-almeria",
+   "ko": "2027-01-02 21:00:00+01:00",
+   "score": null,
+   "p": [
+    0.4124462375102117,
+    0.2612864136573615,
+    0.3262673488324267
+   ]
+  },
+  {
    "home": "Cádiz",
    "away": "Albacete",
    "mid": "2026-27_Cádiz_Albacete",
@@ -41,19 +93,6 @@
    ]
   },
   {
-   "home": "Eibar",
-   "away": "Real Sociedad B",
-   "mid": "2026-27_Eibar_RealSociedadB",
-   "sid": "p-2026-27-eibar-realsociedadb",
-   "ko": "2027-01-03 00:00:00",
-   "score": null,
-   "p": [
-    0.6396208661965099,
-    0.19888985798320585,
-    0.16148927582028413
-   ]
-  },
-  {
    "home": "Eldense",
    "away": "Ceuta",
    "mid": "2026-27_Eldense_Ceuta",
@@ -64,32 +103,6 @@
     0.5820142639878698,
     0.22324345377567287,
     0.1947422822364573
-   ]
-  },
-  {
-   "home": "Girona",
-   "away": "Sabadell",
-   "mid": "2026-27_Girona_Sabadell",
-   "sid": "p-2026-27-girona-sabadell",
-   "ko": "2027-01-03 00:00:00",
-   "score": null,
-   "p": [
-    0.43811166845845545,
-    0.2788646231843902,
-    0.2830237083571543
-   ]
-  },
-  {
-   "home": "Granada",
-   "away": "Almería",
-   "mid": "2026-27_Granada_Almería",
-   "sid": "p-2026-27-granada-almeria",
-   "ko": "2027-01-03 00:00:00",
-   "score": null,
-   "p": [
-    0.4124462375102117,
-    0.2612864136573615,
-    0.3262673488324267
    ]
   },
   {
@@ -142,19 +155,6 @@
     0.3030391173089602,
     0.26307522129227806,
     0.4338856613987616
-   ]
-  },
-  {
-   "home": "Valladolid",
-   "away": "Burgos",
-   "mid": "2026-27_Valladolid_Burgos",
-   "sid": "p-2026-27-valladolid-burgos",
-   "ko": "2027-01-03 00:00:00",
-   "score": null,
-   "p": [
-    0.43125081547516714,
-    0.24393897877353016,
-    0.32481020575130287
    ]
   }
  ],
@@ -2136,7 +2136,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-23T12:46:43.580093+01:00",
+ "updated": "2026-12-23T13:18:07.597244+01:00",
  "datos": [
   {
    "t": "Castellón",
