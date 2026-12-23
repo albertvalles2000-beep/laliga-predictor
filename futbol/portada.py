@@ -1576,7 +1576,8 @@ document.querySelectorAll(".pgrid").forEach(g => {
   let w0 = -1;
   const ajusta = () => {
     if (!g.offsetWidth || g.offsetWidth === w0) return;
-    w0 = g.offsetWidth; g.classList.add("dfit");
+    w0 = g.offsetWidth; const c = g.querySelector(".mc"), a = c ? c.offsetWidth : 0;   // ancho de la tarjeta (antes, «container queries»: costaban 30 ms en cada cambio)
+    g.classList.toggle("w-g", a >= 340); g.classList.toggle("w-s", a > 0 && a < 270); g.classList.add("dfit");
     const corta = [...g.querySelectorAll(".mc-top > span:first-child")].some(x => x.scrollWidth > x.clientWidth + 1);
     if (corta) g.classList.remove("dfit");
   };
@@ -1726,7 +1727,7 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 .mast-txt { display: contents; } .mast-k { grid-area: k; justify-self: start; } .mast-t { grid-area: t; } .mast-s { grid-area: s; align-self: start; } .mast-n { grid-area: n; }
 .mast-k { display: inline-flex; align-items: center; gap: 9px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .14em; color: var(--sky); }
 .mast-dot { width: 8px; height: 8px; border-radius: 50% !important; background: #3ddc84; position: relative; }
-.mast-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(61,220,132,.6); opacity: 0; pointer-events: none; animation: pulso 2.2s infinite; }
+.mast-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(61,220,132,.6); opacity: 0; pointer-events: none; animation: pulso 2.2s 5; }
 @keyframes pulso { 0% { transform: scale(1); opacity: 1; } 70%, 100% { transform: scale(3); opacity: 0; } }
 .mast-t { margin: 6px 0 14px; font: 700 clamp(40px, 6.4vw, 80px)/.95 var(--brand); text-transform: uppercase; letter-spacing: -.01em; }
 .mast-t b { color: transparent; background: linear-gradient(90deg, #8cc4f5, #d6ecff 60%, #8cc4f5); -webkit-background-clip: text; background-clip: text; }
@@ -2100,18 +2101,19 @@ body .cd-t small { color: #f0b23e; font: 700 10.5px var(--display); letter-spaci
    22/12/2026: la franja mide lo mismo en todas (arriba, una línea) y el sobrante de alto va al cuerpo, con escudos y nombres centrados */
 .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; align-items: stretch; }
 .pgrid + .pleg, .pgrid + details { margin-top: 12px; }
-.pgrid .mc { container-type: inline-size; min-width: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 !important; padding-bottom: 0 !important; }
+.pgrid .mc { min-width: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 !important; padding-bottom: 0 !important; }
 .mc-top { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 4px 8px; min-height: 34px; box-sizing: border-box; }
 .mc-top > span:first-child { min-width: 0; white-space: nowrap; }
 .mc-j i, .dl i { font-style: normal; } .mc-j .js, .dl .dsh { display: none; }
 .mc-top .mc-tv { margin-left: auto; max-width: 100%; text-transform: none; font: 700 11px/1.2 var(--body); letter-spacing: 0; }
 .mc-b { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 12px 0; }
 .mc-b .mc-p { margin-top: 0; }
-/* ancho de la tarjeta: de 340 para arriba, fecha larga; de 270 a 339, «Jornada» con la fecha corta; por debajo, «J» y la fecha corta */
-@container (max-width: 339px) { .pgrid:not(.dfit) .dl .dlg { display: none; } .pgrid:not(.dfit) .dl .dsh { display: inline; } }
-@container (max-width: 269px) { .mc-j .jl { display: none; } .mc-j .js { display: inline; } }
+/* ancho de la tarjeta: de 340 para arriba (.w-g), fecha larga; de 270 a 339, «Jornada» con la fecha corta; por debajo (.w-s y el móvil), «J» y la fecha corta */
+.pgrid:not(.dfit):not(.w-g) .dl .dlg { display: none; } .pgrid:not(.dfit):not(.w-g) .dl .dsh { display: inline; }
+.pgrid.w-s .mc-j .jl { display: none; } .pgrid.w-s .mc-j .js { display: inline; }
+@media (max-width: 640px) { .pgrid .mc-j .jl { display: none; } .pgrid .mc-j .js { display: inline; } }
 /* si hay canal y no cabe en la línea, baja a una segunda dentro de la franja, y entonces todas las franjas de la fila miden igual */
-@container (max-width: 339px) { .pgrid .mc-top > span:first-child { flex: 1 0 100%; } .pgrid .mc-top .mc-tv { margin-left: 0; margin-right: auto; flex: 0 0 auto; } .pgrid:has(.mc-tv) .mc-top { min-height: 54px; } }
+.pgrid:not(.w-g) .mc-top > span:first-child { flex: 1 0 100%; } .pgrid:not(.w-g) .mc-top .mc-tv { margin-left: 0; margin-right: auto; flex: 0 0 auto; } .pgrid:not(.w-g):has(.mc-tv) .mc-top { min-height: 54px; }
 @media (max-width: 640px) {
   .pgrid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 220px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: thin; }
   .pgrid .mc { scroll-snap-align: start; }

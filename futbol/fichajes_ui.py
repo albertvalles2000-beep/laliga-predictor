@@ -100,7 +100,7 @@ CSS = """
 .fc-sec .pl-dd > .pl-in { display: grid; gap: 14px; }
 .fc-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 14px; }
 .fc-sec:not(.ax > *) { margin: 0 0 16px; }
-.fc-card { min-width: 0; align-content: start; container-type: inline-size; background: #fff; box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); border-top: 3px solid #f0b23e; }
+.fc-card { min-width: 0; align-content: start; background: #fff; box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); border-top: 3px solid #f0b23e; }
 .fc-card h4 { margin: 0; }
 .fc-eqh { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 14px; background: #12263a; color: #fff !important; text-decoration: none !important; transition: background-color .15s; }
 .fc-eqh:hover { background: #1d3d5c; }
@@ -108,7 +108,7 @@ CSS = """
 .fc-eqh b { font: 400 19px/1.1 var(--titular, "Anton"), sans-serif; text-transform: uppercase; letter-spacing: .02em; min-width: 0; }
 .fc-card .fc-l { padding: 0 14px; }
 .fc-sec .fc-l { list-style: none; margin: 0; }
-.fc-sec > .fc-l { padding: 0; container-type: inline-size; }
+.fc-sec > .fc-l { padding: 0; }
 .fc-mv { display: grid; grid-template-columns: 62px minmax(0, 1fr) minmax(0, auto); grid-template-areas: "tag who club" ". cond cond"; align-items: center; gap: 4px 12px; padding: 11px 0; }
 .fc-mv + .fc-mv { border-top: 1px solid #e3e9f0; }
 .fc-tag { grid-area: tag; justify-self: start; min-width: 54px; box-sizing: border-box; padding: 4px 8px; text-align: center; font: 700 11px/1.2 var(--display); letter-spacing: .08em; text-transform: uppercase; color: #fff; }
@@ -128,11 +128,12 @@ a.fc-cl:hover { background: rgba(240,178,62,.28); }
 .fc-cond { grid-area: cond; font-size: 13px; color: #40505f; line-height: 1.4; }
 .fc-cond i { font-style: normal; }
 .fc-fuera { font-style: normal; font-weight: 700; color: #b8322a; }
-@container (min-width: 720px) {   /* a lo ancho (un solo equipo, o la ficha del equipo), todo en una línea */
-  .fc-mv { grid-template-columns: 62px minmax(0, 1.1fr) minmax(0, .8fr) minmax(0, 1.6fr); grid-template-areas: "tag who club cond"; gap: 4px 18px; }
-  .fc-club { justify-content: flex-start; }
+/* por ancho de pantalla y no con «container queries»: dentro de estas rejillas costaban 50 ms en cada cambio de la página (23/12/2026) */
+@media (min-width: 821px) {   /* a lo ancho (un solo equipo, o la ficha del equipo), todo en una línea */
+  :is(.fc-card:only-child, .fc-sec) > .fc-l > .fc-mv { grid-template-columns: 62px minmax(0, 1.1fr) minmax(0, .8fr) minmax(0, 1.6fr); grid-template-areas: "tag who club cond"; gap: 4px 18px; }
+  :is(.fc-card:only-child, .fc-sec) > .fc-l > .fc-mv > .fc-club { justify-content: flex-start; }
 }
-@container (max-width: 400px) {
+@media (max-width: 480px) {
   .fc-mv { grid-template-columns: 62px minmax(0, 1fr); grid-template-areas: "tag who" ". club" ". cond"; }
   .fc-club { justify-content: flex-start; }
   .fc-cond i { display: none; } .fc-cond > span { display: block; }      /* la condición y, debajo, el día */

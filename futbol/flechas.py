@@ -29,10 +29,15 @@ JS = r"""<script>(() => {   // filas con desplazamiento horizontal: degradado en
   const FILAS = ".j5-s";
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
   const SVG = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d === -1 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}"/></svg>`;
-  const act = (w, r) => {
-    const i = r.scrollLeft > 4, d = r.scrollLeft + r.clientWidth < r.scrollWidth - 4;
+  const lee = r => [r.scrollLeft > 4, r.scrollLeft + r.clientWidth < r.scrollWidth - 4];
+  const act = (w, r, m) => {
+    const [i, d] = m || lee(r);
     w.classList.toggle("fl-i", i); w.classList.toggle("fl-d", d); r.classList.toggle("fl-mas-i", i); r.classList.toggle("fl-mas-d", d);
   };
+  // todas las filas que toca repasar se miden juntas y se pintan juntas, una vez por fotograma (23/12/2026)
+  const cola = new Map(); let pid = 0;
+  const pide = (w, r) => { cola.set(r, w); if (!pid) pid = requestAnimationFrame(() => {
+    pid = 0; const L = [...cola].map(([r, w]) => [w, r, lee(r)]); cola.clear(); L.forEach(x => act(...x)); }); };
   const fila = (r, w) => {
     if (!r || r._fl) return; r._fl = 1; r.classList.add("flx-r");
     if (!w) { w = document.createElement("div"); w.className = "fl-w"; r.parentNode.insertBefore(w, r); w.appendChild(r); }
@@ -43,7 +48,7 @@ JS = r"""<script>(() => {   // filas con desplazamiento horizontal: degradado en
       b.addEventListener("click", () => r.scrollBy({left: d * Math.max(160, r.clientWidth * .8), behavior: quieto.matches ? "auto" : "smooth"}));
       w.appendChild(b);
     });
-    const f = () => act(w, r);
+    const f = () => pide(w, r);
     r.addEventListener("scroll", f, {passive: true});
     if (window.ResizeObserver) new ResizeObserver(f).observe(r); else addEventListener("resize", f);
     f(); return w;

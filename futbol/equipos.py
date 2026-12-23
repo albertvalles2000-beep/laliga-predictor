@@ -419,14 +419,18 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             for col, lab, mm, mas in PERFIL:
                 if col in PERFIL_EN_AFAVOR or mm != mo or P.get(col) is None or P.get(col) != P.get(col):
                     continue
-                p = LE.pct(ref, col, P[col])
-                rk = _rank(tab, col, team, mas)
-                rows += (f"<div class='tp-r'><span class='tp-n'>{e(lab)}</span>{_bar1(col, p, mas)}<b>{_fmt(col, P[col])}</b>"
+                # cifra, nivel y puesto, los tres de esta temporada (23/12/2026: con la media ponderada salía «alto · 11.º»,
+                # y una cifra distinta de la de «El equipo en 30 segundos»)
+                v = tab.at[team, col] if (col in tab.columns and team in tab.index) else np.nan
+                de_temp = v == v
+                v = v if de_temp else P[col]
+                p = LE.pct(tab if de_temp else ref, col, v)
+                rk = _rank(tab, col, team, mas) if de_temp else None
+                rows += (f"<div class='tp-r'><span class='tp-n'>{e(lab)}</span>{_bar1(col, p, mas)}<b>{_fmt(col, v)}</b>"
                          f"<small>{LE.nivel(p)}{f' · {rk[0]}.º' if rk else ''}</small></div>")
             if rows:
                 blocks += f"<div class='tp-m'><h4 class='an-h'>{e(tit)}</h4>{rows}</div>"
-        juega_ = (f"<div class='tp-grid'>{blocks}</div><p class='note'>Media de sus últimos {P.get('n', 19)} partidos, con más peso a los recientes. "
-                  f"La barra lo compara con la liga; el puesto es de esta temporada.</p>") if blocks else ""
+        juega_ = (f"<div class='tp-grid'>{blocks}</div><p class='note'>Media por partido de esta temporada. La barra lo compara con la liga, y al lado, su puesto.</p>") if blocks else ""
         est = ""
         for k, lab in (("gan", "Ganando"), ("emp", "Empatando"), ("per", "Perdiendo")):
             t90, c90 = P.get(f"t90_{k}"), P.get(f"tc90_{k}")

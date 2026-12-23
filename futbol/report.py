@@ -1707,7 +1707,7 @@ body { overflow-x: clip; }
 .vst-k { grid-area: k; justify-self: start; display: inline-flex; align-items: center; gap: 8px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .14em; color: var(--sky); }
 .vst-dot { flex: none; width: 7px; height: 7px; border-radius: 50% !important; background: #3ddc84; position: relative; }
 /* el pulso, con transform y opacity (22/12/2026: con box-shadow se repintaba la página en cada cuadro) */
-.vst-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(61,220,132,.6); opacity: 0; pointer-events: none; animation: vpulso 2.2s infinite; }
+.vst-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(61,220,132,.6); opacity: 0; pointer-events: none; animation: vpulso 2.2s 5; }
 @keyframes vpulso { 0% { transform: scale(1); opacity: 1; } 70%, 100% { transform: scale(3); opacity: 0; } }
 .vst-x { grid-area: x; justify-self: end; }
 .vst-t { grid-area: t; margin: 0; font: 700 clamp(30px, 4vw, 42px)/1 var(--display); text-transform: uppercase; letter-spacing: -.01em; color: #fff; white-space: nowrap; }
@@ -9567,8 +9567,9 @@ document.addEventListener("click", ev => {
     const ab = document.querySelector(".appbar");
     if (window.LabAbH) window.LabAbH();      // la barra que se comprime al bajar sabe cuánto mide lo que se ve (tema.JS_BARRA)
     else document.documentElement.style.setProperty("--ab-h", (ab && getComputedStyle(ab).position === "sticky" ? ab.offsetHeight : 0) + "px");
-    document.querySelectorAll(".tblw").forEach(w => { const t = w.querySelector("table.sortt"); if (!t || !w.offsetWidth) return;
-      w.classList.remove("fit"); w.classList.toggle("fit", w.scrollWidth <= w.clientWidth + 1); });
+    const W = [...document.querySelectorAll(".tblw")].filter(w => w.querySelector("table.sortt") && w.offsetWidth);
+    W.forEach(w => w.classList.remove("fit"));      // se miden todas juntas y luego se cambian (23/12/2026)
+    const cabe = W.map(w => w.scrollWidth <= w.clientWidth + 1); W.forEach((w, i) => { if (cabe[i]) w.classList.add("fit"); });
   }
   window.LabFijar = fijar;
   document.querySelectorAll("table.sortt").forEach(t => {      // en móvil solo cabe una columna: se elige en un desplegable

@@ -403,13 +403,14 @@ JS = """<script>(() => {   // LabScroll (22/12/2026): un solo oyente de desplaza
       if (d < 4 && [...k.children].some(x => x.hidden)) baja(k, d + 1); else k.querySelectorAll(sel).forEach(x => r.push(x)); } };
     baja(document.body, 0); return r; };
   // redacción justificada: párrafos y viñetas con texto largo que van alineados a la izquierda (lo centrado no se toca)
-  const just = () => window.__vivo('p, li, blockquote, dd').forEach(el => {
-    if (el.classList.contains('just') || el.closest('nav, button, table, .tabs, .appbar, svg, .nojust')) return;   // .nojust: rótulos de una línea (Entrenador · Estadio)
-    const t = (el.textContent || '').trim();
-    if (t.length < 40 || el.clientWidth < 170) return;   // en columnas muy estrechas (o aún ocultas) justificar abre huecos; con guiones, desde 170 px va bien
-    const a = getComputedStyle(el).textAlign;
-    if (a === 'start' || a === 'left') el.classList.add('just');
-  });
+  // primero se mide todo y después se cambia: de uno en uno, cada cambio obligaba a recolocar la página entera (23/12/2026)
+  const just = () => {
+    const c = window.__vivo('p, li, blockquote, dd').filter(el => !el.classList.contains('just') &&
+      !el.closest('nav, button, table, .tabs, .appbar, svg, .nojust') &&   // .nojust: rótulos de una línea (Entrenador · Estadio)
+      (el.textContent || '').trim().length >= 40);
+    c.filter(el => { if (el.clientWidth < 170) return false;   // en columnas muy estrechas (o aún ocultas) justificar abre huecos; con guiones, desde 170 px va bien
+      const a = getComputedStyle(el).textAlign; return a === 'start' || a === 'left'; }).forEach(el => el.classList.add('just'));
+  };
   const pasa = () => just(), luego = ms => { clearTimeout(window.__jt); window.__jt = setTimeout(pasa, ms); };
   addEventListener('load', pasa); addEventListener('hashchange', () => setTimeout(pasa, 400));
   // también al cambiar de pestaña dentro de una ficha o de apartado: lo que estaba oculto (hidden) no se había medido
@@ -717,18 +718,20 @@ JS_MOV = """<script>(() => {
   }
   function repasa() {
     const cambiados = sucio; sucio = new Set();
+    // medir primero y cambiar después, para no recolocar la página en cada vuelta (23/12/2026)
+    const nuevos = [];
     busca(GR).forEach(c => {
-      const nuevo = !c.classList.contains('mv-s');
-      if (!nuevo) { if (cambiados.has(c)) hijos(c); return; }
-      if (c.closest('.appbar, svg, .mv-no') || !visto(c) || !hijos(c)) return;
-      c.classList.add('mv-s');
-      if (enPantalla(c)) requestAnimationFrame(() => c.classList.add('mv-on')); else entra.observe(c);
+      if (c.classList.contains('mv-s')) { if (cambiados.has(c)) nuevos.push([c, 0]); return; }
+      if (!c.closest('.appbar, svg, .mv-no') && visto(c)) nuevos.push([c, enPantalla(c) ? 1 : 2]);
     });
-    busca(CN).forEach(el => {
-      if (el.dataset.mvn || el.dataset.n || !visto(el)) return;
-      const t = texto(el); if (!t || !NUM.test(t.nodeValue) || /^\\s*0\\s*%?\\s*$/.test(t.nodeValue)) return;
-      el.dataset.mvn = '1'; cuenta.observe(el);
+    const cifras = busca(CN).filter(el => {
+      if (el.dataset.mvn || el.dataset.n || !visto(el)) return false;
+      const t = texto(el); return !!t && NUM.test(t.nodeValue) && !/^\\s*0\\s*%?\\s*$/.test(t.nodeValue);
     });
+    const ya = [];
+    nuevos.forEach(([c, v]) => { if (!hijos(c) || !v) return; c.classList.add('mv-s'); if (v === 1) ya.push(c); else entra.observe(c); });
+    if (ya.length) requestAnimationFrame(() => ya.forEach(c => c.classList.add('mv-on')));
+    cifras.forEach(el => { el.dataset.mvn = '1'; cuenta.observe(el); });
     busca(TABS).forEach(c => { if (visto(c)) raya(c); });
   }
   let tm = 0, sucio = new Set(); const luego = (ms = 50) => { clearTimeout(tm); tm = setTimeout(repasa, ms); };
