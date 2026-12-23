@@ -476,6 +476,10 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
 - **«¿Quién es?», en revisión** (23/12/2026): «me parece que queda un poco cutre con las explicaciones y tal». De los tres
   bocetos nuevos (El foco, con el jugador a contraluz; Cara a cara, dato a dato; Segundo palo, sobre un campo), «todas cutres»:
   no se vuelven a proponer, ni nada con muñecos o siluetas dibujadas. No tenemos fotos de jugadores con licencia.
+- **Juegos del día** (23/12/2026, idea suya): un apartado con los dos juegos, «¿Quién es?» («me gustaba la idea; era cutre cómo lo
+  estabas preparando») y **«¿Quién más?»** («también me gusta»: dos estadios enfrentados y se toca a quien tiene más), y **una sola
+  partida al día de cada uno**. Prototipo jugable con los dos en https://claude.ai/artifact/HWowkJjhjUdrPJUMKnB3WA: «¿Quién es?» en
+  cinco franjas, una pista en grande en cada una y cada fallo abre la siguiente. Hasta que lo apruebe, la Portada sigue como está.
 - Liga F con fotos en todo (23/12/2026: «sí»): ficha del partido, resumen en vídeo, cabecera de equipo y tarjetas de Equipos
   (`FOTO_CAMPO` y `FOTO_NEUTRA` en `futbol/ligaf_panel.py`). La foto es la del estadio del club; el campo donde se jugó de
   verdad va con la fecha, y solo sale encima de la foto si es ese mismo campo.
