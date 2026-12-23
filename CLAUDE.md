@@ -473,6 +473,12 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   «El dato» que lleva a su página (https://claude.ai/artifact/PJ5oLTjJnQXV4jo3oVnAmp). Con dos cambios suyos: **fallar no
   destapa clubes** (la carrera solo sale al final) y juegan **solo jugadores de Primera y leyendas** que hayan pasado por la
   Liga, nada de Segunda.
+- **«¿Quién es?», en revisión** (23/12/2026): «me parece que queda un poco cutre con las explicaciones y tal». De los tres
+  bocetos nuevos (El foco, con el jugador a contraluz; Cara a cara, dato a dato; Segundo palo, sobre un campo), «todas cutres»:
+  no se vuelven a proponer, ni nada con muñecos o siluetas dibujadas. No tenemos fotos de jugadores con licencia.
+- Liga F con fotos en todo (23/12/2026: «sí»): ficha del partido, resumen en vídeo, cabecera de equipo y tarjetas de Equipos
+  (`FOTO_CAMPO` y `FOTO_NEUTRA` en `futbol/ligaf_panel.py`). La foto es la del estadio del club; el campo donde se jugó de
+  verdad va con la fecha, y solo sale encima de la foto si es ese mismo campo.
 - Lo que más le importa de la web (22/12/2026, cuando le propuse secciones nuevas): que vaya **fluida**, que los **datos
   carguen rápido**, que **todo esté sincronizado**, algo de movimiento que mole y que **el motor funcione mejor**, antes que
   enseñar cosas nuevas.

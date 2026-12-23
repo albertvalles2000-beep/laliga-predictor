@@ -22,7 +22,8 @@ TITULO = re.compile(r"^\s*(.+?)\s+(\d+)\s*-\s*(\d+)\s+(.+?)\s*\|\s*RESUMEN", re.
 # cómo sale cada equipo en los títulos del canal (con patrocinador: «Costa Adeje Tenerife», «Deportivo ABANCA»…)
 ALIAS = {"Alavés": ("ALAVES",), "Athletic Club": ("ATHLETIC",), "Atlético Madrid": ("ATLETICO",), "Barcelona": ("BARCELONA",),
          "Deportivo": ("ABANCA", "RC DEPORTIVO", "DEPOR "), "Dux Logroño": ("LOGRONO",), "Eibar": ("EIBAR",),
-         "Espanyol": ("ESPANYOL", "ESPAYOL"),   # «RCD ESPAYOL», errata de un título "FC Badalona": ("BADALONA",), "Granada": ("GRANADA",), "Madrid CFF": ("MADRID CFF",),
+         "Espanyol": ("ESPANYOL", "ESPAYOL"),   # «RCD ESPAYOL», errata de un título
+         "FC Badalona": ("BADALONA",), "Granada": ("GRANADA",), "Madrid CFF": ("MADRID CFF",),
          "Real Madrid": ("REAL MADRID",), "Real Sociedad": ("REAL SOCIEDAD",), "Sevilla": ("SEVILLA",), "Tenerife": ("TENERIFE",),
          "Valencia": ("VALENCIA", "VCF"), "Levante": ("LEVANTE",), "Alhama": ("ALHAMA",)}
 

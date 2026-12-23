@@ -213,10 +213,13 @@ def variante(team: str, n: int) -> tuple[str, dict | None]:
     return f"{slug(team)}.jpg", c
 
 
-def pos(fn: str, ancho: float) -> tuple[str, str]:
+def pos(fn: str, ancho: float, foco: dict | None = None) -> tuple[str, str]:
     """(background-size, background-position) para enseñar la foto `fn` en una caja de proporción `ancho` (ancho/alto)
-    centrada en su punto de interés. Sin datos de la foto, `cover` y centrada."""
+    centrada en su punto de interés. Sin datos de la foto, `cover` y centrada. `foco` cambia el encuadre del catálogo
+    en un sitio concreto (Liga F: las fotos neutras se acercan al césped)."""
     f = encuadres().get("foco", {}).get(fn)
+    if f and foco:
+        f = {**f, **foco}
     if not f:
         return "cover", "center"
     z = f.get("zoom", 1.0)
@@ -234,9 +237,9 @@ def pos(fn: str, ancho: float) -> tuple[str, str]:
     return size, f"{p(f['x'], w)}% {p(f['y'], h, f.get('techo', 0.0))}%"
 
 
-def estilo(fn: str, escritorio: float, movil: float) -> str:
+def estilo(fn: str, escritorio: float, movil: float, foco: dict | None = None) -> str:
     """Variables CSS con el encuadre de la foto en ordenador (--bs, --bp) y en móvil (--bsm, --bpm)."""
-    (s1, p1), (s2, p2) = pos(fn, escritorio), pos(fn, movil)
+    (s1, p1), (s2, p2) = pos(fn, escritorio, foco), pos(fn, movil, foco)
     return f"--bs:{s1};--bp:{p1};--bsm:{s2};--bpm:{p2};"
 
 

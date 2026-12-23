@@ -349,10 +349,12 @@ def _cuando(x, hora: bool = True) -> str:
     return _dia(x.date) + (f" · {x.date:%H:%M}" if hora and not x.played else "")
 
 
-# Foto del «Partido de la jornada» (22/12/2026, pedido suyo: «hay que poner alguna imagen como en Primera y Segunda»): la
-# del estadio del club, siempre interior y con césped. Con `True`, juega ahí de verdad y se dice el nombre del campo; con
-# `False` juega en su ciudad deportiva y el nombre no sale, para no dar por hecho dónde se juega. Quien no tiene foto lleva
-# la neutra (césped y banderín, sin letras de ningún club).
+# Fotos de Liga F (22 y 23/12/2026, pedido suyo: «hay que poner alguna imagen como en Primera y Segunda»; el 23/12, también en
+# la ficha del partido, el vídeo, la cabecera de equipo y Equipos): la del estadio del club, siempre interior y con césped.
+# Con nombre, juega ahí de verdad y en «Partido de la jornada» se dice el campo; con `False` juega en su ciudad deportiva y
+# el nombre no sale, para no dar por hecho dónde se juega. Como en Primera, cada sitio puede llevar otra foto del mismo campo:
+# 2 = Partido de la jornada (la de esta tabla); 1 = ficha del partido y tarjeta de Equipos; 3 = cabecera de equipo
+# (`usos` de encuadres.json, con el nombre del club en ese catálogo).
 FOTO_CAMPO = {
     "Athletic Club": ("athletic-club--3.jpg", False), "Barcelona": ("barcelona--2.jpg", False),
     "Real Madrid": ("real-madrid.jpg", False), "Atlético Madrid": ("atletico-de-madrid.jpg", False),
@@ -361,17 +363,40 @@ FOTO_CAMPO = {
     "Eibar": ("eibar--2.jpg", "Ipurua"), "Tenerife": ("tenerife.jpg", "Heliodoro Rodríguez López"),
     "Real Sociedad": ("real-sociedad-b--2.jpg", "Zubieta"),
 }
-FOTO_NEUTRA = "eldense.jpg"
-NEUTRA_CSS = "--bs:128% auto;--bp:12% 100%;--bsm:auto 150%;--bpm:22% 100%;"   # al césped: arriba hay un rótulo del ayuntamiento
+FOTO_CLUB = {"Atlético Madrid": "Atlético de Madrid", "Real Sociedad": "Real Sociedad B"}   # nombre en el catálogo de fotos
+FOTO_SITIO = {("Deportivo", 1): "deportivo--2.jpg"}   # la 1 del catálogo es la grada con el campo invadido: aquí, césped
+# Partidos jugados en un campo del que hay foto: la de ese campo, con su nombre encima. En los demás, la foto es la del club y
+# dónde se jugó va escrito con la fecha («en Lezama»), para que no parezca el pie de la foto.
+CAMPO_FOTO = {"San Mamés": "", "Spotify Camp Nou": "", "Riazor": "", "Ipurua": "", "Mendizorroza": "", "Zubieta": "",
+              "Estadio Heliodoro Rodríguez López": "", "Reale Arena": "real-sociedad.jpg"}      # "" = la que ya le toca
+CAMPO_NOMBRE = {"Alfredo Di Stéfano Stadium": "Estadio Alfredo Di Stéfano", "Mendizorrotza": "Mendizorroza",
+                "Instalaciones de Zubieta": "Zubieta", "Instalaciones de Lezama Campo 2": "Lezama",
+                "Dépor Training Center Campo Arsenio Iglesias": "Campo Arsenio Iglesias"}
+# Quien no tiene foto lleva una neutra: césped y banderín, acercada para que no se lea ni se reconozca ningún campo.
+# {equipo: (foto, encuadre)}; "" es la de cualquier otro.
+FOTO_NEUTRA = {
+    "": ("eldense.jpg", {"x": .22, "y": .72, "zoom": 1.28, "techo": .2}),
+    "FC Badalona": ("valladolid.jpg", {"x": .41, "y": .8, "zoom": 1.75, "techo": .42}),
+    "Madrid CFF": ("leganes--2.jpg", {"x": .3, "y": .72, "zoom": 1.35, "techo": .2}),
+}
 
 
-def _foto_campo(t: str) -> tuple[str, str]:
-    """(foto, nombre del campo o «») del equipo que juega en casa. Sin fichero, la neutra; sin ella, nada (color del club)."""
+def _foto_campo(t: str, sitio: int = 2, escritorio: float = 2.4, movil: float = 1.1) -> tuple[str, str, str]:
+    """(foto, encuadre en variables CSS, nombre del campo o «») del equipo `t` en ese sitio. Sin foto del club, la neutra."""
     from . import fotos
-    fn, campo = FOTO_CAMPO.get(t, (FOTO_NEUTRA, False))
-    if not (fotos.DIR / fn).exists():
-        fn, campo = FOTO_NEUTRA, False
-    return (fn if (fotos.DIR / fn).exists() else ""), campo or ""
+    fn, campo = FOTO_CAMPO.get(t, ("", False))
+    if fn and sitio != 2:
+        fn = FOTO_SITIO.get((t, sitio)) or fotos.variante(FOTO_CLUB.get(t, t), sitio)[0] or fn
+    if fn and (fotos.DIR / fn).exists():
+        return fn, fotos.estilo(fn, escritorio, movil), campo or ""
+    fn, foco = FOTO_NEUTRA.get(t) or FOTO_NEUTRA[""]
+    if (fotos.DIR / fn).exists():
+        return fn, fotos.estilo(fn, escritorio, movil, foco), ""
+    return "", "", ""
+
+
+def _campo_nombre(est: str | None) -> str:
+    return CAMPO_NOMBRE.get(est or "", est or "")
 
 
 def hero_html(M, x, tab: dict) -> str:
@@ -394,10 +419,8 @@ def hero_html(M, x, tab: dict) -> str:
             txt = "".join(f"<span class='{k}'><b>{q[i]} %</b><small>{e(t)}</small></span>"
                           for i, (k, t) in enumerate(zip(("h", "d", "a"), (_corto(h), "Empate", _corto(a)))))
             strip = f"<div class='ph-pr'><div class='ph-bar'>{bar}</div><div class='ph-pl'>{txt}</div></div>"
-    from . import fotos
-    fn, campo = _foto_campo(h)
+    fn, enc, campo = _foto_campo(h)
     # sin foto, el color oscurecido: con el dorado del Madrid o el naranja del Valencia el blanco no se leería
-    enc = NEUTRA_CSS if fn == FOTO_NEUTRA else fotos.estilo(fn, 2.4, 1.1) if fn else ""
     bg = f"{enc}--ft:url(fotos/{fn})" if fn else (f"background:linear-gradient(118deg,color-mix(in srgb,{_color(h)} 55%,#0e1a26) 0%,#0e1a26 46%,#0e1a26 72%,"
           f"color-mix(in srgb,{_color(a)} 55%,#0e1a26) 128%)")
     hero = (f"<a class='ph-hero lnk noside lf-ph' href='#{_sid(x.match_id)}' aria-label='Ver la ficha de {e(h)} - {e(a)}'>"
@@ -601,12 +624,15 @@ FH_PIN = ("<svg class='fh-ic' viewBox='0 0 30 30' aria-hidden='true'><path d='M1
 
 
 def video_html(x, v: dict | None) -> str:
-    """El resumen del canal oficial de Liga F en YouTube, en formato «Pantalla» (sin foto: el color del local)."""
+    """El resumen del canal oficial de Liga F en YouTube, en formato «Pantalla», con la foto del campo."""
     if not v:
         return ""
     cr = lambda t: re.sub(r' data-t="[^"]*"', "", _img(t, 44))
+    fn, enc, _ = _foto_campo(x.home, 1, 16 / 9, 16 / 9)
+    ph = (f"<span class='vc-ph ft' style=\"{enc}--ft:url(fotos/{fn})\"></span>" if fn
+          else f"<span class='vc-ph' style='--cc:{_color(x.home)}'></span>")
     return (f"<a class='vcard' href='https://www.youtube.com/watch?v={e(v['id'])}' target='_blank' rel='noopener' "
-            f"aria-label='Ver el resumen {e(x.home)}-{e(x.away)} en YouTube'><span class='vc-ph' style='--cc:{_color(x.home)}'></span>"
+            f"aria-label='Ver el resumen {e(x.home)}-{e(x.away)} en YouTube'>{ph}"
             f"<span class='vc-mk'>{cr(x.home)}<b>{int(x.fthg)}<i></i>{int(x.ftag)}</b>{cr(x.away)}</span><span class='vc-pl'>{VC_PLAY}</span>"
             f"<span class='vc-tt'><small>Vídeo oficial<span class='vc-cn'> · Liga F</span></small><b>Ver el resumen</b></span>"
             f"<span class='vc-yt'><span class='vc-ytn'>YouTube</span> {VC_SAL}</span></a>")
@@ -637,7 +663,7 @@ def _inc(x, r: dict) -> dict:
 
 
 def _cabecera(M, x, tab_antes: dict, r: dict | None, p) -> str:
-    """Cabecera «Estadio» de la ficha, sin foto: el azul marino con los colores de los dos clubes a los lados."""
+    """Cabecera «Estadio» de la ficha, como en Primera: la foto del campo (23/12/2026) y, si no la hay, los colores de los dos clubes."""
     def team(t, side):
         s = tab_antes.get(t)
         gl = []
@@ -668,9 +694,19 @@ def _cabecera(M, x, tab_antes: dict, r: dict | None, p) -> str:
         labs = [(_img(x.home, 22), _corto(x.home)), ("", "Empate"), (_img(x.away, 22), _corto(x.away))]
         tiles = ("<div class='fh-p3'>" + "".join(f"<div class='fh-p{' fav' if i == fav else ''}' style='--i:{i}'><span>{c}{e(l)}</span>"
                                                f"<b>{q[i]}<small>%</small></b></div>" for i, (c, l) in enumerate(labs)) + "</div>")
-    est = (r or {}).get("estadio") or ""
-    lugar = f"<span class='fh-lu'>{FH_PIN}{e(est)}</span>" if est else ""
-    return (f"<header class='fh'><div class='fh-ph lf'></div><div class='fh-in'><div class='fh-top'><span class='fh-j'>Jornada {int(x.matchday)}</span>{lugar}</div>"
+    est = _campo_nombre((r or {}).get("estadio"))
+    fn, enc, _ = _foto_campo(x.home, 1, 3.4, 0.95)
+    lugar = ""
+    if est in CAMPO_FOTO:
+        lugar = f"<span class='fh-lu'>{FH_PIN}{e(est)}</span>"
+        if CAMPO_FOTO[est]:
+            from . import fotos
+            fn = CAMPO_FOTO[est]
+            enc = fotos.estilo(fn, 3.4, 0.95)
+    elif est:      # la foto no es de ese campo: el sitio, con la fecha
+        cen = cen.replace(f"<small>{e(dia)}</small></div>", f"<small>{e(dia)}</small><small class='fh-en'>{FH_PIN}{e(est)}</small></div>")
+    ph = f"<div class='fh-ph ft' style=\"{enc}--ft:url(fotos/{fn})\"></div>" if fn else "<div class='fh-ph lf'></div>"
+    return (f"<header class='fh'>{ph}<div class='fh-in'><div class='fh-top'><span class='fh-j'>Jornada {int(x.matchday)}</span>{lugar}</div>"
             f"<div class='fh-row'>{team(x.home, 'h')}{cen}{team(x.away, 'a')}</div>"
             + (f"<div class='fh-bot'>{tiles}</div>" if tiles else "") + "</div></header>")
 
@@ -961,7 +997,9 @@ def tarjeta(M, t, tab) -> str:
         r = nx.iloc[0]
         casa = r.home == t
         prox = f"<span class='nx'>Próximo: <b>{e(_corto(r.away if casa else r.home))}</b> · {'en casa' if casa else 'fuera'}</span>"
-    ph = f"<span class='ph lf' style='background:linear-gradient(135deg,{_color(t)},#0e1a26 80%)'></span>"
+    fn, enc, _ = _foto_campo(t, 1, 1.88, 1.88)
+    ph = (f"<span class='ph ft' style=\"{enc}--ft:url(fotos/{fn})\"></span>" if fn
+          else f"<span class='ph lf' style='background:linear-gradient(135deg,{_color(t)},#0e1a26 80%)'></span>")
     return (f"<a class='tm-c' href='#{crests.tslug(t)}'>{ph}<span class='p'>{s[0]}</span><span class='bd'>{_img(t, 64)}<b>{nombres.doble(t)}</b>"
             f"<span class='m'><em>{s[1]}</em> pts · {s[2]} PJ</span>{chips}{prox}</span></a>")
 
@@ -987,13 +1025,12 @@ def team_page(R, M, t, tab, ps: pd.DataFrame) -> str:
                    f"<span class='tm-nx-d'>{R.ICO_CASA if casa else R.ICO_AVION} {'En casa' if casa else 'Fuera'} · {e(_cuando(r) if r.pc else _dia(r.date) + ', ' + f'{r.date:%H:%M}')}</span>"
                    f"<span class='tm-nx-go'>Ver el partido <i class='fl'>→</i></span></a>")
     pl_ = lambda n, a, b: f"{n} {a if n == 1 else b}"
-    est = ""
-    for mid in pl[pl.home == t].match_id[::-1]:
-        est = (LF.resumenes().get(mid) or {}).get("estadio") or est
-        if est:
-            break
-    meta = f"<p class='tm-meta nojust'>Estadio: <b>{e(est)}</b></p>" if est else ""
-    head = (f"<header class='tm-h lf-tmh' style='--c:{_color(t)}'>{_img(t, 72)}<div class='tm-hi'><h2>{nombres.doble(t)}</h2>{meta}"
+    # el campo donde más ha jugado en casa: el último podía ser una excepción (el Athletic en San Mamés, el Barça en el Camp Nou)
+    campos = [c for mid in pl[pl.home == t].match_id if (c := _campo_nombre((LF.resumenes().get(mid) or {}).get("estadio")))]
+    est = max(dict.fromkeys(campos), key=campos.count) if campos else ""
+    meta = f"<p class='tm-meta nojust'>Juega en: <b>{e(est)}</b></p>" if est else ""
+    fn, enc, _ = _foto_campo(t, 3, 6.5, 2.0)     # como en Primera: la tercera foto del campo
+    head = (f"<header class='tm-h {'ft' if fn else 'lf-tmh'}' style='--c:{_color(t)}{f';{enc}--ft:url(fotos/{fn})' if fn else ''}'>{_img(t, 72)}<div class='tm-hi'><h2>{nombres.doble(t)}</h2>{meta}"
             "<p>" + nombres.sin_cero(f"{s[0]}.ª · {s[1]} puntos · {pl_(g_, 'victoria', 'victorias')}, {pl_(e_, 'empate', 'empates')}, {pl_(p_, 'derrota', 'derrotas')} · goles {gf}-{gc}") + "</p>"
             f"{_chips(M, t, hoy, 'a')}</div>{nx_html}</header>")
     out = [head]
@@ -1232,9 +1269,9 @@ CSS_LF = """
 /* 21/12/2026: en el móvil la nota de las probabilidades va al final, no encima del partido de la jornada */
 @media (max-width: 960px) { .jgrid > .jmain > .note { order: 12; } }
 /* «Partido de la jornada» en el bloque «Estadio» de Primera (18/12/2026): enlace entero, sin subrayado */
-/* cabecera de equipo con el color del club (no hay fotos de sus campos), como la de Primera con foto (18/12/2026) */
+/* cabecera de equipo cuando falta la foto: el color del club */
 header.tm-h.lf-tmh { background: linear-gradient(110deg, color-mix(in srgb, var(--c) 55%, #0e1a26) 0%, #12263a 48%, #0e1a26 100%) !important; }
-header.tm-h.lf-tmh .fm { flex-wrap: nowrap; margin-top: 6px; }
+header.tm-h .fm { flex-wrap: nowrap; margin-top: 6px; }
 a.ph-hero.lf-ph { color: #fff; text-decoration: none; } a.ph-hero.lf-ph:hover { text-decoration: none; }
 a.ph-hero.lf-ph .ph-mid .hvs { font: 400 26px var(--titular, var(--display)); color: var(--ambar, #f0b23e); text-transform: lowercase; }
 .st-pl.lf-pl .fm { flex-wrap: nowrap; }
@@ -1267,6 +1304,8 @@ a.lh-cc:hover { background: #f2f6fa; }
 .lh-strip .sc2 { font: 400 15px var(--titular); background: var(--navy); color: #fff; padding: 2px 6px; white-space: nowrap; }
 @media (max-width: 640px) { .lh-strip { grid-template-columns: minmax(0, 1fr); } .lh-strip > div { border-right: 0; border-bottom: 1px solid var(--line); } a.lh { padding: 14px 12px; } }
 .jd > a.lh { margin-top: 0; }
+.fh-c small.fh-en { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; margin-top: 3px; } .fh-en .fh-ic { width: 14px; height: 14px; }
+@media (max-width: 760px) { .fh-c small.fh-en { font-size: 11.5px; } .fh-en .fh-ic { display: none; } }
 /* cabecera de la ficha sin foto: los colores de los dos clubes a los lados */
 .fh-ph.lf::before { background: linear-gradient(105deg, var(--ch) 0 22%, transparent 22.2%), linear-gradient(105deg, transparent 77.8%, var(--ca) 78%) !important; opacity: .55 !important; }
 .lf-vid .vcard { max-width: 760px; margin: 0 auto; }   /* sin texto al lado, el vídeo ocupa el ancho y va centrado (20/12/2026) */
@@ -1305,7 +1344,7 @@ a.lf-idl small { font: 700 10.5px var(--display); letter-spacing: .12em; text-tr
 a.lf-idl > span { flex: 1; min-width: 0; } a.lf-idl > span b { font-weight: 700; color: var(--navy); }
 a.lf-idl .fl { color: var(--ambar, #f0b23e); font-style: normal; flex: none; }
 .lf-sub { margin: 18px 0 8px; } .lf-sub:first-child { margin-top: 0; }
-/* tarjetas de Equipos sin foto de campo (Liga F no tiene): la franja de color, más baja; el escudo y el puesto caben igual */
+/* tarjeta de Equipos sin foto: la franja de color, más baja; el escudo y el puesto caben igual */
 .tm-c .ph.lf { aspect-ratio: auto; height: 84px; }
 /* Jornada en el móvil: las dos columnas se sueltan en una sola */
 @media (max-width: 960px) { .jgrid { display: flex; flex-direction: column; gap: 14px; } .jgrid > .jmain, .jgrid > .jside { display: contents; } }
