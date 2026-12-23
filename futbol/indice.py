@@ -93,6 +93,8 @@ JS = r"""<script>(() => {   // índice de apartados de las fichas de equipo y de
 
   const cual = (nav, s) => {   // solo lee: el apartado que toca marcar, o -1
     const bl = nav._bl || []; if (!bl.length || !nav.isConnected) return -1;
+    const fi = window.LabIr && window.LabIr.fijo(), kf = fi ? bl.findIndex(x => x[1] === fi) : -1;
+    if (kf >= 0) return kf;   // el botón pulsado se queda marcado hasta que la persona se mueve
     const base = nav.getBoundingClientRect().bottom + 24; let k = 0;
     let kt = -1e9; bl.forEach((x, i) => { const t = x[1].getBoundingClientRect().top; if (t <= base && t > kt + 4) { k = i; kt = t; } });   // a dos columnas, el de la izquierda al empatar (21/12/2026)
     const fin = s ? s.vh + s.y >= s.alto - 4 : innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
@@ -112,10 +114,9 @@ JS = r"""<script>(() => {   // índice de apartados de las fichas de equipo y de
       nav.addEventListener("scroll", () => borde(nav), {passive: true});
       nav.addEventListener("click", ev => {
         const b = ev.target.closest("button"); if (!b) return; const x = (nav._bl || [])[+b.dataset.i]; if (!x) return;
-        const y = scrollY + x[1].getBoundingClientRect().top - desplazado(d) - nav.offsetHeight - 10;
-        marca(nav, +b.dataset.i); nav._bloq = 1; clearTimeout(nav._t); nav._t = setTimeout(() => { nav._bloq = 0; calcula(nav); }, quieto.matches ? 80 : 1100);
+        marca(nav, +b.dataset.i);
         nav.classList.remove("baja");
-        scrollTo({top: Math.max(0, y), behavior: quieto.matches ? "auto" : "smooth"});
+        if (window.LabIr) window.LabIr(x[1], {resta: () => desplazado(d) - abh() + nav.offsetHeight});
       });
       const hd = eq ? d.querySelector(":scope > .ax > header, :scope > .ax > :first-child") : (d.querySelector(":scope > .fnav") || d.querySelector(":scope > .fh"));
       if (!hd) return;
@@ -157,16 +158,15 @@ JS = r"""<script>(() => {   // índice de apartados de las fichas de equipo y de
   // en el cuadro común de LabScroll (tema.py): solo atiende a la ficha abierta, así al salir de ella no queda nada enganchado
   let y0 = scrollY;
   (window.__labSc = window.__labSc || []).push({
-    lee: s => abiertas().map(d => d.querySelector(".ix-nav")).filter(Boolean).map(nav => [nav, nav._bloq ? -1 : cual(nav, s)]),
+    lee: s => abiertas().map(d => d.querySelector(".ix-nav")).filter(Boolean).map(nav => [nav, cual(nav, s)]),
     pinta: (l, s) => {
       const y = s.y, baja = y > y0 && y > 120, sube = y < y0 - 4; if (Math.abs(y - y0) >= 4) y0 = y;
       l.forEach(([nav, k]) => {
         if (k >= 0) marca(nav, k);
         let esc = nav.classList.contains("baja");
-        if (!s.movil || sube) esc = false; else if (baja && !nav._bloq) esc = true;
+        if (!s.movil || sube) esc = false; else if (baja && !(window.LabIr && window.LabIr.fijo())) esc = true;
         if (esc !== nav.classList.contains("baja")) nav.classList.toggle("baja", esc);
       });
     }});
-  addEventListener("scrollend", () => abiertas().forEach(d => { const n = d.querySelector(".ix-nav"); if (n && n._bloq) { clearTimeout(n._t); n._bloq = 0; calcula(n); } }), {passive: true});
   window.LabIx = {monta, refresca};
 })();</script>"""

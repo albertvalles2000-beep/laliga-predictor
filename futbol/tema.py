@@ -2,7 +2,8 @@
 
 Lo eligió el usuario entre tres bocetos (Pizarra, Prensa, Cromos) después de decir que el crema no le convencía y que el
 resto de la web se veía «más cutre» que la Portada. Solo cambia el formato, no la estructura ni el contenido:
-- Fondo gris azulado muy claro con la cuadrícula de la pizarra; bloques blancos sin borde, con sombra.
+- Fondo «Cabecera a sangre» (23/12/2026, `futbol/fondo.py`): arriba el azul marino con el campo a tiza y el corte ámbar,
+  debajo gris azulado con la cuadrícula; bloques blancos sin borde, con sombra.
 - Cabeceras y títulos de bloque en azul marino, con la letra estrecha (Anton) y la marca ámbar inclinada.
 - Todo lo que se lee va sobre claro, con texto oscuro. Una web entera en oscuro se probó tres veces el 9/12 y no se
   leía bien: no se repite.
@@ -16,6 +17,8 @@ from __future__ import annotations
 import colorsys
 import os
 import re
+
+from . import fondo
 
 # letra «Prensa» (13/12/2026, elegida entre Deportiva, Prensa y Contundente): Libre Franklin para todo lo que no es texto
 # largo y, para leer (previas, crónicas, «Cómo fue»), IBM Plex Sans desde el 14/12/2026 (antes Source Serif 4); titulares en Anton
@@ -468,8 +471,69 @@ JS_BARRA = """<script>(() => {      // barra que se comprime al bajar y barra de
     m.innerHTML = marca.innerHTML; m.addEventListener("click", arriba);
     sub.querySelector(".ab-in").prepend(m);
   }
+  // LabIr (23/12/2026): ir a un apartado con la barra ya en su altura final. Antes la barra se encogía a mitad de camino y
+  // el apartado caía tapado o dejando ver el anterior. LabIr(el, {resta, margen, senal}): resta() son las filas fijas de
+  // debajo de la barra. Mientras viaja, la barra no cambia; al llegar se corrige si algo se movió y el bloque se señala.
+  let viaje = null, fij = null;
+  const lienzo = el => {   // altura en la página sin las animaciones de entrada (translateY), que si no descuadran el destino
+    let t = 0;
+    for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+      const cs = getComputedStyle(n);
+      if (cs.transform && cs.transform !== "none") t += new DOMMatrixReadOnly(cs.transform).m42;
+      if (cs.translate && cs.translate !== "none") t += parseFloat(cs.translate.split(" ")[1]) || 0;
+    }
+    return el.getBoundingClientRect().top + scrollY - t;
+  };
+  const abNow = () => parseFloat(root.style.getPropertyValue("--ab-h")) || 0;
+  const pon = min => { if (root.classList.contains("ab-min") !== min) root.classList.toggle("ab-min", min); setH(); };
+  const senala = el => {   // raya ámbar arriba un momento, sumada a la sombra que ya tuviera
+    const b = getComputedStyle(el).boxShadow, m = b && b !== "none" ? ", " + b : "";
+    const si = "inset 0 3px 0 0 #f0b23e" + m, no = "inset 0 0px 0 0 rgba(240,178,62,0)" + m;
+    if (el._senal) el._senal.cancel();
+    el._senal = el.animate(quieto.matches ? [{boxShadow: si}, {boxShadow: si}]
+      : [{boxShadow: si}, {boxShadow: si, offset: .4}, {boxShadow: no}], {duration: 1200, easing: "ease-out"});
+  };
+  const suelta = llegado => {
+    const v = viaje; if (!v) return;
+    clearTimeout(v.t);
+    if (!llegado) { viaje = null; fij = null; return; }
+    let y = v.calc();
+    if (Math.abs(y - scrollY) > 6) scrollTo({top: y, behavior: "instant"});
+    if (fij) fij.y = scrollY;
+    if (v.senal) senala(v.el);
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (viaje === v) { viaje = null; if (window.LabScroll) window.LabScroll.pide(); } }));
+    v.llegando = true;
+  };
+  const quizas = () => {   // ¿se ha parado ya? (un «scrollend» puede ser el del viaje anterior, cortado por este)
+    const v = viaje; if (!v || v.llegando) return;
+    const y = scrollY; clearTimeout(v.t);
+    v.t = setTimeout(() => { if (viaje !== v) return; if (Math.abs(scrollY - y) > 1 && performance.now() - v.t0 < 4000) quizas(); else suelta(true); }, 90);
+  };
+  window.LabIr = (el, o = {}) => {
+    if (!el) return;
+    if (viaje) { clearTimeout(viaje.t); viaje = null; }
+    const resta = o.resta || (() => 0), margen = o.margen === undefined ? 10 : o.margen;
+    const calc = () => Math.round(Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, lienzo(el) - abNow() - resta() - margen)));
+    const umbral = () => mq.matches ? (hT === null ? 0 : hT) : 90;
+    pon(true); let y = calc();
+    if (y <= umbral()) { pon(false); y = calc(); }
+    const v = viaje = {el, calc, t0: performance.now(), senal: o.senal !== false};
+    fij = {el, y: null};
+    y = calc();
+    scrollTo({top: y, behavior: quieto.matches ? "instant" : "smooth"});
+    v.t = setTimeout(quizas, Math.abs(y - scrollY) < 2 || quieto.matches ? 80 : 1400);
+  };
+  window.LabIr.viajando = () => !!viaje;
+  window.LabIr.fijo = () => {   // el bloque pulsado, mientras se viaja y hasta que la persona se mueve de donde llegó
+    if (fij && !viaje && (fij.y === null || Math.abs(scrollY - fij.y) > 24)) fij = null;
+    return fij && fij.el;
+  };
+  addEventListener("scrollend", quizas, {passive: true});
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(k => addEventListener(k, () => suelta(false), {passive: true, capture: true}));
+  addEventListener("hashchange", () => { suelta(false); fij = null; });
   let acc = 0;
   sc.push({ pinta: (_, s) => {
+    if (viaje) { acc = 0; return; }
     const y = s.y, d = s.dy, antes = root.classList.contains("ab-min"); let min = antes;
     if (mq.matches) min = y > (hT === null ? 0 : hT);
     else if (y < 90) { min = false; acc = 0; }
@@ -1032,10 +1096,6 @@ a.h2x-cr:hover, a.cpa-go:hover, a.j5-ir:hover, .cb-ctl button.cb-swap:hover { ba
 .rc-done .rc-cu b { font: 400 25px/1 "Anton", var(--display, sans-serif); color: #12263a; letter-spacing: 0; }
 .rc-done .rc-r.a .rc-cu { background: #12263a; color: #b3c1d0; } .rc-done .rc-r.a .rc-cu b { color: #fff; }
 .rc-pn > .af-go { margin-top: 14px; }
-/* 21/12/2026: «Claves en números» ya no se estira hasta la altura de la columna de al lado (dejaba huecos grandes encima y debajo de los anillos): ocupa lo que necesita */
-@media (min-width: 961px) {
-  .fr-grid:has(.rc-pn) { align-items: start; }
-}
 /* «Cómo llegan»: el texto de la actualidad encima de las cifras de los dos equipos, a todo el ancho del bloque */
 .estado .es-act { margin: 0 0 22px; max-width: none; } .estado .es-act .an-p { margin: 0 0 10px; } .estado .es-act .an-p:last-child { margin-bottom: 0; }
 /* 6 · selectores de pestañas: una fila sin caja, cada opción en gris claro y la elegida en azul marino con raya ámbar */
@@ -1168,6 +1228,100 @@ html body .tm-c .nx { position: relative; z-index: 2; }
 html body .tm-c .nx a.eq-lk { color: inherit; font-weight: inherit; text-decoration: none; padding: 2px 3px; margin: -2px -3px; border-radius: 3px; transition: background-color .15s; }
 html body .tm-c .nx a.eq-lk:hover { background: rgba(240,178,62,.28); }
 html body :is(.kp1, .es-c) { background: #fff !important; border: 0 !important; box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); }
+/* 23/12/2026 · la ficha del partido sin huecos (ordenador). Resumen: las dos columnas acaban a la misma altura y el último
+   bloque de cada una crece llenándola */
+.bjap > small { flex: 1 0 calc(100% - 24px); }   /* «A una amarilla» siempre en su línea y con aire */
+@media (max-width: 760px) { .bjap { margin-top: 14px; } }
+@media (min-width: 961px) {
+  .fr-grid { align-items: stretch; }
+  .fr-grid > .fr-l, .fr-grid > .fr-r { display: flex; flex-direction: column; gap: 14px; }
+  .fr-grid > div > * { flex: none; margin: 0; }
+  .fr-grid > div > :last-child { flex: 1 0 auto; display: flex; flex-direction: column; }
+  /* Claves en números: anillos, goles previstos y marcadores, tres franjas que se reparten la altura */
+  .fr-grid .claves > .pb { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .fr-grid .claves .rgs { flex: 2 0 auto; min-height: 140px; container-type: size; align-content: center; }
+  .fr-grid .claves .rng { --d: clamp(88px, min(100cqh - 40px, 22cqw), 130px); }
+  .fr-grid .claves .rng svg { width: var(--d); height: var(--d); }
+  .fr-grid .claves .rng b { top: calc(var(--d) / 2 - var(--d) * .155); font-size: calc(var(--d) * .3); }
+  .fr-grid .claves .xg { flex: 1 0 auto; align-content: center; }
+  .fr-grid .claves .pb-foot.mk { flex: 1 0 auto; align-content: center; }
+  .fr-grid .claves .verdict { margin-bottom: 0; }
+  /* la recomendación: si le sobra sitio, crecen sus dos apuestas */
+  .fr-grid .rc-pn:last-child > .rc-card { flex: 1 0 auto; grid-auto-rows: 1fr; }
+  .fr-grid .rc-pn:last-child > .af-go { align-self: flex-start; }
+  /* Once probable: el césped sigue por arriba y por abajo, sin deformarse */
+  .fr-grid .lu-card:last-child > .lu-h { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .fr-grid .lu-card:last-child > .lu-h:not(.lu-only) > svg { flex: 1 0 auto; border-radius: 6px; background: repeating-linear-gradient(90deg, #3b8049 0 8.333%, #3f8a4f 8.333% 16.666%); }
+  .fr-grid .lu-card:last-child > .lu-h:not(.lu-only) > svg rect[fill^="url(#sh"] { display: none; }
+  /* Bajas: las dos columnas igual de altas y «A una amarilla» abajo, a la misma altura */
+  .fr-grid .bj2-p > .bj2 { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .fr-grid .bj2-g { flex: 1 0 auto; grid-template-rows: auto 1fr auto; row-gap: 0; }
+  .fr-grid .bj2-g > .bjt { grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .fr-grid .bj2-g > .bjt > h5 { grid-row: 1; } .fr-grid .bj2-g > .bjt > :is(ul, .bjt-0) { grid-row: 2; align-self: start; }
+  .fr-grid .bj2-g > .bjt > .bjap { grid-row: 3; align-self: start; margin-top: 0; padding-top: 12px; }
+  /* En juego hoy y Cara a cara */
+  .fr-grid .ejh:last-child > .ejh-l { flex: 1 0 auto; grid-auto-rows: 1fr; }
+  .fr-grid .ejh-l:not(:has(> :nth-child(3))) > li { grid-template-columns: 104px minmax(0, 1fr); padding-inline: 18px; }   /* solo uno o dos datos: más grandes */
+  .fr-grid .ejh-l:not(:has(> :nth-child(3))) .ejh-n b { font-size: 46px; } .fr-grid .ejh-l:not(:has(> :nth-child(3))) .ejh-n b:is(.ejh-s, .ejh-x) { font-size: 27px; }
+  .fr-grid .ejh-l:not(:has(> :nth-child(3))) p { font-size: 17px; }
+  .fr-grid .h2x:last-child > .h2x-l { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .fr-grid .h2x:last-child > .h2x-l > li { flex: 1 0 auto; }
+  .fr-grid .h2x:last-child > .h2x-cr { align-self: flex-start; }
+  /* Dónde se decide: la raya y el «Atento a», abajo y a la misma altura en todas */
+  .cx-grid > .cx-c { grid-row: span 4; grid-template-rows: subgrid; row-gap: 8px; align-content: stretch; }
+  .cx-grid > .cx-c > .lx-tag { grid-row: 1; } .cx-grid > .cx-c > p { grid-row: 2; align-self: start; }
+  .cx-grid > .cx-c > .cx-f { grid-row: 3; align-self: end; } .cx-grid > .cx-c > small { grid-row: 4; align-self: start; }
+  .cx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* si son impares, la última a todo el ancho */
+  .cx-grid > .cx-c:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* Cómo puede ir: la última fila siempre llena */
+  .es-grid { display: flex; flex-wrap: wrap; } .es-grid > .es-c { flex: 1 1 210px; min-width: 0; }
+  /* Cómo fue, sin texto: «El mejor del partido» llena su mitad, a la altura del vídeo */
+  .vc-dos > .vc-txt:has(> .mjp:only-child) { display: flex; max-width: none; } .vc-dos:has(> .vc-txt > .mjp:only-child) { align-items: stretch; }
+  .vc-txt > .mjp:only-child { flex: 1; max-width: none; margin: 0; padding: 22px 30px; gap: 34px; grid-template-columns: 148px minmax(0, 1fr); }
+  .vc-txt > .mjp:only-child .mjp-an { width: 148px; height: 148px; } .vc-txt > .mjp:only-child .mjp-an span { width: 116px; height: 116px; font-size: 52px; }
+  .vc-txt > .mjp:only-child .mjp-tx { gap: 6px; } .vc-txt > .mjp:only-child .mjp-tx > b { font: 400 34px/1.12 var(--titular), sans-serif; } .vc-txt > .mjp:only-child .mjp-tx > b a { font: inherit !important; }
+  .vc-txt > .mjp:only-child .mjp-tx em { font-size: 15px; } .vc-txt > .mjp:only-child .mjp-cf { gap: 8px; margin-top: 10px; } .vc-txt > .mjp:only-child .mjp-cf span { padding: 6px 11px; font-size: 15px; }
+  /* Los onces: el campo a su tamaño con tres duelos al lado y el cuarto debajo, a todo el ancho (sin césped vacío ni hueco) */
+  .ax-xi:has(.dl-card) { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto repeat(3, 1fr); gap: 10px 12px; align-items: stretch; }
+  .ax-xi:has(.dl-card) > .ax-duel, .ax-xi:has(.dl-card) .dl-grid { display: contents; }
+  .ax-xi:has(.dl-card) > .ax-pitch { position: static; grid-column: span 5; grid-row: 1 / span 4; display: flex; flex-direction: column; }
+  .ax-xi:has(.dl-card) > .ax-pitch > svg.pitch { flex: 1 0 auto; border-radius: 8px; background: repeating-linear-gradient(180deg, var(--pitch) 0 44px, #2c7346 44px 88px); }
+  .ax-xi:has(.dl-card) > .ax-pitch > svg.pitch > rect:first-of-type { fill: transparent; } .ax-xi:has(.dl-card) > .ax-pitch > svg.pitch .pf { fill: #fff !important; }
+  .ax-xi:has(.dl-card) > .ax-duel > h4 { grid-column: 6 / -1; grid-row: 1; margin-bottom: -4px; }
+  .ax-xi .dl-card { grid-column: 6 / -1; } .ax-xi .dl-card:nth-child(n+4) { grid-column: 1 / -1; }
+  .ax-xi:has(.dl-card) > .ax-duel > .note { grid-column: 1 / -1; margin: 0; }
+  .ax-xi .dl-card { align-content: start; } .ax-xi .dl-b li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; }   /* la barra, debajo del nombre: así cabe entero */
+  .ax-xi .dl-b li > b { grid-area: 1 / 2; align-self: start; } .ax-xi .dl-b li > .dl-bar { grid-column: 1 / -1; } .ax-xi .dl-b ul { gap: 9px; }
+  /* Cómo juega cada uno: etiquetas en dos filas, a todo el ancho */
+  .cj .cj-ch { flex: 1 1 calc(25% - 7px); padding-inline: 10px; text-align: center; }
+  .cj .cj-chs:has(> :nth-child(9)) > .cj-ch { flex-basis: calc(20% - 7px); }
+  .cj .cj-chs:has(> :nth-child(11)) > .cj-ch { flex-basis: calc(16.66% - 7px); }
+  /* A favor y en contra: Balón, Defensa y Disciplina seguidos; el que se abre, a todo el ancho debajo */
+  .ax-af .af-v:not([hidden]) { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 8px; }
+  .ax-af .af-v > * { flex: 0 0 100%; min-width: 0; }
+  .ax-af .af-v > details.af-dd:not([open]) { flex: 0 0 auto; }
+  .ax-af .af-v > details.af-dd[open] { order: 1; }
+  /* Apuestas · «Lo más seguro»: la última fila siempre llena; la barra y la cuota, abajo */
+  .ftab[data-ft="apuestas"] .sc-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .ftab[data-ft="apuestas"] .sc-grid > * { grid-column: span 3; display: flex; flex-direction: column; }
+  .ftab[data-ft="apuestas"] .sc-grid > * > .sc-g { margin-top: auto; }
+  .ftab[data-ft="apuestas"] .sc-grid > :only-child { grid-column: span 12; }
+  .ftab[data-ft="apuestas"] .sc-grid:has(> :nth-child(2):last-child) > * { grid-column: span 6; }
+  .ftab[data-ft="apuestas"] .sc-grid:has(> :nth-child(3):last-child) > *, .ftab[data-ft="apuestas"] .sc-grid:has(> :nth-child(6):last-child) > * { grid-column: span 4; }
+  .ftab[data-ft="apuestas"] .sc-grid:has(> :nth-child(5):last-child) > * { grid-column: span 4; }
+  .ftab[data-ft="apuestas"] .sc-grid:has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 6; }
+  .ftab[data-ft="apuestas"] .sc-grid:has(> :nth-child(7):last-child) > :nth-child(n+5) { grid-column: span 4; }
+  .ftab[data-ft="apuestas"] .sc-grid:has(> :nth-child(9):last-child) > * { grid-column: span 4; }
+  .ftab[data-ft="apuestas"] .sc-grid:has(> :nth-child(10):last-child) > :nth-child(n+5) { grid-column: span 2; }
+  .ftab[data-ft="apuestas"] .sc-grid:has(> :nth-child(11):last-child) > :nth-child(n+9) { grid-column: span 4; }
+  /* Combinadas: nombre y cuota en dos líneas; «Cambiar combinada» a la misma altura en las cuatro */
+  .ftab[data-ft="apuestas"] .sgp > .combo { display: flex; flex-direction: column; }
+  .ftab[data-ft="apuestas"] .sgp > .combo > .cb-body { flex: 1 0 auto; align-content: start; }
+  /* Jugadores: la tabla a todo el ancho */
+  .ftab[data-ft="apuestas"] .pm-list { max-width: none; }
+  .ftab[data-ft="apuestas"] .pm-list li { grid-template-columns: 22px 20px minmax(160px, 260px) minmax(80px, 1fr) 46px 76px; }
+}
+.combo-head.cb-nm { display: grid; gap: 2px; justify-content: start; padding-bottom: 4px; }
 """
 
 CSS_DD = """
@@ -1272,7 +1426,7 @@ def aplicar(html: str, oficial: bool = False) -> str:
     if os.environ.get("TEMA_CRUDO"):      # para probar el tema sobre la página sin tratar
         return html
     # sin idioma declarado el navegador no parte palabras y el justificado deja huecos enormes en columnas estrechas (14/12/2026)
-    extra = "<script>document.documentElement.lang='es'</script>" + FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_PIZARRA}{CSS}{CSS_MOV}{CSS_NAV}{CSS_RACHA}{'' if oficial else CSS_DD}{'' if oficial else CSS_COHER}</style>"
+    extra = "<script>document.documentElement.lang='es'</script>" + FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_PIZARRA + fondo.CSS_FONDO}{CSS}{CSS_MOV}{CSS_NAV}{CSS_RACHA}{'' if oficial else CSS_DD}{'' if oficial else CSS_COHER}</style>"
     if "</head>" in html:
         html = html.replace("</head>", extra + "</head>", 1)
     elif "</style>" in html:      # las páginas no llevan <head>: justo detrás de la hoja de estilos principal

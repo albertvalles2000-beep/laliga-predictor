@@ -204,7 +204,9 @@ JS = r"""<script>
     todos(b, "details.mkf").forEach(d => { d.hidden = false; });
     const d = b.querySelector('details.mkf[data-fam="' + i + '"]');
     marca(b, i);
-    if (d) { d.open = true; d.scrollIntoView({behavior: suave(), block: "start"}); }
+    if (d) { d.open = true; const f = b.closest(".detail");
+      if (window.LabIr && f && window.LabResta) { if (window.__abreDet) window.__abreDet(d); window.LabIr(d, {resta: () => window.LabResta(f)}); }
+      else d.scrollIntoView({behavior: suave(), block: "start"}); }
     const c = b.querySelector('.mk-chip[data-fam="' + i + '"]'), bar = c && c.parentNode;
     if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollTo({left: c.offsetLeft - (bar.clientWidth - c.offsetWidth) / 2, behavior: suave()});
   }

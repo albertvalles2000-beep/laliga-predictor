@@ -476,12 +476,20 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   **«¿Quién más?»**: dos estadios enfrentados, se toca a quien tiene más, diez duelos. **Con amigos** (pedido suyo: «para comparar
   resultados»): cada uno manda su resultado con un enlace de reto y al acabar se ven en la misma tabla; el resultado viaja en el
   enlace (`#reto-…`), sin servidor. Código en `futbol/juegos.py`, `futbol/juegos_pagina.html` y `futbol/juegos_franja.html`.
+  En la Portada, **en pequeño** (23/12/2026: «lo de los juegos tiene que ser más pequeñito»): un rótulo y una franja de 92 px, sin crecer.
   Descartado por «cutre» (no se vuelve a proponer): la tabla de casillas con explicaciones, los bocetos El foco, Cara a cara y
   Segundo palo, y nada con muñecos o siluetas dibujadas. No tenemos fotos de jugadores con licencia. A quien juega no se le
   destripa quién es el escondido.
 - Liga F con fotos en todo (23/12/2026: «sí»): ficha del partido, resumen en vídeo, cabecera de equipo y tarjetas de Equipos
   (`FOTO_CAMPO` y `FOTO_NEUTRA` en `futbol/ligaf_panel.py`). La foto es la del estadio del club; el campo donde se jugó de
   verdad va con la fecha, y solo sale encima de la foto si es ese mismo campo.
+- **Fondo «Cabecera a sangre» (B)** (23/12/2026, elegido entre A «Pizarra azul», B y C «Césped» porque el gris de antes se quedaba casi
+  blanco): arriba, el azul marino de la Portada con el campo a tiza, cortado en diagonal con el filo ámbar; debajo, gris azulado
+  (`#d3dde7`) con la cuadrícula en blanco. En todas las páginas menos la Quiniela (`futbol/fondo.py`); la franja oscura de la Portada
+  acaba en el mismo corte. Lo que se lee sigue en bloques blancos; lo que va suelto sobre el azul, en blanco. No es una web en oscuro.
+- Barra de la ficha y huecos (23/12/2026: «los botones de la barra… quedan raros», «sigue habiendo huecos libres que quedan mal»): todo
+  botón que lleva a un apartado usa `LabIr` (`futbol/tema.py`), que lo deja siempre a 10 px de la barra, marca el botón pulsado y señala el
+  bloque un momento. En la ficha del partido, los bloques de una misma fila acaban a la misma altura.
 - Lo que más le importa de la web (22/12/2026, cuando le propuse secciones nuevas): que vaya **fluida**, que los **datos
   carguen rápido**, que **todo esté sincronizado**, algo de movimiento que mole y que **el motor funcione mejor**, antes que
   enseñar cosas nuevas.

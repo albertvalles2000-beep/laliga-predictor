@@ -2994,7 +2994,10 @@ COL_JS = r"""<script>
       const col = b.closest('.lc-col'), t = b.dataset.t;
       const W = col.closest('.lc-wrap'), s = [...W.querySelectorAll(W.dataset.sec || '.ax > .axc')].find(x => tit(x) === t);
       pon(col, t);
-      if (s) { if (window.__abreDet) window.__abreDet(s); pend = true; scrollTo({top: s.getBoundingClientRect().top + scrollY - 140, behavior: RM ? 'auto' : 'smooth'}); setTimeout(() => { pend = false; }, 900); }
+      if (s) { if (window.__abreDet) window.__abreDet(s); pend = true; const f = s.closest('.detail');
+        if (window.LabIr && f && window.LabResta) window.LabIr(s, {resta: () => window.LabResta(f)});
+        else s.scrollIntoView();
+        setTimeout(() => { pend = false; }, 900); }
       return;
     }
     if (ev.target.closest('.fnav [data-ft="analisis"], .fnav [data-ft="cronica"]')) setTimeout(() => window.LabScroll && window.LabScroll.pide(), 80);

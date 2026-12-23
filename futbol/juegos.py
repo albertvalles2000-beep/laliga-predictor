@@ -369,5 +369,5 @@ def franja_html(url: str) -> str:
     """La franja de «Juegos del día» en la Portada: las dos mitades, cada una con su foto."""
     out = FRANJA.read_text(encoding="utf-8").replace("__URL__", url).replace("__DESDE__", Q.DESDE.isoformat())
     for i, fn in enumerate(("tenerife.jpg", "real-oviedo.jpg")):
-        out = out.replace(f"__F{i}__", fn).replace(f"__E{i}__", fotos.estilo(fn, 2.9, 1.15))
+        out = out.replace(f"__F{i}__", fn).replace(f"__E{i}__", fotos.estilo(fn, 7.5, 2.4))
     return out

@@ -1710,7 +1710,11 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 .pt-lg { display: grid; gap: 34px; min-width: 0; } .pt-lg > section { min-width: 0; }
 .lgb.rc > .stw + .rgrid { margin-top: 18px; }
 /* franja de estadio a todo lo ancho: cabecera, partido de la jornada y accesos; acaba a mitad de los accesos */
-.stage { position: relative; overflow: hidden; color: #fff;
+.stage { position: relative; overflow: hidden; color: #fff; --cs: 9.7vw; }
+/* acaba en el corte inclinado del fondo (futbol/fondo.py): el azul por debajo de las tarjetas y el filo ámbar */
+.stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: #f0b23e;
+  clip-path: polygon(0 calc(100% - 6px), 100% calc(100% - var(--cs) - 6px), 100% calc(100% - var(--cs)), 0 100%); }
+.stage::before { content: ""; position: absolute; inset: 0; pointer-events: none; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cs)), 0 100%);
   background: radial-gradient(ellipse 55% 60% at 12% -10%, rgba(140,196,245,.30), transparent 70%),
     radial-gradient(ellipse 45% 55% at 92% 0%, rgba(140,196,245,.20), transparent 70%),
     linear-gradient(180deg, #0b1825 0%, #10273b 100%); }
@@ -1873,7 +1877,7 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 .cd-t b { font: 700 32px/1 var(--display); font-variant-numeric: tabular-nums; } .cd-t small { font: 600 10.5px var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--sky); }
 @media (max-width: 640px) { .cd { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; } .cd-m { font-size: 21px; } .cd-t span { flex: 1; min-width: 0; } .cd-t b { font-size: 27px; } }
 .lgsel { position: sticky; top: var(--ab, 0px); z-index: 15; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
-  padding: 10px 0; margin: 4px 0 -6px; background: var(--bg); }
+  padding: 10px 0; margin: 4px 0 -6px; background: var(--fondo); }
 /* «Estás viendo» en tres pestañas grandes (opción B de los bocetos, 9/12/2026); al quedarse fijas arriba se encogen */
 .lgsel button { display: grid; gap: 3px; text-align: left; padding: 14px 18px 12px; border: 0; border-bottom: 5px solid var(--c); background: #fff; cursor: pointer;
   box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 6px 18px rgba(18,38,58,.07); transition: transform .15s, background .18s, padding .18s; min-width: 0; }

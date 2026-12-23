@@ -1062,23 +1062,23 @@ VISOR_JS = r"""
         const b = bs[i]; if (b && nav.scrollWidth > nav.clientWidth) nav.scrollTo({left: b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: quieto.matches ? "auto" : "smooth"}); };
       nav.addEventListener("scroll", borde, {passive: true}); borde();
       nav.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; const el = apart[+b.dataset.i][1];
-        marca(+b.dataset.i); el.scrollIntoView({behavior: quieto.matches ? "auto" : "smooth", block: "start"}); });
+        marca(+b.dataset.i);
+        el.querySelectorAll(":scope > details.pl-s").forEach(x => { x.open = true; }); if (window.__abreDet) window.__abreDet(el);
+        if (window.LabIr) window.LabIr(el, {resta: () => nav.offsetHeight}); else el.scrollIntoView(); });
       // El apartado marcado es el último cuyo comienzo ya ha pasado por debajo del menú (la barra de arriba y el propio menú);
       // se recalcula en cada desplazamiento y, tras pulsar un botón, cuando termina el desplazamiento suave
-      let bloq = 0;
       const lee = s => { if (!nav.isConnected || nav.closest("[hidden]")) return -1;
+        const fi = window.LabIr && window.LabIr.fijo(), kf = fi ? apart.findIndex(x => x[1] === fi) : -1;
+        if (kf >= 0) return kf;   // el botón pulsado se queda marcado hasta que la persona se mueve
         const base = nav.getBoundingClientRect().bottom + 24;
         let k = 0; apart.forEach((x, i) => { if (x[1].getBoundingClientRect().top <= base) k = i; });
         const fin = s ? s.vh + s.y >= s.alto - 4 : innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
         return fin ? apart.length - 1 : k; };
       const calcula = () => { const k = lee(); if (k >= 0) marca(k); };
-      const suelta = () => { bloq = 0; calcula(); };
-      window.__jpSc = {lee: s => bloq ? -1 : lee(s), pinta: k => { if (k >= 0) marca(k); }, fin: () => { if (bloq) { clearTimeout(window.__jpT); suelta(); } }};
+      window.__jpSc = {lee, pinta: k => { if (k >= 0) marca(k); }};
       if (!window.__jpReg) { window.__jpReg = 1;   // un solo apunte: atiende a la ficha de jugador que esté montada
         (window.__labSc = window.__labSc || []).push({lee: s => { const j = window.__jpSc; return j ? [j, j.lee(s)] : null; },
-          pinta: d => { if (d) d[0].pinta(d[1]); }});
-        window.addEventListener("scrollend", () => { if (window.__jpSc) window.__jpSc.fin(); }, {passive: true}); }
-      nav.addEventListener("click", () => { bloq = 1; clearTimeout(window.__jpT); window.__jpT = setTimeout(suelta, quieto.matches ? 80 : 1100); });
+          pinta: d => { if (d) d[0].pinta(d[1]); }}); }
       calcula();
     }
   }

@@ -89,7 +89,8 @@ pasar el medidor:
 
 Mide cada texto de la página (también el de las fichas ocultas) contra su fondo y lista los que no llegan a 4,5:1
 (3:1 en letra grande). Tiene que salir «0 tipos» en los cinco paneles. Lo que va sobre foto o degradado no lo mide:
-eso se mira en las capturas.
+eso se mira en las capturas. Lo que va suelto sobre el fondo de la página se mide contra su gris azulado; si es de los que caen sobre el
+azul de arriba (`futbol/fondo.py`), va en blanco y tiene que estar en la lista `AZUL` del medidor.
 
 ## Repaso automático de todas las pantallas
 

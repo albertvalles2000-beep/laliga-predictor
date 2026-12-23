@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-23T09:48:59.553436+01:00",
+ "hecho": "2026-12-23T10:43:21.000927+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -24,17 +24,17 @@
   {
    "nivel": "aviso",
    "donde": "Noticias de Primera",
-   "texto": "Datos de hace 13 h (límite 6 h)."
+   "texto": "Datos de hace 14 h (límite 6 h)."
   },
   {
    "nivel": "aviso",
    "donde": "Noticias de Segunda",
-   "texto": "Datos de hace 13 h (límite 12 h)."
+   "texto": "Datos de hace 14 h (límite 12 h)."
   },
   {
    "nivel": "aviso",
    "donde": "Lista de la quiniela",
-   "texto": "Datos de hace 12 h (límite 12 h)."
+   "texto": "Datos de hace 13 h (límite 12 h)."
   },
   {
    "nivel": "ok",

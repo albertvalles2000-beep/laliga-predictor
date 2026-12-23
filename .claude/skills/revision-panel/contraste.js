@@ -17,13 +17,15 @@ const { chromium } = require('playwright'); const fs = require('fs');
     const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
     const sobre = (a, b) => [0, 1, 2].map(i => a[i] * a[3] + b[i] * (1 - a[3])).concat([1]);
     const fondo = el => { const capas = []; let img = false;
-      for (let n = el; n && n.nodeType === 1; n = n.parentElement) { const s = getComputedStyle(n); if (s.backgroundImage !== 'none') { img = true; break; } const c = px(s.backgroundColor); if (c[3] > 0) { capas.push(c); if (c[3] >= .99) break; } }
+      for (let n = el; n && n.nodeType === 1; n = n.parentElement) { const s = getComputedStyle(n), raiz = n === document.documentElement; if (s.backgroundImage !== 'none' && !raiz) { img = true; break; } const c = px(s.backgroundColor); if (c[3] > 0) { capas.push(c); if (c[3] >= .99) { suelto = raiz; break; } } }
       if (img) return null; let base = [15, 33, 51, 1]; for (const c of capas.reverse()) base = sobre(c, base); return base; };
-    const out = {};
+    // lo suelto sobre el fondo de la página (futbol/fondo.py) se mide contra el gris azulado; solo estos van en blanco, sobre el azul de arriba
+    const AZUL = '.detail > .back, .detail > * > .back, .detail > .note, #t-acaba > p, #t-acaba > p *, #t-acaba > .sub-h *, #como-acaba > section > p, #como-acaba > section > p *, #como-acaba > section > .sub-h *, .ad > .sub-h *, .ad > section > .sub-h *, .pz-h *, .stage *';
+    let suelto = false; const out = {};
     for (const el of document.querySelectorAll('body *')) {
       if (el.closest('svg, script, style, template')) continue;
       if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1)) continue;
-      const s = getComputedStyle(el); const bg = fondo(el); if (!bg) continue;
+      const s = getComputedStyle(el); suelto = false; let bg = fondo(el); if (!bg) continue; if (suelto && lum(px(s.color)) > .5 && el.matches(AZUL)) bg = [18, 38, 58, 1];
       const fg = sobre(px(s.color), bg); const l1 = lum(fg), l2 = lum(bg); const r = (Math.max(l1, l2) + .05) / (Math.min(l1, l2) + .05);
       const grande = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.5 && +s.fontWeight >= 700);
       if (r >= (grande ? 3 : um)) continue;

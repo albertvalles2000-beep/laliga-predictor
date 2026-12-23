@@ -1620,7 +1620,7 @@ h3.apm-ft { margin: 0 0 8px; font: 700 13px var(--display); text-transform: uppe
 .es-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
 .es-c { display: grid; gap: 6px; align-content: start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; }
 .es-p { font: 700 28px var(--display); color: var(--navy); line-height: 1; } .es-c h4 { margin: 0; font: 700 14px var(--display); }
-.es-c p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); } .es-c .lx-cb { grid-column: auto; margin: 0; }
+.es-c p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); } .es-c .lx-cb, .es-c .lx-cbw { grid-column: auto; margin: 0; }
 .ts-grid { display: grid; gap: 0; border-top: 1px solid var(--line); }
 .ts-c { display: grid; grid-template-columns: 54px minmax(80px, 180px) 1fr; gap: 14px; align-items: center; padding: 9px 4px; border-bottom: 1px solid var(--line); }
 .ts-p { font: 700 18px var(--display); color: var(--navy); } .ts-b { height: 8px; background: var(--surface-2); } .ts-b i { display: block; height: 100%; background: var(--navy); }
@@ -2016,7 +2016,7 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 }
 /* Bocetos del repaso (9/12/2026, todo en A) */
 /* Temporada · Cómo puede acabar la liga: barras de puntos */
-.cpl-tras { margin: -4px 0 8px; font: 700 12px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); box-shadow: inset 0 -3px 0 #f0b23e; display: inline-block; padding-bottom: 2px; }
+.cpl-tras { margin: -4px 0 8px; font: 700 12px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); box-shadow: inset 0 -3px 0 #f0b23e; display: inline-block; padding-bottom: 8px; }
 .cpl-corta { display: none; } @media (max-width: 760px) { .cpl-larga { display: none; } .cpl-corta { display: inline; } }
 .box.cpls { padding: 12px 16px 8px; }
 .cpl-k { display: flex; justify-content: center; gap: 18px; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
@@ -2093,7 +2093,10 @@ th small.st-pp { display: block; margin-top: 1px; font: 500 9.5px/1.1 var(--disp
 .xg-r b { font: 700 14px var(--display); color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .xg-b { position: relative; height: 12px; background: #eef2f6; } .xg-b i { position: absolute; left: 0; top: 0; bottom: 0; box-shadow: inset 0 0 0 1px rgba(18,38,58,.15); }
 .xg-r em { font: 400 20px/1 var(--titular, "Anton", sans-serif); font-style: normal; color: var(--navy); text-align: right; }
-.claves .pb-foot.mk { border-top: 1px solid var(--line); }
+.claves .pb-foot.mk { border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px 0 2px; }
+.claves .mk3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.claves .mk3 > div { display: grid; justify-items: center; gap: 3px; padding: 9px 4px 8px; background: var(--surface-2, #f1f4f8); }
+.claves .mk3 b { font: 400 25px/1 var(--titular, "Anton", sans-serif); color: var(--navy); white-space: nowrap; } .claves .mk3 span { font: 700 12px var(--display); color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) {
   .rng .fg { animation: rg-llena 1.2s cubic-bezier(.3,.8,.3,1) backwards .25s; }
   .rng:nth-child(2) .fg { animation-delay: .35s; } .rng:nth-child(3) .fg { animation-delay: .45s; } .rng:nth-child(4) .fg { animation-delay: .55s; }
@@ -3206,6 +3209,7 @@ def prob_block(home, away, h, dr, a, lh, la, g, scores, odds, top, bar: bool = T
                      f"<em>{f'{float(v):.1f}'.replace('.', ',')}</em></div>" for t, v in ((home, lh), (away, la)))
         t_html = f"<div class='rgs'>{rgs}</div><div class='xg'><span class='xg-k'>Goles previstos</span>{xg}</div>"
     sc = " · ".join(f"<span class='nw'><b>{e(x)}</b>\u00a0{pct(v)}</span>" for x, v in scores)   # el % no se queda solo en el móvil
+    sc3 = "".join(f"<div><b>{e(x)}</b><span>{pct(v)}</span></div>" for x, v in scores)   # en «Claves», tres casillas (23/12/2026)
     pick = ""
     if top is not None and not _sin_mercados():
         # formato A «Raya ámbar» (elegido el 18/12/2026 entre cuatro: el verde claro «parecía anticuado»)
@@ -3213,7 +3217,8 @@ def prob_block(home, away, h, dr, a, lh, la, g, scores, odds, top, bar: bool = T
                 f"<button type='button' class='go-tab pb-go' data-go='apuestas'>Ver las apuestas <i aria-hidden='true'>→</i></button></div>")
     return f"""<div class="pb">{bar1x2(home, away, (h, dr, a), fav=k) if bar else ''}
 {f'<div class="pb-tiles">{t_html}</div>' if bar else t_html}
-<div class="pb-foot{'' if bar else ' mk'}"><span>Marcadores más probables: {sc}</span><span>{e(odds)}</span></div>{pick}</div>"""
+{f'<div class="pb-foot"><span>Marcadores más probables: {sc}</span><span>{e(odds)}</span></div>' if bar else
+ f'<div class="pb-foot mk"><span class="xg-k">Marcadores más probables</span><div class="mk3">{sc3}</div>' + (f'<span>{e(odds)}</span>' if odds else '') + '</div>'}{pick}</div>"""
 
 
 def match_banner(home: str, away: str, center: str, sub: str = "") -> str:
@@ -4742,6 +4747,7 @@ ST_NAV_JS = """<script>(() => {   // el apartado que se lee se marca en el índi
     const b = as[i]; if (b && nav.scrollWidth > nav.clientWidth) nav.scrollTo({left: b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: quieto.matches ? "auto" : "smooth"}); };
   const v = nav.closest(".view");
   const lee = s => { if (!v || v.hidden) return -1;
+    const fi = window.LabIr && window.LabIr.fijo(), kf = fi ? secs.indexOf(fi) : -1; if (kf >= 0) return kf;
     const base = nav.getBoundingClientRect().bottom + 24; let k = 0; secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= base) k = i; });
     const fin = s ? s.vh + s.y >= s.alto - 4 : innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
     return fin ? as.length - 1 : k; };
@@ -4749,6 +4755,9 @@ ST_NAV_JS = """<script>(() => {   // el apartado que se lee se marca en el índi
   const calcula = () => { raf = 0; pinta(lee()); };
   const pide = () => { if (!raf) raf = requestAnimationFrame(calcula); };
   (window.__labSc = window.__labSc || []).push({lee, pinta}); addEventListener("hashchange", () => setTimeout(pide, 120)); document.addEventListener("click", () => setTimeout(pide, 150));
+  nav.addEventListener("click", ev => { const a = ev.target.closest("a"), k = as.indexOf(a), el = secs[k];
+    if (!el || !window.LabIr || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault(); marca(k); window.LabIr(el, {resta: () => nav.offsetHeight}); });
   pide();
 })();</script>"""
 
@@ -6488,7 +6497,9 @@ def lineup_stadium_svg(home: str, away: str, xi: dict, names: dict, formation: d
         g.append(f"<a href='#j/{_pid(q['pid'])}' class='lu-a'><g><title>{e(q['name'] + lu_titulo(q['name'], inc, q['sd']))} · ver su ficha</title><path d='{shirt}' transform='translate({x:.0f} {y:.0f}) scale(1.25)' fill='{q['fill']}' "
                  f"stroke='rgba(0,0,0,.55)' stroke-width='1'/>{lu_marcas(q['name'], x, y, inc, 1.25, q['sd'])}<text x='{x:.0f}' y='{y + q['dy']:.0f}' text-anchor='middle' class='lu-n{' sm' if len(short) > 9 else ''}'>{e(short)}</text></g></a>")
     # solo el césped (sin gradas): ocupa menos y los nombres se leen mejor
-    return base.replace('viewBox="0 0 1000 600"', 'viewBox="146 66 708 468"').replace("</svg>", "".join(g) + "</svg>")
+    # «meet»: si el campo se estira para igualar la columna de al lado, el césped sigue por fuera y no se recorta
+    return (base.replace('viewBox="0 0 1000 600"', 'viewBox="146 66 708 468"').replace('preserveAspectRatio="xMidYMid slice"', 'preserveAspectRatio="xMidYMid meet"')
+            .replace("</svg>", "".join(g) + "</svg>"))
 
 
 class _Names:
@@ -8187,7 +8198,7 @@ def sgp_html(lst: list[dict], gid: str | None = None, mid: str = "", home: str =
         legs = "".join(f"<div class='leg'><span>{e(_leg_vis(l, home, away))}</span>"
                        f"<span class='num'>{nivel_p(l['prob'])}{_leg_x(_sel_label(l['market'], l['outcome'])) if gid else ''}</span></div>"
                        for l in cb["legs"])
-        out.append(f"""<div class="combo"{f' data-lad="{gid}" data-lo="{cb["tramo"][0]}" data-hi="{cb["tramo"][1]}" data-name="{e(cb["perfil"])}"' if gid else ''}><div class="cb-body"><div class="combo-head"><span class="eyebrow">{e(cb['perfil'])} · cuota entre {_c(cb['tramo'][0])} y {_c(cb['tramo'][1])}</span></div>
+        out.append(f"""<div class="combo"{f' data-lad="{gid}" data-lo="{cb["tramo"][0]}" data-hi="{cb["tramo"][1]}" data-name="{e(cb["perfil"])}"' if gid else ''}><div class="cb-body"><div class="combo-head cb-nm"><span class="eyebrow">{e(cb['perfil'])}</span><span class="eyebrow">Cuota entre {_c(cb['tramo'][0])} y {_c(cb['tramo'][1])}</span></div>
   <div class="combo-head"><span class="big">{nivel_p(cb['prob'])}</span></div>
   {legs}{_mine(cb.get('prob_modelo', cb['prob']), False, mid, " + ".join(_sel_label(l['market'], l['outcome']) for l in cb['legs']), "crear_apuesta", STAKE_W.get(cb['perfil'], 0.5), cb['odds'])}</div>{_cb_ctl(gid)}</div>""")
     return "<div class='sgp'>" + "".join(out) + "</div>"
@@ -9457,23 +9468,22 @@ document.addEventListener("click", ev => {
   const go = ev.target.closest(".go-tab"); if (!go) return;
   const d = go.closest(".detail"); const t = d && d.querySelector('.fnav button[data-ft="' + go.dataset.go + '"]');
   if (t) {
-    t.click(); window.LabFtTop(d, true);
+    t.click();
     // con data-sec (orden nuevo de la ficha, 20/12/2026): baja arriba del todo de esa sección de la pestaña
     const sec = go.dataset.sec && d.querySelector('.ftab:not([hidden]) ' + go.dataset.sec);
-    if (sec) {
-      const abh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ab-h")) || 0, nav = d.querySelector(".fnav");
-      const y = scrollY + sec.getBoundingClientRect().top - abh - (nav ? nav.offsetHeight : 0) - 8;
-      setTimeout(() => scrollTo({top: Math.max(0, y), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}), 30);
-    }
+    if (window.LabIx) window.LabIx.refresca();
+    if (sec && window.LabIr) window.LabIr(sec, {resta: () => window.LabResta(d)});
+    else window.LabFtTop(d, true);
   }
 });
+window.LabResta = d => { const f = d.querySelector(":scope > .fnav"), ix = d.querySelector(":scope > .ix-w"); return (f ? f.offsetHeight : 0) + (ix ? ix.offsetHeight : 0); };
 // la barra de secciones se queda fija al bajar y enseña los dos escudos, los nombres y la hora o el marcador
 window.LabFtTop = (d, force) => {
   const nav = d.querySelector(".fnav"), tab = d.querySelector(".ftab:not([hidden])"); if (!nav || !tab) return;
   if (!force && !nav.classList.contains("stuck")) return;
-  const abh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ab-h")) || 0;
-  const y = scrollY + tab.getBoundingClientRect().top - abh - nav.offsetHeight - 8;
-  scrollTo({top: Math.max(0, y), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  if (window.LabIx) window.LabIx.refresca();
+  if (window.LabIr) window.LabIr(tab, {resta: () => window.LabResta(d), senal: false});
+  else tab.scrollIntoView();
 };
 (() => {
   const mini = d => {
