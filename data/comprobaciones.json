@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-23T10:43:21.000927+01:00",
+ "hecho": "2026-12-23T11:43:43.060421+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -24,27 +24,37 @@
   {
    "nivel": "aviso",
    "donde": "Noticias de Primera",
-   "texto": "Datos de hace 14 h (límite 6 h)."
+   "texto": "Datos de hace 15 h (límite 6 h)."
   },
   {
    "nivel": "aviso",
    "donde": "Noticias de Segunda",
-   "texto": "Datos de hace 14 h (límite 12 h)."
+   "texto": "Datos de hace 15 h (límite 12 h)."
   },
   {
    "nivel": "aviso",
    "donde": "Lista de la quiniela",
-   "texto": "Datos de hace 13 h (límite 12 h)."
+   "texto": "Datos de hace 14 h (límite 12 h)."
   },
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las 65 bajas registradas tienen su fuente."
+   "texto": "Las 64 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
    "texto": "Las 39 bajas registradas tienen su fuente."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Primera",
+   "texto": "Ninguna baja repetida (64)."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Segunda",
+   "texto": "Ninguna baja repetida (39)."
   },
   {
    "nivel": "aviso",
@@ -105,6 +115,16 @@
    "nivel": "ok",
    "donde": "Segunda",
    "texto": "Ninguna combinada por jugar lleva hándicap asiático."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Primera",
+   "texto": "Un jugador con dos nombres en ESPN, unido por su identificador: 3 («Javi Guerra» / «Javier Guerra» (Valencia); «Nizar El Jmili» / «Nizar El Jmili Ben Hamou» (Villarreal); «Pedro Felipe» / «Pedro Felipe » (Racing))."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Segunda",
+   "texto": "Un jugador con dos nombres en ESPN, unido por su identificador: 1 («Ignacio Martín» / «Nacho Martínez» (Sporting Gijón))."
   },
   {
    "nivel": "ok",

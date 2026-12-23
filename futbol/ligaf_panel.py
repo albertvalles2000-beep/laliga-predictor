@@ -483,7 +483,7 @@ def portada_datos(M: pd.DataFrame, ps: pd.DataFrame, md_def: int) -> dict:
     if jug.empty:
         return out
     try:
-        agg = ps[ps.match_id.isin(set(jug.match_id))].sort_values("match_id").groupby("player_id").agg(
+        agg = nombres.un_nombre(ps[ps.match_id.isin(set(jug.match_id))]).sort_values("match_id").groupby("player_id").agg(
             player=("player", "last"), team=("team", "last"), goals=("totalGoals", "sum"), assists=("goalAssists", "sum"),
             mins=("minutes", "sum"), pj=("minutes", lambda v: int((v > 0).sum())))
         top = agg.sort_values(["goals", "assists", "mins", "player"], ascending=[False, False, True, True]).head(5)
@@ -1109,7 +1109,7 @@ def team_page(R, M, t, tab, ps: pd.DataFrame) -> str:
     n = 1
     plant_cap = ""
     # la plantilla (las que han jugado esta temporada, de las actas de ESPN)
-    g = ps[ps.team == t]
+    g = nombres.un_nombre(ps[ps.team == t])
     if not g.empty:
         a = g.groupby("player_id").agg(j=("player", "last"), pj=("match_id", "nunique"), tit=("starter", "sum"), mins=("minutes", "sum"),
                                        goles=("totalGoals", "sum"), asis=("goalAssists", "sum"), pos=("pos", list))
@@ -1204,7 +1204,7 @@ def jugadoras_data(M, ps: pd.DataFrame) -> dict:
     """Lo que necesita la ficha de cada jugadora (se monta en el navegador al abrirla)."""
     info = M.set_index("match_id")
     out = {}
-    for pid, g in ps.groupby("player_id"):
+    for pid, g in nombres.un_nombre(ps).groupby("player_id"):
         if not pid:
             continue
         g = g.assign(d=g.match_id.map(info.date)).sort_values("d")

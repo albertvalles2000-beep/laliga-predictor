@@ -163,6 +163,7 @@ def parecidos(a: str, b: str) -> bool:
 
 
 _PLANTILLA: dict[tuple[str, str], dict[str, str]] = {}
+_PLANTILLA_ID: dict[tuple[str, str], dict[str, str]] = {}      # lo mismo, con el identificador de cada nombre
 
 
 def plantilla(team: str, db_path=None) -> dict[str, str]:
@@ -174,25 +175,27 @@ def plantilla(team: str, db_path=None) -> dict[str, str]:
         try:
             con = sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True)
             try:
-                filas = con.execute("SELECT DISTINCT player FROM player_stats WHERE team = ? AND substr(match_id, 1, 7) = "
+                filas = con.execute("SELECT DISTINCT player, player_id FROM player_stats WHERE team = ? AND substr(match_id, 1, 7) = "
                                     "(SELECT max(substr(match_id, 1, 7)) FROM player_stats)", (team,)).fetchall()
             finally:
                 con.close()
         except sqlite3.Error:
             return {}
-        _PLANTILLA[clave] = {norm(n): n for n, in filas if n}
+        _PLANTILLA[clave] = {norm(n): n for n, _ in filas if n}
+        _PLANTILLA_ID[clave] = {norm(n): str(i) for n, i in filas if n and i}
     return _PLANTILLA[clave]
 
 
 def es_repetida(equipo: str, a: str, b: str, db_path=None) -> bool:
     """¿Dos nombres de baja del mismo equipo son la misma persona? `parecidos` y que no sean dos fichas distintas de la
-    plantilla."""
-    if not parecidos(a, b):
-        return False
+    plantilla (ESPN a veces da dos nombres al mismo identificador: «Javi Guerra» / «Javier Guerra» sí es uno)."""
     if norm(a) == norm(b):
         return True
     p = plantilla(canonical(equipo), db_path)
-    return not (norm(a) in p and norm(b) in p)
+    if norm(a) in p and norm(b) in p:
+        ids = _PLANTILLA_ID.get((str(db_path or config.DB_PATH), canonical(equipo)), {})
+        return ids.get(norm(a)) is not None and ids.get(norm(a)) == ids.get(norm(b))
+    return parecidos(a, b)
 
 
 def add(team: str, player: str, pos: str, importance: str, fuente: str | None = None, motivo: str | None = None,

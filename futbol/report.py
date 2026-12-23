@@ -3919,7 +3919,7 @@ def leaders_html(matches: pd.DataFrame) -> str:
     out = ""
     try:
         ps = db.load_table("player_stats")
-        ps = ps[ps.match_id.isin(set(played.match_id))]
+        ps = nombres.un_nombre(ps[ps.match_id.isin(set(played.match_id))])
         def top(col, title, unit):
             q = ps.assign(pid=ps.player_id.fillna(ps.player)).sort_values("match_id")
             # mismo orden que en Estadísticas: a igualdad, más goles, más asistencias y menos minutos
@@ -4581,7 +4581,7 @@ def liga_cifras(matches: pd.DataFrame) -> dict:
         at = max(gf, key=lambda t: gf[t]); out["ataque"] = (at, gf[at])
     try:
         ps = db.load_table("player_stats")
-        ps = ps[ps.match_id.isin(set(pl.match_id))]
+        ps = nombres.un_nombre(ps[ps.match_id.isin(set(pl.match_id))])
         out["usados"] = int(ps[ps.minutes.fillna(0) > 0].assign(pid=ps.player_id.fillna(ps.player)).pid.nunique())
         g = ps.assign(pid=ps.player_id.fillna(ps.player)).sort_values("match_id").groupby("pid").agg(player=("player", "last"), v=("totalGoals", "sum"), a_=("goalAssists", "sum"), mn_=("minutes", "sum"))
         g = g.sort_values(["v", "a_", "mn_", "player"], ascending=[False, False, True, True])
@@ -4619,7 +4619,7 @@ def estadisticas_html(matches: pd.DataFrame) -> str:
     ptab = gtab = ""
     try:
         ps = db.load_table("player_stats")
-        ps = ps[ps.match_id.isin(set(pl.match_id))].copy()
+        ps = nombres.un_nombre(ps[ps.match_id.isin(set(pl.match_id))])
         ps["date"] = ps.match_id.map(dict(zip(pl.match_id, pl.date)))
         ps = ps.sort_values("date")
         ps["pj"] = (ps.minutes.fillna(0) > 0).astype(int)
@@ -5064,7 +5064,7 @@ def team_facts(team: str, before, venue: str = "") -> list[str]:
         ids = set(m[(m.season == cur) & m.played & ((m.home == team) | (m.away == team)) & (m.date < pd.Timestamp(before))].match_id)
         from . import fichajes as _fc
         suyos = nombres.un_nombre(ps[ps.match_id.isin(ids) & (ps.team == team)])
-        gs = suyos[~suyos.player.isin(_fc.se_fue(team))].groupby("player").totalGoals.sum().sort_values(ascending=False)
+        gs = suyos[~suyos.player.isin(nombres.unificados(team, _fc.se_fue(team)))].groupby("player").totalGoals.sum().sort_values(ascending=False)
         if len(gs) and gs.iloc[0] >= 2:
             facts.append((2.1, f"Su máximo goleador: {gs.index[0]}, con {int(gs.iloc[0])} goles"))
     except Exception:
@@ -7840,7 +7840,7 @@ def portada_json(md: int) -> None:
         scorers, assisters = [], []
         try:
             ps = db.load_table("player_stats")
-            ps = ps[ps.match_id.isin(set(pl.match_id))]
+            ps = nombres.un_nombre(ps[ps.match_id.isin(set(pl.match_id))])
             ps = ps.sort_values("match_id")
             agg = ps.groupby("player_id").agg(player=("player", "last"), team=("team", "last"), goals=("totalGoals", "sum"),
                                               assists=("goalAssists", "sum"), shots=("totalShots", "sum"), mins=("minutes", "sum"),
@@ -9112,9 +9112,10 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
             _pos_r = ((float(t.loc["home", "possessionPct"]), float(t.loc["away", "possessionPct"]))
                       if t is not None and "home" in t.index and "away" in t.index else None)
             body.insert(1 if d else 0, previsto_real_html(r, E, _pos_r))
-            jp = db.query("SELECT jugador, market, prob, result, created_at, match_id FROM player_preds WHERE kind='live' AND match_id=? AND result IS NOT NULL", (r.match_id,))
+            jp = db.query("SELECT player_id, jugador, market, prob, result, created_at, match_id FROM player_preds WHERE kind='live' AND match_id=? AND result IS NOT NULL", (r.match_id,))
             if not jp.empty:
-                jp = pre_kickoff(jp, matches).sort_values("created_at").drop_duplicates(["jugador", "market"], keep="last")
+                jp = pre_kickoff(jp, matches).sort_values("created_at")
+                jp = jp.assign(_q=jp.player_id.fillna(jp.jugador)).drop_duplicates(["_q", "market"], keep="last")
                 from .player_markets import SHORT as lab
                 top = jp[jp.result != "void"].sort_values("prob", ascending=False).groupby("market").head(3)
                 li = "".join(f"<li><span class='{ 'res-win' if x.result == 'win' else 'res-lose' }'>{'✓' if x.result == 'win' else '✗'}</span> "
@@ -9996,6 +9997,24 @@ def save_snapshot(res: dict) -> None:
         print(f"[aviso] no se guardó la instantánea del panel: {ex}")
 
 
+def _nombres_instantanea(res: dict, an) -> None:
+    """La predicción guardada puede llevar el nombre que ESPN daba a un jugador en su último partido: se le pone el suyo
+    («Javier Guerra», no «Javi Guerra»), sin tocar ningún número (23/12/2026)."""
+    al = nombres.alias()
+    try:
+        J = res.get("players")
+        if al and J is not None and "jugador" in J:
+            T_ = res["target"].set_index("match_id") if "target" in res else None
+            eq = lambda m, s: "" if T_ is None or m not in T_.index else T_.home[m] if s == "home" else T_.away[m]
+            lado = "team_side" if "team_side" in J else "side"
+            res["players"] = J.assign(jugador=[al.get((eq(m, s), n), n) for m, s, n in zip(J.match_id, J[lado], J.jugador)])
+        if an is not None:
+            from .analysis import _un_nombre_por_id
+            _un_nombre_por_id(an, db.load_table("player_stats"))
+    except Exception as ex:
+        print(f"[aviso] nombres de la predicción guardada: {ex}")
+
+
 def snapshot_is_current() -> bool:
     """¿La instantánea del panel corresponde a la última predicción en vivo guardada?"""
     import pickle
@@ -10039,6 +10058,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
             snap = pickle.load(fh)
         res = snap["res"]
         LAST.update(snap["last"])
+        _nombres_instantanea(res, LAST.get("an"))
         if "target" in res:   # la instantánea puede ser anterior a algún resultado
             done = set(matches[matches.played].match_id)
             res["target"] = res["target"][~res["target"].match_id.isin(done)]

@@ -101,20 +101,21 @@ def _prep(matches: pd.DataFrame) -> dict:
         ult = set(mc[(mc.home == t) | (mc.away == t)].sort_values("date").tail(6).match_id)
         s = ps[(ps.team == t) & ps.match_id.isin(ult) & (ps.minutes > 0)]
         activos[t] = set(s.player_id)
-    out = {"ps": ps, "activos": activos}
+    out = {"ps": N.un_nombre(ps), "activos": activos}
     _CACHE["prep"] = (key, out)
     return out
 
 
 def _bajas(bj: list, team: str) -> dict:
-    return {_norm(b.get("jugador")): b for b in (bj or []) if b.get("equipo") == team}
+    al = N.alias()      # las bajas pueden traer la otra forma del nombre
+    return {_norm(al.get((team, b.get("jugador")), b.get("jugador"))): b for b in (bj or []) if b.get("equipo") == team}
 
 
 def _goleador(P: dict, team: str, bj: list):
     """(el máximo goleador disponible del equipo, el que lo era y es baja o None)."""
     ps = P["ps"]
     from . import fichajes
-    x = ps[(ps.team == team) & ~ps.player.isin(fichajes.se_fue(team))]
+    x = ps[(ps.team == team) & ~ps.player.isin(N.unificados(team, fichajes.se_fue(team)))]
     if x.empty:
         return None, None
     g = x.groupby("player_id").agg(player=("player", "last"), goles=("totalGoals", "sum"), asis=("goalAssists", "sum"),
@@ -137,7 +138,7 @@ def _portero(P: dict, team: str, bj: list):
     """(el portero que jugará, el titular si es baja o None): el de más minutos que no sea baja."""
     ps = P["ps"]
     from . import fichajes
-    x = ps[(ps.team == team) & ~ps.player.isin(fichajes.se_fue(team))]
+    x = ps[(ps.team == team) & ~ps.player.isin(N.unificados(team, fichajes.se_fue(team)))]
     ids = set(x[x.pos == "G"].player_id)
     if not ids:
         return None, None

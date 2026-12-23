@@ -71,6 +71,8 @@ def calcular_forma(matches: pd.DataFrame, cuantos: int = 10) -> list:
     if not filas:
         return []
     D = pd.DataFrame(filas, columns=["pid", "player", "team", "mid", "date", "j", "nota", "cifras", "home", "away", "gh", "ga"])
+    al = nombres.alias()      # después de sacar las notas (van por nombre): un solo nombre por jugador
+    D["player"] = [al.get((t, n), n) for t, n in zip(D.team, D.player)]
     ult2 = {}
     for t in eqs:
         ult2[t] = set(p[(p.home == t) | (p.away == t)].match_id.tail(2))

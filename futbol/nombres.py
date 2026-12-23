@@ -40,6 +40,31 @@ def un_nombre(ps):
     return out
 
 
+_ALIAS: dict = {}
+
+
+def alias() -> dict:
+    """{(equipo, nombre): nombre único} de la liga activa, solo los que cambian: para lo que llega solo con el nombre (la
+    narración de `pbp_shots`, las bajas). Se calcula una vez por proceso y liga; si no se puede leer, {}."""
+    try:
+        from . import config, db
+        if config.LIGA not in _ALIAS:
+            ps = db.query("SELECT match_id, team, player, player_id FROM player_stats")
+            x = ps.assign(uno=un_nombre(ps).player).dropna(subset=["team", "player", "uno"])
+            # dos fichas distintas con un mismo nombre: si no van a parar al mismo, ese nombre no se toca
+            g = x.groupby(["team", "player"]).uno.agg(["first", "nunique"])
+            _ALIAS[config.LIGA] = {(t, p): u for (t, p), u, k in zip(g.index, g["first"], g["nunique"]) if k == 1 and u != p}
+        return _ALIAS[config.LIGA]
+    except Exception:
+        return {}
+
+
+def unificados(team: str, xs) -> set:
+    """Los mismos nombres de un equipo, cada uno con su nombre único."""
+    al = alias()
+    return {al.get((team, x), x) for x in xs}
+
+
 # Nombre con el que LaLiga presenta a cada club (no el legal entero): va en las cabeceras de equipo y de partido, las
 # tarjetas de Equipos y el buscador (decidido el 10/12/2026). En tablas, listados y el móvil, el corto; en los textos,
 # como se habla. Los que no están aquí se quedan como están (Celta B, Real Sociedad B…).

@@ -104,12 +104,25 @@ class Analyzer:
                 "banda": side(self.pos.get(pid)), "minutos_ponderados": round(self.mins.get(pid, 0.0)),
                 **{s: round(self.per90(pid, s), 3) for s in RATES}}
 
+    def _fuera(self, team: str, exclude: set | None):
+        """¿Es baja? Función (id) -> bool: por el nombre tal cual o por ser la misma persona con otro nombre."""
+        if not exclude:
+            return lambda k: False
+        from . import bajas, nombres
+        ex = set(exclude) | nombres.unificados(team, exclude)
+        bajo = {x.lower() for x in ex}
+
+        def fuera(k) -> bool:
+            n = str(self.name.get(k, str(k)))
+            return n.lower() in bajo or any(bajas.es_repetida(team, x, n) for x in ex)
+        return fuera
+
     def probable_xi(self, team: str, exclude: set | None = None) -> list:
         """Los 11 habituales: más titularidades (×0,85 por partido), sin las bajas conocidas. Para la variable
         regulars_out; el once que se enseña y con el que se predice es once_probable()."""
         st = self.starts[team]
-        ex = {x.lower() for x in (exclude or set())}
-        cand = [k for k in sorted(st, key=lambda k: -st[k]) if self.name.get(k, str(k)).lower() not in ex]
+        fuera = self._fuera(team, exclude)
+        cand = [k for k in sorted(st, key=lambda k: -st[k]) if not fuera(k)]
         return cand[:11]
 
     def once_probable(self, team: str, exclude: set | None = None) -> list:
@@ -119,8 +132,8 @@ class Analyzer:
         last = self.played_last.get(team)
         w = {k: (rec.get(k, 0.0) + ONCE_HABITUAL * v) * (ONCE_AUSENTE if last is not None and k not in last else 1.0)
              for k, v in hab.items()}
-        ex = {x.lower() for x in (exclude or set())}
-        cand = [k for k in sorted(w, key=lambda k: -w[k]) if self.name.get(k, str(k)).lower() not in ex]
+        fuera = self._fuera(team, exclude)
+        cand = [k for k in sorted(w, key=lambda k: -w[k]) if not fuera(k)]
         gk = [k for k in cand if self.pos.get(k) == "G"]
         campo = [k for k in cand if self.pos.get(k) != "G"]
         return (gk[:1] + campo[:10]) if gk else cand[:11]
@@ -355,6 +368,7 @@ def build(ps: pd.DataFrame, tb: pd.DataFrame, matches: pd.DataFrame, lineups: di
         with path.open("wb") as fh:
             pickle.dump({"key": key, "F": F, "an": an, "PR": PR}, fh, protocol=pickle.HIGHEST_PROTOCOL)
     an.sin_dato = sin_dato(tb, matches)
+    _un_nombre_por_id(an, ps)
     for lu in (lineups or {}).values():   # debutantes sin partidos: el once confirmado trae su nombre
         for pid, nm in (lu.get("names") or {}).items():
             an.name.setdefault(pid, nm)
@@ -363,6 +377,19 @@ def build(ps: pd.DataFrame, tb: pd.DataFrame, matches: pd.DataFrame, lineups: di
     if player_rows:
         return F_all, an, pd.concat([PR, PRp], ignore_index=True)
     return F_all, an
+
+
+def _un_nombre_por_id(an: "Analyzer", ps: pd.DataFrame) -> None:
+    """A los jugadores que ESPN nombra de dos maneras, el nombre único (el de su equipo más reciente)."""
+    from .nombres import un_nombre
+    con = ps.dropna(subset=["player_id", "player"])
+    n = con.groupby("player_id").player.nunique()
+    x = con[con.player_id.isin(set(n[n > 1].index))]
+    if x.empty:
+        return
+    for pid, nm in un_nombre(x).sort_values("match_id").groupby("player_id").player.last().items():
+        if pid in an.name:
+            an.name[pid] = nm
 
 
 # de qué columna de ESPN sale cada dato de estilo

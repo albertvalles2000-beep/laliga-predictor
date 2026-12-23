@@ -29,12 +29,13 @@ def _cid(team: str) -> str:
 
 
 def _cargar() -> pd.DataFrame:
+    from .nombres import un_nombre
     partes = []
     for liga, path in LIGAS.items():
         if not path.exists():
             continue
         with sqlite3.connect(path) as con:
-            ps = pd.read_sql("SELECT * FROM player_stats", con)
+            ps = un_nombre(pd.read_sql("SELECT * FROM player_stats", con))      # un nombre por jugador, liga a liga
             m = pd.read_sql("SELECT match_id, season, date, home, away, fthg, ftag, hst, ast FROM matches", con)
         partes.append(ps.merge(m, on="match_id", how="left").assign(liga=liga))
     D = pd.concat(partes, ignore_index=True) if partes else pd.DataFrame()

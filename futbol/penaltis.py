@@ -12,7 +12,7 @@ from html import escape as e
 
 import pandas as pd
 
-from . import db
+from . import db, nombres
 
 _CACHE: dict = {}
 
@@ -34,6 +34,8 @@ def _tabla() -> pd.DataFrame:
             p = db.query("SELECT s.match_id, s.season, s.team, s.jugador, s.minuto, s.resultado, m.date, m.home, m.away "
                          "FROM pbp_shots s JOIN matches m USING(match_id) WHERE s.situacion='penalti'")
             p["date"] = pd.to_datetime(p.date, errors="coerce")
+            al = nombres.alias()      # un solo nombre por jugador (23/12/2026)
+            p["jugador"] = [al.get((t, j), j) for t, j in zip(p.team, p.jugador)]
             _CACHE["t"] = p.sort_values(["date", "minuto"])
         except Exception:
             _CACHE["t"] = pd.DataFrame()
@@ -46,7 +48,7 @@ def _plantilla(team: str, season: str) -> set:
         try:
             x = db.query("SELECT DISTINCT p.player FROM player_stats p JOIN matches m USING(match_id) "
                          "WHERE p.team=? AND m.season=? AND p.minutes > 0", (team, season))
-            _CACHE[k] = set(x.player)
+            _CACHE[k] = nombres.unificados(team, x.player)
         except Exception:
             _CACHE[k] = set()
     return _CACHE[k]
@@ -93,7 +95,6 @@ def _de_l(g: int, tot: int) -> str:
 
 def _fila(o: dict, team: str, jl, i: int, etq: str) -> str:
     """Una fila de lanzador: nombre, los últimos penaltis en balones (relleno gol, cruz fallo) y «N de M»."""
-    from . import nombres
     bolas = "".join(f"<i class='pn-b {RES.get(r, ('', 'x'))[1]}' title='{e(RES.get(r, (r, ''))[0])}"
                     f"{f' en el {m}&#39;' if m else ''} contra {e(nombres.el(riv))}'></i>"
                     for r, m, riv, _ in o["t"])
@@ -117,7 +118,7 @@ def resumen(team: str, season: str, jl) -> str:
         o = L[0]
         return f"Penaltis: esta temporada aún no ha tirado ninguno; la pasada, {jl(o['n'], team)}, {_de_l(o['g'], o['tot'])}."
     from . import fichajes
-    idos = fichajes.se_fue(team)          # la frase habla de quien sigue; si se han ido todos, del que más tiró
+    idos = nombres.unificados(team, fichajes.se_fue(team))          # la frase habla de quien sigue; si se han ido todos, del que más tiró
     o = max([z for z in este if z["n"] not in idos] or este, key=lambda z: (z["tot"], z["g"]))
     s = f"Penaltis: {jl(o['n'], team)}, {_de_l(o['g'], o['tot'])} esta temporada"
     if len(este) > 1:
@@ -127,14 +128,13 @@ def resumen(team: str, season: str, jl) -> str:
 
 def equipo_html(team: str, season: str, jl) -> tuple[str, str] | None:
     """El bloque «Los penaltis» de la ficha del equipo: (título, cuerpo), o None si no hay nada que contar."""
-    from . import nombres
     L = lanzadores(team, season)
     if not L:
         return None
     T = _tabla()
     este = T[(T.team == team) & (T.season == season)]
     from . import fichajes
-    idos = fichajes.se_fue(team)
+    idos = nombres.unificados(team, fichajes.se_fue(team))
     filas = []
     for i, o in enumerate(L):
         etq = "<em class='pn-e'>La temporada pasada</em>" if o["pasada"] else ("<em class='pn-e a'>El último</em>" if i == 0 else "")

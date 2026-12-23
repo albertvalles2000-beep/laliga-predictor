@@ -977,7 +977,7 @@ def build() -> str:
         # 7 · goleadores: los cinco primeros, con lo que marcaron en esta jornada
         if ps is not None and len(ps):
             q = ps[ps.match_id.isin(hasta.match_id) & ps.player_id.notna()].merge(hasta[["match_id", "date"]], on="match_id").sort_values("date")
-            q = q.assign(pid=q.player_id.map(lambda v: str(int(float(v)))))
+            q = N.un_nombre(q).assign(pid=q.player_id.map(lambda v: str(int(float(v)))))
             ag = q.groupby("pid").agg(n=("player", "last"), t=("team", "last"), g=("totalGoals", "sum"))
             gj = q[q.match_id.isin(jug.match_id)].groupby("pid").totalGoals.sum()
             ag = ag.assign(gj=[int(gj.get(p_, 0)) for p_ in ag.index], n=[_acentos(n_, p_) for n_, p_ in zip(ag.n, ag.index)])

@@ -79,6 +79,8 @@ def _tabla(kind: str) -> pd.DataFrame:
             t = db.query(f"SELECT {col} AS quien, s.team, s.season, s.resultado, s.minuto, "
                          f"(s.asistente IS NULL) AS directa, m.date FROM pbp_shots s JOIN matches m USING(match_id) WHERE {w}")
             t["date"] = pd.to_datetime(t.date, errors="coerce")
+            al = nombres.alias()      # la narración solo trae nombres: un solo nombre por jugador (23/12/2026)
+            t["quien"] = [al.get((tm, q), q) for tm, q in zip(t.team, t.quien)]
             _CACHE[k] = t.sort_values(["date", "minuto"])
         except Exception:
             _CACHE[k] = pd.DataFrame()
@@ -96,7 +98,7 @@ def _bajas_equipo(team: str, fecha) -> dict:
     out = {}
     for b in _CACHE[k]:
         if b.get("equipo") == team and b.get("jugador") and _bajas.sigue(b, fecha):
-            out[b["jugador"]] = b.get("motivo") or "Baja"
+            out[nombres.alias().get((team, b["jugador"]), b["jugador"])] = b.get("motivo") or "Baja"
     return out
 
 
@@ -109,7 +111,7 @@ def calc(team: str, season: str, kind: str, fecha) -> dict:
     ss = (season, _anterior(season))
     x = T[(T.team == team) & T.season.isin(ss) & T.quien.notna()]
     from . import fichajes as _fc          # solo quien sigue en el equipo (22/12/2026)
-    pl = _pn._plantilla(team, season) - _fc.se_fue(team, fecha)
+    pl = _pn._plantilla(team, season) - nombres.unificados(team, _fc.se_fue(team, fecha))
     out: dict = {}
     for r in x.itertuples():
         if r.quien not in pl:

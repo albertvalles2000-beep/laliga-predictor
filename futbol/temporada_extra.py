@@ -529,7 +529,7 @@ def _ps(p: pd.DataFrame) -> pd.DataFrame:
     season = p.season.iloc[0]
     ps = db.query("SELECT match_id, team, player, player_id, pos, minutes, totalGoals, goalAssists, totalShots, shotsOnTarget, saves, "
                   "goalsConceded FROM player_stats WHERE match_id LIKE ?", (f"{season}%",))
-    ps = ps[ps.match_id.isin(set(p.match_id))].copy()
+    ps = nombres.un_nombre(ps[ps.match_id.isin(set(p.match_id))])
     ps["date"] = ps.match_id.map(dict(zip(p.match_id, p.date)))
     ps["pid"] = ps.player_id.map(lambda x: _pid(x) if x == x and x is not None else None).fillna(ps.player)
     return ps.sort_values(["date", "match_id"])
