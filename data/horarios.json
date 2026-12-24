@@ -1,8 +1,4 @@
 {
-"2026-27|Alavés|Elche": {
-"date": "2026-12-20",
-"time": "17:30"
-},
 "2026-27|Alavés|Real Sociedad": {
 "date": "2027-01-10",
 "time": "13:00"
@@ -19,10 +15,6 @@
 "date": "2027-01-09",
 "time": "13:00"
 },
-"2026-27|Celta de Vigo|Atlético de Madrid": {
-"date": "2026-12-20",
-"time": "15:15"
-},
 "2026-27|Celta de Vigo|Deportivo": {
 "date": "2027-01-03",
 "time": "20:00"
@@ -30,10 +22,6 @@
 "2026-27|Deportivo|Rayo Vallecano": {
 "date": "2027-01-09",
 "time": "15:15"
-},
-"2026-27|Deportivo|Real Madrid": {
-"date": "2026-12-20",
-"time": "20:00"
 },
 "2026-27|Elche|Getafe": {
 "date": "2027-01-08",
@@ -46,10 +34,6 @@
 "2026-27|Espanyol|Real Betis": {
 "date": "2027-01-10",
 "time": "15:15"
-},
-"2026-27|Getafe|Levante": {
-"date": "2026-12-20",
-"time": "17:30"
 },
 "2026-27|Levante|Valencia": {
 "date": "2027-01-02",
@@ -69,10 +53,6 @@
 },
 "2026-27|Rayo Vallecano|Atlético de Madrid": {
 "date": "2027-01-02",
-"time": "13:00"
-},
-"2026-27|Rayo Vallecano|Málaga": {
-"date": "2026-12-20",
 "time": "13:00"
 },
 "2026-27|Real Betis|Alavés": {

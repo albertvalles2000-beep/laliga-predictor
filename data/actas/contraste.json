@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-23T13:23+01:00",
+ "hecho": "2026-12-24T09:46+01:00",
  "ajustes": [
   {
    "equipo": "Sevilla",
@@ -214,6 +214,16 @@
    "jornada": 16,
    "motivo": "El acta de la jornada 16 recoge una amonestación que ESPN no apunta",
    "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf"
+  },
+  {
+   "equipo": "Espanyol",
+   "jugador": "Marcos Fernández",
+   "fecha": "2026-12-19",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 17,
+   "motivo": "El acta de la jornada 17 recoge una amonestación que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf"
   }
  ],
  "dudas": [
@@ -304,114 +314,125 @@
   13,
   14,
   15,
-  16
+  16,
+  17
  ],
  "sin_acta": [
   1,
   6,
   8,
-  17,
   23
  ],
  "suspensiones": [
   {
-   "nombre": "REDONDO SOLARI, FEDERICO",
-   "alias": "REDONDO",
-   "club": "Elche CF",
+   "nombre": "COMESAÑA VEIGA, SANTIAGO",
+   "alias": "COMESAÑA",
+   "club": "Villarreal CF",
    "partidos": 1,
    "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
    "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
-   "equipo": "Elche",
-   "jornada": 16,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf"
+   "equipo": "Villarreal",
+   "jornada": 17,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf"
   },
   {
-   "nombre": "REQUENA SANCHEZ, DANIEL",
-   "alias": "REQUENA",
+   "nombre": "MONCAYOLA TOLLAR, JON",
+   "alias": "MONCAYOLA",
+   "club": "Club Atlético Osasuna",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión porAcumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Osasuna",
+   "jornada": 17,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf"
+  },
+  {
+   "nombre": "VICENTE ELORDUY, IÑIGO",
+   "alias": "VICENTE",
+   "club": "Real Racing Club de Santander",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Racing",
+   "jornada": 17,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf"
+  },
+  {
+   "nombre": "AGOUME, LUCIEN JEFFERSON",
+   "alias": "AGOUME",
+   "club": "Sevilla FC",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Sevilla",
+   "jornada": 17,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf"
+  },
+  {
+   "nombre": "REBBACH, ABDERRAHMANE",
+   "alias": "A. REBBACH",
+   "club": "Deportivo Alavés",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Alavés",
+   "jornada": 17,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf"
+  },
+  {
+   "nombre": "TERRATS ESPACIO, RAMON",
+   "alias": "R. TERRATS",
+   "club": "Getafe CF",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Getafe",
+   "jornada": 17,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf"
+  },
+  {
+   "nombre": "PEREZ GOMEZ, NACHO",
+   "alias": "PEREZ",
    "club": "Levante UD",
-   "partidos": 1,
-   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
-   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
-   "equipo": "Levante",
-   "jornada": 16,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf"
-  },
-  {
-   "nombre": "PUGA MEDINA, CARLOS FRANCISCO",
-   "alias": "PUGA",
-   "club": "Málaga CF",
-   "partidos": 1,
-   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
-   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
-   "equipo": "Málaga",
-   "jornada": 16,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf"
-  },
-  {
-   "nombre": "GIMENEZ DE VARGAS, JOSE MARIA",
-   "alias": "J. M. GIMÉNEZ",
-   "club": "RC Deportivo",
-   "partidos": 1,
-   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
-   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
-   "equipo": "Deportivo",
-   "jornada": 16,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf"
-  },
-  {
-   "nombre": "DIAZ FANJUL, PEDRO",
-   "alias": "PEDRO DIAZ",
-   "club": "Rayo Vallecano de Madrid",
    "partidos": 1,
    "motivo": "1 partido de suspensión por doble amonestación y consiguiente expulsión, con multa/s accesoria/as en aplicación del artículo 52 CD.. (Artículo: 120 )",
    "seccion": "POR DOBLE AMONESTACIÓN Y CONSIGUIENTE EXPULSIÓN",
-   "equipo": "Rayo Vallecano",
-   "jornada": 16,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf"
+   "equipo": "Levante",
+   "jornada": 17,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf"
   },
   {
-   "nombre": "FEBAS PEREZ, ALEIX",
-   "alias": "A. FEBAS",
-   "club": "RC Celta de Vigo",
+   "nombre": "MARTÍN LANGREO, GERARD",
+   "alias": "MARTIN",
+   "club": "FC Barcelona",
    "partidos": 1,
-   "motivo": "1 partido de suspensión por doble amonestación y consiguiente expulsión, con multa/s accesoria/as en aplicación del artículo 52 CD.. (Artículo: 120)",
-   "seccion": "POR DOBLE AMONESTACIÓN Y CONSIGUIENTE EXPULSIÓN",
-   "equipo": "Celta de Vigo",
-   "jornada": 16,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf"
+   "motivo": "1 partido de suspensión por producirse de manera violenta con ocasión del juego o como consecuencia directa de algún lance del mismo, con multa/s accesoria/as en aplicación del artículo 52 CD.. (Artículo: 130.1)",
+   "seccion": "SUSPENSIÓN",
+   "equipo": "Barcelona",
+   "jornada": 17,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf"
   },
   {
-   "nombre": "SIVERA SALVA, ANTONIO",
-   "alias": "SIVERA",
-   "club": "Deportivo Alavés",
+   "nombre": "BOYOMO, FLAVIEN ENZO THIEDORT",
+   "alias": "BOYOMO",
+   "club": "Club Atlético Osasuna",
    "partidos": 1,
    "motivo": "1 partido de suspensión por Expulsión directa durante el partido, con multa/s accesoria/as en aplicación del artículo 52 CD.. (Artículo: 121.1)",
    "seccion": "SUSPENSIÓN",
-   "equipo": "Alavés",
-   "jornada": 16,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf"
+   "equipo": "Osasuna",
+   "jornada": 17,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf"
   },
   {
-   "nombre": "DURO PERALES, HUGO",
-   "alias": "HUGO DURO",
-   "club": "Valencia CF",
+   "nombre": "WILLIAMS ARTHUER, IÑAKI",
+   "alias": "WILLIAMS",
+   "club": "Athletic Club",
    "partidos": 1,
    "motivo": "1 partido de suspensión por producirse de manera violenta con ocasión del juego o como consecuencia directa de algún lance del mismo, con multa/s accesoria/as en aplicación del artículo 52 CD.. (Artículo: 130.1)",
    "seccion": "SUSPENSIÓN",
-   "equipo": "Valencia",
-   "jornada": 16,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf"
-  },
-  {
-   "nombre": "CORDON MANCHA, DAVID",
-   "alias": "CORDON",
-   "club": "Getafe CF",
-   "partidos": 1,
-   "motivo": "1 partido de suspensión por producirse de manera violenta con ocasión del juego o como consecuencia directa de algún lance del mismo, con multa/s accesoria/as en aplicación del artículo 52 CD.. (Artículo: 130.1)",
-   "seccion": "SUSPENSIÓN",
-   "equipo": "Getafe",
-   "jornada": 16,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf"
+   "equipo": "Athletic Club",
+   "jornada": 17,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf"
   }
  ]
 }
