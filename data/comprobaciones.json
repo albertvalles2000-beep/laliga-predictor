@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-23T22:01:47.322903+01:00",
+ "hecho": "2026-12-24T11:12:07.259368+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -59,12 +59,12 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Tarjetas contrastadas con las actas de la RFEF hasta la jornada 16: 20 ajustes aplicados y 7 casos por mirar a mano."
+   "texto": "Tarjetas contrastadas con las actas de la RFEF hasta la jornada 17: 21 ajustes aplicados y 7 casos por mirar a mano."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Tarjetas contrastadas con las actas de la RFEF hasta la jornada 18: 26 ajustes aplicados y 29 casos por mirar a mano."
+   "texto": "Tarjetas contrastadas con las actas de la RFEF hasta la jornada 19: 29 ajustes aplicados y 29 casos por mirar a mano."
   },
   {
    "nivel": "ok",
@@ -110,6 +110,16 @@
    "nivel": "ok",
    "donde": "Segunda",
    "texto": "Un jugador con dos nombres en ESPN, unido por su identificador: 1 («Ignacio Martín» / «Nacho Martínez» (Sporting Gijón))."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Primera",
+   "texto": "Las cifras de las 2 crónicas con registro son las de ahora."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Segunda",
+   "texto": "Las cifras de las 8 crónicas con registro son las de ahora."
   },
   {
    "nivel": "ok",

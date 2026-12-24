@@ -53,7 +53,7 @@
     // la frase de cada partido: la del reparto mientras el signo sea el del reparto y, si lo cambias, la de lo que has puesto
     const frase = i => {
       const r = rows[i], o = opt[i], f = firma(i);
-      if (!o) return "Sin probabilidades: decide tú.";
+      if (!o) return N ? "Sin probabilidades: decide tú." : "";
       if (!f) return "Sin marcar.";
       if (cur && f === o[cur.pick[i]].s && planFrase[i]) return planFrase[i];
       const p = [...sel[i]].reduce((t, k) => t + r.p[S.indexOf(k)], 0);
@@ -66,7 +66,7 @@
     const fila = i => {
       const r = rows[i], nom = `${esc(r.local)} – ${esc(r.visitante)}`;
       const bx = S.split("").map((k, j) => {
-        const ps = `${k}<small>${pct(r.p ? r.p[j] : null)}</small>`;
+        const ps = r.p ? `${k}<small>${pct(r.p[j])}</small>` : k;
         return marca ? `<button type="button" class="qb" data-i="${i}" data-k="${k}" aria-pressed="${sel[i].has(k)}">${ps}</button>`
           : `<span class="qb ro${sel[i].has(k) ? " on" : ""}">${ps}</span>`;
       }).join("");
@@ -97,16 +97,17 @@
       if (!filled) { out.innerHTML = `<p class="an-p">Marca tus signos y aquí verás cuántas apuestas son y cómo va.</p>`; return; }
       let html = `<div class="stat-row mini">
         <div class="stat"><span class="v">${filled}/14</span><span class="l">partidos marcados · ${bets} apuesta${bets !== 1 ? "s" : ""}</span></div>
-        <div class="stat"><span class="v">${dec1(exp)}</span><span class="l">aciertos esperados según el análisis</span></div>
-        <div class="stat"><span class="v">${dist ? P14(dist[14]) : "–"}</span><span class="l">probabilidad de 14</span></div></div>`;
+        ${N ? `<div class="stat"><span class="v">${dec1(exp)}</span><span class="l">aciertos esperados según el análisis</span></div>
+        <div class="stat"><span class="v">${dist ? P14(dist[14]) : "–"}</span><span class="l">probabilidad de 14</span></div>` : ""}</div>`;
       html += contra.length ? `<p class="an-p"><b>Contra el análisis</b> (tu signo tiene menos de un 30 %): ${contra.map(x => `${x.r.n} ${esc(x.r.local)} (${[...sel[x.i]].join("")}: ${pct(x.p)})`).join(" · ")}.</p>`
-        : (filled ? "<p class='an-p'>Ningún signo va claramente contra el análisis.</p>" : "");
+        : (filled && N ? "<p class='an-p'>Ningún signo va claramente contra el análisis.</p>" : "");
       if (played && filled > 0) {
         const res = rows.map((r, i) => ({r, i, hit: r.real && sel[i].size ? sel[i].has(r.real) : null, preal: r.p && r.real ? r.p["1X2".indexOf(r.real)] : null}));
         const hits = res.filter(x => x.hit).length, judged = res.filter(x => x.hit !== null).length;
         const evit = res.filter(x => x.hit === false && x.preal >= 0.40), sorp = res.filter(x => x.hit === false && x.preal != null && x.preal < 0.20);
         const away = res.filter(x => x.hit !== null && ps[x.i] != null && ps[x.i] < 0.35);
-        html += `<p class="an-p"><b>${hits} acierto${hits !== 1 ? "s" : ""} de ${judged}</b> partido${judged !== 1 ? "s" : ""} jugado${judged !== 1 ? "s" : ""} (esperábamos ${dec1(res.filter(x => x.hit !== null).reduce((t, x) => t + (ps[x.i] || 0), 0))} en esos partidos).</p>
+        html += `<p class="an-p"><b>${hits} acierto${hits !== 1 ? "s" : ""} de ${judged}</b> partido${judged !== 1 ? "s" : ""} jugado${judged !== 1 ? "s" : ""}${N ? ` (esperábamos ${dec1(res.filter(x => x.hit !== null).reduce((t, x) => t + (ps[x.i] || 0), 0))} en esos partidos)` : ""}.</p>`;
+        if (N) html += `
           <p class="an-p">Fallos evitables (el resultado tenía un 40 % o más y no lo cubriste): ${evit.map(x => `${x.r.n} ${esc(x.r.local)} (salió ${x.r.real}, ${pct(x.preal)})`).join(" · ") || "ninguno"}.</p>
           <p class="an-p">Sorpresas (el resultado tenía menos de un 20 %): ${sorp.map(x => `${x.r.n} (${x.r.real}, ${pct(x.preal)})`).join(" · ") || "ninguna"}.</p>
           <p class="an-p">Te separaste del análisis (signo con menos de un 35 %) en ${L9(away.length)} partido${away.length !== 1 ? "s" : ""}${away.length ? `: acertaste ${L9(away.filter(x => x.hit).length, "uno")}` : ""}.</p>`;

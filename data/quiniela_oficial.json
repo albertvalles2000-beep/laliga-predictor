@@ -2150,7 +2150,7 @@
    {
     "n": 14,
     "local": "Dinamarca",
-    "visitante": "Portugal F",
+    "visitante": "Portugal",
     "goles": [
      2,
      4
@@ -4026,6 +4026,116 @@
      1
     ],
     "final": true
+   }
+  ]
+ },
+ "2026-12-27": {
+  "fecha": "2026-12-27",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Aston Villa",
+    "visitante": "Leeds",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 2,
+    "local": "Everton",
+    "visitante": "Sunderland",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 3,
+    "local": "Fulham",
+    "visitante": "Brighton",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 4,
+    "local": "Ipswich",
+    "visitante": "Brentford",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 5,
+    "local": "Tottenham",
+    "visitante": "Bournemouth",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 6,
+    "local": "Hull City",
+    "visitante": "Liverpool",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 7,
+    "local": "Newcastle",
+    "visitante": "Manchester City",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 8,
+    "local": "Coventry",
+    "visitante": "Chelsea",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 9,
+    "local": "Manch. United",
+    "visitante": "Nottingham",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 10,
+    "local": "Celtic",
+    "visitante": "Motherwell",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 11,
+    "local": "Dundee FC",
+    "visitante": "Saint Mirren",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 12,
+    "local": "Falkirk",
+    "visitante": "Dundee United",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 13,
+    "local": "St. Johnstone",
+    "visitante": "Aberdeen",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 14,
+    "local": "Kilmarnock",
+    "visitante": "Rangers",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 15,
+    "local": "Crystal Palace",
+    "visitante": "Arsenal",
+    "goles": null,
+    "final": false
    }
   ]
  }

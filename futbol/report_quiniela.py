@@ -32,7 +32,8 @@ _QN = {"Bodoglimt": "Bodø/Glimt", "Inter De Milán": "Inter", "Manch. United": 
        "R. Zaragoza": "Zaragoza", "R. Sociedad B": "Real Sociedad B", "Lille Losc": "Lille", "Lillestroem": "Lillestrøm",
        "Lask Linz": "LASK", "Jaen": "Jaén", "Hacken": "Häcken", "Ol Lyonnes": "OL Lyonnes", "Paris SG": "PSG", "Plzen": "Viktoria Plzeň",
        "Inter Club D Escaldes": "Inter Club d'Escaldes", "SCU Torreense": "Torreense", "CSU Craiova": "Universitatea Craiova",
-       "Panathinaik": "Panathinaikos", "Mjallby Aif": "Mjällby", "Mjallby": "Mjällby"}
+       "Panathinaik": "Panathinaikos", "Mjallby Aif": "Mjällby", "Mjallby": "Mjällby",
+       "Nottingham": "Nottingham Forest"}
 
 
 def _nq(n) -> str:
@@ -192,8 +193,10 @@ compensa si hay partidos muy igualados. Si por el mismo dinero rinde más otro r
         nota = ("<p class=\"note\">Los signos salen ya marcados según el reparto; toca 1, X o 2 para cambiarlos. Bajo cada botón va su probabilidad.</p>"
                 if not publica else "")
     else:
-        mandos = (f"<p class='note'>Esta semana analizamos {n_p} de los 14 partidos; el resto son de competiciones que no seguimos, así que "
-                  f"no podemos decirte dónde rinden más los dobles." + ("" if publica else " Marca tus signos.") + "</p>")
+        # semana sin Liga (Navidad, selecciones): ningún partido es nuestro y «analizamos 0 de los 14» quedaba mal
+        mandos = ("<p class='note'>Esta semana la quiniela es de competiciones que no seguimos, así que va sin porcentajes.</p>" if not n_p else
+                  f"<p class='note'>Esta semana analizamos {n_p} de los 14 partidos; el resto son de competiciones que no seguimos, así que "
+                  f"no podemos decirte dónde rinden más los dobles.</p>")
         attrs, nota = "", ""
     marcar = ("" if publica else
               '<p class="q-pleno"></p>\n<div class="q-out"></div>\n'
@@ -204,6 +207,8 @@ compensa si hay partidos muy igualados. Si por el mismo dinero rinde más otro r
         titulo, sub = "Reparte dobles y triples", "Elige cuántos dobles y triples quieres jugar y mira en qué partidos ponerlos."
     else:
         titulo, sub = "Reparte y marca", "Elige cuántos dobles y triples quieres jugar: los signos salen marcados según el reparto y los puedes cambiar."
+    if n_p < 14:
+        titulo, sub = ("Los 14 partidos", "Lo que sabemos de cada uno.") if publica else ("Marca tu quiniela", "Toca 1, X o 2 en cada partido, pon el Pleno y guárdala.")
     if abierta:
         return f"<section id='reparto' class='qrm'><div class='sec-head'><h2>{titulo}</h2><p>{sub}</p></div>{cuerpo}</section>"
     return (f"<section id='reparto' class='qrm cerrada'><details><summary class='qrm-btn'><span>{titulo}</span><small>{sub}</small></summary>{cuerpo}</details></section>")

@@ -446,6 +446,14 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
     last_played = matches[matches.played].date.max()
     stale = pending[pending.date < today]
     target = pending[(pending.date >= today) & (pending.date <= today + pd.Timedelta(days=days_ahead))]
+    if not target.empty and not match_filter and hours_ahead is None:
+        # La jornada entera: con la ventana justa, el partido del lunes de después de un parón se quedaba con la
+        # predicción vieja (Betis - Alavés, 24/12/2026). Los aplazados lejos de su jornada siguen fuera.
+        jornadas = set(zip(target.season, target.matchday))
+        resto = pending[(pending.date > target.date.max()) & (pending.date <= today + pd.Timedelta(days=days_ahead + 4))]
+        dentro = [j in jornadas for j in zip(resto.season, resto.matchday)]
+        if any(dentro):
+            target = pd.concat([target, resto[dentro]])
     ko_all = recap.kickoff_utc(target)
     target = target[~(ko_all < pd.Timestamp.now(tz="UTC")).to_numpy()]      # excluye partidos ya empezados
     if match_filter:              # un partido concreto (botón "prepartido" del panel)

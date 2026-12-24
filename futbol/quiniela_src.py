@@ -122,6 +122,7 @@ def fetch(verbose: bool = True) -> list[dict]:
                 x["visto"] = ahora
             else:
                 x.pop("visto", None)
+        _femenino_suelto(j["partidos"])
         saved[j["fecha"]] = j
     # la hora solo sirve mientras se juega: con 3 días o más (el «viejo» de report_quiniela.py) la jornada está terminada aunque
     # la fuente no la marque, y sin quitarla el fichero cambiaba en cada lectura
@@ -160,10 +161,23 @@ def _sporting(partidos: list[dict]) -> None:
                 x[yo] = "Sporting"
 
 
+_FEM = re.compile(r" (?:FEM|Fem|F|Femenino)\.?$")
+
+
+def _femenino_suelto(partidos: list[dict]) -> None:
+    """La fuente le pone a veces la marca de femenino a un solo equipo de un partido masculino («Coventry – Chelsea F»,
+    27/12/2026). En uno femenino la llevan los dos, salvo el Madrid CFF, que la tiene en el nombre."""
+    for x in partidos:
+        for yo, rival in (("local", "visitante"), ("visitante", "local")):
+            if _FEM.search(x[yo]) and not _FEM.search(x[rival]) and "CFF" not in x[rival]:
+                x[yo] = _FEM.sub("", x[yo])
+
+
 def load() -> dict:
     d = json.loads(OUT.read_text()) if OUT.exists() else {}
     for j in d.values():
         for x in j["partidos"]:
             x["local"], x["visitante"] = ALIAS.get(x["local"], x["local"]), ALIAS.get(x["visitante"], x["visitante"])
+        _femenino_suelto(j["partidos"])
         _sporting(j["partidos"])
     return d

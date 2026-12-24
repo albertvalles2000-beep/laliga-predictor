@@ -1,0 +1,208 @@
+{
+ "spec": {
+  "fecha": "2026-12-27",
+  "jornada": null,
+  "fuente": null,
+  "partidos": [
+   {
+    "local": "Aston Villa",
+    "visitante": "Leeds"
+   },
+   {
+    "local": "Everton",
+    "visitante": "Sunderland"
+   },
+   {
+    "local": "Fulham",
+    "visitante": "Brighton"
+   },
+   {
+    "local": "Ipswich",
+    "visitante": "Brentford"
+   },
+   {
+    "local": "Tottenham",
+    "visitante": "Bournemouth"
+   },
+   {
+    "local": "Hull City",
+    "visitante": "Liverpool"
+   },
+   {
+    "local": "Newcastle",
+    "visitante": "Manchester City"
+   },
+   {
+    "local": "Coventry",
+    "visitante": "Chelsea"
+   },
+   {
+    "local": "Manch. United",
+    "visitante": "Nottingham"
+   },
+   {
+    "local": "Celtic",
+    "visitante": "Motherwell"
+   },
+   {
+    "local": "Dundee FC",
+    "visitante": "Saint Mirren"
+   },
+   {
+    "local": "Falkirk",
+    "visitante": "Dundee United"
+   },
+   {
+    "local": "St. Johnstone",
+    "visitante": "Aberdeen"
+   },
+   {
+    "local": "Kilmarnock",
+    "visitante": "Rangers"
+   },
+   {
+    "local": "Crystal Palace",
+    "visitante": "Arsenal"
+   }
+  ]
+ },
+ "tablero": {
+  "jornada": null,
+  "fecha": "2026-12-27",
+  "fuente": null,
+  "dobles": 4,
+  "triples": 0,
+  "apuestas": 16,
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Aston Villa",
+    "visitante": "Leeds",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 2,
+    "local": "Everton",
+    "visitante": "Sunderland",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 3,
+    "local": "Fulham",
+    "visitante": "Brighton",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 4,
+    "local": "Ipswich",
+    "visitante": "Brentford",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 5,
+    "local": "Tottenham",
+    "visitante": "Bournemouth",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 6,
+    "local": "Hull City",
+    "visitante": "Liverpool",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 7,
+    "local": "Newcastle",
+    "visitante": "Manchester City",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 8,
+    "local": "Coventry",
+    "visitante": "Chelsea",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 9,
+    "local": "Manch. United",
+    "visitante": "Nottingham",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 10,
+    "local": "Celtic",
+    "visitante": "Motherwell",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 11,
+    "local": "Dundee FC",
+    "visitante": "Saint Mirren",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 12,
+    "local": "Falkirk",
+    "visitante": "Dundee United",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 13,
+    "local": "St. Johnstone",
+    "visitante": "Aberdeen",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 14,
+    "local": "Kilmarnock",
+    "visitante": "Rangers",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 15,
+    "local": "Crystal Palace",
+    "visitante": "Arsenal",
+    "p": null,
+    "sin_modelo": true
+   }
+  ],
+  "aciertos": {
+   "esperados": 0.0,
+   "n": 0,
+   "al_menos": {
+    "0": 1.0
+   }
+  },
+  "faltan": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ]
+ }
+}
