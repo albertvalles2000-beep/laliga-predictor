@@ -148,6 +148,20 @@ else:
                                                  for _, a, b in x["mas"]), "duelos mal montados: " + f)
             comprueba(bool(x["u"]), "sin fecha del último partido: " + f)
         comprueba(all((tmp / "fotos" / f"{n}.webp").exists() for n in usadas), "falta alguna foto")
+        # los datos de la comparación: bien formados, y el país y el puesto los mismos que en las pistas
+        entero = lambda v, a, b: v is None or (type(v) is int and a <= v <= b)
+        comprueba(B["ps"] == q.PUESTOS and len({tuple(p) for p in B["pa"]}) == len(B["pa"]) and all(n for n, _ in B["pa"]),
+                  "listas de puestos o de países mal")
+        for letra, filas in B["bus"].items():
+            for r in filas:
+                comprueba(len(r) == 9 and entero(r[4], 0, len(B["ps"]) - 1) and entero(r[5], 0, len(B["pa"]) - 1) and
+                          entero(r[6], *((14, 50) if letra == "P" else (1880, 2015))) and entero(r[7], 140, 220) and
+                          entero(r[8], 0, 100), f"datos de comparación mal en {letra}: {r[0]}")
+        for f, v in B["dias"].items():
+            es = q._lee(v)["es"]
+            r = next((x for x in B["bus"][es["t"]] if x[0] == es["p"]), None)
+            comprueba(r is not None and len(es["c"]) == 4 and es["pa"] == es["c"][0][0] == ("" if r[5] is None else B["pa"][r[5]][0])
+                      and es["po"] == ("" if r[4] is None else B["ps"][r[4]]), "la pista y la comparación no dicen lo mismo: " + f)
 comprueba({f: f.read_bytes() for f in antes} == antes, "la prueba ha escrito en data/")
 
 print("\n".join("FALLA: " + m for m in mal[:20]) or "Todo bien.")

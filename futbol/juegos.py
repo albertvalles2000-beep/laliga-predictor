@@ -1,7 +1,9 @@
 """«Juegos del día»: dos juegos diarios en una página, «¿Quién es?» y «¿Quién más?» (reports/juegos/panel.html).
 
-«¿Quién es?» adivina al escondido del calendario (futbol/quien_es.py); «¿Quién más?» son diez duelos entre dos jugadores o
-dos equipos de Primera con cifras de la temporada.
+«¿Quién es?» adivina al escondido del calendario (futbol/quien_es.py): cinco pistas (país; partidos y titularidades o
+años en Primera; desde cuándo en su club o edad al llegar; número de clubes; las iniciales) y, con cada intento, una fila que
+lo compara con el escondido (puesto, país, edad, altura y goles; en leyendas, año de nacimiento y clubes de LaLiga).
+«¿Quién más?» son diez duelos entre dos jugadores o dos equipos de Primera con cifras de la temporada.
 
     datos_pagina(hoy)  -> lo que come la página (escondidos, duelos y fotos de los próximos días)
     build()            -> compila la página y sus fotos      (python -m futbol juegos)
@@ -108,35 +110,56 @@ def _foto_club(club: str, foto: _Fotos) -> list:
     return foto("valladolid.jpg", c, equipo, 2.1, .62)
 
 
-def _escondido(letra: str, pid: str, j: list, f: dict, equipo: list, D: dict, J: dict, temporada: str, hoy: dt.date,
+def _pais(letra: str, j: list, J: dict) -> tuple[str, str, bool]:
+    """(país, código de su bandera, ¿es su selección?) de una fila. En Primera manda la selección con la que juega, si la
+    hay. La usan la pista y la comparación, para que no se contradigan."""
+    if letra == "P":
+        sx = ((J["j"].get(j[0]) or {}).get("b") or {}).get("sx") or {}
+        if sx.get("a") and sx.get("fl"):
+            return sx["p"], sx["fl"], True
+    return (j[4][0] if j[4] else ""), j[5], False
+
+
+def _comparable(letra: str, j: list, J: dict, hoy: dt.date, paises: dict) -> list:
+    """[puesto, país, edad (en leyendas, año de nacimiento), altura en cm, goles de la temporada (en leyendas, clubes de
+    LaLiga)] de una fila, para comparar un intento con el escondido. El puesto y el país son índices; lo que falta, None."""
+    pais, bandera, _ = _pais(letra, j, J)
+    i = paises.setdefault((pais, bandera), len(paises)) if pais else None
+    t = (_edad(j[6], hoy) if letra == "P" else int(j[6][:4])) if j[6] else None
+    return [j[3] if j[3] >= 0 else None, i, t, j[7] or None, j[8]]
+
+
+def _escondido(letra: str, pid: str, j: list, yo: list, f: dict, equipo: list, D: dict, J: dict, temporada: str,
                escudos: _Escudos, foto: _Fotos) -> dict:
-    """Las cinco pistas y la carrera de un escondido. `j` es su fila, `f` su ficha y `equipo` el de ahora (o el de su lista)."""
-    pos, pais, bandera = Q.PUESTOS[j[3]], j[4][0], j[5]
+    """Las cinco pistas y la carrera de un escondido. `j` es su fila (la del calendario), `yo` la que se compara con los
+    intentos (la de ahora, si sigue en los datos), `f` su ficha y `equipo` el de ahora (o el de su lista). Cada pista es
+    [en grande, debajo] y, si hace falta, el rótulo corto de la franja plegada."""
+    pais, bandera, seleccion = _pais(letra, yo, J)
+    c1 = [pais, "su selección" if seleccion else "su país"]
     if letra == "P":
         x = J["j"].get(pid)           # puede haber dejado ya la plantilla: entonces vale la copia del calendario
-        sx = ((x or {}).get("b") or {}).get("sx") or {}
-        if sx.get("a") and sx.get("fl"):
-            pais, bandera = sx["p"], sx["fl"]                  # el país con el que juega
-        if x:
-            s = {k: Q._suma(x, temporada, k) for k in ("pj", "gol", "asi", "sv", "cs")}
+        pj, ti = (Q._suma(x, temporada, "pj"), Q._suma(x, temporada, "ti")) if x else (f.get("pj", 0), None)
+        if ti is None or not pj:
+            c2 = [_num(pj, "partido", "partidos"), "esta temporada"]
         else:
-            s = {"pj": f.get("pj", 0), "gol": j[8], "asi": 0, "sv": 0, "cs": 0}
-        c2 = [f"{_edad(j[6], hoy)} años", f"{j[7] / 100:.2f}".replace(".", ",") + " m"]
-        if pos == "Portero":
-            c3 = [_num(s["sv"], "parada", "paradas"), _num(s["cs"], "portería a cero", "porterías a cero") + " esta temporada"]
-        elif s["gol"]:
-            c3 = [_num(s["gol"], "gol", "goles"),
-                  ("y " + _num(s["asi"], "asistencia", "asistencias") + " " if s["asi"] else "") + "esta temporada"]
-        elif s["asi"]:
-            c3 = [_num(s["asi"], "asistencia", "asistencias"), "y ningún gol esta temporada"]
+            c2 = [_num(pj, "partido", "partidos"),
+                  ("todos" if ti == pj else "ninguno" if not ti else str(ti)) + " de titular esta temporada"]
+        ult = f["fila"][-1]
+        actual = bool(x) and ult[5] == "hoy" and ult[1] is None and ult[3] == x["c"]        # ¿sigue en ese club?
+        primero = next((e[0] for e in f["fila"] if e[0]), None)
+        if actual and ult[0]:
+            c3 = [f"Desde {ult[0]}", "en su club", "en su club"]
+        elif primero:
+            c3 = [str(primero), "el año en que empieza su trayectoria", "empezó"]
         else:
-            c3 = [_num(s["pj"], "partido", "partidos"), "sin goles ni asistencias esta temporada"]
+            c3 = ["Sin fecha", "no sabemos desde cuándo está en su club"]
         n = len({e[2] for e in f["fila"]})
-        c4 = ["Un solo club", "en toda su carrera"] if n == 1 else [f"{n} clubes", "contando el de ahora"]
+        c4 = ["Un solo club", "en toda su carrera"] if n == 1 else [f"{n} clubes", "contando el de ahora" if actual else "en su carrera"]
         club = x["e"] if x else equipo[1]
     else:
-        c2 = [f"Nació en {j[6][:4]}", f"{j[7] / 100:.2f}".replace(".", ",") + " m"]
-        c3 = [f"{f['de']}–{f['a']}", "de su primer a su último año en Primera"] if f.get("a") else [f"Desde {f['de']}", "en Primera"]
+        c2 = ([f"{f['de']}–{f['a']}", "de su primer a su último año en Primera"] if f.get("a") else
+              [f"Desde {f['de']}", "en Primera"]) + ["en Primera"]
+        c3 = [f"{f['de'] - int(yo[6][:4])} años", "cumplía el año que llegó a Primera", "al llegar"]
         n, m = len({e[2] for e in f["fila"]}), len(f["paso"])
         if n == 1:
             c4 = ["Un solo club", "en toda su carrera"]
@@ -145,8 +168,8 @@ def _escondido(letra: str, pid: str, j: list, f: dict, equipo: list, D: dict, J:
         club = next(q for _, _, q in Q.CLUBES.values() if crests.tslug(q) == j[2])
     escudo = escudos.pon(D["cr"].get(equipo[3]), equipo[3])
     fila = [[e[0], e[1], e[2].replace("\u00ad", ""), escudos.pon(D["cr"].get(e[3]), e[3]) if e[3] else "", e[4]] for e in f["fila"]]
-    return {"t": letra, "p": pid, "n": j[1], "b": banderas.uri(bandera), "c": [[pais, pos], c2, c3, c4], "e": [equipo[0], escudo],
-            "fo": _foto_club(club, foto), "fi": fila}
+    return {"t": letra, "p": pid, "n": j[1], "b": banderas.uri(bandera), "c": [c1, c2, c3, c4], "pa": pais,
+            "po": Q.PUESTOS[yo[3]] if yo[3] >= 0 else "", "e": [equipo[0], escudo], "fo": _foto_club(club, foto), "fi": fila}
 
 
 # ---------------------------------------------------------------------------------------------------- ¿Quién más?
@@ -304,8 +327,10 @@ def datos_pagina(hoy: dt.date, prueba: bool = False, *, escribe: bool = True, du
                 filas[letra].append(v["copia"]["j"])
                 hay.add(v["pid"])
 
+    por_id = {letra: {j[0]: j for j in xs} for letra, xs in filas.items()}
+
     def escondido(letra, pid, j, f):
-        return _escondido(letra, pid, j, f, equipos_de[letra][j[2]], D, J, temporada, hoy, escudos, foto)
+        return _escondido(letra, pid, j, por_id[letra][pid], f, equipos_de[letra][j[2]], D, J, temporada, escudos, foto)
 
     equipos, jug = _gente(J, temporada, hoy, escudos, foto)
     T, u = _cifras_equipos(equipos, temporada, base)
@@ -331,14 +356,17 @@ def datos_pagina(hoy: dt.date, prueba: bool = False, *, escribe: bool = True, du
             F, por = L["fichas"], {j[0]: j for j in L["j"]}
             pru += [escondido(letra, p, por[p], F[p]) for p in sorted(F, key=lambda p: -F[p]["fama"]) if p not in ya]
 
+    paises: dict = {}             # (país, bandera) → índice, cada uno una sola vez
     buscar = {letra: [[j[0], j[1], equipos_de[letra][j[2]][0], escudos.pon(D["cr"].get(equipos_de[letra][j[2]][3]),
-                                                                           equipos_de[letra][j[2]][3])] for j in filas[letra]]
+                                                                           equipos_de[letra][j[2]][3]),
+                       *_comparable(letra, j, J, hoy, paises)] for j in filas[letra]]
               for letra in D["ligas"]}
     entrada = []
     for fn in ENTRADA:
         equipo, c = _cred_de(fn)
         entrada.append(foto(fn, c, equipo, 1.1, 1.6))
-    B = {"eq": [v[1:] for v in equipos.values()], "cr": escudos, "bus": buscar, "fr": entrada, "cred": sorted(foto.cred.values()),
+    B = {"eq": [v[1:] for v in equipos.values()], "cr": escudos, "bus": buscar, "ps": Q.PUESTOS,
+         "pa": [[p, banderas.uri(b)] for p, b in paises], "fr": entrada, "cred": sorted(foto.cred.values()),
          "url": config.PANEL_URLS["g"], "desde": Q.DESDE.isoformat(), "ficha": config.PANEL_URLS["1"] + "#j-", "k": Q.CLAVE,
          "dias": {f: Q._revuelve(v) for f, v in dias.items()}}
     return B, pru, foto.usadas
@@ -354,7 +382,7 @@ def build() -> str:
     B, pru, usadas = datos_pagina(hoy, prueba)
     html = (PAGINA.read_text(encoding="utf-8").replace("__MARCA__", tema.marca_svg("j-logo"))
             .replace("__PORTADA__", config.PANEL_URLS["h"])
-            .replace("/*FONDO*/", fondo.CSS_FONDO + "\n:root { --corte: 560px !important; }"))
+            .replace("/*FONDO*/", fondo.CSS_FONDO + "\n:root { --corte: 560px !important; } :root:has(.qm.es) { --corte: 400px !important; }"))
     html = html.replace("__D__", _js(B))          # los datos, lo último: nada de dentro se toma por una marca
     _escribe(SALIDA, html.replace("__PRUEBA__", ""))
     if prueba:
