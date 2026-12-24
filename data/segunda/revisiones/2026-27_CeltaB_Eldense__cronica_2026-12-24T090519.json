@@ -1,0 +1,201 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Se esperaba partido abierto y sin favorito claro",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada 2026-12-20 y probabilidades 34/26/40"
+    },
+    {
+      "texto": "Se esperaba el balón casi a medias, remates en las dos áreas y goles en las dos porterías",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada 2026-12-20"
+    },
+    {
+      "texto": "El partido se decidiría en la puntería de un Eldense que fuera remata menos y acierta poco",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada 2026-12-20: «Se decide en esa puntería y en el ánimo»"
+    },
+    {
+      "texto": "El filial concede mucho y llevaba nueve partidos de Liga sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Previa sellada 2026-12-20; base de datos: sin ganar de la J10 a la J18"
+    },
+    {
+      "texto": "El Eldense ganó 1-3 en Vigo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador oficial; AS: Balaídos"
+    },
+    {
+      "texto": "Remontó antes del descanso",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Descanso 1-2"
+    },
+    {
+      "texto": "Álvaro Marín adelantó al Celta B en el 26' tras un pase de Meixús a la espalda de la defensa",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 26'; AS crónica y Mundo Deportivo (balón en largo de Meixús)"
+    },
+    {
+      "texto": "Roberto López empató en el 38' con una vaselina",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 38'; AS y MD"
+    },
+    {
+      "texto": "Roberto López dio el 1-2 a Manu Nieto en el 41'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 41'; AS y MD"
+    },
+    {
+      "texto": "Roberto López cerró la remontada en el 48' tras una jugada de todo el equipo",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 48'; AS y MD (jugada coral)"
+    },
+    {
+      "texto": "Nieto entró en el 4' por Rastrojo, lesionado nada más empezar",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología 4'; AS y MD"
+    },
+    {
+      "texto": "El Eldense remató 15 veces por 12 del Celta B; a puerta cuatro a dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial"
+    },
+    {
+      "texto": "En la quiniela salió el 2, el signo con algo más de opciones",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades 34/26/40"
+    },
+    {
+      "texto": "El Eldense aprovechó casi todo lo que tuvo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "3 goles con 4 tiros a puerta"
+    },
+    {
+      "texto": "El balón se repartió a medias",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Posesión local 49,6 %"
+    },
+    {
+      "texto": "El Eldense remató algo más (15-12) cuando se esperaba un número parecido",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa 13 y 12; lectura 12,8 y 12,9"
+    },
+    {
+      "texto": "La puntería del Eldense fuera era la gran duda y fue mucho mejor de lo previsto",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa sellada 2026-12-20; 3 goles con 4 tiros a puerta"
+    },
+    {
+      "texto": "El Eldense llegaba con cinco goles en nueve salidas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: 5 goles en 9 salidas"
+    },
+    {
+      "texto": "En Vigo marcó tres con cuatro tiros a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Marcador y estadística"
+    },
+    {
+      "texto": "El filial se vino abajo al recibir el empate",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "MD: el Fortuna estaba tocado"
+    },
+    {
+      "texto": "Encajó dos goles en tres minutos",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "38' y 41'"
+    },
+    {
+      "texto": "Era el riesgo que se apuntaba por su racha sin ganar",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada 2026-12-20, «Dónde puede fallar»"
+    },
+    {
+      "texto": "La racha llega a diez partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "AS y MD; base de datos"
+    },
+    {
+      "texto": "Cuatro goles, uno más de los que se esperaban",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Goles esperados 1,63+1,23≈2,9; previa: en el filo de los tres"
+    },
+    {
+      "texto": "Seis tarjetas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "2+4 amarillas"
+    },
+    {
+      "texto": "Posesión del Celta B 50 % (al menos 41 %)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1: acierto, real 49,6"
+    },
+    {
+      "texto": "Celta B remató 12 (al menos 10)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2: acierto"
+    },
+    {
+      "texto": "Eldense remató 15 (al menos ocho), más que el Celta B, cuatro a puerta (como mucho seis)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 y 5; lectura punto 4"
+    },
+    {
+      "texto": "Ocho córners (al menos siete) y seis tarjetas (al menos cuatro)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 y 7"
+    },
+    {
+      "texto": "Marcaron los dos y salió el 2",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "1-3; probabilidades 40 % Eldense"
+    },
+    {
+      "texto": "Fallo: la puntería del Eldense fuera",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa sellada 2026-12-20: «acierta poco»; 3 goles con 4 a puerta"
+    },
+    {
+      "texto": "Fallo: Celta B dos tiros entre los palos (al menos tres)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3: fallo, real 2"
+    }
+  ],
+  "resumen": "32 afirmaciones revisadas (30 comprobadas y 2 de opinión); ninguna falsa ni sin fuente, no hay que corregir nada.",
+  "match_id": "2026-27_CeltaB_Eldense",
+  "clase": "cronica",
+  "huella": "68df11c13e383dca458bb9dcf843aded678a4bb18f02f9ea1fdb4b6c80be0061",
+  "hecha": "2026-12-24T09:05:19.107393+00:00"
+}

@@ -1,5 +1,5 @@
 {
-  "cronica": "**Previsión:** Partido abierto, con el Eldense algo por delante en casa. Esperábamos el balón bastante repartido, un volumen de remates parecido en los dos equipos y goles en las dos porterías.\n\n**Resultado:** El Andorra remontó en el Nuevo Pepico Amat. Bustillo adelantó al Eldense en el 10' tras un córner, Hugo López empató en el 20' con un disparo a la escuadra y Moró Sidibé hizo el 1-2 en el 47' después de robar un balón. El Eldense tuvo el 67 % de la posesión y remató 24 veces, 7 a puerta, por 6 del Andorra, pero se encontró con Pau López. Pau Cabanes se retiró lesionado de la rodilla en la primera parte.\n\n**Comparación:** El partido no fue el reparto parejo que esperábamos: el Andorra, que suele tener más el balón que sus rivales, se quedó en un tercio y muy lejos de los diez remates que le dábamos. Desde el 1-2 jugó 45 minutos replegado ante un Eldense volcado, y ya en la primera parte había empatado en su primer tiro a puerta. Se cumplió lo de los goles, con tantos de los dos y más de uno en total, y el Andorra vio cuatro amarillas. En la quiniela salió el 2, que no era el signo más probable.",
+  "cronica": "**Previsión:** Partido abierto, con el Eldense algo por delante en casa. Esperábamos el balón bastante repartido, un volumen de remates parecido en los dos equipos y goles en las dos porterías.\n\n**Resultado:** El Andorra remontó en el Nuevo Pepico Amat. Bustillo adelantó al Eldense en el 10' tras un córner, Hugo López empató en el 20' con un disparo a la escuadra y Moró Sidibé hizo el 1-2 en el 47' después de robar un balón. El Eldense tuvo el 67 % de la posesión y remató 26 veces, 7 a puerta, por 6 del Andorra, pero se encontró con Pau López. Pau Cabanes se retiró lesionado de la rodilla en la primera parte.\n\n**Comparación:** El partido no fue el reparto parejo que esperábamos: el Andorra, que suele tener más el balón que sus rivales, se quedó en un tercio y muy lejos de los diez remates que le dábamos. Desde el 1-2 jugó 45 minutos replegado ante un Eldense volcado, y ya en la primera parte había empatado en su primer tiro a puerta. Se cumplió lo de los goles, con tantos de los dos y más de uno en total, y el Andorra vio cuatro amarillas. En la quiniela salió el 2, que no era el signo más probable.",
   "veredicto": "parcial",
   "acertamos": [
     "El Eldense tuvo al menos el 45 % del balón y remató más de diez veces",
@@ -10,8 +10,26 @@
   "fallamos": [
     "El Andorra no llegó a los diez remates: se puso por delante en el 47' y se replegó"
   ],
-  "revision": "473cc5b134a029770d3993be375711e73051192d33357740e6bcc05815d450ee",
+  "revision": "66e3273a8071d580b040696b40f04fe1d001f9964941904a49453e0296e2ecda",
   "match_id": "2026-27_Eldense_Andorra",
-  "created_at": "2026-12-14T22:24:14.380374+00:00",
-  "sha256": "cf860f58f226893eaa42375ce77ed1e572565d097547794216a600e3b8ec0a03"
+  "created_at": "2026-12-24T09:05:17.203540+00:00",
+  "cifras": {
+    "tiros": [
+      26,
+      6
+    ],
+    "tiros a puerta": [
+      7,
+      2
+    ],
+    "córners": [
+      14,
+      2
+    ],
+    "faltas": [
+      17,
+      16
+    ]
+  },
+  "sha256": "36cdeb73e16cccfea2e6dd61f45cc86362aa2f944eaab3d3e17ea96799e7871f"
 }

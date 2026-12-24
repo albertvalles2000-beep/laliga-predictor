@@ -1,22 +1,39 @@
 {
-  "cronica": "**Previsión:** El Sabadell partía como ligero favorito y el empate tenía mucho sitio. Se esperaba un partido cerrado y de pocos goles, con el balón repartido o algo más de Las Palmas, y un Sabadell que rematara bastante más que su rival y sacara muchos córners.\n\n**Resultado:** El Sabadell le dio la vuelta al partido en los últimos diez minutos y ganó 2-1 a Las Palmas en la Nova Creu Alta. Manu Fuster adelantó a Las Palmas en el 55' con una jugada individual tras una pérdida local, Urri empató de cabeza en un córner en el 80' y Nikolai Óbolo, que había salido en el 75', marcó el de la victoria en el 85'. El Sabadell remató 14 veces por nueve de Las Palmas, que no tiró a puerta en toda la primera parte. Antes del descanso, un tiro de Quadri tocó en Herzog y se fue al palo, a Urri le anularon un gol por fuera de juego y Ferran Costa, el entrenador del Sabadell, fue expulsado por protestar. Con 0-1, Fuoli le negó el segundo a Herzog y a Jefté, este en un mano a mano. Hubo ocho amarillas, seis para el Sabadell.\n\n**Comparación:** El Sabadell remató 14 veces, cerca de lo esperado, y Las Palmas nueve, justo lo previsto. La posesión quedó repartida, con el 51 % para el Sabadell, y los córners cayeron del lado local, cinco por tres, con el empate nacido de uno de ellos. El primer gol tardó hasta la segunda parte, como se avisaba, y el partido se quedó en tres goles. Las Palmas se adelantó y perdió, cuando se esperaba que el primero en marcar tuviera mucho ganado. Tras el 0-1 esperó atrás y no aprovechó las dos ocasiones del segundo gol, mientras el Sabadell, que ya había remontado dos goles en Cádiz, siguió apretando y lo encontró en un córner y con un delantero recién entrado. La puntería, su problema de las últimas semanas, respondió esta vez, con cinco remates a puerta y dos goles. Las ocho amarillas entraron de sobra en lo previsto, con 24 faltas del Sabadell. En la quiniela salió el 1, el signo con más opciones.",
+  "cronica": "**Previsión:** El Sabadell partía como ligero favorito y el empate tenía mucho sitio. Se esperaba un partido cerrado y de pocos goles, con el balón repartido o algo más de Las Palmas, y un Sabadell que rematara bastante más que su rival y sacara muchos córners.\n\n**Resultado:** El Sabadell le dio la vuelta al partido en los últimos diez minutos y ganó 2-1 a Las Palmas en la Nova Creu Alta. Manu Fuster adelantó a Las Palmas en el 55' con una jugada individual tras una pérdida local, Urri empató de cabeza en un córner en el 80' y Nikolai Óbolo, que había salido en el 75', marcó el de la victoria en el 85'. El Sabadell remató 14 veces por nueve de Las Palmas, que no tiró a puerta en toda la primera parte. Antes del descanso, un tiro de Quadri tocó en Herzog y se fue al palo, a Urri le anularon un gol por fuera de juego y Ferran Costa, el entrenador del Sabadell, fue expulsado por protestar. Con 0-1, Fuoli le negó el segundo a Herzog y a Jefté, este en un mano a mano. Hubo ocho amarillas, seis para el Sabadell.\n\n**Comparación:** El Sabadell remató 14 veces, cerca de lo esperado, y Las Palmas nueve, justo lo previsto. La posesión quedó repartida, con el 51 % para el Sabadell, y los córners cayeron del lado local, cuatro por tres, con el empate nacido de uno de ellos. El primer gol tardó hasta la segunda parte, como se avisaba, y el partido se quedó en tres goles. Las Palmas se adelantó y perdió, cuando se esperaba que el primero en marcar tuviera mucho ganado. Tras el 0-1 esperó atrás y no aprovechó las dos ocasiones del segundo gol, mientras el Sabadell, que ya había remontado dos goles en Cádiz, siguió apretando y lo encontró en un córner y con un delantero recién entrado. La puntería, su problema de las últimas semanas, respondió esta vez, con cinco remates a puerta y dos goles. Las ocho amarillas entraron de sobra en lo previsto, con 24 faltas del Sabadell. En la quiniela salió el 1, el signo con más opciones.",
   "veredicto": "acertada",
   "acertamos": [
     "El Sabadell remató 14 veces (se esperaban al menos diez) y tiró más que Las Palmas",
     "Las Palmas remató nueve veces y tiró cuatro a puerta (se esperaban al menos ocho y dos)",
     "Posesión del Sabadell, 51 % (se esperaba al menos el 40 %)",
-    "El Sabadell sacó cinco córners (se esperaban al menos cuatro) y el empate llegó en uno de ellos",
+    "El Sabadell sacó cuatro córners (se esperaban al menos cuatro) y el empate llegó en uno de ellos",
     "El primer gol no llegó hasta el 55' y hubo tres goles, el tope previsto",
     "Ocho tarjetas (se esperaban al menos cuatro)",
     "Salió el 1, el signo con más opciones en la quiniela"
   ],
   "fallamos": [
     "Se esperaba que quien se adelantara tuviera mucho ganado y Las Palmas marcó primero y perdió",
-    "Se esperaban pocos goles y llegaron tres, dos de ellos en los últimos diez minutos",
-    "El Sabadell no cedió el balón a Las Palmas, como se esperaba, y tuvo algo más de la mitad"
+    "Se esperaban pocos goles y llegaron tres, dos de ellos en los últimos diez minutos"
   ],
-  "revision": "69805306f9f8211f71c1b2e52b642026861e54f02b59f1b958f4c379c0ebc395",
+  "revision": "8d9d0b519c44ea34462cdfaca8f472795f6aa516728ccba5d8f6793ecc205640",
   "match_id": "2026-27_Sabadell_LasPalmas",
-  "created_at": "2026-12-19T17:40:42.277267+00:00",
-  "sha256": "66dc1a98691f8b927ab97f0ec1ff0c1ac3f5975126c45c999b8ac4b51ba45324"
+  "created_at": "2026-12-24T09:07:15.770531+00:00",
+  "cifras": {
+    "tiros": [
+      14,
+      9
+    ],
+    "tiros a puerta": [
+      5,
+      4
+    ],
+    "córners": [
+      4,
+      3
+    ],
+    "faltas": [
+      24,
+      12
+    ]
+  },
+  "sha256": "76e3907cc05a77e42d6ad1a44184991f2ae766a798f34658fec767d19f8ed9b5"
 }

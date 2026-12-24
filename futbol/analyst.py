@@ -217,6 +217,14 @@ def save(match_id: str, doc: dict, sin_revision: str | None = None) -> str:
 CRONICAS = config.DATA_DIR / "cronicas"
 
 
+CIFRAS = {"tiros": ("hs", "as_"), "tiros a puerta": ("hst", "ast"), "córners": ("hc", "ac"), "faltas": ("hf", "af")}
+
+
+def cifras_partido(r) -> dict:
+    """Estadística del partido (local, visitante) que puede nombrar una crónica."""
+    return {k: [None if pd.isna(r[c]) else int(r[c]) for c in cols] for k, cols in CIFRAS.items()}
+
+
 def save_cronica(match_id: str, doc: dict, sin_revision: str | None = None) -> str:
     """Crónica posterior al partido: cómo pensábamos que sería y cómo fue (lectura global). Tono objetivo:
     hechos y números frente a lo esperado, sin autoelogios; separar lo que fue razonamiento de lo que fue azar.
@@ -245,6 +253,8 @@ def save_cronica(match_id: str, doc: dict, sin_revision: str | None = None) -> s
     doc = {k: doc[k] for k in ("cronica", "veredicto", "acertamos", "fallamos") if k in doc}
     doc.update(marca)
     doc.update(match_id=match_id, created_at=pd.Timestamp.now(tz="UTC").isoformat())
+    # Con qué cifras se escribió: ESPN las corrige uno o dos días después y `comprobar` avisa si ya no son las mismas.
+    doc["cifras"] = cifras_partido(row.iloc[0])
     doc["sha256"] = hashlib.sha256(json.dumps(doc, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
     path = CRONICAS / f"{match_id}.json"
     path.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")

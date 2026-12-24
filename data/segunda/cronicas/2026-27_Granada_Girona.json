@@ -1,20 +1,38 @@
 {
-  "cronica": "**Previsión:** Partido de balón repartido entre dos aspirantes al ascenso, con el Girona algo por delante en las opciones: 38 % para él, 35 % para el Granada y 27 % para el empate. El Granada iba a rematar más en Los Cármenes, el peligro visitante tenía nombre, Vanat y Asprilla, y quien marcara primero tendría mucho ganado.\n\n**Resultado:** Empate sin goles en Los Cármenes. Alcaraz mandó fuera un penalti en el 43', por una mano de Unai Hernández, y el Granada se quedó en dos tiros a puerta pese a rematar 15 veces. Pacheta perdió a Rodelas, lesionado, en el 21' y metió a Arnáiz. Tras el descanso, Bamba estrelló un disparo en el palo y Gazzaniga sacó con el pie un mano a mano a Marqués a unos veinte minutos del final. El Girona tuvo más el balón (55 %) y remató siete veces, tres a puerta. Vanat falló una muy clara tras un pase de Asprilla. El Granada cometió 24 faltas, por 12 del Girona, y vio cinco amarillas.\n\n**Comparación:** El Granada remató más del doble que el Girona, como se esperaba en su campo, aunque con menos balón del previsto. Su falta de puntería, uno de los riesgos señalados antes del partido, volvió a pesar con el penalti fuera y el palo de Bamba. El Girona se quedó en siete remates, lejos de los 12 que se le suponían, y cuando el Granada creció tuvo que protegerse más que atacar. Su peligro llegó por Vanat y Asprilla. En la quiniela salió la X, el signo menos probable con un 27 %, en un partido tan igualado como se esperaba que sostuvo Gazzaniga.",
+  "cronica": "**Previsión:** Partido de balón repartido entre dos aspirantes al ascenso, con el Girona algo por delante y sitio para el empate. El Granada iba a rematar más en Los Cármenes, el peligro visitante tenía nombre, Vanat y Asprilla, y quien marcara primero tendría mucho ganado.\n\n**Resultado:** Empate sin goles en Los Cármenes. Alcaraz mandó fuera un penalti en el 43', por una mano de Unai Hernández, y el Granada se quedó en dos tiros a puerta pese a rematar 16 veces. Pacheta perdió a Rodelas, lesionado, en el 21' y metió a Arnáiz. Tras el descanso, Bamba estrelló un disparo en el palo y Gazzaniga sacó con el pie un mano a mano a Marqués a unos veinte minutos del final. El Girona tuvo más el balón (55 %) y remató siete veces, tres a puerta. Vanat falló una muy clara tras un pase de Asprilla. El Granada cometió 24 faltas, por 12 del Girona, y vio cinco amarillas.\n\n**Comparación:** El Granada remató más del doble que el Girona, como se esperaba en su campo, aunque con menos balón del previsto. Su falta de puntería, uno de los riesgos señalados antes del partido, volvió a pesar con el penalti fuera y el palo de Bamba. El Girona se quedó en siete remates, lejos de los 12 que se le suponían, y cuando el Granada creció tuvo que protegerse más que atacar. Su peligro llegó por Vanat y Asprilla. En la quiniela salió la X, el signo menos probable, en un partido tan igualado como se esperaba que sostuvo Gazzaniga.",
   "veredicto": "acertada",
   "acertamos": [
     "Partido de balón repartido: el Granada tuvo el 45 % de la posesión",
-    "El Granada remató más que el Girona (15 a 7)",
+    "El Granada remató más que el Girona (16 a 7)",
     "El Girona llegó a tres tiros a puerta, con el peligro en Vanat y Asprilla",
     "La falta de puntería del Granada, señalada como riesgo, volvió a pesar",
     "Partido con córners (nueve) y tarjetas (seis)"
   ],
   "fallamos": [
     "El Granada se quedó en dos tiros a puerta: penalti fuera de Alcaraz y palo de Bamba",
-    "El Girona remató siete veces, menos de las ocho previstas, con más balón que el Granada",
+    "El Girona remató siete veces, por debajo de las ocho que dábamos como mínimo, con más balón que el Granada",
     "Salió la X, el signo que veíamos menos probable"
   ],
-  "revision": "6a908f475e25bc590fb9d5c5cc407aa742a91af522023410e38a5c6fa35df5db",
+  "revision": "1d7f7a66de0bd812ca0718c5ca34f5c3a4499a01a1ca1d254f9f87bdc2d51d14",
   "match_id": "2026-27_Granada_Girona",
-  "created_at": "2026-12-13T22:42:21.496114+00:00",
-  "sha256": "d4bb01530233392d48f3a445ddff84aa03583b22cd0034175fbdf368dc01f7be"
+  "created_at": "2026-12-24T09:07:10.522967+00:00",
+  "cifras": {
+    "tiros": [
+      16,
+      7
+    ],
+    "tiros a puerta": [
+      2,
+      3
+    ],
+    "córners": [
+      6,
+      3
+    ],
+    "faltas": [
+      24,
+      12
+    ]
+  },
+  "sha256": "f6373627767b51e0f801c4def52b914037c8d85e90a51ebb2b17f7d163412871"
 }

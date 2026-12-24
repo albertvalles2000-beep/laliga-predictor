@@ -1,16 +1,34 @@
 {
-  "cronica": "**Previsión:** El Eibar era favorito con un 50 % en Ipurua. Esperábamos que llevara el peso y rematara más que un Sporting que llegaba con tres partidos de Liga sin marcar.\n\n**Resultado:** Empate sin goles en Ipurua. El Eibar tuvo el 62 % del balón y remató 18 veces, 8 a puerta, por 14 remates y 2 a puerta del Sporting. Arbilla vio la roja en el 75' y Ferrari fue expulsado en el 82'.\n\n**Comparación:** El Eibar llevó el partido: más balón, más remates y 8 tiros entre palos, con 11 córners entre los dos. Falló el gol: con 8 tiros a puerta no marcó, algo que entra en lo normal para un partido así. El Sporting siguió sin marcar y vio 5 tarjetas. En la quiniela salió la X: el 1 era el signo más probable (50 %) y la X tenía un 25 %.",
+  "cronica": "**Previsión:** El Eibar era favorito en Ipurua. Esperábamos que llevara el peso y rematara más que un Sporting que llegaba con tres partidos de Liga sin marcar.\n\n**Resultado:** Empate sin goles en Ipurua. El Eibar tuvo el 62 % del balón y remató 18 veces, 9 a puerta, por 14 remates y 2 a puerta del Sporting. Arbilla vio la roja en el 75' y Ferrari fue expulsado en el 82'.\n\n**Comparación:** El Eibar llevó el partido: más balón, más remates y 9 tiros entre palos, con 11 córners entre los dos. Falló el gol: con 9 tiros a puerta no marcó, algo que entra en lo normal para un partido así. El Sporting siguió sin marcar y vio 5 tarjetas. En la quiniela salió la X: el 1 era el signo más probable.",
   "veredicto": "acertada",
   "acertamos": [
     "El Eibar tuvo el balón: 62 %",
     "El Eibar remató más: 18 frente a 14",
-    "El Eibar tiró 8 veces a puerta"
+    "El Eibar tiró 9 veces a puerta"
   ],
   "fallamos": [
-    "El Eibar no marcó pese a sus 8 tiros a puerta"
+    "El Eibar no marcó pese a sus 9 tiros a puerta"
   ],
-  "revision": "8e0f987cb0527375d25fd2e2dc162bfa91677119559c82749266b9dd055cf3ce",
+  "revision": "3e6a7352afed799e08c8a2aad2ab1116dd93fac01c60a121e1a7e175b746f323",
   "match_id": "2026-27_Eibar_SportingGijón",
-  "created_at": "2026-12-13T17:33:37.016844+00:00",
-  "sha256": "8b8bfe013e7a0fc25ef1906670c099f8d1c555debfbd18ba95ee063ba4d42726"
+  "created_at": "2026-12-24T09:07:09.924478+00:00",
+  "cifras": {
+    "tiros": [
+      18,
+      14
+    ],
+    "tiros a puerta": [
+      9,
+      2
+    ],
+    "córners": [
+      6,
+      5
+    ],
+    "faltas": [
+      8,
+      14
+    ]
+  },
+  "sha256": "da181d6fb5bcfbeed9063e05202028e93dbb3f0bae3c18028c55a221777f3bea"
 }

@@ -1,0 +1,177 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Alavés era favorito",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Alavés 47 %, empate 28 %, Espanyol 25 %; previa"
+    },
+    {
+      "texto": "Se esperaba un partido de pocos goles",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «unos dos entre los dos»; tesis 7"
+    },
+    {
+      "texto": "El Alavés con menos balón que el Espanyol, buscando el área por arriba y a balón parado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada, probabilidades publicadas, tesis y lectura"
+    },
+    {
+      "texto": "2-2 en Mendizorroza",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final del paquete"
+    },
+    {
+      "texto": "Un penalti en cada extremo del partido",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología/narración ESPN: 11' y 90'+4'"
+    },
+    {
+      "texto": "Boyé transformó el penalti en el 11'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología/narración ESPN"
+    },
+    {
+      "texto": "Toni Martínez empató en el 90+4, después de la roja a El Hilali",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología/narración ESPN: roja 90'+3', gol 90'+4'"
+    },
+    {
+      "texto": "Riedel empató de cabeza en el 43' tras un córner",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología/narración ESPN"
+    },
+    {
+      "texto": "Roberto Fernández puso el 1-2 en el 76'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología/narración ESPN (Mundo Deportivo dice 77')"
+    },
+    {
+      "texto": "Antes del descanso le anularon a Roberto otro gol por mano, detectada por el chip del balón",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Marca (chip del balón) y crónica de Mundo Deportivo"
+    },
+    {
+      "texto": "El Alavés tuvo el 44 % del balón y tiró 19 veces, 5 a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial del paquete"
+    },
+    {
+      "texto": "El Espanyol tiró 15 veces, 5 a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial del paquete"
+    },
+    {
+      "texto": "Se cumplió cómo atacaba el Alavés: menos balón, 19 tiros, tres cabezazos y ocasiones a balón parado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa sellada, probabilidades publicadas, tesis y lectura; narración: cabezazos 81', 90'+2', 90'+11'"
+    },
+    {
+      "texto": "Se esperaban unos 10 tiros del Espanyol y poca llegada; tiró 15",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa sellada, probabilidades publicadas, tesis y lectura"
+    },
+    {
+      "texto": "El marcador no explica los tiros del Espanyol",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura, apoyada en el reparto de tiros"
+    },
+    {
+      "texto": "Solo cuatro tiros del Espanyol llegaron mientras perdía; nueve con empate",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Recuento de la narración: 4 perdiendo, 9 con empate, 2 ganando"
+    },
+    {
+      "texto": "Los goles se fueron a cuatro con dos penaltis, uno en el añadido",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología/narración ESPN"
+    },
+    {
+      "texto": "El único contragolpe perico acabó en el gol anulado a Roberto, en el 45'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica de Mundo Deportivo (contra, centro de Santiago, cabezazo de Roberto a la red anulado por mano); Marca (chip); narración 45' «fast break» y mano; tiros_contraataque_visitante = 1"
+    },
+    {
+      "texto": "Boyé (20') y Moscardo (33') se lesionaron",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología/narración ESPN"
+    },
+    {
+      "texto": "Las lesiones no cambiaron el guion / la lectura del Alavés aguantó, la del Espanyol se quedó corta; el marcador lo movieron los penaltis",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "El Alavés con menos balón (44 %)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa sellada, probabilidades publicadas, tesis y lectura; Estadística oficial del paquete"
+    },
+    {
+      "texto": "Volumen del Alavés: 19 tiros",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa sellada, probabilidades publicadas, tesis y lectura; Estadística oficial del paquete"
+    },
+    {
+      "texto": "Tres remates de cabeza y balón parado del Alavés",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa sellada, probabilidades publicadas, tesis y lectura; Estadística oficial del paquete"
+    },
+    {
+      "texto": "El Alavés tira más que el Espanyol",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa sellada, probabilidades publicadas, tesis y lectura; Estadística oficial del paquete"
+    },
+    {
+      "texto": "Fallo: pocos goles, hubo cuatro, dos de penalti",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa sellada, probabilidades publicadas, tesis y lectura; Estadística oficial del paquete"
+    },
+    {
+      "texto": "Fallo: unos 10 tiros del Espanyol, fueron 15",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa sellada, probabilidades publicadas, tesis y lectura; Estadística oficial del paquete"
+    },
+    {
+      "texto": "Fallo: Espanyol no más de tres a puerta, hizo cinco",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa sellada, probabilidades publicadas, tesis y lectura; Estadística oficial del paquete"
+    },
+    {
+      "texto": "Fallo: ningún contragolpe del Espanyol, tuvo uno en el 45'",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa sellada, probabilidades publicadas, tesis y lectura; Estadística oficial del paquete"
+    }
+  ],
+  "resumen": "28 afirmaciones comprobadas en el texto nuevo: ninguna falsa ni sin fuente.",
+  "match_id": "2026-27_Alavés_Espanyol",
+  "clase": "cronica",
+  "huella": "51b352cb8e72161629dbca17356aebb1cfd73ade3e692e6e231e203d21e96f4f",
+  "hecha": "2026-12-24T09:07:08.013724+00:00"
+}

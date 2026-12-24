@@ -1,0 +1,177 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Esperábamos un partido de balón repartido en el Alfonso Murube",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada 2026-12-16"
+    },
+    {
+      "texto": "El Eibar como favorito pero sin el Ceuta descartado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada 2026-12-16; probabilidades Eibar 50 %, Ceuta 26 %"
+    },
+    {
+      "texto": "El Ceuta tenía que vivir de su volumen de remate y de los córners ante un rival que concede muchos tiros",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada 2026-12-16, «Dónde se decide»"
+    },
+    {
+      "texto": "La duda estaba en la puntería de los dos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada 2026-12-16"
+    },
+    {
+      "texto": "El Eibar llevaba tres partidos sin marcar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos, Liga: 0-0 Sabadell, 0-2 Castellón, 0-0 Sporting"
+    },
+    {
+      "texto": "El Eibar ganó 0-2 en Ceuta y se quitó la sequía",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final del paquete"
+    },
+    {
+      "texto": "Magunacelaya marcó en el minuto 23",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 23'"
+    },
+    {
+      "texto": "Martón salió del banquillo en el 62' y marcó en el 65'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: cambio 62', gol 65'"
+    },
+    {
+      "texto": "Con un pase de Guruzeta",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "player_stats: Guruzeta 1 asistencia; entró al 45', solo puede ser el gol del 65'"
+    },
+    {
+      "texto": "El Ceuta remató 16 veces por 10 del Eibar, dos a puerta por cuatro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial del partido"
+    },
+    {
+      "texto": "Sadik, el nueve local, se fue sin gol tras tres remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "player_stats: Sadik, F, place 9, 3 tiros, 0 goles"
+    },
+    {
+      "texto": "Córners siete para cada uno",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial del partido"
+    },
+    {
+      "texto": "Primera victoria del Eibar desde el 3-0 al Burgos de finales de noviembre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos: 28/11 3-0 Burgos; después 0-0, 0-2, 0-0 y 0-2 en Ceuta"
+    },
+    {
+      "texto": "El Ceuta remató más, como se esperaba ante un Eibar que concede mucho, y falló en la puntería",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto (tiros 16-10) y previa"
+    },
+    {
+      "texto": "El Eibar se adelantó en el 23' y el Ceuta ya no pudo hacer gol",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cronología ESPN"
+    },
+    {
+      "texto": "Con el Eibar por delante, la previa ya le daba el partido muy de cara",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada 2026-12-16: «Si el Eibar se adelanta lo normal es que lo gane»"
+    },
+    {
+      "texto": "No salió la ventaja local en los córners",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Estadística oficial del partido: 7-7"
+    },
+    {
+      "texto": "El Eibar saca menos de cuatro córners por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: 3,5 en 18 partidos antes del 19/12"
+    },
+    {
+      "texto": "La sequía visitante era el riesgo principal de la previa y se acabó con un gol antes del descanso",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada 2026-12-16, primer punto de «Dónde puede fallar»; Cronología ESPN"
+    },
+    {
+      "texto": "Martón, situado en la pareja de puntas con Bautista, empezó en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Previa sellada 2026-12-16; onces ESPN"
+    },
+    {
+      "texto": "En la quiniela salió el 2, el signo del favorito",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "0-2; Eibar 50 %"
+    },
+    {
+      "texto": "El Eibar marcó primero y el Ceuta no tuvo acierto para darle la vuelta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cronología ESPN"
+    },
+    {
+      "texto": "Acertamos: el Eibar, favorito, ganó",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Probabilidades y marcador"
+    },
+    {
+      "texto": "Acertamos: el Ceuta remató más y le faltó puntería",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Estadística oficial del partido"
+    },
+    {
+      "texto": "Acertamos: el Eibar marcó dos con cuatro tiros a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial del partido"
+    },
+    {
+      "texto": "Fallamos: la ventaja del Ceuta en los córners (7-7)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Estadística oficial del partido"
+    },
+    {
+      "texto": "Fallamos: Martón empezó en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Onces ESPN"
+    },
+    {
+      "texto": "El partido lo decidió el acierto",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    }
+  ],
+  "resumen": "27 afirmaciones de hecho comprobadas, todas confirmadas: nada que corregir.",
+  "match_id": "2026-27_Ceuta_Eibar",
+  "clase": "cronica",
+  "huella": "bc724a9dd6cf49821587e758408a970c68339525df4ef18bda9c98e5b24b6be6",
+  "hecha": "2026-12-24T09:05:06.010155+00:00"
+}

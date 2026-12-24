@@ -34,6 +34,11 @@ Aviso «Fichajes: N por apuntar»: `python -m futbol detector-fichajes`, leer lo
 prensa tres medios; el precio, solo si lo dice una oficial). Se recompilan las dos ligas y `data/fichajes.json` con
 `data/fichajes_hist.jsonl` van en el commit.
 
+Aviso «Crónicas con cifras que ESPN ha corregido» (24/12/2026): ESPN retoca tiros, córners o faltas uno o dos días después.
+Si el texto de la crónica, «Acertamos» o «Fallamos» nombra esa cifra, se corrige y se rehace por su camino (`revisar-cronica`,
+revisor nuevo, `revision-cronica`, `cronica`); si no la nombra, se vuelve a guardar igual con `cronica` para que coja las de
+ahora. Se mira también la causa apuntada (`causa`).
+
 Se repite `comprobar` hasta que no quede ningún error que dependa de nosotros.
 
 ## 3. Publicar

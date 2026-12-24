@@ -506,6 +506,30 @@ def nombres_partidos(out: list) -> None:
         out.append(("ok", lg, texto))
 
 
+def cronicas_al_dia(out: list) -> None:
+    """Crónicas escritas con una cifra que ESPN ha corregido después: se rehacen con su revisor (24/12/2026)."""
+    from .analyst import cifras_partido
+    for lg, base in (("Primera", ROOT / "data"), ("Segunda", ROOT / "data" / "segunda")):
+        m = _matches(base / "futbol.db").set_index("match_id")
+        con, malas = 0, []
+        for p in sorted((base / "cronicas").glob("*.json")):
+            antes = lee_dict(p).get("cifras")
+            if not antes or p.stem not in m.index:
+                continue
+            con += 1
+            r = m.loc[p.stem]
+            ahora = cifras_partido(r)
+            dif = [f"{k} {'-'.join(map(str, antes[k]))} → {'-'.join(map(str, ahora[k]))}"
+                   for k in ahora if k in antes and antes[k] != ahora[k]]
+            if dif:
+                malas.append(f"{r.home} - {r.away} ({', '.join(dif)})")
+        if malas:
+            out.append(("aviso", lg, "Crónicas con cifras que ESPN ha corregido; si el texto las nombra, se rehace "
+                                     "(`revisar-cronica`): " + "; ".join(malas)))
+        elif con:
+            out.append(("ok", lg, f"Las cifras de las {con} crónicas con registro son las de ahora."))
+
+
 def sincronia(out: list) -> None:
     """Cada dato, igual en todas las páginas publicadas y en todos sus sitios (futbol/sincronia.py)."""
     from . import sincronia as S
@@ -514,7 +538,7 @@ def sincronia(out: list) -> None:
 
 def run(verbose: bool = True) -> list:
     out: list = []
-    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, bajas_repetidas, bajas_al_dia, fichajes_al_dia, tarjetas, entrenadores_lista, convocatorias, prepartidos_programados, apuestas_coherentes, combinadas_sin_handicap, nombres_partidos, sincronia):
+    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, bajas_repetidas, bajas_al_dia, fichajes_al_dia, tarjetas, entrenadores_lista, convocatorias, prepartidos_programados, apuestas_coherentes, combinadas_sin_handicap, nombres_partidos, cronicas_al_dia, sincronia):
         try:
             f(out)
         except Exception as ex:

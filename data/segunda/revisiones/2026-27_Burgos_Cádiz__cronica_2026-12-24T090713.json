@@ -1,0 +1,171 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Burgos era favorito",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Burgos 53 % · empate 25 % · Cádiz 22 %"
+    },
+    {
+      "texto": "Esperábamos que rematara bastante más que el Cádiz",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El local rematará bastante más»; lectura 16,4 frente a 10,7"
+    },
+    {
+      "texto": "Esperábamos que sacara más córners",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «le sacará ventaja a balón parado», unos seis córners; el Cádiz de los que menos fuerzan"
+    },
+    {
+      "texto": "Esperábamos que el Cádiz dependiera de Izeta",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el Cádiz dependerá de Izeta»"
+    },
+    {
+      "texto": "El Burgos ganó 4-3",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final del paquete"
+    },
+    {
+      "texto": "Gol de Karrikaburu en el minuto 90+5 que decidió",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 90'+5'; Mundo Deportivo"
+    },
+    {
+      "texto": "El Cádiz se adelantó dos veces",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cronología: 0-1 en el 5' y 1-2 en el 29'"
+    },
+    {
+      "texto": "Borja Vázquez marcó en el 5",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 5'"
+    },
+    {
+      "texto": "Izeta marcó en el 29, dos minutos después del empate de Dadie",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 27' Dadie y 29' Izeta"
+    },
+    {
+      "texto": "Forés (59') y Galdames (61') le dieron la vuelta",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 59' (2-2) y 61' (3-2); Mundo Deportivo"
+    },
+    {
+      "texto": "García Pascual hizo el 3-3 en el 78",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 78'"
+    },
+    {
+      "texto": "El Burgos remató 19 veces por 13",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 19/13"
+    },
+    {
+      "texto": "Sacó seis córners por tres",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 6/3"
+    },
+    {
+      "texto": "El reparto del juego fue el previsto: el Burgos remató más, sacó más córners y tuvo el 47 % del balón, dentro de lo esperado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Tesis posesión >= 47 acierto (47,1); lectura ~53 % (±11) marcada como cumplida. Matiz: la previa decía «lo tendrá algo más» y tuvo menos balón que el Cádiz"
+    },
+    {
+      "texto": "Izeta marcó, como apuntaba la previa",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Cronología 29'; previa: Izeta principal amenaza del Cádiz"
+    },
+    {
+      "texto": "El Cádiz remató 13 veces, una más del tope que le poníamos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5: tiros_visitante <= 12, fallo, real 13"
+    },
+    {
+      "texto": "Partido roto que no admite más explicación que el azar",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Causa apuntada tesis|5: azar"
+    },
+    {
+      "texto": "Lo que no estaba en la lectura eran los siete goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "La previa y la lectura no anticipan un partido de muchos goles"
+    },
+    {
+      "texto": "El Cádiz marcó tres con cinco tiros a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Marcador 4-3; tiros a puerta 7/5"
+    },
+    {
+      "texto": "En la quiniela salió el 1, el signo del favorito",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "4-3; Burgos favorito"
+    },
+    {
+      "texto": "Llegó en el último minuto",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Gol en el 90+5 (tiempo añadido); uso coloquial. Mundo Deportivo apunta que aún hubo una última ocasión del Cádiz"
+    },
+    {
+      "texto": "Veredicto: acertada",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "No se revisa"
+    },
+    {
+      "texto": "Acertamos: Ganó el Burgos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 acierto"
+    },
+    {
+      "texto": "Acertamos: El Burgos remató más: 19 por 13",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto 4 cumplido; estadística oficial"
+    },
+    {
+      "texto": "Acertamos: seis córners el Burgos y tres el Cádiz",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 y 4 acierto"
+    },
+    {
+      "texto": "Acertamos: El Burgos tuvo el 47 % del balón",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 acierto (47,1)"
+    },
+    {
+      "texto": "Fallamos: El Cádiz remató 13 veces, una más de las previstas",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 fallo (tope 12)"
+    }
+  ],
+  "resumen": "Texto nuevo: 27 afirmaciones revisadas (25 ok, 2 opinión), ninguna falsa ni sin fuente; no hay que corregir nada.",
+  "match_id": "2026-27_Burgos_Cádiz",
+  "clase": "cronica",
+  "huella": "1e44e2deed9dff2c3264cedc037aff11fe9b8c45a9541b3dd3c232a7d8d5ba01",
+  "hecha": "2026-12-24T09:07:13.440436+00:00"
+}

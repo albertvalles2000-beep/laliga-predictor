@@ -1,0 +1,165 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Sabadell ligero favorito, empate con mucho sitio, partido cerrado y de pocos goles",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lo que decíamos antes (previa y lectura); 54/25/22"
+    },
+    {
+      "texto": "Balón repartido o algo más de Las Palmas; Sabadell rematando bastante más y con muchos córners",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lo que decíamos antes (previa y lectura): posesión ~47, tiros 16 vs 9,4"
+    },
+    {
+      "texto": "Remontada en los últimos diez minutos, 2-1 en la Nova Creu Alta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cronología ESPN 80' y 85'"
+    },
+    {
+      "texto": "Manu Fuster 0-1 en el 55', jugada individual tras pérdida local",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN; Canarias7 y Mundo Deportivo (error local, acción individual)"
+    },
+    {
+      "texto": "Urri empató de cabeza en un córner en el 80'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN; AS y Mundo Deportivo"
+    },
+    {
+      "texto": "Óbolo, que salió en el 75', marcó el 2-1 en el 85'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN"
+    },
+    {
+      "texto": "Sabadell 14 remates por 9",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial"
+    },
+    {
+      "texto": "Las Palmas no tiró a puerta en toda la primera parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Canarias7: ni un disparo a puerta en la primera parte"
+    },
+    {
+      "texto": "Antes del descanso un tiro de Quadri tocó en Herzog y se fue al palo",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS, Mundo Deportivo, Canarias7 (min. 8-9)"
+    },
+    {
+      "texto": "A Urri le anularon un gol por fuera de juego",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS (crónica): a Urri le anularon un gol de cabeza. Mundo Deportivo matiza: el remate fue de Ribeiro y se anuló por fuera de juego de Urri, que tocó el balón"
+    },
+    {
+      "texto": "Ferran Costa, entrenador del Sabadell, expulsado por protestar antes del descanso",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "AS y Canarias7 (Mundo Deportivo dice 'amonestado')"
+    },
+    {
+      "texto": "Con 0-1 Fuoli negó el segundo a Herzog y a Jefté, este en mano a mano",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS, Canarias7, Mundo Deportivo"
+    },
+    {
+      "texto": "Ocho amarillas, seis del Sabadell",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Estadística oficial y Cronología ESPN"
+    },
+    {
+      "texto": "Sabadell 14 remates (cerca de lo esperado), Las Palmas 9 (justo lo previsto)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial; lectura ~16 y ~9,4"
+    },
+    {
+      "texto": "Posesión 51 % Sabadell; córners 4-3; empate nacido de un córner",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial"
+    },
+    {
+      "texto": "Primer gol en la segunda parte, como se avisaba; tres goles en total",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lo que decíamos antes (previa y lectura)"
+    },
+    {
+      "texto": "Las Palmas se adelantó y perdió cuando se esperaba que el primero tuviera mucho ganado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lo que decíamos antes (previa y lectura)"
+    },
+    {
+      "texto": "Tras el 0-1 Las Palmas esperó atrás y no aprovechó dos ocasiones",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS: no se lanzó a por el rival y se posicionaba en defensa"
+    },
+    {
+      "texto": "Sabadell ya había remontado dos goles en Cádiz; siguió apretando y marcó en un córner y con un recién entrado",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Lo que decíamos antes (previa y lectura) (igualó un 2-0 en Cádiz)"
+    },
+    {
+      "texto": "La puntería respondió: cinco remates a puerta y dos goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial"
+    },
+    {
+      "texto": "Ocho amarillas dentro de lo previsto, 24 faltas del Sabadell",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial; tesis 7"
+    },
+    {
+      "texto": "En la quiniela salió el 1, el signo con más opciones",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "54 % publicado"
+    },
+    {
+      "texto": "Acertamos: tiros (14 y más que Las Palmas), Las Palmas 9 y 4 a puerta, córners 4, ocho tarjetas, primer gol 55', tres goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1-7 y lectura"
+    },
+    {
+      "texto": "Acertamos: posesión del Sabadell 51 % (al menos 40 %)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1"
+    },
+    {
+      "texto": "Fallamos: quien marcó primero perdió",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lo que decíamos antes (previa y lectura)"
+    },
+    {
+      "texto": "Fallamos: se esperaban pocos goles y llegaron tres",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lo que decíamos antes (previa y lectura): más de 2,5 al 35 %. Ojo: Acertamos lo cuenta como tope previsto (tesis 6, <=3)"
+    }
+  ],
+  "resumen": "26 afirmaciones comprobadas en el texto corregido: todas ok; nada que corregir.",
+  "match_id": "2026-27_Sabadell_LasPalmas",
+  "clase": "cronica",
+  "huella": "8d9d0b519c44ea34462cdfaca8f472795f6aa516728ccba5d8f6793ecc205640",
+  "hecha": "2026-12-24T09:07:12.680349+00:00"
+}

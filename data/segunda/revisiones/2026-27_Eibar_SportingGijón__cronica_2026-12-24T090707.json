@@ -1,0 +1,147 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Eibar era favorito en Ipurua",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Eibar 50 %, empate 25 %, Sporting 25 %"
+    },
+    {
+      "texto": "Esperábamos que el Eibar llevara el peso y rematara más que el Sporting",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada 13/12: «El Eibar llevará el peso en Ipurua… El local rematará más»"
+    },
+    {
+      "texto": "El Sporting llegaba con tres partidos de Liga sin marcar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de Segunda: 0-2 Las Palmas (22/11), 1-0 en Almería (29/11), 0-0 Granada (6/12); previa sellada"
+    },
+    {
+      "texto": "Empate sin goles en Ipurua",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: Eibar 0-0 Sporting; AS, crónica del partido"
+    },
+    {
+      "texto": "El Eibar tuvo el 62 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 62 % (61.5)"
+    },
+    {
+      "texto": "El Eibar remató 18 veces, 9 a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 18, a puerta 9"
+    },
+    {
+      "texto": "El Sporting remató 14 veces, 2 a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 14, a puerta 2"
+    },
+    {
+      "texto": "Arbilla vio la roja en el 75'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 75' Red Card Arbilla (AS dice 76', un minuto de diferencia)"
+    },
+    {
+      "texto": "Ferrari fue expulsado en el 82'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 82' Red Card Ferrari; AS"
+    },
+    {
+      "texto": "El Eibar llevó el partido",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración apoyada en posesión y tiros"
+    },
+    {
+      "texto": "Más balón, más remates y 9 tiros entre palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 62 %, 18-14, 9 a puerta"
+    },
+    {
+      "texto": "11 córners entre los dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 6 + 5"
+    },
+    {
+      "texto": "Con 9 tiros a puerta el Eibar no marcó",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial y marcador 0-0"
+    },
+    {
+      "texto": "Algo que entra en lo normal para un partido así",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración (causa apuntada: azar)"
+    },
+    {
+      "texto": "El Sporting siguió sin marcar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Marcador 0-0 tras tres partidos de Liga sin marcar"
+    },
+    {
+      "texto": "El Sporting vio 5 tarjetas",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 4 amarillas + 1 roja; tesis 7: real 5"
+    },
+    {
+      "texto": "En la quiniela salió la X",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador 0-0"
+    },
+    {
+      "texto": "El 1 era el signo más probable",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Eibar 50 %, empate 25 %, Sporting 25 %"
+    },
+    {
+      "texto": "Veredicto sobre la lectura: acertada",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura 4 de 4; el veredicto no se discute"
+    },
+    {
+      "texto": "Acertamos: el Eibar tuvo el balón, 62 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1: acierto, 61.5"
+    },
+    {
+      "texto": "Acertamos: el Eibar remató más, 18 frente a 14",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto 4: cumplido, 18-14"
+    },
+    {
+      "texto": "Acertamos: el Eibar tiró 9 veces a puerta",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4: acierto, 9"
+    },
+    {
+      "texto": "Fallamos: el Eibar no marcó pese a sus 9 tiros a puerta",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6: fallo (goles_local 0); 9 a puerta oficial"
+    }
+  ],
+  "resumen": "23 afirmaciones comprobadas en el texto corregido: 20 ok, 3 de opinión, ninguna falsa ni sin fuente. Fuera del texto revisado: las causas apuntadas (resultado y tesis|6) siguen diciendo «ocho» tiros a puerta del Eibar y la estadística oficial da 9.",
+  "match_id": "2026-27_Eibar_SportingGijón",
+  "clase": "cronica",
+  "huella": "3e6a7352afed799e08c8a2aad2ab1116dd93fac01c60a121e1a7e175b746f323",
+  "hecha": "2026-12-24T09:07:07.669480+00:00"
+}

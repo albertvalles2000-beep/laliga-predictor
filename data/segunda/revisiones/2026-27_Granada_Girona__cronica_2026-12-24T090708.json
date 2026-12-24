@@ -1,0 +1,183 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Partido de balón repartido entre dos aspirantes al ascenso",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas y previa sellada"
+    },
+    {
+      "texto": "El Girona algo por delante y sitio para el empate",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Girona 38 %, Granada 35 %, empate 27 %"
+    },
+    {
+      "texto": "El Granada iba a rematar más en Los Cármenes; el peligro visitante, Vanat y Asprilla; quien marcara primero tendría mucho ganado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas y previa sellada"
+    },
+    {
+      "texto": "Empate sin goles en Los Cármenes",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 0-0"
+    },
+    {
+      "texto": "Alcaraz mandó fuera un penalti en el 43'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 43' Penalty - Missed; AS, «Sin goles no hay paraíso»; Mundo Deportivo, crónica del 13/12 (1004262600)"
+    },
+    {
+      "texto": "El penalti fue por una mano de Unai Hernández",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS, «Sin goles no hay paraíso»; Mundo Deportivo, crónica del 13/12 (1004262600)"
+    },
+    {
+      "texto": "El Granada se quedó en dos tiros a puerta pese a rematar 16 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial del partido"
+    },
+    {
+      "texto": "Rodelas, lesionado, se retiró en el 21' y entró Arnáiz",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Narración: 21' Arnaiz por Rodelas; AS, «Sin goles no hay paraíso»"
+    },
+    {
+      "texto": "Tras el descanso, Bamba estrelló un disparo en el palo",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS, «Sin goles no hay paraíso»; Mundo Deportivo, crónica del 13/12 (1004262600)"
+    },
+    {
+      "texto": "Gazzaniga sacó con el pie un mano a mano a Marqués a unos veinte minutos del final",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, crónica del 13/12 (1004262600)"
+    },
+    {
+      "texto": "El Girona tuvo más el balón (55 %) y remató siete veces, tres a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial del partido"
+    },
+    {
+      "texto": "Vanat falló una muy clara tras un pase de Asprilla",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, crónica del 13/12 (1004262600)"
+    },
+    {
+      "texto": "El Granada cometió 24 faltas, por 12 del Girona, y vio cinco amarillas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial del partido"
+    },
+    {
+      "texto": "El Granada remató más del doble que el Girona, como se esperaba en su campo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial del partido (16-7); Probabilidades publicadas y previa sellada"
+    },
+    {
+      "texto": "Con menos balón del previsto",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura: ~52 %; real 45 %"
+    },
+    {
+      "texto": "La falta de puntería del Granada era un riesgo señalado y volvió a pesar",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa, «La puntería local»; Estadística oficial del partido"
+    },
+    {
+      "texto": "El Girona se quedó en siete remates, lejos de los 12 que se le suponían",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura: ~12,4; real 7"
+    },
+    {
+      "texto": "Cuando el Granada creció, el Girona tuvo que protegerse más que atacar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, crónica del 13/12 (1004262600)"
+    },
+    {
+      "texto": "El peligro del Girona llegó por Vanat y Asprilla",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS, «Sin goles no hay paraíso»; Mundo Deportivo, crónica del 13/12 (1004262600)"
+    },
+    {
+      "texto": "En la quiniela salió la X, el signo menos probable",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas y previa sellada"
+    },
+    {
+      "texto": "Partido tan igualado como se esperaba que sostuvo Gazzaniga",
+      "tipo": "opinion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, crónica del 13/12 (1004262600)"
+    },
+    {
+      "texto": "El Granada tuvo el 45 % de la posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial del partido"
+    },
+    {
+      "texto": "El Granada remató más que el Girona (16 a 7)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial del partido"
+    },
+    {
+      "texto": "El Girona llegó a tres tiros a puerta",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis y lectura punto por punto del paquete (tesis 5)"
+    },
+    {
+      "texto": "Nueve córners y seis tarjetas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial del partido (6+3, 5+1)"
+    },
+    {
+      "texto": "El Granada en dos tiros a puerta, penalti fuera de Alcaraz y palo de Bamba",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis y lectura punto por punto del paquete; AS, «Sin goles no hay paraíso»"
+    },
+    {
+      "texto": "El Girona remató siete veces, por debajo de las ocho que dábamos como mínimo",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4: «al menos ocho veces», real 7; estadística oficial"
+    },
+    {
+      "texto": "Con más balón que el Granada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial del partido"
+    },
+    {
+      "texto": "La X era el signo que veíamos menos probable",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas y previa sellada"
+    }
+  ],
+  "resumen": "29 afirmaciones comprobadas en el texto nuevo; ninguna falsa ni sin fuente.",
+  "match_id": "2026-27_Granada_Girona",
+  "clase": "cronica",
+  "huella": "1d7f7a66de0bd812ca0718c5ca34f5c3a4499a01a1ca1d254f9f87bdc2d51d14",
+  "hecha": "2026-12-24T09:07:08.044225+00:00"
+}

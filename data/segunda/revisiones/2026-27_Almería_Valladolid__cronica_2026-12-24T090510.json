@@ -1,0 +1,195 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Almería era claro favorito en su campo",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa publicada: «El Almería es claro favorito»; 55/23/22"
+    },
+    {
+      "texto": "Donde no había perdido en toda la Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Previa publicada: siete victorias y dos empates en casa"
+    },
+    {
+      "texto": "Esperábamos un Almería con la pelota ante un Valladolid replegado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa publicada: tendrá la pelota y el Valladolid la esperará"
+    },
+    {
+      "texto": "Esperábamos goles y un partido muy encarrilado si el Almería marcaba primero",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa publicada, «Cómo puede ir»"
+    },
+    {
+      "texto": "El Valladolid ganó 1-3 en Almería",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final"
+    },
+    {
+      "texto": "Triplete de Arnu en diez minutos: 7', 9' y 17'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN"
+    },
+    {
+      "texto": "Castigando errores de la defensa local",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Diario de Almería, crónica: mal despeje de Chirino y Arnu supera a Pulido; Mundo Deportivo: castigó cada desajuste"
+    },
+    {
+      "texto": "García Pimienta hizo tres cambios en el descanso",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: Cipenga, De la Fuente y Dzodic en el 45'"
+    },
+    {
+      "texto": "29 remates y nueve córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial del paquete"
+    },
+    {
+      "texto": "Aceves hizo siete paradas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial del paquete: paradas 0/7"
+    },
+    {
+      "texto": "Arribas y De la Fuente dieron en el larguero en el 67' y el 72'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, directo: 67' Arribas y 72' De la Fuente al larguero"
+    },
+    {
+      "texto": "Arribas recortó de penalti en el 78', tras una falta sobre él",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN; Mundo Deportivo: penalti cometido sobre él"
+    },
+    {
+      "texto": "El Valladolid acabó con ocho remates y el 35 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial del paquete"
+    },
+    {
+      "texto": "Primera derrota del Almería en casa esta Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Diario de Almería y Mundo Deportivo"
+    },
+    {
+      "texto": "El Almería tuvo el balón y remató mucho más, como se esperaba",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 y 2; lectura punto por punto"
+    },
+    {
+      "texto": "El Valladolid tiró tres veces a puerta y las tres fueron gol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial del paquete; Diario de Almería"
+    },
+    {
+      "texto": "Desde el 0-3 se quedó en ocho remates y un córner, menos de lo que le dábamos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 y 5 falladas; Estadística oficial del paquete"
+    },
+    {
+      "texto": "Los 29 remates, el doble de lo previsto",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura: ~14,2 previstos, 29 reales"
+    },
+    {
+      "texto": "Se temía por las segundas partes y su mejor rato llegó tras el descanso, con el 0-3 en contra",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa publicada, «Dónde puede fallar»; crónicas de prensa sobre la segunda parte"
+    },
+    {
+      "texto": "En la quiniela salió el 2 y no el 1 del favorito",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador 1-3; Almería favorito"
+    },
+    {
+      "texto": "Acertamos: balón (65 %) y muchos más remates",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 y 2"
+    },
+    {
+      "texto": "Acertamos: nueve tiros a puerta y marcó",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 y 6"
+    },
+    {
+      "texto": "Acertamos: tres tarjetas del Valladolid (al menos dos)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7"
+    },
+    {
+      "texto": "Acertamos: cuatro goles en total",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador; previa «Se esperan goles»"
+    },
+    {
+      "texto": "Fallamos: ganó el Valladolid; primera derrota en casa",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Marcador y probabilidades publicadas"
+    },
+    {
+      "texto": "Fallamos: marcó primero, tres veces antes del 20', con sus tres tiros a puerta",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN; Estadística oficial del paquete"
+    },
+    {
+      "texto": "Fallamos: ocho remates (al menos diez) y un córner (al menos tres)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 y 5"
+    },
+    {
+      "texto": "Fallamos: 29 remates, el doble, por ir por detrás desde el 7'",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Lectura «Tiros de Almería» ✗; Cronología ESPN"
+    },
+    {
+      "texto": "El partido se decidió antes del 20'",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "Desde el 0-3 el Valladolid se encerró",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "Por el acierto de Arnu y las paradas de Aceves",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    }
+  ],
+  "resumen": "28 afirmaciones de hecho comprobadas, todas confirmadas (3 valoraciones aparte); no hay nada que corregir.",
+  "match_id": "2026-27_Almería_Valladolid",
+  "clase": "cronica",
+  "huella": "d5b108019c0cf3d18044a24a7bbf15d7a0dcbaf05e722a278d3a3179f68fabaf",
+  "hecha": "2026-12-24T09:05:10.922042+00:00"
+}

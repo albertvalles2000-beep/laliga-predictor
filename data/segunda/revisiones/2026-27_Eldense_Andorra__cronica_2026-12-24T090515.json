@@ -1,0 +1,141 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Partido abierto, con el Eldense algo por delante en casa",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada 10/12 y probabilidades publicadas: 41/26/33; 'el partido puede abrirse pronto'"
+    },
+    {
+      "texto": "Esperábamos el balón repartido, remates parecidos y goles en las dos porterías",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada 10/12 y probabilidades publicadas; lectura ~12,9 y ~12,3 tiros, posesión ~49 %"
+    },
+    {
+      "texto": "El Andorra remontó en el Nuevo Pepico Amat",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador 1-2; Mundo Deportivo, crónica del 14/12"
+    },
+    {
+      "texto": "Bustillo adelantó al Eldense en el 10' tras un córner",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN del paquete; Mundo Deportivo, crónica del 14/12 (salida de un córner)"
+    },
+    {
+      "texto": "Hugo López empató en el 20' con un disparo a la escuadra",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN del paquete; Mundo Deportivo, crónica del 14/12"
+    },
+    {
+      "texto": "Moró Sidibé hizo el 1-2 en el 47' después de robar un balón",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN del paquete; VAVEL 14/12: 'robó un balón y puso el 1-2' https://www.vavel.com/es/futbol/2026/12/14/segunda-division/1283847-el-eldense-lo-tuvo-cerca-y-lo-dejo-escapar-ante-el-andorra.html"
+    },
+    {
+      "texto": "67 % de posesión, 26 remates, 7 a puerta, por 6 del Andorra",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial del paquete (Mundo Deportivo da 24 remates; manda la oficial)"
+    },
+    {
+      "texto": "Se encontró con Pau López",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Estadística oficial del paquete (6 paradas); Mundo Deportivo, crónica del 14/12"
+    },
+    {
+      "texto": "Pau Cabanes se retiró lesionado de la rodilla en la primera parte",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, crónica del 14/12 (sustituido antes del descanso); Mundo Deportivo 15/12 y AS 16/12 (rodilla)"
+    },
+    {
+      "texto": "El partido no fue el reparto parejo que esperábamos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Estadística oficial del paquete: 67-33 y 26-6"
+    },
+    {
+      "texto": "El Andorra suele tener más el balón que sus rivales",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Previa sellada 10/12 y probabilidades publicadas: promedia 55 %"
+    },
+    {
+      "texto": "Se quedó en un tercio y muy lejos de los diez remates que le dábamos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial del paquete: 33 % y 6 tiros; tesis 3: al menos 10"
+    },
+    {
+      "texto": "Desde el 1-2 jugó 45 minutos replegado ante un Eldense volcado",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Cronología ESPN del paquete; causas apuntadas y Mundo Deportivo, crónica del 14/12"
+    },
+    {
+      "texto": "En la primera parte había empatado en su primer tiro a puerta",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, crónica del 14/12: los dos únicos tiros a puerta del Andorra fueron gol; causas apuntadas"
+    },
+    {
+      "texto": "Se cumplió lo de los goles: de los dos y más de uno",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis y cómo quedaron 5 y 6"
+    },
+    {
+      "texto": "El Andorra vio cuatro amarillas",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Estadística oficial del paquete"
+    },
+    {
+      "texto": "En la quiniela salió el 2, que no era el signo más probable",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada 10/12 y probabilidades publicadas: Eldense 41 %"
+    },
+    {
+      "texto": "Acertamos: Eldense al menos 45 % de balón y más de diez remates",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis y cómo quedaron 1 y 2"
+    },
+    {
+      "texto": "Acertamos: el Eldense tiró a puerta al menos tres veces",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis y cómo quedaron 4"
+    },
+    {
+      "texto": "Acertamos: marcaron los dos y al menos dos goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis y cómo quedaron 5 y 6"
+    },
+    {
+      "texto": "Acertamos: el Andorra vio al menos dos tarjetas",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis y cómo quedaron 7"
+    },
+    {
+      "texto": "Fallamos: el Andorra no llegó a diez remates; se puso por delante en el 47' y se replegó",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis y cómo quedaron 3; Cronología ESPN del paquete"
+    }
+  ],
+  "resumen": "22 afirmaciones comprobadas, todas confirmadas; no hay nada que corregir.",
+  "match_id": "2026-27_Eldense_Andorra",
+  "clase": "cronica",
+  "huella": "66e3273a8071d580b040696b40f04fe1d001f9964941904a49453e0296e2ecda",
+  "hecha": "2026-12-24T09:05:15.096457+00:00"
+}

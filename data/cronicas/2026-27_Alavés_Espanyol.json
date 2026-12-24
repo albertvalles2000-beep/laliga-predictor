@@ -1,5 +1,5 @@
 {
-  "cronica": "**Previsión:** El Alavés era favorito (47 %, por un 28 % del empate) en un partido de pocos goles, con menos balón que el Espanyol y buscando el área perica por arriba y a balón parado.\n\n**Resultado:** 2-2 en Mendizorroza, con un penalti en cada extremo del partido. Boyé lo transformó en el 11' y Toni Martínez empató en el 90+4, después de la roja a El Hilali. Entre medias, Riedel empató de cabeza en el 43' tras un córner y Roberto Fernández puso el 1-2 en el 76'. Antes del descanso le anularon a Roberto otro gol por mano, detectada por el chip del balón. El Alavés tuvo el 44 % del balón y tiró 19 veces, 5 entre los tres palos. El Espanyol tiró 15 veces, 4 a puerta.\n\n**Comparación:** Se cumplió cómo atacaba el Alavés: menos balón, mucho volumen (19 tiros), tres cabezazos y ocasiones a balón parado. Falló el Espanyol que esperábamos (unos 10 tiros y poca llegada): tiró 15 veces, y el marcador no lo explica. Solo cuatro de esos tiros llegaron mientras perdía; nueve fueron con empate. Los goles se fueron a cuatro con dos penaltis, uno de ellos en el añadido, y el único contragolpe perico fue un cabezazo alto de Roberto en el 45'. Las lesiones de Boyé (20') y Moscardo (33') no cambiaron el guion. La lectura del Alavés aguantó y la del Espanyol se quedó corta; el marcador lo movieron los penaltis.",
+  "cronica": "**Previsión:** El Alavés era favorito en un partido de pocos goles, con menos balón que el Espanyol y buscando el área perica por arriba y a balón parado.\n\n**Resultado:** 2-2 en Mendizorroza, con un penalti en cada extremo del partido. Boyé lo transformó en el 11' y Toni Martínez empató en el 90+4, después de la roja a El Hilali. Entre medias, Riedel empató de cabeza en el 43' tras un córner y Roberto Fernández puso el 1-2 en el 76'. Antes del descanso le anularon a Roberto otro gol por mano, detectada por el chip del balón. El Alavés tuvo el 44 % del balón y tiró 19 veces, 5 entre los tres palos. El Espanyol tiró 15 veces, 5 a puerta.\n\n**Comparación:** Se cumplió cómo atacaba el Alavés: menos balón, mucho volumen (19 tiros), tres cabezazos y ocasiones a balón parado. Falló el Espanyol que esperábamos (unos 10 tiros y poca llegada): tiró 15 veces, y el marcador no lo explica. Solo cuatro de esos tiros llegaron mientras perdía; nueve fueron con empate. Los goles se fueron a cuatro con dos penaltis, uno de ellos en el añadido, y el único contragolpe perico acabó en el gol anulado a Roberto, en el 45'. Las lesiones de Boyé (20') y Moscardo (33') no cambiaron el guion. La lectura del Alavés aguantó y la del Espanyol se quedó corta; el marcador lo movieron los penaltis.",
   "veredicto": "parcial",
   "acertamos": [
     "El Alavés con menos balón (44 %)",
@@ -10,11 +10,29 @@
   "fallamos": [
     "Pocos goles: hubo cuatro, dos de penalti",
     "Unos 10 tiros del Espanyol: fueron 15",
-    "El Espanyol no pasaría de tres tiros a puerta: hizo cuatro",
+    "El Espanyol no pasaría de tres tiros a puerta: hizo cinco",
     "Ningún contragolpe del Espanyol: tuvo uno, en el 45'"
   ],
-  "revision": "df57ce28d472243b20e113287464a2ce3f53720d2ddc276af1a6095f8749c1ce",
+  "revision": "51b352cb8e72161629dbca17356aebb1cfd73ade3e692e6e231e203d21e96f4f",
   "match_id": "2026-27_Alavés_Espanyol",
-  "created_at": "2026-12-05T15:58:01.105871+00:00",
-  "sha256": "868b1e1fb4f666203037d0747bab1389266b93334f5206d974b1d1c2dafea647"
+  "created_at": "2026-12-24T09:07:12.116918+00:00",
+  "cifras": {
+    "tiros": [
+      19,
+      15
+    ],
+    "tiros a puerta": [
+      5,
+      5
+    ],
+    "córners": [
+      9,
+      7
+    ],
+    "faltas": [
+      15,
+      12
+    ]
+  },
+  "sha256": "e2c0bc1bd1c3bb3d9556ab922ccf4273c82991bb498665146bd2616b5bd030c8"
 }

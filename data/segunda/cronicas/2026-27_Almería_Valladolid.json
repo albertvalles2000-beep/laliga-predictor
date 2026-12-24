@@ -1,5 +1,5 @@
 {
-  "cronica": "**Previsión:** El Almería era claro favorito en su campo, donde no había perdido en toda la Liga. Esperábamos un Almería con la pelota ante un Valladolid replegado, goles y un partido muy encarrilado si el Almería marcaba primero.\n\n**Resultado:** El Valladolid ganó 1-3 en Almería con un triplete de Arnu en diez minutos. Marcó en el 7', en el 9' y en el 17', castigando errores de la defensa local. García Pimienta hizo tres cambios en el descanso y el Almería se volcó, con 29 remates y diez córners. Aceves hizo siete paradas, y Arribas y De la Fuente dieron en el larguero en el 67' y el 72'. Arribas recortó de penalti en el 78', tras una falta sobre él. El Valladolid acabó con ocho remates y el 35 % del balón. Es la primera derrota del Almería en casa esta Liga.\n\n**Comparación:** El Almería tuvo el balón y remató mucho más que el Valladolid, como se esperaba, pero el partido se decidió antes del 20'. El Valladolid tiró tres veces a puerta en todo el partido y las tres fueron gol. Desde el 0-3 se encerró y se quedó en ocho remates y un córner, menos de lo que le dábamos. Los 29 remates del Almería, el doble de lo previsto, salieron de ir por detrás desde el 7'. Se temía por las segundas partes del Almería y su mejor rato llegó tras el descanso, con el 0-3 en contra. En la quiniela salió el 2 y no el 1 del favorito, por el acierto de Arnu y las paradas de Aceves.",
+  "cronica": "**Previsión:** El Almería era claro favorito en su campo, donde no había perdido en toda la Liga. Esperábamos un Almería con la pelota ante un Valladolid replegado, goles y un partido muy encarrilado si el Almería marcaba primero.\n\n**Resultado:** El Valladolid ganó 1-3 en Almería con un triplete de Arnu en diez minutos. Marcó en el 7', en el 9' y en el 17', castigando errores de la defensa local. García Pimienta hizo tres cambios en el descanso y el Almería se volcó, con 29 remates y nueve córners. Aceves hizo siete paradas, y Arribas y De la Fuente dieron en el larguero en el 67' y el 72'. Arribas recortó de penalti en el 78', tras una falta sobre él. El Valladolid acabó con ocho remates y el 35 % del balón. Es la primera derrota del Almería en casa esta Liga.\n\n**Comparación:** El Almería tuvo el balón y remató mucho más que el Valladolid, como se esperaba, pero el partido se decidió antes del 20'. El Valladolid tiró tres veces a puerta en todo el partido y las tres fueron gol. Desde el 0-3 se encerró y se quedó en ocho remates y un córner, menos de lo que le dábamos. Los 29 remates del Almería, el doble de lo previsto, salieron de ir por detrás desde el 7'. Se temía por las segundas partes del Almería y su mejor rato llegó tras el descanso, con el 0-3 en contra. En la quiniela salió el 2 y no el 1 del favorito, por el acierto de Arnu y las paradas de Aceves.",
   "veredicto": "parcial",
   "acertamos": [
     "El Almería tuvo el balón (65 %) y remató mucho más que el Valladolid",
@@ -13,8 +13,26 @@
     "El Valladolid remató ocho veces (se esperaban al menos diez) y sacó un córner (al menos tres): desde el 0-3 se encerró",
     "El Almería remató 29 veces, el doble de lo previsto, por ir por detrás desde el 7'"
   ],
-  "revision": "26a96e7b06b48ba0125facfc6d056d5720414baa189d7cf1b87b41901226b6b1",
+  "revision": "d5b108019c0cf3d18044a24a7bbf15d7a0dcbaf05e722a278d3a3179f68fabaf",
   "match_id": "2026-27_Almería_Valladolid",
-  "created_at": "2026-12-19T22:37:21.422771+00:00",
-  "sha256": "2eda281578c0a3c5ed6ae75fd783bdceb0fdc54b215401d49c5c540b77d83314"
+  "created_at": "2026-12-24T09:05:12.965451+00:00",
+  "cifras": {
+    "tiros": [
+      29,
+      8
+    ],
+    "tiros a puerta": [
+      9,
+      3
+    ],
+    "córners": [
+      9,
+      1
+    ],
+    "faltas": [
+      12,
+      26
+    ]
+  },
+  "sha256": "8185d21f61a43f53cec19649002dee6e227b12933ba94c3918eeb83dc178e02b"
 }
