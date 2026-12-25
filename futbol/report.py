@@ -2334,7 +2334,11 @@ def _casa(market, outcome, home: str = "", away: str = "") -> str:
 def _sel_text(market, outcome, home: str, away: str) -> str:
     """La selección tal como la escribe una casa de apuestas (ver _casa_parts)."""
     try:
-        return _casa(market, outcome, home, away)
+        t = _casa(market, outcome, home, away)
+        # las que ya dicen dos cosas se leen solas: «Barça o empate y más de 1,5 goles», sin «: Sí»
+        if "_Y_" in str(market) and t.endswith(": Sí"):
+            return ("Gana " if str(market)[:2] in ("1_", "2_") else "") + t[:-4]
+        return t
     except Exception:
         return team_named(_sel_label(market, outcome), home, away)
 
@@ -2930,7 +2934,7 @@ def appbar_html(current: str, tabs: str = "", buscar: bool = False) -> str:
     lupa = ('<button type="button" class="sb-b" id="sb-b" aria-expanded="false" aria-controls="sb-p"><svg viewBox="0 0 20 20" aria-hidden="true">'
             '<circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12.8" y1="12.8" x2="18" y2="18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
             '<span>Buscar</span></button>') if buscar else ""
-    panel = ('<div class="sb-p" id="sb-p" hidden><div class="ab-in sb-in"><input type="search" id="sb-q" placeholder="Equipo, jugador o entrenador" '
+    panel = ('<div class="sb-p" id="sb-p" hidden><div class="ab-in sb-in"><input type="search" id="sb-q" placeholder="Equipo, partido, jugador…" '
              'aria-label="Buscar equipo, jugador o entrenador" autocomplete="off"><ul id="sb-r"></ul></div></div>') if buscar else ""
     sub = (f'<div class="ab-sub"><div class="ab-in"><nav class="tabs" aria-label="Apartados">{tabs}</nav>{lupa}</div></div>{panel}' if tabs
            else panel)    # sin pestañas (la Portada, v4 del 18/12/2026): la lupa va en la fila de la marca
@@ -3197,7 +3201,7 @@ def fx_row(sid: str, hour: str, home: str, away: str, probs, date, score=None, e
         mid = f"<span class='ox'>{mid}</span>"
         cls = ""
     else:
-        mid, cls = ("<span class='ox nd vs'>vs</span>" if hour == "Por confirmar" else "<span class='ox nd'>–</span>"), ""
+        mid, cls = "<span class='ox nd vs'>vs</span>", ""
     live = ""   # sin resultado: el navegador pone «En juego» cuando pasa la hora de inicio (RELDATE_JS)
     if score is None and ko is not None and ko is not pd.NaT:
         try:
@@ -3944,8 +3948,8 @@ def estados_css(matches: pd.DataFrame) -> str:
                     f"border-radius:50%;background:{bg};color:{fg};font:700 {10 if ch == 'S' else 11}px/1 var(--display);vertical-align:1px;text-decoration:none}}")
     if not css:
         return ""
-    return ("<style>" + css + ":is(.bjc,.bjap,.apc,.fe-st-s,section.detail[id$='-final'],section.detail[id^='cr-'],section.detail.jugada) a.pl::after,"
-            ":is(.bjc,.bjap,.apc,.fe-st-s,section.detail[id$='-final'],section.detail[id^='cr-'],section.detail.jugada) a.pj .pj-t>b::after{display:none!important}</style>")
+    return ("<style>" + css + ":is(.bjc,.bjap,.apc,.fa,.fe-st-s,section.detail[id$='-final'],section.detail[id^='cr-'],section.detail.jugada) a.pl::after,"
+            ":is(.bjc,.bjap,.apc,.fa,.fe-st-s,section.detail[id$='-final'],section.detail[id^='cr-'],section.detail.jugada) a.pj .pj-t>b::after{display:none!important}</style>")
 
 
 def apercibidos_liga_html(matches: pd.DataFrame) -> str:
@@ -5751,10 +5755,12 @@ def featured_match(md: int, J: dict) -> dict | None:
         # jornada con un aplazado pendiente: no se destaca un partido jugado hace semanas, sino el que falta
         pend = [y["info"] for y in J["up"] if y.get("info")]
         k0 = pd.Timestamp(x["ko"]) if x.get("ko") else None
-        if not pend or k0 is None or x in pend:
+        if not J["up"] or k0 is None or x in pend:
             return x
         k0 = k0.tz_localize("Europe/Madrid") if k0.tzinfo is None else k0
-        return pend[0] if pd.Timestamp.now(tz="Europe/Madrid") - k0 > pd.Timedelta(days=7) else x
+        if pd.Timestamp.now(tz="Europe/Madrid") - k0 <= pd.Timedelta(days=7):
+            return x
+        return pend[0] if pend else None   # solo se ha jugado un adelantado y el resto aún no tiene previsión: sin destacado
     hit = [x for x in infos if x["mid"] == mid]
     if hit:
         return vigente(hit[0])

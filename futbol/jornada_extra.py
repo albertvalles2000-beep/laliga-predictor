@@ -443,7 +443,7 @@ def extremos_html(infos: list, matches: pd.DataFrame) -> str:
 
 
 # ------------------------------------------------------------------------------------ los árbitros de la jornada
-def arbitros_html(infos: list, matches: pd.DataFrame) -> str:
+def arbitros_html(infos: list, matches: pd.DataFrame, todos: bool = True) -> str:
     from . import arbitro as _arb
     try:
         m, cur, mc, liga, pen, pen_ok = _arb.base(matches)
@@ -493,7 +493,7 @@ def arbitros_html(infos: list, matches: pd.DataFrame) -> str:
     pie = f"<p class='jx-ley'><i></i><span>Media de la liga: <b>{_coma(avg)}</b> amarillas por partido</span></p>"
     sp = " jx-sp" if quita_pen else ""
     return (f"<div class='panel jx-arb{sp}'><h3>Designaciones arbitrales</h3>"
-            "<p class='jx-fr'>Árbitro de cada partido de la jornada, los jugados y los que faltan, y sus cifras esta temporada. El nombre abre su ficha.</p>"
+            f"<p class='jx-fr'>{'Árbitro de cada partido de la jornada, los jugados y los que faltan,' if todos else 'Árbitro de los partidos que ya lo tienen'} y sus cifras esta temporada. El nombre abre su ficha.</p>"
             f"<div class='jx-hd' aria-hidden='true'><span>Partido</span><span>Árbitro</span><span>Amarillas por partido</span><span>Rojas</span>"
             f"{'' if quita_pen else '<span>Penaltis</span>'}</div>"
             f"<ol class='jx-al{' jx-sp' if quita_pen else ''}'>{li}</ol>{pie}</div>")
@@ -529,7 +529,7 @@ def designaciones_html(J: dict, matches: pd.DataFrame | None) -> str:
     if not infos:
         return ""
     try:
-        return arbitros_html(infos, matches)
+        return arbitros_html(infos, matches, todos=len(infos) == len(J.get("up", [])) + len(J.get("done", [])))
     except Exception as ex:
         print(f"[aviso] arbitros_html: {ex}")
         return ""

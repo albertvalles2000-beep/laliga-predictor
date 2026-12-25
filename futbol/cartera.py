@@ -116,7 +116,7 @@ html body .ct .ct-seg button[aria-pressed="true"] { background: #12263a; color: 
 .ct-pan.on { visibility: visible; }
 html body .ct .rc-mx { margin: 0; padding: 0; border: 0; }
 html body .ct .pq { display: grid; gap: 9px; }
-html body .ct .pq p { margin: 0; text-align: justify; hyphens: auto; font: 500 16px/1.35 "Roboto Condensed", sans-serif; color: #12263a; }
+html body .ct .pq p { margin: 0; text-align: justify; hyphens: auto; text-wrap: pretty; font: 500 16px/1.35 "Roboto Condensed", sans-serif; color: #12263a; }
 html body .ct .pq .pq-idea { background: none; box-shadow: none; border: 0; padding: 0; }
 html body .ct .pq .pq-idea p { font-weight: 700; font-size: 17px; }
 .ct .pq .pq-lab, .ct .pq .pq-h, .ct .pq .pq-tor svg { display: none; }
@@ -132,7 +132,7 @@ html body .ct .pq .pq-cas i.on { background: #f0b23e; }
 .ct .pq .pq-bar { height: 7px; }
 html body .ct .pq .pq-card.ct-la { display: block; }
 html body .ct .pq .pq-card.ct-la .pq-n { white-space: normal; font-size: 20px; margin: 2px 0; }
-html body .ct .pq .pq-tor { display: block; background: none; box-shadow: none; border: 0; border-left: 4px solid #b3382c; padding: 0 0 0 12px; }
+html body .ct .pq .pq-tor { display: block; background: none; box-shadow: none; border: 0; border-left: 4px solid #b3382c; padding: 0 0 0 9px; }
 html body .ct .pq .pq-pie { display: flex; gap: 6px 14px; flex-wrap: wrap; font-weight: 700; }
 html body .ct .pq .pq-tg { background: none; box-shadow: none; padding: 0; font: 700 16px/1.3 "Roboto Condensed", sans-serif; text-transform: none; letter-spacing: 0; color: #12263a; white-space: normal; }
 html body .ct .pq a { color: inherit; text-decoration: underline; text-decoration-color: #f0b23e; text-decoration-thickness: 2px; text-underline-offset: 3px; }

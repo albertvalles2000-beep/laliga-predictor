@@ -1232,6 +1232,10 @@ def _clausula(r: dict, sin_peligro: bool = False) -> str:
     return f"{r['suj']} {pred}".strip()
 
 
+_CUANTOS = {"uno", "un", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19",
+            "ninguno", "todos", "sus", "los"}
+
+
 def _unir(r1: dict, r2: dict | None, v: int) -> list[str]:
     """Las formas de decir dos hechos: el segundo no repite el sujeto si es el mismo, y una sola vez «peligro»."""
     c1 = _clausula(r1)
@@ -1242,6 +1246,12 @@ def _unir(r1: dict, r2: dict | None, v: int) -> list[str]:
         for cc in (" en casa", " fuera"):
             if p1.endswith(cc) and p2.endswith(cc):
                 p1 = p1[:-len(cc)]
+        # «ha perdido por dos o más goles en cuatro… y en cinco de sus ocho partidos fuera», sin repetir el verbo
+        w1, w2, c = p1.split(), p2.split(), 0
+        while c < min(len(w1), len(w2)) and w1[c] == w2[c]:
+            c += 1
+        if c >= 2 and c < len(w2) and w2[c] in _CUANTOS:
+            p2 = " ".join(w2[c - 1 if w2[c - 1] in ("en", "de", "con", "a") else c:])
         return [_cap(f"{r1['suj']} {p1}{', y ' if ',' in p1 else ' y '}{p2}")]
     c2 = _clausula(r2, sin_peligro="peligro" in c1)
     outs = []

@@ -593,7 +593,13 @@ def build() -> str:
         def pid_de(mid, t, n):
             if ps is None:
                 return ""
-            return next((str(int(float(x))) for x in ps[(ps.match_id == mid) & (ps.team == t) & (ps.player == n)].player_id if x == x), "")
+            r = next((str(int(float(x))) for x in ps[(ps.match_id == mid) & (ps.team == t) & (ps.player == n)].player_id if x == x), "")
+            if not r:   # la narración acorta el nombre («Marc Scuri» por «Marc Scuri Martí»): el único que es esa persona
+                from .convocatoria import mismo
+                q = ps[(ps.match_id == mid) & (ps.team == t)].dropna(subset=["player_id"])
+                ids = {str(int(float(i))) for i, k in zip(q.player_id, q.player) if mismo(n, k)}
+                r = ids.pop() if len(ids) == 1 else ""
+            return r
         from .report import _acentos
         jl = lambda n, pid: (f"<a class='fe-st-a' href='{e(_url(lg, 'j/' + pid))}' target='_top'>{e(_acentos(n, pid))}</a>" if pid else e(n))
         lk = lambda tm, s: f"<a class='fe-st-a' href='{e(_url(lg, crests.tslug(tm)))}' target='_top' aria-label='{e(N.corto(tm))}'>{crests.img(tm, s)}</a>"

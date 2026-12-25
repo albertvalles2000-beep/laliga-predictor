@@ -1608,11 +1608,11 @@ def build() -> str:
         busca_js = (R.BUSCA_JS.replace('x[2].slice(0, 2) === "p-"', '(x[2].slice(0, 2) === "p-" || x[2].slice(0, 2) === "f-")')
                     .replace('j: "Jugadores"', 'j: "Jugadoras"')
                     .replace("No hay ningún equipo, partido, jugador, entrenador ni árbitro con ese nombre.", "No hay ningún equipo, partido ni jugadora con ese nombre."))
-        busca_js = busca_js.replace('placeholder="Equipo, jugador o entrenador"', "")
+        busca_js = busca_js.replace('placeholder="Equipo, partido, jugador…"', "")
         js_nav = R.JS.split("</script>", 1)[0] + "</script>"      # el enrutado de Primera: pestañas, fichas y «Volver»
         appbar = R.appbar_html("f", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-temporada" data-view="temporada">Temporada</a>'
                                '<a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>', buscar=True)
-        appbar = appbar.replace('placeholder="Equipo, jugador o entrenador"', 'placeholder="Equipo, partido o jugadora"').replace(
+        appbar = appbar.replace('placeholder="Equipo, partido, jugador…"', 'placeholder="Equipo, partido o jugadora"').replace(
             'aria-label="Buscar equipo, jugador o entrenador"', 'aria-label="Buscar equipo, partido o jugadora"')
         pildora = re.sub(r"<a href='#v-apuestas'.*?</a>", "", NAV.pildora_html(), flags=re.S)
         pildora = re.sub(r"<!--INT-->.*?<!--/INT-->", "", pildora, flags=re.S)
