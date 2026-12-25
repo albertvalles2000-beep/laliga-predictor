@@ -128,7 +128,7 @@
     function encuadra() {
       const ancho = W >= 520, izq = ancho ? 108 : 6, der = 6, arr = ancho ? 10 : 48, aba = 50;
       ejeL.classList.toggle('col', ancho);
-      const e = Hh > W ? .98 : .86, o = V(0, 0, 0); let d = 24; C.fov = 30; C.aspect = W / Hh; C.updateProjectionMatrix();
+      const e = Hh > W ? 1.22 : 1.08, o = V(0, 0, 0); let d = 24; C.fov = 30; C.aspect = W / Hh; C.updateProjectionMatrix();
       const dir = V(0, Math.sin(e), Math.cos(e)), der_ = V(1, 0, 0), sube = V(0, Math.cos(e), -Math.sin(e)), th = Math.tan(15 * Math.PI / 180);
       for (let n = 0; n < 10; n++) {
         C.position.copy(dir).multiplyScalar(d).add(o); C.lookAt(o); C.updateMatrixWorld();
