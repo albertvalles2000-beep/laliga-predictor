@@ -524,7 +524,8 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   bien»): los resultados están en la barra de arriba y cada crónica, en su ficha. No se vuelve a proponer.
 - **Tanda «El partido en una barra y tres ideas más»** (25/12/2026, https://claude.ai/artifact/49Y9yk5vD3bc6vPbsNW2YV): **sí** a **«La combinada, a
   mano»** (se arrastran o tocan apuestas a un boleto; cada una enseña la cuota que tendrías; sustituye a la combinada a la carta) y a **«El dato, en
-  baraja»** (Portada: cartas que se lanzan con el dedo). **El partido en una barra**: le mola, pero «dale una vuelta» (otro boceto antes de ponerlo).
+  baraja»** (Portada: cartas que se lanzan con el dedo). **El partido en una barra**: le mola, pero «dale una vuelta»; de las tres
+  versiones siguientes (la cuerda, la bufanda, el acordeón), **ninguna**: le gusta poder ver más datos en la misma pieza, no el formato de barra.
   **No** (no se vuelve a proponer) a «Cómo llegan, en bloques».
 - **Guías de Emil Kowalski y Addy Osmani** (25/12/2026, aprobadas): skills de animación, gestos, estilo Apple, velocidad, accesibilidad y
   SEO en `.claude/skills/` (licencia MIT, `docs/licencias/`; sin las de iPhone nativo y React). Se usan al hacer o revisar animaciones,
