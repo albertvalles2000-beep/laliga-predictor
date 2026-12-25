@@ -65,7 +65,7 @@ CSS = """
 .cm-ca { display: flex; align-items: center; gap: 10px; font: 400 23px/1.2 "Anton", Impact, sans-serif; color: #fff; padding-bottom: 14px; border-bottom: 2px dashed #4a6480; }
 .cm-ca span { min-width: 0; }
 .cm-li { min-height: 112px; padding: 8px 0; display: grid; align-content: start; }
-.cm-pn .cm-li p { margin: 0; padding: 26px 8px; text-align: center; color: #b9c9d9 !important; font: 700 16px/1.3 "Roboto Condensed", Arial, sans-serif; }
+.cm-va { margin: 0; padding: 26px 8px; text-align: center; color: #b9c9d9; font: 700 16px/1.3 "Roboto Condensed", Arial, sans-serif; }
 .cm-ln { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; font: 400 19px/1.25 "Anton", Impact, sans-serif; color: #fff; border-bottom: 1px solid #2a4663; }
 .cm-ln button { min-width: 44px; min-height: 44px; border: 0; border-radius: 0; background: none; color: #b9c9d9; font: 400 26px/1 "Roboto Condensed", Arial, sans-serif; padding: 0; cursor: pointer; }
 @media (hover: hover) { .cm-ln button:hover { background: #edf2f7; } }
@@ -82,7 +82,7 @@ CSS = """
   .cm-pa { padding: 16px 14px 24px; }
   .cm-ca { display: none; }
   .cm-li { min-height: 64px; max-height: 30svh; overflow-y: auto; overscroll-behavior: contain; padding: 4px 0; }
-  .cm-pn .cm-li p { padding: 14px 0; }
+  .cm-va { padding: 14px 0; }
   .cm-ln { font-size: 17px; }
   .cm-to { padding-top: 8px; }
   .cm-to b { font-size: 42px; }
@@ -154,7 +154,7 @@ JS = r"""<script>
         o.setAttribute("aria-pressed", s === "den"); o.setAttribute("aria-disabled", fuera);
         o.lastChild.textContent = s === "den" ? "Quitar" : s === "no" ? "No va" : s === "ya" ? "Igual" : cuota([...EN, i]); });
       li.textContent = "";
-      if (!EN.length) li.innerHTML = "<p>Suelta aquí tu primera apuesta</p>";
+      if (!EN.length) li.innerHTML = "<div class='cm-va'>Suelta aquí tu primera apuesta</div>";
       const lineas = {};
       for (const i of EN) { const d = document.createElement("div"); d.className = "cm-ln";
         const s = document.createElement("span"), x = document.createElement("button"); s.textContent = TXT[i] + (i > 6 && i < 12 ? " goles" : ""); x.type = "button"; x.textContent = "×";
