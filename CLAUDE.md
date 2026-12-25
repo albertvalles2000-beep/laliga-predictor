@@ -513,6 +513,13 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   jugada «sigue sin convencerme, pero vamos bien encaminados»; el **teclado de marcadores** para los mercados «me mola pero no sé si se
   entiende mucho» (se simplifica y se le enseña otra vez); **no** al dial de radio para la jornada ni a España en relieve con los viajes:
   «son aspectos que ahora mismo no tienen mucho protagonismo». Lo nuevo va en lo que más se usa: ficha del partido, jornada y apuestas.
+- **Tanda «Partido, jornada y apuestas para tocar»** (25/12/2026, https://claude.ai/artifact/8wZMHMuexySbSVzzztXh7o): **sí** a la **cartera
+  de apuestas** (pestaña Apuestas: los partidos son una pila de billetes, se saca uno y se le da la vuelta para leer el porqué; sustituye a la
+  rejilla), al **partido que se abre en la lista** (Jornada: la fila crece ahí mismo con los colores de los clubes, la racha, el 1 X 2 y la
+  recomendada; «Ver el partido» lleva a la ficha) y al **teclado de marcadores** en Todos los mercados (cada marcador del color de quien gana; se
+  elige una apuesta y se encienden los que la ganan, o se toca un marcador y dice qué apuestas saldrían). El **partido tiro a tiro** con reloj, no:
+  «es como demasiado largo»; quiere **un resumen corto del partido, una barra o algo así, interactiva pero estática en el tiempo** (se ve entera
+  de un vistazo, sin reproducirla): con boceto antes.
 - **Guías de Emil Kowalski y Addy Osmani** (25/12/2026, aprobadas): skills de animación, gestos, estilo Apple, velocidad, accesibilidad y
   SEO en `.claude/skills/` (licencia MIT, `docs/licencias/`; sin las de iPhone nativo y React). Se usan al hacer o revisar animaciones,
   velocidad y accesibilidad. **Si una choca con lo decidido aquí (colores, letra, formato Pizarra, justificado), manda este documento.**
