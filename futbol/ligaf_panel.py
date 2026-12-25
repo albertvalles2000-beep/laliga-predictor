@@ -710,7 +710,11 @@ def _cabecera(M, x, tab_antes: dict, r: dict | None, p) -> str:
     elif est:      # la foto no es de ese campo: el sitio, con la fecha
         cen = cen.replace(f"<small>{e(dia)}</small></div>", f"<small>{e(dia)}</small><small class='fh-en'>{FH_PIN}{e(est)}</small></div>")
     ph = f"<div class='fh-ph ft' style=\"{enc}--ft:url(fotos/{fn})\"></div>" if fn else "<div class='fh-ph lf'></div>"
-    return (f"<header class='fh'>{ph}<div class='fh-in'><div class='fh-top'><span class='fh-j'>Jornada {int(x.matchday)}</span>{lugar}</div>"
+    mq = ""
+    if x.played and r:      # las cifras dentro del marcador (25/12/2026)
+        from . import marcador_cifras
+        mq = marcador_cifras.atributo_lf(x, r, _inc(x, r), PIDS)
+    return (f"<header class='fh'{mq}>{ph}<div class='fh-in'><div class='fh-top'><span class='fh-j'>Jornada {int(x.matchday)}</span>{lugar}</div>"
             f"<div class='fh-row'>{team(x.home, 'h')}{cen}{team(x.away, 'a')}</div>"
             + (f"<div class='fh-bot'>{tiles}</div>" if tiles else "") + "</div></header>")
 
@@ -936,20 +940,21 @@ def ficha(R, M, x, Rs: dict, vids: dict) -> str:
         lp = c = on = pcb = ""
         if r:
             inc = _inc(x, r)
-            try:      # 21/12/2026 (boceto C, aprobado): campo, cifras y reloj en un solo bloque «El partido», como en Primera
+            try:      # «Los onces» en el campo, como en Primera
                 from . import partido_campo as PC
                 pcb = PC.bloque_lf(R, x, r, inc)
             except Exception as ex:
                 print(f"[aviso] el partido en el campo {x.home}-{x.away}: {ex}")
                 pcb = ""
-            if not pcb:       # sin once: la línea y las cifras de antes
+            if not pcb:       # sin once: la línea y los onces de antes
                 try:
                     from . import fichas_extra as FX
                     lp = _linea_movil(FX.linea_html(x, inc, _jl))
                 except Exception as ex:
                     print(f"[aviso] línea del partido {x.home}-{x.away}: {ex}")
                     lp = ""
-                c = _cifras_partido(R, x)
+                from . import marcador_cifras
+                c = "" if marcador_cifras.hay(x, lf=True) else _cifras_partido(R, x)      # las cifras van en la cabecera (25/12/2026)
                 on = _campo(R, x, r, inc) or _onces(x, r)   # 18/12/2026: los onces en el campo, como en Primera
         # 20/12/2026: en el ordenador el vídeo va al lado de «El partido en cifras» (como en Primera va junto al texto de «Cómo fue»)
         vid = R._cap("", "Cómo fue", f"<div class='lf-vid'>{v}</div>", "ax-hero") if v else ""

@@ -19,7 +19,8 @@ from . import en_juego as _ej   # «En juego hoy» (c8, 18/12/2026)
 from . import jornada_extra as _je   # el duelo, el derbi, las previsiones de la jornada y las designaciones arbitrales (20/12/2026)
 from . import arbitro as _arb   # ficha del árbitro (c5, 18/12/2026)
 from . import fichas_extra as _fx   # bloques nuevos de las fichas (bocetos aprobados el 10/12/2026)
-from . import partido_campo as _pcm   # «El partido»: los onces en el campo, las cifras y el reloj en un solo bloque (21/12/2026)
+from . import partido_campo as _pcm   # «Los onces» del partido jugado, en el campo (25/12/2026)
+from . import marcador_cifras as _mq   # las cifras dentro del marcador de la cabecera (25/12/2026)
 from . import markets as mk
 from . import afavor as _af   # «A favor y en contra» (A y B, 19/12/2026)
 from . import mercados_ui as _mkui   # «Todos los mercados» de la ficha: buscador, etiquetas y filas (G+H, 19/12/2026)
@@ -3272,8 +3273,8 @@ def ficha_archivo(r, ko, sid: str, ps: pd.DataFrame, acta: str) -> str:
         out.append(_cap("›", "Cómo fue", (f"<div class='vc-dos'><div class='vc-txt'>{mv}</div>{vid}</div>" if vid and mv
                                          else f"<div class='vc-solo'>{vid}</div>" if vid else mv), "ax-hero"))
     rt = _fx.linea_html(r, incidencias(r.match_id), jl)   # la línea del partido (14/12/2026: en vez de la carrera de tiros)
-    ms = match_stats_html(r, bare=True)
-    # 21/12/2026 (boceto C aprobado): la línea, las cifras y los onces, en un solo bloque «El partido». Pesa unos KB por partido:
+    ms = "" if _mq.hay(r) else match_stats_html(r, bare=True)      # las cifras van en la cabecera (25/12/2026)
+    # «Los onces» en el campo (boceto C, 21 y 25/12/2026). Pesa unos KB por partido:
     # va en onces/<temporada>.json y llega al abrir la ficha; hasta entonces (o si falla), lo de siempre
     try:
         _blq = _pcm.bloque_partido(_sys.modules[__name__], r) if ps is not None and not ps.empty and (ps.starter == 1).any() else ""
@@ -6252,7 +6253,8 @@ def ficha_header(r, dia: str, *, hora: str = "", ko=None, score=None, estado: st
     md = f"Jornada {int(r.matchday)}" if r.matchday == r.matchday and r.matchday is not None else config.LEAGUE_SHORT
     st = stadium_name(home)
     lugar = f"<span class='fh-lu'>{FH_PIN}{e(st)}</span>" if st else ""
-    return (f"<header class='fh{' fh-h' if hist else ''}'>{ph}<div class='fh-in'>"
+    mq = _mq.atributo(_sys.modules[__name__], r) if score is not None else ""
+    return (f"<header class='fh{' fh-h' if hist else ''}'{mq}>{ph}<div class='fh-in'>"
             f"<div class='fh-top'><span class='fh-j'>{e(md)}</span>{_je.etiqueta(home, away)}{lugar}</div>"
             f"<div class='fh-row'>{team(home, 'h', gh)}{cen}{team(away, 'a', ga)}</div>{bot}</div>{hist}</header>")
 
@@ -8711,13 +8713,13 @@ def resumen_jugado_html(r, d, sc_, lu: str, rec: str = "", pc: str = "") -> str:
         else:
             out.append(_cap("›", "Cómo fue", f"{cf}{f'<div class=vc-solo>{vid}</div>' if vid and not cf else vid}{mv}", "ax-hero"))
     n = 1
-    if pc:     # 21/12/2026 (boceto C, aprobado): la línea, las cifras y los onces, en un solo bloque «El partido»
+    if pc:     # «Los onces» en el campo (boceto C, 21/12/2026; sin reloj ni cifras desde el 25/12)
         out.append(_pcm.seccion(_sys.modules[__name__], pc, r.match_id, n)); n += 1
     else:
         rt = _fx.linea_html(r, incidencias(r.match_id), jl) if sc_ else ""   # la línea del partido (14/12/2026)
         if rt:
             out.append(_cap(n, "La línea del partido", rt)); n += 1
-        ms = match_stats_html(r, bare=True) if sc_ else ""
+        ms = match_stats_html(r, bare=True) if sc_ and not _mq.hay(r) else ""      # las cifras van en la cabecera (25/12/2026)
         if ms:
             out.append(_cap(n, "El partido en cifras", f"<div class='cmp-grid'>{cmp_head(r.home, r.away)}{ms}</div>")); n += 1
         out.append(_cap(n, "Los onces", lu, "ax-lu")); n += 1
@@ -9052,7 +9054,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
                              note="Nuestro pronóstico")
         _X = played_xi(r.match_id) if sc_ else ({}, {}, {})
         _pc = ""
-        if sc_:     # 21/12/2026: «El partido» (campo, cifras y reloj); si no hay once, queda la línea, las cifras y los onces de antes
+        if sc_:     # «Los onces» en el campo; si no hay once, queda la línea (y los onces de antes)
             try:
                 _pc = _pcm.bloque_partido(_sys.modules[__name__], r)
             except Exception as ex:
@@ -9736,7 +9738,7 @@ JS = r"""
       if (lz && !lz.dataset.done) {
         lz.dataset.done = "1";
         window.LabOnces = window.LabOnces || window.LabDatos("onces/" + window.LAB_TEMPORADA + ".json");
-        window.LabOnces.then(d => { const h = d[lz.dataset.m]; if (h) { lz.innerHTML = h; if (window.LabPC) window.LabPC.init(lz); } }).catch(() => { window.LabOnces = null; delete lz.dataset.done; });
+        window.LabOnces.then(d => { const h = d[lz.dataset.m]; if (h) lz.innerHTML = h; }).catch(() => { window.LabOnces = null; delete lz.dataset.done; });
       }
       const emb = target.querySelector(".arch-embed");
       if (emb && window.LabArchive && !emb.dataset.done) { emb.dataset.done = "1"; window.LabArchive.open(emb.dataset.mid, emb, {header: false}); }

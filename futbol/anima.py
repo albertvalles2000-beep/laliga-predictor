@@ -240,7 +240,7 @@ JS_ANIMA = r"""<script>(() => {   // cuatro animaciones (25/12/2026): ver futbol
   ['pointerup', 'pointercancel', 'dragstart'].forEach(k => document.addEventListener(k, despulsa, { passive: true }));
 
   /* ---------- 2 · las pestañas siguen el dedo ---------- */
-  const NO = 'input, select, textarea, .fnav, .ix-nav, .pc-sl, .pc-ctl, .pc-pitch, .fe-mt, .mtc, .fe-tip, .fe-st-ov, .lchart, .cpa-g';
+  const NO = 'input, select, textarea, .fnav, .ix-nav, .pc-pitch, .fe-mt, .mtc, .fe-tip, .fe-st-ov, .lchart, .cpa-g';
   let G = null, S = null, porDedo = false, previo = -1;   // G: el dedo puesto; S: el muelle en marcha
   const botones = d => [...d.querySelectorAll(':scope > .fnav > button')];
   const sel = B => B.findIndex(b => b.getAttribute('aria-selected') === 'true');

@@ -3109,8 +3109,8 @@ DEST_JS = r"""<script>
 </script>"""
 
 
-# 21/12/2026 · «El partido» (boceto C): su CSS y su JS (uno solo, compartido por todas las fichas) van con los de las fichas
-from . import partido_campo as _pcm   # noqa: E402
+# «Los onces» del partido jugado y las cifras dentro del marcador (25/12/2026): su CSS y su JS van con los de las fichas
+from . import marcador_cifras as _mq, partido_campo as _pcm   # noqa: E402
 
-CSS += _pcm.CSS
-JS += _pcm.JS
+CSS += _pcm.CSS + _mq.CSS
+JS += _mq.JS
