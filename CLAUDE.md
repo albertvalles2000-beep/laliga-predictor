@@ -496,4 +496,10 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
 - **Animaciones nuevas** (25/12/2026, con el boceto delante: «pon todas menos la de los gráficos al bajar»): la fila del partido se convierte en
   su ficha y al volver se encoge, las pestañas de la ficha siguen el dedo, la cabecera se encoge al bajar en una sola pieza y las tablas se
   reordenan deslizándose. **No** (no se vuelve a proponer): gráficos que se dibujan atados al desplazamiento. Quiere un toque «súper premium»
-  (3D, estilo Apple al bajar): los doce bocetos están en https://claude.ai/artifact/GdDzEzk1ZkpBEKpeWxViXo, a la espera de que elija.
+  (3D, estilo Apple al bajar). De los doce bocetos (https://claude.ai/artifact/GdDzEzk1ZkpBEKpeWxViXo) eligió **7 «Los resultados se apilan»,
+  8 «El texto se enciende al leer», 9 «Las historias en un cubo» y 11 «El telón entre ligas»**. El resto, «muy cutres»: «o son mucho más curradas
+  o no las podemos poner» (gol, once y tiros en 3D con figuras simples, entrar por una letra, cifra con volumen, galería, cápsula y rodillo).
+  Lo que le gusta: fotos de verdad, letra grande y un solo movimiento limpio; nada de 3D de muñequitos ni formas lisas.
+- **Guías de Emil Kowalski y Addy Osmani** (25/12/2026, aprobadas): skills de animación, gestos, estilo Apple, velocidad, accesibilidad y
+  SEO en `.claude/skills/` (licencia MIT, `docs/licencias/`; sin las de iPhone nativo y React). Se usan al hacer o revisar animaciones,
+  velocidad y accesibilidad. **Si una choca con lo decidido aquí (colores, letra, formato Pizarra, justificado), manda este documento.**
