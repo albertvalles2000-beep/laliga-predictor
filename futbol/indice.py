@@ -52,7 +52,7 @@ JS = r"""<script>(() => {   // índice de apartados de las fichas de equipo y de
     "En la prensa esta semana": "Prensa", "En la prensa esa semana": "Prensa", "En la prensa": "Prensa",
     "Nuestra recomendación": "Recomendación", "Claves en números": "Claves", "Once probable": "Once probable", "El duelo": "Duelo",
     "Dónde puede fallar": "Dónde puede fallar", "Lo que esperamos": "Lo que esperamos", "Cómo juega cada uno": "Cómo juegan", "Los onces": "Onces",
-    "Combinadas del partido, de menos a más riesgo": "Combinadas", "Todos los mercados": "Mercados", "Cifras previstas": "Cifras previstas",
+    "Tú pones la cuota": "Tu cuota", "Todos los mercados": "Mercados", "Cifras previstas": "Cifras previstas",
     "La línea del partido": "Línea del partido", "El partido en cifras": "En cifras", "Lo previsto y lo que pasó": "Lo que pasó",
     "Cómo llegaban": "Cómo llegaban", "Mapa de tiros": "Mapa de tiros", "De dónde son": "De dónde son", "A estas alturas": "A estas alturas"
   };

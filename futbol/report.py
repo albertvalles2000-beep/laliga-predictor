@@ -27,6 +27,7 @@ from . import afavor as _af   # «A favor y en contra» (A y B, 19/12/2026)
 from . import mercados_ui as _mkui   # «Todos los mercados» de la ficha: buscador, etiquetas y filas (G+H, 19/12/2026)
 from . import porque as _pq   # el porqué de cada apuesta, 19/12/2026
 from . import como_juega as _cj   # «Cómo juega cada uno» C: dos bloques y un selector común (21/12/2026)
+from . import regla as _rg   # «Tú pones la cuota»: la regla de la pestaña Apuestas (25/12/2026)
 from . import temporada_extra as _tx
 from . import web as _web   # modo web (LAB_WEB=1): enlaces, interno aparte y almacén propio
 from . import crests as _crx
@@ -3009,30 +3010,6 @@ def bar_html(h: float, dr: float, a: float, home: str = "", away: str = "", mini
     colors = {"h": "var(--home)", "d": "var(--draw)", "a": "var(--away)"}
     leg = "".join(f'<div style="--c:{colors[k]}"><small>{lab} · {e(names[k])}</small><b>{pct(v)}</b></div>' for k, v, lab in segs)
     return f'{bar}<div class="legend">{leg}</div>'
-
-
-def lad_script(data: list, gid: str, home: str = "", away: str = "", pares=None) -> str:
-    """Combinadas ya calculadas del partido, para «Cambiar combinada» y para quitar una selección.
-    Cada selección va como [clave, probabilidad, texto]: la clave es la etiqueta del mercado tal cual (la misma que
-    llevan los botones de quitar de las combinadas recomendadas) y el texto, lo que se enseña, con el vocabulario de
-    las casas y los nombres de los equipos. `pares`: (mercado, resultado) del catálogo del partido."""
-    import json as _json
-    if not data:
-        return ""
-    if home and away:
-        de = {}
-        for m, o in (pares or []):
-            if m in mk.BY_KEY:
-                de.setdefault(mk.label(m, o), (m, o))
-        vis = {}
-        def _v(lab):
-            if lab not in vis:
-                vis[lab] = (_sel_text(*de[lab], home, away) if lab in de
-                            else fem(team_named(_sel_vis(lab), home, away)))
-            return vis[lab]
-        data = [{**t, "o": [{**o, "legs": [[l[0], l[1], _v(l[0])] for l in o["legs"]]} for o in t["o"]]} for t in data]
-    js = _json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    return f'<script type="application/json" id="lad-{gid}">{js}</script>'
 
 
 RES_REF: dict = {}
@@ -7897,7 +7874,6 @@ def match_views(res) -> tuple[str, str]:
         run_es = f"{run_es:%H:%M} del {run_es:%d/%m}"
     except (KeyError, ValueError, AttributeError, IndexError):
         run_es = "–"
-    lad = (res.get("ladder") or {}).get("sgp", {})
     try:
         run_iso = pd.Timestamp(res["run_id"].split("-", 1)[1].replace("-", ""), tz="UTC").isoformat()
     except (KeyError, ValueError, AttributeError, IndexError):
@@ -8071,7 +8047,7 @@ def match_views(res) -> tuple[str, str]:
   </div>""" if _sin_mercados() else f"""<div class="ftab" data-ft="apuestas" hidden>
     <div class="panel apm-pn"><h3 class="apm-ft">Nuestra recomendación</h3>{billete_html(r.match_id, r.home, r.away, f"{fdate(k)} · {hour}" if hour else f"{fdate(r.date)} · Hora por confirmar", cls=" apm-f", cabecera=False)}</div></div>
     <div class="panel"><h3>Lo más seguro</h3><div class="sc-grid">{picks_html or "<p class=note>Ninguna otra apuesta es lo bastante probable.</p>"}</div></div>
-    <div class="panel"><h3>Combinadas del partido, de menos a más riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id, r.home, r.away)}{lad_script(lad.get(r.match_id), sid + "-gen", r.home, r.away, list(zip(cm.market, cm.outcome)))}</div>
+    <div class="panel"><h3>Tú pones la cuota</h3>{_rg.bloque(res, sp, r.match_id, r.home, r.away, sgp_html(res.get("sgp", {}).get(r.match_id, []), None, r.match_id, r.home, r.away))}</div>
     {_cmb.bloque(cm, r.home, r.away, r.match_id)}
     {f'<div class="panel"><h3>Jugadores</h3>{ph}{_pleg("Ver todos los jugadores", ph_full)}</div>' if ph_full else ''}
   </div>
@@ -10124,7 +10100,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700&display=swap">
-<style>{_bd_css}{CSS}{_arb.CSS}{_ej.CSS}{_je.CSS}{_pn.CSS}{_qt.CSS}{_evo_css()}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_mt_css}{_ec_css}{_fx.CSS}{_fx.COL_CSS}{_fx.DEST_CSS}{_mkui.CSS}{_cmb.CSS}{_pq.CSS_PORQUE}{_cj.CSS}
+<style>{_bd_css}{CSS}{_arb.CSS}{_ej.CSS}{_je.CSS}{_pn.CSS}{_qt.CSS}{_evo_css()}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_mt_css}{_ec_css}{_fx.CSS}{_fx.COL_CSS}{_fx.DEST_CSS}{_mkui.CSS}{_cmb.CSS}{_pq.CSS_PORQUE}{_cj.CSS}{_rg.CSS}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }}</style>
 {appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + '<!--INT--><a href="#v-interno" data-view="interno" class="tab-int">Interno</a><!--/INT-->', buscar=True)}
@@ -10195,7 +10171,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
               "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
-""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {_web.lab_url_js(config.LIGA)};</script>" + DATOS_JS + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _mt_js + _ec_js + _fx.COL_JS + _fx.DEST_JS + _fx.EQ_JS + _mkui.JS + _cmb.JS + _qt.JS + BUSCA_JS + _evo_js() + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
+""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {_web.lab_url_js(config.LIGA)};</script>" + DATOS_JS + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _mt_js + _ec_js + _fx.COL_JS + _fx.DEST_JS + _fx.EQ_JS + _mkui.JS + _cmb.JS + _rg.JS + _qt.JS + BUSCA_JS + _evo_js() + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     try:   # los onces dibujados de las fichas cortas, aparte (se cargan al abrir una)
