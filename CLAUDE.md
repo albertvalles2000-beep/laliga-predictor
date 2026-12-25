@@ -535,6 +535,9 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   sustituye a las cuatro combinadas en lista). **No** (no se vuelve a proponer) al once con las camisetas en 3D que se dan la vuelta ni a «Quién los
   tira» como campo en 3D: «cutres y poco pros». Lo que funciona: una sola pieza sobria, letra grande y un gesto que sirve para decidir algo; nada
   de camisetas, balones ni escenas de campo que parezcan un juguete.
+- **Tanda «La línea, los nombres y la escala»** (25/12/2026, https://claude.ai/artifact/UatcAfB9m2XkZdPxg9jcib): «ninguna de las 3 me gusta». **No** (no se
+  vuelve a proponer) a arrastrar la línea sobre un gráfico de barras en «Cifras previstas», a «Quién marca» con el tamaño del nombre según la
+  probabilidad, ni a «A favor y en contra» con los dos equipos en la escala de los 20.
 - **Guías de Emil Kowalski y Addy Osmani** (25/12/2026, aprobadas): skills de animación, gestos, estilo Apple, velocidad, accesibilidad y
   SEO en `.claude/skills/` (licencia MIT, `docs/licencias/`; sin las de iPhone nativo y React). Se usan al hacer o revisar animaciones,
   velocidad y accesibilidad. **Si una choca con lo decidido aquí (colores, letra, formato Pizarra, justificado), manda este documento.**
