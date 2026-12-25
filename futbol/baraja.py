@@ -214,7 +214,7 @@ JS = """
   const suelta = ev => {
     if (!ar || ev.pointerId !== ar.id) return;
     const a = ar, c = a.c; ar = null;
-    const v = ev.timeStamp - a.t > 90 ? [0, 0] : [a.vx, a.vy], fuerza = Math.hypot(...v), ancho = Math.min(dk.clientWidth * .3, 180);
+    const v = ev.timeStamp - a.t > 90 ? [0, 0] : [a.vx, a.vy], fuerza = Math.hypot(...v), ancho = Math.min(dk.clientWidth * .3, 120);
     if (a.mov) { arrastrado = true; setTimeout(() => arrastrado = false, 60); }
     if (ev.type === "pointerup" && a.mov && (Math.abs(c.x.x) > ancho || fuerza > 650 && Math.hypot(c.x.x, c.y.x) > 24))
       lanza(fuerza > 300 ? v[0] : c.x.x * 6, fuerza > 300 ? v[1] : c.y.x * 6);
