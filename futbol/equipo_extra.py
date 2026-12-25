@@ -5,7 +5,8 @@
 2. «Contra los de arriba y los de abajo»: puntos por partido contra los rivales según el puesto que ocupan hoy
    (`puntos_por_tramo`, reutilizable por la previa).
 3. «Momentos de la temporada»: mayor victoria, peor derrota, mejor racha, remontada, gol más tardío que dio puntos…
-4. «Comparar dos equipos» en Equipos: dos desplegables y las mismas cifras lado a lado (JSON pequeño + JavaScript ligero).
+4. «Comparar dos equipos» en Equipos: el choque de escudos (25/12/2026, `tacto.py` y `tacto/choque.js`), con dos desplegables
+   sincronizados y, plegadas debajo, todas las cifras lado a lado.
 5. «A estas alturas»: la temporada pasada por número de partidos jugados (si estaba en la otra liga, con lo que llevaba allí).
 6. «Con el entrenador nuevo»: el de ahora frente al anterior, esta temporada y en su club, solo si hubo cambio.
 
@@ -618,27 +619,45 @@ def _datos_comparador(matches: pd.DataFrame, T: pd.DataFrame | None) -> dict:
         D[_tslug(t)] = {
             "n": N.corto(t), "h": f"#{_tslug(t)}", "e": crests.img(t, 26), "pos": c["pos"][t], "pj": int(len(x)), "pts": int(pts.sum()),
             "g": int((pts == 3).sum()), "em": int((pts == 1).sum()), "p": int((pts == 0).sum()), "gf": int(gf.sum()), "gc": int(ga.sum()),
-            "cs": int((ga == 0).sum()), "am": int(np.nansum(col("hy", "ay"))), "ro": int(np.nansum(col("hr", "ar"))),
+            "cs": int((ga == 0).sum()), "tp": None if mean(col("hs", "as_")) is None else round(mean(col("hs", "as_")), 1), "am": int(np.nansum(col("hy", "ay"))), "ro": int(np.nansum(col("hr", "ar"))),
             "ph": int(pts[casa].sum()), "pa": int(pts[~casa].sum()),
             "pc": None if pc is None else round(pc, 1), "pas": None if pas is None else round(pas), "co": None if mean(col("hc", "ac")) is None else round(mean(col("hc", "ac")), 1)}
     return D
 
 
-def comparador_html(matches: pd.DataFrame, T: pd.DataFrame | None = None) -> str:
+def comparador_html(matches: pd.DataFrame, T: pd.DataFrame | None = None, historial: pd.DataFrame | None = None,
+                    en: str | None = None, ligaf: bool = False) -> str:
+    """El choque de escudos. `historial`: los partidos donde buscar la última vez que se vieron (por defecto, `matches`);
+    `en`: cómo se llama la competición en esa frase."""
+    from . import tacto
     D = _datos_comparador(matches, T)
     if len(D) < 2:
         return ""
     c = _ctx(matches)
-    orden = [_tslug(t) for t in c["orden"] if _tslug(t) in D]
+    equipos = [t for t in c["orden"] if _tslug(t) in D]
+    orden = [_tslug(t) for t in equipos]
     ops = "".join(f"<option value='{k}'>{e(D[k]['n'])}</option>" for k in sorted(orden, key=lambda k: D[k]["n"]))
-    js = json.dumps({"d": D, "o": orden}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    H = matches if historial is None else historial
+    H = H[H.played.astype(bool) & H.home.isin(equipos) & H.away.isin(equipos)].sort_values("date")
+    uc = {}
+    for r in H.itertuples():      # el último de cada pareja: gana el más reciente
+        a, b = _tslug(r.home), _tslug(r.away)
+        uc["|".join(sorted((a, b)))] = [f"{pd.Timestamp(r.date):%Y-%m-%d}", a, b, int(r.fthg), int(r.ftag)]
+    img = tacto.escudos(equipos, ligaf)
+    datos = tacto.datos({"d": D, "o": orden, "img": {_tslug(t): img[t] for t in equipos}, "uc": uc,
+                         "en": en or ("en Segunda" if config.SEGUNDA else "en Primera")})
     return (f"<section class='ee-cmp-w'><div class='sub-h'><h2>Comparar dos equipos</h2></div>"
-            "<p class='ee-ln'>Dos equipos lado a lado, con sus cifras de Liga de esta temporada.</p>"
-            f"<details class='pl-dd ee-cmp'><summary>Ver la comparación</summary><div class='ee-cmp-in'>"
+            f"<style>{tacto.CSS_BASE}{tacto.CSS_CHOQUE}</style><div class='ee-cmp'>"
             f"<div class='ee-pk'><select class='ee-sa' aria-label='Primer equipo'>{ops}</select><span>VS</span><select class='ee-sb' aria-label='Segundo equipo'>{ops}</select></div>"
-            "<div class='ee-vh'></div><div class='ee-vs'></div>"
+            f"<div class='tc tc-c' data-tacto='choque'><canvas role='img' aria-label='Escudos de los equipos: suelta uno encima de otro para compararlos. Con teclado, usa los dos desplegables.'></canvas>"
+            "<div class='tc-cab'><p class='tc-h'>Haz que choquen</p><p>Suelta un escudo encima de otro. También puedes lanzarlos.</p></div>"
+            "<span class='tc-no' aria-hidden='true'></span>"
+            "<div class='tc-du' aria-live='polite'><span class='tc-nn tc-n1'><a></a></span><span class='tc-nn tc-n2'><a></a></span><div class='tc-ta'></div><p class='tc-uv'></p></div>"
+            "<div class='tc-pb'><button type='button' class='tc-b tc-ot'>Elegir otros</button><button type='button' class='tc-b tc-az'>Dos al azar</button></div>"
+            f"{datos}</div>"
+            "<details class='pl-dd ee-all'><summary>Todas las cifras</summary><div class='pl-in ee-cmp-in'><div class='ee-vh'></div><div class='ee-vs'></div>"
             "<p class='note'>Liga de esta temporada. La cifra mejor de cada fila va subrayada en ámbar; en goles en contra, amarillas, rojas y derrotas, menos es mejor.</p>"
-            f"<script type='application/json' class='ee-js'>{js}</script></div></details></section>")
+            f"</div></details></div>{tacto.CARGADOR}</section>")
 
 
 # ---------------------------------------------------------------------------------------------------- estilos y script
@@ -688,7 +707,7 @@ CSS = """
 .ee-r.G { background: #2e7d4f; } .ee-r.E { background: #5d6975; } .ee-r.P { background: #b3362b; }
 .ee-mo-t { font: 500 13.5px/1.4 var(--display, sans-serif); color: #14202b; } .ee-mo-f { font: 600 11.5px var(--display, sans-serif); color: var(--muted, #5a6673); }
 .ee-mom { padding-bottom: 14px; }
-.ee-cmp-w { margin-top: 22px; } .ee-cmp-in { display: grid; gap: 12px; }
+.ee-cmp-w { margin-top: 22px; } .ee-cmp { display: grid; gap: 12px; } .ee-cmp-in { display: grid; gap: 12px; padding: 14px; background: #fff; box-shadow: 0 1px 2px rgba(18,38,58,.14), 0 8px 18px -14px rgba(18,38,58,.5); }
 .ee-pk { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; }
 .ee-pk > span { font: 400 20px var(--titular, var(--display)); color: #12263a; box-shadow: inset 0 -3px 0 #f0b23e; padding: 0 2px; }
 .ee-pk select { width: 100%; min-width: 0; }
@@ -711,7 +730,7 @@ CSS = """
 """
 
 JS = r"""(() => {
-  if (window.EeCmp) return; window.EeCmp = 1;
+  if (window.EeCmp) return;
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   const FILAS = [["Puntos", "pts"], ["Victorias", "g"], ["Empates", "em"], ["Derrotas", "p", 1], ["Goles a favor", "gf"], ["Goles en contra", "gc", 1],
     ["Porterías a cero", "cs"], ["Amarillas", "am", 1], ["Rojas", "ro", 1], ["Puntos en casa", "ph"], ["Puntos fuera", "pa"],
@@ -719,7 +738,7 @@ JS = r"""(() => {
     ["Córners por partido", "co", 0, v => v.toFixed(1).replace(".", ",")]];
   const NEUTRO = new Set(["em", "pc", "pas", "co"]);
   function pinta(w) {
-    const j = w.querySelector(".ee-js"); if (!j) return;
+    const j = w.querySelector(".tc-d"); if (!j) return;
     const S = w._ee || (w._ee = JSON.parse(j.textContent)), D = S.d;
     const A = w.querySelector(".ee-sa"), B = w.querySelector(".ee-sb");
     if (!w._ini) { w._ini = 1; A.value = S.o[0]; B.value = S.o[1] || S.o[0]; }
@@ -735,8 +754,9 @@ JS = r"""(() => {
     }).join("");
     requestAnimationFrame(() => requestAnimationFrame(() => box.querySelectorAll("u").forEach(u => { u.style.width = u.dataset.w + "%"; })));
   }
+  window.EeCmp = {pinta};
   document.addEventListener("change", ev => { const w = ev.target.closest && ev.target.closest(".ee-cmp"); if (w && ev.target.matches("select")) pinta(w); });
-  document.addEventListener("toggle", ev => { const w = ev.target; if (w.classList && w.classList.contains("ee-cmp") && w.open) pinta(w); }, true);
+  document.addEventListener("toggle", ev => { const d = ev.target; if (d.classList && d.classList.contains("ee-all") && d.open) pinta(d.closest(".ee-cmp")); }, true);
 })();"""
 
 

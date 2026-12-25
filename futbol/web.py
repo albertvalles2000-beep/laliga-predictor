@@ -149,6 +149,10 @@ def _datos(base: Path, destino: Path, con_tiros: bool) -> list[str]:
             (destino / sub).mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, destino / sub / f.name)
             out.append(f"{sub}/{f.name}")
+    for f in sorted((base / "tacto").glob("*")):   # scripts y escudos de las piezas que se tocan (tacto.py)
+        (destino / "tacto").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f, destino / "tacto" / f.name)
+        out.append(f"tacto/{f.name}")
     return out
 
 
@@ -197,7 +201,7 @@ def _prepara(panel: str, tmp: Path) -> dict[str, list[str]]:
         fot = _fotos_de(pub, base / "fotos", d)
         hecho[f"/{panel}/"] = ["index.html"] + datos + [f"fotos/{n}" for n in fot]
         di = escribe(f"interno/{panel}", intr, interno=True)
-        for sub in ("archivo", "jugadores", "onces", "tiros"):
+        for sub in ("archivo", "jugadores", "onces", "tiros", "tacto"):
             if (d / sub).is_dir():
                 _enlaza(d / sub, di / sub)
         fi = _fotos_de(intr, base / "fotos", di)
@@ -215,7 +219,7 @@ def _prepara(panel: str, tmp: Path) -> dict[str, list[str]]:
     elif panel == "ligaf":
         html = _pagina(R / "ligaf" / "panel.html", panel)
         d = escribe("ligaf", html)
-        hecho["/ligaf/"] = ["index.html"] + [f"fotos/{n}" for n in _fotos_de(html, R / "fotos", d)]
+        hecho["/ligaf/"] = ["index.html"] + _datos(R / "ligaf", d, False) + [f"fotos/{n}" for n in _fotos_de(html, R / "fotos", d)]
     elif panel == "juegos":
         d = escribe("juegos", _pagina(R / "juegos" / "panel.html", panel))   # trae su doctype: no se envuelve
         fot = sorted((R / "juegos" / "fotos").glob("*.webp"))           # la página las pide con JavaScript

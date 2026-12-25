@@ -1338,7 +1338,7 @@ ul.news.cond { columns: 2 320px; column-gap: 28px; } ul.news.cond li { break-ins
 .seg-tabs button { border: 0; background: var(--surface); color: var(--navy); padding: 7px 12px; font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .03em; cursor: pointer; }
 .ti-b { margin-top: 18px; }
 .ti-b > h3 { font: 700 12px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--navy); margin: 0 0 10px; padding-left: 10px; border-left: 3px solid #f0b23e; }
-.lj-tabs, .pt-tabs { margin-top: 4px; }
+.pt-tabs { margin-top: 4px; }
 .j5-sel { margin: 0 0 12px; }
 .j5-ir { display: inline-block; margin-top: 10px; }
 .seg-tabs button + button { border-left: 1px solid var(--line); } .seg-tabs button[aria-pressed="true"] { background: var(--navy); color: #fff; }
@@ -4913,9 +4913,9 @@ J5_SEL_JS = """<script>(() => {   // «Resúmenes de la jornada» de Temporada: 
 })();</script>"""
 
 
-def temporada_html(matches: pd.DataFrame, sim: pd.DataFrame) -> str:
+def temporada_html(matches: pd.DataFrame, sim: pd.DataFrame, ligaf: bool = False) -> str:
     """Temporada es la competición (21/12/2026, P8 a P11): cómo puede acabar la liga, el calendario que queda, la liga jornada a
-    jornada (puntos y puestos), los récords de la temporada y el archivo de todas las jornadas. Las cifras de equipos y jugadores
+    jornada, los récords de la temporada y el archivo de todas las jornadas. Las cifras de equipos y jugadores
     (goles y forma, puntos remontados, porteros, trofeos…) están en Estadísticas."""
     from . import crests
     season = matches[matches.played].season.max()
@@ -4935,43 +4935,13 @@ def temporada_html(matches: pd.DataFrame, sim: pd.DataFrame) -> str:
         out_cal = _ee.tabla_calendario_html(matches).replace("<section>", "<section id='t-calendario'>", 1)
     except Exception as ex:
         print(f"[aviso] calendario que queda: {ex}")
-    # 2. P8 (21/12/2026): «La carrera por arriba» y «La tabla en el tiempo» en un solo bloque con dos vistas
-    carrera = ""
-    if not p.empty:
-        pts = {}
-        for r in p.sort_values("date").itertuples():
-            for t, gf, ga in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
-                pts.setdefault(t, []).append(3 if gf > ga else (1 if gf == ga else 0))
-        tot = {t: sum(v) for t, v in pts.items()}
-        dg_ = {}; gf_ = {}
-        for r in p.itertuples():
-            for t, a_, b_ in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
-                dg_[t] = dg_.get(t, 0) + a_ - b_; gf_[t] = gf_.get(t, 0) + a_
-        top = sorted(tot, key=lambda t: (-tot[t], -dg_.get(t, 0), -gf_.get(t, 0), t))[:6]
-        n = max(len(v) for v in pts.values())
-        series = {t: [(i, float(sum(pts[t][:i + 1]))) for i in range(len(pts[t]))] for t in top}
-        # B13 (20/12/2026): a la vista, quién va primero y cuánto saca
-        _lk = lambda t_: f"<a class='tx-a' href='#{crests.tslug(t_)}'>{e(nombres.corto(t_))}</a>"
-        if len(top) > 1:
-            _d = tot[top[0]] - tot[top[1]]
-            _pre = lambda t_, f_: f_(t_)[:-len(nombres.corto(t_))]   # el artículo, sin el nombre: «el », «la », «del », «de la »
-            _lka = lambda t_, f_: f"{_pre(t_, f_)}{_lk(t_)}"
-            _res_carrera = (f"{_lka(top[0], nombres.el)}, {nombres.letra9(f'{_d} punto' + ('' if _d == 1 else 's'))} por delante {_lka(top[1], nombres.del_)}" if _d else
-                            f"{_lka(top[0], nombres.el)} y {_lka(top[1], nombres.el)}, empatados a {nombres.letra9(f'{tot[top[0]]} puntos')}")
-            _res_carrera = _res_carrera[:1].upper() + _res_carrera[1:]   # «El Barça, ocho puntos…» (empieza frase)
-        else:
-            _res_carrera = ""
-        cols = {t: CAT[i] for i, t in enumerate(top)}   # paleta validada, en orden fijo (dos clubes de blanco no pueden compartir color)
-        carrera = _pleg("Ver la carrera por arriba", f"<p class='lead2'>Puntos acumulados jornada a jornada de los seis primeros.</p><div class='lc-d'>{line_svg(series, [f'J{i + 1}' for i in range(n)], '', 330, cols, zero=False, escudos=True, w=1000)}</div><div class='lc-m'>{line_svg(series, [f'J{i + 1}' for i in range(n)], '', 380, cols, zero=False, w=400)}</div>", _res_carrera)
-    puestos = _tx.tabla_tiempo_html(matches, cuerpo=True)
-    if carrera or puestos:
-        vistas = [(k, tit, h) for k, tit, h in (("puntos", "Puntos", carrera), ("puestos", "Puestos", puestos)) if h]
-        tabs = ("<div class='seg-tabs lj-tabs' role='group' aria-label='Vista'>" if len(vistas) > 1 else "") + (
-            "".join(f"<button type='button' data-v='{k}' aria-pressed='{'true' if i == 0 else 'false'}'>{tit}</button>" for i, (k, tit, _) in enumerate(vistas))
-            if len(vistas) > 1 else "") + ("</div>" if len(vistas) > 1 else "")
-        panes = "".join(f"<div class='lj-p' data-v='{k}'{'' if i == 0 else ' hidden'}>{h}</div>" for i, (k, _, h) in enumerate(vistas))
-        out_liga = (f"""<section id="t-liga"><div class="sub-h"><h2>La liga jornada a jornada</h2></div>
-{tabs}{panes}{LJ_JS if len(vistas) > 1 else ''}</section>""")
+    # 2. «La liga jornada a jornada»: la temporada con el dedo (25/12/2026, tacto.py). El orden de las barras es el puesto, así
+    # que ya no hay vistas Puntos y Puestos
+    try:
+        from . import tacto
+        out_liga = tacto.liga_html(matches, _jornadas_cerradas(matches[matches.season == season]), ligaf)
+    except Exception as ex:
+        print(f"[aviso] la liga jornada a jornada: {ex}")
     # 3. los récords de la temporada (21/12/2026: pasan de Estadísticas a Temporada)
     try:
         from . import forma_records as _fr
@@ -4984,17 +4954,6 @@ def temporada_html(matches: pd.DataFrame, sim: pd.DataFrame) -> str:
     _ids = [i_ for h in partes for i_ in re.findall(r"<section[^>]*\bid=[\"'](t-[a-z]+)[\"']", h) if i_ in _lab]
     _nv = ("<nav class='st-nav' aria-label='Apartados de Temporada'>" + "".join(f"<a href='#{i_}'>{_lab[i_]}</a>" for i_ in _ids) + "</nav>") if len(_ids) > 1 else ""
     return _nv + "".join(partes) + (ST_NAV_JS if len(_ids) > 1 else "")
-
-
-LJ_JS = """<script>(() => {   // «La liga jornada a jornada» (Temporada): dos vistas; el desplegable abierto pasa de una a otra (21/12/2026)
-  const sec = document.getElementById("t-liga"); if (!sec || sec.dataset.js) return; sec.dataset.js = "1";
-  const bs = [...sec.querySelectorAll(".lj-tabs button")], ps = [...sec.querySelectorAll(".lj-p")];
-  bs.forEach(b => b.addEventListener("click", () => {
-    const antes = ps.find(p => !p.hidden), abierto = !!(antes && antes.querySelector("details.pl-dd[open]"));
-    bs.forEach(x => x.setAttribute("aria-pressed", String(x === b))); ps.forEach(p => { p.hidden = p.dataset.v !== b.dataset.v; });
-    const d = ps.find(p => !p.hidden).querySelector("details.pl-dd"); if (d && abierto && !d.open) d.open = true;
-  }));
-})();</script>"""
 
 
 def team_facts(team: str, before, venue: str = "") -> list[str]:
@@ -10390,6 +10349,8 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         (interno / "panel.html").write_text(final(completo), encoding="utf-8")
     from . import fotos
     fotos.copy_to(config.REPORTS_DIR)
+    from . import tacto
+    tacto.copiar(config.REPORTS_DIR, completo)   # scripts y escudos de las piezas que se tocan
     return str(path)
 
 
