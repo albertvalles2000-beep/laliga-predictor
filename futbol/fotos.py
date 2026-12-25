@@ -292,6 +292,10 @@ def solo_usadas(page: str) -> str:
             partes.append(f"{e(name(t) or t)}, " + " y ".join(out))
     nuevo = ("<p>Fotos de estadios (Wikimedia Commons y Flickr), que se enseñan recortadas y con el color ajustado: "
              + "; ".join(partes) + ".</p>") if partes else ""
+    if "tacto/tiros" in page or 'data-tacto="tiros"' in page or "data-tacto='tiros'" in page:   # la grada del mapa de tiros en 3D
+        nuevo += ("<p>Grada del mapa de tiros: <a href='https://commons.wikimedia.org/wiki/File:Anoeta_estadioa_31,_Donostia,_Gipuzkoa,_Euskal_Herria.jpg' "
+                  "target='_blank' rel='noopener'>foto de Anoeta de Bhgh543bgf</a>, desenfocada (<a href='https://creativecommons.org/licenses/by-sa/4.0/deed.es' "
+                  "target='_blank' rel='noopener license'>CC BY-SA 4&#46;0</a>).</p>")
     page = page.replace(f"<p>{todas}</p>", nuevo)
     if not partes:   # y sin la frase del aviso legal que remite a esos créditos
         page = page.replace(" Fotos de estadios: Wikimedia Commons, con el autor y la licencia de cada una al pie de la página.", "")

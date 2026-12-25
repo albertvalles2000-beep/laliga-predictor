@@ -154,7 +154,7 @@ CSS_LIGA = """
 @media (max-width: 640px) { .tc-l { height: calc(240px + var(--n, 20) * 30px); } }
 .tc-l canvas { cursor: grab; } .tc-l canvas:active { cursor: grabbing; }
 .tc-l .tc-cab { display: flex; align-items: flex-end; gap: clamp(14px, calc(var(--w) * .024), 34px); }
-.tc-l .tc-nj { font: 400 clamp(84px, min(calc(var(--w) * .12), calc(var(--h) * .19)), 190px)/.95 var(--titular, "Anton", sans-serif); color: #f0b23e; font-variant-numeric: tabular-nums; min-width: .98em; }
+.tc-l .tc-nj { flex: none; font: 400 clamp(84px, min(calc(var(--w) * .12), calc(var(--h) * .19)), 190px)/.95 var(--titular, "Anton", sans-serif); color: #f0b23e; font-variant-numeric: tabular-nums; min-width: .98em; }
 .tc-l .tc-nj.tc-hoy { font-size: clamp(56px, min(calc(var(--w) * .08), calc(var(--h) * .13)), 124px); }
 .tc-l .tc-cab p { margin: 0 0 .6em; max-width: 30ch; font: 700 clamp(16px, calc(var(--w) * .015), 20px)/1.35 var(--display, "Roboto Condensed", sans-serif); color: #dfe8f1; text-align: left; }
 .tc-l .tc-cab p b { display: block; font: 400 clamp(24px, calc(var(--w) * .026), 40px)/1.15 var(--titular, "Anton", sans-serif); color: #fff; }
