@@ -2179,12 +2179,13 @@ JS = r"""<script>
     nb.forEach(x => { x.onclick = ev => { ev.stopPropagation(); ve(k + +x.dataset.d); }; });
     function vecinas() {
       nb.forEach(x => { const s = S[k + +x.dataset.d], i = x.firstElementChild; x.hidden = !s; i.textContent = '';
-        if (s) { const c = s.cloneNode(true); c.classList.add('on'); c.removeAttribute('aria-hidden'); i.appendChild(c); } });
+        if (s) { const c = s.cloneNode(true); c.classList.remove('pr-cara'); c.style.transform = c.style.opacity = c.style.transition = ''; c.classList.add('on'); c.removeAttribute('aria-hidden'); i.appendChild(c); } });
     }
+    const cubo = window.LabCubo ? window.LabCubo(ov, S) : null;   // 25/12/2026: las historias en un cubo (futbol/premium.py)
     function ve(n) {
-      k = Math.max(0, Math.min(S.length - 1, n)); clearTimeout(tm); mant = false; resta = DUR; t0 = performance.now(); par = pausado();
+      k = Math.max(0, Math.min(S.length - 1, n)); clearTimeout(tm); if (cubo) cubo.va(k); mant = false; resta = DUR; t0 = performance.now(); par = pausado();
       ui();   // la clase hs-pausa va antes de arrancar la barra: la pantalla nueva empieza quieta si la pausa era a mano
-      S.forEach((s, i) => { s.classList.toggle('on', i === k); s.setAttribute('aria-hidden', i === k ? 'false' : 'true'); });
+      S.forEach((s, i) => { s.classList.toggle('on', i === k || !!cubo && cubo.on(i)); s.setAttribute('aria-hidden', i === k ? 'false' : 'true'); });
       bars.forEach((b, i) => { b.className = i < k ? 'done' : ''; b.style.setProperty('--dur', DUR + 'ms'); void b.offsetWidth;
                                if (i === k) b.className = RM ? 'done' : 'now'; });
       if (!RM && !par && k < S.length - 1) tm = setTimeout(() => ve(k + 1), DUR);      // pasan solas, hasta la última (sin volver a empezar)
@@ -2192,6 +2193,7 @@ JS = r"""<script>
       vecinas();
     }
     const fl = [...ov.querySelectorAll('.fe-st-fl')];
+    if (cubo) cubo.api = {k: () => k, ve, pausa: v => { mant = v; sync(); }};
     fl.forEach(b => { b.onclick = () => ve(k + +b.dataset.d); });
     function cierra() {
       clearTimeout(tm); clearTimeout(hold); ov.hidden = true; document.documentElement.classList.remove('fe-st-on');
