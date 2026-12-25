@@ -8,7 +8,7 @@ el buscador y la píldora del móvil de Primera. Liga F va sin apuestas y sin re
   la clasificación con flechas y zonas, el Pichichi, las asistencias y las rachas en cuadritos.
 - Ficha del partido: cabecera «Estadio» sin foto, vídeo oficial (canal de Liga F en YouTube), la línea del partido, el
   partido en cifras, los onces y los cambios (jugados); cómo llegan, lo que esperamos, la forma, el cara a cara y la ida.
-- Temporada: cómo puede acabar la liga (barras de puntos, con una simulación del resto de partidos), la carrera por arriba,
+- Temporada: cómo puede acabar la liga (barras de puntos, con una simulación del resto de partidos), la liga jornada a jornada,
   la tabla en el tiempo, goles y forma, récords y puntos remontados.
 - Estadísticas: jugadoras, porteras y equipos (de los resúmenes de ESPN de cada partido), con la carrera del pichichi, el
   muro, las rematadoras y el comparador.
@@ -1383,40 +1383,8 @@ def _lineas_temporada(h: str, M: pd.DataFrame, tab: dict) -> str:
                 f"el más fácil, el de {TX._eq(f)} ({fm(c['dif'][f], 2)}).")
     except Exception as ex:
         print(f"[aviso] línea del calendario: {ex}")
-    # 21/12/2026 (P8): «La carrera por arriba» y «La tabla en el tiempo» son las dos vistas (Puntos / Puestos) de «La liga jornada a
-    # jornada». Cada vista ya trae su línea de Primera (`pl-res`); la de aquí solo entra si la vista no la lleva. «Goles y forma» y
-    # «Puntos remontados» ya no son bloques de Temporada (son cifras de «Equipos en cifras»), así que sus líneas se quitan.
-    pane = {}
-    try:      # la carrera por arriba: quién lidera y cuánto lleva
-        o = sorted(tab, key=lambda t: tab[t][0])
-        l1, l2 = o[0], o[1]
-        d = tab[l1][1] - tab[l2][1]
-        pane["puntos"] = (f"{TX._eq(l1)} lidera con {tab[l1][1]} puntos, {d} más que {TX._eq(l2)}." if d
-                          else f"{TX._eq(l1)} y {TX._eq(l2)} empatan arriba con {tab[l1][1]} puntos.")
-    except Exception as ex:
-        print(f"[aviso] línea de la carrera por arriba: {ex}")
-    season, p, eqs = TX._temporada(M)
-    try:      # la tabla en el tiempo: la mayor subida desde la primera jornada
-        cortes = TX._cortes(p, eqs)
-        if len(cortes) >= 3:
-            pos = lambda fin: {t: i + 1 for i, t in enumerate(TX._tabla(p[p.date <= fin], eqs)[0])}
-            p0, p1 = pos(cortes[0][1]), pos(cortes[-1][1])
-            t = max(p1, key=lambda q: (p0.get(q, 99) - p1[q], -p1[q]))
-            if p0.get(t, 99) - p1[t] > 0:
-                pane["puestos"] = f"La mayor subida es la de {TX._eq(t)}: del {p0[t]}.º al {p1[t]}.º desde la {cortes[0][0].replace('J', 'jornada ')}."
-    except Exception as ex:
-        print(f"[aviso] línea de la tabla en el tiempo: {ex}")
-    if "<section id=\"t-liga\">" not in h:
-        print("[aviso] Temporada de Liga F: no hay bloque «La liga jornada a jornada» (t-liga)")
-    for k, txt in pane.items():
-        ini = f"<div class='lj-p' data-v='{k}'"
-        i = h.find(ini)
-        if i < 0:
-            print(f"[aviso] Temporada de Liga F: la vista «{k}» de «La liga jornada a jornada» no existe; sin su línea")
-            continue
-        j = h.find(">", i) + 1
-        if not h.startswith("<p class='pl-res'>", j):
-            h = h[:j] + f"<p class='pl-res'>{txt}</p>" + h[j:]
+    # «Goles y forma» y «Puntos remontados» ya no son bloques de Temporada (son cifras de «Equipos en cifras»), así que sus líneas
+    # se quitan; «La liga jornada a jornada» es la temporada con el dedo y no lleva línea.
     for tit, txt in L.items():
         k = f"<h2>{tit}</h2></div>"
         if k in h:
@@ -1577,7 +1545,7 @@ def build() -> str:
                 c_t.append((pv(S_.campeon.iloc[1]), f"{_corto(S_.equipo.iloc[1])}, campeona"))
             D_ = sim.sort_values("descenso", ascending=False)
             c_t.append((pv(D_.descenso.iloc[0]), f"{_corto(D_.equipo.iloc[0])}, descenso"))
-        temporada = _cambia(R.temporada_html(M, sim), LIGAF_TEMP, "Temporada", tuple(a for a, _ in LIGAF_TEMP))
+        temporada = _cambia(R.temporada_html(M, sim, ligaf=True), LIGAF_TEMP, "Temporada", tuple(a for a, _ in LIGAF_TEMP))
         temporada = _lineas_temporada(_ley_lf(temporada), M, tab)
         st_temp = R.vstage(temp_n, "La <b>temporada</b>", c_t)
         # Estadísticas
@@ -1596,7 +1564,7 @@ def build() -> str:
                     "<div class='tm-grid'>" + "".join(tarjeta(M, t, tab) for t in orden) + "</div>")
         try:
             from . import equipo_extra as _EE
-            tarjetas += _EE.comparador_html(M[M.season == SEASON], None) + _EE.recursos()
+            tarjetas += _EE.comparador_html(M[M.season == SEASON], None, historial=M, en="en la Liga F", ligaf=True) + _EE.recursos()
         except Exception as ex_:
             print(f"[aviso] comparar dos equipos de Liga F: {ex_}")
         _AF.clear()
@@ -1692,6 +1660,8 @@ def build() -> str:
     page = diferido.diferir(page)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
+    from . import tacto
+    tacto.copiar(OUT.parent, diferido.deshacer(page), ligaf=True)
     n_g = sum(1 for x in Rs.values() if x.get("ok"))
     print(f"[liga F] panel: {len(cur)} fichas de partido, {len(tab)} equipos, {len(J)} jugadoras; "
           f"{n_g} partidos con goleadoras y {sum(1 for k in cur.match_id if k in vids)} con vídeo")
