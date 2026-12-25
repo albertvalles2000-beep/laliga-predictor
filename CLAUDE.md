@@ -526,6 +526,9 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   mano»** (se arrastran o tocan apuestas a un boleto; cada una enseña la cuota que tendrías; sustituye a la combinada a la carta) y a **«El dato, en
   baraja»** (Portada: cartas que se lanzan con el dedo). **El partido en una barra**: le mola, pero «dale una vuelta»; de las tres
   versiones siguientes (la cuerda, la bufanda, el acordeón), **ninguna**: le gusta poder ver más datos en la misma pieza, no el formato de barra.
+  Aprobado después (25/12/2026, https://claude.ai/artifact/3qRfWcygAHWQgpdnkShQTD): **A «Dentro del marcador»** («pon el marcador con las cifras y quita el
+  reloj»): en la cabecera del partido jugado, las cifras (tiros, posesión, córners, faltas, tarjetas…) se tocan y ocupan el sitio del marcador, con sus nombres.
+  Se quita el reloj de 0' a 90' y sus cifras; los onces siguen, quietos, con tarjetas, goles y cambios. El mosaico (B), no.
   **No** (no se vuelve a proponer) a «Cómo llegan, en bloques».
 - **Guías de Emil Kowalski y Addy Osmani** (25/12/2026, aprobadas): skills de animación, gestos, estilo Apple, velocidad, accesibilidad y
   SEO en `.claude/skills/` (licencia MIT, `docs/licencias/`; sin las de iPhone nativo y React). Se usan al hacer o revisar animaciones,
