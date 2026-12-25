@@ -65,7 +65,7 @@ CSS = """
 .cm-ca { display: flex; align-items: center; gap: 10px; font: 400 23px/1.2 "Anton", Impact, sans-serif; color: #fff; padding-bottom: 14px; border-bottom: 2px dashed #4a6480; }
 .cm-ca span { min-width: 0; }
 .cm-li { min-height: 112px; padding: 8px 0; display: grid; align-content: start; }
-.cm-pn .cm-li p { margin: 0; padding: 26px 8px; text-align: center; color: #b9c9d9; font: 700 16px/1.3 "Roboto Condensed", Arial, sans-serif; }
+.cm-pn .cm-li p { margin: 0; padding: 26px 8px; text-align: center; color: #b9c9d9 !important; font: 700 16px/1.3 "Roboto Condensed", Arial, sans-serif; }
 .cm-ln { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; font: 400 19px/1.25 "Anton", Impact, sans-serif; color: #fff; border-bottom: 1px solid #2a4663; }
 .cm-ln button { min-width: 44px; min-height: 44px; border: 0; border-radius: 0; background: none; color: #b9c9d9; font: 400 26px/1 "Roboto Condensed", Arial, sans-serif; padding: 0; cursor: pointer; }
 @media (hover: hover) { .cm-ln button:hover { background: #edf2f7; } }
