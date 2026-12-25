@@ -2108,7 +2108,7 @@ body .cd-t small { color: #f0b23e; font: 700 10.5px var(--display); letter-spaci
 .mc-top > span:first-child { min-width: 0; white-space: nowrap; }
 .mc-j i, .dl i { font-style: normal; } .mc-j .js, .dl .dsh { display: none; }
 .mc-top .mc-tv { margin-left: auto; max-width: 100%; text-transform: none; font: 700 11px/1.2 var(--body); letter-spacing: 0; }
-.mc-top .mc-live { flex: 0 0 auto; background: #f0b23e; color: #12263a; padding: 4px 8px; font: 700 11px/1 var(--display); letter-spacing: .06em; } .mc.fin .mc-live { background: #dbe3ec; } .mc.fin .mc-tv { display: none; }   /* partido empezado (25/12/2026) */
+.mc-top .mc-live { flex: 0 0 auto; background: #f0b23e; color: #12263a; padding: 4px 8px; font: 700 11px/1 var(--display); letter-spacing: .06em; } .mc.fin .mc-live { background: #dbe3ec; } .mc.fin .mc-tv { display: none; } body .pgrid .mc-top:has(.mc-live:not([hidden])) > span:first-child { flex: 0 1 auto; } .pgrid .mc-top .mc-live { margin-left: auto; }   /* partido empezado (25/12/2026) */
 .mc-b { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 12px 0; }
 .mc-b .mc-p { margin-top: 0; }
 /* ancho de la tarjeta: de 340 para arriba (.w-g), fecha larga; de 270 a 339, «Jornada» con la fecha corta; por debajo (.w-s y el móvil), «J» y la fecha corta */

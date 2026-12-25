@@ -896,8 +896,8 @@ VISOR_JS = r"""
   setTimeout(carasEquipo, 400);
   async function open(id, host) {
     const turno = host._t = (host._t || 0) + 1;   // si mientras carga se abre otra cosa, esta ya no pinta (22/12/2026)
-    host.innerHTML = "<p class='note'>Cargando la ficha…</p>";
-    const aviso = txt => { host.innerHTML = `<a class="back" href="#v-equipos"><i class="fl">←</i> Todos los equipos</a><p class="note">${txt}</p>`; if (window.LabVuelta) window.LabVuelta(host); };
+    host.innerHTML = "<p class='note av-f'>Cargando la ficha…</p>";
+    const aviso = txt => { host.innerHTML = `<a class="back" href="#v-equipos"><i class="fl">←</i> Todos los equipos</a><p class="note av-f">${txt}</p>`; if (window.LabVuelta) window.LabVuelta(host); };
     let J;
     try { J = (await cargar()).j[id]; } catch (e) { if (host._t === turno) {
       aviso("No se ha podido cargar la ficha. Puede ser la conexión. <button type='button' class='re-c'>Volver a intentarlo</button>");

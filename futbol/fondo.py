@@ -35,6 +35,7 @@ html::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--c
 .detail > .back:first-child, .detail > :first-child > .back:first-child { color: #fff !important; }
 .detail > .back:first-child:hover { background: rgba(255,255,255,.14) !important; }
 .detail > .back:first-child + .note { color: #dbe3ec !important; }
+.detail .av-f { color: #fff !important; font-size: 15px; line-height: 1.6; margin: 14px 0 0; padding-bottom: calc(var(--corte) - 230px); }   /* «Cargando…» o «No se ha podido cargar»: en blanco sobre el azul, y el pie ya cae en lo claro (25/12/2026) */
 @supports selector(:has(a)) {
   .vst ~ .ad > .sub-h h2, .vst ~ .ad > section > .sub-h h2, .vst ~ #t-acaba .sub-h h2, #como-acaba > section:first-of-type > .sub-h h2, .pz-h b { color: #fff !important; }
   .vst ~ #t-acaba > .cpl-tras, .vst ~ #t-acaba > .lead2, #como-acaba > section:first-of-type > .cpl-tras, #como-acaba > section:first-of-type > .lead2, .pz-h span { color: #dbe3ec !important; }

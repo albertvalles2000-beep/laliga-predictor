@@ -1007,8 +1007,8 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
   .qrow {{ grid-template-columns: 48px minmax(0, 1fr) 96px minmax(0, 1fr) 90px 264px; }}
   .qrow.mine {{ grid-template-columns: 48px minmax(0, 1fr) 96px minmax(0, 1fr) 90px 264px 56px; }} .bx {{ height: 36px; font-size: 16px; }} }}
 @media (min-width: 601px) and (max-width: 960px) {{   /* en tableta los signos se comían el sitio de los nombres (25/12/2026) */
-  .qrow {{ grid-template-columns: 30px minmax(0, 1fr) 56px minmax(0, 1fr) 52px 162px; gap: 10px; }}
-  .qrow.mine {{ grid-template-columns: 30px minmax(0, 1fr) 56px minmax(0, 1fr) 52px 162px 44px; gap: 8px; }} .qt b {{ font-size: 14px; }} }}
+  .qrow {{ grid-template-columns: 30px minmax(0, 1fr) 70px minmax(0, 1fr) 40px 162px; gap: 10px; }}
+  .qrow.mine {{ grid-template-columns: 30px minmax(0, 1fr) 70px minmax(0, 1fr) 40px 162px 44px; gap: 8px; }} .qt b {{ font-size: 14px; }} }}
 @media (max-width: 600px) {{
   .qrow, .qrow.mine {{ grid-template-columns: 18px minmax(0, 1fr) 30px minmax(0, 1fr) 36px 96px; gap: 0 5px; padding: 7px 8px 7px 6px; }}
   .qrow .qlab {{ display: none; }}

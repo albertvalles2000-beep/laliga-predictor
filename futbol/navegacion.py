@@ -80,7 +80,7 @@ def build(matches: pd.DataFrame, fichas: set) -> tuple[str, str]:
 
 
 CSS = """
-.re-c { margin-left: 8px; min-height: 44px; padding: 0 16px; border: 0; background: var(--navy, #12263a); color: #fff; font: 700 13px var(--display); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; box-shadow: inset 0 -3px 0 #f0b23e; }
+.re-c { display: block; margin-top: 12px; min-height: 44px; padding: 0 18px; border: 0; background: #f0b23e; color: #12263a; font: 700 13px var(--display); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
 .tu { margin: -14px 0 14px; }
 #tu-eq:not([hidden]) ~ .view > .vst:first-child { margin-top: 0; }   /* la cabecera de la pestaña sube bajo la barra; con la franja, no */
 .tu-on { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 14px; align-items: center; background: var(--navy, #12263a); color: #fff;
