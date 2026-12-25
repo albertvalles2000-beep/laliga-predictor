@@ -31,6 +31,7 @@ import re
 import numpy as np
 import pandas as pd
 
+from . import fila_abre
 from . import config, crests, db, nombres
 from . import columnas   # Jornada en ordenador: las dos columnas acaban a la par (23/12/2026)
 from .tema import fm_i
@@ -586,8 +587,9 @@ def jornada_view(R, M, Rs, md_def: int) -> str:
     for md in mds:
         g = cur[cur.matchday == md].sort_values("date")
         h = _destacado(M, g[~g.played] if (~g.played).any() else g, tab)
-        days, last = "", None
+        days, last, cart = "", None, {}
         for x in g.itertuples():
+            cart[_sid(x.match_id)] = lambda h_=x.home, a_=x.away, r_=(Rs.get(x.match_id) if x.played else None): fila_abre.datos_ligaf(h_, a_, r_)
             dl = _cuando(x, hora=False)
             if dl != last:
                 days += ("</div>" if last else "") + f"<h3 class='day' data-day='{x.date:%Y-%m-%d}'>{e(dl)}<em class='rel' hidden></em></h3><div class='fxs'>"
@@ -599,6 +601,7 @@ def jornada_view(R, M, Rs, md_def: int) -> str:
                 days += R.fx_row(_sid(x.match_id), "Por confirmar" if x.pc else x.time, x.home, x.away, list(p[:3]) if p else None,
                                  x.date, None, ko=None if x.pc else x.ko)
         days += "</div>" if last else ""
+        days = fila_abre.marcar(days, cart)      # la fila que se abre en la lista (25/12/2026)
         # «Hora por confirmar» más corta (18/12/2026): el día ya lo dice la cabecera de la jornada
         days = days.replace('<span class="tm pc"><small>Hora</small>por confirmar</span>',
                             '<span class="tm pc" title="Hora por confirmar">Sin hora</span>')

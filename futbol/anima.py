@@ -103,19 +103,26 @@ JS_ANIMA = r"""<script>(() => {   // cuatro animaciones (25/12/2026): ver futbol
     return { fh, f: movil ? 42 : 64, c: [cr(movil ? fh.x + fh.w * .18 - L / 2 : fh.x + 24), cr(movil ? fh.x + fh.w * .82 - L / 2 : fh.x + fh.w - 24 - L),
       { x: fh.x + fh.w / 2 - 60, y: y + (movil ? 80 : 100), w: 120, h: movil ? 46 : 76 }] };
   }
+  // de qué piezas sale (o a cuáles vuelve) el vuelo: las de la fila o, con el partido abierto en la lista, las del cartel
+  function partes(a) {
+    const F = window.LabFila && window.LabFila.partes(a); if (F) return F;
+    const h = a.querySelector('.tq.h .cr'), w = a.querySelector('.tq.a .cr'); if (!h || !w) return null;
+    const d = dato(a);
+    return { box: caja(a), h, a: w, ch: caja(h), ca: caja(w), d: d && { cls: d.cls, html: d.html, r: caja(d.el), f: cuerpo(d.el) } };
+  }
   function abre(a, href) {
-    const h = a.querySelector('.tq.h .cr'), w = a.querySelector('.tq.a .cr'); if (!h || !w) return false;
+    const P = partes(a); if (!P) return false;
     const id = decodeURIComponent(href.slice(1));
     const de = V && V.bloque && (V.id === id || V.id === id + '-final') ? ahora(V) : null;   // la misma fila, a medio volver
     // todo se mide antes de tocar la página: con el documento entero, cada medida después de escribir cuesta un recálculo
-    const m = MED && MED.ancho === innerWidth ? MED : estima(), d = dato(a);
-    const ra = caja(a), rc = [caja(h), caja(w)], od = d && (de && de.t ? de.t : { r: caja(d.el), f: cuerpo(d.el) });
+    const m = MED && MED.ancho === innerWidth ? MED : estima(), d = P.d;
+    const ra = P.box, rc = [P.ch, P.ca], od = d && (de && de.t ? de.t : d);
     mata();
     const v = V = { href, id, nodos: [], t0: performance.now() };
     v.t = setTimeout(mata, 3000);
     v.bloque = nace(v, document.createElement('i'), 'an-bloque');
     pon(v.bloque, m.fh, de ? de.fh : ra, 320);
-    v.cr = [h, w].map((c, i) => { const n = nace(v, escudo(c, m.c[i] ? m.c[i].w : 64)); if (m.c[i]) pon(n, m.c[i], de && de.c[i] ? de.c[i][1] : rc[i], 320); return n; });
+    v.cr = [P.h, P.a].map((c, i) => { const n = nace(v, escudo(c, m.c[i] ? m.c[i].w : 64)); if (m.c[i]) pon(n, m.c[i], de && de.c[i] ? de.c[i][1] : rc[i], 320); return n; });
     if (d && m.c[2]) pon(v.txt = nace(v, texto(d.cls, d.html)), centrado(m.c[2]), od.r, 320, od.f / m.f);
     const ve = () => { if (V !== v || v.yendo) return; v.yendo = true; location.hash = href; };
     // primero se pinta el bloque (un cuadro) y después empieza a montarse la ficha
@@ -182,8 +189,9 @@ JS_ANIMA = r"""<script>(() => {   // cuatro animaciones (25/12/2026): ver futbol
     const q = id => [...document.querySelectorAll('a.fx[href="#' + CSS.escape(id) + '"]')].find(a => a.getClientRects().length);
     const a = q(s.id) || q(s.id.replace(/-final$/, ''));
     mata(); if (!a) return;
-    const v = V = { nodos: [], href: '', id: s.id }, r = caja(a), d = dato(a);
-    const rc = ['.tq.h .cr', '.tq.a .cr'].map(x => { const e = a.querySelector(x); return e && caja(e); }), od = d && { r: caja(d.el), f: cuerpo(d.el) };
+    const P = partes(a); if (!P) return;
+    const v = V = { nodos: [], href: '', id: s.id }, r = P.box, d = P.d;
+    const rc = [P.ch, P.ca], od = d;
     const b = v.bloque = nace(v, document.createElement('i'), 'an-bloque');
     if (r.y < abh() - 6 || r.y + r.h > innerHeight + 6) {   // la fila no está a la vista: solo un fundido
       Object.assign(b.style, { left: s.fh.x + 'px', top: s.fh.y + 'px', width: s.fh.w + 'px', height: s.fh.h + 'px' });
@@ -215,7 +223,9 @@ JS_ANIMA = r"""<script>(() => {   // cuatro animaciones (25/12/2026): ver futbol
   });
   addEventListener('pagehide', mata); addEventListener('orientationchange', mata);
   document.addEventListener('click', ev => {
-    const a = ev.target.closest && ev.target.closest('a.fx[href^="#"]');
+    const a = ev.target.closest && ev.target.closest('a.fx[href^="#"], a.fa-go[href^="#"]');
+    // en la lista de Jornada la fila se abre ahí mismo (futbol/fila_abre.py); vuela desde «Ver el partido»
+    if (a && window.LabFila && a.matches('.fx') && window.LabFila.es(a)) return;
     if (!a || ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || REDUCE.matches) return;
     const href = a.getAttribute('href'); if (location.hash === href) return;
     try { if (abre(a, href)) ev.preventDefault(); } catch (e) { console.error(e); mata(); }

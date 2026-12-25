@@ -95,12 +95,18 @@ const NAV = () => { for (const t of ['wheel', 'mousedown']) dispatchEvent(new Ev
 async function apunta(p, sel) {
   const ok = await p.evaluate(([s, nav]) => { const a = document.querySelector(s); if (!a) return false; dispatchEvent(new Event('mousedown')); a.scrollIntoView({ block: 'center', behavior: 'instant' }); return true; }, [sel]);
   if (!ok) return null;
+  // en la lista de Jornada el primer toque abre el cartel del partido (futbol/fila_abre.py): se abre y se vuelve a centrar
+  if (await p.evaluate(s => { const a = document.querySelector(s); if (!window.LabFila || !a.matches('a.fx') || !window.LabFila.es(a) || a.getAttribute('aria-expanded') === 'true') return false; a.click(); return true; }, sel)) {
+    await p.waitForTimeout(900);
+    await p.evaluate(s => { dispatchEvent(new Event('mousedown')); document.querySelector(s).nextElementSibling.scrollIntoView({ block: 'center', behavior: 'instant' }); }, sel);
+  }
   await p.waitForTimeout(100);
   return estado(p);
 }
 async function pulsa(p, sel, antes) {
   const t0 = Date.now();
-  await p.evaluate(s => { const a = document.querySelector(s); if (a.click) a.click(); else a.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); }, sel);   // los enlaces dentro de un SVG no tienen click()
+  await p.evaluate(s => { let a = document.querySelector(s); if (window.LabFila && a.matches('a.fx') && window.LabFila.es(a)) a = a.nextElementSibling.querySelector('a.fa-go');   // el paso de la fila: «Ver el partido»
+    if (a.click) a.click(); else a.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); }, sel);   // los enlaces dentro de un SVG no tienen click()
   let d;
   while (Date.now() - t0 < 2500) { d = await estado(p); if (d.det !== antes.det || d.vista !== antes.vista || d.hash !== antes.hash) break; await p.waitForTimeout(50); }
   const abierto = d.det !== antes.det || d.vista !== antes.vista || d.hash !== antes.hash;

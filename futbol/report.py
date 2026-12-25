@@ -7378,6 +7378,7 @@ def balance_tarjetas(md: int, J: dict) -> str:
             historias.append((1, "", "Victoria", "hi", f"{nombres.corto(gan)}, {'en casa' if gan == h else 'fuera'}"))
         else:
             historias.append((0.8, "", "Empate", "md", "Reparto de puntos"))
+        x["frase"] = historias[-1][1]   # la franja del cartel de la lista (futbol/fila_abre.py)
         historias[-1] = historias[-1] + ((f"<a class='np-c lv-{historias[-1][3]}' href='#{i['sid']}'><i class='np-tag'>{e(historias[-1][2])}</i>"
                                           f"<span class='np-t'>{crests.img(h, 20)}<b>{marc}</b>{crests.img(a_, 20)}</span>"
                                           f"<small>{e(historias[-1][4])}</small></a>"),)
@@ -7866,6 +7867,8 @@ def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
   {cinco_lineas_html(m, J, R)}
   {_je.designaciones_html(J, MATCHES_REF.get("m"))}
 </div>""")
+        # la fila que se abre en la lista (25/12/2026): va después de `cinco_lineas_html`, que deja la frase de cada partido
+        blocks[-1] = fila_abre.marcar_primera(blocks[-1], JD)
     # «Ir a la actual» (10/12/2026): sale cuando se está viendo otra jornada y devuelve a la de esta semana
     nav = f"""<div class="jnav-w"><button type="button" class="jnow" data-j="{default}" hidden>↺ Ir a la actual</button><div class="jnav" role="group" aria-label="Elegir jornada">
   <button type="button" data-d="-1" aria-label="Jornada anterior">‹</button>
@@ -9559,6 +9562,8 @@ document.addEventListener("keydown", ev => {
 </script>
 """
 JORNADAS_JS += RELDATE_JS
+from . import fila_abre   # noqa: E402
+JORNADAS_JS += fila_abre.BLOQUE   # la fila que se abre en la lista de Jornada (también en Liga F)
 
 
 ARCHIVE_JS = (config.ROOT / "futbol" / "archive_view.js").read_text(encoding="utf-8")
