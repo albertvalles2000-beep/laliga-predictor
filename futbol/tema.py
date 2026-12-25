@@ -18,7 +18,7 @@ import colorsys
 import os
 import re
 
-from . import fondo
+from . import anima, fondo
 
 # letra «Prensa» (13/12/2026, elegida entre Deportiva, Prensa y Contundente): Libre Franklin para todo lo que no es texto
 # largo y, para leer (previas, crónicas, «Cómo fue»), IBM Plex Sans desde el 14/12/2026 (antes Source Serif 4); titulares en Anton
@@ -615,9 +615,6 @@ CSS_MOV = """
   .lchart.mv-on .lc-cr, .lchart.mv-on svg circle, .lchart.mv-on svg line, .lchart.mv-on .el, .lchart.mv-on svg rect:not(.hv) { animation: mv-aparece .4s ease backwards 1.15s; }
   @keyframes mv-trazo { from { stroke-dashoffset: 1; } }
   @keyframes mv-aparece { from { opacity: 0; } }
-  /* del partido a la ficha (opción A de la 5): los escudos vuelan desde la fila hasta la cabecera */
-  .mv-vuelo { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; transform-origin: 0 0; margin: 0 !important; }
-  .fh.mv-vuela .fh-t > .cr { animation: none; visibility: hidden; }
   /* tarjetas con relieve (opción A de la 6): se inclinan hacia el ratón con un brillo que lo sigue */
   .mv-tl { transform-style: preserve-3d; }
   .mv-tl > .mv-br { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .25s; mix-blend-mode: soft-light;
@@ -755,37 +752,7 @@ JS_MOV = """<script>(() => {
     if (!visto(f)) return; f.classList.add('mv-s');
     if (enPantalla(f)) requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('mv-on'))); else entra.observe(f); });
   graficos(); addEventListener('hashchange', () => setTimeout(graficos, 120)); addEventListener('click', () => setTimeout(graficos, 120));
-  // del partido a la ficha: los escudos de la fila vuelan hasta la cabecera de la ficha
-  let vuelo = null;
-  document.addEventListener('click', ev => {
-    const a = ev.target.closest && ev.target.closest('a.fx[href^="#"]'); vuelo = null;
-    if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
-    const h = a.querySelector('.tq.h .cr'), w = a.querySelector('.tq.a .cr');
-    if (h && w) vuelo = { id: decodeURIComponent(a.getAttribute('href').slice(1)), h: h.getBoundingClientRect(), a: w.getBoundingClientRect(), t: Date.now() };
-  }, true);
-  addEventListener('hashchange', () => {
-    const v = vuelo; vuelo = null;
-    if (!v || Date.now() - v.t > 1500 || decodeURIComponent(location.hash.slice(1)) !== v.id) return;
-    const det = document.getElementById(v.id), fh = det && det.querySelector('.fh');
-    if (!fh || det.hidden) return;
-    fh.classList.add('mv-vuela');
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      let quedan = 0;
-      [['h', v.h], ['a', v.a]].forEach(([lado, de]) => {
-        const dst = fh.querySelector('.fh-t.' + lado + ' > .cr'); if (!dst) return;
-        const r = dst.getBoundingClientRect(); if (!r.width || !de.width) return;
-        const c = dst.cloneNode(true); c.classList.add('mv-vuelo'); c.removeAttribute('data-t');
-        c.style.width = r.width + 'px'; c.style.height = r.height + 'px'; document.body.appendChild(c); quedan++;
-        const k = de.width / r.width;
-        const an = c.animate([{ transform: 'translate(' + de.left + 'px,' + de.top + 'px) scale(' + k + ')' },
-                              { transform: 'translate(' + r.left + 'px,' + r.top + 'px) scale(1)' }],
-                             { duration: 620, easing: 'cubic-bezier(.3,.9,.25,1)' });
-        const fin = () => { c.remove(); if (--quedan <= 0) fh.classList.remove('mv-vuela'); };
-        an.onfinish = fin; an.oncancel = fin;
-      });
-      if (!quedan) fh.classList.remove('mv-vuela');
-    }));
-  });
+  // del partido a la ficha, la fila crece hasta ser la cabecera: futbol/anima.py (25/12/2026)
   // tarjetas con relieve: se inclinan hacia el ratón, con un brillo que lo sigue (solo con ratón)
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const TL = '.tm-c, .kr, .tiles .tile';
@@ -1432,14 +1399,14 @@ def aplicar(html: str, oficial: bool = False) -> str:
     if os.environ.get("TEMA_CRUDO"):      # para probar el tema sobre la página sin tratar
         return html
     # sin idioma declarado el navegador no parte palabras y el justificado deja huecos enormes en columnas estrechas (14/12/2026)
-    extra = "<script>document.documentElement.lang='es'</script>" + FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_PIZARRA + fondo.CSS_FONDO}{CSS}{CSS_MOV}{CSS_NAV}{CSS_RACHA}{'' if oficial else CSS_DD}{'' if oficial else CSS_COHER}</style>"
+    extra = "<script>document.documentElement.lang='es'</script>" + FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_PIZARRA + fondo.CSS_FONDO}{CSS}{CSS_MOV}{CSS_NAV}{CSS_RACHA}{'' if oficial else CSS_DD}{'' if oficial else CSS_COHER}{'' if oficial else anima.CSS_ANIMA}</style>"
     if "</head>" in html:
         html = html.replace("</head>", extra + "</head>", 1)
     elif "</style>" in html:      # las páginas no llevan <head>: justo detrás de la hoja de estilos principal
         html = html.replace("</style>", "</style>" + extra, 1)
     else:
         html = extra + html
-    js = JS + JS_BARRA + JS_ABRE + JS_MOV + JS_NAV + JS_RACHA + ('' if oficial else JS_DD)
+    js = JS + JS_BARRA + JS_ABRE + JS_MOV + JS_NAV + JS_RACHA + ('' if oficial else JS_DD + anima.JS_ANIMA)
     return html.replace("</body>", js + "</body>", 1) if "</body>" in html else html + js
 
 

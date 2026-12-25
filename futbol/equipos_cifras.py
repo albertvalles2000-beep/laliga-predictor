@@ -313,7 +313,12 @@ JS = r"""<script>
     q('eqc-sitio').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.v === st.sitio)); b.disabled = !!cf.sinS && b.dataset.v !== 'todos'; });
     q('eqc-orden').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === st.orden)));
   }
+  // 25/12/2026: al cambiar de cifra o de orden, cada equipo se desliza a su puesto (window.LabFlip, futbol/anima.py)
   function pintaA(anima) {
+    if (anima && window.LabFlip) window.LabFlip(q('eqc-rows'), () => { q('eqc-rows').classList.remove('go'); ordenaA(false); }, r => r.dataset.t, r => r.querySelector('.v'));
+    else ordenaA(anima);
+  }
+  function ordenaA(anima) {
     const cf = cifra(st.cifra); pintaControles();
     const L = Object.keys(EQ).map(t => ({t, v: valor(t, cf, st.lado, st.modo, st.sitio)})).filter(x => x.v != null);
     L.sort((a, b) => st.orden === 'desc' ? b.v - a.v : a.v - b.v);
@@ -367,7 +372,9 @@ JS = r"""<script>
     return h + '</tbody></table></div><p class="note">Toca una columna para ordenar; otra vez, al revés. Pts y porterías a cero son de toda la temporada.</p>';
   }
   let tbHecha = false;
-  const pintaB = () => { const w = q('eqc-tb'); if (w) { w.innerHTML = tabla(); tbHecha = true; } };
+  const pintaB = () => { const w = q('eqc-tb'); if (!w) return; const f = () => { w.innerHTML = tabla(); };
+    if (tbHecha && window.LabFlip) window.LabFlip(w, f, r => r.querySelector('.eq-lk').getAttribute('href'), r => r.querySelector('td.on, td[class^="p"]')); else f();
+    tbHecha = true; };
   const dd = sec.querySelector('details.pl-dd');
   if (dd) dd.addEventListener('toggle', () => { if (dd.open && !tbHecha) pintaB(); });
 
