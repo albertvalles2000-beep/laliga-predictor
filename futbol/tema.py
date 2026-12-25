@@ -1143,7 +1143,7 @@ i.lu-g + i.lu-g { margin-left: 2px; }
 body:has(#tu-eq:not([hidden]) .tu-sel:not([hidden])) .tu-eqv { display: none !important; }
 /* B27 (20/12/2026): sin equipo elegido, la franja es fina: una línea con el nombre y el desplegable pequeño (no uno azul a todo el ancho) */
 .tu-sel { padding: 3px 4px 3px 14px !important; gap: 12px !important; }
-.tu-sel select { flex: 0 1 230px !important; width: auto; }
+.tu-sel select { flex: 1 1 0 !important; width: 0; max-width: 230px; }   /* desde cero: con su ancho natural, a 320-360 px ensanchaba la página (25/12/2026) */
 .tu-sel .tu-x { margin-left: auto; margin-block: -4px; }
 @media (min-width: 561px) { .tu-sel select.tu-s { height: 32px !important; min-height: 0 !important; font-size: 13px !important; padding-block: 0 !important; } .tu-sel .tu-x { min-height: 40px; } }
 /* 5 · la letra de lectura en las listas de texto del partido jugado */

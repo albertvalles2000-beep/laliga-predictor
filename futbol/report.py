@@ -1780,7 +1780,7 @@ CSS += """
 .h2x-sc i { font-style: normal; padding: 0 3px; color: var(--muted); }
 .h2x-cr { display: inline-block; margin-top: 10px; font: 700 13px var(--display); color: var(--navy); text-decoration: none; } .h2x-cr { padding: 2px 6px; margin-left: -6px; border-radius: 3px; transition: background-color .15s; } .h2x-cr:hover { background: #fdf0d3; }
 @media (max-width: 600px) { .h2x-l li { grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr); row-gap: 3px; } .h2x-d { grid-column: 1 / -1; text-align: center; font-size: 11px; } .h2x-s b { font-size: 24px; } }
-@media (max-width: 380px) { .h2x-b { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; } .h2x-s, .h2x-s.a { flex-direction: column; justify-content: start; gap: 2px; text-align: center; } }
+@media (max-width: 380px) { .h2x-b { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; } .h2x-s, .h2x-s.a { flex-direction: column; justify-content: start; gap: 2px; text-align: center; } .h2x-s.a { flex-direction: column-reverse; justify-content: end; } }
 .fm-u { font: 600 10.5px var(--display); font-style: normal; color: var(--muted); margin-left: 4px; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
 .ico { width: 14px; height: 14px; vertical-align: -2px; }
 .estado .es-g { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
@@ -2666,9 +2666,9 @@ def h2h_html(pl: pd.DataFrame, r, n: int = 6, cron: bool = True) -> str:
     for x in g.iloc[::-1].head(n).itertuples():
         wn = gan(x)
         rows.append(f"<li><span class='h2x-d'>{x.date:%d/%m/%y}</span>"
-                    f"<span class='h2x-t h{' w' if wn == x.home else ''}'>{e(x.home)}{crests.img(x.home, 20)}</span>"
+                    f"<span class='h2x-t h{' w' if wn == x.home else ''}'>{e(nombres.corto(x.home))}{crests.img(x.home, 20)}</span>"
                     f"<span class='h2x-sc'>{int(x.fthg)}<i>-</i>{int(x.ftag)}</span>"
-                    f"<span class='h2x-t a{' w' if wn == x.away else ''}'>{crests.img(x.away, 20)}{e(x.away)}</span></li>")
+                    f"<span class='h2x-t a{' w' if wn == x.away else ''}'>{crests.img(x.away, 20)}{e(nombres.corto(x.away))}</span></li>")
     pm = last_meeting(H, A, r.match_id)
     cr = ""
     if pm is not None:

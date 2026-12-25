@@ -869,7 +869,8 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
 .jnav select#jsel {{ appearance: none; -webkit-appearance: none; border-radius: 0; border: 1px solid #d5dde5; height: 40px; min-height: 40px; margin: 0 -1px; padding: 0 30px 0 12px; color: var(--fg);
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23d50f25'/%3E%3C/svg%3E") no-repeat right 11px center; cursor: pointer; }}
 .jnav select#jsel:focus-visible {{ outline: 2px solid #d50f25; outline-offset: 1px; position: relative; }}
-.jnav button {{ flex: none; height: 40px; min-height: 40px; border-radius: 0; }} .jnav select#jsel {{ flex: 0 1 auto; min-width: 0; }}
+.jnav button {{ flex: none; height: 40px; min-height: 40px; border-radius: 0; }}
+@media (max-width: 380px) {{ .jnav select#jsel {{ flex: 1 1 0; width: 0; min-width: 0; }} }}
 .q-pleno select:focus {{ border-color: #d50f25 !important; outline: none; }}
 #q-up textarea:focus {{ border-color: #d50f25; outline: none; box-shadow: 0 0 0 3px rgba(213,15,37,.12); }}
 .q-ups {{ display: grid; gap: 8px; margin: 10px 0; }} .q-ups:empty {{ display: none; }}
@@ -945,7 +946,7 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
 .qp-sum div {{ padding: 10px 14px; display: grid; background: var(--surface); }}
 .qp-sum b {{ font: 700 26px/1.1 var(--display); color: var(--navy); }} .qp-sum span {{ font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }}
 .qp-alt {{ padding: 8px 12px; background: #fff8e6; border-left: 4px solid #c58a00; }}
-.qp-list {{ display: grid; border: 1px solid var(--line); margin-bottom: 12px; }}
+.qp-list {{ display: grid; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--line); margin-bottom: 12px; }}
 .qp-r {{ display: grid; grid-template-columns: 30px minmax(0, 1.1fr) auto minmax(0, 1.4fr); gap: 8px 14px; align-items: center; padding: 6px 12px; border-bottom: 1px solid #edf0f3; }}
 .qp-bx {{ display: flex; align-items: center; gap: 6px; }} .qp-bx .qres {{ width: 30px; text-align: center; font: 700 15px var(--display); }}
 .qp-r .pt a {{ color: inherit; text-decoration: none; }}

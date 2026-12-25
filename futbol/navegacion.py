@@ -111,7 +111,6 @@ a.tu-pr:hover { background: rgba(255,255,255,.08); box-shadow: 0 8px 18px -10px 
 .tu-l::before { content: ""; width: 7px; height: 16px; background: var(--ambar, #f0b23e); transform: skewX(-16deg); }
 .tu-s { font: 700 14px var(--display); padding: 7px 10px; border: 0; border-radius: 4px; background: var(--surface-2, #f1f4f8); color: var(--navy, #12263a); cursor: pointer; max-width: 100%; }
 .tu-s:hover { box-shadow: 0 3px 10px -4px rgba(18,38,58,.45); }
-select.tu-s { min-width: 0; flex: 0 1 auto; }   /* en un móvil de 360 px la franja era más ancha que la pantalla (25/12/2026) */
 .tu-x { flex: none; margin-left: auto; border: 0; background: transparent; color: var(--muted, #5a6673); font-size: 22px; line-height: 1; cursor: pointer; padding: 0 4px; }
 @media (prefers-reduced-motion: no-preference) {
   .tu-on.tu-in { animation: tu-in .45s cubic-bezier(.2,.8,.2,1) backwards; }
