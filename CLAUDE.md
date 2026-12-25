@@ -522,6 +522,10 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   de un vistazo, sin reproducirla): con boceto antes.
   «Resultados y crónicas» de la Portada, **quitado entero** (25/12/2026: «no mejora la experiencia de usuario»; antes, la pila «no se integra
   bien»): los resultados están en la barra de arriba y cada crónica, en su ficha. No se vuelve a proponer.
+- **Tanda «El partido en una barra y tres ideas más»** (25/12/2026, https://claude.ai/artifact/49Y9yk5vD3bc6vPbsNW2YV): **sí** a **«La combinada, a
+  mano»** (se arrastran o tocan apuestas a un boleto; cada una enseña la cuota que tendrías; sustituye a la combinada a la carta) y a **«El dato, en
+  baraja»** (Portada: cartas que se lanzan con el dedo). **El partido en una barra**: le mola, pero «dale una vuelta» (otro boceto antes de ponerlo).
+  **No** (no se vuelve a proponer) a «Cómo llegan, en bloques».
 - **Guías de Emil Kowalski y Addy Osmani** (25/12/2026, aprobadas): skills de animación, gestos, estilo Apple, velocidad, accesibilidad y
   SEO en `.claude/skills/` (licencia MIT, `docs/licencias/`; sin las de iPhone nativo y React). Se usan al hacer o revisar animaciones,
   velocidad y accesibilidad. **Si una choca con lo decidido aquí (colores, letra, formato Pizarra, justificado), manda este documento.**
