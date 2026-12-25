@@ -12,6 +12,7 @@ import pandas as pd
 
 from . import b365, config, db, engine, evaluate, jugadores, nombres, recap
 from . import diferido   # fichas y jornadas ocultas como texto, para que el panel se abra antes (22/12/2026)
+from . import combinada_mano as _cmb   # «La combinada, a mano» en Apuestas (25/12/2026)
 from . import columnas   # Jornada en ordenador: las dos columnas acaban a la par (23/12/2026)
 from . import penaltis as _pn   # lanzadores de penaltis (W4, 18/12/2026)
 from . import quien_tira as _qt   # «Quién los tira» en Todos los mercados (19/12/2026)
@@ -264,7 +265,6 @@ summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outli
 .pp-state { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg); }
 .pp-state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--draw); flex: none; }
 .pp-state.ok::before { background: var(--good); }
-.gen { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
 .gen-ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .gen-ctl button { font: 600 13px var(--body); border: 1px solid var(--line); background: var(--surface); color: var(--fg);
   border-radius: 8px; padding: 8px 12px; cursor: pointer; min-height: 38px; }
@@ -273,8 +273,6 @@ summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outli
 .gen-ctl label { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
 .gen-ctl input { width: 76px; font: 600 15px var(--mono); padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px;
   background: var(--bg); color: var(--fg); }
-.gen-meter { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--good), var(--draw), var(--away)); position: relative; }
-.gen-meter i { position: absolute; top: -4px; width: 4px; height: 14px; border-radius: 2px; background: var(--fg); transform: translateX(-2px); }
 .pp-msg.ok { color: var(--good); } .pp-msg.err { color: var(--bad); }
 
 .ctx { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 12px; color: var(--muted); }
@@ -3013,9 +3011,8 @@ def bar_html(h: float, dr: float, a: float, home: str = "", away: str = "", mini
     return f'{bar}<div class="legend">{leg}</div>'
 
 
-def gen_html(data: list, gid: str, multi: bool = False, mid: str = "varios", home: str = "", away: str = "",
-             pares=None, sin_titulo: bool = False) -> str:
-    """Generador «a la carta»: más / menos riesgo o cuota objetivo, con combinadas ya calculadas.
+def lad_script(data: list, gid: str, home: str = "", away: str = "", pares=None) -> str:
+    """Combinadas ya calculadas del partido, para «Cambiar combinada» y para quitar una selección.
     Cada selección va como [clave, probabilidad, texto]: la clave es la etiqueta del mercado tal cual (la misma que
     llevan los botones de quitar de las combinadas recomendadas) y el texto, lo que se enseña, con el vocabulario de
     las casas y los nombres de los equipos. `pares`: (mercado, resultado) del catálogo del partido."""
@@ -3035,21 +3032,7 @@ def gen_html(data: list, gid: str, multi: bool = False, mid: str = "varios", hom
             return vis[lab]
         data = [{**t, "o": [{**o, "legs": [[l[0], l[1], _v(l[0])] for l in o["legs"]]} for o in t["o"]]} for t in data]
     js = _json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    what = "de varios partidos" if multi else "de este partido"
-    return f"""<div class="gen" data-gen="{gid}" data-mid="{e(mid)}" data-fam="{'multi' if multi else 'crear_apuesta'}">
-  {'' if sin_titulo else '<h4 class="an-h">Combinada a la carta</h4>'}
-  <p class="note">Elige el riesgo o escribe una cuota y verás la combinada {what} más probable que la paga.</p>
-  <div class="gen-ctl">
-    <button type="button" data-act="down" aria-label="Menos riesgo">− Menos riesgo</button>
-    <label>Cuota <input type="text" inputmode="decimal" pattern="[0-9]+([,.][0-9]+)?" value="2,5" aria-label="Cuota objetivo"></label>
-    <button type="button" data-act="up" aria-label="Más riesgo">+ Más riesgo</button>
-    <button type="button" data-act="alt">Otra opción</button>
-  </div>
-  <div class="gen-meter" aria-hidden="true"><i></i></div>
-  <div class="gen-out" aria-live="polite"></div>
-  <div class="cb-ex"></div>
-  <script type="application/json" id="lad-{gid}">{js}</script>
-</div>"""
+    return f'<script type="application/json" id="lad-{gid}">{js}</script>'
 
 
 RES_REF: dict = {}
@@ -8088,7 +8071,8 @@ def match_views(res) -> tuple[str, str]:
   </div>""" if _sin_mercados() else f"""<div class="ftab" data-ft="apuestas" hidden>
     <div class="panel apm-pn"><h3 class="apm-ft">Nuestra recomendación</h3>{billete_html(r.match_id, r.home, r.away, f"{fdate(k)} · {hour}" if hour else f"{fdate(r.date)} · Hora por confirmar", cls=" apm-f", cabecera=False)}</div></div>
     <div class="panel"><h3>Lo más seguro</h3><div class="sc-grid">{picks_html or "<p class=note>Ninguna otra apuesta es lo bastante probable.</p>"}</div></div>
-    <div class="panel"><h3>Combinadas del partido, de menos a más riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id, r.home, r.away)}{_pleg("Combinada a la carta", gen_html(lad.get(r.match_id), sid + "-gen", mid=r.match_id, home=r.home, away=r.away, pares=list(zip(cm.market, cm.outcome)), sin_titulo=True))}</div>
+    <div class="panel"><h3>Combinadas del partido, de menos a más riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id, r.home, r.away)}{lad_script(lad.get(r.match_id), sid + "-gen", r.home, r.away, list(zip(cm.market, cm.outcome)))}</div>
+    {_cmb.bloque(cm, r.home, r.away, r.match_id)}
     {f'<div class="panel"><h3>Jugadores</h3>{ph}{_pleg("Ver todos los jugadores", ph_full)}</div>' if ph_full else ''}
   </div>
   <div class="ftab" data-ft="mercados" hidden>
@@ -9799,8 +9783,6 @@ JS = r"""
     else if (ev_ > -0.03) { box.classList.add("even"); out.textContent = short ? "≈ justa" : `≈ Cuota justa: ni ganas ni pierdes a la larga (mínimo ${min})`; }
     else { box.classList.add("bad"); out.textContent = short ? `✗ −${pc}%` : `✗ No compensa: −${pc}% esperado. Necesitas al menos ${min}`; }
   });
-  const ctxOf = card => { const g = document.querySelector(`.gen[data-gen="${card.dataset.lad}"]`);
-    return g ? {mid: g.dataset.mid, fam: g.dataset.fam} : {}; };
   // Guardar la cuota de bet365 que apunta el usuario: el modelo aprende el margen de bet365
   let dbp = null;
   const getDb = () => (dbp = dbp || (window.claude && claude.use ? claude.use("db").catch(() => null) : Promise.resolve(null)));
@@ -9828,7 +9810,7 @@ JS = r"""
     data.forEach(st => st.o.forEach(o => o.legs.forEach(l => { v[l[0]] = l[2] || l[0]; })));
     if (root) root.querySelectorAll(".leg").forEach(d => { const x = d.querySelector(".leg-x"), t = d.querySelector("span"); if (x && t) v[x.dataset.key] = t.textContent; });
     return v; };
-  const comboHtml = (o, eyebrow, ctx = {}) => `<div class="combo-head"><span class="eyebrow">${eyebrow}</span></div>
+  const comboHtml = (o, eyebrow) => `<div class="combo-head"><span class="eyebrow">${eyebrow}</span></div>
     <div class="combo-head"><span class="big">${pct(o.prob)}</span></div>
     ${legsHtml(o.legs)}
     `;
@@ -9857,8 +9839,7 @@ JS = r"""
       if (idx >= list.length) idx = okOrig ? -1 : 0;
       if (idx === -1) { body.innerHTML = orig; msg.textContent = list.length ? `${list.length} opciones más con esta cuota` : ""; }
       else if (!list.length) { body.innerHTML = orig; msg.textContent = "No hay otra combinada en este tramo sin esa selección."; }
-      else { body.innerHTML = comboHtml(list[idx], `${esc(card.dataset.name)} · alternativa ${idx + 1}/${list.length} · cuota ${lo.toFixed(2).replace(".", ",")}–${hi.toFixed(2).replace(".", ",")}`,
-             ctxOf(card));
+      else { body.innerHTML = comboHtml(list[idx], `${esc(card.dataset.name)} · alternativa ${idx + 1}/${list.length} · cuota ${lo.toFixed(2).replace(".", ",")}–${hi.toFixed(2).replace(".", ",")}`);
              msg.textContent = ""; }
       card.querySelector(".cb-reset").hidden = idx === -1 && !ex.size;
       exHtml(card.querySelector(".cb-ex"), ex, draw, vis);
@@ -9869,37 +9850,7 @@ JS = r"""
     msg.textContent = pool.length ? `${pool.length} opciones más con esta cuota` : "";
   });
 
-  // Generador a la carta
-  const gens = root => root.querySelectorAll(".gen").forEach(g => {
-    const data = LAD[g.dataset.gen]; if (!data || !data.length || hecho.has(g)) return;
-    hecho.add(g);
-    const input = g.querySelector("input"), out = g.querySelector(".gen-out"), mark = g.querySelector(".gen-meter i");
-    const btn = a => g.querySelector(`[data-act="${a}"]`);
-    const near = t => data.reduce((b, x, i) => Math.abs(Math.log(x.t / t)) < Math.abs(Math.log(data[b].t / t)) ? i : b, 0);
-    const ex = new Set(), vis = visDe(data);
-    let i = near(2.5), j = 0;
-    const show = () => {
-      const st = data[i], opts = st.o.filter(o => clean(o, ex));
-      input.value = st.t.toFixed(2).replace(/0$/, "").replace(".", ",");   // cifras con coma (repaso del 18/12/2026)
-      mark.style.left = (100 * i / Math.max(1, data.length - 1)) + "%";
-      btn("down").disabled = i === 0; btn("up").disabled = i === data.length - 1;
-      btn("alt").disabled = opts.length < 2;
-      btn("alt").textContent = opts.length > 1 ? `Otra opción (${(j % opts.length) + 1}/${opts.length})` : "Otra opción";
-      exHtml(g.querySelector(".cb-ex"), ex, show, vis);
-      if (!opts.length) { out.innerHTML = `<p class="note">No hay combinada a esta cuota sin las selecciones quitadas. Prueba otra cuota o vuelve a permitir alguna.</p>`; return; }
-      const o = opts[j % opts.length];
-      const risk = o.prob >= 0.55 ? "riesgo bajo" : o.prob >= 0.4 ? "riesgo medio-bajo" : o.prob >= 0.28 ? "riesgo medio" :
-        o.prob >= 0.18 ? "riesgo alto" : "riesgo muy alto";
-      out.innerHTML = `<div class="combo">${comboHtml(o, `A la carta · ${risk} · ${o.legs.length} selecciones`, {mid: g.dataset.mid, fam: g.dataset.fam})}</div>`;
-    };
-    out.addEventListener("click", ev => { const b = ev.target.closest(".leg-x"); if (!b) return; ex.add(b.dataset.key); j = 0; show(); });
-    btn("down").addEventListener("click", () => { if (i > 0) { i--; j = 0; show(); } });
-    btn("up").addEventListener("click", () => { if (i < data.length - 1) { i++; j = 0; show(); } });
-    btn("alt").addEventListener("click", () => { j++; show(); });
-    input.addEventListener("change", () => { const v = parseFloat(String(input.value).replace(",", ".")); if (v > 1) { i = near(v); j = 0; show(); } });
-    show();
-  });
-  const prepara = root => { leeLad(root); combos(root); gens(root); };
+  const prepara = root => { leeLad(root); combos(root); };
   prepara(document); (window.__secIni = window.__secIni || []).push(prepara);
 })();
 </script>
@@ -10173,7 +10124,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700&display=swap">
-<style>{_bd_css}{CSS}{_arb.CSS}{_ej.CSS}{_je.CSS}{_pn.CSS}{_qt.CSS}{_evo_css()}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_mt_css}{_ec_css}{_fx.CSS}{_fx.COL_CSS}{_fx.DEST_CSS}{_mkui.CSS}{_pq.CSS_PORQUE}{_cj.CSS}
+<style>{_bd_css}{CSS}{_arb.CSS}{_ej.CSS}{_je.CSS}{_pn.CSS}{_qt.CSS}{_evo_css()}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_mt_css}{_ec_css}{_fx.CSS}{_fx.COL_CSS}{_fx.DEST_CSS}{_mkui.CSS}{_cmb.CSS}{_pq.CSS_PORQUE}{_cj.CSS}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }}</style>
 {appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + '<!--INT--><a href="#v-interno" data-view="interno" class="tab-int">Interno</a><!--/INT-->', buscar=True)}
@@ -10244,7 +10195,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
               "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
-""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {_web.lab_url_js(config.LIGA)};</script>" + DATOS_JS + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _mt_js + _ec_js + _fx.COL_JS + _fx.DEST_JS + _fx.EQ_JS + _mkui.JS + _qt.JS + BUSCA_JS + _evo_js() + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
+""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {_web.lab_url_js(config.LIGA)};</script>" + DATOS_JS + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _mt_js + _ec_js + _fx.COL_JS + _fx.DEST_JS + _fx.EQ_JS + _mkui.JS + _cmb.JS + _qt.JS + BUSCA_JS + _evo_js() + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     try:   # los onces dibujados de las fichas cortas, aparte (se cargan al abrir una)
