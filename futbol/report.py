@@ -1451,45 +1451,16 @@ html body .apm .rc-r > b > .rc-u > i { color: #f0b23e !important; font: 400 1em/
 .ci-m > summary { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; padding: 9px 12px; cursor: pointer; list-style: none; }
 .ci-m > summary::-webkit-details-marker { display: none; } .ci-d { color: var(--muted); font-size: 12.5px; } .ci-p { font-weight: 600; overflow-wrap: anywhere; }
 .ci-k { display: inline-flex; gap: 7px; font-size: 15px; } .ci-n { color: var(--muted); font-size: 12.5px; white-space: nowrap; } .ci-m > .sgp { padding: 0 12px 12px; }
-/* «Elige un partido» en formato «Pizarra azul» (elegido el 10/12/2026 entre Marcador, Pizarra azul y Tira) */
-.apks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
-@media (min-width: 900px) { .apks[style] { grid-template-columns: repeat(var(--nc), minmax(0, 1fr)); } }
-.apk { position: relative; display: grid; justify-items: center; gap: 6px; padding: 12px 8px 14px; background: #1b3550; border: 0; border-radius: 0;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 12px 24px -18px rgba(18,38,58,.7);
-  font: inherit; color: #fff; cursor: pointer; text-align: center; transition: transform .18s, box-shadow .18s, background-color .2s; }
-.apk::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #f0b23e; transform: scaleX(0); transition: transform .25s; }
-.apk:hover { transform: translateY(-2px); background: #213f5f; }
-.apk[aria-pressed="true"] { background: #24476b; box-shadow: inset 0 0 0 2px rgba(255,255,255,.75), 0 16px 28px -16px rgba(18,38,58,.8); }
-.apk[aria-pressed="true"]::after { transform: none; }
-.apk:focus-visible { outline: 2px solid #f0b23e; outline-offset: 2px; }
-.apk-c { display: flex; align-items: center; gap: 8px; } .apk-c u { width: 10px; height: 3px; background: #f0b23e; transform: skewX(-20deg); }
-.apk-c .cr { filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
-.apk-n { font: 400 14.5px/1.15 var(--titular, var(--display)); text-transform: uppercase; letter-spacing: .02em; color: #fff; min-width: 0; overflow-wrap: anywhere; }
-.apk small { font: 700 11px var(--display); letter-spacing: .08em; text-transform: uppercase; color: #ffd28a; }
-.apk-s { display: inline-flex; align-items: center; gap: 3px; font: 400 21px/1 var(--titular, "Anton", sans-serif); letter-spacing: .02em; color: #fff; padding: 5px 8px 4px; background: rgba(0,0,0,.28); box-shadow: inset 0 -3px 0 #f0b23e; white-space: nowrap; }
-.apk-s i { font-style: normal; color: #ffd28a; }
-.apm-sc { display: inline-block; margin: 0 6px; padding: 1px 8px; background: #f0b23e; color: #12263a; font: 400 .95em/1.2 var(--titular, "Anton", sans-serif); }
-@media (max-width: 560px) { html body .apm.apm-jug .rc-r { grid-template-columns: minmax(0, 1fr) !important; row-gap: 8px; } html body .apm.apm-jug .rc-r > * { grid-column: 1 !important; grid-row: auto !important; text-align: left; justify-self: start; } html body .apm.apm-jug .rc-r > b { order: 1; } html body .apm.apm-jug .rc-r > .rc-res { order: 2; } html body .apm.apm-jug .rc-r > .rc-o { order: 3; } }
 @media (max-width: 860px) {   /* Apuestas: el selector de jornada va debajo del título y a todo el ancho (21/12/2026) */
   .vst-ap .vst-in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "k" "t" "x" "n"; }
   .vst-ap .vst-x { justify-self: stretch; } .vst-ap .jnav-w { align-items: stretch; }
   .vst-ap .jnav { width: 100%; } .vst-ap .jnav select { flex: 1; min-width: 0; max-width: none !important; height: 44px; font: 700 22px/1 var(--display); text-transform: uppercase; padding: 0 12px; }
 }
-.apk-r { display: grid; justify-items: center; gap: 4px; min-width: 0; max-width: 100%; }   /* P7 (21/12/2026): la recomendada y su cuota, en pequeño */
-.apk-r b { font: 600 12.5px/1.25 var(--display); color: #e8eff7; overflow-wrap: anywhere; }
-.apk-r em { font: 700 12.5px/1 var(--display); font-style: normal; background: #f0b23e; color: #12263a; padding: 3px 8px 2px; transform: skewX(-8deg); }
-@media (max-width: 560px) { .apks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .apk { padding: 10px 6px 12px; } .apk-c .cr { --s: 28px !important; } }
-@media (prefers-reduced-motion: reduce) { .apk, .apk::after { transition: none; } .apk:hover { transform: none; } }
 .apm { display: grid; gap: 12px; padding: 16px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 12px; }
 .apm-h { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .apm-t b { display: block; font: 700 20px/1.15 var(--display); text-transform: uppercase; color: var(--navy); } .apm-t small { font: 500 12.5px var(--display); text-transform: uppercase; color: var(--muted); }
 .apm-go { font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--accent); text-decoration: none; white-space: nowrap; }
 .apm .rc-card { border: 0; }
-.apm-s h3 { margin: 4px 0 6px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); }
-.apm-s ul { list-style: none; margin: 0; padding: 0; display: grid; }
-.apm-s li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 14px; align-items: baseline; padding: 8px 0; border-top: 1px dashed var(--line); font-size: 14px; }
-.apm-s li span { font: 700 14px var(--display); color: var(--navy); } .apm-s li em { font-style: normal; font-size: 12.5px; color: var(--muted); }
-/* Apuestas: cada partido es un billete (elegido el 10/12/2026) */
 .apm { padding: 0; gap: 0; border: 1px solid var(--line); box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); }
 .apm-h { background: var(--navy); color: #fff; padding: 14px 18px; border-bottom: 4px solid #f0b23e; }
 .apm-h .cr { filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
@@ -1507,12 +1478,6 @@ html body .apm .rc-r > b > .rc-u > i { color: #f0b23e !important; font: 400 1em/
 .apm .rc-o b { font: 400 25px/1 var(--titular, var(--display)); color: #12263a; letter-spacing: 0; }
 .apm .rc-r.a .rc-o { background: var(--navy); color: #b3c1d0; } .apm .rc-r.a .rc-o b { color: #fff; }
 .apm > .note { padding: 14px 18px; margin: 0; }
-.apm-s { padding: 14px 18px 16px; } .apm-s h3 { font: 700 11px var(--display); letter-spacing: .12em; color: var(--muted); margin: 0 0 8px; }
-.apm-s ul { display: flex; flex-wrap: wrap; gap: 6px; }
-.apm-s li { display: inline-flex; align-items: center; gap: 8px; padding: 4px 4px 4px 10px; border: 1px solid var(--line); font-size: 13px; }
-.apm-s li b { font-weight: 600; text-align: left; } .apm-s li span:empty { display: none; }   /* sin justificar: en el móvil abría huecos */
-.apm-s li em { font: 700 12.5px var(--display); color: var(--navy); background: var(--surface-2, #f1f4f8); padding: 2px 7px; }
-.apm-s li em i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .mjp { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 14px; padding: 12px 14px; background: var(--surface);
   border-left: 4px solid #f0b23e; box-shadow: 0 1px 0 rgba(18,38,58,.06), 0 10px 22px -18px rgba(18,38,58,.5); max-width: 520px; }
 .mjp-an { width: 62px; height: 62px; border-radius: 50% !important; background: conic-gradient(#f0b23e 0 var(--p), #e3e8ee 0); display: grid; place-items: center; }
@@ -1526,13 +1491,8 @@ html body .apm .rc-r > b > .rc-u > i { color: #f0b23e !important; font: 400 1em/
 @keyframes mjp-an { from { --p: 0%; } }
 h3.apm-ft { margin: 0 0 8px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); }
 .apm-f { margin-bottom: 0; }
-@keyframes apm-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.apm.entra { animation: apm-in .55s cubic-bezier(.2, .7, .2, 1) backwards; }
-.apm.entra .rc-r, .apm.entra .apm-s { animation: apm-in .6s cubic-bezier(.2, .7, .2, 1) backwards; }
-.apm.entra .rc-r + .rc-r { animation-delay: .08s; } .apm.entra .apm-s { animation-delay: .16s; }
-@media (prefers-reduced-motion: reduce) { .apm.entra, .apm.entra .rc-r, .apm.entra .apm-s { animation: none; } }
-@media (max-width: 560px) { .apks { grid-template-columns: 1fr 1fr; } .apm-h { grid-template-columns: auto minmax(0, 1fr) auto; } .apm-go { grid-column: 1 / -1; }
-  .apm-t b { font-size: 17px; } .apm .rc-r { padding: 12px 14px; } .apm .rc-r > b { font-size: 19px; } .apm-s { padding: 12px 14px; } }
+@media (max-width: 560px) { .apm-h { grid-template-columns: auto minmax(0, 1fr) auto; } .apm-go { grid-column: 1 / -1; }
+  .apm-t b { font-size: 17px; } .apm .rc-r { padding: 12px 14px; } .apm .rc-r > b { font-size: 19px; } }
 .ap-more { margin-top: 18px; } .ap-more > summary { cursor: pointer; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); }
 .ap-more > section { margin-top: 16px; } .ap-more > section:last-child { margin-bottom: 8px; }   /* 13/12/2026: títulos pegados al desplegar */
 /* Pie común y aviso legal */
@@ -3679,7 +3639,7 @@ def recomendacion_resumen_html(mid: str, home: str, away: str, res: dict | None 
 def apuestas_html(res: dict) -> str:
     """Apuestas por jornada, solo con partidos por jugar: la apuesta de la jornada y, arriba, todos los partidos para
     elegir uno; de cada partido, su recomendación y lo más seguro. Debajo, las combinadas de varios y las simples con valor."""
-    from . import crests
+    from . import cartera
     t = res["target"].copy()
     M_ = MATCHES_REF.get("m")
     pasadas = _apuestas_pasadas(M_)      # 21/12/2026: jornadas jugadas con recomendada guardada antes del inicio
@@ -3728,9 +3688,9 @@ def apuestas_html(res: dict) -> str:
         ids = set(tm.match_id)
         aplazado = cur is not None and m < cur
         opt_de[m] = f"<option value='a{m}'{' selected' if i == 0 else ''}>Jornada {m}{' · aplazado' if aplazado else ''}</option>"
-        chips, panels = "", ""
-        # 21/12/2026: los partidos ya jugados de una jornada en curso salen también (casilla con el marcador y la recomendada con su
-        # cuota; el resultado, dentro del billete), mezclados con los que faltan por orden de hora
+        cartas = ""
+        # 21/12/2026: los partidos ya jugados de una jornada en curso salen también (billete con el marcador y la recomendada con su
+        # cuota; el resultado, dentro), mezclados con los que faltan por orden de hora
         items = [(r, None) for r in tm.itertuples()]
         if jug_pk is not None:
             for r in pasadas.get(m, []):
@@ -3743,31 +3703,20 @@ def apuestas_html(res: dict) -> str:
         for k, (r, rec_j) in enumerate(items):
             on = k == on_i
             if rec_j is not None:
-                c_, p_ = _apuesta_jugada_pieza(r, rec_j, ko, M_, jug_pk, on)
-                chips += c_; panels += p_
+                cartas += _apuesta_jugada_pieza(r, rec_j, ko, M_, jug_pk, on)
                 continue
             sid_ = slug(r.match_id)
             kk = ko.get(r.match_id)
             hay_h = kk is not None and r.match_id not in sin_h and (kk.hour or kk.minute)
             dia_ = fdate(kk if kk is not None else r.date)
-            when = f"{dia_} · {kk:%H:%M}" if hay_h else f"{dia_} · Sin hora"      # en la casilla; en el billete, entero
+            when = f"{dia_} · {kk:%H:%M}" if hay_h else f"{dia_} · Hora por confirmar"
             recs = recomendadas(r.match_id, res)
-            # 21/12/2026 (P7): en la casilla, bajo los equipos, la recomendada del partido y su cuota, con el vocabulario de las casas;
-            # sin recomendada, la casilla queda como antes
-            _r0 = next((x for x in recs if x["tipo"] == "La recomendada" and len(x["legs"]) == 1), None)
-            _rc = (f"<span class='apk-r'><b>{e(_sel_text(_r0['legs'][0]['market'], _r0['legs'][0]['outcome'], r.home, r.away))}</b>"
-                   f"<em>{_c(_r0['odds'])}</em></span>") if _r0 else ""
-            chips += (f"<button type='button' class='apk' data-m='{sid_}' aria-pressed='{'true' if on else 'false'}'>"
-                      f"<span class='apk-c'>{crests.img(r.home, 34)}<u></u>{crests.img(r.away, 34)}</span>"
-                      f"<span class='apk-n'>{e(nombres.corto(r.home))}<br>{e(nombres.corto(r.away))}</span>{_rc}<small>{e(when)}</small></button>")
             usadas = {(l["market"], l["outcome"]) for x in recs for l in x["legs"]}
             sf = safe[(safe.match_id == r.match_id)] if safe is not None and not safe.empty else pd.DataFrame()
             sf = sf[[(a_, b_) not in usadas for a_, b_ in zip(sf.market, sf.outcome)]].sort_values("prob", ascending=False).head(5) if len(sf) else sf
             seg = "".join(f"<li><b>{e(_sel_text(x.market, x.outcome, r.home, r.away))}</b><span>{nivel_p(x.prob)}</span>"
                           f"<em><i>cuota estimada </i>{_c(x.odds)}</em></li>" for x in sf.itertuples())
-            panels += (billete_html(r.match_id, r.home, r.away, when.replace("· Sin hora", "· Hora por confirmar"), res, ir=sid_, attrs=f" data-m='{sid_}'{'' if on else ' hidden'}")
-                       + (f"<div class='apm-s'><h3>Lo más seguro de este partido</h3><ul>{seg}</ul></div>" if seg and not _sin_mercados() else "")
-                       + "</div>")
+            cartas += _carta_apuesta(r, sid_, when, recs, "" if _sin_mercados() else seg, res, on)
         # combinadas cuyas selecciones son todas de esta jornada y están por jugar
         cbs = [cb for cb in res.get("combos", []) if cb["legs"] and all(l["match_id"] in ids and l["match_id"] in pend for l in cb["legs"])]
         cb_html = ""
@@ -3790,8 +3739,7 @@ def apuestas_html(res: dict) -> str:
             blocks.append(f"""<div class="ad" data-ad="a{m}"{_vis(i)} data-n="{len(tm)}" data-cif="{_cif_pend(len(tm), m)}">
 {pick_of_day(J.get('prev', [])) if J.get('prev') and not (junta and i == 0) and len(tm) > 1 else ''}
 <section><div class="sub-h"><h2>{_tit(i, m, n_jug)}</h2></div>
-{_apks(chips)}
-{panels}
+{_cj_pila(cartas)}
 </section>
 </div>""")
             continue
@@ -3802,12 +3750,11 @@ def apuestas_html(res: dict) -> str:
         blocks.append(f"""<div class="ad" data-ad="a{m}"{_vis(i)} data-n="{len(tm)}" data-cif="{_cif_pend(len(tm), m)}">
 {pick_of_day(J.get('prev', [])) if J.get('prev') and not (junta and i == 0) and len(tm) > 1 else ''}
 <section><div class="sub-h"><h2>{_tit(i, m, n_jug)}</h2></div>
-{_apks(chips)}
-{panels}
+{_cj_pila(cartas)}
 </section>
 {_mas_ap}
 </div>""")
-    # jornadas jugadas con recomendada guardada: casillas con el marcador final y, al abrir el billete, las recomendadas con su resultado
+    # jornadas jugadas con recomendada guardada: billetes con el marcador final y las recomendadas con su resultado
     for mj in sorted(pasadas):
         if mj in opt_de:
             continue
@@ -3819,8 +3766,8 @@ def apuestas_html(res: dict) -> str:
     nav = (f"<div class='jnav-w'><div class='jnav' role='group' aria-label='Elegir jornada'><button type='button' data-ad-d='-1' aria-label='Jornada anterior'>‹</button>"
            f"<select id='asel' aria-label='Jornada'>{opts}</select><button type='button' data-ad-d='1' aria-label='Jornada siguiente'>›</button></div></div>")
     # B8 (20/12/2026): con una sola jornada no hay selector; B12: las dos notas propias, en una
-    return ((nav if len(opt_de) > 1 else "") + "<!--ABLOCKS-->" + "".join(blocks)
-            + f"""<p class="note">{REC_NOTA} En las jornadas por jugar solo salen los partidos por jugar; en las jugadas, lo que se recomendó antes de cada partido y cómo salió. La cuota es una estimación: la de tu casa de apuestas puede ser algo distinta.</p>""")
+    return ((nav if len(opt_de) > 1 else "") + "<!--ABLOCKS-->" + f"<style>{cartera.CSS}</style>" + "".join(blocks)
+            + f"""<p class="note">{REC_NOTA} En las jornadas por jugar solo salen los partidos por jugar; en las jugadas, lo que se recomendó antes de cada partido y cómo salió. La cuota es una estimación: la de tu casa de apuestas puede ser algo distinta.</p>""" + cartera.JS)
 
 
 def _apuestas_pasadas(M_) -> dict:
@@ -3851,11 +3798,32 @@ def _apuestas_pasadas(M_) -> dict:
         return {}
 
 
-def _apks(chips: str) -> str:
-    """La rejilla de partidos de Apuestas. De 8 a 14 partidos, en dos filas parejas (cinco columnas con 10, seis con 11 o 12)."""
-    n = chips.count("<button type='button' class='apk")
-    cols = f' style="--nc:{(n + 1) // 2}"' if 8 <= n <= 14 else ""
-    return f'<div class="apks"{cols} role="group" aria-label="Partidos de la jornada">{chips}</div>'
+def _cj_pila(cartas: str) -> str:
+    from . import cartera
+    return cartera.pila(cartas)
+
+
+def _carta_apuesta(r, sid_: str, when: str, recs: list, seg: str, res: dict, on: bool) -> str:
+    """El billete de la cartera de un partido por jugar: las dos apuestas por delante y, por detrás, el porqué de cada una
+    y lo más seguro."""
+    from . import cartera
+    filas, detras, cuota = "", [], ""
+    for x in recs:
+        sel = "".join(f"<span{'' if i == 0 else ' class=\'rc-u\''}>{'' if i == 0 else '<i>+</i>'}{e(_sel_text(l['market'], l['outcome'], r.home, r.away))}</span>"
+                      for i, l in enumerate(x["legs"]))
+        rec = x["tipo"] == "La recomendada"
+        if rec:
+            cuota = _c(x["odds"])
+        filas += (f"<div class='rc-r {'p' if rec else 'a'}'><span class='rc-t'>{e(x['tipo'])}</span><b>{sel}</b>"
+                  f"<span class='rc-o'><i>cuota {'' if x.get('real') else 'estimada '}</i><b>{_c(x['odds'])}</b></span></div>")
+        why = _porque_rec(x, r.home, r.away, res, as_html=True)
+        if why:
+            detras.append(("r" if rec else "m", x["tipo"], f"<div class='rc-mx'>{why}</div>"))
+    delante = (f"<div class='rc-card'>{filas}</div>" if filas
+               else "<p class='note'>En este partido ninguna apuesta llega al listón de la recomendada.</p>")
+    if seg:
+        detras.append(("s", "Lo más seguro", f"<div class='apm-s'><ul>{seg}</ul></div>"))
+    return cartera.carta(sid_, r.home, r.away, when, delante, detras, cuota=cuota, ir=sid_, elegido=on)
 
 
 def _picks_jugadas(M_):
@@ -3866,50 +3834,35 @@ def _picks_jugadas(M_):
     return pk.sort_values("created_at").drop_duplicates(["match_id", "ptype"], keep="last") if len(pk) else pk
 
 
-def _apuesta_jugada_pieza(r, rec: str, ko: dict, M_, pk, on: bool) -> tuple[str, str]:
-    """(casilla, billete) de un partido jugado en Apuestas: escudos con el marcador final y la recomendada con su cuota
-    (sin etiqueta de acertada o fallada); el billete lleva el resultado (la pieza de «Nuestra recomendación» de la ficha jugada)."""
-    import json as _json
-    from . import crests
+def _apuesta_jugada_pieza(r, rec: str, ko: dict, M_, pk, on: bool) -> str:
+    """El billete de un partido jugado: el marcador final, la cuota de la recomendada y dentro el resultado de cada apuesta
+    (la pieza de «Nuestra recomendación» de la ficha jugada)."""
+    from . import cartera
     sid_ = slug(r.match_id)
     kk = ko.get(r.match_id)
     when = (f"{fdate(kk)} · {kk:%H:%M}" if kk is not None and (kk.hour or kk.minute) else fdate(kk if kk is not None else r.date))
-    marc = f"{int(r.fthg)}<i>-</i>{int(r.ftag)}"
     x0 = pk[(pk.match_id == r.match_id) & (pk.ptype == "recomendada")] if len(pk) else pk
-    _rc = ""
-    if len(x0):
-        x = x0.iloc[-1]
-        legs = _json.loads(x.legs)
-        if len(legs) == 1:
-            _rc = (f"<span class='apk-r'><b>{e(_sel_text(legs[0]['market'], legs[0]['outcome'], r.home, r.away))}</b>"
-                   f"<em>{_c(x.odds)}</em></span>")
-    chip = (f"<button type='button' class='apk apk-j' data-m='{sid_}' aria-pressed='{'true' if on else 'false'}'>"
-            f"<span class='apk-c'>{crests.img(r.home, 34)}<b class='apk-s'>{marc}</b>{crests.img(r.away, 34)}</span>"
-            f"<span class='apk-n'>{e(nombres.corto(r.home))}<br>{e(nombres.corto(r.away))}</span>{_rc}<small>{e(when)}</small></button>")
-    panel = (f"<div class='apm apm-jug' data-m='{sid_}'{'' if on else ' hidden'}>"
-             f"<div class='apm-h'>{crests.img(r.home, 44)}<div class='apm-t'><b>{nombres.doble(r.home)} <span class='apm-sc'>{marc}</span> {nombres.doble(r.away)}</b>"
-             f"<small>{e(when)} · final</small></div>{crests.img(r.away, 44)}<a class='apm-go' href='#{sid_}-final'>Ver el partido →</a></div>{rec}</div>")
-    return chip, panel
+    return cartera.carta(sid_, r.home, r.away, f"{when} · final", rec, [], cuota=_c(x0.iloc[-1].odds) if len(x0) else "",
+                         marcador=f"{int(r.fthg)}-{int(r.ftag)}", ir=f"{sid_}-final", elegido=on)
 
 
 def _apuestas_jugada_html(m: int, filas: list, ko: dict, M_, visible: bool = False) -> str:
-    """Una jornada jugada en Apuestas (21/12/2026): la rejilla con los escudos, el marcador final y la recomendada con su cuota
-    (sin etiqueta de acertada o fallada), y, al elegir un partido, su billete con «La recomendada» y «Con más cuota» y su resultado.
-    Solo salen los partidos que tuvieron recomendación. Sin recuentos ni porcentajes de acierto."""
+    """Una jornada jugada en Apuestas (21/12/2026): un billete por partido con el marcador final y la recomendada con su
+    cuota, y dentro «La recomendada» y «Con más cuota» con su resultado. Solo salen los partidos que tuvieron recomendación.
+    Sin recuentos ni porcentajes de acierto."""
     pk = _picks_jugadas(M_)
     filas = sorted(filas, key=lambda r: (ko.get(r.match_id) if ko.get(r.match_id) is not None else pd.Timestamp(r.date).tz_localize("Europe/Madrid"), r.home))
-    chips, panels = "", ""
+    cartas = ""
     n = 0
     for r in filas:
         rec = recomendacion_jugada_html(r.match_id, r.home, r.away, M_)
         if not rec:
             continue
-        c_, p_ = _apuesta_jugada_pieza(r, rec, ko, M_, pk, n == 0)
-        chips += c_; panels += p_; n += 1
+        cartas += _apuesta_jugada_pieza(r, rec, ko, M_, pk, n == 0)
+        n += 1
     return (f"""<div class="ad" data-ad="a{m}"{'' if visible else ' hidden'} data-n="{n}" data-cif="{'partido con recomendación' if n == 1 else 'partidos con recomendación'} en la jornada {m}">
 <section><div class="sub-h"><h2>Jornada {m} · elige un partido</h2></div>
-{_apks(chips)}
-{panels}
+{_cj_pila(cartas)}
 </section>
 </div>""")
 
@@ -9409,35 +9362,17 @@ window.LabDatos = async u => {
 JORNADAS_JS = r"""
 <script>
 (() => {
-  const sel = document.getElementById("asel");   // con una sola jornada no hay selector (B8, 20/12/2026), pero los partidos se siguen eligiendo
-  if (!sel && !document.querySelector(".apk")) return;
+  const sel = document.getElementById("asel");   // con una sola jornada no hay selector (B8, 20/12/2026)
+  if (!sel) return;
   const cif = document.querySelector(".vst-ap .vst-n > div");   // la cifra de la cabecera dice lo de la jornada elegida
   const show = v => {
     document.querySelectorAll(".ad").forEach(b => { b.hidden = b.dataset.ad !== v; }); sel.value = v;
     const d = document.querySelector('.ad[data-ad="' + v + '"]');
     if (cif && d && d.dataset.cif) { cif.firstElementChild.textContent = d.dataset.n; cif.lastElementChild.textContent = d.dataset.cif; }
   };
-  if (sel) {
-    sel.addEventListener("change", () => show(sel.value));
-    document.querySelectorAll("[data-ad-d]").forEach(b => b.addEventListener("click", () => {
-      const i = sel.selectedIndex + Number(b.dataset.adD); if (i >= 0 && i < sel.options.length) show(sel.options[i].value); }));
-  }
-  document.addEventListener("click", ev => {   // elegir partido dentro de la jornada
-    const b = ev.target.closest(".apk"); if (!b) return;
-    const box = b.closest(".ad");
-    box.querySelectorAll(".apk").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
-    box.querySelectorAll(".apm").forEach(x => { x.hidden = x.dataset.m !== b.dataset.m; x.classList.remove("entra"); });
-    const p = box.querySelector(".apm:not([hidden])");
-    if (!p) return;
-    void p.offsetWidth; p.classList.add("entra");     // el billete entra despacio, sin saltos bruscos
-    if (p.getBoundingClientRect().top > innerHeight * 0.6 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const abh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ab-h")) || 0;
-      const y0 = scrollY, y1 = scrollY + p.getBoundingClientRect().top - abh - 16, t0 = performance.now(), dur = 900;
-      const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      const paso = now => { const t = Math.min(1, (now - t0) / dur); scrollTo(0, y0 + (y1 - y0) * ease(t)); if (t < 1) requestAnimationFrame(paso); };
-      requestAnimationFrame(paso);
-    }
-  });
+  sel.addEventListener("change", () => show(sel.value));
+  document.querySelectorAll("[data-ad-d]").forEach(b => b.addEventListener("click", () => {
+    const i = sel.selectedIndex + Number(b.dataset.adD); if (i >= 0 && i < sel.options.length) show(sel.options[i].value); }));
 })();
 </script>
 <script>
