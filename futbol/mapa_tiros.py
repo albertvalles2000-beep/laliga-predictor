@@ -1,27 +1,74 @@
-"""Mapa de tiros que se filtra y se compara (opción C de los bocetos, aprobada el 17/12/2026: «creo que la C»). Va en
-Estadísticas, en la ficha de equipo y, desde el 17/12/2026 («en cada jugador también»), en la ficha de jugador.
+"""Mapa de tiros que se filtra y se compara (opción C de los bocetos, aprobada el 17/12/2026: «creo que la C»), en tres
+dimensiones desde el 25/12/2026 (boceto aprobado; sustituye al campo plano). Va en Estadísticas, en la ficha de equipo y,
+desde el 17/12/2026 («en cada jugador también»), en la ficha de jugador.
 
-Dos modos en el mismo campo:
+Dos modos sobre el mismo césped:
 - «Uno encima del otro»: dos jugadores (o dos equipos) a la vez, cada uno con su color, con sus cifras enfrentadas. Con
   «Sin comparar», un solo equipo o jugador con los colores de siempre (gol, a puerta, fuera, bloqueado).
 - «Zonas frente a la media»: el campo en casillas con la parte de sus tiros que sale de cada una, frente a la media de la
   liga (azul, más que la media; gris, menos).
 Filtros de resultado, con qué, jugada y minuto. Solo Primera: en Segunda la narración no trae dónde fue cada tiro.
 
-Los tiros van en tiros/<temporada>.json (se publica junto al panel, como jugadores/ y onces/) y se descargan cuando el
-mapa entra en pantalla. Hasta entonces, en la ficha de equipo se ve el mapa dibujado de siempre.
+Cada tiro lleva su final en la portería (izquierda, centro o derecha y altura) cuando la narración lo dice (`final`); si no
+casa con la narración, solo se dibuja su sitio.
+
+Los tiros van en tiros/<temporada>.json (se publica junto al panel, como jugadores/ y onces/) y la escena, en
+`futbol/tacto/` (`tiros.js`, `escena.js`, `three.min.js`, `grada.jpg`): todo se descarga cuando el mapa se acerca a la
+vista. Hasta entonces, y sin WebGL, se ve el mapa dibujado de siempre.
 """
 from __future__ import annotations
 
 import html
 import json
+import re
 
-from . import config, crests
+from . import config, crests, db, tacto
 from . import nombres as N
 
 RES = ["gol", "puerta", "fuera", "palo", "bloqueado"]
 CU = ["derecha", "izquierda", "cabeza", "otra"]
 SI = ["juego", "contraataque", "corner", "balon_parado", "penalti"]
+
+
+def final(texto: str, resultado: str) -> list[int] | None:
+    """Dónde acabó el tiro según su narración: [lado, altura, por poco]. Lado 1 izquierda de quien ataca, -1 derecha, 0 sin
+    lado (centro o sin decir); altura 0 baja o sin decir, 1 arriba, 2 al larguero, 3 por encima. None si no lo dice."""
+    t = re.sub(r" by [^)]*\)", "", texto.split("Assisted by")[0])   # fuera el portero y su equipo
+    izq = re.search(r"\bleft (corner|post)|to the left\b|(top|bottom) left", t)
+    der = re.search(r"\bright (corner|post)|to the right\b|(top|bottom) right", t)
+    lado = 1 if izq else -1 if der else 0
+    alto = (3 if re.search("too high|high and wide", t) else 2 if "hits the bar" in t
+            else 1 if re.search(r"top (left|right|centre)|high centre", t) else 0)
+    poco = 1 if re.search(r"is close\b|just a bit", t) else 0
+    if resultado in ("gol", "puerta") and not (lado or "centre of the goal" in t):
+        return None
+    if resultado == "fuera" and not (lado or alto == 3):
+        return None
+    if resultado == "palo" and not (lado or alto == 2):
+        return None
+    return [lado, alto, poco]
+
+
+def _finales(sh) -> dict:
+    """{índice de fila de `sh`: final}, casando cada tiro con su jugada en data/raw/espn_pbp (jugador y sitio; entre varias,
+    la del minuto más cercano)."""
+    ev = dict(db.query("SELECT match_id, event_id FROM espn_events").itertuples(index=False, name=None))
+    jugadas: dict = {}
+    out = {}
+    for r in sh.itertuples():
+        eid = str(ev.get(r.match_id, "")).split(".")[0]
+        if eid not in jugadas:
+            try:
+                jugadas[eid] = json.loads((config.RAW_DIR / "espn_pbp" / f"{eid}.json").read_text(encoding="utf-8"))["plays"]
+            except (OSError, ValueError, KeyError):
+                jugadas[eid] = []
+        c = [p for p in jugadas[eid] if (p.get("who") or [None])[0] == r.jugador and p.get("x") == r.x and p.get("y") == r.y]
+        if c:
+            p = min(c, key=lambda p: abs((p.get("sec") or 0) / 60 - r.minuto))
+            f = final(p.get("txt") or "", r.resultado)
+            if f:
+                out[r.Index] = f
+    return out
 
 
 def datos(season: str, fichas: set | None = None) -> dict | None:
@@ -46,6 +93,7 @@ def datos(season: str, fichas: set | None = None) -> dict | None:
         sl = _rp.slug(x)
         fs = fichas or set()
         return f"#{sl}-final" if f"{sl}-final" in fs else f"#{sl}" if sl in fs else f"#a/{_up.quote(x)}"
+    fin = _finales(sh)
     rows = []
     for r in sh.itertuples():
         mi = float(r.minuto)
@@ -54,9 +102,15 @@ def datos(season: str, fichas: set | None = None) -> dict | None:
         rows.append([ei[r.team], ji.get(r.jugador, -1), round(float(r.x), 1), round(100 - float(r.y), 1),
                      RES.index(r.resultado) if r.resultado in RES else 2, CU.index(r.cuerpo) if r.cuerpo in CU else 3,
                      SI.index(r.situacion) if r.situacion in SI else 0, minuto, ei.get(r.rival, -1),
-                     int(md.get(r.match_id, 0) or 0), ji.get(r.asistente, -1) if r.resultado == "gol" else -1, pi[r.match_id]])
+                     int(md.get(r.match_id, 0) or 0), ji.get(r.asistente, -1) if r.resultado == "gol" else -1, pi[r.match_id]]
+                    + fin.get(r.Index, []))
     npart = [int(((pl.home == t) | (pl.away == t)).sum()) for t in eqs]
-    return {"eq": [N.oficial(t) for t in eqs], "el": [N.el(t) for t in eqs], "k": eqs, "s": [crests.tslug(t) for t in eqs], "n": npart, "j": jug, "l": [_href(x) for x in mids], "r": rows}
+    club = {r.jugador: r.team for r in sh.itertuples()}
+    club.update({r.asistente: r.team for r in sh.itertuples() if r.asistente not in club})
+    def _ficha(j):
+        h = re.search(r"#j/[^'\"]+", _rp.jl(j, club.get(j)))
+        return h.group(0) if h else ""
+    return {"f": [_ficha(j) for j in jug], "eq": [N.oficial(t) for t in eqs], "el": [N.el(t) for t in eqs], "k": eqs, "s": [crests.tslug(t) for t in eqs], "n": npart, "j": jug, "l": [_href(x) for x in mids], "r": rows}
 
 
 def escribir(season: str, fichas: set | None = None) -> int:
@@ -72,9 +126,30 @@ def escribir(season: str, fichas: set | None = None) -> int:
 
 def bloque_html(team: str = "", dentro: str = "") -> str:
     """El contenedor que el navegador convierte en el mapa C. `team`: el equipo de la ficha (vacío en Estadísticas).
-    `dentro`: lo que se ve hasta que llegan los tiros (en la ficha de equipo, el mapa dibujado de siempre)."""
-    espera = dentro or "<p class='note mtc-esp'>Cargando los tiros de la temporada…</p>"
-    return f"<div class='mtc' data-t='{html.escape(team, quote=True)}'>{espera}</div>"
+    `dentro`: el mapa dibujado que se ve hasta que carga la escena y si no hay WebGL."""
+    return f"<div class='mtc' data-t='{html.escape(team, quote=True)}' data-tacto='tiros'>{dentro}</div>"
+
+
+def _reserva_liga(sh) -> str:
+    """El dibujo de reserva de Estadísticas: los dos máximos goleadores (de distinto equipo) uno encima del otro, como arranca
+    la escena."""
+    from . import fichas_extra as FX
+    from . import report as _rp
+    t = sh.dropna(subset=["jugador"]).assign(es_gol=lambda d: d.resultado == "gol")
+    g = t.groupby(["team", "jugador"]).es_gol.agg(["sum", "size"]).sort_values(["sum", "size"], ascending=False)
+    if len(g) < 2:
+        return ""
+    a = g.index[0]
+    b = next((k for k in g.index[1:] if k[0] != a[0]), g.index[1])
+    puntos, ley = "", ""
+    for (eq, nom), color in ((b, "#4fc3f7"), (a, "#f0b23e")):
+        d = t[(t.team == eq) & (t.jugador == nom) & t.x.notna() & (t.x >= 50) & (t.x < 99.5) & (t.y > 1) & (t.y < 99)].sort_values("es_gol")
+        puntos += "".join(f"<circle cx='{100 - r.y:.1f}' cy='{(100 - r.x) * 1.2:.1f}' r='{1.3 if r.es_gol else 1.1}' "
+                          + (f"style='fill:{color}'" if r.es_gol else f"style='fill:none;stroke:{color};stroke-width:.42'") + "/>"
+                          for r in d.itertuples())
+        ley = f"<span><i style='background:{color}'></i>{_rp.jl(nom, eq)}</span>" + ley
+    return (f"<div class='fe-mt'><svg class='fe-v' viewBox='0 0 100 60' role='img' aria-label='Mapa de tiros de {html.escape(a[1], quote=True)} y "
+            f"{html.escape(b[1], quote=True)}'>{FX._campo()}{puntos}</svg><div class='fe-mt-k'>{ley}<span>Relleno, gol</span></div></div>")
 
 
 def estadisticas_html(season: str = "", cuerpo: bool = False) -> str:
@@ -83,12 +158,13 @@ def estadisticas_html(season: str = "", cuerpo: bool = False) -> str:
     if config.LIGA != "1":
         return ""
     from .tema import pleg
-    resumen = ""
+    resumen, reserva = "", ""
     try:
         from . import fichas_extra as FX
         from . import report as _rp
         sh = FX._tiros(season)
         if len(sh):
+            reserva = _reserva_liga(sh)
             miles = lambda v: f"{int(v):,}".replace(",", ".")
             g = int((sh.resultado == "gol").sum())
             resumen = f"{miles(len(sh))} tiros y {miles(g)} goles esta temporada"
@@ -108,14 +184,18 @@ def estadisticas_html(season: str = "", cuerpo: bool = False) -> str:
     except Exception:
         resumen = ""
     cuerpo_ = ("<p class='note'>Elige dos jugadores o dos equipos y compáralos en el mismo campo, o mira desde dónde tira un equipo "
-              "frente a la media de la liga. Los filtros valen para los dos.</p>" + bloque_html())
+              "frente a la media de la liga. Los filtros valen para los dos.</p>" + bloque_html(dentro=reserva))
     _mapa = pleg('Ver el mapa de tiros', cuerpo_, resumen)
     return _mapa if cuerpo else f"<section class='panel st-sec' id='est-mapa'><h2>Mapa de tiros</h2>{_mapa}</section>"
 
 
 CSS = """
 /* mapa de tiros C (17/12/2026) */
-.mtc { --mA: #f0b23e; --mB: #4fc3f7; }   /* 18/12/2026: ámbar y celeste, que se separan bien sobre el césped (2C) */
+.mtc { --mA: #f0b23e; --mB: #4fc3f7; position: relative; }   /* 18/12/2026: ámbar y celeste, que se separan bien sobre el césped (2C) */
+.mtc:not(.mtc-3dok) { overflow: hidden; }
+.mtc.mtc-3dok > :not(.mtc-vivo) { display: none; }   /* el dibujo de reserva se va cuando la escena ya se ve */
+.mtc .mtc-vivo { text-align: left; }
+.mtc .mtc-vivo.mtc-esperando { position: absolute; left: 0; right: 0; top: 0; visibility: hidden; }
 .mtc .mtc-top { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 12px; }
 .mtc .mtc-seg { display: inline-flex; box-shadow: 0 0 0 1px #cfd8e1 inset; }
 .mtc .mtc-seg button { font: 600 12.5px var(--display, sans-serif); letter-spacing: .05em; text-transform: uppercase; color: #12263a; background: #fff;
@@ -123,31 +203,48 @@ CSS = """
 .mtc .mtc-seg button[aria-pressed="true"] { background: #12263a; color: #fff; box-shadow: inset 0 -3px 0 #f0b23e; }
 .mtc .mtc-who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }
 .mtc .mtc-who > div { min-width: 0; }
-.mtc .mtc-who h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: 400 18px/1.1 var(--titular, var(--display, sans-serif)); text-transform: uppercase; color: #12263a; }
-.mtc .mtc-who h4 i { width: 12px; height: 12px; flex: none; }
-.mtc .mtc-who h4.mtc-vac { color: #5b6b7a; font-size: 15px; }
+.mtc .mtc-who .mtc-sw { display: block; height: 4px; margin-bottom: 6px; }
+.mtc .mtc-who .mtc-sw[hidden] { display: block; visibility: hidden; }
 .mtc .mtc-sel { display: flex; flex-wrap: wrap; gap: 6px; }
 .mtc select { flex: 1 1 150px; min-width: 0; font: 500 14px var(--display, sans-serif); color: #12263a; background: #fff; border: 1px solid #cfd8e1;
   padding: 8px 10px; min-height: 40px; }
 .mtc select:focus-visible, .mtc button:focus-visible { outline: 2px solid #f0b23e; outline-offset: 2px; }
-.mtc .mtc-g { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: start; }
-.mtc svg.mtc-p { display: block; width: 100%; height: auto; background: #2f7d45; }   /* césped con franjas (18/12/2026, opción A) */
-.mtc svg.mtc-p .mtc-fr { fill: #2a7340; }   /* clase propia: .fr ya existe en el panel con width y height */
-.mtc svg.mtc-p .lin { fill: none; stroke: rgba(255,255,255,.75); stroke-width: .35; }
-.mtc svg.mtc-p .mtc-d circle { transform-box: fill-box; transform-origin: center; cursor: pointer;
-  transition: transform .16s cubic-bezier(.2,.8,.2,1.4), opacity .2s; }
-.mtc svg.mtc-p .c0 { fill: #f0b23e; stroke: #6b4300; stroke-width: .25; } .mtc svg.mtc-p .c1 { fill: #fff; stroke: rgba(0,0,0,.35); stroke-width: .2; }
-.mtc svg.mtc-p .c2 { fill: rgba(255,255,255,.38); } .mtc svg.mtc-p .c4 { fill: #0f2a1a; fill-opacity: .6; }
-.mtc svg.mtc-p .sA { fill: none; stroke: var(--mA); stroke-width: .42; } .mtc svg.mtc-p .sB { fill: none; stroke: var(--mB); stroke-width: .42; }
-.mtc svg.mtc-p .sA.gl { fill: var(--mA); stroke: #6b4300; stroke-width: .22; } .mtc svg.mtc-p .sB.gl { fill: var(--mB); stroke: #0b4a66; stroke-width: .22; }
-.mtc svg.mtc-p .apaga { opacity: .1; }
-.mtc svg.mtc-p .mtc-d circle.on { transform: scale(1.9); }   /* la bola crece al pasar el ratón o tocarla, como en el mapa de antes */
-.mtc svg.mtc-p rect.z { stroke: rgba(255,255,255,.5); stroke-width: .3; }
-.mtc svg.mtc-p text { font: 600 2.6px var(--display, sans-serif); fill: #fff; text-anchor: middle; pointer-events: none; }
-.mtc svg.mtc-p text.w { fill: #12263a; }
-.mtc .mtc-foco { margin: 0 0 8px; flex-wrap: wrap; }
-.mtc .mtc-foco button { white-space: nowrap; }
-.mtc .mtc-foco button i { width: 10px; height: 10px; display: inline-block; margin-right: 6px; vertical-align: -1px; }
+.mtc .mtc-g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 14px; }
+/* la escena: caja azul marino con el campo, los dos nombres arriba, la tarjeta del tiro y los botones abajo */
+.mtc .mtc-3d { position: relative; overflow: hidden; height: min(78svh, 640px); min-height: 440px; background: #040b14; color: #fff; container-type: inline-size;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.mtc .mtc-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mtc .mtc-3d canvas.gl { opacity: 0; transition: opacity .8s; } .mtc .mtc-3d.ok canvas.gl { opacity: 1; }
+.mtc .mtc-3d canvas.ov { touch-action: pan-y; cursor: grab; } .mtc .mtc-3d canvas.ov:active { cursor: grabbing; }
+.mtc .mtc-3d canvas.ov:focus-visible { outline: 3px solid #f0b23e; outline-offset: -3px; }
+.mtc .mtc-3d::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(4,12,22,.72), rgba(4,12,22,0) 26%, rgba(4,12,22,0) 72%, rgba(4,12,22,.8)); }
+.mtc .mtc-cab { position: absolute; z-index: 2; left: 16px; right: 16px; top: 14px; display: flex; justify-content: space-between; gap: 16px; pointer-events: none; transition: opacity .3s; }
+.mtc .mtc-jg { max-width: 48%; min-width: 0; display: grid; gap: 2px; justify-items: start; transition: opacity .25s; } .mtc .mtc-jg.b { text-align: right; justify-items: end; margin-left: auto; }
+.mtc .mtc-jg[hidden] { display: none; } .mtc .mtc-jg.apagado { opacity: .55; }
+.mtc .mtc-jg a.mtc-nm { pointer-events: auto; max-width: 100%; overflow-wrap: anywhere; font: 400 clamp(22px, 4.2cqw, 46px)/1.15 var(--titular, "Anton", sans-serif); color: #f6bb4a; text-decoration: none; }
+.mtc .mtc-jg.b a.mtc-nm { color: #6fd0ff; } .mtc .mtc-jg a.mtc-nm[href]:hover { background: rgba(255,255,255,.12); }
+.mtc .mtc-jg .mtc-sub { margin: 0; text-align: inherit; font: 700 clamp(14px, 1.8cqw, 19px)/1.3 var(--display, sans-serif); color: #fff; font-variant-numeric: tabular-nums; }
+.mtc .mtc-pie { position: absolute; z-index: 3; left: 12px; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; transition: opacity .3s; }
+.mtc .mtc-pie[hidden] { display: none; }
+.mtc .mtc-foco { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; min-width: 0; } .mtc .mtc-foco[hidden] { display: none; }
+.mtc .mtc-pie button { font: 700 15px var(--display, sans-serif); color: #fff; background: rgba(10,24,38,.72); border: 0; border-radius: 0; min-height: 44px; min-width: 44px; padding: 0 14px; cursor: pointer;
+  touch-action: manipulation; display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: transform .16s cubic-bezier(.23,1,.32,1), background-color .16s, color .16s; }
+.mtc .mtc-pie button i { width: 10px; height: 10px; flex: none; }
+.mtc .mtc-pie button[aria-pressed="true"] { background: #fff; color: #0a1826; }
+.mtc .mtc-pie button.mtc-ver { background: #f0b23e; color: #0a1826; } .mtc .mtc-pie button[hidden] { display: none; }
+.mtc .mtc-pie button:active { transform: scale(.97); } .mtc .mtc-3d button:focus-visible, .mtc .mtc-3d a:focus-visible { outline: 3px solid #f0b23e; outline-offset: 2px; }
+.mtc .mtc-ficha { position: absolute; z-index: 3; left: 50%; bottom: 70px; width: min(560px, calc(100% - 24px)); display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 6px;
+  padding: 10px 6px; background: rgba(8,24,40,.95); border-left: 4px solid var(--c, #f0b23e); transform: translate(-50%, 16px); opacity: 0; visibility: hidden; transition: transform .28s cubic-bezier(.23,1,.32,1), opacity .2s, visibility .2s; }
+.mtc .mtc-ficha.on { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+.mtc .mtc-ficha > div { text-align: center; min-width: 0; }
+.mtc .mtc-ficha b { display: block; font: 400 20px/1.25 var(--titular, "Anton", sans-serif); color: #fff; }
+.mtc .mtc-ficha .mtc-det { margin: 4px 0 0; text-align: center; font: 500 15px/1.4 var(--display, sans-serif); color: #e4ebf2; } .mtc .mtc-ficha .mtc-det strong { font-weight: 700; color: #fff; }
+.mtc .mtc-ficha a.mtc-l { color: inherit; text-decoration: none; } .mtc .mtc-ficha a.mtc-l:hover { background: rgba(255,255,255,.14); }
+.mtc .mtc-ficha a.mtc-go { white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; margin-bottom: -10px; padding: 0 8px; font: 700 12.5px var(--display, sans-serif); letter-spacing: .08em; text-transform: uppercase; color: #f0b23e; text-decoration: none; }
+.mtc .mtc-ficha a.mtc-go i { font-style: normal; margin-left: 6px; }
+.mtc .mtc-ficha button { width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; font: 400 24px/1 var(--titular, sans-serif); cursor: pointer; }
+.mtc .mtc-3d.viendo .mtc-cab, .mtc .mtc-3d.viendo .mtc-pie { opacity: 0; pointer-events: none; }
+.mtc .mtc-3d.viendo .mtc-ficha { bottom: 10px !important; }   /* mientras vuela el balón, la tarjeta baja y deja ver la portería */
 .mtc .mtc-k { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font: 500 12.5px var(--display, sans-serif); color: var(--muted, #5b6b7a); }
 .mtc .mtc-k i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
 .mtc .mtc-side { display: grid; gap: 12px; min-width: 0; }
@@ -190,198 +287,16 @@ CSS = """
 .mtc .mtc-ch button i { width: 10px; height: 10px; display: inline-block; border-radius: 50%; }
 .mtc .note { text-align: justify; }
 @media (max-width: 900px) { .mtc .mtc-g { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .mtc .mtc-3d { height: min(68svh, 540px); min-height: 420px; } .mtc .mtc-pie button { font-size: 13.5px; padding: 0 10px; } .mtc .mtc-ficha b { font-size: 18px; } .mtc .mtc-ficha .mtc-det { font-size: 14px; } }
 @media (max-width: 560px) {
   .mtc .mtc-ch { display: block; }
   .mtc .mtc-ch > small { display: block; margin-bottom: 6px; }
   .mtc .mtc-bs { display: flex; flex-wrap: nowrap; gap: 6px; padding: 2px 2px 5px; margin: -2px -2px -5px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .mtc .mtc-bs::-webkit-scrollbar { display: none; }
   .mtc .mtc-ch button { height: 40px; min-height: 44px; } .mtc .mtc-ch.pp button { height: auto; }
-} @media (max-width: 560px) { .mtc .mtc-foco button { padding: 8px 9px; font-size: 11.5px; } .mtc .mtc-who { grid-template-columns: minmax(0, 1fr); } .mtc .mtc-sel select { flex: 1 1 100%; min-height: 44px; } .mtc .mtc-st { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (prefers-reduced-motion: no-preference) {
-  .mtc svg.mtc-p circle.in { animation: mtc-in .45s cubic-bezier(.2,.8,.2,1.3) backwards; animation-delay: calc(var(--i, 0) * 3ms); transform-box: fill-box; transform-origin: center; }
-  @keyframes mtc-in { from { opacity: 0; transform: scale(.2); } }
-}
-@media (prefers-reduced-motion: reduce) { .mtc .mtc-ch button, .mtc .mtc-cmp .bb span i, .mtc svg.mtc-p .mtc-d circle { transition: none; } }
+} @media (max-width: 560px) { .mtc .mtc-who { grid-template-columns: minmax(0, 1fr); } .mtc .mtc-sel select { flex: 1 1 100%; min-height: 44px; } .mtc .mtc-st { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .mtc .mtc-ch button, .mtc .mtc-cmp .bb span i, .mtc .mtc-3d * { transition: none !important; } }
 """
 
-JS = r"""<script>
-(() => {   // mapa de tiros C (aprobado el 17/12/2026): filtros, uno encima del otro y zonas frente a la media
-  if (!window.LAB_TEMPORADA) return;
-  let datos = null;
-  const carga = () => datos = datos || window.LabDatos('tiros/' + window.LAB_TEMPORADA + '.json').catch(e => { datos = null; throw e; });
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-  const mil = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  const pc = (a, b) => b ? Math.round(100 * a / b) : 0;
-  const coma = (v, d) => v.toFixed(d).replace('.', ',');
-  const TR = ["0-15'", "16-30'", "31-45'", "46-60'", "61-75'", "76'-final"];
-  const tramo = m => Math.min(5, Math.max(0, Math.ceil(m / 15) - 1));
-  const RG = {g: [0], p: [1], f: [2, 3], b: [4]}, CG = {d: [0], i: [1], c: [2]}, SG = {j: [0], k: [1], c: [2], b: [3], p: [4]};
-  const CU_N = ['con la derecha', 'con la izquierda', 'de cabeza', ''], SI_N = ['en jugada', 'al contraataque', 'tras un córner', 'a balón parado', 'de penalti'];
-  const enArea = r => r[2] >= 84.3 && r[3] >= 20.4 && r[3] <= 79.6;
-  const campo = () => { const a = (100 - 84.3) * 1.2, p = (100 - 94.8) * 1.2, s = (100 - 88.6) * 1.2;
-    return `<rect class="lin" x=".5" y=".5" width="99" height="59"/><rect class="lin" x="20.4" y=".5" width="59.2" height="${a}"/><rect class="lin" x="36.8" y=".5" width="26.4" height="${p}"/><circle class="lin" cx="50" cy="${s}" r=".5"/><path class="lin" d="M41 ${a} A9 9 0 0 0 59 ${a}"/><path class="lin" d="M38 60 A12 12 0 0 1 62 60"/><rect x="44.6" y="-1.2" width="10.8" height="1.6" fill="#fff"/>`; };
-  const franjas = () => { let fr = ''; for (let y = 0; y < 60; y += 12) fr += `<rect class="mtc-fr" x="0" y="${y}" width="100" height="6"/>`; return fr; };   // debajo de las zonas
-  const filtro = () => ({res: new Set(['g', 'p', 'f', 'b']), cu: new Set(['d', 'i', 'c']), si: new Set(['j', 'k', 'c', 'b', 'p']), tr: new Set([0, 1, 2, 3, 4, 5])});
-  const clave = (G, v) => Object.keys(G).find(k => G[k].includes(v));
-  const pasa = (r, F, sin) => { if (sin !== 'res' && !F.res.has(clave(RG, r[4]))) return false; const c = clave(CG, r[5]);
-    if (sin !== 'cu' && (c ? !F.cu.has(c) : F.cu.size < 3)) return false; return (sin === 'si' || F.si.has(clave(SG, r[6]))) && (sin === 'tr' || F.tr.has(tramo(r[7]))); };
-  const CLV = {cu: r => clave(CG, r[5]), si: r => clave(SG, r[6]), tr: r => tramo(r[7])};
-  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
-  const cuenta = (b, a, z) => { if (quieto.matches || a === z) { b.textContent = z + ' %'; return; } const t0 = performance.now();   // las cifras cuentan, como en el resto del panel
-    const paso = now => { const k = Math.min(1, (now - t0) / 500), v = Math.round(a + (z - a) * (1 - Math.pow(1 - k, 3))); b.textContent = v + ' %'; if (k < 1) requestAnimationFrame(paso); };
-    requestAnimationFrame(paso); };
-  const chips = () => { const g = (k, lab, op) => { const pp = k !== 'res'; return `<div class="mtc-ch${pp ? ' pp' : ''}" data-k="${k}"><small>${lab}</small><span class="mtc-bs">${op.map(([v, t, sw]) => `<button type="button" data-v="${v}" aria-pressed="true">${sw ? `<i style="${sw}"></i>` : ''}${pp ? `<span class="mtc-tx">${t}</span><span class="mtc-pp"><b>0 %</b><em></em></span>` : t}</button>`).join('')}</span></div>`; };
-    return `<div class="mtc-f">${g('res', 'Resultado', [['g', 'Gol', 'background:#f0b23e'], ['p', 'A puerta', 'background:#fff;box-shadow:0 0 0 1px #12263a'], ['f', 'Fuera o al palo', 'background:#9fbfa8'], ['b', 'Bloqueado', 'background:#23402e']])}
-      ${g('cu', 'Con qué', [['d', 'Derecha'], ['i', 'Izquierda'], ['c', 'Cabeza']])}${g('si', 'Jugada', [['j', 'En jugada'], ['k', 'Contra'], ['c', 'Córner'], ['b', 'Balón parado'], ['p', 'Penalti']])}
-      ${g('tr', 'Minuto', TR.map((t, i) => [i, t]))}<p class="note mtc-ley">Debajo de cada filtro, qué parte de sus tiros fue así y cuántos acabaron en gol.</p></div>`; };
-
-  function monta(caja, D) {
-    const T = D.r, J = D.j, EQ = D.eq, NP = D.n;
-    const yo = D.k.indexOf(caja.dataset.t);   // el equipo de la ficha; -1 en Estadísticas
-    const quien = s => T.filter(r => s.todo ? r[1] === s.j : r[0] === s.t && (s.j < 0 || r[1] === s.j));   // «todo»: el jugador de la ficha con los tiros de todos sus equipos de la temporada
-    const golesDe = t => { const c = {}; T.forEach(r => { if ((t < 0 || r[0] === t) && r[1] >= 0) { const k = r[0] + ':' + r[1]; c[k] = c[k] || [r[0], r[1], 0, 0]; c[k][2] += r[4] === 0; c[k][3]++; } });
-      return Object.values(c).sort((a, b) => b[2] - a[2] || b[3] - a[3]); };
-    let A, B;
-    const jj = caja.dataset.j ? J.indexOf(caja.dataset.j) : -1;   // el jugador de la ficha de jugador (17/12/2026)
-    if (yo >= 0) { A = {t: yo, j: jj, todo: jj >= 0}; B = {t: -2, j: -1}; }   // en la ficha: el equipo (o el jugador), sin comparar hasta que se elige otro
-    else { const g = golesDe(-1), o = g.find(x => x[0] !== g[0][0]) || g[1]; A = {t: g[0][0], j: g[0][1]}; B = {t: o[0], j: o[1]}; }
-    const S = {m: 'p', a: A, b: B, F: filtro(), foco: ''};
-    const optsEq = (sel, sin) => (sin ? `<option value="-2"${sel === -2 ? ' selected' : ''}>Sin comparar</option>` : '') + EQ.map((t, i) => `<option value="${i}"${i === sel ? ' selected' : ''}>${esc(t)}</option>`).join('');
-    const optsJug = (t, sel) => { if (t < 0) return '<option value="-1">Todo el equipo</option>';
-      const c = {}; T.forEach(r => { if (r[0] === t && r[1] >= 0) c[r[1]] = (c[r[1]] || 0) + 1; });
-      return '<option value="-1">Todo el equipo</option>' + Object.entries(c).sort((a, b) => b[1] - a[1]).map(([j, n]) => `<option value="${j}"${+j === sel ? ' selected' : ''}>${esc(J[j])} · ${n} ${n === 1 ? 'tiro' : 'tiros'}</option>`).join(''); };
-    const col = (k, sin) => `<div data-w="${k}"><h4><i style="background:var(--m${k === 'a' ? 'A' : 'B'})"></i><span></span></h4><div class="mtc-sel"><select aria-label="Equipo">${optsEq(S[k].t, sin)}</select><select aria-label="Jugador">${optsJug(S[k].t, S[k].j)}</select></div></div>`;
-    caja.innerHTML = `<div class="mtc-top"><span class="mtc-seg" role="group" aria-label="Qué ver"><button type="button" data-m="p" aria-pressed="true">Uno encima del otro</button><button type="button" data-m="z" aria-pressed="false">Zonas frente a la media</button></span></div>
-      <div class="mtc-who">${col('a', false)}${col('b', true)}</div>
-      <div class="mtc-g"><div><div class="mtc-seg mtc-foco" role="group" aria-label="Resaltar" hidden></div><svg class="mtc-p" viewBox="0 -2 100 62" role="img" aria-label="Mapa de tiros"><g>${franjas()}</g><g class="mtc-z"></g><g>${campo()}</g><g class="mtc-d"></g></svg><div class="mtc-k"></div><p class="note mtc-n"></p></div>
-      <div class="mtc-side"><div class="mtc-c"></div>${chips()}</div></div>`;
-    const $ = s => caja.querySelector(s);
-    const nombre = s => s.t < 0 ? '' : s.j >= 0 ? J[s.j] : EQ[s.t];
-    const puntos = (rows, cls) => {
-      const d = rows.filter(r => r[2] >= 50 && r[2] < 99.5 && r[3] > 1 && r[3] < 99).sort((a, b) => (a[4] === 0) - (b[4] === 0));
-      const rad = (d.length > 300 ? .8 : d.length > 120 ? 1 : 1.2) * (cls ? .9 : 1);
-      return d.map((r, i) => { const g = r[4] === 0, k = cls ? cls + (g ? ' gl' : '') : 'c' + (r[4] === 3 ? 2 : r[4]);
-        const R = (g ? (cls ? 1.3 : 1.6) : r[4] === 1 ? 1.15 : cls ? 1.1 : 1) * rad;
-        return `<circle class="${k} in" style="--i:${Math.min(i, 250)}" cx="${r[3]}" cy="${((100 - r[2]) * 1.2).toFixed(1)}" r="${R.toFixed(2)}" data-g="${T.indexOf(r)}"/>`; }).join(''); };
-    const ZX = [[94.8, 100], [88.6, 94.8], [84.3, 88.6], [75, 84.3], [50, 75]], ZY = [[0, 20.4], [20.4, 36.8], [36.8, 63.2], [63.2, 79.6], [79.6, 100]];
-    const zc = rows => { const c = {}; rows.forEach(r => { const i = ZX.findIndex(([a, b]) => r[2] >= a && r[2] <= b), j = ZY.findIndex(([a, b]) => r[3] >= a && r[3] <= b); if (i >= 0 && j >= 0) c[i + ',' + j] = (c[i + ',' + j] || 0) + 1; }); return c; };
-    const barras = filas => '<div class="mtc-cmp">' + filas.map(([l, a, b, d]) => { const m = Math.max(a, b) || 1, f = v => d ? coma(v, d) : mil(Math.round(v));
-      return `<div class="r"><em class="${a > b ? 'w' : ''}">${f(a)}</em><div class="bb"><small>${l}</small><span><i style="width:${100 * a / m}%"></i></span><span><i style="width:${100 * b / m}%"></i></span></div><em class="${b > a ? 'w' : ''}">${f(b)}</em></div>`; }).join('') + '</div>';
-    function dibuja() {
-      caja.querySelectorAll('.mtc-seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === S.m ? 'true' : 'false'));
-      const wb = caja.querySelector('[data-w="b"]'); wb.hidden = S.m === 'z';
-      const dos = S.m === 'p' && S.b.t >= 0;
-      ['a', 'b'].forEach(k => { const s = caja.querySelector(`[data-w="${k}"]`), h = s.querySelector('h4');
-        h.querySelector('span').textContent = nombre(S[k]) || 'Comparar con…'; h.querySelector('i').hidden = !dos; h.classList.toggle('mtc-vac', S[k].t < 0);
-        s.querySelectorAll('select')[1].disabled = S[k].t < 0; });
-      const ra = quien(S.a).filter(r => pasa(r, S.F)), rb = dos ? quien(S.b).filter(r => pasa(r, S.F)) : [];
-      if (S.m === 'p') {
-        $('.mtc-z').innerHTML = '';
-        if (!dos) S.foco = '';
-        $('.mtc-d').innerHTML = dos ? puntos(rb, 'sB') + puntos(ra, 'sA') : puntos(ra);
-        if (S.foco) $('.mtc-d').querySelectorAll(S.foco === 'a' ? '.sB' : '.sA').forEach(c => c.classList.add('apaga'));
-        const fo = $('.mtc-foco'); fo.hidden = !dos;
-        if (dos) fo.innerHTML = [['', 'Los dos'], ['a', nombre(S.a)], ['b', nombre(S.b)]].map(([v, t]) => `<button type="button" data-f="${v}" aria-pressed="${S.foco === v}">${v ? `<i style="background:var(--m${v.toUpperCase()})"></i>` : ''}${esc(t)}</button>`).join('');
-        const sw = (v, g) => g ? `background:var(--m${v})` : `box-shadow:inset 0 0 0 2px var(--m${v})`;
-        $('.mtc-k').innerHTML = dos ? `<span><i style="${sw('A', 1)}"></i>Gol de ${esc(nombre(S.a))}</span><span><i style="${sw('A', 0)}"></i>Tiro de ${esc(nombre(S.a))}</span><span><i style="${sw('B', 1)}"></i>Gol de ${esc(nombre(S.b))}</span><span><i style="${sw('B', 0)}"></i>Tiro de ${esc(nombre(S.b))}</span>`
-          : '<span><i style="background:#f0b23e"></i>Gol</span><span><i style="background:#fff;box-shadow:0 0 0 1px #12263a"></i>A puerta</span><span><i style="background:#9fbfa8"></i>Fuera o al palo</span><span><i style="background:#23402e"></i>Bloqueado</span>';
-        $('.mtc-n').textContent = 'Cada punto, un tiro de Liga de esta temporada; los tiros desde el propio campo no se dibujan. Pasa el ratón o toca un tiro para ver cómo fue.';
-        const c = rows => { const n = rows.length; return {n, g: rows.filter(r => r[4] === 0).length, ap: rows.filter(r => r[4] <= 1).length,
-          pe: rows.filter(r => r[2] >= 94.8 && r[3] >= 36.8 && r[3] <= 63.2).length, ar: rows.filter(enArea).length}; };
-        const x = c(ra);
-        if (dos) { const y = c(rb);
-          $('.mtc-c').innerHTML = barras([['Tiros', x.n, y.n], ['Goles', x.g, y.g], ['Entre los palos', x.ap, y.ap], ['% que acaban en gol', pc(x.g, x.n), pc(y.g, y.n)],
-            ['% en el área pequeña', pc(x.pe, x.n), pc(y.pe, y.n)], ['% en el área', pc(x.ar, x.n), pc(y.ar, y.n)], ['% desde fuera', pc(x.n - x.ar, x.n), pc(y.n - y.ar, y.n)]]);
-        } else {
-          const pp = S.a.j < 0 && NP[S.a.t] ? `<span><b>${coma(x.n / NP[S.a.t], 1)}</b>por partido</span>` : `<span><b>${pc(x.ar, x.n)} %</b>en el área</span>`;
-          $('.mtc-c').innerHTML = `<div class="mtc-st"><span><b>${mil(x.n)}</b>${x.n === 1 ? 'tiro' : 'tiros'}</span><span><b>${x.g}</b>${x.g === 1 ? 'gol' : 'goles'}</span><span><b>${pc(x.g, x.n)} %</b>acaban en gol</span>${pp}</div>`;
-        }
-      } else {
-        const L = T.filter(r => pasa(r, S.F)), ca = zc(ra), cl = zc(L), na = ra.length || 1, nl = L.length || 1, mas = [];
-        let h = '';
-        ZX.forEach(([x0, x1], i) => ZY.forEach(([y0, y1], j) => {
-          const k = i + ',' + j, sa = (ca[k] || 0) / na, sl = (cl[k] || 0) / nl, d = sa - sl;
-          const fill = d >= 0 ? `rgba(240,178,62,${Math.min(.9, .12 + d * 7).toFixed(2)})` : `rgba(10,32,20,${Math.min(.6, .1 - d * 5).toFixed(2)})`;
-          const X = y0, Y = (100 - x1) * 1.2, W = y1 - y0, H = (x1 - x0) * 1.2;
-          h += `<rect class="z" x="${X}" y="${Y}" width="${W}" height="${H}" fill="${fill}"><title>${Math.round(sa * 100)} % de sus tiros salen de aquí; la media de la liga, ${Math.round(sl * 100)} %</title></rect>`;
-          if (sa >= .03 || sl >= .05) h += `<text x="${X + W / 2}" y="${Y + H / 2 + 1}" class="${d > .06 ? 'w' : ''}">${Math.round(sa * 100)} %</text>`;
-          mas.push([d, i, j]);
-        }));
-        $('.mtc-z').innerHTML = h; $('.mtc-d').innerHTML = ''; $('.mtc-foco').hidden = true;
-        $('.mtc-k').innerHTML = '<span><i style="background:rgba(240,178,62,.8);border-radius:0"></i>Más que la media</span><span><i style="background:rgba(10,32,20,.5);border-radius:0"></i>Menos que la media</span>';
-        $('.mtc-n').textContent = 'Cada casilla, la parte de sus tiros que sale de ahí. Pasa el ratón por encima para ver también la de la liga.';
-        const zn = ['el área pequeña', 'el punto de penalti', 'el borde del área', 'la frontal', 'lejos'], ln = ['por la izquierda', 'por la izquierda', 'por el centro', 'por la derecha', 'por la derecha'];
-        mas.sort((a, b) => b[0] - a[0]); const sit = z => zn[z[1]] + (z[1] < 3 ? ' ' + ln[z[2]] : '');
-        $('.mtc-c').innerHTML = ra.length ? `<div class="mtc-kv"><span>Tira más que la media desde<b>${sit(mas[0])}</b></span><span>Y menos desde<b>${sit(mas[mas.length - 1])}</b></span><span>Sus tiros<b>${mil(ra.length)}</b></span><span>Tiros de la liga<b>${mil(L.length)}</b></span></div>` : '<p class="note">Con estos filtros no hay tiros.</p>';
-      }
-      pintaPp(dos);
-    }
-    // % de cada botón: de los tiros que pasan los filtros de los otros grupos; con «Los dos» se suman, con A o B solo los de ese
-    function pintaPp(dos) {
-      const base = S.m === 'p' && dos ? (S.foco === 'a' ? quien(S.a) : S.foco === 'b' ? quien(S.b) : quien(S.a).concat(quien(S.b))) : quien(S.a);
-      Object.keys(CLV).forEach(k => {
-        const rows = base.filter(r => pasa(r, S.F, k)).filter(r => CLV[k](r) !== undefined), tot = rows.length;
-        caja.querySelectorAll(`.mtc-ch[data-k="${k}"] button`).forEach(b => {
-          const v = k === 'tr' ? +b.dataset.v : b.dataset.v, mine = rows.filter(r => CLV[k](r) === v), n = mine.length, g = mine.filter(r => r[4] === 0).length;
-          const bb = b.querySelector('.mtc-pp b'), z = pc(n, tot), a = +(bb.dataset.v || 0); bb.dataset.v = z;
-          cuenta(bb, a, z);
-          b.querySelector('.mtc-pp em').textContent = g === 0 ? 'sin gol' : g === 1 ? '1 gol' : g + ' goles';
-          b.classList.toggle('vacio', n === 0); });
-      });
-    }
-    caja.addEventListener('change', ev => { const s = ev.target.closest('select'); if (!s) return;
-      const w = s.closest('[data-w]').dataset.w, sels = s.parentNode.querySelectorAll('select');
-      S[w].todo = false;
-      if (s === sels[0]) { S[w].t = +s.value; S[w].j = -1; sels[1].innerHTML = optsJug(S[w].t, -1); } else S[w].j = +s.value;
-      dibuja(); });
-    caja.addEventListener('click', ev => {
-      const fb = ev.target.closest('.mtc-foco button');
-      if (fb) { S.foco = fb.dataset.f; dibuja(); return; }
-      const m = ev.target.closest('.mtc-seg button');
-      if (m) { S.m = m.dataset.m; dibuja(); return; }
-      const b = ev.target.closest('.mtc-ch button'); if (!b) return;
-      const g = b.closest('.mtc-ch'), k = g.dataset.k, val = x => k === 'tr' ? +x.dataset.v : x.dataset.v, set = S.F[k], todos = [...g.querySelectorAll('button')], v = val(b);
-      if (set.size === todos.length) { set.clear(); set.add(v); }   // con todo encendido, el primer toque deja solo ese; los siguientes suman
-      else if (set.has(v)) { if (set.size > 1) set.delete(v); else todos.forEach(x => set.add(val(x))); }
-      else set.add(v);
-      todos.forEach(x => x.setAttribute('aria-pressed', set.has(val(x)) ? 'true' : 'false'));
-      dibuja(); });
-    // la tarjeta de cada gol (la misma de la ficha de equipo y de jugador)
-    let tip = null, on = null;
-    let tmr = 0, fija = false;   // fija: al pulsar la bola la tarjeta se queda hasta pulsar fuera o Esc (19/12/2026)
-    const quita = () => { clearTimeout(tmr); fija = false; if (on) on.classList.remove('on'); on = null; if (tip) tip.hidden = true; };
-    const quitaLento = () => { if (fija) return; clearTimeout(tmr); tmr = setTimeout(quita, 300); };
-    document.addEventListener('pointerdown', ev => { if (fija && !ev.target.closest('.fe-tip') && !ev.target.closest('svg.mtc-p')) quita(); });
-    document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && fija) quita(); });   // da tiempo a llegar a la tarjeta y pulsar el rival
-    const pon = c => { clearTimeout(tmr); if (c === on) return; quita(); const r = T[+c.dataset.g]; if (!r) return;
-      if (!tip) { tip = document.createElement('div'); tip.className = 'fe-tip'; tip.setAttribute('role', 'status'); document.body.appendChild(tip); tip.addEventListener('pointerenter', () => clearTimeout(tmr)); tip.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') quitaLento(); }); }
-      let como = r[6] === 4 ? 'de penalti' : [CU_N[r[5]], SI_N[r[6]]].filter(Boolean).join(', '); como = como ? como[0].toUpperCase() + como.slice(1) : '';
-      const RN = ['Gol', 'Tiro a puerta', 'Tiro fuera', 'Tiro al palo', 'Tiro bloqueado'];
-      tip.innerHTML = `<small>${RN[r[4]] || 'Tiro'} · minuto ${r[7]}${r[9] ? ' · jornada ' + r[9] : ''}</small><b>${esc(J[r[1]] || EQ[r[0]])}</b>` + (r[8] >= 0 ? `<span>Contra ${D.s && (window.LabSec && window.LabSec.hay ? window.LabSec.hay(D.s[r[8]]) : document.getElementById(D.s[r[8]])) ? `<a class="jp-tl" href="#${esc(D.s[r[8]])}">${esc(D.el[r[8]])}</a>` : esc(D.el[r[8]])}</span>` : '')
-        + (como ? `<span>${esc(como)}</span>` : '') + (r[10] >= 0 ? `<span>Pase de ${esc(J[r[10]])}</span>` : '')
-        + (D.l && D.l[r[11]] ? `<a class="fe-go" href="${esc(D.l[r[11]])}">Ver el partido <i>→</i></a>` : '');
-      tip.hidden = false; c.classList.remove('in'); c.classList.add('on'); on = c; c.parentNode.appendChild(c);   // encima de las demás al crecer
-      const b = c.getBoundingClientRect(), w = tip.offsetWidth, hh = tip.offsetHeight;
-      tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, b.left + b.width / 2 - w / 2)) + 'px';
-      tip.style.top = (b.top - hh - 10 >= 8 ? b.top - hh - 10 : b.bottom + 10) + 'px'; };
-    const busca = ev => { if (fija && ev.type === 'pointermove') return; const svg = $('svg.mtc-p'), r = svg.getBoundingClientRect(); if (!r.width) return;
-      const ux = (ev.clientX - r.left) / r.width * 100, uy = (ev.clientY - r.top) / r.height * 62 - 2;
-      let mejor = null, d0 = ev.pointerType === 'mouse' ? 3 : 5.5;
-      svg.querySelectorAll('circle[data-g]:not(.apaga)').forEach(c => { const d = Math.hypot(c.cx.baseVal.value - ux, c.cy.baseVal.value - uy); if (d < d0) { d0 = d; mejor = c; } });
-      if (mejor) { pon(mejor); if (ev.type === 'pointerdown') fija = true; } else if (ev.type === 'pointerdown') quita(); else quitaLento(); };
-    const svg = $('svg.mtc-p');
-    svg.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse') busca(ev); });
-    svg.addEventListener('pointerdown', busca);
-    svg.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') quitaLento(); });
-    addEventListener('scroll', () => { if (on) quita(); }, {passive: true}); addEventListener('hashchange', quita);
-    dibuja();
-  }
-  const arranca = caja => { if (caja.dataset.ok) return; caja.dataset.ok = '1';
-    carga().then(D => monta(caja, D)).catch(() => { delete caja.dataset.ok; const n = caja.querySelector('.mtc-esp'); if (n) n.textContent = 'No se han podido cargar los tiros. Puede ser la conexión: vuelve a abrir la ficha.'; }); };
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { io.unobserve(x.target); arranca(x.target); } }), {rootMargin: '400px 0px'}) : null;
-  const mira = r => r.querySelectorAll('.mtc').forEach(c => io ? io.observe(c) : arranca(c));
-  mira(document);
-  window.MtcMira = mira;   // la ficha de jugador se monta al abrirla y llama aquí (17/12/2026)
-  (window.__secIni = window.__secIni || []).push(sec => { if (sec) mira(sec); });   // fichas que se montan al abrirlas
-})();
-</script>"""
+# lo único que corre al abrir el panel: el cargador de las piezas que se tocan (trae tacto/tiros.js al acercarse)
+JS = tacto.CARGADOR

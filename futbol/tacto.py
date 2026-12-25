@@ -1,5 +1,6 @@
-"""Las dos piezas que se tocan (25/12/2026, bocetos aprobados): «Comparar dos equipos» (el choque de escudos, lo monta
-`equipo_extra.comparador_html`) y «La liga jornada a jornada» (la temporada con el dedo, `liga_html`).
+"""Las piezas que se tocan (25/12/2026, bocetos aprobados): «Comparar dos equipos» (el choque de escudos, lo monta
+`equipo_extra.comparador_html`), «La liga jornada a jornada» (la temporada con el dedo, `liga_html`) y el mapa de tiros en
+3D (`mapa_tiros.py`).
 
 El panel solo lleva el contenedor, los datos en JSON y un cargador mínimo (`CARGADOR`) que, cuando el bloque se acerca a la
 vista, trae los scripts de `futbol/tacto/` (copiados junto al panel en `tacto/`) y los escudos grandes.
@@ -26,6 +27,7 @@ from . import nombres as N
 JS_DIR = Path(__file__).with_name("tacto")
 ALTA = config.ROOT / "data" / "escudos_alta"
 UA = {"User-Agent": "laliga-predictor"}
+SOLO_TIROS = {"tiros.js", "escena.js", "three.min.js", "grada.jpg"}
 _PEDIDAS: set = set()
 
 e = html.escape
@@ -108,8 +110,10 @@ def copiar(carpeta, pagina: str, ligaf: bool = False) -> None:
         return
     out = Path(carpeta) / "tacto"
     out.mkdir(parents=True, exist_ok=True)
-    for f in JS_DIR.glob("*.js"):
-        shutil.copy2(f, out / f.name)
+    tiros = "class='mtc' data-t=" in pagina      # el mapa de tiros en 3D, solo donde hay mapa (Primera)
+    for f in [*JS_DIR.glob("*.js"), *JS_DIR.glob("*.jpg")]:
+        if tiros or f.name not in SOLO_TIROS:
+            shutil.copy2(f, out / f.name)
     for n in set(re.findall(r"tacto/([\w-]+\.webp)", pagina)):
         f = _dir(ligaf) / n
         if f.is_file():
@@ -122,7 +126,7 @@ def datos(o: dict) -> str:
 
 
 # lo único que corre al abrir el panel: trae scripts y escudos cuando el bloque está a 600 px de la vista, una vez
-_V = hashlib.md5(b"".join(f.read_bytes() for f in sorted(JS_DIR.glob("*.js")))).hexdigest()[:8]   # así un cambio solo en los scripts también cambia el panel
+_V = hashlib.md5(b"".join(f.read_bytes() for f in sorted([*JS_DIR.glob("*.js"), *JS_DIR.glob("*.jpg")]))).hexdigest()[:8]   # así un cambio solo en los scripts también cambia el panel
 CARGADOR = (f"<script data-v='{_V}'>" "(()=>{if(!window.LabTacto){const c={},trae=s=>c[s]||(c[s]=new Promise((si,no)=>{const x=document.createElement('script');"
             "x.src='tacto/'+s+'.js';x.onload=si;x.onerror=()=>{delete c[s];no()};document.head.appendChild(x)}));"
             "const io=new IntersectionObserver(es=>es.forEach(v=>{if(!v.isIntersecting)return;const el=v.target,k=el.dataset.tacto;io.unobserve(el);"
