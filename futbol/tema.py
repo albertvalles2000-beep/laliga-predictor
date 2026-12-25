@@ -231,7 +231,6 @@ html body .nwm-b b { font-size: 15px !important; font-weight: 600 !important; }
   text-decoration: underline; text-decoration-color: var(--ambar, #f0b23e); text-decoration-thickness: 2px; text-underline-offset: 3px;
   border-radius: 3px; transition: background .15s; }
 :is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p, .plan > p, .plan .pl-k li, .rc-mx p, p.pl-res, .ee-ln) :is(a.pl, a.en-a):hover { background: #fdf0d3; text-decoration-color: var(--ambar, #f0b23e); }
-.dd-t p :is(a.pl, a.en-a) { color: #fff; }
 /* cifras de las cabeceras: número y texto en la misma letra y en la misma línea */
 .vst-n b { font-family: var(--body) !important; font-weight: 700 !important; letter-spacing: -.02em !important; }
 .vst-n span { font-family: var(--body); font-size: 13px; line-height: 1.3; }

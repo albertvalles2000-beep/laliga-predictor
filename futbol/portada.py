@@ -1139,22 +1139,13 @@ def build() -> str:
             f"<div class='pf-bot'><nav class='pf-cta' aria-label='Ligas'>{ligas}</nav>"
             f"<div class='pf-n'>" + "".join(f"<div><b>{v}</b><span>{e(t)}</span></div>" for v, t in cifras) + "</div></div>"
             + "<a class='pf-dn' href='#pt-sigue' aria-label='Bajar'>Sigue</a></div></section>")
-    # ---------- el dato del día (47A, 10/12/2026): una tarjeta que cambia sola, con su escudo; las rayas y las flechas dejan elegir ----------
+    # ---------- el dato del día (47A, 10/12/2026; en baraja desde el 25/12, futbol/baraja.py): con su escudo, se pasa a mano ----------
     dd_l1, dd_l2 = [("1", d) for d in (P1.get("datos") or [])], [("2", d) for d in (P2.get("datos") or [])]
     dd_xs = [x for par in zip(dd_l1, dd_l2) for x in par] + dd_l1[len(dd_l2):] + dd_l2[len(dd_l1):]
     # 14/12/2026: «El dato» cambia cada día. Van todos (hasta 20 por liga) y la página se queda con los ocho del día
     dd_xs = [(lg, d) for lg, d in dd_xs if d.get("t") and d.get("k") and d.get("txt")][:40]
-    dato = ""
-    if dd_xs:
-        sl_ = "".join(f"<div class='dd-s{' on' if i == 0 else ''}' data-eq='{e(lg + '|' + d['t'])}' aria-hidden='{'false' if i == 0 else 'true'}'>{img(d['t'], 64, lg)}<div class='dd-t'>"
-                      f"<span class='dd-lg' style='--c:{'#f0b23e' if lg == '1' else '#3fc1c9'}'>{LG[lg][0]}</span><b>{e(d['k'])}</b>"
-                      f"<p><strong>{e(_nc(d['t'], lg))}</strong> · {e(d['txt'])}</p></div></div>" for i, (lg, d) in enumerate(dd_xs))
-        rayas = "".join(f"<button type='button' aria-label='Dato {i + 1}' aria-pressed='{'true' if i == 0 else 'false'}' data-i='{i}'></button>"
-                        for i in range(min(8, len(dd_xs))))
-        flechas = ("<span class='dd-fl'><button type='button' class='dd-f' data-d='-1' aria-label='Dato anterior'></button>"
-                   "<button type='button' class='dd-f' data-d='1' aria-label='Dato siguiente'></button></span>")   # 10/12/2026: «una flechita para ir pasando»
-        dato = (f"<section class='dd' aria-label='El dato' aria-live='polite'><h2 class='dd-h'>El dato</h2><div class='dd-v'>{sl_}</div>"
-                f"{f'<div class=dd-r><div class=dd-ry>{rayas}</div>{flechas}</div>' if len(dd_xs) > 1 else ''}</section>")
+    from . import baraja as _bj   # «El dato, en baraja» (25/12/2026): la carta se coge y se lanza
+    dato = _bj.bloque(dd_xs, img, _nc, LG)
     # «Juegos del día» (23/12/2026): la franja que lleva a los dos juegos, justo debajo de «El dato»
     juego = ""
     try:
@@ -1189,6 +1180,7 @@ def build() -> str:
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700&display=swap">
 <style>{CSS}
 {PCSS}
+{_bj.CSS}
 {_fxh.hist_css()}{HJ_CSS}
 </style>
 <script>(() => {{   // sin saltos al cargar (revisión del 17/12/2026): la barra empieza ya escondida y la pantalla de la marca
@@ -1236,7 +1228,7 @@ def build() -> str:
   {site_footer("Fuentes: ESPN (resultados, calendario, clasificaciones, goleadores, escudos y logotipos), football-data.co.uk, "
                "combinacionganadora.com (quiniela) y las noticias de Marca, AS, Mundo Deportivo, Relevo y ESPN.")}
 </div>
-{RELDATE_JS}{CRL_JS}{REL_JS}{PT_JS}{_fxh.hist_js()}"""
+{RELDATE_JS}{CRL_JS}{REL_JS}{PT_JS}{_bj.JS}{_fxh.hist_js()}"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     from . import tema
     from . import fotos
@@ -1251,7 +1243,10 @@ def build() -> str:
         page = page.replace("</style>", falta + "</style>", 1) + idx_js
     except Exception as ex:
         print(f"[aviso] buscador de la Portada: {ex}")
-    OUT.write_text(tema.aplicar(page), encoding="utf-8")
+    page = tema.aplicar(page)
+    OUT.write_text(page, encoding="utf-8")
+    from . import baraja as _bj
+    _bj.copiar(OUT.parent, page)
     fotos.copy_to(OUT.parent)
     return str(OUT)
 
@@ -1329,46 +1324,6 @@ PITCH_SVG = ("<svg class='mast-pitch' viewBox='0 0 420 240' aria-hidden='true'><
 # selector de liga, cuenta atrás y carruseles de la portada
 PT_JS = """
 <script>
-// el dato del día: cambia cada seis segundos mientras se ve y nadie lo toca; las rayas eligen uno
-(() => {
-  const box = document.querySelector(".dd"); if (!box) return;
-  // los ocho del día (14/12/2026): cada día toca el tramo siguiente de la lista, así que en unos días salen todos
-  const todos = [...box.querySelectorAll(".dd-s")], ry = [...box.querySelectorAll(".dd-ry button")];
-  const hoy = new Date(), dia = Math.floor(Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) / 864e5);
-  const N = Math.min(ry.length || 1, todos.length), ini = (dia * N) % todos.length;
-  // 18/12/2026: un dato por equipo y día («no puede ser que haya 3 datos sobre el mismo equipo»)
-  const sl = [], eqs = new Set();
-  for (let i = 0; i < todos.length && sl.length < N; i++) {
-    const x = todos[(ini + i) % todos.length], q = x.dataset.eq || "";
-    if (q && eqs.has(q)) continue;
-    eqs.add(q); sl.push(x);
-  }
-  ry.slice(sl.length).forEach(b => b.remove()); ry.length = sl.length;
-  todos.forEach(x => { if (!sl.includes(x)) x.remove(); x.classList.remove("on"); x.setAttribute("aria-hidden", "true"); });
-  sl.forEach(x => x.parentNode.appendChild(x));
-  sl[0].classList.add("on"); sl[0].setAttribute("aria-hidden", "false");
-  if (sl.length < 2) return;
-  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let k = 0, tm = 0, visto = false, encima = false;
-  const ve = (n, d = 1) => {
-    box.classList.toggle("atras", d < 0);           // hacia atrás, el dato entra por la izquierda
-    const o = sl[k]; k = (n + sl.length) % sl.length;
-    if (o !== sl[k]) { o.classList.remove("on"); o.classList.add("out"); o.setAttribute("aria-hidden", "true"); setTimeout(() => o.classList.remove("out"), 500); }
-    sl[k].classList.add("on"); sl[k].setAttribute("aria-hidden", "false");
-    ry.forEach((b, i) => b.setAttribute("aria-pressed", i === k ? "true" : "false"));
-    sigue();
-  };
-  const sigue = () => { clearTimeout(tm); if (!quieto && visto && !encima && !document.hidden) tm = setTimeout(() => ve(k + 1), 6000); };
-  ry.forEach(b => b.addEventListener("click", () => ve(+b.dataset.i, +b.dataset.i < k ? -1 : 1)));
-  box.querySelectorAll(".dd-f").forEach(b => b.addEventListener("click", () => ve(k + +b.dataset.d, +b.dataset.d)));
-  box.addEventListener("pointerenter", () => { encima = true; clearTimeout(tm); });
-  box.addEventListener("pointerleave", () => { encima = false; sigue(); });
-  box.addEventListener("focusin", () => { encima = true; clearTimeout(tm); });
-  box.addEventListener("focusout", () => { encima = false; sigue(); });
-  document.addEventListener("visibilitychange", sigue);
-  if ("IntersectionObserver" in window) new IntersectionObserver(es => { visto = es[0].isIntersecting; if (visto) sigue(); else clearTimeout(tm); }).observe(box);
-  else { visto = true; sigue(); }
-})();
 // «Sigue»: baja despacio hasta la jornada en vez de saltar (10/12/2026: «no me mola que te baje tan de golpe»)
 document.addEventListener("click", ev => {
   const a = ev.target.closest(".pf-dn"); if (!a) return;
@@ -1508,38 +1463,6 @@ a.fe-st-a.hj-go:hover { background: #ffc85a; box-shadow: none; }
 """
 
 PCSS = """
-.dd { position: relative; overflow: hidden; isolation: isolate; margin: 0 0 18px; padding: 18px 22px 20px; background: var(--navy, #12263a); color: #fff;
-  box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 18px 36px -24px rgba(0,0,0,.7); }
-.dd::after { content: ""; position: absolute; right: -40px; top: 0; bottom: 0; width: 150px; background: #f0b23e; transform: skewX(-20deg); opacity: .12; z-index: -1; }
-.dd-h { display: flex; justify-content: flex-start; align-items: center; gap: 10px; margin: 0 0 14px; font: 400 20px/1 var(--titular, "Anton", sans-serif); letter-spacing: .03em; text-transform: uppercase; color: #fff; }
-.dd-h::before { content: ""; width: 8px; height: 20px; background: #f0b23e; transform: skewX(-16deg); }
-.dd-v { display: grid; }
-.dd-s { grid-area: 1 / 1; display: flex; gap: 18px; align-items: center; min-width: 0; opacity: 0; visibility: hidden; transform: translateX(30px);
-  transition: opacity .45s, transform .45s cubic-bezier(.2,.8,.2,1), visibility 0s .45s; }
-.dd-s.on { opacity: 1; visibility: visible; transform: none; transition: opacity .45s, transform .45s cubic-bezier(.2,.8,.2,1), visibility 0s; }
-.dd-s.out { transform: translateX(-30px); }
-.dd-s .crl, .dd-s > .cr, .dd-s > img { flex: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
-.dd-t { min-width: 0; }
-.dd-lg { display: inline-block; font: 700 10.5px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--c); }
-.dd-t b { display: block; font: 400 44px/1 var(--titular, "Anton", sans-serif); color: #fff; letter-spacing: .01em; }
-.dd-t p { margin: 6px 0 0; font: 500 14.5px/1.45 var(--body); color: #e3e9ef; text-align: justify; text-align-last: left; }
-.dd-t p strong { color: #fff; }
-.dd-r { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
-.dd-ry { display: flex; flex-wrap: nowrap; gap: 4px; min-width: 0; }   /* una sola fila; la raya se ve fina pero se pulsa en 28 px de alto */
-.dd-ry button { flex: 0 1 24px; min-width: 10px; height: 28px; padding: 0; border: 0; cursor: pointer;
-  background: linear-gradient(rgba(255,255,255,.3), rgba(255,255,255,.3)) center / 100% 4px no-repeat; transition: flex-basis .25s; }
-.dd-ry button[aria-pressed="true"] { background-image: linear-gradient(#f0b23e, #f0b23e); flex-basis: 34px; }
-.dd-ry button:hover { background-image: linear-gradient(rgba(255,255,255,.6), rgba(255,255,255,.6)); } .dd-ry button:focus-visible { outline: 2px solid #f0b23e; outline-offset: 3px; }
-.dd-fl { display: flex; gap: 8px; flex: none; }
-.dd-f { position: relative; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: #1d3d5c; box-shadow: inset 0 -3px 0 #f0b23e;
-  font-size: 0; color: transparent; cursor: pointer; transition: background-color .15s; }
-.dd-f::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -6px 0 0 -6px; width: 8px; height: 8px; border-right: 2px solid #f0b23e; border-bottom: 2px solid #f0b23e; transform: translateX(-2px) rotate(-45deg); }
-.dd-f[data-d="-1"]::after { transform: translateX(2px) rotate(135deg); }
-.dd-f:hover { background: #24496d; }
-.dd-f:focus-visible { outline: 2px solid #f0b23e; outline-offset: 3px; }
-.dd.atras .dd-s:not(.on) { transform: translateX(-30px); } .dd.atras .dd-s.out { transform: translateX(30px); }
-@media (max-width: 560px) { .dd { padding: 16px 16px 18px; } .dd-s { gap: 12px; align-items: flex-start; } .dd-t b { font-size: 34px; } .dd-t p { font-size: 13.5px; } }
-@media (prefers-reduced-motion: reduce) { .dd-s, .dd-s.on, .dd.atras .dd-s:not(.on), .dd.atras .dd-s.out { transition: none; transform: none; } .dd-f { transition: none; } }
 .pt-full { position: relative; isolation: isolate; overflow: hidden; min-height: min(calc(100svh - 96px), 760px); display: grid;
   background: radial-gradient(120% 90% at 85% 40%, #1d4468 0%, #12263a 55%, #0c1a29 100%); color: #fff; }
 .pt-full::before { content: ""; position: absolute; inset: 0; z-index: -2; opacity: .5;
