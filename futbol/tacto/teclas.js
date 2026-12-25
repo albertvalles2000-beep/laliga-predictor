@@ -101,18 +101,18 @@
     const S = caja._st || (caja._st = {m: 5, res: null, cur: [1, 1]});
     let met = 0, ens = null, gx = 0, tx = 0, sob = null, cam = {d: 22, o: V(0, 0, 0), e: .9}, W = 1, Hh = 1, cal = 1, vis = false, id = 0, u = 0, lento = 16, nf = 0, sucio = 3, muerto = false, teclado = false, mo = null;
     const meta = () => S.res ? D.g[S.res[0] * 6 + S.res[1]] / 1e12 : D.p[M[S.m][2]] / 100;
-    const pinta_pc = v => { $('.tk-pc').textContent = Math.round(v * 100) + PC; };
+    const pinta_pc = v => { $('.tk-pc').textContent = v > 0 && v < .01 ? '<1' + PC : Math.round(v * 100) + PC; };
     const chips = $('.tk-ch');
     chips.innerHTML = M.map((m, i) => `<button type="button" data-m="${i}"><span>${m[0]}</span><b>${D.p[m[2]]}${PC}</b></button>`).join('');
     function cuenta() {
       const s = K.filter(k => k.on);
       met = meta();
-      const cuota = S.res ? (met > 0 ? fm(1 / met, 2) : '') : D.q[M[S.m][2]];
+      const cuota = S.res ? (met >= .01 ? fm(1 / met, 2) : '') : D.q[M[S.m][2]];
       const c = cuota ? `Cuota justa ${cuota}. ` : '';
       const dos = x => x === 5 ? '5 o más' : x;
       if (S.res) { $('.tk-tp').textContent = 'Si acaba así'; $('.tk-no').textContent = `${H} ${dos(S.res[0])}-${dos(S.res[1])} ${A}`; $('.tk-cu').textContent = c + 'Estas apuestas saldrían:'; }
       else { $('.tk-tp').textContent = 'La apuesta'; $('.tk-no').textContent = M[S.m][0]; $('.tk-cu').textContent = c + `La ganas con los ${s.length} marcadores encendidos.`; }
-      $('.tk-sr').textContent = Math.round(met * 100) + PC;
+      $('.tk-sr').textContent = met > 0 && met < .01 ? 'Menos del 1' + PC : Math.round(met * 100) + PC;
       chips.querySelectorAll('button').forEach(b => { const q = !!M[b.dataset.m][1](...(S.res || [0, 0])); b.classList.toggle('si', !!S.res && q); b.classList.toggle('nx', !!S.res && !q); b.setAttribute('aria-pressed', !S.res && +b.dataset.m === S.m); });
       if (ens === null || quieto()) { ens = met; pinta_pc(ens); }
       despierta();

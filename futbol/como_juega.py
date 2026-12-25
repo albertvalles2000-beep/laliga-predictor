@@ -150,7 +150,7 @@ def _etiqueta(a: dict, p: float) -> tuple[str, str]:
     if a["tipo"] == "estilo":
         return "estilo", "Estilo"
     b = _bien(a, p)
-    return ("fuerte", "Fuerte") if b >= .7 else ("debil", "Flojo") if b <= .3 else ("medio", "En la media")
+    return ("fuerte", "Fuerte") if b >= .7 else ("debil", "Flojo") if b <= .3 else ("medio", "Cerca de la media")
 
 
 def _nivel(a: dict, p: float) -> str:

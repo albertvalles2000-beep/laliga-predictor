@@ -41,6 +41,12 @@ def _dif(v: float, avg: float) -> str:
     return ("+" if d > 0 else "−") + _coma(abs(d))
 
 
+def _en_media(v: float, avg: float) -> str:
+    """La misma diferencia dicha con palabras («0,8 más que la media»), para cuando la cifra va suelta."""
+    d = round(round(v + 1e-9, 1) - round(avg + 1e-9, 1), 1)
+    return "Como la media" if d == 0 else f"{_coma(abs(d))} {'más' if d > 0 else 'menos'} que la media"
+
+
 def _n9(k: int) -> str:
     return _L9.get(int(k), str(int(k)))
 
@@ -325,14 +331,14 @@ def derbi_html(r, matches: pd.DataFrame) -> str:
         if tj.notna().sum() >= 2 and tj_l.notna().sum() >= 20:
             a_, b_ = tj.mean(), tj_l.mean()
             tarj = (f"<div class='jx-k'><span class='jx-kt'>Tarjetas por derbi</span><b>{_coma(a_)}</b>"
-                    f"<small>la media de la liga en esas temporadas: {_coma(b_)}</small><em>{_dif(a_, b_)}</em></div>")
+                    f"<small>la media de la liga en esas temporadas: {_coma(b_)}</small><em>{_en_media(a_, b_)}</em></div>")
         # la última victoria de cada uno
         ult = ""
         for t in (H, A):
             gan = g[((g.home == t) & (g.fthg > g.ftag)) | ((g.away == t) & (g.ftag > g.fthg))]
             if len(gan):
                 p = gan.iloc[-1]
-                ult += f"<li>{crests.img(t, 22)}<span><b>{e(N.corto(t))}</b>{R.meeting_link_ligero(p)}</span></li>"
+                ult += f"<li>{crests.img(t, 22)}<span><b>{e(N.corto(t))}</b><span class='jx-uv'>{R.meeting_link_ligero(p)}</span></span></li>"
             else:
                 ult += f"<li>{crests.img(t, 22)}<span><b>{e(N.corto(t))}</b><i>No ha ganado en lo que tenemos.</i></span></li>"
         cuerpo = (f"{bloques}<div class='jx-g2'>{tarj}<div class='jx-ult'><span class='jx-kt'>La última victoria de cada uno</span>"
@@ -565,7 +571,7 @@ CSS = """
 .jx-ult ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .jx-ult li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; }
 .jx-ult li > span { display: grid; gap: 2px; min-width: 0; } .jx-ult li b { font: 700 13px var(--display); text-transform: uppercase; color: #12263a; }
-.jx-ult a.hl { font: 500 13.5px/1.35 var(--body); } .jx-ult i { font: 500 13px var(--body); color: var(--muted); }
+.jx-uv, .jx-ult a.hl { font: 500 13.5px/1.35 var(--body); color: var(--fg); text-decoration: none; text-align: left; } .jx-ult a.hl span { white-space: nowrap; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: #12263a; border-bottom: 2px solid #f0b23e; } .jx-ult i { font: 500 13px var(--body); color: var(--muted); }
 /* la jornada en extremos y los árbitros */
 .jx-ext, .jx-arb { margin: 0 0 14px; }
 .jd > .jx-ext, .jd > .jx-arb { margin-top: 14px; }

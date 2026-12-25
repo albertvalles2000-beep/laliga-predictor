@@ -114,7 +114,10 @@ def _jugadores(R, xi, names, fm, inc, etq) -> list:
         p["short"] = etq.get(n, n)
         p["nota"] = nota.get(n)
         p["gol"] = [t for _, t in R.inc_de(inc, "gol", p["sd"], n, [])]
-        p["tj"] = [c for c, _ in R.inc_de(inc, "tj", p["sd"], n, [])]
+        tj = R.inc_de(inc, "tj", p["sd"], n, [])
+        p["tj"] = [c for c, _ in tj]
+        # 26/12/2026: la roja desde el banquillo, ya cambiado (Fermín, Barça-Villarreal), no lo saca del campo
+        p["exp"] = any(c == "R" and not (p["sale"] and _min(mn) > _min(p["sale"])) for c, mn in tj)
     return P
 
 
@@ -130,7 +133,7 @@ def _jug_html(p: dict) -> str:
     if p["sale"]:
         tit += f" · cambiado en el {_etq(p['sale'])} por {p['entra']}"
     tag = "a" if href else "span"
-    h = [f"<{tag} class='pc-p {sd}{gk}{' exp' if 'R' in p['tj'] else ''}' style='--x:{p['x']:.1f};--xv:{p['xv']:.1f};--y:{p['y']:.1f}'"
+    h = [f"<{tag} class='pc-p {sd}{gk}{' exp' if p.get('exp') else ''}' style='--x:{p['x']:.1f};--xv:{p['xv']:.1f};--y:{p['y']:.1f}'"
          + (f" href='{href}'" if href else "") + f" title='{e(tit, quote=True)}{' · ver su ficha' if href else ''}'>"]
     h.append("<i class='pc-sh'></i>")
     for i, tipo in enumerate(p["gol"]):

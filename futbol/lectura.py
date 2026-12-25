@@ -596,10 +596,10 @@ def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | Non
         # 18/12/2026, del revés (decisión del usuario): el punto era «tirará tanto o más de lejos que su media» y se cumplía un
         # 42-50 % en las dos ligas (motor2-2, manual sección 6). Ahora se vigila lo contrario: que pise el área como mínimo como suele.
         add(f, "ataque", f"{N.el(ny, True)} tendrá el balón ({_f(Y['posesion'], 0)} % de media) y tira mucho de lejos: solo el "
-                         f"{_f(100 * Y['pct_area'], 0)} % de sus tiros salen de dentro del área. Contra un rival que se repliega como "
+                         f"{_f(100 * Y['pct_area'], 0)} % de sus tiros salen de dentro del área. Contra un rival que suele dejar el balón, como "
                          f"{N.el(nx)}, pasará mucho rato cerca del área y puede pisarla más de lo que dice su media.",
             f"Tiros {N.del_(ny)} desde dentro del área", (ny, "pct_area", ">="),
-            f"la paciencia {N.del_(ny)} ante un rival replegado")
+            f"la paciencia {N.del_(ny)} ante un rival que le deja el balón")
         # 6. banda contra banda (perspectiva del atacante en los dos lados)
         for lado, nombre in (("izq", "izquierda"), ("der", "derecha")):
             fb = Y.get(f"pct_{lado}_c", np.nan)   # proporción de tiros que concede por esa banda

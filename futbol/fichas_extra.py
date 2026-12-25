@@ -640,7 +640,7 @@ def _contexto(r) -> dict:
     if dh is not None and da is not None:
         out["descanso"] = (round(dh), round(da))
     km = _v(r, "a_travel_km")
-    if km is not None:
+    if km is not None and km >= 5:      # un derbi de ciudad no tiene viaje: salía «0 km» (26/12/2026)
         out["viaje"] = km
     ref = getattr(r, "referee", None)
     if not (isinstance(ref, str) and ref.strip()):   # el designado apuntado a mano (arbitro <equipo> <nombre>) aún sin ingesta

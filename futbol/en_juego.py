@@ -572,7 +572,7 @@ def html_(r, matches: pd.DataFrame, jl=None) -> str:
 
 
 CSS = """
-.ejh-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ejh-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
 .ejh-l li { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px 12px; background: var(--surface-2, #f1f4f8); border-left: 3px solid #f0b23e; }
 .ejh-n { display: flex; align-items: center; gap: 6px; } .ejh-n b { font: 400 30px/1 var(--titular, "Anton"), sans-serif; color: #12263a; }
 .ejh-n b.ejh-s { font-size: 21px; letter-spacing: .01em; }

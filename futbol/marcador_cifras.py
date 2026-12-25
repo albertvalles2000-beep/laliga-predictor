@@ -52,6 +52,22 @@ def _tarjetas(ev: list, pid) -> list:
     return out
 
 
+def _con_actas(tj: list, r, pid) -> list:
+    """Las amonestaciones que recoge el acta y la fuente de los minutos no nombra (26/12/2026): el nombre, sin minuto, si falta gente
+    para la cifra de la casilla."""
+    try:
+        from . import actas
+        dia = f"{r.date:%Y-%m-%d}"
+        for s, (eq, a, b) in enumerate(((r.home, "hy", "hr"), (r.away, "ay", "ar"))):
+            faltan = int((_num(getattr(r, a, None)) or 0) + (_num(getattr(r, b, None)) or 0)) - len(tj[s])
+            for z in actas.ajustes():
+                if faltan > 0 and z["equipo"] == eq and z["fecha"] == dia and int(z.get("ajuste", 0)) > 0 and all(z["jugador"] != x[0] for x in tj[s]):
+                    tj[s].append([z["jugador"], "", pid(z["jugador"], s), "A"]); faltan -= 1
+    except Exception as ex:
+        print(f"[aviso] las tarjetas del acta de {r.match_id}: {ex}")
+    return tj
+
+
 def _pares(lados: list) -> list | None:
     """Las listas de líneas fijas («Pases · Buenos»; los rótulos los pone el JavaScript, que así no viajan en cada ficha):
     [[valor, …], [valor, …]], o None si no hay nada."""
@@ -101,7 +117,7 @@ def atributo(R, r) -> str:
                 q = ps[ps.side == sd]
                 top = _tops([(n, v, m, "") for n, v, m in zip(q.player, q[col], q.minutes)])
                 listas[k].append([[n, v, pid(n, s)] for n, v, _ in top])
-        listas["tj"] = _tarjetas(R.incidencias(r.match_id)["ev"], pid)
+        listas["tj"] = _con_actas(_tarjetas(R.incidencias(r.match_id)["ev"], pid), r, pid)
         tb = R.db.query("SELECT side, totalPasses, accuratePasses, totalCrosses, accurateCrosses FROM team_box WHERE match_id=?",
                         (r.match_id,))
         T = {x.side: x for x in tb.itertuples()}

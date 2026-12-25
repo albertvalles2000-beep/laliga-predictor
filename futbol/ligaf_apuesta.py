@@ -76,7 +76,7 @@ def _porque(market: str, outcome: str, h: str, a: str, c: pd.DataFrame) -> str:
                 n = int(mm.group(3))
                 return f"{Al(otro)} le vale perder por {('un gol', 'dos goles', 'tres goles')[min(n, 3) - 1]}."
         if market == "DOBLE" and ((outcome == "1X" and otro == h) or (outcome == "X2" and otro == a)):
-            return f"{Al(otro)} le vale el empate."
+            return f"También se cobra si {_el(otro)} empata."
         from .porque import _cada
         px = P[("1X2", "X")]
         if market == "DOBLE" and outcome == "12":     # gana si no hay empate: el motivo es el empate

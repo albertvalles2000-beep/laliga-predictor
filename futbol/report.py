@@ -1279,6 +1279,7 @@ a.en-a { color: inherit; text-decoration: none; }
 .press ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .press li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-size: 14px; line-height: 1.35; }
 .press li a { color: var(--fg); text-decoration: none; font-weight: 500; } .press li a:hover { color: var(--accent); text-decoration: underline; }
+.press ul.news li { display: block; } .press ul.news { gap: 8px; }
 .press small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
 .press2 .pr2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; } .press2 .pr2 ul { min-width: 0; }
 @media (max-width: 760px) { .press2 .pr2 { grid-template-columns: 1fr; gap: 10px; } }
@@ -2638,7 +2639,7 @@ def h2h_html(pl: pd.DataFrame, r, n: int = 6, cron: bool = True) -> str:
             import re as _re
             href = _re.search(r"href='([^']+)'", lk).group(1)
             tgt = " target='_blank' rel='noopener'" if href.startswith("http") else ""
-            cr = f"<a class='h2x-cr' href='{href}'{tgt}>Crónica del último enfrentamiento →</a>"
+            cr = f"<a class='h2x-cr' href='{href}'{tgt}>{'El último enfrentamiento, en ESPN ↗' if tgt else 'Crónica del último enfrentamiento →'}</a>"
     return f"<div class='panel h2x'><h3>Cara a cara</h3>{bal}<ul class='h2x-l'>{''.join(rows)}</ul>{cr}</div>"
 
 
@@ -3379,7 +3380,7 @@ def fut_body(r, matches: pd.DataFrame) -> str:
                      ("Goles a favor", str(g[H]["gf"]), str(g[A]["gf"]), g[H]["gf"], g[A]["gf"]),
                      ("Goles en contra", str(g[H]["gc"]), str(g[A]["gc"]), -g[H]["gc"], -g[A]["gc"])]
             if v[H] and v[A] and v[H]["pj"] and v[A]["pj"]:
-                filas.append(("Él en casa · él fuera", f"{v[H]['pts']} pts <small>({rec(v[H])})</small>", f"{v[A]['pts']} pts <small>({rec(v[A])})</small>",
+                filas.append(("En casa · a domicilio", f"{v[H]['pts']} pts <small>({rec(v[H])})</small>", f"{v[A]['pts']} pts <small>({rec(v[A])})</small>",
                               v[H]["pts"] / v[H]["pj"], v[A]["pts"] / v[A]["pj"]))
             gh, ga = _goleador(H), _goleador(A)
             if gh or ga:
@@ -3413,7 +3414,7 @@ def fut_body(r, matches: pd.DataFrame) -> str:
     except Exception:
         bj = []
     if bj:
-        der.append(f"<div class='panel fut-bj'><h3>Bajas largas</h3>{bajas_equipos(bj, [H, A], vacio=False)}"
+        out.append(f"<div class='panel fut-bj'><h3>Bajas largas</h3>{bajas_equipos(bj, [H, A], vacio=False)}"
                    f"<p class='note'>Solo las que ya tienen fecha de vuelta posterior al partido.</p></div>")
     nota = "<p class='fut-n'>El pronóstico, la previa y las bajas de última hora salen la semana del partido.</p>"
     return f"{nota}<div class='fut-g'><div>{''.join(out)}</div><div>{''.join(der)}</div></div>"
@@ -4021,7 +4022,7 @@ def meeting_link_ligero(pm) -> str:
     if m is not None and pm.season == m[m.played].season.max():
         return f"<a class='hl' href='#{slug(pm.match_id)}-final'>{txt} <span>Ver el partido →</span></a>"   # la ficha de la temporada, no el archivo (21/12/2026)
     eid = _espn_event(pm.match_id)
-    return (f"<a class='hl' href='https://www.espn.com/soccer/match/_/gameId/{eid}' target='_blank' rel='noopener'>{txt} <span>Ver crónica →</span></a>"
+    return (f"<a class='hl' href='https://www.espn.com/soccer/match/_/gameId/{eid}' target='_blank' rel='noopener'>{txt} <span>Ver en ESPN ↗</span></a>"
             if eid else txt)
 
 
@@ -4034,7 +4035,7 @@ def meeting_link(pm) -> str:
         CRON_NEEDED.add(pm.match_id)
         return f"<a class='hl' href='#cr-{slug(pm.match_id)[2:]}'>{txt} <span>Ver crónica →</span></a>"
     eid = _espn_event(pm.match_id)
-    return (f"<a class='hl' href='https://www.espn.com/soccer/match/_/gameId/{eid}' target='_blank' rel='noopener'>{txt} <span>Ver crónica →</span></a>"
+    return (f"<a class='hl' href='https://www.espn.com/soccer/match/_/gameId/{eid}' target='_blank' rel='noopener'>{txt} <span>Ver en ESPN ↗</span></a>"
             if eid else txt)
 
 
@@ -4882,6 +4883,9 @@ def team_facts(team: str, before, venue: str = "") -> list[str]:
     seq = []
     for x in g.itertuples():
         gf, ga = (x.fthg, x.ftag) if x.home == team else (x.ftag, x.fthg)
+        # 26/12/2026: si faltan temporadas en medio (el Málaga saltaba de 2017-18 a 2026-27), la racha empieza después del hueco
+        if seq and int(str(x.season)[:4]) - int(str(seq[-1][3])[:4]) > 1:
+            seq = []
         seq.append((gf, ga, x.home == team, x.season))
     def run(cond, s_=seq):
         n = 0
@@ -5979,8 +5983,8 @@ def plan_html(doc: dict | None, an, home: str, away: str) -> str:
             quien = home if ph > pa else away
             from . import nombres as _nm
             body = (f"<p>{e(_nm.el(quien, True))} es el que más suele tener el balón ({max(ph, pa):.0f} % de media frente a {min(ph, pa):.0f} %). "
-                    f"La previa se publica antes del partido.</p>")
-    return f"<div class='panel plan'><h3>El partido en 30 segundos</h3>{body or '<p class=note>La previa se publica antes del partido.</p>'}</div>"
+                    f"La previa sale la semana del partido.</p>")
+    return f"<div class='panel plan'><h3>El partido en 30 segundos</h3>{body or '<p class=note>La previa sale la semana del partido.</p>'}</div>"
 
 
 def llegan_html(home: str, away: str, before, n: int = 3, bare: bool = False) -> str:
@@ -6108,7 +6112,11 @@ def _goles_cabecera(mid: str, home: str, away: str, score) -> tuple[list[str], l
                 por.setdefault(x.jugador, []).append(minuto(x.minuto, x.parte, x.jugador, sd) + (" (p.)" if x.situacion == "penalti" else ""))
             # el minuto no se separa del nombre al partir la línea en el móvil (10/12/2026)
             L = [(min(_key(m) for m in v), f"{jl(n, t)}{chr(160) if len(v) == 1 else ' '}<span class='nw'>{', '.join(e(m) for m in v)}</span>") for n, v in por.items()]
-            L += [(float(x.minuto), f"En propia puerta\u00a0<span class='nw'>{e(minuto(x.minuto))}</span>") for x in og[og.side == sd].itertuples()]
+            pp = [z["quien"] for z in incidencias(mid)["ev"] if z.get("tipo") == "pp" and z.get("para") == sd and z.get("quien")]
+            ogs = og[og.side == sd].sort_values("minuto")
+            pp = pp if len(pp) == len(ogs) else [""] * len(ogs)      # el autor, con «(p. p.)», si la fuente lo da (26/12/2026)
+            L += [(float(x.minuto), f"{jl(q, away if sd == 'home' else home) + ' (p. p.)' if q else 'En propia puerta'}\u00a0<span class='nw'>{e(minuto(x.minuto))}</span>")
+                  for x, q in zip(ogs.itertuples(), pp)]
             out.append([txt for _, txt in sorted(L, key=lambda z: z[0])])
         return out[0], out[1]
     try:
@@ -6152,7 +6160,7 @@ def ficha_header(r, dia: str, *, hora: str = "", ko=None, score=None, estado: st
         coach = (f"<small class='fh-co'>Entrenador: " + (f"<a class='en-a' href='#ent-{tslug(t)}'><b>{e(co)}</b></a>" if ahora_ else f"<b>{e(co)}</b>")
                  + "</small>") if co else ""
         # 13/12/2026: en un partido ya jugado, el puesto y los puntos son los de antes del partido; se dice
-        ps = (f"<small class='fh-ps'><em>{S['pos']}.º</em> {S['pts']} pts{' antes del partido' if score is not None else ''}</small>"
+        ps = (f"<small class='fh-ps'><em>{S['pos']}.º</em> {S['pts']} {'pt' if S['pts'] == 1 else 'pts'}{' antes del partido' if score is not None else ''}</small>"
               if S else "")
         gls = "<ul class='fh-gl'>" + "".join(f"<li>{FH_BAL}<span>{x}</span></li>" for x in gl) + "</ul>" if gl else ""
         return (f"<div class='fh-t {side}'>{crests.img(t, 96)}<div class='fh-tx'><a class='fh-n' href='#{tslug(t)}'><b>{nombres.doble(t)}</b></a>"
@@ -6787,7 +6795,7 @@ def _porque_apuesta(market: str, outcome: str, h: str, a: str, cm) -> str:
                 return f"{El(t)} gana más de lo que pierde: si empatan, se devuelve."
             return f"{El(t)} no pierde {_cada(1 - pl)} y el empate se devuelve."
         if market == "DOBLE" and ((outcome == "1X" and otro == h) or (outcome == "X2" and otro == a)):
-            return f"{Al(otro)} le vale el empate."
+            return f"También se cobra si {nombres.el(otro)} empata."
         if market == "DOBLE" and outcome == "12" and px == px:     # gana si no hay empate: el motivo es el empate
             return f"Hay ganador {_cada(1 - px)}."
         if market == "DOBLE" and outcome in ("1X", "X2"):      # la apuesta es el favorito o empate: se cuenta lo que cubre
@@ -7516,6 +7524,8 @@ def _enlaza_nombres(t: str, equipos) -> str:
     for n, pid in full.items():
         nombres_de.setdefault(pid, set()).update(n.split())
     todos = []      # todas las menciones, sin pisarse (los nombres largos primero); luego, la primera de cada jugador
+    for es_ in _estadios():      # «Heliodoro Rodríguez López» es un campo, no dos futbolistas (26/12/2026)
+        todos += [(m_.start(), m_.end(), None) for m_ in re.finditer(re.escape(base(es_)), plano)]
     for k in sorted(cand, key=len, reverse=True):
         for m_ in re.finditer(rf"(?<![\w]){re.escape(k)}(?![\w])", plano):
             if any(a < m_.end() and m_.start() < b for a, b, _ in todos):
@@ -7541,7 +7551,7 @@ def _enlaza_nombres(t: str, equipos) -> str:
                     if not any(a < m_.end() and m_.start() < b for a, b, _ in todos):
                         todos.append((m_.start(), m_.end(), next(iter(pids))))
     usados, tramos = set(), []
-    for a, b, pid in sorted(todos):
+    for a, b, pid in sorted((x for x in todos if x[2]), key=lambda x: x[:2]):
         if pid not in usados:
             usados.add(pid); tramos.append((a, b, pid))
     out, i = "", 0
@@ -7552,6 +7562,18 @@ def _enlaza_nombres(t: str, equipos) -> str:
     return out + e(t[i:])
 
 
+def _estadios() -> list:
+    """Los nombres de los campos de dos palabras o más, sin «Estadio»: en un texto no se enlazan a jugadores."""
+    if not _ESTADIOS:
+        from . import fotos
+        for v in fotos.STADIUM.values():
+            n = re.sub(r"^(Estadio|Estadi)( Municipal)?( de(l| la| los)?)? ", "", v[0])
+            if len(n.split()) >= 2:
+                _ESTADIOS.append(n)
+    return _ESTADIOS
+
+
+_ESTADIOS: list = []
 _BIO_ACENTOS: dict = {}
 
 
@@ -8750,8 +8772,10 @@ def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = N
         g = L["guion"]; E = g.get("esperado", {}); F = (g.get("flujo") or {}).get("S", {})
         pa = g.get("posesion_a")
         kp += _kpi("Balón", pa, (100 - pa) if pa == pa else None, lambda v: f"{v:.0f} %", home, away)
-        for col, lab, fm in (("tiros", "Tiros esperados", f1), ("xg", "Peligro esperado (xG)", f2), ("corners", "Córners esperados", f1)):
+        for col, lab, fm in (("tiros", "Tiros esperados", f1), ("corners", "Córners esperados", f1)):
             kp += _kpi(lab, E.get(home, {}).get(col), E.get(away, {}).get(col), fm, home, away)
+            if col == "tiros":   # 26/12/2026: los goles de «Cifras previstas», no el xG de la lectura (podía dar más peligro al que no es favorito)
+                kp += _kpi("Goles esperados", (E_ext or {}).get("home_goals"), (E_ext or {}).get("away_goals"), f1, home, away)
         # 13/12/2026: las cifras del mercado «Primer gol» de Todos los mercados (antes salían las de la lectura y no
         # cuadraban: 82 % aquí y 79 % allí); si no está el mercado, las de la lectura
         # 20/12/2026 (C4): «Marca primero» ya sale en «Cómo puede ir», en esta misma pestaña; la quinta cifra son los tiros a puerta
@@ -8781,9 +8805,11 @@ def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = N
     # 1 · dónde se decide
     if L:
         cards = LX.get("cruces_cards_corto" if t_dec else "cruces_cards")
-        body = (f"<div class='cx-grid'>{cards}</div>" if cards else "<p class='note'>Ninguno ataca justo por donde sufre el otro.</p>")
-        n += 1
-        out.append(cap(n, "Dónde se decide", "", body + claves_t(t_dec)))
+        body = (f"<div class='cx-grid'>{cards}</div>" if cards else "" if config.SEGUNDA else
+                "<p class='note'>Ninguno ataca justo por donde sufre el otro.</p>")
+        if body or t_dec:      # Segunda no tiene la narración de la que salen los cruces: sin previa, el bloque no sale (26/12/2026)
+            n += 1
+            out.append(cap(n, "Dónde se decide", "", body + claves_t(t_dec)))
     # 2 · cómo puede ir
     if L and LX.get("escenarios_cards"):
         vig = f"<div class='lx-vg'><b>Qué vigilar en directo</b>{LX['vigilar']}</div>" if LX.get("vigilar") else ""
@@ -8808,8 +8834,7 @@ def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = N
         out.append(cap(n, "Lo que esperamos", "", body))
     else:
         n += 1
-        out.append(cap(n, "Lo que esperamos", "", (f"<div class='kp-row' style='margin-bottom:18px'>{kp}</div>" if kp else "")
-                       + "<p class='note'>La previa sale la semana del partido.</p>"))
+        out.append(cap(n, "Lo que esperamos", "", (f"<div class='kp-row' style='margin-bottom:18px'>{kp}</div>" if kp else "")))
     # 5 · cómo juega cada uno
     if L and LX.get("momentos_body"):
         n += 1
@@ -10072,7 +10097,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     c_a = [(str(_npj), f"{_pp} en la jornada {int(cur_md)}" if cur_md == cur_md and cur_md is not None
             else f"{_pp} en la jornada")]   # 13/12/2026: dice cuál, para que no choque al elegir otra en el selector
     if not _sin_mercados():      # sin «Todos los mercados» en las fichas, la cifra prometía algo que no se ve
-        c_a.append((str(n_sel), "mercados en cada partido"))
+        c_a.append((str(n_sel), "apuestas en cada partido"))
     _ap_html = apuestas_html(res)      # 21/12/2026: el selector de jornada va en la franja de arriba, como en Jornada
     _ap_nav, _ap_cuerpo = _ap_html.split("<!--ABLOCKS-->", 1) if "<!--ABLOCKS-->" in _ap_html else ("", _ap_html)
     st_apuestas = vstage(temp_n, "Las <b>apuestas</b>", c_a, extra=_ap_nav, cls="vst-ap" if _ap_nav else "")
