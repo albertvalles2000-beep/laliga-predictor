@@ -422,10 +422,10 @@ JS_ANIMA = r"""<script>(() => {   // cuatro animaciones (25/12/2026): ver futbol
       const x = s.f.left + o.x + (nl + d.x - s.f.left - o.x) * e, y = y0 + (y1 - y0) * (i < 2 ? e : liso(tope(p * 2.5)));   // la hora sube antes: no se cruza con las casillas
       el.style.transform = 'translate(' + (x - el.offsetWidth / 2) + 'px,' + (y - el.offsetHeight / 2) + 'px) scale(' + (1 + (k - 1) * e) + ')';
     });
-    capa.nombres.forEach((el, i) => { const c = g.nom[i].c; el.style.opacity = liso(tope((p - .6) / .4));
+    capa.nombres.forEach((el, i) => { const c = g.nom[i].c; el.style.opacity = liso(tope((p - .82) / .18));
       el.style.transform = 'translate(' + (nl + c.x - el.offsetWidth / 2) + 'px,' + (s.a + g.salto + c.y - el.offsetHeight / 2) + 'px)'; });
     // la barra le hace hueco: el bloque azul aparece y las pestañas se apartan
-    const q = liso(tope((p - .3) / .5));
+    const q = liso(tope((p - .8) / .2));   // al final, cuando los escudos ya están llegando: antes se veía un hueco vacío
     s.nav.classList.toggle('an-llega', q > 0);
     [...s.nav.children].forEach(x => { if (x.classList.contains('fmini')) x.style.opacity = q; else x.style.translate = q ? g.W * q + 'px 0' : ''; });
   };
