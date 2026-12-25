@@ -530,6 +530,11 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   reloj»): en la cabecera del partido jugado, las cifras (tiros, posesión, córners, faltas, tarjetas…) se tocan y ocupan el sitio del marcador, con sus nombres.
   Se quita el reloj de 0' a 90' y sus cifras; los onces siguen, quietos, con tarjetas, goles y cambios. El mosaico (B), no.
   **No** (no se vuelve a proponer) a «Cómo llegan, en bloques».
+- **Tanda «El once, los lanzadores y la cuota»** (25/12/2026, https://claude.ai/artifact/1RtEd2qXec6Gopf6JeRLq4): **sí** a **«Tú pones la cuota»** (una regla
+  que se arrastra hasta la cuota que se busca y sale la apuesta del partido, de la más segura a la más arriesgada, con la cuota en grande;
+  sustituye a las cuatro combinadas en lista). **No** (no se vuelve a proponer) al once con las camisetas en 3D que se dan la vuelta ni a «Quién los
+  tira» como campo en 3D: «cutres y poco pros». Lo que funciona: una sola pieza sobria, letra grande y un gesto que sirve para decidir algo; nada
+  de camisetas, balones ni escenas de campo que parezcan un juguete.
 - **Guías de Emil Kowalski y Addy Osmani** (25/12/2026, aprobadas): skills de animación, gestos, estilo Apple, velocidad, accesibilidad y
   SEO en `.claude/skills/` (licencia MIT, `docs/licencias/`; sin las de iPhone nativo y React). Se usan al hacer o revisar animaciones,
   velocidad y accesibilidad. **Si una choca con lo decidido aquí (colores, letra, formato Pizarra, justificado), manda este documento.**
