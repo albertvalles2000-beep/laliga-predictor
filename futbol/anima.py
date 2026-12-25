@@ -24,6 +24,8 @@ CSS_ANIMA = """
 /* 2 · pestañas con el dedo */
 .detail > .ftab { touch-action: pan-y pinch-zoom; }
 /* 3 · la cabecera se recoge hasta la barra */
+/* los escudos pasan por delante de los nombres: se apagan antes */
+.fh.an-viaja .fh-t > :not(.cr) { opacity: var(--an-t, 1); }
 .detail > .fnav .fmini { align-self: stretch; border-right: 0; background: var(--navy, #12263a) center 38% / cover no-repeat; animation: none; }
 .detail > .fnav .fmini b, .detail > .fnav .fmini em { color: #fff; background: none; text-shadow: 0 1px 4px rgba(0,0,0,.8); }
 .detail > .fnav:not(.stuck) .fmini { display: flex; position: absolute; left: 0; top: 0; bottom: 0; visibility: hidden; z-index: 1; }
@@ -353,7 +355,9 @@ JS_ANIMA = r"""<script>(() => {   // cuatro animaciones (25/12/2026): ver futbol
   /* ---------- 3 · la cabecera se recoge hasta la barra ---------- */
   let CAB = new WeakMap(), capa = null, hecha = null, de = null, ult = null;
   const centro = (r, o) => ({ x: r.left + r.width / 2 - o.left, y: r.top + r.height / 2 - o.top, w: r.width, h: r.height });
-  function geo(fh, nav) {
+  // con la barra ya fija no está en su sitio de la página: para medir se suelta un momento (si no, tras un salto la foto salía enorme)
+  function geo(fh, nav) { nav.style.position = 'static'; try { return mideCab(fh, nav); } finally { nav.style.position = ''; } }
+  function mideCab(fh, nav) {
     const f = fh.getBoundingClientRect(), n = nav.getBoundingClientRect(), mi = nav.querySelector('.fmini'); if (!mi) return null;
     const h = fh.querySelector('.fh-t.h > .cr'), a = fh.querySelector('.fh-t.a > .cr'), t = fh.querySelector('.fh-c > .hsc, .fh-c > .mvs');
     const dst = mi.querySelectorAll(':scope > .cr, :scope > .crx'), em = mi.querySelector('em');
@@ -377,8 +381,8 @@ JS_ANIMA = r"""<script>(() => {   // cuatro animaciones (25/12/2026): ver futbol
   }
   function recoge() {   // fuera la capa y la barra como estaba
     if (capa) capa.style.display = 'none';
-    if (de) de.classList.remove('an-viaja'); de = null;
-    if (ult) { ult.classList.remove('an-llega'); [...ult.children].forEach(x => { x.style.translate = ''; x.style.opacity = ''; }); ult = null; }
+    if (de) { de.classList.remove('an-viaja'); de.style.removeProperty('--an-t'); } de = null;
+    if (ult) { ult.classList.remove('an-llega'); [...ult.children].forEach(x => { x.style.translate = ''; x.style.clipPath = ''; }); ult = null; }
   }
   function recoloca(nav) {   // al quedarse fija cambian los huecos de los botones: la raya se vuelve a poner
     const n = nav.querySelector(':scope > .mv-bar'), s = nav.querySelector(':scope > [aria-selected="true"]'); if (!n || !s) return;
@@ -389,7 +393,7 @@ JS_ANIMA = r"""<script>(() => {   // cuatro animaciones (25/12/2026): ver futbol
     for (const d of fichas) {
       if (d.hidden) continue;
       const nav = d.querySelector(':scope > .fnav'), fh = d.querySelector(':scope > .fh'); if (!nav || !fh) return null;
-      const f = fh.getBoundingClientRect(), a = abh(), fija = nav.classList.contains('stuck');
+      const f = fh.getBoundingClientRect(), a = abh(), fija = f.bottom < a + 4;   // la misma cuenta que la clase «stuck»: leída de la clase iba un cuadro por detrás y, tras un salto, la foto tapaba las pestañas
       let g = CAB.get(fh);
       if (!g && f.bottom - a < f.height + 40) { g = geo(fh, nav); if (g) CAB.set(fh, g); }
       const q = f.bottom - a - 4;   
@@ -406,14 +410,15 @@ JS_ANIMA = r"""<script>(() => {   // cuatro animaciones (25/12/2026): ver futbol
     ult = s.nav;
     if (p >= 1) {   // ya está fija: manda la barra
       if (capa) capa.style.display = 'none';
-      s.fh.classList.add('an-viaja'); de = s.fh; s.nav.classList.remove('an-llega'); [...s.nav.children].forEach(x => { x.style.translate = ''; x.style.opacity = ''; }); recoloca(s.nav); return;
+      s.fh.classList.add('an-viaja'); de = s.fh; s.nav.classList.remove('an-llega'); [...s.nav.children].forEach(x => { x.style.translate = ''; x.style.clipPath = ''; }); recoloca(s.nav); return;
     }
-    if (de && de !== s.fh) de.classList.remove('an-viaja');
+    if (de && de !== s.fh) { de.classList.remove('an-viaja'); de.style.removeProperty('--an-t'); }
     if (hecha !== s.fh) monta(s.fh, g);
-    de = s.fh; capa.style.display = ''; de.classList.add('an-viaja');
+    de = s.fh; capa.style.display = ''; de.classList.add('an-viaja'); de.style.setProperty('--an-t', 1 - tope(p * 5));
     const e = liso(p), banda = capa.firstChild;
     banda.style.width = s.f.width + 'px'; banda.style.height = g.navH + g.salto + 'px';
     banda.style.transform = 'translate(' + s.f.left + 'px,' + s.a + 'px)'; banda.style.opacity = tope(p * 3);
+    banda.style.clipPath = 'inset(0 0 ' + Math.max(0, s.a + g.navH + 4 - s.f.bottom) + 'px 0)';   // la foto no pisa nunca las pestañas
     const nl = s.f.left;
     capa.piezas.forEach((el, i) => {
       if (!el) return;
@@ -424,10 +429,10 @@ JS_ANIMA = r"""<script>(() => {   // cuatro animaciones (25/12/2026): ver futbol
     });
     capa.nombres.forEach((el, i) => { const c = g.nom[i].c; el.style.opacity = liso(tope((p - .82) / .18));
       el.style.transform = 'translate(' + (nl + c.x - el.offsetWidth / 2) + 'px,' + (s.a + g.salto + c.y - el.offsetHeight / 2) + 'px)'; });
-    // la barra le hace hueco: el bloque azul aparece y las pestañas se apartan
+    // la barra le hace hueco: el bloque azul entra desde la izquierda y empuja las pestañas
     const q = liso(tope((p - .8) / .2));   // al final, cuando los escudos ya están llegando: antes se veía un hueco vacío
     s.nav.classList.toggle('an-llega', q > 0);
-    [...s.nav.children].forEach(x => { if (x.classList.contains('fmini')) x.style.opacity = q; else x.style.translate = q ? g.W * q + 'px 0' : ''; });
+    [...s.nav.children].forEach(x => { if (x.classList.contains('fmini')) x.style.clipPath = 'inset(0 ' + (1 - q) * 100 + '% 0 0)'; else x.style.translate = q ? g.W * q + 'px 0' : ''; });
   };
   (window.__labSc = window.__labSc || []).push({ lee, pinta: pintaCab });
   const otra = () => { setTimeout(() => window.LabScroll && window.LabScroll.pide(), 80); };
