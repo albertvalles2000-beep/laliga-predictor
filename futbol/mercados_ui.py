@@ -11,6 +11,8 @@ from __future__ import annotations
 import html
 
 from . import markets as mk
+from . import tacto
+from . import teclado as tk
 
 e = html.escape
 CAP = 6   # opciones que se enseñan antes de «Ver las N»
@@ -74,8 +76,9 @@ _LUPA = ("<svg viewBox='0 0 20 20' width='20' height='20' aria-hidden='true'><ci
          "stroke='#12263a' stroke-width='2'/><path d='M13 13l5 5' stroke='#12263a' stroke-width='2.2' stroke-linecap='square'/></svg>")
 
 
-def bloque_html(cm, nm=lambda s: s) -> str:
-    """El bloque entero. `cm`: tabla de mercados del partido (market, outcome, prob); `nm`: cómo se dice un nombre."""
+def bloque_html(cm, nm=lambda s: s, partido: tuple | None = None) -> str:
+    """El bloque entero. `cm`: tabla de mercados del partido (market, outcome, prob); `nm`: cómo se dice un nombre;
+    `partido`: (local, visitante, color local, color visitante), para el teclado de marcadores."""
     d = {(a, b): v for a, b, v in zip(cm.market, cm.outcome, cm.prob)}
     cat = [m for m in mk.CATALOG if (m.key, m.outcomes[0][0]) in d]
     if not cat:
@@ -103,6 +106,12 @@ def bloque_html(cm, nm=lambda s: s) -> str:
     if "PG" in por_clave:
         pops.append(_fila(por_clave["PG"], d, nm))
 
+    teclas = tk.bloque(d, *partido) if partido else ""
+    if teclas:   # las filas que el teclado ya cuenta se esconden mientras está montado
+        cubre = {nm(por_clave[k].name) for k in ("1X2", "DOBLE", "BTTS", "TOT2.5") if k in por_clave} | {"Marcador más probable"}
+        pops = [p.replace("class='mk-r'", "class='mk-r mk-tk'", 1) if any(f"<div class='mk-n'>{e(n)}" in p for n in cubre) else p
+                for p in pops]
+
     hay_raro = any(not mk.in_bet365(m.key) for m in cat)
     nombres_f = list(fams)
     chips = "<button type='button' class='mk-chip on' data-fam='' aria-pressed='true'>Populares</button>" + "".join(
@@ -123,7 +132,7 @@ def bloque_html(cm, nm=lambda s: s) -> str:
         f"<button type='button' class='mk-clr' aria-label='Borrar la búsqueda' hidden>×</button></div>"
         f"<div class='mk-chips' role='group' aria-label='Familias de mercados'>{chips}</div>"
         f"<p class='mk-hh mk-pie' role='status' aria-live='polite' hidden></p>"
-        f"<div class='mk-pop'><h4 class='mk-hh'>Las que más se buscan</h4>{''.join(pops)}</div>"
+        f"<div class='mk-pop'><h4 class='mk-hh'>Las que más se buscan</h4>{teclas}{''.join(pops)}</div>"
         f"<div class='mk-fams'>{''.join(plegables)}</div>"
         f"{leyenda}</div>")
 
@@ -134,7 +143,7 @@ CSS = """
 .mk-sbox { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 10px 0 14px; background: #fff; box-shadow: 0 2px 8px rgba(18,38,58,.14), 0 0 0 1px #e3e9f0; margin-bottom: 12px; }
 .mk-sbox:focus-within { box-shadow: 0 2px 8px rgba(18,38,58,.14), 0 0 0 2px #12263a; }
 .mk-sbox svg { flex: none; }
-.mk-sbox .mk-q { flex: 1; min-width: 0; height: 50px; border: 0; outline: 0; background: transparent; font: 600 16px "Libre Franklin", Arial, sans-serif; color: #12263a; padding: 0; border-radius: 0; -webkit-appearance: none; appearance: none; }
+.mk-sbox .mk-q { flex: 1; min-width: 0; width: 0; height: 50px; border: 0; outline: 0; background: transparent; font: 600 16px "Libre Franklin", Arial, sans-serif; color: #12263a; padding: 0; border-radius: 0; -webkit-appearance: none; appearance: none; }
 .mk-sbox .mk-q::placeholder { color: #6b7886; font-weight: 400; opacity: 1; }
 .mk-sbox .mk-q::-webkit-search-cancel-button { display: none; }
 .mk-sbox .mk-clr { flex: none; border: 0; border-radius: 0; background: #f3f6fa; width: 36px; height: 36px; font: 400 22px/1 sans-serif; color: #12263a; cursor: pointer; padding: 0; transition: background-color .15s; }
@@ -180,7 +189,7 @@ details.mkf[open] > .mk-body { animation: mk-in .22s ease-out backwards; }
   .mk-sbox .mk-clr { width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { details.mkf[open] > .mk-body { animation: none; } .mk-box * { transition: none !important; } }
-"""
+""" + tk.CSS
 
 JS = r"""<script>
 (() => {   // «Todos los mercados»: etiquetas, buscador y plegables; por delegación y solo dentro de la ficha abierta
@@ -247,4 +256,4 @@ JS = r"""<script>
     r.querySelector(".mk-cap") && (r.querySelector(".mk-cap").hidden = abre);
   });
 })();
-</script>"""
+</script>""" + tk.JS + tacto.CARGADOR

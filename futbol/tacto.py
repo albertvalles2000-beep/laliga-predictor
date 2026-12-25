@@ -111,8 +111,9 @@ def copiar(carpeta, pagina: str, ligaf: bool = False) -> None:
     out = Path(carpeta) / "tacto"
     out.mkdir(parents=True, exist_ok=True)
     tiros = "class='mtc' data-t=" in pagina      # el mapa de tiros en 3D, solo donde hay mapa (Primera)
+    three = tiros or "data-tacto='teclas'" in pagina     # el teclado de marcadores también usa three.js (y Segunda no tiene mapa)
     for f in [*JS_DIR.glob("*.js"), *JS_DIR.glob("*.jpg")]:
-        if tiros or f.name not in SOLO_TIROS:
+        if tiros or f.name not in SOLO_TIROS or (three and f.name == "three.min.js"):
             shutil.copy2(f, out / f.name)
     for n in set(re.findall(r"tacto/([\w-]+\.webp)", pagina)):
         f = _dir(ligaf) / n
@@ -130,7 +131,7 @@ _V = hashlib.md5(b"".join(f.read_bytes() for f in sorted([*JS_DIR.glob("*.js"), 
 CARGADOR = (f"<script data-v='{_V}'>" "(()=>{if(!window.LabTacto){const c={},trae=s=>c[s]||(c[s]=new Promise((si,no)=>{const x=document.createElement('script');"
             "x.src='tacto/'+s+'.js';x.onload=si;x.onerror=()=>{delete c[s];no()};document.head.appendChild(x)}));"
             "const io=new IntersectionObserver(es=>es.forEach(v=>{if(!v.isIntersecting)return;const el=v.target,k=el.dataset.tacto;io.unobserve(el);"
-            "trae('comun').then(()=>trae(k)).then(()=>Tacto[k](el))}),{rootMargin:'600px'});"
+            "trae('comun').then(()=>trae(k)).then(()=>Tacto[k](el)).catch(()=>el.dispatchEvent(new CustomEvent('tacto-error',{bubbles:true})))}),{rootMargin:'600px'});"
             "window.LabTacto=r=>r.querySelectorAll('[data-tacto]').forEach(el=>{if(!el._tc){el._tc=1;io.observe(el)}});"
             "(window.__secIni=window.__secIni||[]).push(window.LabTacto)}window.LabTacto(document)})()</script>")
 

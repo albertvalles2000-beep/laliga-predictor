@@ -8133,7 +8133,7 @@ def match_views(res) -> tuple[str, str]:
     {f'<div class="panel"><h3>Jugadores</h3>{ph}{_pleg("Ver todos los jugadores", ph_full)}</div>' if ph_full else ''}
   </div>
   <div class="ftab" data-ft="mercados" hidden>
-    {_mkui.bloque_html(cm, _nm_mk)}
+    {_mkui.bloque_html(cm, _nm_mk, (r.home, r.away, *colores_partido(r.home, r.away)))}
     {cifras_previstas_html(r, ps_, _E)}
     {_af.cruce_html(r.home, r.away, _E, ps=ps_)}
     {_qt.html(r, jl)}
