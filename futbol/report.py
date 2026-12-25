@@ -673,6 +673,7 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
    sola columna con `order` */
 @media (max-width: 960px) {
   .jgrid { display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
+  .wrap > *, #inicio > .view, .jgrid { min-width: 0; }   /* la tira de «Así fue la jornada» ensanchaba la página en tabletas (25/12/2026) */
   .jgrid > .jmain, .jgrid > .jside, .jgrid #jornadas, .jgrid .jd:not([hidden]) { display: contents; }
   .jgrid .jd > *, .jgrid .jside > * { margin-top: 0 !important; margin-bottom: 0 !important; min-width: 0; }
   .jgrid .jd .ph-hero { order: 1; } .jgrid .jd .st-pl { order: 2; } .jgrid .jd > .potd { order: 3; } .jgrid .jd > .jdays { order: 4; } .jgrid .jd > .jx-ext { order: 5; }
