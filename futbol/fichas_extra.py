@@ -2410,7 +2410,7 @@ JS = r"""<script>
       h += plegar(mapaTiros(fx.t), 'Ver el mapa de tiros', `${mil(tt)} ${tt === 1 ? 'tiro' : 'tiros'}, ${gg} ${gg === 1 ? 'gol' : 'goles'}; el ${Math.round(100 * gg / tt)} % acaba en gol.`);
       // 17/12/2026: en la ficha de jugador también se compara con otro jugador (el mapa C de Equipos); hasta que llegan los
       // tiros de la liga se ve el mapa de siempre
-      if (fx.m && window.MtcMira) h = h.replace(/<div class="fe-mt">([\s\S]*)<\/div>(<\/div><\/details><\/section>)$/, (_, d, cola) => `<div class="mtc" data-t="${esc(fx.m[0])}" data-j="${esc(fx.m[1])}"><div class="fe-mt">${d}</div></div>${cola}`);
+      if (fx.m && window.LabTacto) h = h.replace(/<div class="fe-mt">([\s\S]*)<\/div>(<\/div><\/details><\/section>)$/, (_, d, cola) => `<div class="mtc" data-t="${esc(fx.m[0])}" data-j="${esc(fx.m[1])}" data-tacto="tiros"><div class="fe-mt">${d}</div></div>${cola}`);
     }
     if (fx.c && fx.c[1] > 0) h += `<section class="axc fe-cp"><header class="axc-h"><h3>Comparar con otro jugador</h3></header><p class="pl-res fe-cp-res">Elige a otro ${fx.k ? 'portero' : 'jugador'} de la liga y mira en qué cifras gana cada uno.</p><details class="pl-dd pl-s"><summary>Ver el comparador</summary><div class="pl-in">
       <div class="fe-pk"><div class="fe-pk-a">${esc(J.n)}</div><span>VS</span><div class="fe-pk-b"><input type="search" placeholder="Busca un ${fx.k ? 'portero' : 'jugador'} de la liga" aria-label="Jugador con el que comparar" autocomplete="off"><div class="fe-sug" hidden></div></div></div>
@@ -2420,7 +2420,7 @@ JS = r"""<script>
     // 21/12/2026 (P23): después de «Sus últimos partidos» (Cabecera, Cifras, 30 segundos, Últimos partidos, Cómo marca, Mapa de tiros, Comparar…)
     (ax.querySelector('.jp-par') || hero).insertAdjacentHTML('afterend', h);
     vigila(host);
-    if (window.MtcMira) window.MtcMira(host);
+    if (window.LabTacto) window.LabTacto(host);
     if (fx.c) { try { comparador(id, J, host, (await cargar()).j); } catch (e) {} }
   }
   window.LabFx = {jugador, vigila};
