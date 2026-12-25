@@ -506,7 +506,9 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   temporada con el dedo: https://claude.ai/artifact/G4qhjR9PrS4NzDcyzMdXoo): «van por aquí, pero no es que añadamos funciones, sino que las
   modifiquemos y que la experiencia sea mejor». Ese es el nivel (nítido, se toca, física de verdad) y se aplica **sustituyendo** lo que hay:
   el choque, por el comparador de equipos; la temporada con el dedo, por «La liga jornada a jornada». Sin apartados nuevos. Lo pesado se
-  carga solo al abrirlo. Boceto de la ficha jugada con chapas y del mapa de tiros: https://claude.ai/artifact/J4BiZ58uXa5m213dzgdUjd.
+  carga solo al abrirlo. Boceto del mapa de tiros
+  en 3D, **aprobado** (sustituye al mapa de tiros): https://claude.ai/artifact/J4BiZ58uXa5m213dzgdUjd. **No** a la ficha jugada con chapas
+  de botella («no me convence la estética de las chapas»): no se vuelve a proponer con chapas.
 - **Guías de Emil Kowalski y Addy Osmani** (25/12/2026, aprobadas): skills de animación, gestos, estilo Apple, velocidad, accesibilidad y
   SEO en `.claude/skills/` (licencia MIT, `docs/licencias/`; sin las de iPhone nativo y React). Se usan al hacer o revisar animaciones,
   velocidad y accesibilidad. **Si una choca con lo decidido aquí (colores, letra, formato Pizarra, justificado), manda este documento.**
