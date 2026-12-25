@@ -509,6 +509,10 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   carga solo al abrirlo. Boceto del mapa de tiros
   en 3D, **aprobado** (sustituye al mapa de tiros): https://claude.ai/artifact/J4BiZ58uXa5m213dzgdUjd. **No** a la ficha jugada con chapas
   de botella («no me convence la estética de las chapas»): no se vuelve a proponer con chapas.
+- **Cuatro ideas para lo que ya hay** (25/12/2026, https://claude.ai/artifact/XN9thYrJMZCG3GchoETcud): la **pizarra de tiza** para la ficha
+  jugada «sigue sin convencerme, pero vamos bien encaminados»; el **teclado de marcadores** para los mercados «me mola pero no sé si se
+  entiende mucho» (se simplifica y se le enseña otra vez); **no** al dial de radio para la jornada ni a España en relieve con los viajes:
+  «son aspectos que ahora mismo no tienen mucho protagonismo». Lo nuevo va en lo que más se usa: ficha del partido, jornada y apuestas.
 - **Guías de Emil Kowalski y Addy Osmani** (25/12/2026, aprobadas): skills de animación, gestos, estilo Apple, velocidad, accesibilidad y
   SEO en `.claude/skills/` (licencia MIT, `docs/licencias/`; sin las de iPhone nativo y React). Se usan al hacer o revisar animaciones,
   velocidad y accesibilidad. **Si una choca con lo decidido aquí (colores, letra, formato Pizarra, justificado), manda este documento.**
