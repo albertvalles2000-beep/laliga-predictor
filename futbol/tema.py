@@ -18,7 +18,7 @@ import colorsys
 import os
 import re
 
-from . import anima, fondo
+from . import anima, fondo, premium
 
 # letra «Prensa» (13/12/2026, elegida entre Deportiva, Prensa y Contundente): Libre Franklin para todo lo que no es texto
 # largo y, para leer (previas, crónicas, «Cómo fue»), IBM Plex Sans desde el 14/12/2026 (antes Source Serif 4); titulares en Anton
@@ -1399,14 +1399,14 @@ def aplicar(html: str, oficial: bool = False) -> str:
     if os.environ.get("TEMA_CRUDO"):      # para probar el tema sobre la página sin tratar
         return html
     # sin idioma declarado el navegador no parte palabras y el justificado deja huecos enormes en columnas estrechas (14/12/2026)
-    extra = "<script>document.documentElement.lang='es'</script>" + FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_PIZARRA + fondo.CSS_FONDO}{CSS}{CSS_MOV}{CSS_NAV}{CSS_RACHA}{'' if oficial else CSS_DD}{'' if oficial else CSS_COHER}{'' if oficial else anima.CSS_ANIMA}</style>"
+    extra = "<script>document.documentElement.lang='es'</script>" + FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_PIZARRA + fondo.CSS_FONDO}{CSS}{CSS_MOV}{CSS_NAV}{CSS_RACHA}{'' if oficial else CSS_DD}{'' if oficial else CSS_COHER}{'' if oficial else anima.CSS_ANIMA + premium.CSS_PREMIUM}{premium.CSS_TELON}</style>" + premium.JS_TELON
     if "</head>" in html:
         html = html.replace("</head>", extra + "</head>", 1)
     elif "</style>" in html:      # las páginas no llevan <head>: justo detrás de la hoja de estilos principal
         html = html.replace("</style>", "</style>" + extra, 1)
     else:
         html = extra + html
-    js = JS + JS_BARRA + JS_ABRE + JS_MOV + JS_NAV + JS_RACHA + ('' if oficial else JS_DD + anima.JS_ANIMA)
+    js = JS + JS_BARRA + JS_ABRE + JS_MOV + JS_NAV + JS_RACHA + ('' if oficial else JS_DD + anima.JS_ANIMA + premium.JS_PREMIUM)
     return html.replace("</body>", js + "</body>", 1) if "</body>" in html else html + js
 
 
