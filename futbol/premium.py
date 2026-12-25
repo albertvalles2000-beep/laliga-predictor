@@ -1,9 +1,10 @@
-"""Cuatro bocetos aprobados (25/12/2026), portados de «Ideas premium». Los incluye `tema.aplicar`:
+"""Tres bocetos aprobados (25/12/2026), portados de «Ideas premium». Los incluye `tema.aplicar`:
 
-  7. «Los resultados se apilan»: las crónicas de la Portada se apilan al bajar;
   8. «El texto se enciende al leer»: el arranque de «El partido en 30 segundos» y la frase destacada de previas y crónicas;
   9. «Las historias en un cubo»: la previa y la jornada en historias (el gancho está en fichas_extra.historias);
   11. «El telón entre ligas»: al cambiar de página desde la barra y los accesos de la Portada (también en la Quiniela).
+
+El 7, «Los resultados se apilan», se quitó el mismo día: no se integraba bien en la Portada (más estrecho que el resto y con un hueco vacío).
 
 Solo se mueven `transform` y `opacity` (el telón, además, su corte con `clip-path`). Todo se puede interrumpir y con
 prefers-reduced-motion no se mueve nada."""
@@ -71,25 +72,6 @@ JS_TELON = r"""<script>(() => {   // el telón entre ligas: ver futbol/premium.p
 })();</script>"""
 
 CSS_PREMIUM = """
-/* 7 · los resultados se apilan */
-.pr-mazo { position: relative; margin: 0 auto; max-width: 1000px; }
-.pr-mesa { position: sticky; clip-path: inset(-30px -20px 0 -20px); }
-.pr-k { position: absolute; left: 0; right: 0; top: 0; transform-origin: 50% 0; box-shadow: 0 -14px 34px -18px rgba(10,24,38,.7); }
-.pr-k > .kr { height: var(--pr-h, auto); box-sizing: border-box; }
-.pr-k > .kr:hover { transform: none; }
-.pr-k > .pr-velo { position: absolute; inset: 0; background: #0a1826; opacity: 0; pointer-events: none; z-index: 3; }
-.pr-k > .stw { background: var(--bg, #d3dde7); height: var(--pr-h, auto); }
-.pr-k .strip.krs { height: 100%; padding: 0; box-sizing: border-box; grid-template-rows: none; }
-.pr-k .strip.krs > .kr { grid-row: auto; grid-template-rows: auto auto 1fr auto; }
-.pr-k .strip.krs > .kr:hover { transform: none; }
-.pr-mazo + .rgrid { margin-top: 18px; }
-@media (min-width: 900px) {
-  .pr-k .strip.krs { grid-auto-columns: 100%; }
-  .pr-k .kr, .pr-k .strip.krs > .kr { grid-template-columns: 400px minmax(0, 1fr); grid-template-rows: auto auto 1fr; }
-  .pr-k .kr-top { grid-column: 1; grid-row: 1 / -1; align-content: center; }
-  .pr-k .kr-ds, .pr-k .kr-t, .pr-k .kr-go { grid-column: 2; padding-left: 26px; padding-right: 26px; }
-  .pr-k .kr-go { padding-top: 18px; }
-}
 /* 9 · las historias en un cubo */
 .fe-st-ph, .fe-st-ph > .fe-st-s, .fe-st-tap button { touch-action: pan-y; }
 .fe-st-ph > .fe-st-s.pr-cara { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
@@ -99,7 +81,7 @@ CSS_PREMIUM = """
 .fe-st-ph.pr-gira > .fe-st-s { z-index: 1; }
 """
 
-JS_PREMIUM = r"""<script>(() => {   // 7, 8 y 9 de «Ideas premium»: ver futbol/premium.py
+JS_PREMIUM = r"""<script>(() => {   // 8 y 9 de «Ideas premium»: ver futbol/premium.py
   const QUIETO = matchMedia('(prefers-reduced-motion: reduce)');
   const cl = x => Math.max(0, Math.min(1, x));
 
@@ -231,89 +213,6 @@ JS_PREMIUM = r"""<script>(() => {   // 7, 8 y 9 de «Ideas premium»: ver futbol
   texto(document); (window.__secIni = window.__secIni || []).push(texto);
   addEventListener('hashchange', () => setTimeout(() => { if (io8 && !QUIETO.matches) document.querySelectorAll(PLAN).forEach(mira); }, 450));
   addEventListener('scroll', pide8, { passive: true }); addEventListener('resize', pide8);
-
-  /* ---------- 7 · los resultados se apilan ---------- */
-  const M = [];
-  const sel = () => document.getElementById('lgsel');
-  function mazo(stw) {
-    const strip = stw.querySelector('.strip.krs'), K = strip ? [...strip.children] : [];
-    if (K.length < 3) return;
-    const caja = document.createElement('div'), mesa = document.createElement('div'); caja.className = 'pr-mazo'; mesa.className = 'pr-mesa';
-    caja.appendChild(mesa);
-    const m = { stw, strip, K, caja, mesa, L: [], puesto: false, alto: 0, T: 0, pila: 0, top: 0, u: '' };
-    M.push(m);
-    caja.addEventListener('focusin', ev => {   // con el teclado, la tarjeta enfocada sube a su sitio
-      const i = m.L.findIndex(c => c.contains(ev.target)); if (i < 0 || !ev.target.matches(':focus-visible')) return;
-      m.mesa.scrollTop = m.mesa.scrollLeft = 0;
-      scrollTo({ top: caja.getBoundingClientRect().top + scrollY - m.top + m.T * i / (m.L.length - 1), behavior: 'instant' });
-    });
-  }
-  // como mucho cinco pisos: las cuatro primeras sueltas y, si hay más, el último es la fila de siempre con el resto
-  function monta7(m) {
-    if (m.puesto) return;
-    m.puesto = true; m.alto = m.stw.offsetHeight; m.stw.before(m.caja);
-    const capa = x => { const d = m.mesa.appendChild(document.createElement('div')); d.className = 'pr-k'; d.appendChild(x);
-      const v = d.appendChild(document.createElement('i')); v.className = 'pr-velo'; return d; };
-    const n = m.K.length;
-    m.L = (n > 5 ? m.K.slice(0, 4) : m.K).map(capa);
-    if (n > 5) m.L.push(capa(m.stw)); else m.stw.remove();
-  }
-  function quita7(m) {
-    if (!m.puesto) return;
-    m.puesto = false; m.caja.before(m.stw); m.strip.prepend(...m.K.slice(0, m.K.length > 5 ? 4 : m.K.length));
-    m.caja.remove(); m.mesa.textContent = ''; m.L = [];
-  }
-  const arriba = () => { const s = sel(); return s ? (parseFloat(s.style.getPropertyValue('--ab')) || 0) + s.offsetHeight + 8 : 8; };
-  function mide() {
-    const vh = innerHeight;
-    M.forEach(m => {
-      if (!(m.puesto ? m.caja : m.stw).getClientRects().length) return;
-      monta7(m);
-      m.caja.style.setProperty('--pr-h', 'auto');
-      const H = Math.ceil(Math.max(...m.L.map(c => c.firstChild.offsetHeight))), n = m.L.length;
-      m.caja.style.setProperty('--pr-h', H + 'px');
-      m.pila = H + 14 * (n - 1);
-      // la Portada no crece más de media pantalla frente a la fila de siempre
-      m.T = Math.max(0, Math.min((n - 1) * 130, Math.floor(vh * .5 - (m.pila - m.alto) - 8)));
-      // si la pila no cabe en la pantalla (móvil muy bajo o apaisado), se queda la fila de siempre
-      if (m.pila + arriba() > vh || m.T < 80) { quita7(m); return; }
-      m.mesa.style.height = m.pila + 'px'; m.caja.style.height = m.pila + m.T + 'px'; m.u = '';
-    });
-    M.forEach(m => m.strip.dispatchEvent(new Event('scroll')));   // las flechas de la fila, al día
-    pinta();
-  }
-  let raf7 = 0;
-  function pinta() {
-    raf7 = 0;
-    M.forEach(m => {
-      if (!m.puesto || !m.caja.getClientRects().length) return;
-      const r = m.caja.getBoundingClientRect();
-      if (r.top > innerHeight || r.bottom < 0) return;
-      m.top = arriba();
-      const f = cl((m.top - r.top) / m.T) * (m.L.length - 1), clave = m.top + '|' + f.toFixed(3);
-      if (clave === m.u) return; m.u = clave;
-      m.mesa.style.top = m.top + 'px';
-      const q = m.L.map((c, i) => i ? cl(f - i + 1) : 1);
-      let tapan = 0;
-      for (let i = m.L.length - 1; i >= 0; i--) {
-        const y = i * 14 + (1 - q[i]) * (m.pila - i * 14 + 40);   // esperando, justo por debajo (lo tapa el recorte)
-        m.L[i].style.transform = 'translateY(' + y + 'px)' + (tapan ? ' scale(' + (1 - tapan * .022) + ')' : '');
-                m.L[i].lastChild.style.opacity = Math.min(.45, tapan * .2);
-        tapan += q[i];
-      }
-    });
-  }
-  const pide7 = () => { if (!raf7) raf7 = requestAnimationFrame(pinta); };
-  if (!QUIETO.matches) {
-    document.querySelectorAll('.lgb.rc > .stw').forEach(mazo);
-    if (M.length) {
-      addEventListener('scroll', pide7, { passive: true });
-      let w = 0;
-      addEventListener('resize', () => { cancelAnimationFrame(w); w = requestAnimationFrame(mide); });
-      addEventListener('load', mide); if (document.fonts) document.fonts.ready.then(mide);
-      mide();
-    }
-  }
 })();</script>"""
 
 
