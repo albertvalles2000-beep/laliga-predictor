@@ -326,6 +326,7 @@ html.ab-min .ab-mini { display: flex !important; animation: ab-mini .25s ease; }
 .appbar .lg-switch a:hover { color: #fff !important; background: rgba(255,255,255,.06); }
 .appbar .lg-switch a:hover::after, .appbar .lg-switch .lg-on::after { transform: skewX(-24deg) scaleX(1); }
 .appbar .lg-switch .lg-on { color: #fff !important; }
+@media (min-width: 761px) and (max-width: 900px) { .appbar .lg-switch a, .appbar .lg-switch span { padding: 0 9px !important; letter-spacing: .08em !important; } .appbar .lg-switch a::after, .appbar .lg-switch .lg-on::after { left: 9px; right: 9px; } }   /* en tableta «Quiniela» se cortaba (25/12/2026) */
 html.lb-pt .appbar { position: fixed; left: 0; right: 0; top: 0; z-index: 30; transform: translateY(-105%); }
 html.lb-pt.lb-on .appbar { transform: none; box-shadow: 0 10px 22px -16px rgba(8,18,30,.7); }
 .brand-pt { cursor: pointer; }

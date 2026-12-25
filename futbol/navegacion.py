@@ -80,6 +80,7 @@ def build(matches: pd.DataFrame, fichas: set) -> tuple[str, str]:
 
 
 CSS = """
+.re-c { margin-left: 8px; min-height: 44px; padding: 0 16px; border: 0; background: var(--navy, #12263a); color: #fff; font: 700 13px var(--display); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; box-shadow: inset 0 -3px 0 #f0b23e; }
 .tu { margin: -14px 0 14px; }
 #tu-eq:not([hidden]) ~ .view > .vst:first-child { margin-top: 0; }   /* la cabecera de la pestaña sube bajo la barra; con la franja, no */
 .tu-on { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 14px; align-items: center; background: var(--navy, #12263a); color: #fff;
@@ -110,7 +111,8 @@ a.tu-pr:hover { background: rgba(255,255,255,.08); box-shadow: 0 8px 18px -10px 
 .tu-l::before { content: ""; width: 7px; height: 16px; background: var(--ambar, #f0b23e); transform: skewX(-16deg); }
 .tu-s { font: 700 14px var(--display); padding: 7px 10px; border: 0; border-radius: 4px; background: var(--surface-2, #f1f4f8); color: var(--navy, #12263a); cursor: pointer; max-width: 100%; }
 .tu-s:hover { box-shadow: 0 3px 10px -4px rgba(18,38,58,.45); }
-.tu-x { margin-left: auto; border: 0; background: transparent; color: var(--muted, #5a6673); font-size: 22px; line-height: 1; cursor: pointer; padding: 0 4px; }
+select.tu-s { min-width: 0; flex: 0 1 auto; }   /* en un móvil de 360 px la franja era más ancha que la pantalla (25/12/2026) */
+.tu-x { flex: none; margin-left: auto; border: 0; background: transparent; color: var(--muted, #5a6673); font-size: 22px; line-height: 1; cursor: pointer; padding: 0 4px; }
 @media (prefers-reduced-motion: no-preference) {
   .tu-on.tu-in { animation: tu-in .45s cubic-bezier(.2,.8,.2,1) backwards; }
   .tu-on.tu-in .fm i { animation: tu-chip .35s cubic-bezier(.3,1.4,.5,1) backwards; animation-delay: calc(.25s + var(--i, 0) * 70ms); }

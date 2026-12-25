@@ -858,11 +858,11 @@ VISOR_JS = r"""
 (() => {
   // Ficha de jugador: se carga jugadores/<temporada>.json solo al abrir una (#j/<id>)
   let datos = null;
-  const cargar = () => datos = datos || fetch("jugadores/" + window.LAB_TEMPORADA + ".json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  const cargar = () => datos = datos || window.LabDatos("jugadores/" + window.LAB_TEMPORADA + ".json")
     .then(d => {   // escudos de los clubes de las trayectorias (los de fuera de LaLiga no vienen en la página)
       if (d.bd) { const st = document.createElement("style"); st.textContent = Object.entries(d.bd).map(([k, v]) => `.bdr-${k}{background-image:url(${v})}`).join(""); document.head.appendChild(st); }
       if (d.cr) { const st = document.createElement("style"); st.textContent = Object.entries(d.cr).map(([k, v]) => `.crx-${k}{background-image:url(${v})}`).join(""); document.head.appendChild(st); }
-      return d; });
+      return d; }).catch(e => { datos = null; throw e; });   // el fallo no se guarda: la próxima ficha lo vuelve a intentar
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   const cr = (c, s) => c ? `<i class="cr crx crx-${c}" style="--s:${s}px" aria-hidden="true"></i>` : "";
   const fd = d => { const [y, m, dd] = d.split("-"); return `${dd}/${m}/${y.slice(2)}`; };
@@ -890,7 +890,7 @@ VISOR_JS = r"""
     try {
       const J = (await cargar()).j;
       sec.querySelectorAll(".cara[data-p]").forEach(el => { const x = J[el.dataset.p]; if (x && x.f) { el.style.backgroundImage = `url(${x.f})`; el.title = "Foto: " + (x.fc || "Wikimedia Commons"); } });
-    } catch (e) {}
+    } catch (e) { delete sec.dataset.caras; }
   }
   window.addEventListener("hashchange", carasEquipo);
   setTimeout(carasEquipo, 400);
@@ -899,7 +899,10 @@ VISOR_JS = r"""
     host.innerHTML = "<p class='note'>Cargando la ficha…</p>";
     const aviso = txt => { host.innerHTML = `<a class="back" href="#v-equipos"><i class="fl">←</i> Todos los equipos</a><p class="note">${txt}</p>`; if (window.LabVuelta) window.LabVuelta(host); };
     let J;
-    try { J = (await cargar()).j[id]; } catch (e) { if (host._t === turno) aviso("No se pudo cargar la ficha."); return; }
+    try { J = (await cargar()).j[id]; } catch (e) { if (host._t === turno) {
+      aviso("No se ha podido cargar la ficha. Puede ser la conexión. <button type='button' class='re-c'>Volver a intentarlo</button>");
+      const b = host.querySelector(".re-c"); if (b) b.onclick = () => open(id, host);
+    } return; }
     if (host._t !== turno) return;
     if (!J) { aviso("No tenemos datos de este jugador."); return; }
     const act = J.tr.filter(r => r.t === J.tr[0].t);

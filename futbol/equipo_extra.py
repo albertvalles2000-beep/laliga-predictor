@@ -672,6 +672,7 @@ CSS = """
 .ee-tc > p.note { margin: 0; padding: 6px 18px 16px; }   /* el pie, con aire respecto a los bordes de la caja (21/12/2026) */
 .ee-t2 th:first-child { background: transparent; } .ee-t2 tbody th { text-align: left; font-weight: 600; padding: 8px; border-bottom: 1px solid #e3e9ef; color: #12263a; }
 .ee-t2 td { font: 400 17px var(--titular, "Anton", sans-serif); }
+@media (max-width: 480px) { .ee-t2 thead th { white-space: normal; letter-spacing: .03em; } .ee-t2 td, .ee-t2 tbody th { padding: 8px 6px; } }
 .ee-te tbody th { text-align: left; padding: 9px 8px; border-bottom: 1px solid #e3e9ef; font-weight: 600; color: #12263a; } .ee-te tbody th small { display: block; font: 500 11.5px var(--display, sans-serif); color: var(--muted, #5a6673); }
 .ee-te thead th:first-child { background: transparent; } .ee-te td { font: 400 17px var(--titular, "Anton", sans-serif); }
 .ee-te .V { color: #2e7d4f; } .ee-te .E { color: #5d6975; } .ee-te .D { color: #b3362b; } .ee-te thead th.V, .ee-te thead th.E, .ee-te thead th.D { color: #fff; }

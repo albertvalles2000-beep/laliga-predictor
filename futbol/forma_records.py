@@ -299,7 +299,7 @@ CSS = """
 .fm-n { display: block; padding: 6px 0; text-align: center; font: 700 13px/1 var(--display); font-variant-numeric: tabular-nums; cursor: default; }
 .fm-n.n9 { background: #14532d; color: #fff; } .fm-n.n8 { background: #1e7a3c; color: #fff; } .fm-n.n7 { background: #cfe5d6; color: #14361f; }
 .fm-n.n6 { background: #e9eef3; color: #12263a; } .fm-n.n5 { background: #f1cfca; color: #6b1d16; }
-.fm-list { display: grid; }
+.fm-list { display: grid; grid-template-columns: minmax(0, 1fr); }
 .fm-r { display: grid; grid-template-columns: 34px 22px minmax(0, 1fr) auto 58px; gap: 4px 10px; align-items: center; padding: 8px 14px; border-top: 1px solid #edf0f3; }
 .fm-pos { justify-self: start; background: #f0b23e; color: #12263a; font: 700 11.5px/1 var(--display); letter-spacing: .04em; padding: 5px 0; min-width: 30px; text-align: center; }
 .fm-nm { min-width: 0; display: grid; gap: 1px; }

@@ -3057,18 +3057,19 @@ EQ_JS = r"""<script>
 DEST_JS = r"""<script>
 (() => {
   const NO = /^(Si|Pero|Y|Aunque|Eso|Esto|Ahí|Así|O)\b/;
+  // en frases sin «mirar atrás» en la expresión: un iPhone anterior a iOS 16.4 no la entiende y se perdía el bloque entero (25/12/2026)
+  const trozos = t => t.replace(/([.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/g, '$1\u0001').split('\u0001');
   // sin la etiqueta de delante («Resultado:») ni lo que va entre paréntesis («(27')»); con un % solo si no habla de quién gana
-  const frases = t => t.replace(/\s+/g, ' ').replace(/^\s*[A-Za-zÁÉÍÓÚáéíóúñ ]{3,20}:\s*/, '').replace(/\s*\([^)]*\)/g, '')
-    .split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/).map(x => x.trim())
+  const frases = t => trozos(t.replace(/\s+/g, ' ').replace(/^\s*[A-Za-zÁÉÍÓÚáéíóúñ ]{3,20}:\s*/, '').replace(/\s*\([^)]*\)/g, ''))
+    .map(x => x.trim())
     .filter(x => x.length >= 60 && x.length <= 150 && !/«|»|:|;/.test(x) && !(/%/.test(x) && /ganar|gana |probab|opciones|favorit/.test(x)) && !NO.test(x));
   // 20/12/2026 (C15): en la crónica, la frase destacada no es la que abre la crónica ni una que ya esté en «Cómo fue»: sale de más abajo
   const norm = t => t.replace(/\s+/g, ' ').replace(/\s*\([^)]*\)/g, '').replace(/[.!?]+$/, '').trim().toLowerCase();
-  const TROZOS = /(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/;
   const yaVisto = cont => {
     const s = new Set(), d = cont.closest('.detail');
-    if (d) d.querySelectorAll('.cf-t').forEach(p => p.textContent.replace(/\s+/g, ' ').split(TROZOS).forEach(x => s.add(norm(x))));
+    if (d) d.querySelectorAll('.cf-t').forEach(p => trozos(p.textContent.replace(/\s+/g, ' ')).forEach(x => s.add(norm(x))));
     const p0 = cont.querySelector(':scope > p:not(.verdict):not(.note)');
-    if (p0) s.add(norm(p0.textContent.replace(/\s+/g, ' ').replace(/^\s*[A-Za-zÁÉÍÓÚáéíóúñ ]{3,20}:\s*/, '').split(TROZOS)[0]));
+    if (p0) s.add(norm(trozos(p0.textContent.replace(/\s+/g, ' ').replace(/^\s*[A-Za-zÁÉÍÓÚáéíóúñ ]{3,20}:\s*/, ''))[0]));
     return s;
   };
   const destaca = (cont, sel, min = 4, excl = null) => {

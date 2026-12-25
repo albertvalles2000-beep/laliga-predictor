@@ -38,6 +38,7 @@ html::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--c
 @supports selector(:has(a)) {
   .vst ~ .ad > .sub-h h2, .vst ~ .ad > section > .sub-h h2, .vst ~ #t-acaba .sub-h h2, #como-acaba > section:first-of-type > .sub-h h2, .pz-h b { color: #fff !important; }
   .vst ~ #t-acaba > .cpl-tras, .vst ~ #t-acaba > .lead2, #como-acaba > section:first-of-type > .cpl-tras, #como-acaba > section:first-of-type > .lead2, .pz-h span { color: #dbe3ec !important; }
+  @media (max-width: 1100px) { html:has([data-view=temporada]:not([hidden])) { --corte: 860px; } }   /* en tableta la explicación ocupa más líneas y el final caía en blanco sobre lo claro (25/12/2026) */
   @media (max-width: 760px) { html:has([data-view=temporada]:not([hidden])), html:has([data-view=apuestas]:not([hidden])) { --corte: 800px; } }
 }
 """.replace("FILO", FILO).replace("TIZA", TIZA)

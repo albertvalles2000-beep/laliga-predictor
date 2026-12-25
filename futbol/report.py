@@ -815,6 +815,7 @@ html body nav.st-nav a:hover { color: #fff !important; background: rgba(255,255,
 html body nav.st-nav a.on { color: #fff !important; } nav.st-nav a.on::after { transform: skewX(-24deg) scaleX(1); }
 nav.st-nav a:focus-visible { outline: 2px solid #f0b23e; outline-offset: -2px; }
 .st-sec, #t-acaba, #t-records, #t-jornadas, #t-calendario, #t-liga { scroll-margin-top: calc(var(--ab-h, 0px) + 58px); }
+#t-jornadas { grid-template-columns: minmax(0, 1fr); }   /* en una tableta la fila de tarjetas ensanchaba la página entera (25/12/2026) */
 #t-jornadas .j5-tabs { margin: 0 0 12px; }
 @media (max-width: 760px) { html body nav.st-nav { margin-inline: -16px; padding-inline: 4px; } html body nav.st-nav a { min-height: 44px; padding: 0 12px; letter-spacing: .08em; } nav.st-nav a::after { left: 12px; right: 12px; } }
 @media (prefers-reduced-motion: reduce) { nav.st-nav a, nav.st-nav a::after { transition: none; } }
@@ -1779,6 +1780,7 @@ CSS += """
 .h2x-sc i { font-style: normal; padding: 0 3px; color: var(--muted); }
 .h2x-cr { display: inline-block; margin-top: 10px; font: 700 13px var(--display); color: var(--navy); text-decoration: none; } .h2x-cr { padding: 2px 6px; margin-left: -6px; border-radius: 3px; transition: background-color .15s; } .h2x-cr:hover { background: #fdf0d3; }
 @media (max-width: 600px) { .h2x-l li { grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr); row-gap: 3px; } .h2x-d { grid-column: 1 / -1; text-align: center; font-size: 11px; } .h2x-s b { font-size: 24px; } }
+@media (max-width: 380px) { .h2x-b { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; } .h2x-s, .h2x-s.a { flex-direction: column; justify-content: start; gap: 2px; text-align: center; } }
 .fm-u { font: 600 10.5px var(--display); font-style: normal; color: var(--muted); margin-left: 4px; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
 .ico { width: 14px; height: 14px; vertical-align: -2px; }
 .estado .es-g { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
@@ -9378,23 +9380,24 @@ def misses_table(mi: pd.DataFrame) -> str:
 
 RELDATE_JS = r"""<script>
 (function () {   // «Hoy» y «Mañana» se calculan al abrir la página, no al generarla
-  const d0 = new Date(), iso = x => x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
-  const today = iso(d0), tom = iso(new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + 1));
+  let d0 = new Date(); const iso = x => x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
+  let today, tom; const hoy = () => { d0 = new Date(); today = iso(d0); tom = iso(new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + 1)); }; hoy();
   const dias = root => root.querySelectorAll("[data-day]").forEach(el => {
     const lab = el.dataset.day === today ? "Hoy" : (el.dataset.day === tom ? "Mañana" : "");
+    if ((el._lab || "") === lab) return; el._lab = lab;   // solo se toca lo que cambia
     const rel = el.querySelector(".rel"), dl = el.querySelector(".dl");
-    if (rel && lab) { rel.textContent = lab; rel.hidden = false; }
-    if (dl && lab) dl.textContent = lab;
+    if (rel) { rel.textContent = lab; rel.hidden = !lab; }
+    if (dl) { if (dl._o == null) dl._o = dl.innerHTML; if (lab) dl.textContent = lab; else dl.innerHTML = dl._o; }   // pasada la medianoche vuelve la fecha
     el.classList.toggle("today", lab === "Hoy");
   });
   dias(document);
   const vivos = root => { const now = Date.now();   // partido empezado y todavía sin resultado en el panel
     root.querySelectorAll(".pp-auto[data-ko]").forEach(x => { const t = Date.parse(x.dataset.ko); if (!isNaN(t) && now > t - 50 * 60000) x.hidden = true; });
-    root.querySelectorAll("a.fx[data-ko]").forEach(a => {
+    root.querySelectorAll("a.fx[data-ko], a.mc[data-ko]").forEach(a => {   // la lista de la jornada y, en la Portada, «Próximos partidos»
       const t = Date.parse(a.dataset.ko), em = a.querySelector(".live");
       if (!em || isNaN(t) || now < t) return;
-      em.textContent = now < t + 135 * 60000 ? "En juego" : "Terminado";
-      em.hidden = false;
+      const s = now < t + 135 * 60000 ? "En juego" : "Terminado"; if (!em.hidden && em.textContent === s) return;
+      em.textContent = s; em.hidden = false; a.classList.toggle("fin", s === "Terminado");
     });
   };
   vivos(document);
@@ -9407,7 +9410,7 @@ RELDATE_JS = r"""<script>
       s = "Empieza en " + (dd >= 1 ? dd + (dd > 1 ? "\u00a0días" : "\u00a0día") + (h % 24 ? " y\u00a0" + (h % 24) + "\u00a0h" : "")
                          : h >= 1 ? h + "\u00a0h" + (m % 60 ? " y\u00a0" + (m % 60) + "\u00a0min" : "") : m + "\u00a0min");
     } else if (!isNaN(t) && d > -135 * 60000) s = "En juego";
-    x.textContent = s; x.hidden = !s;
+    if (x.textContent !== s) x.textContent = s; x.hidden = !s;
   });
   // la hora del partido en la zona de quien lo mira, con la de España al lado (c4): solo si no coinciden
   const tz = (root = document) => root.querySelectorAll(".fh-tz[data-ko]").forEach(x => {
@@ -9422,11 +9425,22 @@ RELDATE_JS = r"""<script>
       x.hidden = false;
     } catch (e) {}
   });
-  cuenta(); tz(); setInterval(cuenta, 30000);
+  cuenta(); tz(); setInterval(() => { cuenta(); hoy(); dias(document); vivos(document); }, 30000);   // con la página abierta, «En juego» y «Hoy» también se ponen al día (25/12/2026)
   (window.__secIni = window.__secIni || []).push(root => { dias(root); vivos(root); cuenta(root); tz(root); });   // fichas y jornadas que se montan al abrirlas
   const D = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"], M = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   document.querySelectorAll("[data-today]").forEach(el => { el.textContent = D[d0.getDay()] + " " + d0.getDate() + " de " + M[d0.getMonth()]; });
 })();
+</script>"""
+
+# los ficheros que se piden al abrir una ficha: si la conexión falla se prueba tres veces, y el que los pide no guarda el
+# fallo (antes, un corte de un segundo dejaba todas las fichas de jugador sin cargar hasta recargar la página; 25/12/2026)
+DATOS_JS = """<script>
+window.LabDatos = async u => {
+  for (let i = 0; ; i++) {
+    try { const r = await fetch(u); if (!r.ok) throw new Error(r.status); return await r.json(); }
+    catch (e) { if (i > 1) throw e; await new Promise(s => setTimeout(s, i ? 1500 : 500)); }
+  }
+};
 </script>"""
 
 JORNADAS_JS = r"""
@@ -9812,8 +9826,8 @@ JS = r"""
       const lz = target.querySelector(".lu-lazy");      // ficha corta: los onces en el campo se cargan al abrirla
       if (lz && !lz.dataset.done) {
         lz.dataset.done = "1";
-        window.LabOnces = window.LabOnces || fetch("onces/" + window.LAB_TEMPORADA + ".json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-        window.LabOnces.then(d => { const h = d[lz.dataset.m]; if (h) { lz.innerHTML = h; if (window.LabPC) window.LabPC.init(lz); } }).catch(() => { window.LabOnces = null; });
+        window.LabOnces = window.LabOnces || window.LabDatos("onces/" + window.LAB_TEMPORADA + ".json");
+        window.LabOnces.then(d => { const h = d[lz.dataset.m]; if (h) { lz.innerHTML = h; if (window.LabPC) window.LabPC.init(lz); } }).catch(() => { window.LabOnces = null; delete lz.dataset.done; });
       }
       const emb = target.querySelector(".arch-embed");
       if (emb && window.LabArchive && !emb.dataset.done) { emb.dataset.done = "1"; window.LabArchive.open(emb.dataset.mid, emb, {header: false}); }
@@ -10319,7 +10333,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
               "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
-""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {_web.lab_url_js(config.LIGA)};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _mt_js + _ec_js + _fx.COL_JS + _fx.DEST_JS + _fx.EQ_JS + _mkui.JS + _qt.JS + BUSCA_JS + _evo_js() + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
+""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {_web.lab_url_js(config.LIGA)};</script>" + DATOS_JS + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _mt_js + _ec_js + _fx.COL_JS + _fx.DEST_JS + _fx.EQ_JS + _mkui.JS + _qt.JS + BUSCA_JS + _evo_js() + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     try:   # los onces dibujados de las fichas cortas, aparte (se cargan al abrir una)

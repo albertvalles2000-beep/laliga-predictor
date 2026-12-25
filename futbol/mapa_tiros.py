@@ -208,7 +208,7 @@ JS = r"""<script>
 (() => {   // mapa de tiros C (aprobado el 17/12/2026): filtros, uno encima del otro y zonas frente a la media
   if (!window.LAB_TEMPORADA) return;
   let datos = null;
-  const carga = () => datos = datos || fetch('tiros/' + window.LAB_TEMPORADA + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const carga = () => datos = datos || window.LabDatos('tiros/' + window.LAB_TEMPORADA + '.json').catch(e => { datos = null; throw e; });
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const mil = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   const pc = (a, b) => b ? Math.round(100 * a / b) : 0;
@@ -377,7 +377,7 @@ JS = r"""<script>
     dibuja();
   }
   const arranca = caja => { if (caja.dataset.ok) return; caja.dataset.ok = '1';
-    carga().then(D => monta(caja, D)).catch(() => { delete caja.dataset.ok; const n = caja.querySelector('.mtc-esp'); if (n) n.textContent = 'No se han podido cargar los tiros. Vuelve a intentarlo en un rato.'; }); };
+    carga().then(D => monta(caja, D)).catch(() => { delete caja.dataset.ok; const n = caja.querySelector('.mtc-esp'); if (n) n.textContent = 'No se han podido cargar los tiros. Puede ser la conexión: vuelve a abrir la ficha.'; }); };
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { io.unobserve(x.target); arranca(x.target); } }), {rootMargin: '400px 0px'}) : null;
   const mira = r => r.querySelectorAll('.mtc').forEach(c => io ? io.observe(c) : arranca(c));
   mira(document);

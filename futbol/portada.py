@@ -244,6 +244,8 @@ def build() -> str:
             # fecha larga y corta: la tarjeta estrecha enseña la corta entera (22/12/2026); «Hoy» y «Mañana» las sustituyen al abrir
             when = (f"<span class='dl'><i class='dlg'>{e(_dia)}</i><i class='dsh'>{_ab} {k.day} {_mes}</i></span>" + (f" · {k:%H:%M}" if k.hour or k.minute else ""))
             dd = f" data-day='{k:%Y-%m-%d}'"
+        vivo = (f" data-ko='{k.tz_convert('UTC'):%Y-%m-%dT%H:%M:%SZ}'" if not x.get("pc") and k is not None and k.tzinfo and (k.hour or k.minute) else "")   # «En juego» y «Terminado» los pone la página
+        lv = "<span class='mc-o mc-live live' hidden></span>" if vivo else ""
         p = x.get("p")
         fav = int(np.argmax(p)) if p else -1
         q3 = _pct3(p) if p else None      # los tres suman 100
@@ -254,7 +256,7 @@ def build() -> str:
         jl = f"<span class='mc-j'><i class='jl'>Jornada </i><i class='js'>J</i>{x['md']}</span> · " if x.get("md") else ""
         cs = _canales_tv(x["lg"], x.get("mid"))
         tv = f"<span class='mc-o mc-tv' title='Dónde verlo'>{e(' · '.join(cs))}</span>" if cs else ""
-        return (f"<a class='mc' href='{e(x['href'])}' target='_top'><div class='mc-top'><span{dd}>{jl}{when}</span>{otra}{tv}</div>"
+        return (f"<a class='mc' href='{e(x['href'])}' target='_top'{vivo}><div class='mc-top'><span{dd}>{jl}{when}</span>{otra}{lv}{tv}</div>"
                 f"<div class='mc-b'><div class='mc-t'><span>{img(x['home'], 44, x['lg'])}<b>{e(_nc(x['home'], x['lg']))}</b></span><em>vs</em>"
                 f"<span>{img(x['away'], 44, x['lg'])}<b>{e(_nc(x['away'], x['lg']))}</b></span></div>{probs}</div></a>")
 
@@ -1906,7 +1908,7 @@ body[data-lg] .pt .lgb > h3, body[data-lg] .pt .tb > h3, body[data-lg] .pt .gsb 
 .mc:hover { border-color: var(--navy); transform: translateY(-2px); box-shadow: 0 10px 22px -14px rgba(18,38,58,.5); }
 .mc-top { display: flex; justify-content: space-between; align-items: center; font: 700 12px var(--display); text-transform: uppercase; color: var(--muted); }
 .lgt { background: var(--c); color: #fff; font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .05em; padding: 2px 6px; }
-.mc-t { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 4px; text-align: center; }
+.mc-t { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: 4px; text-align: center; }
 .mc-t > span { display: grid; justify-items: center; gap: 6px; } .mc-t b { font: 700 13.5px/1.15 var(--display); text-transform: uppercase; }
 .mc-t em { font: 700 12px var(--display); font-style: normal; color: var(--muted); padding-top: 14px; }
 .mc-p { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; text-align: center; margin-top: auto; border-top: 1px solid var(--line); padding-top: 8px; }
@@ -2106,6 +2108,7 @@ body .cd-t small { color: #f0b23e; font: 700 10.5px var(--display); letter-spaci
 .mc-top > span:first-child { min-width: 0; white-space: nowrap; }
 .mc-j i, .dl i { font-style: normal; } .mc-j .js, .dl .dsh { display: none; }
 .mc-top .mc-tv { margin-left: auto; max-width: 100%; text-transform: none; font: 700 11px/1.2 var(--body); letter-spacing: 0; }
+.mc-top .mc-live { flex: 0 0 auto; background: #f0b23e; color: #12263a; padding: 4px 8px; font: 700 11px/1 var(--display); letter-spacing: .06em; } .mc.fin .mc-live { background: #dbe3ec; } .mc.fin .mc-tv { display: none; }   /* partido empezado (25/12/2026) */
 .mc-b { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 12px 0; }
 .mc-b .mc-p { margin-top: 0; }
 /* ancho de la tarjeta: de 340 para arriba (.w-g), fecha larga; de 270 a 339, «Jornada» con la fecha corta; por debajo (.w-s y el móvil), «J» y la fecha corta */

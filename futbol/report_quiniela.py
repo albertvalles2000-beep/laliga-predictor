@@ -869,7 +869,7 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
 .jnav select#jsel {{ appearance: none; -webkit-appearance: none; border-radius: 0; border: 1px solid #d5dde5; height: 40px; min-height: 40px; margin: 0 -1px; padding: 0 30px 0 12px; color: var(--fg);
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23d50f25'/%3E%3C/svg%3E") no-repeat right 11px center; cursor: pointer; }}
 .jnav select#jsel:focus-visible {{ outline: 2px solid #d50f25; outline-offset: 1px; position: relative; }}
-.jnav button {{ height: 40px; min-height: 40px; border-radius: 0; }}
+.jnav button {{ flex: none; height: 40px; min-height: 40px; border-radius: 0; }} .jnav select#jsel {{ flex: 0 1 auto; min-width: 0; }}
 .q-pleno select:focus {{ border-color: #d50f25 !important; outline: none; }}
 #q-up textarea:focus {{ border-color: #d50f25; outline: none; box-shadow: 0 0 0 3px rgba(213,15,37,.12); }}
 .q-ups {{ display: grid; gap: 8px; margin: 10px 0; }} .q-ups:empty {{ display: none; }}
@@ -1005,6 +1005,9 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
 @media (min-width: 701px) {{ .ticket {{ max-width: none; }}
   .qrow {{ grid-template-columns: 48px minmax(0, 1fr) 96px minmax(0, 1fr) 90px 264px; }}
   .qrow.mine {{ grid-template-columns: 48px minmax(0, 1fr) 96px minmax(0, 1fr) 90px 264px 56px; }} .bx {{ height: 36px; font-size: 16px; }} }}
+@media (min-width: 601px) and (max-width: 960px) {{   /* en tableta los signos se comían el sitio de los nombres (25/12/2026) */
+  .qrow {{ grid-template-columns: 30px minmax(0, 1fr) 56px minmax(0, 1fr) 52px 162px; gap: 10px; }}
+  .qrow.mine {{ grid-template-columns: 30px minmax(0, 1fr) 56px minmax(0, 1fr) 52px 162px 44px; gap: 8px; }} .qt b {{ font-size: 14px; }} }}
 @media (max-width: 600px) {{
   .qrow, .qrow.mine {{ grid-template-columns: 18px minmax(0, 1fr) 30px minmax(0, 1fr) 36px 96px; gap: 0 5px; padding: 7px 8px 7px 6px; }}
   .qrow .qlab {{ display: none; }}
