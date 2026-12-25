@@ -5524,16 +5524,20 @@ def clasif_data_js() -> str:
       `</tbody></table></div>`;
     box._k = k;
   }}
+  const mueve = (box, k) => {{   // 25/12/2026: las filas se deslizan a su puesto (futbol/anima.py)
+    const f = () => draw(box, k);
+    if (window.LabFlip) window.LabFlip(box, f, r => (r.cells[1].querySelector(".cl-tm span") || r.cells[1]).textContent, r => r.querySelector("td b")); else f();
+  }};
   window.LabClasif = box => {{ box.dataset.done = "1"; draw(box, "general");
     box.addEventListener("click", ev => {{
       const b = ev.target.closest(".cl-so button"); if (!b) return;
       const c = +b.dataset.c, so = box._so;
       box._so = !so || so.c !== c ? {{c, d: 1}} : so.d > 0 ? {{c, d: -1}} : null;
-      draw(box, box._k || "general");
-      box.querySelector("table").classList.add("cl-anim");
+      mueve(box, box._k || "general");
+      if (!window.LabFlip) box.querySelector("table").classList.add("cl-anim");
     }});
     box.parentElement.querySelectorAll(".cl-tabs button").forEach(b => b.addEventListener("click", () => {{
-      box.parentElement.querySelectorAll(".cl-tabs button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); draw(box, b.dataset.k); }})); }};
+      box.parentElement.querySelectorAll(".cl-tabs button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); mueve(box, b.dataset.k); }})); }};
 }})();
 </script>"""
 
@@ -9561,7 +9565,12 @@ document.addEventListener("click", ev => {
 </script>
 <script>
 (function () {
+  // 25/12/2026: al reordenar, cada jugador se desliza a su puesto y su cifra cuenta (window.LabFlip, futbol/anima.py)
   function apply(t) {
+    const f = () => ordena(t);
+    if (window.LabFlip) window.LabFlip(t.tBodies[0], f, r => (r.querySelector("a[href]") || r.cells[1]).getAttribute("href") || r.cells[1].textContent, r => r.querySelector("td.on")); else f();
+  }
+  function ordena(t) {
     // 21/12/2026: «Ver 25 más» abre las filas de 25 en 25 (antes «Ver todos» abría las 509 de golpe); `extra` es lo ya abierto
     const extra = +t.dataset.extra || 0, lim0 = +t.dataset.limit || 0, lim = lim0 ? lim0 + extra : 0, total = t.tBodies[0].rows.length;
     const k = +t.dataset.key, asc = t.dataset.asc === "1", all = lim ? lim >= total : false;
