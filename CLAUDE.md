@@ -520,8 +520,8 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   elige una apuesta y se encienden los que la ganan, o se toca un marcador y dice qué apuestas saldrían). El **partido tiro a tiro** con reloj, no:
   «es como demasiado largo»; quiere **un resumen corto del partido, una barra o algo así, interactiva pero estática en el tiempo** (se ve entera
   de un vistazo, sin reproducirla): con boceto antes.
-  «Resultados y crónicas» apilados al bajar (el 7 de los premium): **quitado** («no se integra bien»); vuelve la fila a todo el ancho y se le
-  enseña otra versión en boceto. Nada que ocupe la página con huecos ni que retenga el desplazamiento.
+  «Resultados y crónicas» de la Portada, **quitado entero** (25/12/2026: «no mejora la experiencia de usuario»; antes, la pila «no se integra
+  bien»): los resultados están en la barra de arriba y cada crónica, en su ficha. No se vuelve a proponer.
 - **Guías de Emil Kowalski y Addy Osmani** (25/12/2026, aprobadas): skills de animación, gestos, estilo Apple, velocidad, accesibilidad y
   SEO en `.claude/skills/` (licencia MIT, `docs/licencias/`; sin las de iPhone nativo y React). Se usan al hacer o revisar animaciones,
   velocidad y accesibilidad. **Si una choca con lo decidido aquí (colores, letra, formato Pizarra, justificado), manda este documento.**

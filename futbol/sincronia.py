@@ -680,23 +680,11 @@ def lee_portada(o: Obs, raiz):
         if _fecha(txt):
             o.cuando(sid, txt, sitio, hora=bool(re.search(r"\d:\d\d", txt)))
     # resultados
-    for cls, sc, nombre in (("tk-i", ("b", "tk-s"), "barra de resultados"), ("kr", ("span", "kr-sc"), "Resultados y crónicas"),
-                            ("ur", ("span", "ur-s"), "Resultados (Liga F)")):
+    for cls, sc, nombre in (("tk-i", ("b", "tk-s"), "barra de resultados"),):   # «Resultados y crónicas» se quitó el 25/12/2026
         for a in _q(raiz, "a", cls):
             sid = _sid(a.get("href"))
             el = _uno(a, *sc)
             o.partido(sid, "marcador", _marcador(_t(el)) if el is not None else None, f"Portada: {nombre}", jugado=True)
-            g = _uno(a, "div", "kr-g")
-            if g is None:
-                continue
-            listas = []
-            for ul in g.findall("ul"):
-                c = Counter()
-                for li in ul.findall("li"):
-                    m = re.match(r"(.*?)\s*(?:×(\d+))?$", _t(li))
-                    c[_apellido(m[1])] += int(m[2] or 1)
-                listas.append(c)
-            o.partido(sid, "goleadores", _goles_txt(listas), f"Portada: {nombre}", jugado=True)
     # clasificaciones y goleadores
     from . import nombres
     cortos = {}

@@ -201,7 +201,7 @@ body { font-family: var(--body); }
 :is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p) { font-family: var(--lectura) !important; font-size: 1.08em; line-height: 1.6; }
 /* repaso de la letra (13/12/2026): todo lo que se lee de corrido, en Source Serif y a buen tamaño */
 html body :is(.cf-t, .np-lead, .cronica p:not(.verdict):not(.note), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .plan p:not(.note), ul.pl-k li, .cx-c p, .ts-c p, .rc-mi p, .rc-mi li, .tm-hi p.just, .dd-t p) { font-family: var(--lectura) !important; font-size: 16.5px !important; line-height: 1.62 !important; }
-html body :is(.j5k p, .kr-t, .es-c p) { font-family: var(--lectura) !important; font-size: 15px !important; line-height: 1.55 !important; color: var(--fg); hyphens: auto; }
+html body :is(.j5k p, .es-c p) { font-family: var(--lectura) !important; font-size: 15px !important; line-height: 1.55 !important; color: var(--fg); hyphens: auto; }
 html body .cronica :is(li.v0, li.v2), html body .cronica :is(li.v0, li.v2) p { font-size: 15.5px !important; line-height: 1.55 !important; }
 html body .an-h { font-size: 12.5px !important; }
 html body .cronica p.an-p + p.an-p { margin-top: .7em; }
@@ -210,7 +210,7 @@ html body .cronica p.an-p + p.an-p { margin-top: .7em; }
 html body .fe-st-s p:not(.fe-st-n):not(.hs-tx), html body .fe-st-row { font-family: var(--body) !important; font-weight: 400 !important; font-size: 16px !important; line-height: 1.5 !important; }
 html body .fe-st-n { font-size: 14px !important; }
 html body .fe-st-s p.hs-tx { font-family: var(--lectura) !important; font-size: 16px !important; line-height: 1.52 !important; }   /* el texto de cada historia de la jornada, en la letra de leer (13/12/2026) */
-html body :is(.cf-t, .np-lead, .cronica p, .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p, .plan p, ul.pl-k li, .cx-c p, .ts-c p, .rc-mi p, .rc-mi li, .tm-hi p.just, .kr-t, .es-c p, p.hs-tx) { font-variant-numeric: lining-nums; }   /* Source Serif pone por defecto cifras bajas: «2-1» parecía de otra letra */
+html body :is(.cf-t, .np-lead, .cronica p, .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p, .plan p, ul.pl-k li, .cx-c p, .ts-c p, .rc-mi p, .rc-mi li, .tm-hi p.just, .es-c p, p.hs-tx) { font-variant-numeric: lining-nums; }   /* Source Serif pone por defecto cifras bajas: «2-1» parecía de otra letra */
 /* cifras de ancho fijo en tablas y marcadores (aprobado el 14/12/2026): las columnas quedan rectas */
 html body :is(table td, table th, .tb td, .np-t b, .sc, .lc-sc, .fx-sc, .pts, .num) { font-variant-numeric: tabular-nums; }
 html body :is(p, li, .just) { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
@@ -298,8 +298,8 @@ img { color-scheme: normal; }
 /* textos con degradado y textos en el color de la liga o del equipo: que se lean sobre oscuro */
 /* tarjetas: sombra suave y un pequeño salto al pasar por encima de lo que se pulsa */
 .box, .panel, .qi, .tb { box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); }
-.tm-c, .ld, a.en-p, a.ur, a.rc-t, .tb { transition: transform .16s ease, box-shadow .16s ease; }
-a.tm-c:hover, .tm-c:hover, .ld:hover, a.ur:hover, .tb:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -12px rgba(18,38,58,.55); }
+.tm-c, .ld, a.en-p, a.rc-t, .tb { transition: transform .16s ease, box-shadow .16s ease; }
+a.tm-c:hover, .tm-c:hover, .ld:hover, .tb:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -12px rgba(18,38,58,.55); }
 :focus-visible { outline: 3px solid #2f6fbf; outline-offset: 2px; }
 /* redacción justificada (9/12/2026): lo marca el script en los párrafos y viñetas de texto largo alineados a la izquierda */
 .just { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }   /* sin text-wrap: pretty: en tarjetas estrechas abría huecos entre palabras (23/12/2026) */
@@ -755,7 +755,7 @@ JS_MOV = """<script>(() => {
   // del partido a la ficha, la fila crece hasta ser la cabecera: futbol/anima.py (25/12/2026)
   // tarjetas con relieve: se inclinan hacia el ratón, con un brillo que lo sigue (solo con ratón)
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const TL = '.tm-c, .kr, .tiles .tile';
+    const TL = '.tm-c, .tiles .tile';
     document.addEventListener('pointerover', ev => {
       const c = ev.target.closest && ev.target.closest(TL); if (!c || c.classList.contains('mv-tl')) return;
       if (getComputedStyle(c).position === 'static') c.style.position = 'relative';
@@ -986,7 +986,7 @@ JS_RACHA = """<script>(() => {
 # El <select> se queda (manda su valor y su evento «change»), así que nada de lo que ya funcionaba cambia.
 CSS_COHER = """
 /* textos cortos en tarjeta (18/12/2026, boceto C): equipos y marcadores en negrita, como en un periódico */
-html body :is(.j5k p, .kr-t) b.k { font-weight: 700; color: #12263a; hyphens: manual; -webkit-hyphens: manual; }
+html body :is(.j5k p) b.k { font-weight: 700; color: #12263a; hyphens: manual; -webkit-hyphens: manual; }
 html body b.k.mq { white-space: nowrap; display: inline; }  /* el marcador no se parte en el guion */
 /* el ordinal «8.º» en la letra estrecha de los titulares: la «º» de Anton parece un cero, así que va en otra letra y volada (20/12/2026) */
 html body .ord { font: 700 .5em/1 var(--display, 'Roboto Condensed', sans-serif); font-style: normal; letter-spacing: 0; vertical-align: baseline; position: relative; top: -.9em; margin-left: -.2em; }
@@ -1024,10 +1024,9 @@ details.pl-dd[open] > .pl-in { animation: plIn .28s ease backwards; }
   font: 400 13.5px/1.15 "Anton", var(--display, sans-serif) !important; letter-spacing: .03em; padding: 9px 14px !important; }
 .lx-prev > summary:hover .lx-ver { background: #1d3d5c !important; } .lx-prev[open] .lx-ver::after { font-family: "Anton", var(--display, sans-serif); }
 /* enlaces de texto que llevan a otra parte: mayúsculas pequeñas en azul marino con raya ámbar (como «Leer la previa completa») */
-.kr-go, a.ldr-more, a.h2x-cr, a.cpa-go, a.j5-ir, .cb-ctl button.cb-swap {
+a.ldr-more, a.h2x-cr, a.cpa-go, a.j5-ir, .cb-ctl button.cb-swap {
   color: #12263a !important; background: none !important; font: 700 12px var(--display, sans-serif) !important; text-transform: uppercase !important;
   letter-spacing: .07em !important; text-decoration: none !important; }
-.kr-go { justify-self: start; margin: 0 14px 14px; padding: 0 0 3px !important; box-shadow: inset 0 -2px 0 #f0b23e; }
 a.ldr-more { box-shadow: none; } a.ldr-more:hover { background: #f3f6fa !important; }
 a.h2x-cr, a.cpa-go, a.j5-ir, .cb-ctl button.cb-swap { display: inline-flex !important; border: 0 !important; cursor: pointer; align-items: center; min-height: 32px; padding: 0 0 2px !important; margin-left: 0 !important;
   box-shadow: inset 0 -2px 0 #f0b23e !important; border-radius: 0 !important; }

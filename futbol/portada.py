@@ -15,7 +15,6 @@ import numpy as np
 import pandas as pd
 
 from . import config, crests, nombres
-from .jornada_resumen import resalta as _jr_res
 from . import tema as _tema
 from .tema import pleg as _pleg   # lo secundario, plegado (20/12/2026)
 
@@ -96,16 +95,6 @@ def _ligaf():
     cr = _load(ligaf.DIR / "crests.json") or {}
     st = _load(ligaf.DIR / "clasificacion.json") or []
     return ligaf, df, cr, st
-
-
-def _fondo_oscuro(c: str, alt: str) -> str:
-    """El color del club si aguanta texto blanco encima; si es claro (Tenerife, Madrid…), el de la liga."""
-    try:
-        r, g, b = (int(c.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4))
-        lin = lambda v: v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
-        return c if 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b) < 0.35 else alt
-    except Exception:
-        return alt
 
 
 _TV: dict = {}
@@ -207,12 +196,6 @@ def build() -> str:
     if _pf:
         _m0 = min(x["md"] for x in _pf)
         prox_lg["f"] = sorted([x for x in _pf if x["md"] <= _m0 + 1], key=lambda x: x["ko"])
-    done_lg = {lg: [x for x in done if x["lg"] == lg][:6] for lg in ("1", "2", "f")}
-    for _xs in done_lg.values():      # un solo formato de fecha por liga: «Miércoles 16» o, si alguno es de hace más de una semana, «13 de diciembre» en todos
-        _viejo = any((now - x["ko"]).days > 6 for x in _xs)
-        for x in _xs:
-            x["_largo"] = _viejo
-
     def tag(lg):
         n, c = LG[lg]
         return f"<span class='lgt' style='--c:{c}'>{n}</span>"
@@ -259,20 +242,6 @@ def build() -> str:
         return (f"<a class='mc' href='{e(x['href'])}' target='_top'{vivo}><div class='mc-top'><span{dd}>{jl}{when}</span>{otra}{lv}{tv}</div>"
                 f"<div class='mc-b'><div class='mc-t'><span>{img(x['home'], 44, x['lg'])}<b>{e(_nc(x['home'], x['lg']))}</b></span><em>vs</em>"
                 f"<span>{img(x['away'], 44, x['lg'])}<b>{e(_nc(x['away'], x['lg']))}</b></span></div>{probs}</div></a>")
-
-    def card_done(x):
-        g = x["score"]
-        w = 0 if g[0] > g[1] else (2 if g[1] > g[0] else 1)
-        k = x["ko"]
-        dia = _day_label(k).split(" de ")[0]
-        if x.get("_largo", (now - k).days > 6):      # «Lunes 23» sin mes confunde cuando el partido es de hace semanas
-            dia = f"{k.day} de {_day_label(k).split(' de ')[-1]}"
-        pron = ""   # sin ✓/✗ de «nuestro favorito» por partido: los recuentos nuestros no van en las páginas públicas
-        return (f"<a class='ur' href='{e(x['href'])}' target='_top'><div class='ur-m'>"
-                f"<span class='ur-t{' w' if w == 0 else ''}'>{img(x['home'], 30, x['lg'])}<b>{e(_nc(x['home'], x['lg']))}</b></span>"
-                f"<span class='ur-s'>{g[0]}<i>-</i>{g[1]}</span>"
-                f"<span class='ur-t a{' w' if w == 2 else ''}'><b>{e(_nc(x['away'], x['lg']))}</b>{img(x['away'], 30, x['lg'])}</span></div>"
-                f"<div class='ur-f'><span>{e(dia)}</span>{pron}</div></a>")
 
     # ---------- hero: partido de la jornada de Primera ----------
     hero = full = ""
@@ -550,26 +519,6 @@ def build() -> str:
         sc += (f"<div class='gsb' data-lg='{lg}' style='--lc:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{top}{_pleg('Ver más goleadores', f"<div class='grl'>{resto}</div>{asis_html}")}"
                f"<a class='gs-more' href='{e(_url(lg, 'v-estadisticas'))}' target='_top'>Todas las estadísticas</a></div>")
 
-    def _caja(xs, render, cls):
-        if cls == "rgrid" and len(xs) > 4:   # 20/12/2026: a la vista los cuatro más recientes; el resto, plegado
-            from .tema import pleg
-            caja = (f"<div class='{cls}'>{''.join(render(x) for x in xs[:4])}</div>"
-                    + pleg("Ver más resultados", f"<div class='{cls}'>{''.join(render(x) for x in xs[4:])}</div>"))
-        else:
-            caja = f"<div class='{cls}'>{''.join(render(x) for x in xs)}</div>"
-        if cls.startswith("strip"):   # con ratón no hay forma de arrastrar la fila: flechas para llegar a todos los partidos
-            caja = ("<div class='stw'><button type='button' class='st-b p' aria-label='Partidos anteriores' hidden>‹</button>"
-                    + caja.replace(f"<div class='{cls}'>", f"<div class='{cls}' tabindex='0'>", 1)
-                    + "<button type='button' class='st-b n' aria-label='Más partidos' hidden>›</button></div>")
-        return caja
-
-    def por_liga(grupos, render, cls):
-        out_ = ""
-        for lg in ("1", "2", "f"):
-            xs = grupos.get(lg) or []
-            if xs:
-                out_ += f"<div class='lgb' data-lg='{lg}' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{_caja(xs, render, cls)}</div>"
-        return out_
     def _prox(xs, render, cls="pgrid"):
         """Los ocho primeros a la vista y el resto en el plegable de la casa."""
         caja = lambda L: f"<div class='{cls}'>{''.join(render(x) for x in L)}</div>"
@@ -1144,76 +1093,6 @@ def build() -> str:
     # el título lleva el número de la jornada de cada liga (21/12/2026); con el selector se ve el de la liga elegida
     cinco_tit = "".join(f"<span data-lg='{lg}'>Así fue la jornada {n}</span>" for lg, n in JN.items())
 
-    # ---------- las crónicas: el marcador, quién marcó, las cifras del partido y la primera frase de la crónica propia ----------
-    def entradilla(lg, mid):
-        f = config.ROOT / "data" / ("segunda/cronicas" if lg == "2" else "cronicas") / f"{mid}.json"
-        try:
-            txt = json.loads(f.read_text(encoding="utf-8")).get("cronica", "")
-        except (OSError, ValueError):
-            return ""
-        m_ = re.search(r"\*\*Resultado:\*\*\s*(.+?[.!?])(?=\s|$)(\s*(.+?[.!?])(?=\s|$))?", txt, re.S)
-        if not m_:
-            return ""
-        t = m_.group(1).strip()
-        sig = (m_.group(3) or "").strip()
-        # «El Sevilla ganó 6-1.» sola se queda corta: va con la frase siguiente si cuenta el partido (no «Goles: …»)
-        if len(t) < 60 and sig and "**" not in sig and not re.match(r"^[\wÁÉÍÓÚáéíóúñÑ ]{1,12}:", sig) and not sig.startswith("Tiros") and len(t) + len(sig) < 300:
-            t = f"{t} {sig}"
-        return re.sub(r"[*_]", "", t).strip()
-
-    def card_cron(x):
-        g = x["score"]
-        if not x.get("st"):      # los partidos que la portada saca de la base por fecha traen sus cifras aparte
-            x = {**x, **((P1 if x["lg"] == "1" else P2).get("jugados") or {}).get(x.get("mid"), {})}
-        w = 0 if g[0] > g[1] else (2 if g[1] > g[0] else 1)
-        ch, ca = (_fondo_oscuro(crests.color(t), LG[x["lg"]][1]) for t in (x["home"], x["away"]))
-        def goles(k):
-            L = (x.get("gol") or [[], []])[k]
-            return "".join(f"<li>{e(n.split()[-1] if len(n) > 16 else n)}{f' <i>×{c}</i>' if c > 1 else ''}</li>" for n, c in L[:6])   # todos los que marcaron
-        gl = (f"<div class='kr-g'><ul>{goles(0)}</ul><span aria-hidden='true'></span><ul>{goles(1)}</ul></div>" if (goles(0) or goles(1)) else "")
-        st = x.get("st") or {}
-        def duelo(t, a, b, pc=False):
-            tot = (a + b) or 1
-            u = " %" if pc else ""
-            return (f"<div class='kr-d'><b>{a}{u}</b><span class='kr-db'><i style='flex:{max(a, .001)}'></i><i style='flex:{max(b, .001)}'></i></span><b>{b}{u}</b>"
-                    f"<small>{t}</small></div>")
-        ds = ""
-        if st.get("tiros"):
-            ds += duelo("Tiros", *st["tiros"])
-        if st.get("puerta"):
-            ds += duelo("A puerta", *st["puerta"])
-        if st.get("pos") is not None:
-            ds += duelo("Posesión", st["pos"], 100 - st["pos"], True)
-        elif st.get("corners"):
-            ds += duelo("Córners", *st["corners"])
-        return (f"<a class='kr' href='{e(x['href'])}' target='_top'>"
-                f"<div class='kr-top' style='--h:{ch};--a:{ca}'><span class='kr-e{' w' if w == 0 else ''}'>{crests.img(x['home'], 46)}<b>{e(nombres.corto(x['home']))}</b></span>"
-                f"<span class='kr-sc'>{g[0]}<i>-</i>{g[1]}</span>"
-                f"<span class='kr-e{' w' if w == 2 else ''}'>{crests.img(x['away'], 46)}<b>{e(nombres.corto(x['away']))}</b></span>{gl}</div>"
-                f"<div class='kr-b'><div class='kr-ds'>{ds}</div><p class='kr-t'>{_jr_res(e(x['_ent']), [x.get('home'), x.get('away')])}</p><span class='kr-go'>Leer la crónica →</span></div></a>")
-    cron_lg = {}
-    for lg in ("1", "2"):
-        xs = []
-        for x in done:
-            if x["lg"] != lg or not x.get("mid"):
-                continue
-            ent = entradilla(lg, x["mid"])
-            if ent:
-                xs.append({**x, "_ent": ent})
-            if len(xs) == 6:
-                break
-        cron_lg[lg] = xs
-    # 21/12/2026: «Últimos resultados» y «Las crónicas» son un solo bloque: arriba las crónicas (las tarjetas de siempre) y debajo
-    # los resultados que no tienen crónica, en formato «Marcador», sin repetir los de arriba
-    res_html = ""
-    for lg in ("1", "2", "f"):
-        con_c = cron_lg.get(lg) or []
-        mids = {x["mid"] for x in con_c}
-        sin_c = [x for x in done_lg.get(lg) or [] if not (x.get("mid") and x["mid"] in mids)]
-        partes = (_caja(con_c, card_cron, "strip krs") if con_c else "") + (_caja(sin_c, card_done, "rgrid") if sin_c else "")
-        if partes:
-            res_html += f"<div class='lgb rc' data-lg='{lg}' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{partes}</div>"
-
     today_lbl = f"{_day_label(now)}"
     # ---------- cabecera: lo que guarda la plataforma (y el acierto de las recomendadas cuando haya bastantes) ----------
     miles = lambda v: f"{v:,}".replace(",", ".")
@@ -1341,7 +1220,7 @@ def build() -> str:
   </div>
   {cd_html}
   {f'<section><h2 class="pt-h">Próximos partidos</h2>{up_html}</section>' if up_html else ''}
-  {f'<section><h2 class="pt-h">Resultados y crónicas</h2>{res_html}</section>' if res_html else ''}
+
   <section><h2 class="pt-h">Clasificaciones</h2><div class="tbs">{tables}</div></section>
   {f'<section><h2 class="pt-h">Goleadores</h2><div class="gss">{sc}</div></section>' if sc else ''}
   {f'<section><h2 class="pt-h">{cinco_tit}</h2><div class="j5s">{cinco_html}</div></section>' if cinco_html else ''}
@@ -1711,7 +1590,6 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 .pt { display: grid; gap: 34px; padding-top: 18px; }
 .pt-top { display: grid; gap: 14px; }
 .pt-lg { display: grid; gap: 34px; min-width: 0; } .pt-lg > section { min-width: 0; }
-.lgb.rc > .stw + .rgrid { margin-top: 18px; }
 /* franja de estadio a todo lo ancho: cabecera, partido de la jornada y accesos; acaba a mitad de los accesos */
 .stage { position: relative; overflow: hidden; color: #fff; --cs: 9.7vw; }
 /* acaba en el corte inclinado del fondo (futbol/fondo.py): el azul por debajo de las tarjetas y el filo ámbar */
@@ -1826,30 +1704,10 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 .j5k-d small { margin-left: 7px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .j5k p { margin: 0; font: 400 14px/1.45 var(--body); color: var(--fg); }
 .j5-go { display: inline-block; margin-top: 4px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--accent); text-decoration: none; } .j5-go:hover { text-decoration: underline; }
-.strip.krs { grid-auto-columns: minmax(300px, 1fr); }
-.kr { scroll-snap-align: start; display: grid; grid-template-rows: auto auto 1fr auto; background: var(--surface); border: 1px solid var(--line); color: var(--fg); text-decoration: none; min-width: 0;
   transition: transform .16s, box-shadow .16s; }
 /* todas las tarjetas a la misma altura: cada fila (equipos y goleadores, cifras, texto, enlace) se alinea con la de al lado */
-@supports (grid-template-rows: subgrid) { .strip.krs { grid-template-rows: repeat(4, auto); row-gap: 0; } .strip.krs > .kr { grid-row: span 4; grid-template-rows: subgrid; } }
-.kr-top { align-content: start; }
-.kr-b { display: contents; }
-.kr-ds { padding: 13px 14px 0; } .kr-t { padding: 12px 14px 0; } .kr-go { padding: 12px 14px 14px; }
-.kr:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(11,27,44,.14); }
-.kr-top { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; padding: 16px 12px 12px; color: #fff;
   background: linear-gradient(105deg, var(--h) 0 49.7%, var(--a) 50.3% 100%); }
-.kr-top::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,17,27,.18), rgba(7,17,27,.6)); }
-.kr-top > * { position: relative; }
-.kr-e { display: grid; justify-items: center; gap: 6px; min-width: 0; } .kr-e b { max-width: 100%; font: 700 15px/1.1 var(--display); text-transform: uppercase; text-align: center; text-wrap: balance; }   /* «REAL SOCIED…» cortado (17/12/2026): en dos líneas si no cabe */
-.kr-sc { font: 700 46px/1 var(--display); text-shadow: 0 2px 10px rgba(0,0,0,.4); white-space: nowrap; } .kr-sc i { font-style: normal; margin: 0 5px; opacity: .65; }
-.kr-g { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 46px minmax(0, 1fr); padding-top: 8px; border-top: 1px solid rgba(255,255,255,.22); }
-.kr-g ul { list-style: none; margin: 0; padding: 0; text-align: center; font: 500 12.5px/1.4 var(--body); color: #eef4fa; } .kr-g li i { font-style: normal; font-weight: 700; color: #fff; }
-.kr-ds { display: grid; gap: 7px; }
-.kr-d { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; grid-template-areas: ". t ." "a b c"; align-items: center; column-gap: 8px; font: 700 14px/1 var(--display); color: var(--navy); }
-.kr-d b:first-child { grid-area: a; text-align: right; } .kr-d b:nth-of-type(2) { grid-area: c; } .kr-d small { grid-area: t; text-align: center; font: 500 10.5px/1.5 var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-.kr-db { grid-area: b; display: flex; gap: 2px; height: 7px; } .kr-db i:first-child { background: var(--navy); border-radius: 4px 0 0 4px; } .kr-db i:last-child { background: var(--accent); border-radius: 0 4px 4px 0; }
-.kr-t { margin: 0; font-size: 14.5px; line-height: 1.42; }
-.kr-go { align-self: end; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--accent); }
-@media (max-width: 720px) { .j5-s { grid-auto-columns: 78%; } .strip.krs { grid-auto-columns: 86%; } .j5 header { padding: 12px 14px; gap: 12px 22px; } .j5-n b { font-size: 26px; } .j5-r { flex-basis: 100%; max-width: none; } }
+@media (max-width: 720px) { .j5-s { grid-auto-columns: 78%; } .j5 header { padding: 12px 14px; gap: 12px 22px; } .j5-n b { font-size: 26px; } .j5-r { flex-basis: 100%; max-width: none; } }
 /* «Cómo funciona» en tarjetas con dibujo de pizarra (opción C de los bocetos, 9/12/2026) */
 .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .how > div { background: #fff; border: 0; box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 6px 18px rgba(18,38,58,.07); overflow: hidden; display: grid;
@@ -1919,16 +1777,6 @@ body[data-lg] .pt .lgb > h3, body[data-lg] .pt .tb > h3, body[data-lg] .pt .gsb 
 .mc-o { font: 700 10.5px var(--display); color: var(--muted); border: 1px solid var(--line); padding: 1px 5px; }
 .pbar { display: flex; height: 6px; gap: 2px; } .pbar i { display: block; } .pbar .h { background: var(--navy); } .pbar .d { background: #9aa6b2; } .pbar .a { background: #5fb3c9; }
 .pnums { display: flex; justify-content: space-between; font: 700 13px var(--display); color: var(--navy); margin-top: -6px; }
-.rgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 8px; }
-.ur { display: grid; gap: 6px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); }
-.ur-m { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
-.ur-f { display: flex; justify-content: space-between; gap: 8px; font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-top: 1px solid #edf0f3; padding-top: 5px; }
-.ur-p { display: inline-grid; place-items: center; width: 16px; height: 16px; font: 700 10px/1 var(--body); color: #fff; cursor: help; }
-.ur-p.ok { background: var(--good); } .ur-p.ko { background: #b9c2cb; }
-.ur:hover { border-color: var(--navy); }
-.ur-t { display: flex; align-items: center; gap: 7px; min-width: 0; } .ur-t.a { justify-content: flex-end; text-align: right; }
-.ur-t b { font: 500 13.5px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); } .ur-t.w b { color: var(--fg); font-weight: 700; }
-.ur-s { font: 700 20px var(--display); color: #fff; background: var(--navy); padding: 2px 9px; white-space: nowrap; } .ur-s i { font-style: normal; padding: 0 3px; color: var(--sky); }
 .tbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .tb { display: grid; grid-template-rows: auto 1fr auto; background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--c); text-decoration: none; color: var(--fg); }
 .tb h3 { margin: 0; padding: 10px 14px 6px; font: 700 18px var(--display); text-transform: uppercase; color: var(--c); }
@@ -2036,7 +1884,6 @@ body[data-lg] .pt .lgb > h3, body[data-lg] .pt .tb > h3, body[data-lg] .pt .gsb 
 @media (max-width: 860px) { .pt-hero { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .tile .tl-logo { height: 24px; top: 10px; right: 10px; } .tile .tl-logo2 { height: 18px; top: 13px; } .tiles { grid-template-columns: 1fr 1fr; gap: 8px; } .tile { padding: 12px; } .tl-n { font-size: 22px; } .tl-s, .tl-l { display: none; } .tl-a { font-size: 12px; }
   .nws, .nws.nws-2 { grid-template-columns: 1fr; } .nwc { grid-template-columns: 120px minmax(0, 1fr); grid-template-rows: none; } .nw-img { aspect-ratio: auto; min-height: 100%; background-position: var(--bpm, center) !important; } .nwc b { font-size: 15.5px; }
-  .rgrid { grid-template-columns: 1fr; }
   .stage-in { padding-top: 24px; gap: 18px; } .mast-t b { display: block; } .mast { gap: 18px; } .mast-t { font-size: 46px; } .mast-s { font-size: 14.5px; } .stage .mast-pitch { width: 700px; transform: translateX(-40%) rotate(-6deg); }
   .mast-n { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .mast-n div { padding: 10px 12px 12px; } .mast-n b { font-size: 28px; } .mast-n span { font-size: 11.5px; } .tk-i { padding: 0 14px; font-size: 12.5px; } .tk-k { font-size: 11.5px; }
   .gl { padding: 14px 16px; gap: 14px; } .gl-n { font-size: 48px; } .gl-p b { font-size: 21px; } .gr { grid-template-columns: 18px 24px minmax(0, 1fr) 54px 24px; gap: 8px; }
@@ -2056,14 +1903,6 @@ body .mc-p .pc { font: 400 19px var(--titular) !important; color: #6b7785 !impor
 body .mc-p .pc.fav { background: #12263a !important; color: #fff !important; box-shadow: inset 0 -3px 0 #f0b23e; padding: 2px 8px !important; }
 body .mc:hover { transform: translateY(-3px); box-shadow: 0 16px 28px -14px rgba(18,38,58,.6); }
 
-body .rgrid { gap: 10px !important; }
-body .ur { border: 0 !important; border-left: 4px solid #12263a !important; box-shadow: 0 6px 18px -12px rgba(18,38,58,.45); padding: 10px 14px !important; }
-body .ur:hover { border-left-color: #f0b23e !important; }
-body .ur-s { font: 400 24px/1.1 var(--titular) !important; padding: 3px 11px !important; letter-spacing: .02em; box-shadow: inset 0 -3px 0 #f0b23e; }
-body .ur-s i { color: #f0b23e !important; }
-body .ur-t b { font-size: 14px !important; } body .ur-t.w b { font-weight: 700 !important; color: #12263a !important; }
-body .ur-t .crx { --s: 28px !important; }
-body .ur-f { border-top: 0 !important; padding-top: 0 !important; color: #8a5a10 !important; }
 
 body .j5k { border: 0 !important; border-top: 4px solid #12263a !important; box-shadow: 0 6px 18px -12px rgba(18,38,58,.45); }
 body .j5k-t em { font: 400 15px var(--titular) !important; color: #12263a !important; background: #f0b23e; padding: 3px 9px; transform: skewX(-12deg); }
