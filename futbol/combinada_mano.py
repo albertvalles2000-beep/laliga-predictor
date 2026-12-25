@@ -77,8 +77,8 @@ CSS = """
 .cm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 760px) {
   .cm { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
-  .cm-tk { order: -1; position: sticky; top: calc(var(--ab-h, 0px) + var(--cm-t, 0px)); z-index: 5; margin-inline: 4px; transition: transform .22s ease; }
-  .detail:has(> .ix-w > .ix-nav.baja) .cm-tk { transform: translateY(calc(-1 * var(--cm-ix, 0px))); }
+  .cm-tk { order: -1; position: sticky; top: calc(var(--ab-h, 0px) + var(--cm-t, 0px)); z-index: 5; margin-inline: 4px; transition: top .22s ease; }
+  .detail:has(> .ix-w > .ix-nav.baja) .cm-tk { top: calc(var(--ab-h, 0px) + var(--cm-t, 0px) - var(--cm-ix, 0px)); }
   .cm-pa { padding: 16px 14px 24px; }
   .cm-ca { display: none; }
   .cm-li { min-height: 64px; max-height: 30svh; overflow-y: auto; overscroll-behavior: contain; padding: 4px 0; }
