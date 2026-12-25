@@ -500,6 +500,8 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   8 «El texto se enciende al leer», 9 «Las historias en un cubo» y 11 «El telón entre ligas»**. El resto, «muy cutres»: «o son mucho más curradas
   o no las podemos poner» (gol, once y tiros en 3D con figuras simples, entrar por una letra, cifra con volumen, galería, cápsula y rodillo).
   Lo que le gusta: fotos de verdad, letra grande y un solo movimiento limpio; nada de 3D de muñequitos ni formas lisas.
+  La **segunda tanda** (siete escenas con fotos de estadios que se mueven al bajar) tampoco: «muy cutre y además no se ve en HD… que sea super
+  interactivo y guay». Nada de fotos de 1.280 px a pantalla completa ni de escenas que solo se miran: lo nuevo se toca y se ve nítido.
 - **Guías de Emil Kowalski y Addy Osmani** (25/12/2026, aprobadas): skills de animación, gestos, estilo Apple, velocidad, accesibilidad y
   SEO en `.claude/skills/` (licencia MIT, `docs/licencias/`; sin las de iPhone nativo y React). Se usan al hacer o revisar animaciones,
   velocidad y accesibilidad. **Si una choca con lo decidido aquí (colores, letra, formato Pizarra, justificado), manda este documento.**
