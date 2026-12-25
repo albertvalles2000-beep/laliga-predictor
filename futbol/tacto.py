@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import html
 import io
+import hashlib
 import json
 import re
 import shutil
@@ -121,7 +122,8 @@ def datos(o: dict) -> str:
 
 
 # lo único que corre al abrir el panel: trae scripts y escudos cuando el bloque está a 600 px de la vista, una vez
-CARGADOR = ("<script>(()=>{if(!window.LabTacto){const c={},trae=s=>c[s]||(c[s]=new Promise((si,no)=>{const x=document.createElement('script');"
+_V = hashlib.md5(b"".join(f.read_bytes() for f in sorted(JS_DIR.glob("*.js")))).hexdigest()[:8]   # así un cambio solo en los scripts también cambia el panel
+CARGADOR = (f"<script data-v='{_V}'>" "(()=>{if(!window.LabTacto){const c={},trae=s=>c[s]||(c[s]=new Promise((si,no)=>{const x=document.createElement('script');"
             "x.src='tacto/'+s+'.js';x.onload=si;x.onerror=()=>{delete c[s];no()};document.head.appendChild(x)}));"
             "const io=new IntersectionObserver(es=>es.forEach(v=>{if(!v.isIntersecting)return;const el=v.target,k=el.dataset.tacto;io.unobserve(el);"
             "trae('comun').then(()=>trae(k)).then(()=>Tacto[k](el))}),{rootMargin:'600px'});"

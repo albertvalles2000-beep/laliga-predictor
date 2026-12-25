@@ -1,7 +1,7 @@
 """Cuatro bocetos aprobados (25/12/2026), portados de «Ideas premium». Los incluye `tema.aplicar`:
 
   7. «Los resultados se apilan»: las crónicas de la Portada se apilan al bajar;
-  8. «El texto se enciende al leer»: el arranque de «El partido en 30 segundos»;
+  8. «El texto se enciende al leer»: el arranque de «El partido en 30 segundos» y la frase destacada de previas y crónicas;
   9. «Las historias en un cubo»: la previa y la jornada en historias (el gancho está en fichas_extra.historias);
   11. «El telón entre ligas»: al cambiar de página desde la barra y los accesos de la Portada (también en la Quiniela).
 
@@ -227,6 +227,7 @@ JS_PREMIUM = r"""<script>(() => {   // 7, 8 y 9 de «Ideas premium»: ver futbol
   }));
   const PLAN = '.panel.plan > p:not(.pl-b):not(.note)';
   const texto = raiz => { if (io8 && !QUIETO.matches) raiz.querySelectorAll(PLAN).forEach(p => io8.observe(p)); };
+  window.LabLuz = el => { if (io8 && !QUIETO.matches) io8.observe(el); };   // la frase destacada de la previa y la crónica
   texto(document); (window.__secIni = window.__secIni || []).push(texto);
   addEventListener('hashchange', () => setTimeout(() => { if (io8 && !QUIETO.matches) document.querySelectorAll(PLAN).forEach(mira); }, 450));
   addEventListener('scroll', pide8, { passive: true }); addEventListener('resize', pide8);

@@ -3089,6 +3089,7 @@ DEST_JS = r"""<script>
     const q = document.createElement('blockquote'); q.className = 'fr-dest just';
     q.textContent = best.f.replace(/[.]$/, '');
     (best.el.tagName === 'LI' ? best.el.closest('ul, ol') : best.el).after(q);
+    if (window.LabLuz) window.LabLuz(q);   // se enciende palabra a palabra al llegar leyendo (futbol/premium.py)
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { q.classList.add('vis'); io.disconnect(); } }));
       io.observe(q);

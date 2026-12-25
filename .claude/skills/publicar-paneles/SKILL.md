@@ -49,10 +49,10 @@ cada fichero a una carpeta **nueva** del scratchpad (`mkdir -p` y `cp`; nunca `r
 
 | Panel | Fichero | Artifact | files |
 |---|---|---|---|
-| Primera | `reports/panel.html` | https://claude.ai/artifact/6BRH3UBEVrzesHpeF8CBYd | `archivo/<temporada>.json` ← `reports/archivo/<temporada>.json`, `archivo/indice.json` ← `reports/archivo/indice.json`, `jugadores/<temporada>.json` ← `reports/jugadores/<temporada>.json`, `onces/<temporada>.json` ← `reports/onces/<temporada>.json`, `tiros/<temporada>.json` ← `reports/tiros/<temporada>.json` (el mapa de tiros, 17/12/2026) |
-| Segunda | `reports/segunda/panel.html` | https://claude.ai/artifact/8impMVJBH8xbATmmEG8X2u | `archivo/<temporada>.json` ← `reports/segunda/archivo/<temporada>.json`, `archivo/indice.json` ← `reports/segunda/archivo/indice.json`, `jugadores/<temporada>.json` ← `reports/segunda/jugadores/<temporada>.json`, `onces/<temporada>.json` ← `reports/segunda/onces/<temporada>.json` |
+| Primera | `reports/panel.html` | https://claude.ai/artifact/6BRH3UBEVrzesHpeF8CBYd | `archivo/<temporada>.json` ← `reports/archivo/<temporada>.json`, `archivo/indice.json` ← `reports/archivo/indice.json`, `jugadores/<temporada>.json` ← `reports/jugadores/<temporada>.json`, `onces/<temporada>.json` ← `reports/onces/<temporada>.json`, `tiros/<temporada>.json` ← `reports/tiros/<temporada>.json` (el mapa de tiros, 17/12/2026), `tacto/*` ← `reports/tacto/*` |
+| Segunda | `reports/segunda/panel.html` | https://claude.ai/artifact/8impMVJBH8xbATmmEG8X2u | `archivo/<temporada>.json` ← `reports/segunda/archivo/<temporada>.json`, `archivo/indice.json` ← `reports/segunda/archivo/indice.json`, `jugadores/<temporada>.json` ← `reports/segunda/jugadores/<temporada>.json`, `onces/<temporada>.json` ← `reports/segunda/onces/<temporada>.json`, `tacto/*` ← `reports/segunda/tacto/*` |
 | Quiniela | `reports/quiniela/panel.html` | https://claude.ai/artifact/2n5rtnrdgKVNrygcYhJWQJ | — |
-| Liga F | `reports/ligaf/panel.html` | https://claude.ai/artifact/D2WLo9ErCsoj71wFR5vHpD | cada `fotos/<equipo>.jpg` que nombre la página, desde `data/fotos/` (27 subidas el 23/12/2026) |
+| Liga F | `reports/ligaf/panel.html` | https://claude.ai/artifact/D2WLo9ErCsoj71wFR5vHpD | cada `fotos/<equipo>.jpg` que nombre la página, desde `data/fotos/` (27 subidas el 23/12/2026), `tacto/*` ← `reports/ligaf/tacto/*` |
 | Juegos del día | `reports/juegos/panel.html` | https://claude.ai/artifact/HWowkJjhjUdrPJUMKnB3WA | `fotos/<nombre>.webp` ← `reports/juegos/fotos/<nombre>.webp` (todas; `data/quien_es.json` y `data/juegos.json` van en el commit si cambian; las leyendas que pueden salir son las de `data/leyendas_carreras.txt`, repasadas a mano) |
 | Portada | `reports/portada/panel.html` | https://claude.ai/artifact/W6hoLAXbx7qz45Zkb2Zet5 | cada `fotos/<equipo>.jpg` que nombre la página (las noticias llevan la foto del estadio del equipo): `grep -o "fotos/[a-z0-9-]*\.jpg" reports/portada/panel.html \| sort -u`, desde `reports/portada/fotos/` |
 
@@ -60,6 +60,9 @@ cada fichero a una carpeta **nueva** del scratchpad (`mkdir -p` y `cp`; nunca `r
 con `python3 -I .claude/skills/publicar-paneles/envolver.py <copia/panel.html>` (deja `index.html` al lado; no hace falta en Juegos del día
 ni en `interno/segunda`, que ya llevan doctype). Se manda como `index.html`, con `base_version` de `get_artifact` y, si `read` no es `owner`,
 el mismo valor en `shared_live`. Lo que no se nombra se conserva: las fotos y los json solo se mandan si cambian.
+
+**`tacto/`** (25/12/2026): los scripts y escudos de las piezas que se tocan (choque de escudos, la liga jornada a jornada). Van también a
+Interno (`tacto/*` de Primera y `segunda/tacto/*` de Segunda). Sin ellos, esos bloques salen como una caja azul vacía.
 
 **Fotos de estadios.** Hay hasta tres por estadio (`<equipo>.jpg`, `--2`, `--3`); qué foto usa la ficha de partido, la Portada y la ficha de equipo, y el encuadre de cada una, lo dice `data/fotos/encuadres.json` (`fotos.variante`, `fotos.estilo`). Primera, Segunda, Portada y Liga F (`FOTO_CAMPO` y `FOTO_NEUTRA`) nombran fotos: si una es nueva, ha cambiado o el panel no la tenía publicada, se añade a `files` del panel que la nombra (`grep -o "fotos/[a-z0-9-]*\.jpg" <panel> | sort -u`, comparado con `action: list`, `scope: files` del artifact); las que ya están publicadas y no han cambiado no hace falta reenviarlas.
 
