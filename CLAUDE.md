@@ -493,3 +493,7 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
 - Lo que más le importa de la web (22/12/2026, cuando le propuse secciones nuevas): que vaya **fluida**, que los **datos
   carguen rápido**, que **todo esté sincronizado**, algo de movimiento que mole y que **el motor funcione mejor**, antes que
   enseñar cosas nuevas.
+- **Animaciones nuevas** (25/12/2026, con el boceto delante: «pon todas menos la de los gráficos al bajar»): la fila del partido se convierte en
+  su ficha y al volver se encoge, las pestañas de la ficha siguen el dedo, la cabecera se encoge al bajar en una sola pieza y las tablas se
+  reordenan deslizándose. **No** (no se vuelve a proponer): gráficos que se dibujan atados al desplazamiento. Quiere un toque «súper premium»
+  (3D, estilo Apple al bajar): los doce bocetos están en https://claude.ai/artifact/GdDzEzk1ZkpBEKpeWxViXo, a la espera de que elija.
