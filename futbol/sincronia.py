@@ -393,22 +393,17 @@ def lee_panel(o: Obs, raiz, lg: str, pag: str):
         if pv is not None and x and sid in D.prox.get(x[0], ()):
             o.apuesta_jornada(sid, _t(pv.find("b")), f"{pag}: La apuesta de la jornada")
 
-    # Apuestas: casillas y billetes
-    for b in _q(raiz, "button", "apk"):
-        if "apk-j" in b.get("class").split():
-            continue
-        sid, sitio = _sid(b.get("data-m")), f"{pag}: casilla de Apuestas"
-        o.cuando(sid, _t(_uno(b, "small")), sitio)
-        r = _uno(b, "span", "apk-r")
-        if r is not None:
-            o.partido(sid, "recomendada", _t(r.find("b")), sitio)
-            o.partido(sid, "cuota recomendada", _t(r.find("em")), sitio)
-    for p in _q(raiz, "div", "apm"):
-        if p.get("data-m") is None or _es(p, "apm-jug"):
+    # Apuestas: los billetes de la cartera (los jugados no se cruzan)
+    for p in _q(raiz, "article", "ct-b"):
+        if _es(p, "ct-jug"):
             continue
         sid, sitio = _sid(p.get("data-m")), f"{pag}: billete de Apuestas"
-        o.cuando(sid, _t(_uno(p, "small")), sitio)
-        o.apuestas(sid, p, sitio)
+        cab, cara = _uno(p, "div", "ct-ce"), _uno(p, "div", "ct-a")
+        o.cuando(sid, _t(_uno(cab, "small")), sitio)
+        et = _uno(cab, "span", "ct-et")
+        if et is not None:
+            o.partido(sid, "cuota recomendada", _t(et), sitio)
+        o.apuestas(sid, cara, sitio)
 
     # fichas de partido
     for sec_id, s in secs.items():

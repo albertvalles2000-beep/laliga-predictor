@@ -666,7 +666,7 @@ JS_MOV = """<script>(() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // contenedores cuyos hijos entran uno detrás de otro
   const GR = '.fxs, .tz-row, .tm-grid, .how, .tiles, .stat-row, .kp-row, .j5s, .lgsel, .cdw, .news, .nws, .gr, .fm-last, .jp-nums, .jp-ms-g, .j30-g, .jp-es, .tbs, tbody, ' +
-             '.apks, .en-ps, .en-tr, .ldr > ol, .gl > ol, .tb > ol, .cpls, .apm ul, .axc > ul, .axc > ol, .panel > ul, ' +
+             '.en-ps, .en-tr, .ldr > ol, .gl > ol, .tb > ol, .cpls, .apm ul, .axc > ul, .axc > ol, .panel > ul, ' +
              '[class$="-grid"], [class*="-grid "], [class$="-list"], [class*="-list "]';
   // cifras que cuentan desde cero al aparecer (el número es el primer texto del elemento)
   const CN = '.gl-1 em, .ld-v, .rng b, .xg-r em, .tz-sum b, .vst-n b, .ox .o, .b3-l b, .tm-c .m em, .jp-k1 b, .kp-v, .tm-p b, .es-c b, .en-k b, .rg-v, .ld-n, .sc-g b, .pr-n, .tp-n';
@@ -1120,7 +1120,7 @@ html body .facts2 li { border-left-color: var(--ambar, #f0b23e) !important; }
 /* la fecha del Partido de la jornada salta de línea en el móvil: sin el «·» delante (18/12/2026) */
 @media (max-width: 640px) { html body .ph-lab span + span::before { content: none !important; } }
 /* billete de Apuestas (19/12/2026, boceto aprobado): la recomendada grande en Anton con raya ámbar, «con más cuota» en
-   Anton sin cajas grises con raya azul marino, «lo más seguro» en blanco con sombra y línea fina continua entre filas */
+   Anton sin cajas grises con raya azul marino y línea fina continua entre filas */
 html body .apm .rc-r { border-bottom: 1px solid #e3e9f0 !important; border-left: 4px solid transparent; }
 html body .apm .rc-r.p { border-left-color: #f0b23e !important; }
 html body .apm .rc-r.a { border-left-color: #12263a !important; }
@@ -1128,8 +1128,6 @@ html body .apm .rc-r > b { font: 400 30px/1.1 "Anton", sans-serif !important; te
 html body .apm .rc-r.a > b { font-size: 22px !important; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 html body .apm .rc-r.a > b > span { background: none !important; padding: 0 !important; font: inherit !important; border: 0 !important; }
 html body .apm .rc-r.a > b > i { color: #f0b23e !important; font: 400 22px/1 "Anton", sans-serif !important; font-style: normal !important; }
-html body .apm .apm-s li { background: #fff !important; border: 0 !important; box-shadow: 0 1px 3px rgba(18,38,58,.14), 0 1px 1px rgba(18,38,58,.06) !important; border-radius: 3px !important; }
-html body .apm .apm-s li em { background: #fde9c2 !important; color: #12263a !important; font-weight: 700 !important; }
 @media (max-width: 500px) { html body .apm .rc-r > b { font-size: 25px !important; } html body .apm .rc-r.a > b, html body .apm .rc-r.a > b > i { font-size: 19px !important; } }
 /* ficha del árbitro, «Su próximo partido» (19/12/2026): blanco con raya ámbar a la izquierda, no el recuadro crema */
 html body .arb-px { background: #fff !important; border: 0 !important; border-left: 4px solid #f0b23e !important; border-radius: 0 !important;
