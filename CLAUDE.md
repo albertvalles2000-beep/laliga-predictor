@@ -502,6 +502,11 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   Lo que le gusta: fotos de verdad, letra grande y un solo movimiento limpio; nada de 3D de muñequitos ni formas lisas.
   La **segunda tanda** (siete escenas con fotos de estadios que se mueven al bajar) tampoco: «muy cutre y además no se ve en HD… que sea super
   interactivo y guay». Nada de fotos de 1.280 px a pantalla completa ni de escenas que solo se miran: lo nuevo se toca y se ve nítido.
+- **Rehacer lo que ya hay, no añadir** (25/12/2026, tras probar tres piezas jugables: tiro al segundo palo en 3D, choque de escudos y la
+  temporada con el dedo: https://claude.ai/artifact/G4qhjR9PrS4NzDcyzMdXoo): «van por aquí, pero no es que añadamos funciones, sino que las
+  modifiquemos y que la experiencia sea mejor». Ese es el nivel (nítido, se toca, física de verdad) y se aplica **sustituyendo** lo que hay:
+  el choque, por el comparador de equipos; la temporada con el dedo, por «La liga jornada a jornada». Sin apartados nuevos. Lo pesado se
+  carga solo al abrirlo. Boceto de la ficha jugada con chapas y del mapa de tiros: https://claude.ai/artifact/J4BiZ58uXa5m213dzgdUjd.
 - **Guías de Emil Kowalski y Addy Osmani** (25/12/2026, aprobadas): skills de animación, gestos, estilo Apple, velocidad, accesibilidad y
   SEO en `.claude/skills/` (licencia MIT, `docs/licencias/`; sin las de iPhone nativo y React). Se usan al hacer o revisar animaciones,
   velocidad y accesibilidad. **Si una choca con lo decidido aquí (colores, letra, formato Pizarra, justificado), manda este documento.**
