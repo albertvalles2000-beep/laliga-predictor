@@ -516,8 +516,10 @@ def build() -> str:
             f"<span class='gr-p'><b>{e(a['player'])}</b><small>{e(_nc(a['team'], lg))}</small></span>"
             f"<span class='gr-b a'><i style='width:{100 * a['assists'] / mxa:.0f}%'></i></span><em>{a['assists']}</em></a>"
             for a in asis) + "</div>") if asis else ""
-        sc += (f"<div class='gsb' data-lg='{lg}' style='--lc:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{top}{_pleg('Ver más goleadores', f"<div class='grl'>{resto}</div>{asis_html}")}"
+        sc += (f"<div class='gsb' data-lg='{lg}' style='--lc:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{top}{_pleg('Ver más goleadoras' if lg == 'f' else 'Ver más goleadores', f"<div class='grl'>{resto}</div>{asis_html}")}"
                f"<a class='gs-more' href='{e(_url(lg, 'v-estadisticas'))}' target='_top'>Todas las estadísticas</a></div>")
+
+    gol_tit = "".join(f"<span data-lg='{lg}'>{'Goleadoras' if lg == 'f' else 'Goleadores'}</span>" for lg in ("1", "2", "f"))   # con el selector se ve el de la liga elegida
 
     def _prox(xs, render, cls="pgrid"):
         """Los ocho primeros a la vista y el resto en el plegable de la casa."""
@@ -1220,7 +1222,7 @@ def build() -> str:
   {f'<section><h2 class="pt-h">Próximos partidos</h2>{up_html}</section>' if up_html else ''}
 
   <section><h2 class="pt-h">Clasificaciones</h2><div class="tbs">{tables}</div></section>
-  {f'<section><h2 class="pt-h">Goleadores</h2><div class="gss">{sc}</div></section>' if sc else ''}
+  {f'<section><h2 class="pt-h">{gol_tit}</h2><div class="gss">{sc}</div></section>' if sc else ''}
   {f'<section><h2 class="pt-h">{cinco_tit}</h2><div class="j5s">{cinco_html}</div></section>' if cinco_html else ''}
   {f'<section><h2 class="pt-h">La temporada en cifras</h2>{cifras_cab}{_pleg("Ver toda la temporada en cifras", cifras_pt)}</section>' if cifras_pt else ''}
   {f'<section><h2 class="pt-h">En la prensa</h2>{press_vis}{_pleg("Ver más noticias", press_html + mas_html)}</section>' if press else ''}
@@ -1632,6 +1634,8 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 .j5k-d { font: 700 42px/1 var(--display); color: var(--navy); display: flex; flex-wrap: wrap; align-items: baseline; min-width: 0; overflow-wrap: anywhere; } .j5k-d i { font-style: normal; margin: 0 4px; color: var(--accent); }
 .j5k-d small { margin-left: 7px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .j5k p { margin: 0; font: 400 14px/1.45 var(--body); color: var(--fg); }
+/* una sola tarjeta (Liga F, sin resumen escrito): en el ordenador va en una línea, no en un bloque de 160 px casi vacío */
+@media (min-width: 721px) { .j5k:only-child { grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 22px; padding: 14px 20px; } .j5k:only-child p { font-size: 16px; } }
 .j5-go { display: inline-block; margin-top: 4px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--accent); text-decoration: none; } .j5-go:hover { text-decoration: underline; }
   transition: transform .16s, box-shadow .16s; }
 /* todas las tarjetas a la misma altura: cada fila (equipos y goleadores, cifras, texto, enlace) se alinea con la de al lado */
