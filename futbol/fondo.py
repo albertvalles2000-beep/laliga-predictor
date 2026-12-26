@@ -29,7 +29,8 @@ html::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--c
   background: FILO 0 0 / 100% 100% no-repeat, TIZA center -240px / 100% auto no-repeat, #12263a; clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%); }
 @media (max-width: 760px) { :root { --corte: 620px; } html::before { background-size: 100% 100%, auto 900px, auto; background-position: 0 0, center -120px, 0 0; } }
 @supports not selector(:has(a)) { :root { --corte: 280px; } }   /* sin :has no se sabe qué vista hay: franja corta y nada suelto encima */
-#contenido { min-height: calc(var(--corte) + 20px); }   /* en una ficha muy corta, el pie no cae sobre el azul */
+#contenido { min-height: calc(var(--corte) + 130px); }   /* en una ficha muy corta, el pie va abajo del todo y no cae sobre el azul */
+#contenido > footer.sitef { align-self: end; }
 .lgx-18 { color: #a90c24 !important; border-color: currentColor !important; }   /* el rojo de antes no llegaba a 4,5:1 sobre este gris */
 /* lo que va suelto (sin caja) sobre el azul: en blanco, y la franja llega hasta debajo */
 .detail > .back:first-child, .detail > :first-child > .back:first-child { color: #fff !important; }

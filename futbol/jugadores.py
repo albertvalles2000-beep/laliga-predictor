@@ -418,6 +418,43 @@ def _mismo(a: str, b: str) -> bool:
 LIGA = {"P": "Primera", "S": "Segunda"}
 
 
+@_ft.lru_cache(maxsize=None)
+def _cubierto() -> frozenset:
+    """{(año en que empieza la temporada, equipo)} de los partidos con cifras por jugador (Primera desde 2015-16 y Segunda desde 2021-22)."""
+    out = set()
+    for path in LIGAS.values():
+        if not path.exists():
+            continue
+        with sqlite3.connect(f"file:{path}?mode=ro", uri=True) as con:
+            q = "SELECT DISTINCT season, home, away FROM matches WHERE match_id IN (SELECT match_id FROM player_stats)"
+            for s, h, a in con.execute(q):
+                y = _anio(s)
+                out |= {(y, h), (y, a)}
+    return frozenset(out)
+
+
+def _cifras_de_ahora(x: dict, tr: list[dict], actual: str) -> None:
+    """La etapa abierta del club de ahora (25/12/2026): la fuente se queda atrás y la ficha se contradecía (Mbappé, 79 partidos
+    abajo y 83 arriba). Si toda la etapa cae dentro de lo que tenemos, mandan nuestras cifras; si empezó antes o alguna
+    temporada se jugó en una liga que no tenemos, nunca se baja una cifra: la mayor de las dos."""
+    filas = [(y, r.get("pj") or 0, r.get("gol") or 0) for r in tr if r.get("e") == actual and (y := _anio(r.get("t")))]
+    ini = x.get("d")
+    if ini is None:           # sin año en la fuente: las temporadas seguidas que acaban en la de ahora
+        anios, y = {f[0] for f in filas}, AHORA
+        while y in anios:
+            ini, y = y, y - 1
+    if ini is None:
+        return
+    mias = [f for f in filas if f[0] >= ini - 1]     # ini - 1: quien llegó en enero tiene el año siguiente al de su primera temporada
+    if not mias:
+        return
+    pj, gol = sum(f[1] for f in mias), sum(f[2] for f in mias)
+    if all((y, actual) in _cubierto() for y in range(ini, AHORA + 1)):
+        x["pj"], x["gol"] = pj, gol
+    elif x.get("pj") is not None:
+        x["pj"], x["gol"] = max(x["pj"], pj), max(x.get("gol") or 0, gol)
+
+
 def _con_tabla(xs: list[dict], tr: list[dict], actual: str, ligas: bool) -> list[dict]:
     """Completa las etapas de Wikidata o ESPN con nuestra tabla de temporadas (Primera desde 2015-16 y Segunda desde 2021-22):
     pone partidos y goles a las etapas que no los traen (si la etapa no empezó antes de lo que tenemos de ese club), los años
@@ -586,6 +623,8 @@ def recorrido(B: dict, actual: str, fn: str | None, esc: dict, tr: list[dict] | 
                 p["de"], p["dea"] = de, _N_el_club(de)
             continue
         res.append(x)
+    if res and res[-1].get("t") == "hoy" and not B.get("mano"):
+        _cifras_de_ahora(res[-1], tr or [], actual)
     for x in res:                                    # «Antes jugó en la Real Sociedad, el Athletic y la Roma»
         x["nha"] = _N_el_club(x.get("nh") or x["n"])
     return [{k: v for k, v in x.items() if k != "e" and not k.startswith("_") and v not in (None, "", [])} for x in res]
@@ -642,6 +681,50 @@ def seleccion(B: dict) -> dict | None:
             "o": [{k: v for k, v in o.items() if v not in (None, "", 0) or k == "n"} for o in otros]}.items() if v}
 
 
+def _bio(b: dict) -> dict:
+    """La biografía tal como la llevan las fichas (antes de montar la trayectoria y la selección)."""
+    wd = b.get("wd") or {}
+    clubes_wd = [{"e": c["e"], "c": _cid(c["e"]), **{k: c[k] for k in ("d", "h", "pj", "gol") if k in c}}
+                 for c in wd.get("cl", []) if not c.get("sel")]
+    sel_wd = [{"e": c["e"], **{k: c[k] for k in ("d", "h", "pj", "gol") if k in c}} for c in wd.get("cl", []) if c.get("sel")]
+    return {k: v for k, v in {
+        "nac": " y ".join(wd["nac"]) if wd.get("nac") else b.get("nac"), "fn": b.get("fn"),
+        "cm": wd.get("cm") or b.get("cm"), "kg": b.get("kg"),
+        "lu": wd.get("lugar"), "pl": wd.get("pais_nac"), "wiki": wd.get("wiki"),
+        "wcl": clubes_wd,                                   # trayectoria de Wikidata (con cantera, filiales y cesiones)
+        "et": [] if clubes_wd else etapas(b.get("cl") or []),   # si no, la de ESPN
+        "wsel": sel_wd, "sel": [] if sel_wd else (b.get("sel") or [])}.items() if v}
+
+
+def _cortas(out: dict, D: pd.DataFrame, liga_actual: str, bios: dict, sl) -> list[str]:
+    """Las fichas cortas (`fichas_cortas`): quien está en las bajas o en los fichajes y aún no ha jugado este año."""
+    from . import crests as _cr, fichas_cortas, fichajes, nombres as _N
+    nuevos = []
+    for x in fichas_cortas.lista():
+        pid, eq = x["pid"], x["equipo"]
+        if pid in out:
+            continue
+        g = D[(D.player_id == pid) & (D.minutes > 0)]     # sus temporadas anteriores, solo para completar «De dónde viene»
+        tr = [{"t": sea, "l": liga[0], "e": t, "pj": len(y), "gol": int(pd.to_numeric(y.totalGoals, errors="coerce").fillna(0).sum())}
+              for (sea, liga, t), y in g.groupby(["season", "liga", "team"], sort=False)]
+        n = x["jugador"]
+        rec = {"n": str(g.sort_values("date").player.iloc[-1]).strip() if len(g) else n, "e": eq, "eh": _N.el(eq), "eo": _N.oficial(eq),
+               "ek": _N.corto(eq), "c": _cid(eq), "l": liga_actual, "s": sl(eq), "k": _cr.color(eq), "tm": 0,
+               "p": x["pos"] or None, "tr": [], "ul": [], "corta": 1, "_tr": sorted(tr, key=lambda r: r["t"], reverse=True)}
+        b = bios.get(pid)
+        if b and not b.get("descartado"):
+            rec["b"] = _bio(b)
+        st = fichas_cortas.estado(x)
+        if st:
+            rec["st"] = st
+        f = fichajes.ultimo(pid) or x["fichaje"]
+        if f:
+            rec["fch"] = fichajes.frase_ficha(f)
+        out[pid] = rec
+        nuevos.append(pid)
+    return nuevos
+
+
 def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
     """Escribe el JSON de los jugadores que han jugado esta temporada en `liga_actual`. Devuelve cuántos."""
     D = _cargar()
@@ -663,6 +746,7 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
     else:
         sin_sv = set()
     base = D[D.minutes > 0].assign(_a=lambda x: x.season.str[:4].astype(int)).groupby("player_id")._a.agg(["min", "max"])
+    D0 = D      # todas las temporadas, también de quien no ha jugado este año (fichas cortas)
     D = D[D.player_id.isin(ids)].copy()
     D["tit"] = (D.starter == 1).astype(int)
     for c in COLS:
@@ -734,17 +818,12 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
         elif coh == "trayectoria":   # vale la persona (Wikidata la confirma); la trayectoria de ESPN mezcla a otro jugador
             b = {**b, "cl": [], "sel": []}
         if b and not b.get("descartado"):
-            wd = b.get("wd") or {}
-            clubes_wd = [{"e": c["e"], "c": _cid(c["e"]), **{k: c[k] for k in ("d", "h", "pj", "gol") if k in c}}
-                         for c in wd.get("cl", []) if not c.get("sel")]
-            sel_wd = [{"e": c["e"], **{k: c[k] for k in ("d", "h", "pj", "gol") if k in c}} for c in wd.get("cl", []) if c.get("sel")]
-            out[pid]["b"] = {k: v for k, v in {
-                "nac": " y ".join(wd["nac"]) if wd.get("nac") else b.get("nac"), "fn": b.get("fn"),
-                "cm": wd.get("cm") or b.get("cm"), "kg": b.get("kg"),
-                "lu": wd.get("lugar"), "pl": wd.get("pais_nac"), "wiki": wd.get("wiki"),
-                "wcl": clubes_wd,                                   # trayectoria de Wikidata (con cantera, filiales y cesiones)
-                "et": [] if clubes_wd else etapas(b.get("cl") or []),   # si no, la de ESPN
-                "wsel": sel_wd, "sel": [] if sel_wd else (b.get("sel") or [])}.items() if v}
+            out[pid]["b"] = _bio(b)
+    cortas = []
+    try:      # 25/12/2026: todo nombre se puede pulsar, también sin haber jugado este año
+        cortas = _cortas(out, D0, liga_actual, bios, sl)
+    except Exception as ex:
+        print(f"[aviso] fichas cortas: {ex}")
     from . import caras          # cara del jugador (foto libre de Wikimedia Commons), si la hay
     cred = caras.creditos()
     for pid in out:
@@ -762,7 +841,7 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
         B = rec.get("b") or {}
         try:
             # sin biografía, la trayectoria sale de nuestra tabla de temporadas, si ha pasado por más de un club
-            rc = recorrido(B, rec["e"], B.get("fn"), esc, rec["tr"], slug=sl)
+            rc = recorrido(B, rec["e"], B.get("fn"), esc, rec.pop("_tr", None) or rec["tr"], slug=sl)
             if not (B.get("wcl") or B.get("et")) and len(rc) < 2:
                 rc = []
             sx = seleccion(B)
@@ -782,6 +861,8 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
             casa = _re.sub(r"\s+sub-\d+$", "", str((sx or {}).get("p") or ""))
             if casa in ("Inglaterra", "Escocia", "Gales", "Irlanda del Norte") and "Reino Unido" in ps:
                 ps = list(dict.fromkeys(casa if x == "Reino Unido" else x for x in ps))
+            if len(ps) > 1:     # 25/12/2026: con varias nacionalidades, solo el país de su selección (si no hay o no está entre ellas, la primera)
+                ps = [x for x in paises(casa) if x in ps][:1] or ps[:1]
             gs = [_GENT.get(x) for x in ps]
             B["gn"] = "" if not gs or None in gs else lista_es(list(dict.fromkeys(gs)))
             B["nac"] = lista_es(ps) if ps else ""
@@ -800,6 +881,7 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
             B.pop("sx")                 # una selección sin nombre (solo el id de Wikidata) no se enseña
         if B:
             rec["b"] = B
+    aparte = {k: out.pop(k) for k in cortas}     # los bloques de datos de la temporada son para quien ha jugado
     try:   # cómo marca, mapa de tiros y comparador de la ficha (fichas_extra.py, bocetos del 10/12/2026)
         from . import fichas_extra
         fichas_extra.jugadores_extra(out, LIGAS[liga_actual], season)
@@ -825,6 +907,7 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
         _pt.jugadores(out, LIGAS[liga_actual], season)
     except Exception as ex:
         print(f"[aviso] fichas de jugador, goles evitados: {ex}")
+    out.update(aparte)
     from . import crests as _cr_   # escudos de clubes que ya no están en Primera ni Segunda (Zaragoza, Alcorcón, Ibiza; 23/12/2026)
     suyos = _cr_.load()
     usados = set(re.findall(r'"c":"([0-9a-f]{8})"', json.dumps(out, separators=(",", ":"))))
@@ -905,9 +988,9 @@ VISOR_JS = r"""
     } return; }
     if (host._t !== turno) return;
     if (!J) { aviso("No tenemos datos de este jugador."); return; }
-    const act = J.tr.filter(r => r.t === J.tr[0].t);
+    const act = J.tr.filter(r => r.t === (J.tr[0] || {}).t);   // vacío en las fichas cortas
     const K = ["pj", "ti", "min", "gol", "asi", "tir", "am", "ro", "sv", "gc", "cs"];
-    const GK = J.p === "Portero" && J.tr.some(r => "sv" in r);
+    const GK = J.p === "Portero" && (J.corta || J.tr.some(r => "sv" in r));
     J.tr.forEach(r => { if (!("nosv" in r)) r.nosv = GK && r.sv == null; K.forEach(k => { r[k] = r[k] || 0; }); });   // sin paradas en la base: «—», no 0
     const LIGA = {P: "Primera", S: "Segunda"};
     const s = act.reduce((a, r) => { for (const k of K) a[k] = (a[k] || 0) + r[k]; return a; }, {});
@@ -1021,10 +1104,11 @@ VISOR_JS = r"""
       ${(SX.o || []).length ? `<p class="jp-sx-o">También: ${SX.o.map(o => esc(o.n) + (o.pj ? ` (${cifras(o.pj, o.gol)})` : "")).join("; ")}.</p>` : ""}</div></section>` : "";
     // aviso de baja, junto al nombre (C24, 20/12/2026): el mismo icono que en las listas (W16: cruz roja si está lesionado o de baja, tarjeta roja si está sancionado)
     const stTxt = (() => { const S = J.st; if (!S) return "";
-      if (S.k === "san") return esc("Sancionado" + (S.s ? " " + S.s : ""));
-      const base = S.k === "les" ? "Lesionado" : "De baja";
-      const f = S.v && S.v >= new Date().toISOString().slice(0, 10) ? `${+S.v.slice(8, 10)} ${MES[+S.v.slice(5, 7) - 1].slice(0, 3)} ${S.v.slice(0, 4)}` : "";
-      return f ? `${base} · <span class="est-l">vuelta prevista ${f}</span><span class="est-c">vuelta: ${f}</span>` : base; })();
+      const base = S.k === "san" ? esc("Sancionado" + (S.s ? " " + S.s : "")) : S.k === "les" ? "Lesionado" : "De baja";
+      const V = S.vt, ult = S.v || S.hv, ya = V && ult && ult < new Date().toISOString().slice(0, 10);
+      if (!V || ya) return base;
+      if (V.k === "fuera") return `${base} · fuera el resto de la temporada`;
+      return `${base} · <span class="est-l">vuelta prevista ${V.c}</span><span class="est-c">vuelta: ${V.c}</span>`; })();
     const estado = (stTxt ? `<span class="jp-est jp-est-${J.st.k === "san" ? "san" : "les"}" title="${esc(J.st.m || "")}"><i class="jp-ic" aria-hidden="true"></i><span>${stTxt}</span></span>` : "") + (J.fch ? `<p class="jp-fch">${esc(J.fch)}</p>` : "");
     // las líneas que se ven sin abrir «De dónde viene» y «temporada a temporada» (C25, 20/12/2026)
     const aa = y => y == null ? "" : String(y);
@@ -1035,6 +1119,17 @@ VISOR_JS = r"""
       const cu = pl9(n, "club", "clubes");
       return `${cu.charAt(0).toUpperCase() + cu.slice(1)} antes ${esc(de)}${d ? ", adonde llegó en " + d : ""}.`;
     })();
+    // ficha corta (25/12/2026): aún no ha jugado este año. Cabecera, club, puesto, estado y, si los tenemos, de dónde viene y la selección
+    if (J.corta) {
+      host.innerHTML = `<a class="back" href="#${J.s ? esc(J.s) : "v-equipos"}"><i class="fl">←</i> ${J.s ? "Volver " + esc(/^el /.test(J.eh || "") ? "al " + J.eh.slice(3) : "a " + (J.eh || J.e)) : "Todos los equipos"}</a>
+        <header class="jp-h" style="--c:${esc(J.k || "#f0b23e")}">
+          ${J.s ? `<a class="jp-ph" href="#${J.s}" title="Ver ${esc(J.eh || J.e)}" aria-label="Ver ${esc(J.eh || J.e)}">` : `<div class="jp-ph">`}${J.f ? `<img src="${J.f}" width="150" height="150" alt="" title="Foto: ${esc(J.fc || "Wikimedia Commons")}">` : cr(J.c, 110)}${J.s ? "</a>" : "</div>"}
+          <div class="jp-id"><p class="jp-eq">${tl(J.eo || J.e, J.s, J.c, 22)}<span>${esc(J.l)}</span>${B.nac ? `<span class="jp-nac">${B.nfl ? `<i class="bdr bdr-${esc(B.nfl)}" role="img" aria-label="${esc(B.nac)}"></i>` : ""}${esc(B.nac)}</span>` : ""}</p><h2 class="jp-n">${esc(J.n)}</h2>${estado}
+            ${J.st && J.st.t ? `<p class="jp-mot">${esc(J.st.t)}</p>` : ""}${chips.length ? `<p class="jp-ch">${chips.map(c => `<span>${esc(c)}</span>`).join("")}</p>` : ""}</div></header>
+        <div class="ax">${RC.length ? `<section class="axc"><header class="axc-h"><h3>De dónde viene</h3></header><p class="pl-res">${resRecorrido}</p><details class="pl-dd pl-s"><summary>Ver de dónde viene</summary><div class="pl-in"><ol class="jp-rcs">${pasos}</ol></div></details></section>` : ""}${seleccion}</div>`;
+      if (window.LabVuelta) window.LabVuelta(host);
+      return;
+    }
     const resTemporadas = (() => {
       const lg = [...new Set(J.tr.map(r => LIGA[r.l] || r.l))].sort((a, b) => a === "Primera" ? -1 : b === "Primera" ? 1 : 0);
       return `${mil(tot.pj)} ${tot.pj === 1 ? "partido" : "partidos"} en ${lista(lg)} desde ${esc(J.tr[J.tr.length - 1].t)}.`;

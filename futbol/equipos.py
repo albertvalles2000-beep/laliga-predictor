@@ -627,7 +627,7 @@ def build(matches: pd.DataFrame, fichas: set, proximas: set | None = None) -> tu
         except Exception as ex:
             print(f"[aviso] ficha de equipo {t}: {ex}")
     try:      # fichas cortas de los entrenadores que ya se fueron, con las que se enlaza desde «Sus entrenadores» (21/12/2026)
-        pages.append(_eh0.fichas_pasadas())
+        pages.append(_eh0.fichas_pasadas(fichas, matches[matches.played].season.max()))
     except Exception as ex:
         print(f"[aviso] fichas de entrenadores pasados: {ex}")
     from . import report as R
@@ -1214,6 +1214,7 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
 .jp-ic { flex: none; display: inline-grid; place-items: center; background: #c0392b; }
 .jp-est-les .jp-ic { width: 18px; height: 18px; border-radius: 50%; } .jp-est-les .jp-ic::before { content: "+"; color: #fff; font: 700 16px/1 var(--display); margin-top: -1px; }
 .jp-est .est-c { display: none; }
+.jp-mot { margin: 8px 0 0; max-width: 62ch; color: #e3e9ef; font: 500 13.5px/1.45 var(--body); text-align: justify; hyphens: auto; }
 .jp-fch { margin: 10px 0 0; padding-left: 10px; border-left: 3px solid #f0b23e; color: #fff; font: 700 13px/1.35 var(--display); letter-spacing: .03em; }
 .jp-est-san .jp-ic { width: 18px; height: 18px; border-radius: 50%; background: #7d2318; } .jp-est-san .jp-ic::before { content: "S"; color: #fff; font: 700 13px/1 var(--display); }
 /* en la ficha de jugador y en la de equipo, las líneas de resumen de los plegables van justificadas (20/12/2026) */

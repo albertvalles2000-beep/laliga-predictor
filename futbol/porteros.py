@@ -175,7 +175,7 @@ def bloque_html(matches: pd.DataFrame, cuerpo: bool = False) -> str:
             f"<div class='ge-duo'>{col('Los que más evitan', 'goles', mejores, 'ge-up')}{col('Los que más encajan de más', 'goles', peores, 'ge-dn')}</div>"
             f"<details class='pl-dd'><summary>Ver los {n} porteros</summary>{tabla}</details>"
             f"<p class='note ge-ap'>Es una aproximación: cuenta de dónde, con qué y cómo llegó cada tiro a puerta, pero no a qué lado fue ni cómo estaba colocado el portero. "
-            f"Entran los porteros con {MIN_MINUTOS} minutos o más.</p>" + ("" if cuerpo else "</section>"))
+            + ("</p>" if cuerpo else f"Entran los porteros con {MIN_MINUTOS} minutos o más.</p></section>"))
 
 
 CSS = """

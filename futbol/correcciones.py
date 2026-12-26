@@ -9,6 +9,7 @@ Viven en data/jugadores_correcciones.json, por id de ESPN del jugador (el de la 
   quitar_selecciones: ["Euskadi", ...]
   quitar_temporadas: ["2015-16 Granada", ...]               → quita filas de «Temporada a temporada» (otro jugador con
                                                               el mismo id de ESPN); basta la temporada o temporada y club
+  nombre, nombre_bueno                                      → cómo lo escribe la fuente y cómo se llama
   nota: «por qué» (queda en el fichero, no en la ficha)
 Se añaden con `python -m futbol corregir-jugador <id o nombre> ...` o editando el fichero."""
 from __future__ import annotations
@@ -47,9 +48,20 @@ def _club(c: dict) -> dict:
     return {"e": c["e"], "c": _cid(c["e"]), **{k: c[k] for k in ("d", "h", "pj", "gol") if c.get(k) not in (None, "")}}
 
 
+def nombres_buenos() -> dict:
+    """{id: nombre bien escrito} de las correcciones con «nombre_bueno»: la fuente escribe mal o dos veces el nombre. Se corrige
+    al leer (`nombres.un_nombre`), nunca en la base."""
+    return {k: v["nombre_bueno"] for k, v in cargar().items() if isinstance(v, dict) and v.get("nombre_bueno")}
+
+
+def mapa_nombres() -> dict:
+    """{nombre como viene: nombre bueno}, para el texto que llega solo con el nombre (narración, portada guardada)."""
+    return {v["nombre"]: v["nombre_bueno"] for v in cargar().values() if isinstance(v, dict) and v.get("nombre") and v.get("nombre_bueno")}
+
+
 def aplicar(rec: dict, c: dict | None) -> dict:
     """Aplica la corrección `c` a la ficha `rec` (la del JSON de jugadores)."""
-    if not c:
+    if not c or set(c) <= {"nombre", "nombre_bueno", "nota"}:      # solo el nombre: ya viene corregido
         return rec
     B = rec.setdefault("b", {})
     for campo, clave in (("nac", "nac"), ("fn", "fn"), ("lugar", "lu"), ("pais_nac", "pl"), ("cm", "cm"), ("wiki", "wiki")):

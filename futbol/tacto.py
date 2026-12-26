@@ -177,7 +177,7 @@ CSS_CHOQUE = """
 .tc-c .tc-nn a:focus-visible { outline: 3px solid #f0b23e; }
 .tc-c .tc-n1 { left: 0; } .tc-c .tc-n2 { right: 0; }
 .tc-c .tc-ta { position: absolute; left: 33%; right: 33%; top: 50%; translate: 0 -54%; display: grid; gap: clamp(8px, calc(var(--h) * .019), 20px); }
-.tc-c .tc-f { display: grid; grid-template-columns: max(4.2em, calc(var(--w) * .064)) 1fr 1fr max(4.2em, calc(var(--w) * .064)); align-items: center; column-gap: 10px; opacity: 0; transform: translateY(18px); }
+.tc-c .tc-f { display: grid; grid-template-columns: var(--n, max(4.2em, calc(var(--w) * .064))) 1fr 1fr var(--n, max(4.2em, calc(var(--w) * .064))); align-items: center; column-gap: 10px; opacity: 0; transform: translateY(18px); }
 .tc-c.tc-ver .tc-f { opacity: 1; transform: none; transition: opacity .4s calc(.16s + var(--i) * .055s), transform .6s cubic-bezier(.23,1,.32,1) calc(.16s + var(--i) * .055s); }
 .tc-c .tc-f span { grid-column: 1/-1; grid-row: 1; text-align: center; font: 700 clamp(15px, calc(var(--w) * .0115), 18px)/1.3 var(--display, "Roboto Condensed", sans-serif); color: #c9d6e4; }
 .tc-c .tc-f b { white-space: nowrap; grid-row: 2; font: 400 clamp(22px, calc(var(--w) * .025), 40px)/1.15 var(--titular, "Anton", sans-serif); color: #fff; text-align: left; }

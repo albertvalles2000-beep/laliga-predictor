@@ -2337,7 +2337,9 @@ JS = r"""<script>
     const GK = !!J.fx.k;
     const pool = Object.entries(todos).filter(([i, x]) => i !== id && x.fx && x.fx.c && (GK ? !!x.fx.k : !x.fx.k) && x.fx.c[1] > 0);
     const ga = x => x.fx.c[2] + x.fx.c[3];
-    const sug = pool.filter(([, x]) => GK || x.p === J.p).sort((a, b) => GK ? b[1].fx.c[1] - a[1].fx.c[1] : ga(b[1]) - ga(a[1]) || b[1].fx.c[1] - a[1].fx.c[1]).slice(0, 4);
+    // 25/12/2026: se propone a alguien del mismo puesto y con minutos parecidos; con menos de 270 minutos, a nadie
+    const mio = J.fx.c[1], lejos = x => Math.abs(x.fx.c[1] - mio);
+    const sug = mio < 270 ? [] : pool.filter(([, x]) => (GK || x.p === J.p) && x.fx.c[1] >= 270).sort((a, b) => lejos(a[1]) - lejos(b[1]) || ga(b[1]) - ga(a[1])).slice(0, 4);
     const inp = box.querySelector('input'), lst = box.querySelector('.fe-sug'), chips = box.querySelector('.fe-chips');
     chips.innerHTML = sug.length ? 'Por ejemplo:' + sug.map(([i, x]) => `<button type="button" data-id="${esc(i)}">${esc(x.n)}</button>`).join('') : '';
     function pinta(oid) {

@@ -1988,7 +1988,7 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 .cpl-k i { display: inline-block; width: 14px; height: 9px; margin-right: 5px; }
 .cpl-k .k1, .cpb i.a { background: var(--navy); } .cpl-k .k2, .cpb i.f { background: repeating-linear-gradient(-45deg, #7fa3c6 0 3px, #c4d6e7 3px 6px); }
 .cpl { display: grid; grid-template-columns: 22px 22px 170px minmax(0, 1fr) 230px; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
-.cpl:last-child { border-bottom: 0; } .cpl:hover { background: #f5f8fb; }
+.cpl:last-child { border-bottom: 0; } .cpl:hover { background: #eef3f8; } a.cpl, a.cpl:hover { color: inherit; text-decoration: none; }
 .cpl .n { font: 700 12.5px var(--display); color: var(--muted); text-align: right; }
 .cpl .cpn { display: grid; min-width: 0; line-height: 1.15; } .cpl .cpn b { font: 500 14px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cpl .cpd { font: 600 11.5px var(--display); color: #5a6673; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* P9: «a 7 del 2.º» */
@@ -2842,6 +2842,12 @@ def busca_data_js(matches, page: str = "") -> str:
                        for t in eq if (E.get(t) or {}).get("entrenador") and f"id='{ent_id(t)}'" in page], key=lambda r: r[0])
     except Exception:
         pass
+    try:      # y los que ya no están, con su ficha corta (25/12/2026)
+        from . import entrenadores_historial as _eh
+        ya = {x[0].lower() for x in idx if x[2].startswith("ent-")}
+        idx += sorted([r for r in _eh.pasados_busca() if r[0].lower() not in ya and f"id='{r[2]}'" in page], key=lambda r: r[0])
+    except Exception as ex:
+        print(f"[aviso] buscador, entrenadores anteriores: {ex}")
     try:
         J = json.loads((config.REPORTS_DIR / "jugadores" / f"{season}.json").read_text(encoding="utf-8"))["j"]
         def _pv(x):    # goles, asistencias y minutos de esta temporada (o paradas, si es portero)
@@ -4618,14 +4624,15 @@ def estadisticas_html(matches: pd.DataFrame) -> str:
     from . import forma_records as _fr, porteros as _pt
     por = ""
     if gtab or not ps_.empty:
-        muro = _tx.muro_html(matches, ps_) if not ps_.empty else ""
         evi = _pt.bloque_html(matches, cuerpo=True)
+        muro = _tx.muro_html(matches, ps_, dicho=bool(evi)) if not ps_.empty else ""
         _cuerpo_p = f"{muro}{gtab}"
         if evi:
             por = (f"<section class='panel st-sec' id='est-porteros'><h2>Porteros</h2>"
                    f"<div class='seg-tabs pt-tabs' role='group' aria-label='Vista'><button type='button' data-v='porteros' aria-pressed='true'>Porteros</button>"
                    f"<button type='button' data-v='evitados' aria-pressed='false'>Goles evitados</button></div>"
-                   f"<div class='pt-p' data-v='porteros'>{_cuerpo_p}</div><div class='pt-p' data-v='evitados' hidden>{evi}</div>{PT_JS}</section>")
+                   f"<div class='pt-p' data-v='porteros'>{_cuerpo_p}</div><div class='pt-p' data-v='evitados' hidden>{evi}</div>"
+                   f"<p class='note'>En las dos vistas entran los porteros con {_pt.MIN_MINUTOS} minutos o más.</p>{PT_JS}</section>")
         elif _cuerpo_p.strip():
             por = f"<section class='panel st-sec' id='est-porteros'><h2>Porteros</h2>{_cuerpo_p}</section>"
     car_in = _tx.carrera_html(matches, ps_, cuerpo=True) if not ps_.empty else ""
@@ -4731,15 +4738,21 @@ def cpl_html(sim: pd.DataFrame) -> str:
         except Exception as ex:
             print(f"[aviso] distancias a las zonas: {ex}")
             dist = {}
+        hoy_ = {}
+        try:     # 25/12/2026: el número de la izquierda es el puesto de HOY (la lista va por cómo acabaría cada uno)
+            _s, p_, eq_ = _tx._temporada(MATCHES_REF["m"])
+            hoy_ = {t: k for k, t in enumerate(_tx._tabla(p_, eq_)[0], 1)}
+        except Exception as ex:
+            print(f"[aviso] puestos de hoy: {ex}")
         for i, r in enumerate(S.itertuples(), 1):
             a_ = 100 * float(r.puntos_actuales) / tope
             f_ = 100 * float(r.puntos_esperados) / tope
             _d = dist.get(r.equipo)
-            rows += (f"<div class='cpl' title='{e(r.equipo)}: {int(r.puntos_actuales)} puntos ahora; {r.puntos_esperados:.0f} al final, de media'>"
-                     f"<span class='n'>{i}</span>{crests.img(r.equipo, 20)}<span class='cpn'><b>{e(nombres.corto(r.equipo))}</b>"
+            rows += (f"<a class='cpl' href='#{crests.tslug(r.equipo)}' title='{e(r.equipo)}: {int(r.puntos_actuales)} puntos ahora; {r.puntos_esperados:.0f} al final, de media'>"
+                     f"<span class='n'>{hoy_.get(r.equipo, i)}</span>{crests.img(r.equipo, 20)}<span class='cpn'><b>{e(nombres.corto(r.equipo))}</b>"
                      + (f"<small class='cpd'>{e(_d)}</small>" if _d else "") + "</span>"
                      f"<span class='cpb'><i class='a' style='width:{a_:.1f}%'></i><i class='f' style='left:{a_:.1f}%;width:{max(0.0, f_ - a_):.1f}%'></i>"
-                     f"<em style='left:{f_:.1f}%'>{r.puntos_esperados:.0f}</em></span><span class='chs'>{chips(r)}</span></div>")
+                     f"<em style='left:{f_:.1f}%'>{r.puntos_esperados:.0f}</em></span><span class='chs'>{chips(r)}</span></a>")
         # C31 (20/12/2026): debajo del título, hasta qué día llegan las cifras. 21/12/2026: antes decía «Tras la jornada 16» y las barras
         # usaban los puntos de hoy (la 17 a medias y partidos adelantados); ahora dice lo que enseña
         tras_ = ""
@@ -4749,9 +4762,10 @@ def cpl_html(sim: pd.DataFrame) -> str:
                 x_ = mm_[mm_.season == mm_[mm_.played].season.max()]
                 ult_ = pd.to_datetime(x_[x_.played.astype(bool)].date).max()
                 if pd.notna(ult_):
-                    tras_ = f"<p class='cpl-tras'>Con lo jugado hasta el {ult_.day} de {_MESES_L[ult_.month]}</p>"
+                    tras_ = f"Con lo jugado hasta el {ult_.day} de {_MESES_L[ult_.month]}. "
         except Exception:
             tras_ = ""
+        tras_ = f"<p class='cpl-tras'>{tras_}Ordenados por cómo acabarían; el número es su puesto de hoy.</p>"
         return (f"""<section><div class="sub-h"><h2>Cómo puede acabar la liga</h2></div>{tras_}
 <p class="lead2"><span class="cpl-larga">Cada barra va de 0 a {tope} puntos: lo oscuro es lo que tiene cada equipo y lo rayado, lo que sumaría de media en lo que
 queda; la cifra son los puntos al final. Las etiquetas dicen qué opciones tiene de ser campeón, de {"lograr una de las dos plazas de ascenso directo (los filiales no pueden subir, así que su plaza pasa al siguiente), de jugar el playoff de ascenso" if config.SEGUNDA else "quedar entre los cuatro primeros"} o de descender, y solo salen cuando hay algo en juego. Debajo de cada nombre, lo que le falta frente a las zonas de la tabla.</span><span class="cpl-corta">Cada barra va de 0 a {tope} puntos: lo oscuro, lo que tiene cada equipo; lo rayado, lo que sumaría de media; la cifra, los puntos al final.</span></p>
@@ -5227,16 +5241,11 @@ def baja_vuelta(b: dict) -> str:
                 h = x["hasta"]
     except Exception:
         pass
-    if not h:   # sin fecha, pero el motivo dice que no vuelve en lo que queda de curso (21/12/2026)
-        return "Vuelta prevista: la próxima temporada" if "resto de la temporada" in baja_motivo(b).lower() else ""
-    MES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
-    d = pd.Timestamp(h)
-    if (d.month, d.day) == (6, 30):
-        return "Vuelta prevista: la próxima temporada" if "temporada" in baja_motivo(b).lower() else "Fuera el resto de la temporada"
-    v = d + pd.Timedelta(days=1)
-    if v.day == 1:
-        return f"Vuelta prevista: {MES[v.month - 1]}"
-    return f"Vuelta prevista: {v.day} de {MES[v.month - 1]}"
+    from . import bajas as _bj
+    v = _bj.vuelta(h, baja_motivo(b))
+    if not v:
+        return ""
+    return "Fuera el resto de la temporada" if v["k"] == "fuera" else f"Vuelta prevista: {v['t']}"
 
 
 _re_plazo = re.compile(r"\s*[;,.]\s*(?:fuera hasta|vuelta prevista|vuelve|volverá|no se le espera hasta|baja hasta|de baja hasta|hasta)\b[^;]*$", re.I)
@@ -7394,6 +7403,15 @@ def jl(name, team: str | None = None) -> str:
             _PIDS.update({(t, n): _pid(i) for t, n, i in zip(ps.team, ps.player, ps.player_id)})
             uno = ps.groupby("player").player_id.nunique()
             _PIDS.update({("", n): _pid(ps[ps.player == n].player_id.iloc[0]) for n in uno[uno == 1].index})
+            from . import correcciones, fichas_cortas   # 25/12/2026: el nombre bien escrito y quien aún no ha jugado este año
+            for pid_, bueno in correcciones.nombres_buenos().items():
+                for t_, n_ in [k for k, v in _PIDS.items() if isinstance(k, tuple) and v == pid_]:
+                    _PIDS.setdefault((t_, bueno), pid_)
+            sin_eq = set(ps.player)
+            for (t_, n_), pid_ in fichas_cortas.ids().items():
+                _PIDS.setdefault((t_, n_), pid_)
+                if n_ not in sin_eq:
+                    _PIDS.setdefault(("", n_), pid_)
         except Exception:
             _PIDS["_"] = ""
     n = str(name or "")
@@ -7634,7 +7652,8 @@ def mapa_acentos() -> dict:
                     dudas.add(n)
                 m[n] = a
         dudas |= {n for n in m if len(quien.get(n, ())) > 1}   # dos jugadores con ese nombre: no se sabe de cuál se habla
-        _MAPA_ACENTOS[config.LIGA] = {k: v for k, v in m.items() if k not in dudas}
+        from . import correcciones                             # 25/12/2026: «Adrián Arnun» es Adrián Arnu (errata de la fuente)
+        _MAPA_ACENTOS[config.LIGA] = {**{k: v for k, v in m.items() if k not in dudas}, **correcciones.mapa_nombres()}
     return _MAPA_ACENTOS[config.LIGA]
 
 

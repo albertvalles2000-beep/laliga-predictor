@@ -37,6 +37,11 @@ def un_nombre(ps):
     uno = (n.sort_values(["n", "largo", "player"], ascending=[False, False, True])
            .drop_duplicates(["team", "player_id"]).set_index(["team", "player_id"]).player)
     out.loc[con, "player"] = uno.reindex(pd.MultiIndex.from_frame(x[["team", "player_id"]])).to_numpy()
+    from .correcciones import nombres_buenos          # 25/12/2026: erratas y nombres repetidos de la fuente
+    bien = nombres_buenos()
+    if bien:
+        ids = out.player_id.map(lambda v: str(int(float(v))) if pd.notna(v) else "")
+        out.loc[ids.isin(bien), "player"] = ids[ids.isin(bien)].map(bien)
     return out
 
 

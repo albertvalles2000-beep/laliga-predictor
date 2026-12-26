@@ -381,7 +381,8 @@ def etapas(team: str) -> list[dict]:
                 ligas.append(_lg)
             for r in sel.itertuples():
                 casa = r.home in ns
-                filas.append([r.fthg if casa else r.ftag, r.ftag if casa else r.fthg, r.date, r.season])
+                filas.append([r.fthg if casa else r.ftag, r.ftag if casa else r.fthg, r.date, r.season,
+                              r.away if casa else r.home, 1 if casa else 0, r.match_id, cod])
         if not filas and not x.get("ahora"):
             continue            # sin partidos no sale, salvo el de ahora (el recién llegado que aún no ha debutado, 20/12/2026)
         # ¿están todos sus partidos? Un hueco largo antes del primero que tenemos (la etapa empezó antes de nuestros datos, o el club
@@ -394,7 +395,7 @@ def etapas(team: str) -> list[dict]:
             prev = f[2]
         g = sum(f[0] > f[1] for f in filas); em = sum(f[0] == f[1] for f in filas); n = len(filas)
         out.append({**x, "nom": nombre_entrenador(x["entrenador"]) if x.get("ahora") else corto(x["entrenador"]), "n": n, "g": int(g), "e": int(em), "p": int(n - g - em), "pts": int(3 * g + em),
-                    "gf": int(sum(f[0] for f in filas)), "gc": int(sum(f[1] for f in filas)), "parcial": parcial, "ligas": ligas, "solo_temp": bool(a != x["ini"]),
+                    "partidos": filas, "gf": int(sum(f[0] for f in filas)), "gc": int(sum(f[1] for f in filas)), "parcial": parcial, "ligas": ligas, "solo_temp": bool(a != x["ini"]),
                     "interino": bool(x.get("ahora") and "interino" in (x.get("rol") or [])) or _interino(x)})
     out.sort(key=lambda z: (z["ini"], z["fin"] if z["fin"] is not None else pd.Timestamp.max), reverse=True)
     # Wikidata no lo tiene todo: si entre una etapa y la anterior el club jugó más de tres partidos de liga sin entrenador
@@ -439,6 +440,7 @@ def entrenador_en(team: str, fecha) -> dict | None:
 
 
 # ---------------------------------------------------------------------------------------------------------- el bloque
+MESES_L = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
 MES = ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sept.", "oct.", "nov.", "dic."]
 _NUM = ["", "Un", "Dos", "Tres", "Cuatro", "Cinco", "Seis", "Siete", "Ocho", "Nueve", "Diez", "Once", "Doce", "Trece", "Catorce", "Quince"]
 
@@ -540,7 +542,11 @@ def resumen(es: list[dict], team: str = "", cur: int | None = None) -> str:
         if mejor is not None:
             s += f" El que más puntos sacó por partido, {lk(mejor)} ({_f(mejor['pts'] / mejor['n'])})"
             s += ";" if ya is not None else "."
-        if ya is not None:
+        if ya is not None and ya["n"] < 3:     # con uno o dos partidos, la media («lleva 0,00») suena a reproche
+            cuantos = "un partido" if ya["n"] == 1 else "dos partidos"
+            s += (f" el de ahora, {lk(ya)}, ha dirigido {cuantos}." if mejor is not None
+                  else f" El de ahora, {lk(ya)}, ha dirigido {cuantos}.")
+        elif ya is not None:
             s += (f" el de ahora, {lk(ya)}, lleva {_f(ya['pts'] / ya['n'])}." if mejor is not None
                   else f" El de ahora, {lk(ya)}, lleva {_f(ya['pts'] / ya['n'])} puntos por partido.")
     return s
@@ -609,12 +615,33 @@ def bloque_html(team: str, matches: pd.DataFrame) -> str:
     return R._cap("", "Sus entrenadores", f"<div class='ho-w'>{pl}</div>", "ho-s")
 
 
-def fichas_pasadas() -> str:
+_BUSCA: list = []      # [nombre, debajo, id, equipo, texto de búsqueda] de los que se han ido, para el buscador (25/12/2026)
+
+
+def pasados_busca() -> list:
+    return list(_BUSCA)
+
+
+def _datos_partidos(x: dict, club: str, fichas: set, cur_season: str) -> dict:
+    """Los partidos de una etapa en el formato de `entrenador_partidos` ({"t", "r" rivales, "p" partidos, más reciente antes})."""
+    from . import entrenador_partidos as EP
+    riv: dict = {}
+    out = []
+    for gf, gc, fecha, season, rival, casa, mid, cod in sorted(x.get("partidos") or [], key=lambda f: f[2], reverse=True):
+        if rival not in riv:
+            riv[rival] = len(riv)
+        out.append([season, f"{fecha:%Y-%m-%d}", riv[rival], casa, int(gf), int(gc), EP._href(mid, season, cod, fichas, cur_season)])
+    return {"t": N.corto(club), "r": [[t, N.corto(t), EP._crest_id(t)] for t in riv], "p": out}
+
+
+def fichas_pasadas(fichas: set | None = None, cur_season: str = "") -> str:
     """Las fichas cortas de los entrenadores que ya se fueron (21/12/2026): una por persona, con sus etapas y sus números de liga en los
     clubes de Primera y Segunda que tenemos (los mismos de `etapas`, sin datos nuevos). Cada una va como las demás fichas (el panel
     las envuelve en un <template> y no las monta hasta abrirlas) y sus filas no son HTML: un JSON pequeño que monta el script al montarse la ficha."""
+    _BUSCA.clear()
     if not _PASADOS:
         return ""
+    fichas = fichas or set()
     from . import banderas as _bd
     from . import crests
     from . import entrenador_partidos as EP
@@ -638,9 +665,11 @@ def fichas_pasadas() -> str:
         if not st:
             continue
         filas = []
+        total = sum(x["n"] for _, x in st)
         for t, x in st:
             filas.append([crests.tslug(t) if t in _PANEL else "", N.corto(t), EP._crest_id(t) or "", _periodo(x), x["n"], x["g"], x["e"], x["p"],
-                          x["gf"], x["gc"], " y ".join(x.get("ligas") or []), x["parcial"] or "", int(x["interino"])])
+                          x["gf"], x["gc"], " y ".join(x.get("ligas") or []), x["parcial"] or "", int(x["interino"]),
+                          _datos_partidos(x, t, fichas, cur_season), N.letra9(f"Ver sus {x['n']} partidos") if total > 10 else ""])
         js = json.dumps(filas, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         t0 = st[0][0]
         pais = next((p for _, x in st for p in x.get("paises") or [] if _bd.codigo(p)), None)
@@ -657,7 +686,12 @@ def fichas_pasadas() -> str:
         cuerpo = (f"<div class='eh-l'><script type='application/json' class='eh-js'>{js}</script></div>"
                   "<p class='note'>Solo partidos de liga: Primera desde el año 2000 y Segunda desde la temporada 2021-22.</p>")
         out.append(f"<section class='detail team coach eh' id='{_id_pasado(k)}' hidden><a class='back' href='#v-equipos'>← Todos los equipos</a>"
-                   + head + R._cap("", "Sus etapas", cuerpo) + "</section>")
+                   + head + R._cap("", "Últimos partidos" if total > 10 else "Sus partidos", "<div class='en-ps eh-ult'></div>")
+                   + R._cap("", "Sus etapas", cuerpo) + "</section>")
+        x0 = st[0][1]
+        fin = x0.get("fin")
+        sub_ = f"Entrenó {N.al(st[0][0])} hasta {MESES_L[fin.month - 1]} de {fin.year}" if fin is not None else "Entrenador"
+        _BUSCA.append([d["nom"], sub_, _id_pasado(k), EP._crest_id(st[0][0]) or "", f"{d['nom']} {d.get('entrenador', '')}"])
     return "\n".join(out)
 
 
@@ -750,12 +784,22 @@ JS_FICHA = r"""(() => {
   const U = ["", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"];
   const w = (n, uno, varios, fem) => n === 1 ? `${fem ? "una" : "un"} ${uno}` : n > 1 && n < 10 ? `${U[n]} ${varios}` : `${n} ${varios}`;
   const num = v => v.toFixed(2).replace(".", ",");
+  const chip = (D, p) => {   // la misma casilla que en la ficha del entrenador de ahora
+    const r = D.r[p[2]], k = p[4] > p[5] ? "G" : p[4] === p[5] ? "E" : "P", casa = p[3] === 1;
+    const ti = `${casa ? D.t : r[1]} ${casa ? p[4] : p[5]}-${casa ? p[5] : p[4]} ${casa ? r[1] : D.t} (${p[1].split("-").reverse().join("/")})`;
+    const cr = r[2] ? `<i class="cr crx crx-${esc(r[2])}" style="--s:22px" aria-hidden="true"></i>` : "";
+    const ct = `${cr}<b>${p[4]}-${p[5]}</b><small>${casa ? "casa" : "fuera"}</small>`;
+    return p[6] ? `<a class="en-p f${k}" href="${esc(p[6])}" title="${esc(ti)}">${ct}</a>` : `<span class="en-p f${k}" title="${esc(ti)}">${ct}</span>`;
+  };
   const monta = sec => {
     if (!sec || sec._eh) return; sec._eh = 1;
+    const todos = [], ult = sec.querySelector(".eh-ult");
     sec.querySelectorAll(".eh-js").forEach(j => {
       let h = "";
       JSON.parse(j.textContent).forEach(r => {
-        const [slug, club, cid, per, n, g, e, p, gf, gc, lg, parc, int] = r;
+        const [slug, club, cid, per, n, g, e, p, gf, gc, lg, parc, int, D, boton] = r;
+        D.p.forEach(x => todos.push([D, x]));
+        const dd = boton ? `<details class="pl-dd en-dd"><summary>${esc(boton)}</summary><div class="en-dd-b"><script type="application/json" class="en-js">${JSON.stringify(D).replace(/<\//g, "<\\/")}<\/script></div></details>` : "";
         const cr = cid ? `<i class="cr crx crx-${esc(cid)}" style="--s:26px" aria-hidden="true"></i>` : "";
         const nom = slug ? `<a class="eh-c" href="#${esc(slug)}">${cr}<b>${esc(club)}</b></a>` : `<span class="eh-c">${cr}<b>${esc(club)}</b></span>`;
         const a = v => (100 * v / n).toFixed(1) + "%";
@@ -766,10 +810,11 @@ JS_FICHA = r"""(() => {
           + `<span class="en-st-b"><span class="en-bar" role="img" aria-label="${g} victorias, ${e} empates, ${p} derrotas"><i class="fG" style="width:${a(g)}">${g || ""}</i>`
           + `<i class="fE" style="width:${a(e)}">${e || ""}</i><i class="fP" style="width:${a(p)}">${p || ""}</i></span></span>`
           + `<span class="en-st-n"><b>${num((3 * g + e) / n)}</b><small>puntos por partido</small></span>`
-          + `<span class="en-st-n"><b>${gf}-${gc}</b><small>goles</small></span></div><p class="en-st-l">${esc(l)}</p></div>`;
+          + `<span class="en-st-n"><b>${gf}-${gc}</b><small>goles</small></span></div><p class="en-st-l">${esc(l)}</p>${dd}</div>`;
       });
       j.parentNode.innerHTML = h;
     });
+    if (ult) ult.innerHTML = todos.sort((a, b) => b[1][1].localeCompare(a[1][1])).slice(0, 10).map(([D, p]) => chip(D, p)).join("");
   };
   (window.__secIni = window.__secIni || []).push(sec => { if (sec.matches && sec.matches(".eh")) monta(sec); });   // la ficha se monta al abrirla
   const todas = () => document.querySelectorAll("section.eh").forEach(monta);                                    // y, si no van diferidas, ya están

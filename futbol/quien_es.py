@@ -488,7 +488,7 @@ def _plantillas() -> tuple[str, dict]:
 def datos(hoy: dt.date) -> dict:
     temporada, J = _plantillas()
     equipos, jug, fichas, fuera, activos = {}, [], {}, {}, []
-    for pid, x in sorted(J["j"].items(), key=lambda kv: int(kv[0])):
+    for pid, x in sorted((kv for kv in J["j"].items() if not kv[1].get("corta")), key=lambda kv: int(kv[0])):   # las fichas cortas, fuera del juego
         b = x.get("b") or {}
         equipos.setdefault(x["s"], [x["ek"], x["e"], x.get("eh") or x["e"], x["c"]])
         activos.append((x["n"], b.get("fn") or ""))

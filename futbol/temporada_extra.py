@@ -1,6 +1,6 @@
 """Bloques nuevos de la temporada (bocetos aprobados el 10/12/2026).
 
-- Temporada: la tabla en el tiempo (16 A), récords de la temporada (11), puntos remontados y escapados (40 B) y, solo en
+- Temporada: récords de la temporada (11), puntos remontados y escapados (40 B) y, solo en
   Segunda, la pelea por subir (50 A).
 - Estadísticas: la carrera del pichichi (22 A), el muro de los porteros (48 B), los rematadores, plegados (49 B), y el
   comparador de equipos (15).
@@ -9,9 +9,8 @@
 
 Todo se calcula al compilar, de la base de la liga que toca (`config.SEGUNDA`), para la temporada en curso. Si una liga
 no tiene el dato de un bloque, el bloque no sale: nunca se rellena con cifras inventadas.
-Las dos «carreras» animadas (la tabla en el tiempo y el pichichi) no arrancan solas ni se repiten: se ven al pulsar
-«Reproducir», una sola vez, y se paran al final (condición del usuario al aprobarlas, 10/12/2026). Entre tanto enseñan
-la situación de hoy.
+La «carrera» animada del pichichi no arranca sola ni se repite: se ve al pulsar «Reproducir», una sola vez, y se para
+al final (condición del usuario al aprobarla, 10/12/2026). Entre tanto enseña la situación de hoy.
 """
 from __future__ import annotations
 
@@ -303,56 +302,6 @@ def cifras_extra(matches: pd.DataFrame) -> dict | None:
     return out or None
 
 
-# ----------------------------------------------------------------------------- 16 · la tabla en el tiempo
-@_seguro()
-def tabla_tiempo_html(matches: pd.DataFrame, cuerpo: bool = False) -> str:
-    """La clasificación tras cada jornada, con una barra para moverse y «Reproducir» (opción A, «máquina del tiempo»)."""
-    season, p, eqs = _temporada(matches)
-    cortes = _cortes(p, eqs)
-    if len(cortes) < 2:
-        return ""
-    pasos = []
-    for _, fin in cortes:
-        orden, st = _tabla(p[p.date <= fin], eqs)
-        pasos.append([[t, st[t]["pts"]] for t in orden])
-    z = list(config.ZONAS_TABLA)
-    n = len(pasos[-1])
-
-    def zona(i):
-        return "z1" if i < z[0] else "z2" if i < z[0] + z[1] else "z3" if i >= n - z[2] else ""
-    ant = {r[0]: i for i, r in enumerate(pasos[-2])}
-    filas = ""
-    for i, (t, pts) in enumerate(pasos[-1]):
-        d = ant.get(t, i) - i
-        filas += (f"<div class='tx-tt-r {zona(i)}' data-k='{e(t)}' style='transform:translateY({i * 28}px)'><span class='n'>{i + 1}</span>{_cr(t, 22)}"
-                  f"{_eq(t)}<em>{pts}</em><small class='{'up' if d > 0 else 'dn' if d < 0 else 'eq'}'>{'▲' + str(d) if d > 0 else '▼' + str(-d) if d < 0 else '='}</small></div>")
-    nombres = ("Ascenso directo", "Promoción", "Descenso") if config.SEGUNDA else ("Champions", "Europa", "Descenso")
-    ley = "".join(f"<span><i class='{c}'></i>{x}</span>" for c, x in zip(("z1", "z2", "z3"), nombres))
-    data = {"l": [c[0] for c in cortes], "t": pasos, "z": z}
-    # B13 (20/12/2026): a la vista, la mayor subida de la temporada (entre dos jornadas seguidas)
-    mejor = None
-    for j in range(1, len(pasos)):
-        if not (str(cortes[j][0]).startswith("J") and str(cortes[j][0])[1:].isdigit() and int(str(cortes[j][0])[1:]) >= 5):   # «Hoy» junta partidos sueltos; y las primeras jornadas mueven la tabla entera
-            continue
-        antes = {r[0]: i for i, r in enumerate(pasos[j - 1])}
-        for i, r in enumerate(pasos[j]):
-            d = antes.get(r[0], i) - i
-            if d > 0 and (mejor is None or d > mejor[0]):
-                mejor = (d, r[0], cortes[j][0], i + 1)
-    res = (f"<p class='pl-res'>La mayor subida: {_eq(mejor[1])}, {_pl(mejor[0], 'puesto', 'puestos')} de golpe en la jornada {e(str(mejor[2])[1:])}</p>"
-           if mejor else "")
-    _in = f"""{res}
-<details class="pl-dd pl-s"><summary>Ver la tabla en el tiempo</summary><div class="pl-in"><p class="lead2">Mueve la barra o pulsa «Reproducir» y los equipos suben y bajan hasta el puesto que tenían al acabar cada jornada.</p><div class="box tx-tt"><div class="tx-ctl"><button type="button" class="tx-btn tx-play" aria-pressed="false"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true" style="vertical-align:-1px;margin-right:6px"><path d="M1 .5 9.5 5.5 1 10.5Z" fill="currentColor"/></svg>Reproducir</button>
-<input type="range" min="0" max="{len(pasos) - 1}" value="{len(pasos) - 1}" step="1" aria-label="Jornada"><span class="tx-jj">{cortes[-1][0]}</span></div>
-<div class="tx-tt-b" style="height:{n * 28}px">{filas}</div>
-<div class="tx-ley">{ley}</div>
-<p class="tx-nota">La cifra de la derecha dice cuántos puestos ha ganado o perdido respecto a la jornada anterior. Los partidos aplazados
-o adelantados cuentan el día que se jugaron.</p><script type="application/json" class="tx-d">{_js(data)}</script></div></div></details>"""
-    if cuerpo:     # 21/12/2026 (P8): la vista «Puestos» de «La liga jornada a jornada»
-        return _in
-    return f"""<section id="t-tiempo"><div class="sub-h"><h2>La tabla en el tiempo</h2></div>{_in}</section>"""
-
-
 # ----------------------------------------------------------------------------- 11 · récords de la temporada
 @_seguro()
 def records_html(matches: pd.DataFrame) -> str:
@@ -567,9 +516,13 @@ def carrera_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None, cuerpo: 
 
 
 # ----------------------------------------------------------------------------- 48 · los porteros, «el muro»
+from .porteros import MIN_MINUTOS as MIN_PORTERO     # un solo mínimo para los porteros (25/12/2026)
+
+
 @_seguro()
-def muro_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
-    """El portero que más para (con 450 minutos o más) en grande y debajo la clasificación entera con sus cifras."""
+def muro_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None, dicho: bool = False) -> str:
+    """`dicho`: el mínimo de minutos ya va escrito debajo, una sola vez para las dos vistas de Porteros.
+    El portero que más para (con 540 minutos o más, como «Goles evitados») en grande y debajo la clasificación entera con sus cifras."""
     season, p, eqs = _temporada(matches)
     ps = _ps(p) if ps is None else ps
     if ps.empty:
@@ -580,7 +533,7 @@ def muro_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
     K["cero"] = ((K.goalsConceded.fillna(0) == 0) & (K.minutes >= 85)).astype(int)    # como en la tabla de porteros
     A = K.groupby("pid").agg(player=("player", "last"), team=("team", "last"), m=("minutes", "sum"), sv=("saves", "sum"),
                              gc=("goalsConceded", "sum"), cero=("cero", "sum"), pj=("match_id", "nunique"))
-    A = A[(A.m >= 450) & ((A.sv + A.gc) > 0)].copy()
+    A = A[(A.m >= MIN_PORTERO) & ((A.sv + A.gc) > 0)].copy()
     if len(A) < 3:
         return ""
     A["pct"] = 100 * A.sv / (A.sv + A.gc)
@@ -605,7 +558,7 @@ def muro_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
         mas = (f"<details class='tx-muro-mas'><summary><span class='tx-ver'>Ver los {len(filas) - 9} restantes</span><span class='tx-ocu'>Ver menos</span></summary>"
                f"<div class='tx-muro-list'>{''.join(filas[9:])}</div></details>")
     return (f"<div class='tx-muro'>{top}<div class='tx-muro-list'>{cab}{''.join(filas[:9])}</div>{mas}"
-            f"<p class='tx-nota'>Porteros con 450 minutos o más, ordenados por el porcentaje de tiros a puerta que paran. "
+            f"<p class='tx-nota'>{'O' if dicho else f'Porteros con {MIN_PORTERO} minutos o más, o'}rdenados por el porcentaje de tiros a puerta que paran. "
             f"Porterías a cero, en partidos que jugó enteros. Debajo, la tabla con todos los porteros.</p></div>")
 
 
@@ -1521,21 +1474,7 @@ CSS = """
 @media (prefers-reduced-motion: no-preference) { .tx-fold[open] > .tx-fold-b { animation: tx-abre .45s cubic-bezier(.2,.7,.2,1) backwards; } }
 @keyframes tx-abre { from { opacity: 0; transform: translateY(-8px); } }
 
-/* 16 · la tabla en el tiempo */
-.box.tx-tt { padding: 14px 16px; }
-.tx-tt-b { position: relative; }
-.tx-tt-r { position: absolute; left: 0; right: 0; top: 0; height: 26px; display: grid; grid-template-columns: 28px 24px minmax(0,1fr) 44px 40px; align-items: center;
-  gap: 6px; padding: 0 6px; background: #f1f4f7; transition: transform .65s cubic-bezier(.3,.8,.3,1); }
-.tx-tt-r .n { font: 400 15px/1 var(--titular); color: #12263a; text-align: center; }
-.tx-tt-r .tx-a { font: 500 13.5px var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; justify-self: start; max-width: 100%; }
-.tx-tt-r em { font: 400 16px/1 var(--titular); font-style: normal; color: #12263a; text-align: right; }
-.tx-tt-r small { font: 700 12px var(--display); text-align: right; }
-.tx-tt-r small.up { color: #23703f; } .tx-tt-r small.dn { color: #b3362b; } .tx-tt-r small.eq { color: var(--muted); }
-.tx-tt-r.z1 { box-shadow: inset 4px 0 0 #1e7a3c; } .tx-tt-r.z2 { box-shadow: inset 4px 0 0 #1f5fae; } .tx-tt-r.z3 { box-shadow: inset 4px 0 0 #c62828; }
-.tx-ley { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font: 500 12.5px var(--display); color: var(--muted); }
-.tx-ley i { display: inline-block; width: 4px; height: 13px; margin-right: 6px; vertical-align: -2px; }
-.tx-ley i.z1 { background: #1e7a3c; } .tx-ley i.z2 { background: #1f5fae; } .tx-ley i.z3 { background: #c62828; }
-@media (prefers-reduced-motion: reduce) { .tx-tt-r, .tx-rr, .tx-rb { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .tx-rr, .tx-rb { transition: none !important; } }
 
 /* 11 · récords */
 .box.tx-recb { padding: 16px; }
@@ -1672,7 +1611,6 @@ a.tx-rr:hover .tx-rb { box-shadow: 0 8px 18px -10px rgba(18,38,58,.8); }
 .tx-mapinfo { display: flex; align-items: center; gap: 12px; margin-top: 10px; min-height: 58px; padding: 8px 12px; background: #f1f4f7; }
 .tx-mapinfo b { display: block; font: 400 30px/1.1 var(--titular); color: #12263a; } .tx-mapinfo span { font: 500 13px var(--display); color: var(--fg); }
 @media (max-width: 560px) {
-  .tx-tt-r { grid-template-columns: 24px 22px minmax(0,1fr) 36px 34px; gap: 5px; }
   .box.tx-duo { grid-template-columns: 1fr; }
   .tx-lad-r { grid-template-columns: 20px 20px minmax(0,1fr) auto; gap: 5px; font-size: 12px; } .tx-lad-r .tr { display: none; }
   .tx-two { grid-template-columns: 1fr; }
@@ -1741,29 +1679,11 @@ JS = r"""<script>(() => {
     });
     if (rng) rng.addEventListener('input', () => { para(); show(+rng.value); });
   }
-  // 16 · la tabla en el tiempo
-  document.querySelectorAll('.tx-tt').forEach(w => {
-    const D = dat(w); if (!D) return;
-    const rows = {}; w.querySelectorAll('.tx-tt-r').forEach(r => { rows[r.dataset.k] = r; });
-    const rng = w.querySelector('input[type=range]'), jj = w.querySelector('.tx-jj'), z = D.z, n = D.t[0].length;
-    const zona = i => i < z[0] ? 'z1' : i < z[0] + z[1] ? 'z2' : i >= n - z[2] ? 'z3' : '';
-    function show(k) {
-      const T = D.t[k], P = k ? D.t[k - 1] : null, pp = {};
-      if (P) P.forEach((r, i) => { pp[r[0]] = i; });
-      T.forEach((r, i) => { const el = rows[r[0]]; if (!el) return;
-        el.style.transform = 'translateY(' + (i * 28) + 'px)'; el.className = ('tx-tt-r ' + zona(i)).trim();
-        el.querySelector('.n').textContent = i + 1; el.querySelector('em').textContent = r[1];
-        const d = P ? pp[r[0]] - i : 0, s = el.querySelector('small');
-        s.textContent = !P ? '' : d > 0 ? '▲' + d : d < 0 ? '▼' + (-d) : '='; s.className = d > 0 ? 'up' : d < 0 ? 'dn' : 'eq'; });
-      if (rng) rng.value = k; if (jj) jj.textContent = D.l[k];
-    }
-    reproductor(w.querySelector('.tx-play'), D.t.length, show, 750, rng);
-  });
   // 22 · la carrera del pichichi
   document.querySelectorAll('.tx-race').forEach(w => {
     const D = dat(w); if (!D) return;
     const sec = w.closest('section') || w.parentNode, rows = [...w.querySelectorAll('.tx-rr')], jj = sec.querySelector('.tx-jj'), N = D.l.length;
-    const rng = sec.querySelector('.tx-ctl input[type=range]');      // la barra para elegir jornada, como en «La tabla en el tiempo» (10/12/2026)
+    const rng = sec.querySelector('.tx-ctl input[type=range]');      // la barra para elegir jornada (10/12/2026)
     const fin = D.s.map(s => s[N - 1]);
     function show(k) {
       const v = D.s.map(s => s[k]), ord = v.map((_, i) => i).sort((a, b) => v[b] - v[a] || fin[b] - fin[a] || a - b);

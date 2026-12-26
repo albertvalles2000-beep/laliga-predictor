@@ -87,6 +87,7 @@ import json
 import re
 import sqlite3
 import unicodedata
+from pathlib import Path
 
 import pandas as pd
 
@@ -264,6 +265,26 @@ def _tramos(hist: list[dict]) -> dict:
     return res
 
 
+def _registro(hist_path) -> list:
+    """El `bajas.json` que va junto a ese historial (el registro manda en la vuelta prevista, como en `report.baja_vuelta`)."""
+    try:
+        with open(Path(hist_path).with_name("bajas.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, ValueError):
+        return []
+
+
+def _vuelta(equipo: str, jugador: str, hasta: str, motivo: str, reg: list, hoy: _dt.date) -> dict:
+    """La vuelta prevista de una baja abierta, como la enseñan la ficha de equipo y la del partido."""
+    from . import bajas as BJ
+    for x in reg:
+        if x.get("jugador") == jugador and x.get("equipo") == equipo:
+            hasta, motivo = x.get("hasta") or hasta, x.get("motivo") or motivo
+    if hasta and _fecha(hasta) and _fecha(hasta) < hoy:
+        return {}
+    return BJ.vuelta(hasta, motivo)
+
+
 def bajas_jugadores(out: dict, db_path, season: str, hist_path=None, hist: list[dict] | None = None, hoy: str | None = None) -> int:
     """Añade a cada jugador con alguna baja apuntada la clave «fdb» (ver el docstring del módulo). `hist_path`: el
     `bajas_hist.jsonl` de la liga (sin él, `bajas.hist_load()`); `hist`: las líneas ya leídas. Devuelve cuántos la llevan."""
@@ -280,6 +301,8 @@ def bajas_jugadores(out: dict, db_path, season: str, hist_path=None, hist: list[
     if not hist:
         return 0
     hoy_d = _fecha(hoy) if hoy else _dt.date.today()
+    from . import bajas as _bjr
+    reg = _bjr.load() if hist_path is None else _registro(hist_path)
     desde_hist = min((str(h["desde"])[:10] for h in hist if h.get("desde")), default="")
     tram = _tramos(hist)
     allm = _q("SELECT match_id, date, home, away, played, fthg, ftag FROM matches WHERE season=?", (season,), db_path)
@@ -335,8 +358,9 @@ def bajas_jugadores(out: dict, db_path, season: str, hist_path=None, hist: list[
                 elif r.played != 1 and not b["h"] and b["v"] and f <= _fecha(b["v"]):
                     q += 1
             v = b["v"] if (not b["h"] and b["v"] and _fecha(b["v"]) >= hoy_d) else ""
+            vt = _vuelta(eq, ju, b["v"], b["m"], reg, hoy_d) if not b["h"] else {}
             previo = fin
-            lista.append({"d": b["d"], "h": b["h"] or 0, "v": v, "m": b["m"], "p": p, **({"q": q} if q else {}), **({"u": str(u)} if u else {})})
+            lista.append({"d": b["d"], "h": b["h"] or 0, "v": v, **({"vt": vt} if vt else {}), "m": b["m"], "p": p, **({"q": q} if q else {}), **({"u": str(u)} if u else {})})
         out[pid]["fdb"] = {"i": desde_hist, "e": lista}
         n += 1
     return n
@@ -368,10 +392,14 @@ def estados_jugadores(out: dict, db_path, season: str) -> int:
             continue
         mot = str(b.get("motivo") or "")
         if re.search(r"sanci|roja|amarilla", mot.lower()):
-            out[pid]["st"] = {"k": "san", "v": "", "m": mot, "s": "por roja" if "roja" in mot.lower() else "por amarillas" if "amarilla" in mot.lower() else ""}
+            hv = str(b.get("hasta") or "")[:10]     # la vuelta, la misma que en la ficha de equipo y en la del partido
+            vt = BJ.vuelta(hv, mot)
+            out[pid]["st"] = {"k": "san", "v": "", "m": mot, "s": "por roja" if "roja" in mot.lower() else "por amarillas" if "amarilla" in mot.lower() else "",
+                              **({"vt": vt, "hv": hv} if vt else {})}
         else:
             les = re.search(r"lesi|rotur|fractur|esguinc|distens|sobrecarg|contractur|ligament|menisc|tend[ií]|muscul|gemelo|rodilla|tobillo|pubalgia|cirug|operad|edema|elongac|hombro|isquio|aductor|cu[aá]driceps|fisura|luxaci", mot.lower())
-            out[pid]["st"] = {"k": "les" if les else "baj", "v": str(b.get("hasta") or "")[:10], "m": mot}
+            vt = BJ.vuelta(str(b.get("hasta") or "")[:10], mot)
+            out[pid]["st"] = {"k": "les" if les else "baj", "v": str(b.get("hasta") or "")[:10], "m": mot, **({"vt": vt} if vt else {})}
         n += 1
     try:
         st = sanciones.status()
@@ -715,12 +743,14 @@ JS_FD = r"""
   const LESION = /lesi|rotur|fractur|esguinc|distens|sobrecarg|contractur|ligament|menisc|tend[ií]|muscul|gemelo|rodilla|tobillo|pubalgia|cirug|operad|edema|elongac|hombro|isquio|aductor|cu[aá]driceps|fisura|luxaci/i;
   const SANCION = /sanci|roja|apercib|ciclo|suspend/i;
   const estado = m => !m ? "de baja" : SANCION.test(m) ? "sancionado" : LESION.test(m) ? "lesionado" : "de baja";
+  // la vuelta, ya calculada en Python con la regla de toda la web (bajas.vuelta)
+  const vuelve = (v, pre) => v.k === "fuera" ? pre + "fuera el resto de la temporada" : `${pre}vuelta prevista ${v.k === "fecha" ? "el " : v.k === "mes" ? "en " : ""}${v.k === "temporada" ? "para " : ""}${v.t}`;
   function bajas(J) {
     const B = J.fdb, E = B.e.slice().sort((a, b) => a.d < b.d ? 1 : -1), hoy = hoyS();   // la más reciente, arriba
     const perd = E.reduce((a, x) => a + x.p.length, 0), act = E.find(x => !x.h);
     const trozos = [`${W(w(E.length, "una"))} ${E.length === 1 ? "baja" : "bajas"} esta temporada`,
       perd ? `se ha perdido ${w(perd)} ${perd === 1 ? "partido" : "partidos"}` : "no se ha perdido ningún partido"];
-    if (act) trozos.push(`<span class="fd-ahora">ahora mismo, ${estado(act.m)}${act.v ? `: vuelta prevista el ${dl(act.v)}` : ""}</span>`);
+    if (act) trozos.push(`<span class="fd-ahora">ahora mismo, ${estado(act.m)}${act.vt ? vuelve(act.vt, ": ") : ""}</span>`);
     const resumen = `<p class="fd-res">${trozos.join('<span class="fd-sep"> · </span>')}</p>`;
     // tira de la temporada por meses
     const ini = "2026-08-01", fin = "2027-06-01", tot = dias(ini, fin), pos = s => Math.max(0, Math.min(100, 100 * dias(ini, s) / tot));
@@ -740,7 +770,7 @@ JS_FD = r"""
       let cab = x.p.length ? `${abierta ? "Se ha perdido" : "Se perdió"} ${w(x.p.length)} ${x.p.length === 1 ? "partido" : "partidos"} de su equipo` : abierta ? "Todavía no se ha perdido ningún partido" : "No se perdió ningún partido";
       if (x.u && x.p.length) cab = `Sin jugar desde el ${dl(x.u)}. ${cab}`;   // apuntada tarde: el último partido que jugó
       if (abierta && x.q) cab += `. Le ${x.q === 1 ? "queda un partido" : `quedan ${w(x.q)} partidos`} por jugar hasta esa fecha`;
-      return `<article class="fd-ep${abierta ? " on" : ""}" style="--i:${i}"><i></i><div><div class="fd-ef"><b>${f}</b><span class="fd-dias">${nd} ${nd === 1 ? "día" : "días"}</span>${x.v && abierta ? `<span class="fd-vp">Vuelta prevista · ${dl(x.v)}</span>` : ""}</div>
+      return `<article class="fd-ep${abierta ? " on" : ""}" style="--i:${i}"><i></i><div><div class="fd-ef"><b>${f}</b><span class="fd-dias">${nd} ${nd === 1 ? "día" : "días"}</span>${x.vt && abierta ? `<span class="fd-vp">${x.vt.k === "fuera" ? "Fuera el resto de la temporada" : "Vuelta prevista · " + x.vt.t}</span>` : ""}</div>
         ${x.m ? `<p class="fd-mo">${esc(x.m)}</p>` : ""}<p class="fd-pc">${esc(cab)}</p>${pp ? `<div class="fd-ps">${pp}</div>` : ""}</div></article>`; }).join("");
     return sec("fd-ba-s", "Lesiones y bajas", resumen + pleg("Ver las lesiones y bajas", `<p class="fd-tira-t">La temporada por meses</p>${tira}${leyenda}<div class="fd-eps">${tarjetas}</div>
       <p class="fd-nota fd-pie">Bajas apuntadas desde el ${dly(B.i)}.</p>`));

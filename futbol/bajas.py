@@ -141,6 +141,31 @@ def sigue(b: dict, fecha) -> bool:
     return f.normalize() <= pd.Timestamp(b["hasta"])
 
 
+MESES_VUELTA = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+
+
+def vuelta(hasta, motivo: str = "") -> dict:
+    """La vuelta prevista, con una sola regla para toda la web (la ficha del partido, la de equipo y la de jugador; 25/12/2026).
+
+    `hasta` es el último día de baja: la vuelta es el día siguiente. Si cae en el día 1 se dice solo el mes; si `hasta` es el
+    final de la temporada (30 de junio) no hay fecha. Devuelve {} si no hay nada que decir o {"k": "fecha" | "mes" |
+    "temporada" | "fuera", "t": como en una frase («3 de enero», «enero», «la próxima temporada»), "c": corta con el año}."""
+    if not hasta:   # sin fecha, pero el motivo dice que no vuelve en lo que queda de curso (21/12/2026)
+        if "resto de la temporada" in motivo.lower():
+            return {"k": "temporada", "t": "la próxima temporada", "c": "la próxima temporada"}
+        return {}
+    d = pd.Timestamp(hasta)
+    if (d.month, d.day) == (6, 30):
+        if "temporada" in motivo.lower():
+            return {"k": "temporada", "t": "la próxima temporada", "c": "la próxima temporada"}
+        return {"k": "fuera", "t": "", "c": ""}
+    v = d + pd.Timedelta(days=1)
+    mes = MESES_VUELTA[v.month - 1]
+    if v.day == 1:
+        return {"k": "mes", "t": mes, "c": f"{mes[:3]} {v.year}"}
+    return {"k": "fecha", "t": f"{v.day} de {mes}", "c": f"{v.day} {mes[:3]} {v.year}"}
+
+
 def norm(s: str) -> str:
     """Nombre sin tildes ni mayúsculas, para comparar jugadores."""
     return " ".join("".join(c for c in unicodedata.normalize("NFKD", str(s or "")) if not unicodedata.combining(c)).lower().split())
