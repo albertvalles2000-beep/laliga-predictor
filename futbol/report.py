@@ -6221,7 +6221,7 @@ def ficha_header(r, dia: str, *, hora: str = "", ko=None, score=None, estado: st
         fav = None if real is not None else int(np.argmax(p))
         labs = [(crests.img(home, 22), nombres.corto(home)), ("", "Empate"), (crests.img(away, 22), nombres.corto(away))]
         tiles = ("<div class='fh-p3'>" + "".join(
-            f"<div class='fh-p{' fav' if i == fav else ''}{' real' if i == real else ''}' style='--i:{i}'><span>{c}{e(l)}</span>"
+            f"<div class='fh-p{' fav' if i == fav else ''}{' real' if i == real else ''}' style='--i:{i};--w:{pct3(p)[i]}'><span>{c}{e(l)}</span>"
             f"<b>{pct3(p)[i]}<small>%</small></b>{'<em>Resultado</em>' if i == real else ''}</div>" for i, (c, l) in enumerate(labs))
             + "</div>")
     try:

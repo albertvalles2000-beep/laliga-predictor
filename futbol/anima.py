@@ -366,7 +366,8 @@ JS_ANIMA = r"""<script>(() => {   // cuatro animaciones (25/12/2026): ver futbol
   let CAB = new WeakMap(), capa = null, hecha = null, de = null, ult = null;
   const centro = (r, o) => ({ x: r.left + r.width / 2 - o.left, y: r.top + r.height / 2 - o.top, w: r.width, h: r.height });
   // con la barra ya fija no está en su sitio de la página: para medir se suelta un momento (si no, tras un salto la foto salía enorme)
-  function geo(fh, nav) { nav.style.position = 'static'; try { return mideCab(fh, nav); } finally { nav.style.position = ''; } }
+  function geo(fh, nav) {   // «relative» y no «static»: el hueco de los escudos cuelga de la barra, y sin ella se medía desde arriba de la página (26/12/2026)
+    nav.style.position = 'relative'; nav.style.top = 'auto'; try { return mideCab(fh, nav); } finally { nav.style.position = nav.style.top = ''; } }
   function mideCab(fh, nav) {
     const f = fh.getBoundingClientRect(), n = nav.getBoundingClientRect(), mi = nav.querySelector('.fmini'); if (!mi) return null;
     const h = fh.querySelector('.fh-t.h > .cr'), a = fh.querySelector('.fh-t.a > .cr'), t = fh.querySelector('.fh-c > .hsc, .fh-c > .mvs');

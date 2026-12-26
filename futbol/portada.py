@@ -218,14 +218,14 @@ def build() -> str:
     def card_up(x):
         k = x["ko"]
         if x.get("pc"):      # día y hora por confirmar (Liga F): ni día inventado ni «21:00»
-            when, dd = "<span class='dl'>Por confirmar</span>", ""
+            when, dd = "<b class='mc-h'>Sin hora</b> <span class='dl'>Por confirmar</span>", ""
         else:
             _lejos = (pd.Timestamp(k).tz_localize(None).normalize() - pd.Timestamp.today().normalize()).days > 6 if k is not None else False
             _dia = _day_label(k) if _lejos else _day_label(k).split(' de ')[0]      # «Domingo 10» a un mes vista confunde
             _ab = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"][k.weekday()]
             _mes = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"][k.month - 1]
             # fecha larga y corta: la tarjeta estrecha enseña la corta entera (22/12/2026); «Hoy» y «Mañana» las sustituyen al abrir
-            when = (f"<span class='dl'><i class='dlg'>{e(_dia)}</i><i class='dsh'>{_ab} {k.day} {_mes}</i></span>" + (f" · {k:%H:%M}" if k.hour or k.minute else ""))
+            when = (f"<b class='mc-h'>{f'{k:%H:%M}' if k.hour or k.minute else 'Sin hora'}</b> <span class='dl'><i class='dlg'>{e(_dia)}</i> <i class='dsh'>{_ab} {k.day} {_mes}</i></span>")
             dd = f" data-day='{k:%Y-%m-%d}'"
         vivo = (f" data-ko='{k.tz_convert('UTC'):%Y-%m-%dT%H:%M:%SZ}'" if not x.get("pc") and k is not None and k.tzinfo and (k.hour or k.minute) else "")   # «En juego» y «Terminado» los pone la página
         lv = "<span class='mc-o mc-live live' hidden></span>" if vivo else ""
@@ -233,15 +233,16 @@ def build() -> str:
         fav = int(np.argmax(p)) if p else -1
         q3 = _pct3(p) if p else None      # los tres suman 100
         pc = lambda i: (f"<em class='pc{' fav' if i == fav else ''}'>{q3[i]}%</em>" if p else "")
-        otra = f"<span class='mc-o'>Jornada {x['otra']}</span>" if x.get("otra") else ""
         probs = (f"<div class='mc-p'><span>{pc(0)}</span><span><small>Empate</small>{pc(1)}</span><span>{pc(2)}</span></div>" if p else "")
         # 21/12/2026: la franja lleva la jornada («Jornada 17 · Hoy · 21:00»; en tarjeta estrecha, «J17») y, si dos medios lo dan, el canal
-        jl = f"<span class='mc-j'><i class='jl'>Jornada </i><i class='js'>J</i>{x['md']}</span> · " if x.get("md") else ""
+        # 26/12/2026: la hora en grande y el día arriba; la jornada y el canal, en una línea al pie
+        md = x.get("otra") or x.get("md")
         cs = _canales_tv(x["lg"], x.get("mid"))
-        tv = f"<span class='mc-o mc-tv' title='Dónde verlo'>{e(' · '.join(cs))}</span>" if cs else ""
-        return (f"<a class='mc' href='{e(x['href'])}' target='_top'{vivo}><div class='mc-top'><span{dd}>{jl}{when}</span>{otra}{lv}{tv}</div>"
-                f"<div class='mc-b'><div class='mc-t'><span>{img(x['home'], 44, x['lg'])}<b>{e(_nc(x['home'], x['lg']))}</b></span><em>vs</em>"
-                f"<span>{img(x['away'], 44, x['lg'])}<b>{e(_nc(x['away'], x['lg']))}</b></span></div>{probs}</div></a>")
+        tv = f"<span class='mc-tv' title='Dónde verlo'>{e(' · '.join(cs))}</span>" if cs else ""
+        pie = f"<div class='mc-pie'>{f'<span>Jornada {md}</span>' if md else ''}{tv}</div>" if md or tv else ""
+        return (f"<a class='mc' href='{e(x['href'])}' target='_top'{vivo}><div class='mc-top'><span{dd}>{when}</span>{lv}</div>"
+                f"<div class='mc-g'><div class='mc-b'><div class='mc-t'><span>{img(x['home'], 44, x['lg'])}<b>{e(_nc(x['home'], x['lg']))}</b></span><em>vs</em>"
+                f"<span>{img(x['away'], 44, x['lg'])}<b>{e(_nc(x['away'], x['lg']))}</b></span></div>{probs}</div></div>{pie}</a>")
 
     # ---------- hero: partido de la jornada de Primera ----------
     hero = full = ""
@@ -454,6 +455,18 @@ def build() -> str:
         FOTOS_USADAS.add(fn)
         return f"background-image:url('fotos/{fn}');background-position:{_fotos.pos(fn, 16 / 9)[1]};--bpm:{_fotos.pos(fn, 0.9)[1]}"
 
+    def foto_prox(t, lg):
+        """Foto y encuadre del «Próximo partido»: la principal del estadio (la de la ficha), que en la Portada no sale en otro sitio."""
+        if lg == "f":
+            from . import ligaf_panel
+            fn, enc, _ = ligaf_panel._foto_campo(t, 1, 1.9, 1.6)
+        else:
+            fn = _fotos.variante(t, 1)[0] if hay_foto(t) else ""
+            enc = _fotos.estilo(fn, 1.9, 1.6) if fn else ""
+        if fn:
+            FOTOS_USADAS.add(fn)
+        return fn, enc
+
     def cuando_n(x):
         try:
             k = _ts(x.get("date"))
@@ -533,7 +546,9 @@ def build() -> str:
     def cd_item(x):
         k = x["ko"]
         caja = lambda u, t: f"<span><b data-u='{u}'>00</b><small>{t}</small></span>"
-        return (f"<a class='cd' href='{e(x['href'])}' target='_top' data-ko='{k.tz_convert('UTC'):%Y-%m-%dT%H:%M:%SZ}' hidden>"
+        fn, enc = foto_prox(x["home"], x["lg"])      # la foto de su estadio, al lado (26/12/2026)
+        return (f"<a class='cd{'' if fn else ' sf'}' href='{e(x['href'])}' target='_top' data-ko='{k.tz_convert('UTC'):%Y-%m-%dT%H:%M:%SZ}' hidden>"
+                + (f"<span class='cd-ph' style=\"{enc}--ft:url('fotos/{fn}')\"></span>" if fn else "") +
                 f"<span class='cd-b'><span class='cd-k'>Próximo partido</span>"
                 f"<span class='cd-m'>{img(x['home'], 34, x['lg'])}<b>{e(_nc(x['home'], x['lg']))}</b><i>-</i>"
                 f"<b>{e(_nc(x['away'], x['lg']))}</b>{img(x['away'], 34, x['lg'])}</span>"

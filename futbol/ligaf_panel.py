@@ -723,7 +723,7 @@ def _cabecera(M, x, tab_antes: dict, r: dict | None, p) -> str:
     if p and not x.played:
         q = LF.pct3(*p[:3]); fav = int(np.argmax(p[:3]))
         labs = [(_img(x.home, 22), _corto(x.home)), ("", "Empate"), (_img(x.away, 22), _corto(x.away))]
-        tiles = ("<div class='fh-p3'>" + "".join(f"<div class='fh-p{' fav' if i == fav else ''}' style='--i:{i}'><span>{c}{e(l)}</span>"
+        tiles = ("<div class='fh-p3'>" + "".join(f"<div class='fh-p{' fav' if i == fav else ''}' style='--i:{i};--w:{q[i]}'><span>{c}{e(l)}</span>"
                                                f"<b>{q[i]}<small>%</small></b></div>" for i, (c, l) in enumerate(labs)) + "</div>")
     est = _campo_nombre((r or {}).get("estadio"))
     fn, enc, _ = _foto_campo(x.home, 1, 3.4, 0.95)

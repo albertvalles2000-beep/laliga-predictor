@@ -18,7 +18,7 @@ import colorsys
 import os
 import re
 
-from . import anima, fondo, premium
+from . import acabado, anima, fondo, premium
 
 # letra «Prensa» (13/12/2026, elegida entre Deportiva, Prensa y Contundente): Libre Franklin para todo lo que no es texto
 # largo y, para leer (previas, crónicas, «Cómo fue»), IBM Plex Sans desde el 14/12/2026 (antes Source Serif 4); titulares en Anton
@@ -1403,6 +1403,8 @@ def aplicar(html: str, oficial: bool = False) -> str:
     else:
         html = extra + html
     js = JS + JS_BARRA + JS_ABRE + JS_MOV + JS_NAV + JS_RACHA + ('' if oficial else JS_DD + anima.JS_ANIMA + premium.JS_PREMIUM)
+    if not oficial:      # el acabado va detrás de los estilos de cada bloque (están en el cuerpo) para que mande (26/12/2026)
+        js = f"<style id='acabado'>{acabado.CSS_ACABADO}</style>" + js
     return html.replace("</body>", js + "</body>", 1) if "</body>" in html else html + js
 
 

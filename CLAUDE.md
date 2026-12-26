@@ -550,3 +550,7 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   acabados, y se le enseña la misma pantalla antes y después. El selector de liga de la Portada lleva **solo el nombre**, los tres iguales.
   La primera versión pulida (esquinas redondeadas, tarjetas blancas flotando con sombra suave, escudos en círculos, degradado oscuro sobre cada foto, porcentajes en pastillas)
   «se ve muy IA»: **nada de eso** (no se vuelve a proponer). Rectas, líneas en lugar de tarjetas, fotos limpias sin texto encima y rótulos pequeños en letra normal.
+  **Aprobado así** («me mola, métele», https://claude.ai/artifact/MfdrRnpzzWNHvE58yKuxpD) y puesto en toda la web menos la Quiniela: `futbol/acabado.py`, la última capa de
+  estilos. Fondo gris azulado liso, sin cuadrícula; próximo partido y partido de la jornada sobre azul liso con la foto del estadio al lado, cortada en diagonal con filo ámbar (en el
+  móvil, encima); los partidos en una hoja con líneas; ficha del partido y de equipo con la foto limpia arriba y los datos debajo sobre azul; 1 X 2 en una barra donde cada parte
+  mide lo que vale; filas de Jornada con los porcentajes en grande y raya ámbar en el favorito.
