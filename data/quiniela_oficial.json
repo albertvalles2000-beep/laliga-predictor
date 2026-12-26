@@ -4040,36 +4040,47 @@
      2,
      0
     ],
-    "final": false,
-    "visto": "14:11"
+    "final": true
    },
    {
     "n": 2,
     "local": "Everton",
     "visitante": "Sunderland",
-    "goles": null,
-    "final": false
+    "goles": [
+     0,
+     2
+    ],
+    "final": true
    },
    {
     "n": 3,
     "local": "Fulham",
     "visitante": "Brighton",
-    "goles": null,
-    "final": false
+    "goles": [
+     0,
+     4
+    ],
+    "final": true
    },
    {
     "n": 4,
     "local": "Ipswich",
     "visitante": "Brentford",
-    "goles": null,
-    "final": false
+    "goles": [
+     0,
+     0
+    ],
+    "final": true
    },
    {
     "n": 5,
     "local": "Tottenham",
     "visitante": "Bournemouth",
-    "goles": null,
-    "final": false
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
    },
    {
     "n": 6,
