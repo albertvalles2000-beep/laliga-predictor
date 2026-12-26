@@ -22,6 +22,23 @@ _JS = r"""<script>
 (() => {   // fichas y jornadas que viajan como texto (futbol/diferido.py): window.LabSec(id) devuelve la ficha y, si aún no está montada, la monta
   const M = __MARCA__, FIN = M + "fin", IDS = new Set(__IDS__), mapa = new Map();
   const texto = id => { let s = mapa.get(id); if (!s) { s = document.querySelector('script[type="text/x-sec"][data-sec="' + CSS.escape(id) + '"]'); if (s) mapa.set(id, s); } return s; };
+  // las fichas que al subir el panel pasan a un fichero aparte (publicar-paneles/envolver.py --aparte): se piden nada más abrir la página
+  const APARTE = (document.querySelector('meta[name="lab-fichas"]') || {}).content || "";
+  let falta = !!APARTE, pidiendo = false;
+  const pide = async () => {
+    if (pidiendo || !falta) return;
+    pidiendo = true;
+    for (let i = 0; falta && i < 3; i++) {
+      try {
+        const r = await fetch(i ? APARTE.split("?")[0] : APARTE); if (!r.ok) throw new Error(r.status);
+        const d = await r.json();
+        for (const id in d) mapa.set(id, { textContent: d[id], remove() {} });
+        falta = false;
+      } catch (e) { if (i < 2) await new Promise(s => setTimeout(s, i ? 1500 : 500)); }
+    }
+    pidiendo = false;
+    if (!falta) llega(); else if (aviso) aviso.textContent = "No se ha podido cargar. Prueba otra vez";
+  };
   const lee = s => { const t = s ? s.textContent : ""; return t.endsWith(FIN) ? t.slice(0, -FIN.length).split(M).join("<") : null; };   // null: todavía no ha llegado entero
   const prepara = raiz => {
     raiz.querySelectorAll("script").forEach(v => {   // los scripts metidos con innerHTML no corren: se crean de nuevo, en su orden
@@ -48,17 +65,20 @@ _JS = r"""<script>
   };
   // ficha pedida antes de que llegue (la página se está cargando): aviso corto y, al terminar, se repite la navegación
   let aviso = null;
-  LabSec.pendiente = id => IDS.has(id) && !document.getElementById(id) && document.readyState === "loading" && lee(texto(id)) === null;
+  LabSec.pendiente = id => IDS.has(id) && !document.getElementById(id) && (falta || document.readyState === "loading") && lee(texto(id)) === null;
   LabSec.quita = () => { if (aviso) { aviso.remove(); aviso = null; } };
   LabSec.espera = () => {
-    if (aviso) return;
+    if (falta) pide();   // si antes falló la conexión, se vuelve a pedir
+    if (aviso) { aviso.textContent = "Cargando la ficha…"; return; }
     aviso = document.createElement("div"); aviso.setAttribute("role", "status");
     aviso.style.cssText = "position:fixed;left:50%;top:42%;transform:translateX(-50%);z-index:80;white-space:nowrap;padding:14px 20px;background:#12263a;color:#fff;" +
       "border-left:5px solid #f0b23e;box-shadow:0 14px 30px -12px rgba(8,16,28,.6);font:700 13px/1.3 'Roboto Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase";
     aviso.textContent = "Cargando la ficha…";
     document.body.appendChild(aviso);
   };
-  document.addEventListener("DOMContentLoaded", () => { if (!aviso) return; LabSec.quita(); dispatchEvent(new HashChangeEvent("hashchange")); });
+  const llega = () => { if (!aviso || falta || document.readyState === "loading") return; LabSec.quita(); dispatchEvent(new HashChangeEvent("hashchange")); };
+  document.addEventListener("DOMContentLoaded", llega);
+  if (falta) pide();
   // al cambiar el #, antes que nadie: los demás scripts ya encuentran la ficha montada
   addEventListener("hashchange", () => {
     let id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
