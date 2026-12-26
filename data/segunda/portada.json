@@ -455,7 +455,7 @@
     ],
     [
      [
-      "Adrián Arnun",
+      "Adrián Arnu",
       3
      ]
     ]
@@ -672,7 +672,7 @@
   "real": false,
   "value": false,
   "sid": "p-2026-27-cadiz-albacete",
-  "porque": "Al Cádiz le vale el empate.",
+  "porque": "También se cobra si el Cádiz empata.",
   "nivel": ""
  },
  "apuestas": {
@@ -1384,7 +1384,7 @@
    "gol": [
     [
      [
-      "Adrián Arnun",
+      "Adrián Arnu",
       2
      ]
     ],
@@ -1684,7 +1684,7 @@
     ],
     [
      [
-      "Adrián Arnun",
+      "Adrián Arnu",
       3
      ]
     ]
@@ -2076,7 +2076,7 @@
    "pid": "331812"
   },
   {
-   "player": "Adrián Arnun",
+   "player": "Adrián Arnu",
    "team": "Valladolid",
    "goals": 10,
    "assists": 1,
@@ -2136,7 +2136,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-25T23:48:35.579016+01:00",
+ "updated": "2026-12-26T01:23:27.211196+01:00",
  "datos": [
   {
    "t": "Castellón",
