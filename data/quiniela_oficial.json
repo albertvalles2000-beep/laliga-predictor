@@ -4086,15 +4086,22 @@
     "n": 6,
     "local": "Hull City",
     "visitante": "Liverpool",
-    "goles": null,
-    "final": false
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
    },
    {
     "n": 7,
     "local": "Newcastle",
     "visitante": "Manchester City",
-    "goles": null,
-    "final": false
+    "goles": [
+     1,
+     2
+    ],
+    "final": false,
+    "visto": "22:02"
    },
    {
     "n": 8,
