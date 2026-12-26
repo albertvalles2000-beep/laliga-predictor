@@ -4036,8 +4036,12 @@
     "n": 1,
     "local": "Aston Villa",
     "visitante": "Leeds",
-    "goles": null,
-    "final": false
+    "goles": [
+     2,
+     0
+    ],
+    "final": false,
+    "visto": "14:11"
    },
    {
     "n": 2,
