@@ -545,6 +545,8 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   los goles» en una regla para ver los goles de uno en uno. **Sí** a **«Un solo boleto»** en la Quiniela: los signos se marcan en el propio boleto, con el
   precio siempre abajo, y los 14 partidos no salen dos veces. **Sí** a la plaza de **Conference en morado** (`config.ZONA_CONF`, el 7.º) en todas las
   clasificaciones de Primera.
+- **Tanda «Tres mejoras para la jornada»** (26/12/2026, https://claude.ai/artifact/KhMHinRqJum4V7cqhpigof): «ninguna de las 3». **No** (no se vuelve a proponer) a la
+  regla de la cuota para toda la jornada, a ordenar la lista de Jornada por goles, igualados o favorito, ni al buscador que contesta con datos («tarjetas getafe»).
 - **Rediseño** (26/12/2026: «veo la web y me parece cutrona… super PRO, elegante, visualmente atractiva»): **no** (no se vuelve a proponer) a los tres rediseños con otra
   identidad («Revista», «Aplicación», «Colores»: «cutrísimo… has cambiado radicalmente, no me refería a eso»). Se **pule lo que hay**: mismos colores, letra y apartados, mejor
   acabados, y se le enseña la misma pantalla antes y después. El selector de liga de la Portada lleva **solo el nombre**, los tres iguales.
