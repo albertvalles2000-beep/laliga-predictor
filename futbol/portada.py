@@ -537,7 +537,7 @@ def build() -> str:
                 f"<span class='cd-b'><span class='cd-k'>Próximo partido</span>"
                 f"<span class='cd-m'>{img(x['home'], 34, x['lg'])}<b>{e(_nc(x['home'], x['lg']))}</b><i>-</i>"
                 f"<b>{e(_nc(x['away'], x['lg']))}</b>{img(x['away'], 34, x['lg'])}</span>"
-                f"<span class='cd-w' data-day='{k:%Y-%m-%d}'><span class='dl'>{e(_day_label(k).split(' de ')[0])}</span> · {k:%H:%M}</span></span>"
+                f"<span class='cd-w' data-day='{k:%Y-%m-%d}'><span class='dl'>{e(_day_label(k))}</span> · {k:%H:%M}</span></span>"
                 f"<span class='cd-t' aria-hidden='true'>{caja('d', 'días')}{caja('h', 'horas')}{caja('m', 'min')}{caja('s', 'seg')}</span></a>")
     cd_html = "".join(
         f"<div class='cdw' data-lg='{lg}' style='--c:{LG[lg][1]}'>{''.join(cd_item(x) for x in xs)}</div>"

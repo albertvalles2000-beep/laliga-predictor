@@ -132,6 +132,7 @@ html body .ct .pq .pq-cas i.on { background: #f0b23e; }
 .ct .pq .pq-bar { height: 7px; }
 html body .ct .pq .pq-card.ct-la { display: block; }
 html body .ct .pq .pq-card.ct-la .pq-n { white-space: normal; font-size: 20px; margin: 2px 0; }
+html body .ct .pq .pq-card.ct-la .pq-n.ct-nm { font-size: 18px; line-height: 1.25; } .ct .pq .ct-nm a.pl { color: inherit; }
 html body .ct .pq .pq-tor { display: block; background: none; box-shadow: none; border: 0; border-left: 4px solid #b3382c; padding: 0 0 0 9px; }
 html body .ct .pq .pq-pie { display: flex; gap: 6px 14px; flex-wrap: wrap; font-weight: 700; }
 html body .ct .pq .pq-tg { background: none; box-shadow: none; padding: 0; font: 700 16px/1.3 "Roboto Condensed", sans-serif; text-transform: none; letter-spacing: 0; color: #12263a; white-space: normal; }
@@ -188,7 +189,12 @@ JS = r"""<script>
       s: muelle(1, 190, 24), g: muelle(0, 120, 17), z: 0, sob: 0, at: false, nc: false }));
     const inicial = B.find(b => b.o.hasAttribute('data-on')) || B[0];
     const mas = document.createElement('button'); mas.type = 'button'; mas.className = 'ct-mas'; mas.hidden = true; mas.textContent = 'Volver a los partidos'; ct.append(mas);
-    ct.querySelectorAll('.pq-card').forEach(c => { if ((c.querySelector('.pq-n') || {}).textContent?.length > 7) c.classList.add('ct-la'); });
+    ct.querySelectorAll('.pq-card').forEach(c => {
+      const n = c.querySelector('.pq-n'); if (!n || n.textContent.length <= 7) return; c.classList.add('ct-la');
+      // «1 titular de baja» no decía quién: van los nombres, que están en la frase que el billete no enseña
+      const q = /de baja$/.test(n.textContent.trim()) ? [...c.querySelectorAll('p a.pl')] : []; if (!q.length) return;
+      n.classList.add('ct-nm'); n.textContent = ''; q.forEach((a, i) => { if (i) n.append(i === q.length - 1 ? ' y ' : ', '); n.append(a.cloneNode(true)); });
+    });
     ct.classList.add('ct-on');
 
     const pinta = () => {
