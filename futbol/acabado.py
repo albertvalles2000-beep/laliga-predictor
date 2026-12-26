@@ -186,4 +186,20 @@ html body .fxs > .fx .ox .o.on { color: #12263a; box-shadow: inset 0 -4px 0 #f0b
   html body .fnav > button { font-size: 15px !important; } html body .detail .panel { padding: 20px 18px; }
   html body .fxs > .fx .tq > .cr { width: 28px !important; height: 28px !important; --s: 28px !important; } html body .fxs > .fx .nm b, html body .fxs > .fx .tm { font-size: 16px; } html body .fxs > .fx .ox .o { font-size: 17px; }
 }
+/* ---- segunda pasada (26/12/2026): lo que quedaba con sombra, en mayúsculas pequeñas o a media anchura ---- */
+html body :is(.pj-grid .pj, .pl-in .pgrid .mc, .mc-p em.pc.fav, li a > span.pj, .en-ps .en-p, .lab-sh, .eqc-ctrls .eqc-seg button, .ld-grid .ld, .cp-g .cp, .how > div, .ill .n, .lf-idl, .vcard .vc-pl, .pc-pitch, .pc-ig, .pz-b, .fut-n) { box-shadow: none !important; }
+html body .pj-grid { gap: 0 24px !important; } html body .pj-grid .pj { border: 0 !important; border-top: 1px solid var(--raya) !important; background: none !important; } html body .pj-grid .pj:hover { background: #f1f4f8 !important; }
+html body .ld-grid { gap: 0 28px !important; } html body .ld-grid .ld { border: 0 !important; border-top: 1px solid var(--raya) !important; background: none !important; padding-inline: 0 !important; }
+html body .cp-g { gap: 0 28px !important; } html body .cp-g .cp { border: 0 !important; border-top: 3px solid #12263a !important; background: none !important; padding-inline: 0 !important; } html body .cp-g .cp.cp-si { border-top-color: #2f7d4f !important; }
+html body .tiles .tile { background: #12263a !important; }
+html body :is(.fut-ll .fl-r > small, .fe-gb h4, .j5-n small, .bjt h5, .bjt h5 span, .cf small, .ee-k3 small, .jp-sx-k span, .jp-sx-h small, .lf-fo h4, .tx-two h4, .lf-idl small, .arb-h small, .ptpick > .k, .tx .top > div > small, .top > div > small, .arb-e b, .pc-tm b) { text-transform: none !important; letter-spacing: 0 !important; }
+html body :is(.fut-ll .fl-r > small, .cf small, .ee-k3 small, .jp-sx-k span, .jp-sx-h small, .lf-idl small, .arb-h small, .ptpick > .k, .top > div > small) { font-size: 13px !important; } html body :is(.fe-gb h4, .bjt h5, .lf-fo h4, .tx-two h4) { font-size: 15px !important; }
+html body .detail .note a { color: #12263a; font-weight: 700; text-decoration: none; box-shadow: inset 0 -2px 0 #f0b23e; } html body .detail .note a:hover { background: #fbf0d8; }
+html body .lc-rl { position: static !important; display: block; margin-top: 2px; font: 700 13px/1.2 var(--cond, "Roboto Condensed"), sans-serif !important; color: #f0b23e !important; }
+html body .tm-sh { text-transform: none !important; letter-spacing: 0 !important; font-size: 15px !important; } html body .jp-nav { -webkit-mask-image: none !important; mask-image: none !important; }
+html body .detail :is(.h2x-b, .h2x-bar, .h2x-l) { max-width: none !important; }
+@media (min-width: 861px) { html body .detail .fut-bj { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px; align-items: start; } .fut-bj > :not(.bjt) { grid-column: 1 / -1; } .fut-bj:not(:has(> .bjt ~ .bjt)) > .bjt { grid-column: 1 / -1; } .fut-bj:not(:has(> .bjt ~ .bjt)) > .bjt > ul { grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  .detail[id^="f-"] .ax:has(> .ax-rec) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } .detail[id^="f-"] .ax:has(> .ax-rec) > * { grid-column: 1 / -1; } .detail[id^="f-"] .ax > .axc:has(+ .ax-rec), .detail[id^="f-"] .ax > .ax-rec { grid-column: auto !important; }
+  .detail[id^="f-"] .ax > .axc:has(+ .ax-rec) .kp-row { grid-template-columns: 1fr 1fr !important; } }
+@media (max-width: 760px) { html body .mban .mc > :last-child { max-width: 112px; margin-inline: auto; white-space: normal; text-align: center; } html body .fh-n b { white-space: normal; font-size: clamp(20px, 6.4vw, 26px) !important; } }
 """.replace("CHICOS", CHICOS).replace("GRANDES", GRANDES)

@@ -151,6 +151,7 @@ html body .ct .rc-mx .rc-mt, html body .ct .rc-mx li { font-size: 15px; }
   -webkit-user-select: none; user-select: none; }
 .ct.ct-on .ct-cara { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .ct.ct-on .ct-d { display: flex; transform: rotateY(180deg); }
+.ct.ct-on .ct-gu .ct-a > .ct-ce { height: var(--ct-fr, 66px); } .ct.ct-on .ct-ul .ct-a { clip-path: inset(0 0 calc(100% - var(--ct-fr, 66px)) 0); }
 .ct.ct-on .ct-pans { grid-template-rows: minmax(0, 1fr); }
 .ct.ct-on .ct-pan { overflow-y: auto; overflow-x: hidden; }
 .ct.ct-on.ct-med .ct-b { position: relative; height: auto !important; transform: none !important; }
@@ -219,9 +220,10 @@ JS = r"""<script>
     const coloca = ya => {
       if (!mov && !sel) sel = inicial;
       if (mov && n === 1) sel = B[0];
-      const paso = mov ? 58 : 62;
-      pila.style.height = Math.round(mov ? (sel ? H : (n - 1) * paso + (n <= 2 ? H : Math.min(H, 300)))
-        : Math.max(H * 1.13 + 60, n > 1 ? (n - 2) * paso + Math.min(H, 300) : 0)) + 'px';
+      const alto = H * 1.13 + 40, paso = mov ? 58 : n > 2 ? cl((alto - 44) / (n - 1), 62, 84) : 62, fr = mov ? 66 : Math.round(paso) + 4;   // la franja de cada billete guardado
+      ct.style.setProperty('--ct-fr', fr + 'px');
+      pila.style.height = Math.round(mov ? (sel ? H : (n - 1) * paso + fr) : Math.max(alto, n > 1 ? 20 + (n - 2) * paso + fr : 0)) + 'px';
+      const ult = B.filter(b => b !== sel).pop();
       mas.hidden = !(mov && sel && n > 1);
       const m = Math.max(0, (W - BW - BW * 1.13) / 3), cx = (W - BW) / 2;
       let k = 0;
@@ -233,8 +235,8 @@ JS = r"""<script>
           else { b.x.o = cx; b.y.o = H + 80 + k++ * 6; b.s.o = .96; }
         } else if (e) {   // la escala sale del centro: se descuenta para que la carta caiga donde toca
           b.s.o = 1.13; b.x.o = (n > 1 ? W - BW * 1.13 - m : (W - BW * 1.13) / 2) + BW * .065; b.y.o = 20 + H * .065;
-        } else { b.x.o = m; b.y.o = k++ * paso; b.s.o = 1; }
-        b.o.style.zIndex = e ? 40 : b.i + 1;
+        } else { b.x.o = m; b.y.o = 20 + k++ * paso; b.s.o = 1; }
+        b.o.style.zIndex = e ? 40 : b.i + 1; b.o.classList.toggle('ct-gu', !e); b.o.classList.toggle('ct-ul', b === ult && !(mov && sel));
         b.o.inert = mov && !!sel && !e;
         b.o.querySelectorAll('.ct-cu').forEach(c => { c.inert = !e; });
         if (!e) b.g.o = Math.round(b.g.o / 360) * 360;

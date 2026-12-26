@@ -1956,7 +1956,7 @@ a.hjb-nx { position: relative; z-index: 4; transition: background-color .15s; } 
   .fe-st-s.hjb :is(.hjb-hist i, .hjb-pk .n > i, .hjb-hb .b i, .hjb-vt rect) { transform: none; }
 }
 /* 18/12/2026 · «Estadio XL»: la foto del estadio de fondo en cada pantalla, titular grande con su final en ámbar y la marca */
-.fe-st-ph > .fe-st-s.xl.ft { background-image: linear-gradient(180deg, rgba(8,20,34,.62) 0%, rgba(8,20,34,.18) 20%, rgba(8,20,34,.62) 40%, #0a1928 58%, #0a1928 100%), var(--ft);
+.fe-st-ph > .fe-st-s.xl.ft { background-image: linear-gradient(180deg, rgba(8,20,34,.8) 0%, rgba(8,20,34,.74) 22%, rgba(8,20,34,.3) 33%, rgba(8,20,34,.62) 44%, #0a1928 58%, #0a1928 100%), var(--ft);
   background-size: auto, var(--bsm, cover); background-position: 0 0, var(--bpm, center); background-repeat: no-repeat; background-color: #0a1928; }
 .fe-st-s.xl h5 { color: #ffd28a; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
 .fe-st-s.xl h3 { font: 400 50px/.92 'Anton', var(--titular, var(--display)); text-transform: uppercase; letter-spacing: .005em; margin: 4px 0 10px;

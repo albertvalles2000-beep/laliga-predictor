@@ -158,13 +158,13 @@ JS = r"""<script>(() => {   // índice de apartados de las fichas de equipo y de
   // en el cuadro común de LabScroll (tema.py): solo atiende a la ficha abierta, así al salir de ella no queda nada enganchado
   let y0 = scrollY;
   (window.__labSc = window.__labSc || []).push({
-    lee: s => abiertas().map(d => d.querySelector(".ix-nav")).filter(Boolean).map(nav => [nav, cual(nav, s)]),
+    lee: s => abiertas().map(d => d.querySelector(".ix-nav")).filter(Boolean).map(nav => [nav, cual(nav, s), nav.parentElement.getBoundingClientRect().top <= (parseFloat(getComputedStyle(nav.parentElement).top) || 0) + 2]),
     pinta: (l, s) => {
       const y = s.y, baja = y > y0 && y > 120, sube = y < y0 - 4; if (Math.abs(y - y0) >= 4) y0 = y;
-      l.forEach(([nav, k]) => {
+      l.forEach(([nav, k, pegado]) => {
         if (k >= 0) marca(nav, k);
         let esc = nav.classList.contains("baja");
-        if (!s.movil || sube) esc = false; else if (baja && !(window.LabIr && window.LabIr.fijo())) esc = true;
+        if (!s.movil || sube) esc = false; else if (baja && pegado && !(window.LabIr && window.LabIr.fijo())) esc = true;
         if (esc !== nav.classList.contains("baja")) nav.classList.toggle("baja", esc);
       });
     }});

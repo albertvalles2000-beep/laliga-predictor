@@ -2900,8 +2900,8 @@ BUSCA_JS = r"""
   function pinta() {
     const t = norm(q.value.trim()); sel = -1;
     if (t.length < 2) { r.innerHTML = "<li class='sb-n'>Escribe dos letras o más.</li>"; return; }
-    const a = [], b = [];
-    for (let i = 0; i < B.length; i++) { const k = N[i].indexOf(t); if (k < 0) continue; (k === 0 || N[i][k - 1] === " " ? a : b).push(B[i]); }
+    const a = [], b = [], W = t.split(/[\s–-]+/).filter(Boolean);   // las palabras valen en cualquier orden («barça espanyol»)
+    for (let i = 0; i < B.length; i++) { const k = N[i].indexOf(t); if (k < 0) { if (W.length > 1 && W.every(w => N[i].includes(w))) b.push(B[i]); continue; } (k === 0 || N[i][k - 1] === " " ? a : b).push(B[i]); }
     const xs = []; let np = 0;   // hasta diez resultados y, entre ellos, tres partidos como mucho
     for (const x of a.concat(b)) { if (tipo(x) === "p" && ++np > 3) continue; xs.push(x); if (xs.length === 10) break; }
     if (!xs.length) { r.innerHTML = "<li class='sb-n'>No hay ningún equipo, partido, jugador, entrenador ni árbitro con ese nombre.</li>"; return; }
@@ -3423,11 +3423,12 @@ def fut_body(r, matches: pd.DataFrame) -> str:
         bj = _fc.sin_idos([b for b in _bj.load() if b.get("equipo") in (H, A) and b.get("hasta") and _bj.sigue(b, r.date)], r.date)
     except Exception:
         bj = []
+    abajo = ""
     if bj:
-        out.append(f"<div class='panel fut-bj'><h3>Bajas largas</h3>{bajas_equipos(bj, [H, A], vacio=False)}"
+        abajo = (f"<div class='panel fut-bj'><h3>Bajas largas</h3>{bajas_equipos(bj, [H, A], vacio=False)}"
                    f"<p class='note'>Solo las que ya tienen fecha de vuelta posterior al partido.</p></div>")
     nota = "<p class='fut-n'>El pronóstico, la previa y las bajas de última hora salen la semana del partido.</p>"
-    return f"{nota}<div class='fut-g'><div>{''.join(out)}</div><div>{''.join(der)}</div></div>"
+    return f"{nota}<div class='fut-g'><div>{''.join(out)}</div><div>{''.join(der)}</div></div>{abajo}"
 
 
 def fill_future_jornadas(matches: pd.DataFrame) -> int:
@@ -4098,8 +4099,8 @@ def old_match_html(mid: str) -> str:
   <a class="back" href="#inicio">← Todos los partidos</a>
   {match_banner(r.home, r.away, f"<span class='msc'>{int(r.fthg)}-{int(r.ftag)}</span>", f"{fdate(r.date)} · Temporada {e(str(r.season))}")}
   <div class="dgrid"><div class="dcol"><div class="panel"><h3>El partido</h3><ul class="tl">{''.join(ev) or '<li>Sin goles ni tarjetas registrados.</li>'}</ul></div>
-    <div class="panel cmp"><h3>Estadísticas</h3>{cmp_head(r.home, r.away) if rows else ""}{rows}</div></div>
-    <div class="dcol"><div class="panel"><h3>Alineaciones</h3><div class="xis">{xi}</div></div></div></div>
+    <div class="panel"><h3>Alineaciones</h3><div class="xis">{xi}</div></div></div>
+    <div class="dcol"><div class="panel cmp"><h3>Estadísticas</h3>{cmp_head(r.home, r.away) if rows else ""}{rows}</div></div></div>
   {f'<p class="note">Datos: ESPN · <a href="https://www.espn.com/soccer/match/_/gameId/{eid}" target="_blank" rel="noopener">ver en ESPN</a></p>' if eid else ''}
 </section>"""
 
