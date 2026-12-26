@@ -5,6 +5,9 @@
   const pct = p => p == null ? "–" : Math.round(100 * p) + " %";
   const L9 = (n, uno = "un") => n >= 1 && n <= 9 ? [uno, uno, "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"][n] : n;   // del uno al nueve, en letra
       const dec1 = v => v.toFixed(1).replace(".", ",");
+  // Cifras con punto de miles también de cuatro dígitos («1.024»): sin useGrouping, es-ES no lo pone
+  const miles = n => n.toLocaleString("es-ES", {useGrouping: "always"});
+  const eur = v => v.toLocaleString("es-ES", {minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: "always"}) + " €";
   const P14 = p => p >= 0.01 ? dec1(100 * p) + " %" : p >= 0.0001 ? (100 * p).toFixed(2).replace(".", ",") + " %" : "menos del 0,01 %";
   const dataEl = document.getElementById("q-data");
   const D = dataEl ? JSON.parse(dataEl.textContent) : null;
@@ -95,8 +98,10 @@
       const dist = valid.length === 14 ? pois(valid) : null;
       const played = rows.filter(r => r.real).length;
       if (!filled) { out.innerHTML = `<p class="an-p">Marca tus signos y aquí verás cuántas apuestas son y cómo va.</p>`; return; }
+      // el precio va siempre junto al número de apuestas (marcando a mano no hay tope que lo frene): desde 1.000 € se avisa
+      const coste = bets * (Number(root.dataset.precio) || 0.75), caro = coste >= 1000;
       let html = `<div class="stat-row mini">
-        <div class="stat"><span class="v">${filled}/14</span><span class="l">partidos marcados · ${bets} apuesta${bets !== 1 ? "s" : ""}</span></div>
+        <div class="stat"><span class="v">${filled}/14</span><span class="l">partidos marcados · ${miles(bets)} apuesta${bets !== 1 ? "s" : ""} · <b class="q-eur${caro ? " caro" : ""}">${eur(coste)}</b></span>${caro ? '<span class="q-caro">Quita algún doble o triple</span>' : ""}</div>
         ${N ? `<div class="stat"><span class="v">${dec1(exp)}</span><span class="l">aciertos esperados según el análisis</span></div>
         <div class="stat"><span class="v">${dist ? P14(dist[14]) : "–"}</span><span class="l">probabilidad de 14</span></div>` : ""}</div>`;
       html += contra.length ? `<p class="an-p"><b>Contra el análisis</b> (tu signo tiene menos de un 30 %): ${contra.map(x => `${x.r.n} ${esc(x.r.local)} (${[...sel[x.i]].join("")}: ${pct(x.p)})`).join(" · ")}.</p>`
@@ -157,7 +162,6 @@
       const PRECIO = Number(plan.dataset.precio) || 0.75;
       const MAX = Number(plan.dataset.max) || Infinity;   // tope de apuestas del reparto
       const nAp = (d, t) => 2 ** d * 3 ** t, cabe = (d, t) => d >= 0 && t >= 0 && d + t <= N && nAp(d, t) <= MAX;
-      const eur = v => v.toLocaleString("es-ES", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €";
       const KINDS = [["fijo", 0, 0], ["doble", 1, 0], ["triple", 0, 1]];
       // El reparto que más probabilidad da de acertar los 14 con exactamente nd dobles y nt triples (se prueban todos).
       function best(nd, nt) {
@@ -199,7 +203,7 @@
         if (tope) tope.hidden = !(st.d + st.t < N && nAp(st.d, st.t + 1) > MAX);
         cur = best(st.d, st.t); if (!cur) return;
         const ap = nAp(st.d, st.t);
-        cost.innerHTML = `<b>${ap.toLocaleString("es-ES")}</b> apuesta${ap !== 1 ? "s" : ""} · <b>${eur(ap * PRECIO)}</b> <small>(${eur(PRECIO)} cada una)</small>`;
+        cost.innerHTML = `<b>${miles(ap)}</b> apuesta${ap !== 1 ? "s" : ""} · <b>${eur(ap * PRECIO)}</b> <small>(${eur(PRECIO)} cada una)</small>`;
         const ps = idx.map(i => opt[i][cur.pick[i]].p), dist = pois(ps);
         const ge = k => dist.slice(k).reduce((a, b) => a + b, 0);
         sum.innerHTML = `<div><b>${P14(cur.p14)}</b><span>Probabilidad de 14</span></div>
@@ -213,7 +217,7 @@
         }
         const nom = (d, t) => [d ? `${d} doble${d !== 1 ? "s" : ""}` : "", t ? `${t} triple${t !== 1 ? "s" : ""}` : ""].filter(Boolean).join(" y ") || "todo fijos";
         alt.hidden = !mejor;
-        if (mejor) alt.innerHTML = `Por el mismo dinero o menos rinde más <b>${nom(mejor.d, mejor.t)}</b> (${(2 ** mejor.d * 3 ** mejor.t).toLocaleString("es-ES")} apuestas): la probabilidad de 14 pasa del ${P14(cur.p14)} al ${P14(mejor.p14)}. <button type="button" class="qp-go pp-btn">Usar ese reparto</button>`;
+        if (mejor) alt.innerHTML = `Por el mismo dinero o menos rinde más <b>${nom(mejor.d, mejor.t)}</b> (${miles(2 ** mejor.d * 3 ** mejor.t)} apuestas): la probabilidad de 14 pasa del ${P14(cur.p14)} al ${P14(mejor.p14)}. <button type="button" class="qp-go pp-btn">Usar ese reparto</button>`;
         // siguiente candidato a doble entre los fijos
         const nxt = cabe(st.d + 1, st.t) ? best(st.d + 1, st.t) : null;
         const sig = nxt ? idx.find(i => nxt.pick[i] === "doble" && cur.pick[i] === "fijo") : null;
@@ -235,7 +239,7 @@
           const tk = jd.querySelector(".tk-pr[data-pr]");
           if (tk) { const pl = (tk.textContent.match(/ · Pleno al 15: .*$/) || [""])[0];
             const cuerpo = (st.d || st.t) ? nom(st.d, st.t) : "sin dobles";
-            tk.innerHTML = `<b>Nuestro pronóstico:</b> ${esc(cuerpo)}, ${ap.toLocaleString("es-ES")} ${ap === 1 ? "apuesta" : "apuestas"}${esc(pl)}`; }
+            tk.innerHTML = `<b>Nuestro pronóstico:</b> ${esc(cuerpo)}, ${miles(ap)} ${ap === 1 ? "apuesta" : "apuestas"}${esc(pl)}`; }
         }
         try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (_) {}
       }

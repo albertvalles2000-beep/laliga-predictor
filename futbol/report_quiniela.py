@@ -197,7 +197,7 @@ compensa si hay partidos muy igualados. Si por el mismo dinero rinde más otro r
         mandos = ("<p class='note'>Esta semana la quiniela es de competiciones que no seguimos, así que va sin porcentajes.</p>" if not n_p else
                   f"<p class='note'>Esta semana analizamos {n_p} de los 14 partidos; el resto son de competiciones que no seguimos, así que "
                   f"no podemos decirte dónde rinden más los dobles.</p>")
-        attrs, nota = "", ""
+        attrs, nota = f' data-precio="{PRECIO_APUESTA}"', ""
     marcar = ("" if publica else
               '<p class="q-pleno"></p>\n<div class="q-out"></div>\n'
               '<div class="gen-ctl"><button type="button" class="q-save">Guardar</button><span class="q-msg cb-msg" aria-live="polite"></span></div>')
@@ -989,6 +989,11 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
 .bx {{ border: 1.5px solid var(--lae); height: 32px; display: grid; place-items: center; color: var(--lae); font: 700 15px var(--display); background: #fff; }}
 .qbx.pl .bx {{ height: 28px; font-size: 12px; }}
 .bx.on {{ background: var(--lae); color: #fff; }}
+/* el boleto de arriba es un impreso, no botones: ni cursor de mano ni efecto al pasar; se marca en «Reparte y marca» */
+.qbx, .qbx .bx {{ cursor: default; transition: none; -webkit-user-select: none; user-select: none; }}
+.q-eur {{ font-weight: 700; color: var(--navy); white-space: nowrap; }}
+.q-eur.caro {{ background: #f0b23e; color: #1a1a1a; padding: 1px 6px; }}
+.q-caro {{ display: block; font: 700 13px var(--display); color: #8a5a00; margin-top: 4px; }}
 .me b {{ display: block; font: 700 15px var(--display); text-align: center; padding: 4px 0; border: 1.5px solid var(--line-2); color: var(--fg); }}
 .me.y b {{ border-color: var(--good); color: var(--good); }} .me.n b {{ color: var(--muted); text-decoration: line-through; }}
 .tk-f {{ padding: 10px 18px; font-size: 14px; border-top: 1px solid var(--line); }}

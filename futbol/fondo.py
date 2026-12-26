@@ -42,5 +42,10 @@ html::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--c
   .vst ~ #t-acaba > .cpl-tras, .vst ~ #t-acaba > .lead2, #como-acaba > section:first-of-type > .cpl-tras, #como-acaba > section:first-of-type > .lead2, .pz-h span { color: #dbe3ec !important; }
   @media (max-width: 1100px) { html:has([data-view=temporada]:not([hidden])) { --corte: 860px; } }   /* en tableta la explicación ocupa más líneas y el final caía en blanco sobre lo claro (25/12/2026) */
   @media (max-width: 760px) { html:has([data-view=temporada]:not([hidden])), html:has([data-view=apuestas]:not([hidden])) { --corte: 800px; } }
+  /* Interno: sobre el azul van el título, el selector de liga, la nota (en claro) y los accesos; «Desde que publicamos» y lo
+     demás caen en lo claro (25/12/2026) */
+  html:has([data-view=interno]:not([hidden])) { --corte: 540px; }
+  [data-view=interno] > .int-note { color: #dbe3ec !important; }
+  @media (max-width: 760px) { html:has([data-view=interno]:not([hidden])) { --corte: 670px; } }
 }
 """.replace("FILO", FILO).replace("TIZA", TIZA)

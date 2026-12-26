@@ -20,7 +20,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
       for (let n = el; n && n.nodeType === 1; n = n.parentElement) { const s = getComputedStyle(n), raiz = n === document.documentElement; if (s.backgroundImage !== 'none' && !raiz) { img = true; break; } const c = px(s.backgroundColor); if (c[3] > 0) { capas.push(c); if (c[3] >= .99) { suelto = raiz; break; } } }
       if (img) return null; let base = [15, 33, 51, 1]; for (const c of capas.reverse()) base = sobre(c, base); return base; };
     // lo suelto sobre el fondo de la página (futbol/fondo.py) se mide contra el gris azulado; solo estos van en blanco, sobre el azul de arriba
-    const AZUL = '.detail > .back, .detail > * > .back, .detail > .note, #t-acaba > p, #t-acaba > p *, #t-acaba > .sub-h *, #como-acaba > section > p, #como-acaba > section > p *, #como-acaba > section > .sub-h *, .ad > .sub-h *, .ad > section > .sub-h *, .pz-h *, .stage *';
+    const AZUL = '.detail > .back, .detail > * > .back, .detail > .note, #t-acaba > p, #t-acaba > p *, #t-acaba > .sub-h *, #como-acaba > section > p, #como-acaba > section > p *, #como-acaba > section > .sub-h *, .ad > .sub-h *, .ad > section > .sub-h *, .pz-h *, .int-note, .stage *';
     let suelto = false; const out = {};
     for (const el of document.querySelectorAll('body *')) {
       if (el.closest('svg, script, style, template')) continue;

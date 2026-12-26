@@ -4410,15 +4410,21 @@ def quiniela_interno_html() -> str:
             g = f"{f['goles'][0]}-{f['goles'][1]}" if f.get("goles") else "—"
             est = "ok" if f["hit"] else ("ko" if f["hit"] is False else "pend")
             sig = "".join(f"<i class='{'on' if c == f['real'] else ''}'>{c}</i>" for c in f["signo"]) if f["n"] < 15 else f"<i class='pl'>{e(f['signo'] or '—')}</i>"
-            real = f["real"] or ("en juego" if f.get("goles") and not f.get("fin") else "")
+            real = f["real"] or ("en juego" if f.get("goles") and not f.get("fin") else ("sin dato" if f.get("sin_dato") else ""))
             celdas += (f"<li class='{est}'><span class='qi-n'>{f['n'] if f['n'] < 15 else 'P15'}</span>"
                        f"<span class='qi-m'>{crests.img(f['local'], 18)}<b>{e(f['local'])}</b><span class='qi-g'>{g}</span><b>{e(f['visitante'])}</b>{crests.img(f['visitante'], 18)}</span>"
                        f"<span class='qi-s'>{sig}</span><span class='qi-r'>{e(real)}</span></li>")
-        esp = f" · esperábamos {w['esperados']:.1f}".replace(".", ",") if w.get("esperados") else ""
-        pend = 14 - w["jugados"]
-        cab = (f"<b>{w['aciertos']}</b> de {w['jugados']}" + (f" <small>(faltan {pend})</small>" if pend else "")) if w["jugados"] else "<small>sin resultados aún</small>"
+        ns = w["con_signo"]
+        pend = ns - w["jugados"]
+        if not ns:
+            cab, info = "<small>sin signos nuestros</small>", ""
+        else:
+            cab = (f"<b>{w['aciertos']}</b> de {w['jugados']}" + (f" <small>(faltan {pend})</small>" if pend else "")) if w["jugados"] else "<small>sin resultados aún</small>"
+            info = f"{w['apuestas']:,}".replace(",", ".") + (" apuesta" if w["apuestas"] == 1 else " apuestas")
+            info += f" · esperábamos {w['esperados']:.1f}".replace(".", ",") if w.get("esperados") else ""
+            info += f" · dimos signo en {ns} de 14" if ns < 14 else ""
         bloques.append(f"<details class='qi'{' open' if not bloques else ''}><summary><span>Jornada del {fecha.day} de {MESES_L[fecha.month - 1]}</span>"
-                       f"<span class='qi-t'>{cab}<small>{w['apuestas']} apuestas{esp}</small></span></summary><ol class='qi-l'>{celdas}</ol></details>")
+                       f"<span class='qi-t'>{cab}<small>{info}</small></span></summary><ol class='qi-l'>{celdas}</ol></details>")
     return ("<p class='note'>Los signos que dejamos antes de cada jornada (con sus dobles) frente al resultado del escrutinio. "
             "Los aciertos cuentan sobre los 14 primeros; el pleno al 15 va aparte.</p>" + "".join(bloques))
 
@@ -8329,7 +8335,8 @@ def combos_interno_html(matches: pd.DataFrame) -> str:
     lv = _live_picks(matches)
     if lv is None or lv.empty:
         return ""
-    c = lv[lv.ptype.isin(list(PROFILE_TIPO)) & lv.result.isin(["win", "lose"])].copy()
+    # la misma fecha de corte que «Desde que publicamos»: así la conservadora cuenta lo mismo en las dos tablas
+    c = lv[lv.ptype.isin(list(PROFILE_TIPO)) & lv.result.isin(["win", "lose"]) & (lv.created_at.astype(str) >= recap.REC_DESDE)].copy()
     if c.empty:
         return ""
     f1 = lambda v: f"{v:.1f}".replace(".", ",")
@@ -8357,7 +8364,7 @@ def combos_interno_html(matches: pd.DataFrame) -> str:
                   f"{combos_played_html(mid, matches, d)}</details>")
     return f"""<section id="int-combinadas"><div class="sub-h"><h2>Las cuatro combinadas de cada partido</h2></div>
 <p class="lead2">En cada partido calculamos cuatro combinadas, de la muy conservadora a la ambiciosa. Solo la conservadora se publica como recomendación («con más cuota»); las otras tres son estimaciones.
-Aquí se ve si cada nivel acierta lo que promete. En la ficha del partido no salen.</p>
+Aquí se ve si cada nivel acierta lo que promete. Contamos desde el 1 de diciembre, como arriba. En la ficha del partido no salen.</p>
 <div class="tbl-wrap"><table><thead><tr><th class="l">Nivel</th><th>Combinadas</th><th>Acertadas (esperábamos)</th><th>Cuota media</th><th>Ganancia (unidades)</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="note">Partido a partido, en el orden muy conservadora, conservadora, equilibrada y ambiciosa. Pulsa un partido para ver sus selecciones.</p>
 <div class="ci-list">{lista}</div></section>"""
@@ -9809,7 +9816,7 @@ JS = r"""
     else if (ev_ > -0.03) { box.classList.add("even"); out.textContent = short ? "≈ justa" : `≈ Cuota justa: ni ganas ni pierdes a la larga (mínimo ${min})`; }
     else { box.classList.add("bad"); out.textContent = short ? `✗ −${pc}%` : `✗ No compensa: −${pc}% esperado. Necesitas al menos ${min}`; }
   });
-  // Guardar la cuota de bet365 que apunta el usuario: el modelo aprende el margen de bet365
+  // Guardar la cuota que apunta el usuario: el modelo aprende el margen de la casa
   let dbp = null;
   const getDb = () => (dbp = dbp || (window.claude && claude.use ? claude.use("db").catch(() => null) : Promise.resolve(null)));
   document.addEventListener("change", async ev => {

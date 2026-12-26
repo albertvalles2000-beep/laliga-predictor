@@ -86,11 +86,15 @@ def datos_primera(x: dict) -> dict:
     return d
 
 
-def datos_ligaf(home: str, away: str, r: dict | None) -> dict:
-    """Lo del cartel de un partido de Liga F; `r`, el resumen de ESPN si ya se jugó."""
+def datos_ligaf(home: str, away: str, r: dict | None, pick: dict | None = None) -> dict:
+    """Lo del cartel de un partido de Liga F; `r`, el resumen de ESPN si ya se jugó; `pick`, la apuesta de ese partido si la
+    hay (ligaf_apuesta solo publica la de la jornada: en los demás no sale ninguna)."""
     from . import ligaf_panel as LP
+    from . import report as R
     d: dict = {"c": [osc(c) for c in _colores_lf(home, away)]}
     _escudos(d, home, away, True)
+    if pick and not r:
+        d["r"] = [pick["label"], R._c(pick["odds"])]
     if r and r.get("ok"):
         out = []
         for s in ("h", "a"):

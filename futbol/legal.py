@@ -38,6 +38,7 @@ def html_legal(marcas: str, anexo: str = "") -> str:
     dom, mail, reg = getattr(config, "DOMICILIO", ""), getattr(config, "CONTACTO", ""), getattr(config, "REGISTRO", "")
     quien = html.escape(tit) if tit else "El titular de Al Segundo Palo"
     contacto = (f"<a href='mailto:{html.escape(mail)}'>{html.escape(mail)}</a>" if mail else "el correo de contacto indicado arriba")
+    a_contacto = f"a {contacto}" if mail else "al correo de contacto indicado arriba"
     secs = [
         ("lgx-aviso", "Aviso legal", f"""
 <p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico
@@ -72,7 +73,7 @@ datos personales.</p>
 del Reglamento General de Protección de Datos). No se usa para nada más, no se vende ni se cede, salvo obligación legal.</p>
 {DONDE_WEB if config.WEB else DONDE}
 <p><b>Cuánto tiempo.</b> Lo que subes se guarda hasta que pidas borrarlo o, como mucho, hasta el final de la temporada.</p>
-<p><b>Tus derechos.</b> Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {contacto}. Si
+<p><b>Tus derechos.</b> Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo {a_contacto}. Si
 crees que no se han respetado, puedes reclamar ante la Agencia Española de Protección de Datos
 (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).</p>"""),
         ("lgx-cook", "Cookies", """

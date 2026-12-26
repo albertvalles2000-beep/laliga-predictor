@@ -746,7 +746,7 @@ JS = r"""(() => {
     const cab = (x, der) => `<div>${der ? "" : x.e}<span><a href="${esc(x.h)}"><b>${esc(x.n)}</b></a><small>${x.pos}.º · ${x.pj} partidos</small></span>${der ? x.e : ""}</div>`;
     w.querySelector(".ee-vh").innerHTML = cab(a, 0) + cab(b, 1);
     const box = w.querySelector(".ee-vs");
-    box.innerHTML = FILAS.map(([n, k, menos, fm]) => {
+    box.innerHTML = FILAS.filter(([, k]) => a[k] != null && b[k] != null).map(([n, k, menos, fm]) => {
       const x = a[k], y = b[k], f = v => v == null ? "–" : (fm ? fm(v) : v), ok = x != null && y != null && x !== y && !NEUTRO.has(k);
       const mx = Math.max(x || 0, y || 0) || 1, gx = ok && (menos ? x < y : x > y), gy = ok && (menos ? y < x : y > x);
       return `<div class="ee-vr"><b class="l${gx ? " gana" : ""}">${f(x)}</b><span class="tr l"><u data-w="${x == null ? 0 : (100 * x / mx).toFixed(1)}"></u></span><small>${n}</small>` +

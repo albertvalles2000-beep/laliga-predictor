@@ -155,7 +155,7 @@ def atributo_lf(x, d: dict, inc: dict, pids: dict) -> str:
         t, b = _num(e.get(tot)), _num(e.get(bue))
         return (None if t is None else int(t), None if b is None or (pc and not t) else (f"{100 * b / t:.0f}\u00a0%" if pc else int(b)))
     listas["po"] = _pares([par(s, "totalPasses", "accuratePasses", True) for s in "ha"])
-    listas["c"] = _pares([par(s, "totalCrosses", "accurateCrosses", False) for s in "ha"])
+    # sin centros: ESPN no los da en Liga F (sale 0 en todos los partidos, y un 0 así no es un dato). Los córners, solo con su cifra
     return _attr(_datos(x, True, listas))
 
 

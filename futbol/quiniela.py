@@ -415,7 +415,8 @@ def weeks() -> list[dict]:
 def resumen_nuestra() -> list[dict]:
     """Nuestra quiniela de cada jornada frente al resultado, para Interno. El resultado sale del escrutinio oficial
     (data/quiniela_oficial.json, por número de partido) y, si falta, de nuestras bases de Primera y Segunda.
-    Solo cuenta lo que se guardó antes de la jornada (el tablero guardado no se reescribe)."""
+    Solo cuenta lo que se guardó antes de la jornada (el tablero guardado no se reescribe). Los totales (apuestas,
+    esperados) salen de los signos que de verdad dimos: en las noches europeas hay partidos sin signo."""
     try:
         of = json.loads((config.ROOT / "data" / "quiniela_oficial.json").read_text(encoding="utf-8"))
     except Exception:
@@ -426,10 +427,14 @@ def resumen_nuestra() -> list[dict]:
         rows = w["tablero"]["partidos"]
         o = {p["n"]: p for p in (of.get(w["fecha"]) or {}).get("partidos", [])}
         filas = []
+        viejo = pd.Timestamp(w["fecha"]) <= pd.Timestamp.today().normalize() - pd.Timedelta(days=3)
         for r in rows[:15]:
             g, fin = None, False
-            if r["n"] in o and o[r["n"]].get("goles") is not None and canon(o[r["n"]]["local"]) == canon(r["local"]):
-                g, fin = tuple(o[r["n"]]["goles"]), bool(o[r["n"]].get("final"))
+            # mismo número, mismo partido (como la Quiniela pública: la lista oficial a veces cambia la forma de un nombre)
+            if r["n"] in o and o[r["n"]].get("goles") is not None:
+                # la fuente oficial a veces deja «final» sin marcar: con marcador y la jornada de hace 3 días o más, está
+                # terminado (la misma regla que la Quiniela pública)
+                g, fin = tuple(o[r["n"]]["goles"]), bool(o[r["n"]].get("final")) or viejo
             elif r.get("match_id") in res:
                 g, fin = res[r["match_id"]], True
             s = r.get("signo") or ""
@@ -437,13 +442,18 @@ def resumen_nuestra() -> list[dict]:
                 pl = [x[0] for x in (w["tablero"].get("pleno") or [])[:1]]
                 real = _pleno_bucket(g) if g and fin else None
                 filas.append({"n": 15, "local": r["local"], "visitante": r["visitante"], "signo": pl[0] if pl else "",
-                              "goles": g, "real": real, "hit": (real in pl) if real and pl else None, "fin": fin})
+                              "goles": g, "real": real, "hit": (real in pl) if real and pl else None, "fin": fin,
+                              "sin_dato": viejo and g is None})
                 continue
             real = _sign(g) if g and fin else None
             filas.append({"n": r["n"], "local": r["local"], "visitante": r["visitante"], "signo": s, "goles": g,
-                          "real": real, "hit": (real in s) if real and s else None, "fin": fin,
-                          "p_real": (r["p"]["1X2".index(real)] if r.get("p") and real else None)})
+                          "real": real, "hit": (real in s) if real and s else None, "fin": fin, "sin_dato": viejo and g is None,
+                          "p_real": (r["p"]["1X2".index(real)] if r.get("p") and real else None),
+                          "p_signo": (sum(r["p"]["1X2".index(c)] for c in s) if r.get("p") and s else None)})
         h = [f for f in filas[:14] if f["hit"] is not None]
+        con = [f for f in filas[:14] if f["signo"]]
+        ps = [f["p_signo"] for f in con if f["p_signo"] is not None]
         out.append({"fecha": w["fecha"], "filas": filas, "aciertos": sum(f["hit"] for f in h), "jugados": len(h),
-                    "apuestas": w["tablero"].get("apuestas"), "esperados": (w["tablero"].get("aciertos") or {}).get("esperados")})
+                    "con_signo": len(con), "apuestas": int(np.prod([len(f["signo"]) for f in con])) if con else 0,
+                    "esperados": float(sum(ps)) if ps else None})
     return out
