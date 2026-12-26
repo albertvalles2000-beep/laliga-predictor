@@ -548,3 +548,5 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
 - **Rediseño** (26/12/2026: «veo la web y me parece cutrona… super PRO, elegante, visualmente atractiva»): **no** (no se vuelve a proponer) a los tres rediseños con otra
   identidad («Revista», «Aplicación», «Colores»: «cutrísimo… has cambiado radicalmente, no me refería a eso»). Se **pule lo que hay**: mismos colores, letra y apartados, mejor
   acabados, y se le enseña la misma pantalla antes y después. El selector de liga de la Portada lleva **solo el nombre**, los tres iguales.
+  La primera versión pulida (esquinas redondeadas, tarjetas blancas flotando con sombra suave, escudos en círculos, degradado oscuro sobre cada foto, porcentajes en pastillas)
+  «se ve muy IA»: **nada de eso** (no se vuelve a proponer). Rectas, líneas en lugar de tarjetas, fotos limpias sin texto encima y rótulos pequeños en letra normal.
