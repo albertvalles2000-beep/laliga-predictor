@@ -33,17 +33,19 @@
     tick(); iv = setInterval(tick, 1000);
   });
 
-  // ---------- «Reparte y marca» (21/12/2026): mandos de dobles y triples + los 14 partidos con sus 1 X 2 ya marcados según el reparto
-  // (se pueden tocar) y «Guardar», que guarda lo mismo que antes «Marca tu quiniela» (misma colección, mismo formato).
-  // En la web pública no hay botones para marcar, ni Pleno, ni «Guardar»: solo se ve el reparto.
+  // ---------- un solo boleto (26/12/2026): se marca en el propio boleto (tocando o deslizando por las casillas), con los signos
+  // ya puestos según el reparto de dobles y triples y la barra de abajo con las apuestas y el precio. «Guardar» guarda lo de siempre
+  // (misma colección, mismo formato). En la web pública las casillas no se tocan: solo se ve el reparto.
   const root = document.getElementById("q-rm");
   if (root && D) {
     const marca = !!root.querySelector(".q-save");
     const S = "1X2", P = pct;
+    const QUIETO = matchMedia("(prefers-reduced-motion: reduce)");
     const rows = D.rows.slice(0, 14);
     const sel = rows.map(() => new Set());
     const pleno = {h: "", a: ""};
     const list = root.querySelector(".qp-list");
+    const PRECIO = Number(root.dataset.precio) || 0.75;
     const opt = rows.map(r => {
       if (!r.p) return null;
       const o = [0, 1, 2].sort((a, b) => r.p[b] - r.p[a]);
@@ -51,62 +53,101 @@
     });
     const idx = rows.map((_, i) => i).filter(i => opt[i]), N = idx.length;
     const plan = root.querySelector(".qp-ctl") ? root : null;
-    let cur = null, planFrase = [];
+    const art = k => (k === "X" ? "la " : "el ") + k, Art = k => (k === "X" ? "La " : "El ") + k;   // el 1, la X, el 2
+    let cur = null, planFrase = [], st = null;
     const firma = i => S.split("").filter(k => sel[i].has(k)).join("");
     // la frase de cada partido: la del reparto mientras el signo sea el del reparto y, si lo cambias, la de lo que has puesto
     const frase = i => {
       const r = rows[i], o = opt[i], f = firma(i);
-      if (!o) return N ? "Sin probabilidades: decide tú." : "";
+      if (!o) return "";
       if (!f) return "Sin marcar.";
       if (cur && f === o[cur.pick[i]].s && planFrase[i]) return planFrase[i];
       const p = [...sel[i]].reduce((t, k) => t + r.p[S.indexOf(k)], 0);
-      if (f.length === 1) return `El ${f} tiene un ${P(p)}.`;
+      if (f.length === 1) return `${Art(f)} tiene un ${P(p)}.`;
       if (f.length === 3) return "Con los tres signos lo cubres todo.";
       const fuera = S.split("").find(k => !sel[i].has(k));
-      return `Cubres un ${P(p)}. Queda fuera el ${fuera} (${P(r.p[S.indexOf(fuera)])}).`;
+      return `Cubres un ${P(p)}. Queda fuera ${art(fuera)} (${P(r.p[S.indexOf(fuera)])}).`;
     };
-    const clase = i => "qp-r" + (sel[i].size === 2 ? " doble" : sel[i].size === 3 ? " triple" : "");
+    const nombre = r => { const n = `${esc(r.local)} – ${esc(r.visitante)}`; return r.link ? `<a href="${esc(r.link)}" target="_top">${n}</a>` : n; };
     const fila = i => {
-      const r = rows[i], nom = `${esc(r.local)} – ${esc(r.visitante)}`;
+      const r = rows[i];
       const bx = S.split("").map((k, j) => {
-        const ps = r.p ? `${k}<small>${pct(r.p[j])}</small>` : k;
-        return marca ? `<button type="button" class="qb" data-i="${i}" data-k="${k}" aria-pressed="${sel[i].has(k)}">${ps}</button>`
-          : `<span class="qb ro${sel[i].has(k) ? " on" : ""}">${ps}</span>`;
+        const ps = `<i>${k}</i>` + (r.p ? `<small>${pct(r.p[j])}</small>` : "");
+        return marca ? `<button type="button" class="qb" data-i="${i}" data-k="${k}" aria-pressed="false" aria-label="${esc(r.local)} – ${esc(r.visitante)}: ${k}">${ps}</button>`
+          : `<span class="qb ro" data-k="${k}">${ps}</span>`;
       }).join("");
-      return `<div class="${clase(i)}" data-i="${i}"><span class="qn">${r.n}</span><span class="pt">${r.link ? `<a href="${esc(r.link)}" target="_top">${nom}</a>` : nom}</span>`
-        + `<span class="qp-bx">${bx}<span class="qres"></span></span><span class="why">${esc(frase(i))}</span></div>`;
+      return `<div class="qp-r" data-i="${i}"><span class="qn">${r.n}</span><span class="pt">${nombre(r)}</span>`
+        + `<span class="qp-bx">${bx}${D.cerrada ? '<span class="qres"></span>' : ""}</span><span class="why"></span></div>`;
     };
-    const pintaLista = () => { list.innerHTML = rows.map((_, i) => fila(i)).join(""); analyse(); };
+    // el Pleno al 15: cuatro casillas por equipo (0, 1, 2 o M), una sola por lado; en la web pública, sin casillas
+    const filaPleno = () => {
+      const r = D.rows[14]; if (!r) return "";
+      const lado = (s, eq) => `<span class="qp-pll"><span>${esc(eq)}</span><span class="qp-bx">` + ["0", "1", "2", "M"].map(v =>
+        `<button type="button" class="qb" data-s="${s}" data-v="${v}" aria-pressed="false" aria-label="${esc(r.local)} – ${esc(r.visitante)}, goles de ${esc(eq)}: ${v}"><i>${v}</i></button>`).join("") + "</span></span>";
+      return `<div class="qp-r pleno"><span class="qn">P15</span><span class="pt">${nombre(r)}${D.pl ? `<small>Lo más probable: ${esc(D.pl[0])} (${pct(D.pl[1])})</small>` : ""}</span>`
+        + (marca ? `<span class="qp-pl">${lado("h", r.local)}${lado("a", r.visitante)}</span>` : "") + "</div>";
+    };
+    list.innerHTML = rows.map((_, i) => fila(i)).join("") + filaPleno();
     const refrescaFila = i => {
       const el = list.querySelector(`.qp-r[data-i="${i}"]`); if (!el) return;
-      el.className = clase(i);
-      el.querySelectorAll(".qb[data-k]").forEach(b => b.setAttribute("aria-pressed", String(sel[i].has(b.dataset.k))));
+      el.querySelectorAll(".qb[data-k]").forEach(b => { const on = sel[i].has(b.dataset.k);
+        if (marca) b.setAttribute("aria-pressed", String(on)); else b.classList.toggle("on", on); });
       el.querySelector(".why").textContent = frase(i);
+    };
+    const refrescaPleno = () => list.querySelectorAll(".qb[data-s]").forEach(b => b.setAttribute("aria-pressed", String(pleno[b.dataset.s] === b.dataset.v)));
+    const refresca = () => { rows.forEach((_, i) => refrescaFila(i)); refrescaPleno(); analyse(); };
+
+    // ---- la barra: apuestas, partidos que faltan y el precio, que cuenta hasta su valor
+    const bar = root.querySelector(".qp-bar");
+    let visto = 0, anim = 0;
+    const precio = v => {
+      const el = bar.querySelector(".qp-eu"), desde = visto, t0 = performance.now();
+      cancelAnimationFrame(anim);
+      if (QUIETO.matches || desde === v) { visto = v; el.textContent = eur(v); return; }
+      const paso = t => { const k = Math.min(1, Math.max(0, (t - t0) / 260)); visto = desde + (v - desde) * (1 - (1 - k) ** 3);
+        el.textContent = eur(visto); if (k < 1) anim = requestAnimationFrame(paso); };
+      paso(t0);
+    };
+    const pintaBarra = () => {
+      if (!bar) return;
+      const filled = sel.filter(s => s.size).length, faltan = rows.length - filled;
+      const bets = sel.reduce((t, s) => t * Math.max(1, s.size), 1), coste = filled ? bets * PRECIO : 0;
+      bar.querySelector(".qp-ap").textContent = filled ? `${miles(bets)} apuesta${bets !== 1 ? "s" : ""}` : "Marca el primer partido";
+      bar.querySelector(".qp-fa").textContent = !filled ? "" : !faltan ? "Boleto completo" : faltan === 1 ? "Falta un partido" : `Faltan ${L9(faltan)} partidos`;
+      // marcando a mano no hay tope que frene el precio: desde 1.000 € se avisa
+      bar.querySelector(".q-caro").hidden = !(marca && coste >= 1000);
+      precio(coste);
     };
 
     // ---- análisis inmediato de lo marcado (solo con «Guardar»)
     const out = root.querySelector(".q-out"), msg = root.querySelector(".q-msg");
     const pois = ps => { let d = [1]; ps.forEach(p => { const n = new Array(d.length + 1).fill(0);
       d.forEach((v, k) => { n[k] += v * (1 - p); n[k + 1] += v * p; }); d = n; }); return d; };
+    // las cuatro cifras de debajo del boleto, siempre las de lo que hay marcado (no las del reparto)
+    const pintaSuma = () => {
+      const el = root.querySelector(".qp-sum"); if (!el) return;
+      const ps = idx.map(i => [...sel[i]].reduce((t, k) => t + rows[i].p[S.indexOf(k)], 0)), lleno = sel.every(s => s.size);
+      const dist = pois(ps), ge = k => lleno ? P14(dist.slice(k).reduce((a, b) => a + b, 0)) : "–";
+      el.innerHTML = `<div><b>${ge(N)}</b><span>Probabilidad de 14</span></div>
+          <div><b>${ge(N - 1)}</b><span>13 o más</span></div><div><b>${ge(N - 2)}</b><span>12 o más</span></div>
+          <div><b>${dec1(ps.reduce((a, b) => a + b, 0))}</b><span>Aciertos esperados de ${N}</span></div>`;
+    };
     function analyse() {
+      pintaBarra(); pintaSuma();
       if (!marca) return;
       const filled = sel.filter(s => s.size).length;
       const ps = rows.map((r, i) => r.p && sel[i].size ? [...sel[i]].reduce((t, k) => t + r.p["1X2".indexOf(k)], 0) : null);
       const valid = ps.filter(p => p != null), exp = valid.reduce((a, b) => a + b, 0);
-      const bets = filled ? sel.reduce((t, s) => t * Math.max(1, s.size), 1) : 0;
       const contra = rows.map((r, i) => ({r, i, p: ps[i]})).filter(x => x.p != null && x.p < 0.30);
       const dist = valid.length === 14 ? pois(valid) : null;
       const played = rows.filter(r => r.real).length;
-      if (!filled) { out.innerHTML = `<p class="an-p">Marca tus signos y aquí verás cuántas apuestas son y cómo va.</p>`; return; }
-      // el precio va siempre junto al número de apuestas (marcando a mano no hay tope que lo frene): desde 1.000 € se avisa
-      const coste = bets * (Number(root.dataset.precio) || 0.75), caro = coste >= 1000;
-      let html = `<div class="stat-row mini">
-        <div class="stat"><span class="v">${filled}/14</span><span class="l">partidos marcados · ${miles(bets)} apuesta${bets !== 1 ? "s" : ""} · <b class="q-eur${caro ? " caro" : ""}">${eur(coste)}</b></span>${caro ? '<span class="q-caro">Quita algún doble o triple</span>' : ""}</div>
-        ${N ? `<div class="stat"><span class="v">${dec1(exp)}</span><span class="l">aciertos esperados según el análisis</span></div>
-        <div class="stat"><span class="v">${dist ? P14(dist[14]) : "–"}</span><span class="l">probabilidad de 14</span></div>` : ""}</div>`;
+      if (!filled) { out.innerHTML = ""; list.querySelectorAll(".qres").forEach(td => { td.innerHTML = ""; }); return; }
+      let html = N && !root.querySelector(".qp-sum") ? `<div class="stat-row mini">
+        <div class="stat"><span class="v">${dec1(exp)}</span><span class="l">aciertos esperados según el análisis</span></div>
+        <div class="stat"><span class="v">${dist ? P14(dist[14]) : "–"}</span><span class="l">probabilidad de 14</span></div></div>` : "";
       html += contra.length ? `<p class="an-p"><b>Contra el análisis</b> (tu signo tiene menos de un 30 %): ${contra.map(x => `${x.r.n} ${esc(x.r.local)} (${[...sel[x.i]].join("")}: ${pct(x.p)})`).join(" · ")}.</p>`
-        : (filled && N ? "<p class='an-p'>Ningún signo va claramente contra el análisis.</p>" : "");
-      if (played && filled > 0) {
+        : (N ? "<p class='an-p'>Ningún signo va claramente contra el análisis.</p>" : "");
+      if (played) {
         const res = rows.map((r, i) => ({r, i, hit: r.real && sel[i].size ? sel[i].has(r.real) : null, preal: r.p && r.real ? r.p["1X2".indexOf(r.real)] : null}));
         const hits = res.filter(x => x.hit).length, judged = res.filter(x => x.hit !== null).length;
         const evit = res.filter(x => x.hit === false && x.preal >= 0.40), sorp = res.filter(x => x.hit === false && x.preal != null && x.preal < 0.20);
@@ -122,46 +163,13 @@
       }
       out.innerHTML = html;
     }
-    if (marca) {
-      list.addEventListener("click", ev => { const b = ev.target.closest(".qb[data-k]"); if (!b) return;
-        const i = +b.dataset.i, s = sel[i]; s.has(b.dataset.k) ? s.delete(b.dataset.k) : s.add(b.dataset.k); refrescaFila(i); analyse(); });
-      const pl = D.rows[14];
-      const plBox = root.querySelector(".q-pleno");
-      if (pl && plBox) {
-        const opt_ = ["", "0", "1", "2", "M"].map(v => `<option value="${v}">${v || "–"}</option>`).join("");
-        plBox.innerHTML = `<b>Pleno al 15</b><span class="q-pn"><span class="q-pt">${esc(pl.local)}</span> <select data-s="h" aria-label="Goles del local">${opt_}</select>
-          – <select data-s="a" aria-label="Goles del visitante">${opt_}</select> <span class="q-pt">${esc(pl.visitante)}</span></span>`;
-        plBox.querySelectorAll("select").forEach(s => s.addEventListener("change", () => { pleno[s.dataset.s] = s.value; analyse(); }));
-      }
-      root.querySelector(".q-save").addEventListener("click", async () => {
-        await ready;
-        if (!db) { msg.textContent = "Ahora mismo no se puede guardar desde aquí."; return; }
-        const columnas = [sel.map(s => ["1", "X", "2"].filter(k => s.has(k)).join(""))];
-        if (columnas[0].some(c => !c)) { msg.textContent = "Faltan partidos por marcar."; return; }
-        try {
-          await db.collection("quinielas").doc(D.fecha).set({fecha: D.fecha, columnas, pleno: pleno.h && pleno.a ? `${pleno.h}-${pleno.a}` : "", t: new Date().toISOString()});
-          msg.textContent = "Guardada. Tras la jornada se añade el comentario.";
-        } catch (e) { msg.textContent = "No se pudo guardar. Prueba otra vez."; }
-      });
-      ready.then(async () => {   // cargar la quiniela ya guardada de esta jornada
-        if (!db) return;
-        try {
-          const snap = await db.collection("quinielas").doc(D.fecha).get();
-          if (snap.exists) {
-            const d = snap.data(); (d.columnas && d.columnas[0] || []).forEach((c, i) => { if (i < 14) sel[i] = new Set(String(c).split("")); });
-            if (d.pleno) { const [h, a] = String(d.pleno).split("-"); pleno.h = h; pleno.a = a;
-              plBox && plBox.querySelectorAll("select").forEach(s => { s.value = pleno[s.dataset.s] || ""; }); }
-            msg.textContent = "Tu quiniela guardada de esta jornada."; pintaLista();
-          }
-        } catch (_) {}
-      });
-    }
 
     // ---- repartidor de dobles y triples
+    let render = null, cabe = null;
     if (plan) {
-      const PRECIO = Number(plan.dataset.precio) || 0.75;
       const MAX = Number(plan.dataset.max) || Infinity;   // tope de apuestas del reparto
-      const nAp = (d, t) => 2 ** d * 3 ** t, cabe = (d, t) => d >= 0 && t >= 0 && d + t <= N && nAp(d, t) <= MAX;
+      const nAp = (d, t) => 2 ** d * 3 ** t;
+      cabe = (d, t) => d >= 0 && t >= 0 && d + t <= N && nAp(d, t) <= MAX;
       const KINDS = [["fijo", 0, 0], ["doble", 1, 0], ["triple", 0, 1]];
       // El reparto que más probabilidad da de acertar los 14 con exactamente nd dobles y nt triples (se prueban todos).
       function best(nd, nt) {
@@ -186,14 +194,14 @@
         return {pick, p14: Math.exp(f[nd][nt])};
       }
       const KEY = "q-plan-" + D.fecha;
-      let st = {d: Math.min(Number(plan.dataset.d) || 0, N), t: Number(plan.dataset.t) || 0};
+      st = {d: Math.min(Number(plan.dataset.d) || 0, N), t: Number(plan.dataset.t) || 0};
       if (!cabe(st.d, st.t)) st = {d: 0, t: 0};
       try { const v = JSON.parse(localStorage.getItem(KEY) || "null");
         if (v && Number.isInteger(v.d) && Number.isInteger(v.t) && cabe(v.d, v.t)) st = {d: v.d, t: v.t}; } catch (_) {}
-      const sum = plan.querySelector(".qp-sum"), cost = plan.querySelector(".qp-cost"), alt = plan.querySelector(".qp-alt");
+      const alt = plan.querySelector(".qp-alt");
       const tope = plan.querySelector(".qp-max");
-      const jd = document.querySelector(`.jd[data-jd="${D.fecha}"]`);
-      function render() {
+      // `marcar`: vuelve a poner los signos según el reparto (al deshacer no: se recuperan los que había)
+      render = marcar => {
         plan.querySelector('.stp[data-k="d"] b').textContent = st.d;
         plan.querySelector('.stp[data-k="t"] b').textContent = st.t;
         plan.querySelectorAll(".stp").forEach(x => { const k = x.dataset.k;
@@ -203,12 +211,6 @@
         if (tope) tope.hidden = !(st.d + st.t < N && nAp(st.d, st.t + 1) > MAX);
         cur = best(st.d, st.t); if (!cur) return;
         const ap = nAp(st.d, st.t);
-        cost.innerHTML = `<b>${miles(ap)}</b> apuesta${ap !== 1 ? "s" : ""} · <b>${eur(ap * PRECIO)}</b> <small>(${eur(PRECIO)} cada una)</small>`;
-        const ps = idx.map(i => opt[i][cur.pick[i]].p), dist = pois(ps);
-        const ge = k => dist.slice(k).reduce((a, b) => a + b, 0);
-        sum.innerHTML = `<div><b>${P14(cur.p14)}</b><span>Probabilidad de 14</span></div>
-          <div><b>${P14(ge(N - 1))}</b><span>13 o más</span></div><div><b>${P14(ge(N - 2))}</b><span>12 o más</span></div>
-          <div><b>${dec1(ps.reduce((a, b) => a + b, 0))}</b><span>Aciertos esperados de ${N}</span></div>`;
         // ¿hay un reparto mejor por el mismo dinero o menos?
         let mejor = null;
         for (let d = 0; d <= N; d++) for (let t = 0; d + t <= N; t++) {
@@ -224,35 +226,108 @@
         planFrase = rows.map((r, i) => {
           const o = opt[i]; if (!o) return "";
           const k = cur.pick[i], fuera = S[o.o[2]], pf = r.p[o.o[2]];
-          return k === "triple" ? `Partido abierto: ningún signo pasa del ${P(r.p[o.o[0]])}. Con un doble quedaría fuera el ${fuera}, que aún tiene un ${P(pf)}.`
-            : k === "doble" ? `Cubre un ${P(o.doble.p)}. Queda fuera el ${fuera} (${P(pf)}).`
-            : `El ${o.fijo.s} tiene un ${P(o.fijo.p)}.` + (sig === i ? " Si añades un doble, va aquí." : "");
+          return k === "triple" ? `Partido abierto: ningún signo pasa del ${P(r.p[o.o[0]])}. Con un doble quedaría fuera ${art(fuera)}, que aún tiene un ${P(pf)}.`
+            : k === "doble" ? `Cubre un ${P(o.doble.p)}. Queda fuera ${art(fuera)} (${P(pf)}).`
+            : `${Art(o.fijo.s)} tiene un ${P(o.fijo.p)}.` + (sig === i ? " Si añades un doble, va aquí." : "");
         });
-        // los signos salen marcados según el reparto
-        rows.forEach((_, i) => { if (opt[i]) sel[i] = new Set(opt[i][cur.pick[i]].s.split("")); });
-        pintaLista();
-        // el pronóstico del boleto de la jornada sigue al reparto elegido
-        if (jd && !D.cerrada) {      // una jornada empezada o jugada no se reescribe nunca (21/12/2026)
-          jd.querySelectorAll(".pr[data-n]").forEach(el => { const i = Number(el.dataset.n) - 1; const o = opt[i]; if (!o) return;
-            const x = o[cur.pick[i]]; el.querySelector("b").textContent = x.s; el.querySelector("small").textContent = pct(x.p);
-            el.title = `Pronóstico: ${pct(x.p)} de acertarlo`; });
-          const tk = jd.querySelector(".tk-pr[data-pr]");
-          if (tk) { const pl = (tk.textContent.match(/ · Pleno al 15: .*$/) || [""])[0];
-            const cuerpo = (st.d || st.t) ? nom(st.d, st.t) : "sin dobles";
-            tk.innerHTML = `<b>Nuestro pronóstico:</b> ${esc(cuerpo)}, ${miles(ap)} ${ap === 1 ? "apuesta" : "apuestas"}${esc(pl)}`; }
-        }
+        if (marcar) rows.forEach((_, i) => { if (opt[i]) sel[i] = new Set(opt[i][cur.pick[i]].s.split("")); });
+        const rep = root.querySelector(".qm-r"); if (rep && marcar) rep.hidden = false;
+        refresca();
         try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (_) {}
-      }
-      plan.addEventListener("click", ev => {
-        const b = ev.target.closest(".stp button");
-        if (b) { const k = b.closest(".stp").dataset.k, v = Number(b.dataset.v);
-          const n = {...st, [k]: st[k] + v}; if (cabe(n.d, n.t)) { st = n; render(); } return; }
-        if (ev.target.closest(".qp-go")) {
-          const m = alt.querySelector("b").textContent.match(/(\d+) doble/), t = alt.querySelector("b").textContent.match(/(\d+) triple/);
-          const n = {d: m ? Number(m[1]) : 0, t: t ? Number(t[1]) : 0}; if (cabe(n.d, n.t)) { st = n; render(); } }
+      };
+    }
+
+    // ---- deshacer: cada cambio tuyo guarda cómo estaba antes (cargar una quiniela guardada no cuenta)
+    const H = [], undo = root.querySelector(".q-undo");
+    const foto = () => ({sel: sel.map(s => [...s]), pleno: {...pleno}, st: st && {...st}});
+    const apunta = f => { H.push(f || foto()); if (undo) undo.disabled = false; };
+    const vuelve = f => {
+      f.sel.forEach((a, i) => { sel[i] = new Set(a); }); Object.assign(pleno, f.pleno);
+      if (render && f.st && (f.st.d !== st.d || f.st.t !== st.t)) { st = {...f.st}; render(false); } else refresca();
+    };
+    const mueve = n => { if (!cabe(n.d, n.t)) return; if (marca) apunta(); st = n; render(true); };
+    if (plan) plan.addEventListener("click", ev => {
+      const b = ev.target.closest(".stp button");
+      if (b) { const k = b.closest(".stp").dataset.k, v = Number(b.dataset.v); mueve({...st, [k]: st[k] + v}); return; }
+      if (ev.target.closest(".qp-go")) {
+        const t_ = root.querySelector(".qp-alt b").textContent, m = t_.match(/(\d+) doble/), t = t_.match(/(\d+) triple/);
+        mueve({d: m ? Number(m[1]) : 0, t: t ? Number(t[1]) : 0}); }
+    });
+    if (render) render(true); else refresca();
+
+    // ---- carga: primero el reparto (arriba), luego la quiniela que ya viene en la página y por último la guardada en la base
+    const carga = d => {
+      ((d.columnas && d.columnas[0]) || []).forEach((c, i) => { if (i < 14) sel[i] = new Set(String(c).split("").filter(k => S.includes(k))); });
+      const [h, a] = String(d.pleno || "").split("-"); pleno.h = h || ""; pleno.a = a || "";
+      const rep = root.querySelector(".qm-r"); if (rep) rep.hidden = true;   // los signos ya no son los del reparto, son los tuyos
+      refresca();
+    };
+    if (marca) {
+      if (D.mia) carga(D.mia);
+      // deslizar el dedo (o el ratón) por las casillas de un partido las marca todas
+      let ar = null, arrastrado = -1e9;
+      list.addEventListener("pointerdown", ev => { const b = ev.target.closest("button.qb[data-k]"); if (!b || ev.button) return;
+        ar = {i: +b.dataset.i, k: b.dataset.k, x: ev.clientX, antes: null}; });
+      addEventListener("pointermove", ev => {
+        if (!ar || (!ar.antes && Math.abs(ev.clientX - ar.x) < 14)) return;
+        if (!ar.antes) { ar.antes = foto(); sel[ar.i].add(ar.k); }
+        const b = document.elementFromPoint(ev.clientX, ev.clientY)?.closest?.("button.qb[data-k]");
+        if (b && +b.dataset.i === ar.i) sel[ar.i].add(b.dataset.k);
+        refrescaFila(ar.i); analyse();
       });
-      render();
-    } else pintaLista();
+      addEventListener("pointerup", () => { if (ar && ar.antes) { arrastrado = performance.now();
+        if (ar.antes.sel[ar.i].length !== sel[ar.i].size) apunta(ar.antes); } ar = null; });
+      addEventListener("pointercancel", () => { if (ar && ar.antes) vuelve(ar.antes); ar = null; });
+      list.addEventListener("click", ev => { const b = ev.target.closest("button.qb"); if (!b || performance.now() - arrastrado < 80) return;
+        apunta();
+        if (b.dataset.s) { pleno[b.dataset.s] = pleno[b.dataset.s] === b.dataset.v ? "" : b.dataset.v; refrescaPleno(); analyse(); return; }
+        const i = +b.dataset.i, s = sel[i]; s.has(b.dataset.k) ? s.delete(b.dataset.k) : s.add(b.dataset.k); refrescaFila(i); analyse(); });
+      undo.addEventListener("click", () => { const f = H.pop(); if (f) vuelve(f); undo.disabled = !H.length; });
+
+      // empezada o jugada: el botón del pie cambia el mismo boleto entre los resultados y la vista de marcar
+      const cambia = root.querySelector(".qp-cambia");
+      let etiqueta = cambia ? cambia.textContent : "";
+      if (cambia) cambia.addEventListener("click", () => {
+        const qm = root.querySelector(".qm"), ticket = root.querySelector(".ticket"), marcar = qm.hidden;
+        qm.hidden = !marcar; root.querySelector(".qimp").hidden = marcar; root.querySelector(".q-bajo").hidden = !marcar;
+        ticket.classList.toggle("marcando", marcar);
+        cambia.textContent = marcar ? "Ver los resultados" : etiqueta;
+        ticket.scrollIntoView({block: "start"});
+      });
+
+      root.querySelector(".q-save").addEventListener("click", async () => {
+        await ready;
+        if (!db) { msg.textContent = "Ahora mismo no se puede guardar desde aquí."; return; }
+        const columnas = [sel.map(s => ["1", "X", "2"].filter(k => s.has(k)).join(""))];
+        if (columnas[0].some(c => !c)) { msg.textContent = "Faltan partidos por marcar."; return; }
+        try {
+          await db.collection("quinielas").doc(D.fecha).set({fecha: D.fecha, columnas, pleno: pleno.h && pleno.a ? `${pleno.h}-${pleno.a}` : "", t: new Date().toISOString()});
+          msg.textContent = "Guardada. Tras la jornada se añade el comentario.";
+          etiqueta = "Cambiar mi quiniela";
+        } catch (e) { msg.textContent = "No se pudo guardar. Prueba otra vez."; }
+      });
+      ready.then(async () => {   // cargar la quiniela ya guardada de esta jornada
+        if (!db) return;
+        try {
+          const snap = await db.collection("quinielas").doc(D.fecha).get();
+          if (snap.exists) {
+            carga(snap.data()); H.length = 0; undo.disabled = true;
+            msg.textContent = "Tu quiniela guardada de esta jornada.";
+            if (cambia) { etiqueta = "Cambiar mi quiniela"; if (root.querySelector(".qm").hidden) cambia.textContent = etiqueta; }
+          }
+        } catch (_) {}
+      });
+    }
+
+    // el botón de subir (abajo a la derecha) se aparta cuando caería encima de la barra
+    if (bar) {
+      let pend = 0;
+      const aparta = () => { pend = 0; const b = document.querySelector(".lab-top"); if (!b) return;
+        const r = bar.getBoundingClientRect(), pisa = r.height && r.top < innerHeight - 18 && r.bottom > innerHeight - 62;
+        b.style.bottom = pisa ? Math.round(innerHeight - r.top + 10) + "px" : ""; };
+      const pide = () => { if (!pend) pend = requestAnimationFrame(aparta); };
+      addEventListener("scroll", pide, {passive: true}); addEventListener("resize", pide); root.addEventListener("click", pide); pide();
+    }
   }
 
   // ---------- foto del boleto o texto: lista de lo subido con su estado y botón para leerlo ya

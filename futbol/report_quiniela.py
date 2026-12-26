@@ -154,13 +154,16 @@ MAX_APUESTAS = 31104
 QJS = (config.ROOT / "futbol" / "quiniela_view.js").read_text(encoding="utf-8")
 
 
-def reparte_marca_html(B: dict, A: dict, fecha: str, n_p: int, abierta: bool, publica: bool = False, filas: list | None = None) -> str:
-    """«Reparte y marca» (21/12/2026): los mandos de dobles y triples y, en cada partido, los botones 1 X 2 ya marcados según el
-    reparto (se pueden tocar), con la frase del reparto debajo y «Guardar» al final. Va dentro de la jornada, justo debajo del
-    boleto: abierto con la quiniela sin empezar y plegado con ella empezada o jugada. La lista y los botones los pinta el
-    navegador (quiniela_view.js). Guarda lo mismo que antes «Marca tu quiniela»: misma colección y mismo formato.
-    En la web pública (`publica`) solo va el reparto, sin botones para marcar, sin Pleno y sin «Guardar»."""
+def reparte_marca_html(B: dict, A: dict, fecha: str, n_p: int, abierta: bool, publica: bool = False, filas: list | None = None,
+                       mia: dict | None = None) -> dict | None:
+    """Un solo boleto (26/12/2026): los partidos se marcan en el propio boleto, con los mandos de dobles y triples arriba y abajo
+    la barra fija con las apuestas y el precio. Devuelve las piezas que `_boleto_marca` monta en la jornada: `attrs` del envoltorio,
+    `dentro` (lo que va en el boleto), `bajo` (probabilidades y análisis, fuera de él) y `datos` para quiniela_view.js, que pinta
+    las casillas. Guarda lo mismo de siempre: misma colección y mismo formato. En la web pública (`publica`) las casillas no se
+    tocan y no hay Pleno tocable ni «Guardar»; con la quiniela ya empezada no hay vista de marcar (devuelve None)."""
     import json as _json
+    if publica and not abierta:
+        return None
     rows = []
     # 21/12/2026: las probabilidades son las del boleto y las del análisis (la última publicada antes del inicio, `_q_jornadas`),
     # no las que se guardaron en el tablero: así no sale un porcentaje en la tabla y otro en el reparto
@@ -170,15 +173,20 @@ def reparte_marca_html(B: dict, A: dict, fecha: str, n_p: int, abierta: bool, pu
         rows.append({"n": r["n"], "local": _nq(r["local"]), "visitante": _nq(r["visitante"]), "p": pf.get(r["n"]) or r.get("p"),   # solo para enseñar
                      "real": A["real"][i] if i < len(A["real"]) else None,
                      "link": f"{url}#{slug(r['match_id'])}" if url and r.get("match_id") else None})
-    data = _json.dumps({"fecha": fecha, "rows": rows, "pleno_real": A.get("pleno_real"), "cerrada": not abierta}, ensure_ascii=False).replace("<", "\\u003c")
+    D = {"fecha": fecha, "rows": rows, "pleno_real": A.get("pleno_real"), "cerrada": not abierta,
+         "pl": (B.get("pleno") or [None])[0]}
+    if mia and not publica:
+        D["mia"] = {"columnas": mia.get("columnas") or [], "pleno": mia.get("pleno") or ""}
+    data = _json.dumps(D, ensure_ascii=False).replace("<", "\\u003c")
     max_t = f"{MAX_APUESTAS:,}".replace(",", ".")
-    if n_p >= 14:
+    reparto = n_p >= 14
+    bajo = ""
+    if reparto:
         mandos = f"""<div class="qp-ctl">
 <div class="stp" data-k="d"><span>Dobles</span><button type="button" data-v="-1" aria-label="Un doble menos">−</button><b>0</b><button type="button" data-v="1" aria-label="Un doble más">+</button></div>
-<div class="stp" data-k="t"><span>Triples</span><button type="button" data-v="-1" aria-label="Un triple menos">−</button><b>0</b><button type="button" data-v="1" aria-label="Un triple más">+</button></div>
-<div class="qp-cost"></div></div>
-<p class="qp-max note" hidden>No se puede pasar de {max_t} apuestas.</p>
-<div class="qp-sum"></div>
+<div class="stp" data-k="t"><span>Triples</span><button type="button" data-v="-1" aria-label="Un triple menos">−</button><b>0</b><button type="button" data-v="1" aria-label="Un triple más">+</button></div></div>
+<p class="qp-max note" hidden>No se puede pasar de {max_t} apuestas.</p>"""
+        bajo = """<div class="qp-sum"></div>
 <p class="qp-alt an-p" hidden></p>
 <details class="qp-why"><summary>Cómo se reparten</summary>
 <p>Cada partido se cubre con un signo (fijo), con dos (doble) o con los tres (triple). Con los dobles y triples que elijas, la página busca
@@ -190,28 +198,38 @@ un 1 al 80 % apenas gana nada.</li>
 compensa si hay partidos muy igualados. Si por el mismo dinero rinde más otro reparto, la página lo avisa.</li></ul>
 <p>Las probabilidades son las de los análisis de Primera y Segunda. Acertar los 14 sigue siendo difícil con cualquier reparto.</p></details>"""
         attrs = (f' data-d="{B.get("dobles", 4)}" data-t="{B.get("triples", 0)}" data-precio="{PRECIO_APUESTA}" data-max="{MAX_APUESTAS}"')
-        nota = ("<p class=\"note\">Los signos salen ya marcados según el reparto; toca 1, X o 2 para cambiarlos. Bajo cada botón va su probabilidad.</p>"
-                if not publica else "")
     else:
         # semana sin Liga (Navidad, selecciones): ningún partido es nuestro y «analizamos 0 de los 14» quedaba mal
         mandos = ("<p class='note'>Esta semana la quiniela es de competiciones que no seguimos, así que va sin porcentajes.</p>" if not n_p else
                   f"<p class='note'>Esta semana analizamos {n_p} de los 14 partidos; el resto son de competiciones que no seguimos, así que "
                   f"no podemos decirte dónde rinden más los dobles.</p>")
-        attrs, nota = f' data-precio="{PRECIO_APUESTA}"', ""
-    marcar = ("" if publica else
-              '<p class="q-pleno"></p>\n<div class="q-out"></div>\n'
-              '<div class="gen-ctl"><button type="button" class="q-save">Guardar</button><span class="q-msg cb-msg" aria-live="polite"></span></div>')
-    cuerpo = (f'<div class="panel" id="q-rm"{attrs}>{nota}{mandos}\n<div class="qp-list"></div>\n{marcar}</div>\n'
-              f'<script type="application/json" id="q-data">{data}</script>')
-    if publica:
-        titulo, sub = "Reparte dobles y triples", "Elige cuántos dobles y triples quieres jugar y mira en qué partidos ponerlos."
-    else:
-        titulo, sub = "Reparte y marca", "Elige cuántos dobles y triples quieres jugar: los signos salen marcados según el reparto y los puedes cambiar."
-    if n_p < 14:
-        titulo, sub = ("Los 14 partidos", "Lo que sabemos de cada uno.") if publica else ("Marca tu quiniela", "Toca 1, X o 2 en cada partido, pon el Pleno y guárdala.")
-    if abierta:
-        return f"<section id='reparto' class='qrm'><div class='sec-head'><h2>{titulo}</h2><p>{sub}</p></div>{cuerpo}</section>"
-    return (f"<section id='reparto' class='qrm cerrada'><details><summary class='qrm-btn'><span>{titulo}</span><small>{sub}</small></summary>{cuerpo}</details></section>")
+        attrs = f' data-precio="{PRECIO_APUESTA}"'
+    frases = ["<span class='qm-r'>Los signos salen marcados según el reparto.</span>"] if reparto else []
+    if not publica:
+        frases.append(f"Toca una casilla para {'cambiarla' if reparto else 'marcarla'} o desliza el dedo para un doble o un triple.")
+    linea = f'<p class="qm-n">{" ".join(frases)}</p>' if frases else ""
+    botones = ("" if publica else
+               '<div class="qp-btn"><button type="button" class="q-undo" disabled>Deshacer</button><button type="button" class="q-save">Guardar</button></div>'
+               '<span class="q-msg cb-msg" aria-live="polite"></span>')
+    # en la web pública sin reparto no hay nada marcado: la barra no diría nada
+    barra = ("" if publica and not reparto else
+             f'<div class="qp-bar"><div><span class="qp-ap"></span><small class="qp-fa"></small><span class="q-caro" hidden>Quita algún doble o triple</span></div>'
+             f'<b class="qp-eu"></b>{botones}</div>')
+    if not publica:
+        bajo += '<div class="q-out"></div>'
+    return {"attrs": attrs, "dentro": f'{linea}{mandos}\n<div class="qp-list"></div>{barra}', "bajo": bajo,
+            "datos": f'<script type="application/json" id="q-data">{data}</script>'}
+
+
+def _boleto_marca(m: dict, arriba: str, impreso: str | None = None, mia: bool = False) -> str:
+    """El boleto único. `arriba`: cabecera y cuenta atrás; `impreso`: con la quiniela empezada o jugada, el boleto con resultados,
+    que se ve primero y un botón cambia por la vista de marcar (nunca las dos listas a la vez)."""
+    cerrada = impreso is not None
+    oculto = " hidden" if cerrada else ""
+    cuerpo = (f"<div class='qimp'>{impreso}</div><div class='qm' hidden>{m['dentro']}</div>"
+              f"<button type='button' class='qp-cambia'>{'Cambiar' if mia else 'Apuntar'} mi quiniela</button>") if cerrada else f"<div class='qm'>{m['dentro']}</div>"
+    return (f"<div id='q-rm' class='q-un'{m['attrs']}><div class='ticket{'' if cerrada else ' marcando'}'>{arriba}{cuerpo}</div>"
+            f"<div class='q-bajo'{oculto}>{m['bajo']}</div>{m['datos']}</div>")
 
 
 def upload_html() -> str:
@@ -662,10 +680,17 @@ def _domingo_calendario(fecha: str):
     return None
 
 
+def _cabecera_boleto(fecha: str, estado: str) -> str:
+    from .report import _day_label
+    return (f"<div class='tk-h'><span class='tk-logo'>{Q_SEAL}</span><span>{e(_day_label(pd.Timestamp(fecha)))}</span>"
+            f"<span class='tk-st'>{e(estado)}</span></div>")
+
+
 def jornadas_q_html(extra: dict | None = None) -> str:
     """Cada jornada como el boleto oficial: 15 partidos, el resultado y el signo marcado en rojo según se
-    juegan; si subiste tu quiniela, tu columna al lado. `extra` (fecha → función que recibe si la quiniela está abierta y
-    devuelve el HTML) mete «Reparte y marca» dentro de esa jornada, entre el boleto y el análisis."""
+    juegan; si subiste tu quiniela, tu columna al lado. `extra` (fecha → función que recibe si la quiniela está abierta, sus
+    filas y tu quiniela, y devuelve las piezas de `reparte_marca_html`) hace que ese boleto se pueda marcar: sin empezar, en
+    lugar del impreso; empezado o jugado, con un botón al pie."""
     from . import crests
     from .report import _day_label
     JJ = _q_jornadas()
@@ -722,7 +747,7 @@ def jornadas_q_html(extra: dict | None = None) -> str:
                 pa = sum(r["p"]["1X2".index(k)] for k in r["signo"] if k in "1X2")
                 # sin verde ni rojo según acierte o falle: sería un recuento nuestro a la vista (14/12/2026); el resultado ya
                 # sale marcado en las casillas del signo
-                pron = (f"<span class='pr' data-n='{r['n']}' title='Nuestro pronóstico: {pa * 100:.0f} % de acertarlo'>"
+                pron = (f"<span class='pr' title='Nuestro pronóstico: {pa * 100:.0f} % de acertarlo'>"
                         f"<i class='qlab'>Pronóstico</i><b>{e(r['signo'])}</b><small>{pa * 100:.0f} %</small></span>")
             elif pl and (j.get("resumen") or {}).get("pleno"):
                 cp, pp = j["resumen"]["pleno"]
@@ -735,8 +760,7 @@ def jornadas_q_html(extra: dict | None = None) -> str:
                      f"<span class='qt h'><b>{e(_nq(r['local']))}</b></span>{score}"
                      f"<span class='qt a'><b>{e(_nq(r['visitante']))}</b></span>{pron}{boxes}{mine}</{tag_}>")
         state = "Jornada terminada" if jug == 15 else (f"{jug} de 15 partidos jugados" if jug else "Por jugar")
-        head = (f"<div class='tk-h'><span class='tk-logo'>{Q_SEAL}</span><span>{e(_day_label(pd.Timestamp(j['fecha'])))}</span>"
-                f"<span class='tk-st'>{e(state)}</span></div>")
+        head = _cabecera_boleto(j["fecha"], state)
         colh = (f"<div class='qrow qcols{' mine' if mia else ''}'><span></span><span class='qt h'>Local</span><span class='qsc'>Resultado</span>"
                 f"<span class='qt a'>Visitante</span><span class='pr-h'>{'Pronóstico' if any(r.get('signo') and r.get('p') for r in j['filas']) else ''}</span><span class='qbx-h'>Signo</span>{'<span class=\"me-h\">Tú</span>' if mia else ''}</div>")
         kos = sorted(((r["ko"], r) for r in j["filas"] if r.get("ko")), key=lambda x: x[0])
@@ -755,17 +779,22 @@ def jornadas_q_html(extra: dict | None = None) -> str:
             nd, na = int(R_.get("dobles") or 0), int(R_.get("apuestas") or 1)
             cuerpo = (f"{nd} {'doble' if nd == 1 else 'dobles'}, {na} {'apuesta' if na == 1 else 'apuestas'}" if nd
                       else f"sin dobles, {na} {'apuesta' if na == 1 else 'apuestas'}")
-            resumen_html = (f"<div class='tk-pr' data-pr='1'><b>Nuestro pronóstico:</b> {cuerpo}"
+            resumen_html = (f"<div class='tk-pr'><b>Nuestro pronóstico:</b> {cuerpo}"
                             + (f" · Pleno al 15: {e(R_['pleno'][0])}" if R_.get("pleno") else "") + "</div>")
         else:
             resumen_html = ""
         jug14 = sum(1 for r in j["filas"] if r["n"] <= 14 and r.get("final"))
         foot = (f"<div class='tk-f'>Tu quiniela: <b>{my_ok}</b> aciertos de {jug14} jugados</div>" if mia else "")
 
-        reparto = extra[j["fecha"]](not cerr[j["fecha"]], j["filas"]) if extra and j["fecha"] in extra else ""
+        m = extra[j["fecha"]](not cerr[j["fecha"]], j["filas"], j["mia"]) if extra and j["fecha"] in extra else None
+        impreso = f"{resumen_html}{colh}{rows}{foot}"
+        if not m:
+            boleto = f"<div class='ticket'>{head}{cuenta}{impreso}</div>"
+        else:
+            boleto = _boleto_marca(m, head + cuenta, impreso if cerr[j["fecha"]] else None, bool(mia))
         sig = siguiente_linea(j["fecha"], fechas, cerr[j["fecha"]], ult_cerrada)
         blocks.append(f"""<div class="jd" data-jd="{j['fecha']}"{'' if j['fecha'] == default else ' hidden'}>
-{sig}<div class="ticket">{head}{cuenta}{resumen_html}{colh}{rows}{foot}</div>{reparto}{mia_analisis(j)}</div>""")
+{sig}{boleto}{mia_analisis(j)}</div>""")
     nav = f"""<div class="jnav" role="group" aria-label="Elegir jornada"><button type="button" data-d="1" aria-label="Jornada anterior">‹</button>
 <select id="jsel" aria-label="Jornada">{opts}</select><button type="button" data-d="-1" aria-label="Jornada siguiente">›</button></div>"""
     return nav + "".join(blocks)
@@ -833,11 +862,12 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
         B, A = cur["tablero"], cur["analisis"]
         # sin probabilidad de los 14 partidos (jornada con ligas que no seguimos) no hay probabilidad de acertar los 14
         n_p = sum(1 for r in B.get("partidos", []) if r.get("n", 99) <= 14 and r.get("p"))
-        extra = {cur["fecha"]: lambda abierta, filas=None: reparte_marca_html(B, A, cur["fecha"], n_p, abierta, publica, filas)}
+        extra = {cur["fecha"]: lambda abierta, filas=None, mia=None: reparte_marca_html(B, A, cur["fecha"], n_p, abierta, publica, filas, mia)}
     jhtml = jornadas_q_html(extra)
-    suelto = ""      # sin jornada en el boleto para esa fecha, «Reparte y marca» va suelto debajo
+    suelto = ""      # sin jornada en el boleto para esa fecha, el boleto que se marca va suelto debajo
     if extra and f'data-jd="{cur["fecha"]}"' not in jhtml:
-        suelto = extra[cur["fecha"]](True)
+        m = extra[cur["fecha"]](True, None, None if publica else cur.get("ticket"))
+        suelto = f"<section>{_boleto_marca(m, _cabecera_boleto(cur['fecha'], 'Por jugar'))}</section>"
     body = (f"<section id='jornadas'>{jhtml}</section>{suelto}"
             + ("" if publica else f"<section><div class='sec-head'><h2>Sube tu quiniela</h2></div>{upload_html()}</section>"))
     page = f"""<meta charset="utf-8"><title>Quiniela · Al Segundo Palo</title>
@@ -845,33 +875,28 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700&display=swap">
 <style>{CSS}
-.qb {{ font: 600 15px var(--mono); width: 52px; min-height: 44px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface);
-  color: var(--fg); cursor: pointer; display: grid; place-items: center; line-height: 1.1; }}
-.qb small {{ font: 400 10px var(--mono); color: var(--muted); }}
-.qb[aria-pressed="true"], .qb.ro.on {{ background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }}
-.qb[aria-pressed="true"] small, .qb.ro.on small {{ color: var(--accent-ink); }} .qb.ro {{ cursor: default; }}
-.q-pleno select {{ font: 600 14px var(--mono); padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }}
+.qb {{ width: 52px; min-height: 46px; border: 0; background: none; padding: 3px 4px; margin: 0; cursor: pointer; display: grid; justify-items: center; align-content: center; gap: 1px; color: var(--fg); }}
+.qb i {{ display: grid; place-items: center; width: 100%; height: 38px; box-sizing: border-box; border: 1.5px solid #d50f25; background: #fff; color: #d50f25; font: 400 18px/1 var(--titular); font-style: normal;
+  transition: background-color .12s, color .12s, transform .16s cubic-bezier(.23,1,.32,1); }}
+.qb small {{ font: 600 11px/1.2 var(--body); color: var(--muted); font-variant-numeric: tabular-nums; }}
+button.qb:active i {{ transform: scale(.93); }}
+.qb[aria-pressed="true"] i, .qb.ro.on i {{ background: #d50f25; color: #fff; }} .qb.ro {{ cursor: default; }}
+.qb:focus-visible {{ outline: 2px solid #12263a; outline-offset: 0; }}
 #q-up textarea {{ width: 100%; font: 14px var(--body); padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); box-sizing: border-box; }}
 .q-file {{ display: inline-flex; gap: 8px; align-items: center; font: 600 13px var(--body); }}
 /* 14/12/2026: botones y selectores con el estilo de la página, no los del navegador */
-#q-rm .gen-ctl button, #q-up .gen-ctl button, .q-file {{ font: 700 13.5px var(--body) !important; letter-spacing: .02em; padding: 10px 18px !important;
+#q-up .gen-ctl button, .q-file {{ font: 700 13.5px var(--body) !important; letter-spacing: .02em; padding: 10px 18px !important;
   min-height: 44px; border-radius: 0 !important; border: 0 !important; background: #d50f25 !important; color: #fff !important; cursor: pointer; text-transform: uppercase;
   box-shadow: inset 0 -3px 0 rgba(0,0,0,.22) !important; transition: background-color .15s; }}   /* rectos como el resto de la web, en su rojo (repaso del 18/12/2026) */
-#q-rm .gen-ctl button:hover, #q-up .gen-ctl button:hover, .q-file:hover {{ background: #b00c1f !important; }}
+#q-up .gen-ctl button:hover, .q-file:hover {{ background: #b00c1f !important; }}
 .q-file input[type=file] {{ position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }}
 .q-file:focus-within {{ outline: 2px solid #12263a; outline-offset: 2px; }}
-.q-pleno {{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font: 500 15px var(--body) !important; margin: 14px 0 10px; }}
-.q-pleno b, .q-pleno strong {{ font: 700 13px var(--body); text-transform: uppercase; letter-spacing: .06em; color: #d50f25; margin-right: 4px; }}
-.q-pleno select {{ appearance: none; -webkit-appearance: none; min-width: 52px; text-align: center; padding: 8px 26px 8px 12px !important; border-radius: 0 !important; border: 1.5px solid #d6dbe1 !important;
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23d50f25'/%3E%3C/svg%3E") no-repeat right 10px center !important; cursor: pointer; }}
-.q-pn {{ display: inline-flex; align-items: center; gap: 8px; min-width: 0; }} .q-pt {{ min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
-/* selector de jornada: rojo y blanco, recto, con la misma flecha que el Pleno al 15 (19/12/2026) */
+/* selector de jornada: rojo y blanco, recto, con la flecha en rojo (19/12/2026) */
 .jnav select#jsel {{ appearance: none; -webkit-appearance: none; border-radius: 0; border: 1px solid #d5dde5; height: 40px; min-height: 40px; margin: 0 -1px; padding: 0 30px 0 12px; color: var(--fg);
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23d50f25'/%3E%3C/svg%3E") no-repeat right 11px center; cursor: pointer; }}
 .jnav select#jsel:focus-visible {{ outline: 2px solid #d50f25; outline-offset: 1px; position: relative; }}
 .jnav button {{ flex: none; height: 40px; min-height: 40px; border-radius: 0; }}
 @media (max-width: 380px) {{ .jnav select#jsel {{ flex: 1 1 0; width: 0; min-width: 0; }} }}
-.q-pleno select:focus {{ border-color: #d50f25 !important; outline: none; }}
 #q-up textarea:focus {{ border-color: #d50f25; outline: none; box-shadow: 0 0 0 3px rgba(213,15,37,.12); }}
 .q-ups {{ display: grid; gap: 8px; margin: 10px 0; }} .q-ups:empty {{ display: none; }}
 .q-up1 {{ display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); background: var(--surface); }}
@@ -924,42 +949,57 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
 .qcd-t span {{ font-size: 14px; }}
 .qcd-n {{ display: flex; gap: 6px; }} .qcd-n div {{ display: grid; justify-items: center; min-width: 54px; padding: 6px 4px 5px; background: #d50f25; color: #fff; }}
 .qcd-n b {{ font: 700 24px/1 var(--display); font-variant-numeric: tabular-nums; }} .qcd-n span {{ font: 700 10px var(--display); text-transform: uppercase; letter-spacing: .06em; opacity: .85; }}
-#q-rm {{ border-top: 4px solid #d50f25; }}
-/* «Reparte y marca» plegado (quiniela empezada o jugada): botón rojo recto como los demás de la página */
-.qrm.cerrada > details > summary {{ list-style: none; }} .qrm.cerrada > details > summary::-webkit-details-marker {{ display: none; }}
-.qrm-btn {{ display: flex; align-items: center; gap: 4px 14px; flex-wrap: wrap; min-height: 44px; padding: 10px 52px 10px 18px; position: relative; cursor: pointer; background: #d50f25; color: #fff;
-  font: 700 13.5px var(--body); letter-spacing: .02em; text-transform: uppercase; box-shadow: inset 0 -3px 0 rgba(0,0,0,.22); transition: background-color .15s; }}
-.qrm-btn:hover {{ background: #b00c1f; }} .qrm-btn:focus-visible {{ outline: 2px solid #12263a; outline-offset: 2px; }}
-.qrm-btn small {{ font: 500 12.5px var(--body); letter-spacing: 0; text-transform: none; opacity: .92; }}
-.qrm-btn::after {{ content: ""; position: absolute; right: 20px; top: 50%; width: 8px; height: 8px; margin-top: -6px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }}
-.qrm.cerrada > details[open] > .qrm-btn::after {{ transform: rotate(-135deg); margin-top: -2px; }}
-.qrm.cerrada > details[open] > .qrm-btn {{ margin-bottom: 12px; }}
-.qrm {{ margin-top: 18px; }}
 .q-sig {{ margin: 10px 0 0; font: 500 14px var(--body); color: var(--muted); }}
-.qp-ctl {{ display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-bottom: 12px; }}
+.qp-ctl {{ display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; padding: 12px 14px; border-bottom: 1px solid #f0d3d8; }}
 .stp {{ display: inline-flex; align-items: center; gap: 8px; }} .stp > span {{ font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }}
-.stp button {{ width: 40px; height: 40px; border: 1.5px solid #d50f25; background: #fff; color: #d50f25; font: 700 20px/1 var(--display); cursor: pointer; }}
+.stp button {{ width: 44px; height: 44px; border: 1.5px solid #d50f25; background: #fff; color: #d50f25; font: 700 20px/1 var(--display); cursor: pointer; }}
 .stp button:disabled {{ opacity: .35; cursor: default; }} .stp b {{ min-width: 30px; text-align: center; font: 700 26px/1 var(--display); color: var(--navy); }}
-.qp-cost {{ margin-left: auto; font-size: 14px; color: var(--muted); }} .qp-cost b {{ font: 700 22px var(--display); color: var(--navy); }}
-.qp-max {{ margin: -4px 0 12px; }}
+.qm > .note {{ margin: 0; padding: 9px 14px; border-bottom: 1px solid #f0d3d8; }}
+.qm-n {{ margin: 0; padding: 9px 14px; font-size: 14px; line-height: 1.45; text-align: justify; border-bottom: 1px solid #f0d3d8; }}
+.q-bajo {{ margin-top: 14px; }}
 .qp-sum {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 10px; }}
+.qp-sum:empty {{ display: none; }}
 .qp-sum div {{ padding: 10px 14px; display: grid; background: var(--surface); }}
 .qp-sum b {{ font: 700 26px/1.1 var(--display); color: var(--navy); }} .qp-sum span {{ font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }}
 .qp-alt {{ padding: 8px 12px; background: #fff8e6; border-left: 4px solid #c58a00; }}
-.qp-list {{ display: grid; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--line); margin-bottom: 12px; }}
-.qp-r {{ display: grid; grid-template-columns: 30px minmax(0, 1.1fr) auto minmax(0, 1.4fr); gap: 8px 14px; align-items: center; padding: 6px 12px; border-bottom: 1px solid #edf0f3; }}
-.qp-bx {{ display: flex; align-items: center; gap: 6px; }} .qp-bx .qres {{ width: 30px; text-align: center; font: 700 15px var(--display); }}
-.qp-r .pt a {{ color: inherit; text-decoration: none; }}
-.qp-r:last-child {{ border-bottom: 0; }} .qp-r .qn {{ font-size: 14px; }} .qp-r .pt {{ font: 500 14px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
-.qp-r .why {{ font-size: 13px; color: var(--muted); }}
-.qp-r.doble, .qp-r.triple {{ background: #f6f8fb; }}
 .qp-why summary {{ cursor: pointer; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--navy); }}
 .qp-why p, .qp-why li {{ font-size: 14px; line-height: 1.55; }} .qp-why ul {{ padding-left: 18px; display: grid; gap: 6px; }}
-@media (max-width: 600px) {{ .qp-r {{ grid-template-columns: 26px minmax(0, 1fr); gap: 6px 10px; padding: 8px 10px; }} .qp-r .why, .qp-r .qp-bx {{ grid-column: 2; }} .qp-r .pt {{ white-space: normal; }}
-  .qp-bx {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 28px; gap: 6px; }} .qp-bx .qb {{ width: 100%; }} .qp-bx .qres {{ width: auto; }}
-  .qrm-btn {{ padding-right: 46px; }}
-  .qp-cost {{ margin-left: 0; width: 100%; }} .qcd-n div {{ min-width: 46px; }} .qcd-n b {{ font-size: 20px; }} }}
+/* un solo boleto (26/12/2026): se marca en el propio boleto, con la barra del precio fija abajo mientras se ven los partidos */
+.qp-list {{ display: grid; grid-template-columns: minmax(0, 1fr); }}
+.qp-r {{ display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; padding: 3px 10px 3px 14px; border-bottom: 1px solid #f0d3d8; }}
+.qp-r:nth-child(4n+1) {{ border-bottom: 2px solid #d50f25; }}
+.qp-r .qn {{ flex: 0 0 26px; text-align: left; }}
+.qp-r .pt {{ flex: 1 1 0; min-width: 0; font: 600 15px/1.25 var(--body); overflow-wrap: break-word; text-align: left; }}
+.qp-r .pt small {{ display: block; font: 500 12px/1.35 var(--body); color: var(--muted); margin-top: 2px; }}
+.qp-r .why {{ flex: 1 1 100%; min-width: 0; box-sizing: border-box; padding: 0 0 4px 34px; font: 500 12px/1.35 var(--body); color: var(--muted); text-align: justify; }}
+.qp-r .why:empty {{ display: none; }}
+.qp-bx {{ display: flex; align-items: center; touch-action: pan-y; -webkit-user-select: none; user-select: none; }}
+.qp-bx .qres {{ width: 24px; text-align: center; font: 700 15px var(--display); }}
+.qp-r.pleno {{ padding-top: 8px; padding-bottom: 8px; border-bottom: 0; background: #fdf3f4; row-gap: 4px; }}
+.qp-pl {{ flex: 1 1 100%; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 28px; }}
+.qp-pll {{ display: flex; align-items: center; justify-content: flex-end; flex: 1 1 260px; max-width: 420px; }}
+.qp-pll > span {{ flex: 1 1 0; min-width: 0; padding-right: 8px; text-align: right; font: 600 13px/1.25 var(--body); }}
+@media (min-width: 900px) {{ .qp-r {{ flex-wrap: nowrap; min-height: 62px; }} .qp-r .pt {{ flex: 0 0 34%; }} .qp-r .why {{ order: 1; flex: 1 1 0; padding: 0 12px 0 0; font-size: 13px; }} .qp-r .qp-bx {{ order: 2; margin-left: auto; }}
+  .qp-r.pleno .pt {{ flex: 1 1 0; }} .qp-r.pleno .qp-pl {{ order: 2; flex: 0 0 auto; flex-wrap: nowrap; }} .qp-r.pleno .qp-pll {{ flex: 0 0 auto; max-width: none; }} .qp-r.pleno .qp-bx {{ display: grid; grid-template-columns: repeat(4, 52px); flex: none; }} .qp-r.pleno .qp-pll > span:first-child {{ flex: 0 1 auto; max-width: 130px; }} }}
+.qp-why + .q-out:not(:empty) {{ margin-top: 14px; }}
+.qp-bar {{ position: sticky; bottom: 0; z-index: 20; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; padding: 10px 14px; background: #12263a; color: #fff; }}
+.qp-ap {{ display: block; font: 700 16px/1.3 var(--display); }} .qp-fa {{ display: block; font: 600 14px/1.3 var(--display); color: #b9c9d9; }}
+.qp-eu {{ font: 400 clamp(34px, 8vw, 50px)/1 var(--titular); color: #f0b23e; font-variant-numeric: tabular-nums; white-space: nowrap; }}
+.qp-btn {{ grid-column: 1 / -1; display: flex; gap: 10px; }}
+.qp-btn button, .qp-cambia {{ min-height: 44px; border: 0; border-radius: 0; font: 700 14px var(--body); text-transform: uppercase; letter-spacing: .05em; cursor: pointer; }}
+.qp-btn button {{ flex: 1; }} .q-undo {{ background: #fff; color: #12263a; }} .q-undo:disabled {{ background: #b9c9d9; cursor: default; }}
+.q-save {{ background: #d50f25; color: #fff; }} .q-save:hover {{ background: #b00c1f; }}
+.qp-btn button:focus-visible {{ outline: 2px solid #f0b23e; outline-offset: 2px; }}
+.qp-bar .q-msg {{ grid-column: 1 / -1; margin: 0; color: #fff; }} .qp-bar .q-msg:empty {{ display: none; }}
+.qp-cambia {{ display: block; width: 100%; background: #d50f25; color: #fff; }} .qp-cambia:hover {{ background: #b00c1f; }}
+.qp-cambia:focus-visible {{ outline: 2px solid #12263a; outline-offset: 2px; }}
+.q-un button {{ scroll-margin-block: 80px 160px; }}
+@media (max-width: 600px) {{ .qp-r {{ padding-left: 10px; padding-right: 6px; column-gap: 6px; }} .qp-r .qn {{ flex-basis: 22px; }} .qp-r .pt {{ font-size: 14px; }} .qp-r .why {{ padding-left: 28px; }}
+  .qb {{ width: 44px; padding-inline: 3px; }} .qp-bx .qres {{ width: 18px; }} .qcd-n div {{ min-width: 46px; }} .qcd-n b {{ font-size: 20px; }} }}
+@media (max-width: 380px) {{ .qp-r {{ padding-left: 8px; padding-right: 4px; column-gap: 4px; }} .qp-r .qn {{ flex-basis: 19px; }} .qp-r .pt {{ font-size: 13px; }} .qp-r .why {{ padding-left: 23px; }} .qb {{ width: 42px; padding-inline: 2px; }} }}
+@media (prefers-reduced-motion: reduce) {{ .qb i {{ transition: none; }} }}
 .ticket {{ --lae: #d50f25; background: var(--surface); border: 1px solid var(--line); border-top: 0; max-width: 900px; margin-top: 12px; }}
+.ticket.marcando {{ border: 2px solid var(--lae); scroll-margin-top: 70px; }}
 .tk-h {{ display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 12px 18px; background: var(--lae); color: #fff; font: 700 14px var(--display); text-transform: uppercase; letter-spacing: .05em; }}
 .tk-logo {{ padding-right: 14px; border-right: 1px solid rgba(255,255,255,.4); }}
 .qseal {{ display: inline-flex; align-items: center; gap: 9px; text-transform: none; letter-spacing: 0; }}
@@ -989,11 +1029,9 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
 .bx {{ border: 1.5px solid var(--lae); height: 32px; display: grid; place-items: center; color: var(--lae); font: 700 15px var(--display); background: #fff; }}
 .qbx.pl .bx {{ height: 28px; font-size: 12px; }}
 .bx.on {{ background: var(--lae); color: #fff; }}
-/* el boleto de arriba es un impreso, no botones: ni cursor de mano ni efecto al pasar; se marca en «Reparte y marca» */
+/* el boleto impreso (quiniela empezada o jugada) no son botones: ni cursor de mano ni efecto al pasar */
 .qbx, .qbx .bx {{ cursor: default; transition: none; -webkit-user-select: none; user-select: none; }}
-.q-eur {{ font-weight: 700; color: var(--navy); white-space: nowrap; }}
-.q-eur.caro {{ background: #f0b23e; color: #1a1a1a; padding: 1px 6px; }}
-.q-caro {{ display: block; font: 700 13px var(--display); color: #8a5a00; margin-top: 4px; }}
+.q-caro {{ display: block; font: 700 13px var(--display); color: #f0b23e; margin-top: 2px; }}
 .me b {{ display: block; font: 700 15px var(--display); text-align: center; padding: 4px 0; border: 1.5px solid var(--line-2); color: var(--fg); }}
 .me.y b {{ border-color: var(--good); color: var(--good); }} .me.n b {{ color: var(--muted); text-decoration: line-through; }}
 .tk-f {{ padding: 10px 18px; font-size: 14px; border-top: 1px solid var(--line); }}
@@ -1031,8 +1069,6 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
   .qrow.mine .me.e {{ display: block; visibility: hidden; }} .qrow.mine .qt b {{ font-size: 12.5px; }}
   .qrow.mine.pleno .me {{ grid-column: 2 / -1; justify-self: center; margin-top: 6px; display: flex; gap: 8px; }} .qrow.mine.pleno .me b {{ width: 60px; }} .qrow.mine.pleno .me.e {{ display: none; }} }}
 @media (max-width: 600px) {{
-  .q-pleno select {{ min-height: 40px; font-size: 15px; padding: 6px 26px 6px 10px !important; }}
-  .q-pleno b {{ flex: 0 0 100%; margin: 0; }} .q-pn {{ flex: 1 1 100%; flex-wrap: nowrap; }}
   .jnav select#jsel, .jnav button {{ height: 44px; min-height: 44px; }}
 }}
 /* colores oficiales de la Quiniela: rojo sobre blanco, sin el azul del resto del panel (11/12/2026) */
