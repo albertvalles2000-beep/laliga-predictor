@@ -49,6 +49,9 @@ ZONE_NAMES = ("ascenso directo", "playoff", "descenso") if SEGUNDA else ("Champi
 # Lo que enseñan las clasificaciones de los paneles (cuántos equipos hay en cada zona): Primera, 4 de Champions, 2 de
 # Europa y 3 de descenso; Segunda, 2 de ascenso directo, 4 de playoff y 4 de descenso. ZONES (arriba) es del modelo.
 ZONAS_TABLA = (2, 4, 4) if SEGUNDA else (4, 2, 3)
+# Plaza de Conference (26/12/2026, aprobada en morado): el puesto que va justo detrás de los de Europa League (el 7.º, el que
+# marca ESPN). La segunda plaza de Europa League es la del campeón de Copa. En Segunda y Liga F no hay.
+ZONA_CONF = 0 if SEGUNDA else 1
 
 
 def es_filial(equipo: str) -> bool:

@@ -249,6 +249,7 @@ def distancias_liga(matches: pd.DataFrame) -> dict:
     orden, st = _tabla(p, eqs)
     n = len(orden)
     arriba, medio, abajo = config.ZONAS_TABLA
+    medio += config.ZONA_CONF      # «a 2 de Europa» cuenta también la plaza de Conference
     puede = [t for t in orden if not (config.SEGUNDA and config.es_filial(t))]       # los filiales no pueden subir
     P = {t: i + 1 for i, t in enumerate(orden)}
     pts = lambda t: st[t]["pts"]

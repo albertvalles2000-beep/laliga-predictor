@@ -541,3 +541,7 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
 - **Guías de Emil Kowalski y Addy Osmani** (25/12/2026, aprobadas): skills de animación, gestos, estilo Apple, velocidad, accesibilidad y
   SEO en `.claude/skills/` (licencia MIT, `docs/licencias/`; sin las de iPhone nativo y React). Se usan al hacer o revisar animaciones,
   velocidad y accesibilidad. **Si una choca con lo decidido aquí (colores, letra, formato Pizarra, justificado), manda este documento.**
+- **Respuestas del 26/12/2026** (https://claude.ai/artifact/DTaCMmQ31TVFJA5rKQoBzg): **no** (no se vuelve a proponer) a juntar «Cómo marca» y «Cómo le llegan
+  los goles» en una regla para ver los goles de uno en uno. **Sí** a **«Un solo boleto»** en la Quiniela: los signos se marcan en el propio boleto, con el
+  precio siempre abajo, y los 14 partidos no salen dos veces. **Sí** a la plaza de **Conference en morado** (`config.ZONA_CONF`, el 7.º) en todas las
+  clasificaciones de Primera.

@@ -652,10 +652,10 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .mvp { flex: none; display: inline-block; margin-left: auto; padding: 2px 5px; border-radius: 3px; font: 700 11px/1.2 var(--display); font-style: normal; white-space: nowrap; }
 .mvp.up { color: #fff; background: #1b7a43; } .mvp.dn { color: #fff; background: #b8322a; } .mvp.eq { color: #6b7785; padding: 2px 7px; }
 .stand td.p { font-weight: 700; }
-.stand tr.z1 td.n { border-left-color: #1e7a3c; } .stand tr.z2 td.n { border-left-color: #1f5fae; } .stand tr.z3 td.n { border-left-color: #c62828; }   /* zonas clásicas en todo el panel (14/12/2026) */
+.stand tr.z1 td.n { border-left-color: #1e7a3c; } .stand tr.z2 td.n { border-left-color: #1f5fae; } .stand tr.zc td.n { border-left-color: #6b4fb3; } .stand tr.z3 td.n { border-left-color: #c62828; }   /* zonas clásicas en todo el panel (14/12/2026) */
 .stand .leg { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 8px 12px; font-size: 11.5px; color: var(--muted); }
 .stand .leg i { display: inline-block; width: 9px; height: 9px; margin-right: 4px; vertical-align: -1px; }
-.stand .leg i.z1 { background: #1e7a3c; } .stand .leg i.z2 { background: #1f5fae; } .stand .leg i.z3 { background: #c62828; }
+.stand .leg i.z1 { background: #1e7a3c; } .stand .leg i.z2 { background: #1f5fae; } .stand .leg i.zc { background: #6b4fb3; } .stand .leg i.z3 { background: #c62828; }
 @media (max-width: 960px) {
   .jgrid { grid-template-columns: 1fr; } .jside { position: static; }
   .fx { grid-template-columns: minmax(0, 1fr) 128px minmax(0, 1fr); row-gap: 6px; }
@@ -1819,8 +1819,8 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 .cl-fo i.w { background: #2e7d4f; } .cl-fo i.d { background: #a3adb8; } .cl-fo i.l { background: #c62828; }
 .cl-fo i:first-child { outline: 1.5px solid #f0b23e; outline-offset: 1px; }
 .cl-ley .lz { display: inline-block; width: 10px; height: 10px; margin: 0 4px 0 10px; vertical-align: -1px; } .cl-ley .lz:first-child { margin-left: 0; }
-.cl-ley .z1 { background: #1e7a3c; } .cl-ley .z2 { background: #1f5fae; } .cl-ley .z3 { background: #c62828; } .cl-t tr.z1 td:first-child { box-shadow: inset 3px 0 0 #1e7a3c; }
-.cl-t tr.z2 td:first-child { box-shadow: inset 3px 0 0 #1f5fae; } .cl-t tr.z3 td:first-child { box-shadow: inset 3px 0 0 #c62828; }
+.cl-ley .z1 { background: #1e7a3c; } .cl-ley .z2 { background: #1f5fae; } .cl-ley .zc { background: #6b4fb3; } .cl-ley .z3 { background: #c62828; } .cl-t tr.z1 td:first-child { box-shadow: inset 3px 0 0 #1e7a3c; }
+.cl-t tr.z2 td:first-child { box-shadow: inset 3px 0 0 #1f5fae; } .cl-t tr.zc td:first-child { box-shadow: inset 3px 0 0 #6b4fb3; } .cl-t tr.z3 td:first-child { box-shadow: inset 3px 0 0 #c62828; }
 .ftab[data-ft="clasif"] > .panel, .ftab > .estado { min-width: 0; }
 /* la tabla de la ficha se ordena por cualquier columna al pulsar su cabecera (18/12/2026) */
 .ftab[data-ft="clasif"] { grid-template-columns: minmax(0, 1fr); }
@@ -5403,14 +5403,14 @@ def clasif_data_js() -> str:
 (function () {{
   const el = document.getElementById("clasif-data"); if (!el) return;
   const XE = document.getElementById("clasif-x"), X = XE ? JSON.parse(XE.textContent) : {{}};
-  const D = JSON.parse(el.textContent), Z = [{z1}, {z2}, {z3}], N = {json.dumps([x[:1].upper() + x[1:] for x in config.ZONE_NAMES], ensure_ascii=False)};
+  const D = JSON.parse(el.textContent), Z = [{z1}, {z2}, {z3}, {config.ZONA_CONF}], N = {json.dumps([x[:1].upper() + x[1:] for x in config.ZONE_NAMES], ensure_ascii=False).replace('"Europa"', '"Europa League"')};
   const C = {json.dumps(nombres.CORTO, ensure_ascii=False)};   // en tablas, el nombre corto (Barça, Atlético)
   const esc = s => String(s).replace(/[&<>"]/g, c => ({{"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}}[c]));
   function draw(box, k) {{
     const h = box.dataset.h, a = box.dataset.a, n = D[k].length;
-    const zona = i => k !== "general" ? "" : i < Z[0] ? "z1" : i < Z[0] + Z[1] ? "z2" : i >= n - Z[2] ? "z3" : "";
+    const zona = i => k !== "general" ? "" : i < Z[0] ? "z1" : i < Z[0] + Z[1] ? "z2" : i < Z[0] + Z[1] + Z[3] ? "zc" : i >= n - Z[2] ? "z3" : "";
     const ley = box.parentElement.querySelector(".cl-ley");
-    if (ley) ley.innerHTML = k === "general" ? `<span class="lz z1"></span>${{N[0]}} <span class="lz z2"></span>${{N[1]}} <span class="lz z3"></span>${{N[2]}}` : "";
+    if (ley) ley.innerHTML = k === "general" ? `<span class="lz z1"></span>${{N[0]}} <span class="lz z2"></span>${{N[1]}} ${{Z[3] ? '<span class="lz zc"></span>Conference ' : ""}}<span class="lz z3"></span>${{N[2]}}` : "";
     // ordenar por cualquier columna (18/12/2026, pedido suyo): de más a menos, al revés y vuelta al orden de la tabla
     const so = box._so || null, val = (r, c) => c === 8 ? r[5] - r[6] : r[c];
     const filas = D[k].map((r, i) => [r, i]);
@@ -5618,13 +5618,15 @@ def standings_html(matches: pd.DataFrame) -> str:
     z1, z2, z3 = config.ZONAS_TABLA     # ascenso/playoff/descenso · Champions/Europa/descenso
     n = len(order)
     def zone(i):
-        return "z1" if i <= z1 else ("z2" if i <= z1 + z2 else ("z3" if i > n - z3 else ""))
+        return "z1" if i <= z1 else "z2" if i <= z1 + z2 else "zc" if i <= z1 + z2 + config.ZONA_CONF else "z3" if i > n - z3 else ""
     from .equipos import tslug
     mv = movimiento_tabla(p)
     rows = "".join(f"<tr class='{zone(i)}'><td class='n'>{i}</td><td class='tn'><a href='#{tslug(t)}'>{crests.img(t, 16)}<span>{e(nombres.corto(t))}</span></a>{flecha_html(mv.get(t))}</td>"
                    f"<td>{st[t]['pj']}</td><td>{format(st[t]['dg'], '+d') if st[t]['dg'] else '0'}</td><td class='p'>{st[t]['pts']}</td></tr>" for i, t in enumerate(order, 1))
-    names = ("Ascenso directo", "Promoción", "Descenso") if config.SEGUNDA else ("Champions", "Europa", "Descenso")   # como en Temporada
+    names = ("Ascenso directo", "Promoción", "Descenso") if config.SEGUNDA else ("Champions", "Europa League", "Descenso")   # como en Temporada
     leg = "".join(f"<span><i class='{c}'></i>{e(nm)}</span>" for c, nm in zip(("z1", "z2", "z3"), names))
+    if config.ZONA_CONF:
+        leg = leg.replace("<span><i class='z3'>", "<span><i class='zc'></i>Conference</span><span><i class='z3'>")
     return (f"<div class='box stand' id='clasificacion'><h4><b style='font:inherit'>Clasificación<em class='cl-hoy' hidden> de hoy</em></b></h4><table><thead><tr><th>#</th><th class='l'>Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead>"
             f"<tbody>{rows}</tbody></table><div class='leg'>{leg}</div></div>")
 

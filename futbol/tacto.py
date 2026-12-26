@@ -212,7 +212,7 @@ def liga_html(matches: pd.DataFrame, cerradas: list, ligaf: bool = False) -> str
     ps = [[int(m) if m == m else 999, ix[r.home], ix[r.away], int(r.fthg), int(r.ftag)] for m, r in zip(md, p.itertuples())]
     z1, z2, z3 = config.ZONAS_TABLA      # las mismas zonas, por puesto, que la clasificación
     n = len(eqs)
-    zonas = [1 if i <= z1 else 2 if i <= z1 + z2 else 3 if i > n - z3 else 0 for i in range(1, n + 1)]
+    zonas = [1 if i <= z1 else 2 if i <= z1 + z2 else 4 if i <= z1 + z2 + config.ZONA_CONF else 3 if i > n - z3 else 0 for i in range(1, n + 1)]
     img = escudos(eqs, ligaf)
     d = {"eq": [N.corto(t) for t in eqs], "el": [N.el(t) for t in eqs], "img": [img[t] for t in eqs], "p": ps, "J": J, "z": zonas}
     return ('<section id="t-liga"><div class="sub-h"><h2>La liga jornada a jornada</h2></div>'

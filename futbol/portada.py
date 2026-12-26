@@ -365,7 +365,7 @@ def build() -> str:
             return "de"
         if lg == "2":
             return "as" if i <= Z["directo"] else ("po" if i <= Z["playoff"] else "")
-        return "ch" if i <= Z["champions"] else ("el" if i <= Z["europa"] else "")
+        return "ch" if i <= Z["champions"] else ("el" if i <= Z["europa"] else ("co" if i <= Z["conference"] else ""))
 
     def table_box(lg, rows):
         if not rows:

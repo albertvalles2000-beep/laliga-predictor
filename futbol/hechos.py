@@ -40,7 +40,7 @@ _PAS = re.compile(r"\b(jugó|jugaron|ganó|ganaron|perdió|perdieron|cayó|cayer
                   r"eliminó|eliminad[oa]s?|quedó|rotó|rotaron|venció|superó|resolvió|descansó|marcó|"
                   r"necesitó|sufrió|se impuso|se clasificó|remontó|saldó|cumplió|dejó|hizo|hicieron|repitió|"
                   r"viene de|vienen de|ya jug\w+|tras (?:jugar|ganar|perder|caer|empatar|golear|eliminar))(?![\wáéíóúñ])", re.I)
-ZONAS = {"1": {"n": 20, "desc": 18, "playoff": None, "directo": None, "europa": 6, "champions": 4},
+ZONAS = {"1": {"n": 20, "desc": 18, "playoff": None, "directo": None, "europa": 6, "conference": 7, "champions": 4},
          "2": {"n": 22, "desc": 19, "playoff": 6, "directo": 2, "europa": None, "champions": None}}
 
 

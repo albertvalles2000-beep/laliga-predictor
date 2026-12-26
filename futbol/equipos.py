@@ -215,6 +215,7 @@ def comp_html(team: str, m: pd.DataFrame, st: dict) -> str:
         z0, z1, z2 = config.ZONAS_TABLA   # las mismas zonas que la clasificación
         pos = int(st["pos"])
         zona = (f"En puestos de {config.ZONE_NAMES[0]}" if pos <= z0 else f"En puestos de {config.ZONE_NAMES[1]}" if pos <= z0 + z1
+                else "En puestos de Conference" if pos <= z0 + z1 + config.ZONA_CONF
                 else "En puestos de descenso" if pos > n_eq - z2 else "")
         if config.SEGUNDA and config.es_filial(team) and zona and "descenso" not in zona:
             zona = ""   # los filiales no pueden subir
