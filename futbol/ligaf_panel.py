@@ -1493,7 +1493,7 @@ def _cambia(h: str, pares, donde: str = "", avisa: tuple = ()) -> str:
 
 # textos de Primera que en Liga F van en femenino o con sus zonas
 FEMENINO_EST = [(">Jugadores<", ">Jugadoras<"), (">Porteros<", ">Porteras<"), (">Jugador<", ">Jugadora<"), (">Portero<", ">Portera<"),
-                ("Porteros con 450 minutos o más", "Porteras con 450 minutos o más"), ("El de mejor porcentaje de paradas", "La de mejor porcentaje de paradas"),
+                ("Porteros con 540 minutos o más", "Porteras con 540 minutos o más"), ("El de mejor porcentaje de paradas", "La de mejor porcentaje de paradas"),
                 ("Los rematadores", "Las rematadoras"), ("Ver los rematadores", "Ver las rematadoras"), ("Ocultar los rematadores", "Ocultar las rematadoras"),
                 ("Los más certeros", "Las más certeras"), ("jugadores con 15 tiros o más", "jugadoras con 15 tiros o más"),
                 ("Porterías a cero, en partidos que jugó enteros", "Porterías a cero, en partidos que jugó enteros"),

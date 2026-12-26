@@ -4908,7 +4908,7 @@ def team_facts(team: str, before, venue: str = "") -> list[str]:
     for x in g.itertuples():
         gf, ga = (x.fthg, x.ftag) if x.home == team else (x.ftag, x.fthg)
         # 26/12/2026: si faltan temporadas en medio (el Málaga saltaba de 2017-18 a 2026-27), la racha empieza después del hueco
-        if seq and int(str(x.season)[:4]) - int(str(seq[-1][3])[:4]) > 1:
+        if seq and int(str(x.season)[-7:][:4]) - int(str(seq[-1][3])[-7:][:4]) > 1:   # las de Liga F llevan prefijo («LF-2026-27»)
             seq = []
         seq.append((gf, ga, x.home == team, x.season))
     def run(cond, s_=seq):
