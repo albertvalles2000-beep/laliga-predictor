@@ -17,5 +17,13 @@
   "nombre": "Adrián Arnun",
   "nombre_bueno": "Adrián Arnu",
   "nota": "errata de la fuente"
+ },
+ "113146": {
+  "nombre": "Justin Smith",
+  "nota": "ESPN le junta la selección de Islas Vírgenes Británicas (2020, sin partidos), que es de otro Justin Smith; sus nacionalidades son Canadá y Francia",
+  "quitar_selecciones": [
+   "British Virgin",
+   "Islas Vírgenes"
+  ]
  }
 }
