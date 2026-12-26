@@ -1214,9 +1214,9 @@ def build() -> str:
 <div class="wrap pt" id="contenido" role="main" tabindex="-1">
   <div class="pt-lg">
   <div class="lgsel" id="lgsel" role="group" aria-label="Elegir liga">
-    <button type="button" data-lg="1" aria-pressed="true" style="--c:#f0b23e"><b>Primera</b><span>Apuestas, fichas y estadísticas</span></button>
-    <button type="button" data-lg="2" aria-pressed="false" style="--c:#3fc1c9"><b>Segunda</b><span>Fichas, apuestas y clasificación</span></button>
-    <button type="button" data-lg="f" aria-pressed="false" style="--c:#b48ce6"><b>Liga F</b><span>Quién llega mejor a cada partido</span></button>
+    <button type="button" data-lg="1" aria-pressed="true" style="--c:#f0b23e"><b>Primera</b></button>
+    <button type="button" data-lg="2" aria-pressed="false" style="--c:#3fc1c9"><b>Segunda</b></button>
+    <button type="button" data-lg="f" aria-pressed="false" style="--c:#b48ce6"><b>Liga F</b></button>
   </div>
   {cd_html}
   {f'<section><h2 class="pt-h">Próximos partidos</h2>{up_html}</section>' if up_html else ''}
@@ -1672,16 +1672,15 @@ html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s 
 @media (max-width: 640px) { .cd { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; } .cd-m { font-size: 21px; } .cd-t span { flex: 1; min-width: 0; } .cd-t b { font-size: 27px; } }
 .lgsel { position: sticky; top: var(--ab, 0px); z-index: 15; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
   padding: 10px 0; margin: 4px 0 -6px; background: var(--fondo); }
-/* «Estás viendo» en tres pestañas grandes (opción B de los bocetos, 9/12/2026); al quedarse fijas arriba se encogen */
-.lgsel button { display: grid; gap: 3px; text-align: left; padding: 14px 18px 12px; border: 0; border-bottom: 5px solid var(--c); background: #fff; cursor: pointer;
+/* «Estás viendo» en tres pestañas grandes (opción B de los bocetos, 9/12/2026); al quedarse fijas arriba se encogen.
+   Desde el 26/12/2026, solo el nombre, igual en las tres (pedido suyo) */
+.lgsel button { display: grid; align-items: center; text-align: left; padding: 13px 18px 11px; min-height: 44px; border: 0; border-bottom: 5px solid var(--c); background: #fff; cursor: pointer;
   box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 6px 18px rgba(18,38,58,.07); transition: transform .15s, background .18s, padding .18s; min-width: 0; }
 .lgsel button:hover { transform: translateY(-2px); } .lgsel button:focus-visible { outline: 3px solid #f0b23e; outline-offset: 2px; }
 .lgsel button b { font: 400 30px/1.1 var(--titular, "Anton", sans-serif); color: var(--navy); text-transform: uppercase; letter-spacing: .02em; }
-.lgsel button span { font: 500 13px var(--body); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lgsel button[aria-pressed="true"] { background: radial-gradient(120% 140% at 0% 0%, #24507a 0%, #163450 55%, #12263a 100%); }
-.lgsel button[aria-pressed="true"] b { color: #fff; } .lgsel button[aria-pressed="true"] span { color: #f0b23e; }
-.lgsel button[aria-pressed="true"] span::before { content: "● "; }
-.lgsel.pegado button { padding: 8px 16px 6px; } .lgsel.pegado button b { font-size: 21px; } .lgsel.pegado button span { display: none; }
+.lgsel button[aria-pressed="true"] b { color: #fff; }
+.lgsel.pegado button { padding: 8px 16px 6px; } .lgsel.pegado button b { font-size: 21px; }
 body[data-lg="1"] .pt [data-lg]:not([data-lg="1"]):not(button), body[data-lg="2"] .pt [data-lg]:not([data-lg="2"]):not(button),
 body[data-lg="f"] .pt [data-lg]:not([data-lg="f"]):not(button) { display: none; }
 body:not([data-lg]) .pt-hr [data-lg]:not([data-lg="1"]), body[data-lg="1"] .pt-hr [data-lg]:not([data-lg="1"]),
@@ -1690,7 +1689,7 @@ body[data-lg] .tbs, body[data-lg] .gss, body[data-lg] .j5s { grid-template-colum
 body[data-lg] .pt .lgb > h3, body[data-lg] .pt .tb > h3, body[data-lg] .pt .gsb > h3 { display: none; }
 .pt [data-lg]:not(button) { animation: lgin .28s ease; } @keyframes lgin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .pt [data-lg]:not(button) { animation: none; } }
-@media (max-width: 560px) { .lgsel { gap: 8px; } .lgsel button { padding: 10px 10px 8px; } .lgsel button b { font-size: 21px; } .lgsel button span { font-size: 11.5px; white-space: normal; } .lgsel.pegado button b { font-size: 17px; } }
+@media (max-width: 560px) { .lgsel { gap: 8px; } .lgsel button { padding: 10px 10px 8px; } .lgsel button b { font-size: 21px; } .lgsel.pegado button b { font-size: 17px; } }
 .stw { position: relative; min-width: 0; } .strip { scrollbar-width: thin; }
 .st-b { position: absolute; top: calc(50% - 22px); z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface);
   color: var(--fg); font: 700 22px/1 var(--display); cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.18); display: grid; place-items: center; padding: 0 0 3px; transition: transform .15s, background .15s; }
