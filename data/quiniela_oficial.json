@@ -4106,8 +4106,12 @@
     "n": 8,
     "local": "Coventry",
     "visitante": "Chelsea",
-    "goles": null,
-    "final": false
+    "goles": [
+     1,
+     3
+    ],
+    "final": false,
+    "visto": "23:31"
    },
    {
     "n": 9,
@@ -4123,36 +4127,56 @@
     "n": 10,
     "local": "Celtic",
     "visitante": "Motherwell",
-    "goles": null,
-    "final": false
+    "goles": [
+     1,
+     1
+    ],
+    "final": false,
+    "visto": "23:31"
    },
    {
     "n": 11,
     "local": "Dundee FC",
     "visitante": "Saint Mirren",
-    "goles": null,
-    "final": false
+    "goles": [
+     3,
+     2
+    ],
+    "final": false,
+    "visto": "23:31"
    },
    {
     "n": 12,
     "local": "Falkirk",
     "visitante": "Dundee United",
-    "goles": null,
-    "final": false
+    "goles": [
+     0,
+     1
+    ],
+    "final": false,
+    "visto": "23:31"
    },
    {
     "n": 13,
     "local": "St. Johnstone",
     "visitante": "Aberdeen",
-    "goles": null,
-    "final": false
+    "goles": [
+     2,
+     3
+    ],
+    "final": false,
+    "visto": "23:31"
    },
    {
     "n": 14,
     "local": "Kilmarnock",
     "visitante": "Rangers",
-    "goles": null,
-    "final": false
+    "goles": [
+     1,
+     4
+    ],
+    "final": false,
+    "visto": "23:31"
    },
    {
     "n": 15,
