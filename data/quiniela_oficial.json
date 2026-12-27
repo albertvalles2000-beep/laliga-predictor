@@ -4113,8 +4113,12 @@
     "n": 9,
     "local": "Manch. United",
     "visitante": "Nottingham",
-    "goles": null,
-    "final": false
+    "goles": [
+     0,
+     0
+    ],
+    "final": false,
+    "visto": "18:00"
    },
    {
     "n": 10,
