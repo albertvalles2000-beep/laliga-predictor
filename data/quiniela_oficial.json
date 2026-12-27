@@ -4114,11 +4114,10 @@
     "local": "Manch. United",
     "visitante": "Nottingham",
     "goles": [
-     0,
+     2,
      0
     ],
-    "final": false,
-    "visto": "18:00"
+    "final": true
    },
    {
     "n": 10,
@@ -4159,8 +4158,11 @@
     "n": 15,
     "local": "Crystal Palace",
     "visitante": "Arsenal",
-    "goles": null,
-    "final": false
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
    }
   ]
  }

@@ -778,6 +778,49 @@
   ],
   "por_nombre": false
  },
+ "Sporting Gijón": {
+  "qid": "Q32981622",
+  "nombre": "Nicolás Larcamón",
+  "nac": "1984-08-11",
+  "lugar": "Buenos Aires",
+  "paises": [
+   "Argentina"
+  ],
+  "img": "Nicolás Larcamón 2022.png",
+  "clubes": [
+   {
+    "club": "Real Sporting de Gijón",
+    "ini": "2026-07-01",
+    "fin": null
+   },
+   {
+    "club": "Club de Futbol Cruz Azul",
+    "ini": "2025-06-16",
+    "fin": "2026-04-22"
+   },
+   {
+    "club": "Club Necaxa",
+    "ini": "2024-11-26",
+    "fin": null
+   },
+   {
+    "club": "Cruzeiro Esporte Clube",
+    "ini": "2024-01-01",
+    "fin": "2024-04-08"
+   },
+   {
+    "club": "Club León",
+    "ini": "2023-01-01",
+    "fin": "2023-12-31"
+   },
+   {
+    "club": "Puebla Fútbol Club",
+    "ini": "2021-01-01",
+    "fin": "2022-11-09"
+   }
+  ],
+  "por_nombre": false
+ },
  "Tenerife": {
   "qid": "Q250859",
   "nombre": "Álvaro Cervera",
@@ -905,147 +948,6 @@
   ],
   "por_nombre": false
  },
- "Albacete": {
-  "qid": "Q310354",
-  "nombre": "Joseba Etxeberria",
-  "nac": "1977-09-05",
-  "lugar": "Elgóibar",
-  "paises": [
-   "España"
-  ],
-  "img": "Joseba etxeberria.jpg",
-  "clubes": [
-   {
-    "club": "Sociedad Deportiva Eibar",
-    "ini": "2023-07-01",
-    "fin": "2025-02-16"
-   },
-   {
-    "club": "Club Deportivo Mirandés",
-    "ini": "2022-02-14",
-    "fin": "2023-06-30"
-   },
-   {
-    "club": "Bilbao Athletic",
-    "ini": "2019-01-01",
-    "fin": "2021-01-01"
-   }
-  ],
-  "por_nombre": true
- },
- "Castellón": {
-  "qid": "Q277533",
-  "nombre": "Pablo Hernández Domínguez",
-  "nac": "1985-04-11",
-  "lugar": "Castellón de la Plana",
-  "paises": [
-   "España"
-  ],
-  "img": "Pablo Hernández baló.jpg",
-  "clubes": [],
-  "por_nombre": true
- },
- "Málaga": {
-  "qid": "Q2519433",
-  "nombre": "Paco López",
-  "nac": "1967-09-19",
-  "lugar": "Silla",
-  "paises": [
-   "España"
-  ],
-  "img": "Francisco López Fernández (cropped).jpg",
-  "clubes": [
-   {
-    "club": "Cádiz Club de Fútbol",
-    "ini": "2024-07-01",
-    "fin": "2024-12-08"
-   },
-   {
-    "club": "Granada Club de Fútbol",
-    "ini": "2022-11-09",
-    "fin": "2023-11-26"
-   },
-   {
-    "club": "Levante Unión Deportiva",
-    "ini": "2018-03-05",
-    "fin": "2021-10-03"
-   },
-   {
-    "club": "Valencia Club de Fútbol Mestalla",
-    "ini": null,
-    "fin": null
-   }
-  ],
-  "por_nombre": true
- },
- "Sporting Gijón": {
-  "qid": "Q32981622",
-  "nombre": "Nicolás Larcamón",
-  "nac": "1984-08-11",
-  "lugar": "Buenos Aires",
-  "paises": [
-   "Argentina"
-  ],
-  "img": "Nicolás Larcamón 2022.png",
-  "clubes": [
-   {
-    "club": "Club de Futbol Cruz Azul",
-    "ini": "2025-06-16",
-    "fin": "2026-04-22"
-   },
-   {
-    "club": "Club Necaxa",
-    "ini": "2024-11-26",
-    "fin": null
-   },
-   {
-    "club": "Cruzeiro Esporte Clube",
-    "ini": "2024-01-01",
-    "fin": "2024-04-08"
-   },
-   {
-    "club": "Club León",
-    "ini": "2023-01-01",
-    "fin": "2023-12-31"
-   },
-   {
-    "club": "Puebla Fútbol Club",
-    "ini": "2021-01-01",
-    "fin": "2022-11-09"
-   }
-  ],
-  "por_nombre": true
- },
- "Ceuta": {
-  "qid": "Q1849017",
-  "nombre": "Sergio Lobera",
-  "nac": "1976-01-16",
-  "lugar": "Zaragoza",
-  "paises": [
-   "España"
-  ],
-  "img": "Sergio Lobera with Odisha FC.jpg",
-  "clubes": [
-   {
-    "club": "Delhi Dynamos Football Club",
-    "ini": "2023-01-01",
-    "fin": "2025-01-01"
-   }
-  ],
-  "por_nombre": true
- },
- "Real Sociedad B": {
-  "qid": "Q941843",
-  "nombre": "Ion Ansotegi",
-  "nac": "1982-07-13",
-  "lugar": "Berriatúa",
-  "paises": [
-   "España"
-  ],
-  "img": "Ion-Ansotegi.jpg",
-  "clubes": [],
-  "por_nombre": true
- },
  "Elche": {
   "qid": "Q2547652",
   "nombre": "Eduardo Coudet",
@@ -1088,5 +990,169 @@
    }
   ],
   "por_nombre": false
+ },
+ "Albacete": {
+  "qid": "Q310354",
+  "nombre": "Joseba Etxeberria",
+  "nac": "1977-09-05",
+  "lugar": "Elgóibar",
+  "paises": [
+   "España"
+  ],
+  "img": "Joseba etxeberria.jpg",
+  "clubes": [
+   {
+    "club": "Sociedad Deportiva Eibar",
+    "ini": "2023-07-01",
+    "fin": "2025-02-16"
+   },
+   {
+    "club": "Club Deportivo Mirandés",
+    "ini": "2022-02-14",
+    "fin": "2023-06-30"
+   },
+   {
+    "club": "Bilbao Athletic",
+    "ini": "2019-01-01",
+    "fin": "2021-01-01"
+   }
+  ],
+  "por_nombre": true
+ },
+ "Castellón": {
+  "qid": "Q277533",
+  "nombre": "Pablo Hernández Domínguez",
+  "nac": "1985-04-11",
+  "lugar": "Castellón de la Plana",
+  "paises": [
+   "España"
+  ],
+  "img": "Pablo Hernández baló.jpg",
+  "clubes": [],
+  "por_nombre": true
+ },
+ "Eibar": {
+  "qid": "Q23907862",
+  "nombre": "Jokin Aranbarri",
+  "nac": "1984-10-23",
+  "lugar": "Azcoitia",
+  "paises": [
+   "España"
+  ],
+  "img": null,
+  "clubes": [
+   {
+    "club": "Bilbao Athletic",
+    "ini": "2024-01-01",
+    "fin": null
+   },
+   {
+    "club": "Club Deportivo Vitoria",
+    "ini": null,
+    "fin": null
+   }
+  ],
+  "por_nombre": true
+ },
+ "Leganés": {
+  "qid": "Q2310536",
+  "nombre": "Luis Carrión",
+  "nac": "1979-02-07",
+  "lugar": "Barcelona",
+  "paises": [
+   "España"
+  ],
+  "img": "Luis Carrión 2015.png",
+  "clubes": [
+   {
+    "club": "Real Oviedo",
+    "ini": "2025-10-09",
+    "fin": "2025-12-14"
+   },
+   {
+    "club": "Unión Deportiva Las Palmas",
+    "ini": "2024-07-01",
+    "fin": "2024-10-08"
+   },
+   {
+    "club": "Real Oviedo",
+    "ini": "2023-09-21",
+    "fin": "2024-06-30"
+   },
+   {
+    "club": "Fútbol Club Cartagena",
+    "ini": "2021-01-12",
+    "fin": "2023-06-30"
+   },
+   {
+    "club": "Córdoba Club de Fútbol",
+    "ini": "2016-11-29",
+    "fin": "2017-10-17"
+   }
+  ],
+  "por_nombre": true
+ },
+ "Málaga": {
+  "qid": "Q2519433",
+  "nombre": "Paco López",
+  "nac": "1967-09-19",
+  "lugar": "Silla",
+  "paises": [
+   "España"
+  ],
+  "img": "Francisco López Fernández (cropped).jpg",
+  "clubes": [
+   {
+    "club": "Cádiz Club de Fútbol",
+    "ini": "2024-07-01",
+    "fin": "2024-12-08"
+   },
+   {
+    "club": "Granada Club de Fútbol",
+    "ini": "2022-11-09",
+    "fin": "2023-11-26"
+   },
+   {
+    "club": "Levante Unión Deportiva",
+    "ini": "2018-03-05",
+    "fin": "2021-10-03"
+   },
+   {
+    "club": "Valencia Club de Fútbol Mestalla",
+    "ini": null,
+    "fin": null
+   }
+  ],
+  "por_nombre": true
+ },
+ "Ceuta": {
+  "qid": "Q1849017",
+  "nombre": "Sergio Lobera",
+  "nac": "1976-01-16",
+  "lugar": "Zaragoza",
+  "paises": [
+   "España"
+  ],
+  "img": "Sergio Lobera with Odisha FC.jpg",
+  "clubes": [
+   {
+    "club": "Delhi Dynamos Football Club",
+    "ini": "2023-01-01",
+    "fin": "2025-01-01"
+   }
+  ],
+  "por_nombre": true
+ },
+ "Real Sociedad B": {
+  "qid": "Q941843",
+  "nombre": "Ion Ansotegi",
+  "nac": "1982-07-13",
+  "lugar": "Berriatúa",
+  "paises": [
+   "España"
+  ],
+  "img": "Ion-Ansotegi.jpg",
+  "clubes": [],
+  "por_nombre": true
  }
 }

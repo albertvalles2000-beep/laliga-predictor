@@ -910,12 +910,15 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
             except Exception:
                 return None
 
+        def _hasta(c):      # sin fecha de salida solo llega hasta hoy el club de ahora (Carrión, «Córdoba · 10 años», 27/12/2026)
+            return _fecha(c["fin"]) if c.get("fin") else today if J._mismo(c["club"], team) else None
+
         def _meses(c):
-            a_, b_ = _fecha(c.get("ini")), _fecha(c.get("fin")) if c.get("fin") else today
+            a_, b_ = _fecha(c.get("ini")), _hasta(c)
             return max(1, round((b_ - a_).days / 30.44)) if a_ is not None and b_ is not None and b_ >= a_ else None
 
         def _dias(c):
-            a_, b_ = _fecha(c.get("ini")), _fecha(c.get("fin")) if c.get("fin") else today
+            a_, b_ = _fecha(c.get("ini")), _hasta(c)
             return (b_ - a_).days if a_ is not None and b_ is not None and b_ >= a_ else None
 
         def _dura(m):
