@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-27T14:06:40.098559+01:00",
+ "hecho": "2026-12-27T14:20:40.995103+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -52,9 +52,9 @@
    "texto": "Bajas al día: nada que mirar."
   },
   {
-   "nivel": "aviso",
+   "nivel": "ok",
    "donde": "Mercado",
-   "texto": "Fichajes: 1 por apuntar (Juan Carlos Arana). Mira `python -m futbol detector-fichajes`."
+   "texto": "Fichajes al día: nada por apuntar."
   },
   {
    "nivel": "ok",
