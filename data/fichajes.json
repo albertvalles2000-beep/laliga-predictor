@@ -15,5 +15,22 @@
     "pid": "231918",
     "puesto": "lateral izquierdo",
     "hasta": "final de temporada"
+  },
+  {
+    "jugador": "Juan Carlos Arana",
+    "pos": "DEL",
+    "de": "Racing",
+    "a": "Real Oviedo",
+    "tipo": "traspaso",
+    "opcion_compra": "desconocido",
+    "fecha": "2026-12-27",
+    "fuentes": [
+      "https://www.ideal.es/granadacf/oviedo-ficha-arana-agita-mercado-mira-granada-20261227131202-nt.html",
+      "https://www.marca.com/futbol/oviedo/2026/12/27/juan-carlos-arana-nuevo-jugador-oviedo.html",
+      "https://as.com/futbol/segunda/raul-ya-tiene-a-su-nueve-el-oviedo-ficha-a-arana-hasta-2029-f202612-n/"
+    ],
+    "pid": "334268",
+    "puesto": "delantero centro",
+    "hasta": "junio de 2029"
   }
 ]
