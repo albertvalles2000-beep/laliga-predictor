@@ -63,5 +63,38 @@
     "pid": "345752",
     "puesto": "central",
     "hasta": "final de temporada"
+  },
+  {
+    "jugador": "José Luis Morales",
+    "pos": "DEL",
+    "de": "Real Oviedo",
+    "a": "Sin equipo",
+    "tipo": "rescision",
+    "opcion_compra": "desconocido",
+    "fecha": "2026-12-28",
+    "fuentes": [
+      "https://as.com/futbol/segunda/el-oviedo-rescinde-el-contrato-de-jose-luis-morales-f202612-n/",
+      "https://www.elcomercio.es/real-oviedo/real-oviedo-rescinde-contrato-morales-tras-dias-20261228123510-nt.html",
+      "https://www.marca.com/futbol/oviedo/2026/12/28/cambios-ataque-oviedo-morales-rescinde-contrato.html"
+    ],
+    "pid": "184640",
+    "puesto": "delantero"
+  },
+  {
+    "jugador": "Víctor García Mingo",
+    "pos": "DEL",
+    "de": "Real Oviedo",
+    "a": "Racing de Ferrol",
+    "tipo": "cesion",
+    "opcion_compra": "desconocido",
+    "fecha": "2026-12-28",
+    "fuentes": [
+      "https://www.elcomercio.es/real-oviedo/real-oviedo-cede-victor-mingo-racing-ferrol-20261228113001-nt.html",
+      "https://www.marca.com/futbol/oviedo/2026/12/28/raul-empieza-renovar-delantera-mingo-sale-llegada-arana.html",
+      "https://as.com/futbol/segunda/el-oviedo-cede-a-victor-mingo-al-racing-de-ferrol-f202612-n/"
+    ],
+    "pid": "3108501",
+    "puesto": "delantero",
+    "hasta": "final de temporada"
   }
 ]

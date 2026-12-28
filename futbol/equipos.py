@@ -486,7 +486,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
                                                f"{int(y.asis)} asist." if y.asis else ""] if t)
                 cards += (f"<a class='pj' href='#j/{pid_}'>{B.span(pid_)}<span class='pj-t'><b>{e(i)}</b>"
                           f"<small>{_tit_txt(int(y.pj), int(y.tit))}{(' · ' + extra) if extra else ''}"
-                          + (f" · <em class='fc-fuera'>Se fue {e(fichajes.al(ido['a']))}</em>" if ido else "") + "</small></span></a>")
+                          + (f" · <em class='fc-fuera'>{'Rescindió su contrato' if ido['tipo'] == 'rescision' else 'Se fue ' + e(fichajes.al(ido['a']))}</em>" if ido else "") + "</small></span></a>")
             grupos += f"<h4 class='an-h pl-gh'>{e(NOMG.get(gname, 'Otros'))}</h4><div class='pj-grid'>{cards}</div>"
         B_["plantilla"] = R._cap("@@N@@", "La plantilla", f"{bajas_linea(team)}<div class='ld-grid'>{lideres}</div>{R._pleg('Ver toda la plantilla', grupos)}"
                                  f"<p class='note'>Por minutos jugados en Liga esta temporada.</p>")

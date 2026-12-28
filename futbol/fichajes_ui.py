@@ -44,9 +44,12 @@ def _fila(f: dict, panel: set) -> str:
     puesto = f.get("puesto") or PUESTOS.get(f["pos"], "")
     puesto = puesto[:1].upper() + puesto[1:]
     lado = "de" if llega else "a"
+    club = f"<em>{lado}</em>{_club(otro, panel)}"
+    if f["tipo"] == "rescision" and not llega:      # se queda libre: no hay club al otro lado (28/12/2026)
+        club = "<span class='fc-cl'><b>Sin equipo</b></span>"
     return (f"<li class='fc-mv'><span class='fc-tag {'fc-in' if llega else 'fc-out'}'>{'Llega' if llega else 'Se va'}</span>"
             f"<span class='fc-who'><b>{nom}</b><small>{e(puesto)}</small></span>"
-            f"<span class='fc-club'><em>{lado}</em>{_club(otro, panel)}</span>"
+            f"<span class='fc-club'>{club}</span>"
             f"<span class='fc-cond'><span>{e(fichajes.condiciones(f))}</span><i> · </i><span>{e(fichajes.dia(f['fecha']))}</span></span></li>")
 
 
