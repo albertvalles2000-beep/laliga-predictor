@@ -2109,6 +2109,8 @@ def team_named(t: str, home: str, away: str) -> str:
     def _suelto(pal, nom, t):
         def f(m_):
             prev = _re.findall(r"(\w+)\W*$", t[:m_.start()])
+            if _re.search(r"\b(?:el|la|los|las|un|una|su|sus|del|al|poca|mucha)\s+\w+\s+$", t[:m_.start()], flags=_re.I):
+                return m_.group(0)   # «la puntería visitante», «la opción local»: adjetivo, venga la palabra que venga (28/12/2026)
             return m_.group(0) if prev and prev[-1].lower() in _ADJ_LV else nom
         return _re.sub(rf"\b{pal}\b", f, t)
     t = _suelto("local", home, t)

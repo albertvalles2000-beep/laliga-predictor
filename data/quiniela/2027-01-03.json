@@ -1,0 +1,453 @@
+{
+ "spec": {
+  "fecha": "2027-01-03",
+  "jornada": null,
+  "fuente": null,
+  "partidos": [
+   {
+    "local": "Rayo Vallecano",
+    "visitante": "Atlético de Madrid"
+   },
+   {
+    "local": "Levante",
+    "visitante": "Valencia"
+   },
+   {
+    "local": "Real Sociedad",
+    "visitante": "Osasuna"
+   },
+   {
+    "local": "Villarreal",
+    "visitante": "Sevilla"
+   },
+   {
+    "local": "Real Madrid",
+    "visitante": "Getafe"
+   },
+   {
+    "local": "Málaga",
+    "visitante": "Elche"
+   },
+   {
+    "local": "Racing",
+    "visitante": "Athletic Club"
+   },
+   {
+    "local": "Celta de Vigo",
+    "visitante": "Deportivo"
+   },
+   {
+    "local": "Real Betis",
+    "visitante": "Alavés"
+   },
+   {
+    "local": "Girona",
+    "visitante": "Sabadell"
+   },
+   {
+    "local": "Valladolid",
+    "visitante": "Burgos"
+   },
+   {
+    "local": "Granada",
+    "visitante": "Almería"
+   },
+   {
+    "local": "Las Palmas",
+    "visitante": "Tenerife"
+   },
+   {
+    "local": "Real Oviedo",
+    "visitante": "Castellón"
+   },
+   {
+    "local": "Espanyol",
+    "visitante": "Barcelona"
+   }
+  ]
+ },
+ "tablero": {
+  "jornada": null,
+  "fecha": "2027-01-03",
+  "fuente": null,
+  "dobles": 4,
+  "triples": 0,
+  "apuestas": 16,
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Rayo Vallecano",
+    "visitante": "Atlético de Madrid",
+    "match_id": "2026-27_RayoVallecano_AtléticodeMadrid",
+    "liga": "1",
+    "fecha": "2027-01-02",
+    "p": [
+     0.22079965947359,
+     0.22062521925863857,
+     0.5585751212677714
+    ],
+    "lh": 1.0959909414237643,
+    "la": 1.879551547796782,
+    "orden": [
+     2,
+     0,
+     1
+    ],
+    "signo": "2",
+    "p_acierto": 0.5585751212677714,
+    "tipo": "fijo"
+   },
+   {
+    "n": 2,
+    "local": "Levante",
+    "visitante": "Valencia",
+    "match_id": "2026-27_Levante_Valencia",
+    "liga": "1",
+    "fecha": "2027-01-02",
+    "p": [
+     0.4347397336686674,
+     0.31238308360349676,
+     0.2528771827278358
+    ],
+    "lh": 1.6700935817376328,
+    "la": 1.2568449041795378,
+    "orden": [
+     0,
+     1,
+     2
+    ],
+    "signo": "1X",
+    "p_acierto": 0.7471228172721642,
+    "tipo": "doble"
+   },
+   {
+    "n": 3,
+    "local": "Real Sociedad",
+    "visitante": "Osasuna",
+    "match_id": "2026-27_RealSociedad_Osasuna",
+    "liga": "1",
+    "fecha": "2027-01-02",
+    "p": [
+     0.48005280905137093,
+     0.27828876627207494,
+     0.24165842467655416
+    ],
+    "lh": 1.691292069960227,
+    "la": 1.1550733196742196,
+    "orden": [
+     0,
+     1,
+     2
+    ],
+    "signo": "1",
+    "p_acierto": 0.48005280905137093,
+    "tipo": "fijo"
+   },
+   {
+    "n": 4,
+    "local": "Villarreal",
+    "visitante": "Sevilla",
+    "match_id": "2026-27_Villarreal_Sevilla",
+    "liga": "1",
+    "fecha": "2027-01-03",
+    "p": [
+     0.5034267377985331,
+     0.25473602231584686,
+     0.24183723988562011
+    ],
+    "lh": 1.8251762206970306,
+    "la": 1.2168856746795225,
+    "orden": [
+     0,
+     1,
+     2
+    ],
+    "signo": "1",
+    "p_acierto": 0.5034267377985331,
+    "tipo": "fijo"
+   },
+   {
+    "n": 5,
+    "local": "Real Madrid",
+    "visitante": "Getafe",
+    "match_id": "2026-27_RealMadrid_Getafe",
+    "liga": "1",
+    "fecha": "2027-01-03",
+    "p": [
+     0.8436031929431332,
+     0.09963085072681359,
+     0.056765956330053276
+    ],
+    "lh": 2.6133521186652033,
+    "la": 0.46264143914662353,
+    "orden": [
+     0,
+     1,
+     2
+    ],
+    "signo": "1",
+    "p_acierto": 0.8436031929431332,
+    "tipo": "fijo"
+   },
+   {
+    "n": 6,
+    "local": "Málaga",
+    "visitante": "Elche",
+    "match_id": "2026-27_Málaga_Elche",
+    "liga": "1",
+    "fecha": "2027-01-03",
+    "p": [
+     0.3050972798112505,
+     0.3419525052534126,
+     0.3529502149353369
+    ],
+    "lh": 1.3903574970256118,
+    "la": 1.497807044873247,
+    "orden": [
+     2,
+     1,
+     0
+    ],
+    "signo": "X2",
+    "p_acierto": 0.6949027201887494,
+    "tipo": "doble"
+   },
+   {
+    "n": 7,
+    "local": "Racing",
+    "visitante": "Athletic Club",
+    "match_id": "2026-27_Racing_AthleticClub",
+    "liga": "1",
+    "fecha": "2027-01-03",
+    "p": [
+     0.2781941237438535,
+     0.2021131901852421,
+     0.5196926860709044
+    ],
+    "lh": 1.2414553489220046,
+    "la": 1.7992079658310518,
+    "orden": [
+     2,
+     0,
+     1
+    ],
+    "signo": "2",
+    "p_acierto": 0.5196926860709044,
+    "tipo": "fijo"
+   },
+   {
+    "n": 8,
+    "local": "Celta de Vigo",
+    "visitante": "Deportivo",
+    "match_id": "2026-27_CeltadeVigo_Deportivo",
+    "liga": "1",
+    "fecha": "2027-01-03",
+    "p": [
+     0.46604290861546066,
+     0.3091004618155224,
+     0.22485662956901686
+    ],
+    "lh": 1.5406404845822577,
+    "la": 1.0242105448877996,
+    "orden": [
+     0,
+     1,
+     2
+    ],
+    "signo": "1",
+    "p_acierto": 0.46604290861546066,
+    "tipo": "fijo"
+   },
+   {
+    "n": 9,
+    "local": "Real Betis",
+    "visitante": "Alavés",
+    "match_id": "2026-27_RealBetis_Alavés",
+    "liga": "1",
+    "fecha": "2027-01-04",
+    "p": [
+     0.573455258569355,
+     0.2454885891750311,
+     0.18105615225561394
+    ],
+    "lh": 1.878891832351625,
+    "la": 0.9767835393112706,
+    "orden": [
+     0,
+     1,
+     2
+    ],
+    "signo": "1",
+    "p_acierto": 0.573455258569355,
+    "tipo": "fijo"
+   },
+   {
+    "n": 10,
+    "local": "Girona",
+    "visitante": "Sabadell",
+    "match_id": "2026-27_Girona_Sabadell",
+    "liga": "2",
+    "fecha": "2027-01-02",
+    "p": [
+     0.45834259625605245,
+     0.27913201885277417,
+     0.2625253848911734
+    ],
+    "lh": 1.3300817324475906,
+    "la": 0.933523165293065,
+    "orden": [
+     0,
+     1,
+     2
+    ],
+    "signo": "1",
+    "p_acierto": 0.45834259625605245,
+    "tipo": "fijo"
+   },
+   {
+    "n": 11,
+    "local": "Valladolid",
+    "visitante": "Burgos",
+    "match_id": "2026-27_Valladolid_Burgos",
+    "liga": "2",
+    "fecha": "2027-01-02",
+    "p": [
+     0.4414734032584184,
+     0.24819898024625184,
+     0.31032761649532975
+    ],
+    "lh": 1.5614452005494275,
+    "la": 1.269858718273615,
+    "orden": [
+     0,
+     2,
+     1
+    ],
+    "signo": "1",
+    "p_acierto": 0.4414734032584184,
+    "tipo": "fijo"
+   },
+   {
+    "n": 12,
+    "local": "Granada",
+    "visitante": "Almería",
+    "match_id": "2026-27_Granada_Almería",
+    "liga": "2",
+    "fecha": "2027-01-02",
+    "p": [
+     0.42286445579720694,
+     0.26001175331521403,
+     0.3171237908875789
+    ],
+    "lh": 1.4299338618367716,
+    "la": 1.2025408485406182,
+    "orden": [
+     0,
+     2,
+     1
+    ],
+    "signo": "12",
+    "p_acierto": 0.7399882466847858,
+    "tipo": "doble"
+   },
+   {
+    "n": 13,
+    "local": "Las Palmas",
+    "visitante": "Tenerife",
+    "match_id": "2026-27_LasPalmas_Tenerife",
+    "liga": "2",
+    "fecha": "2027-01-03",
+    "p": [
+     0.5229283210917888,
+     0.2500289596026637,
+     0.22704271930554748
+    ],
+    "lh": 1.601734804462853,
+    "la": 0.9629594728235331,
+    "orden": [
+     0,
+     1,
+     2
+    ],
+    "signo": "1",
+    "p_acierto": 0.5229283210917888,
+    "tipo": "fijo"
+   },
+   {
+    "n": 14,
+    "local": "Real Oviedo",
+    "visitante": "Castellón",
+    "match_id": "2026-27_RealOviedo_Castellón",
+    "liga": "2",
+    "fecha": "2027-01-03",
+    "p": [
+     0.3180532986427993,
+     0.2705762424378405,
+     0.4113704589193602
+    ],
+    "lh": 1.1359708211496635,
+    "la": 1.3309554150875866,
+    "orden": [
+     2,
+     0,
+     1
+    ],
+    "signo": "12",
+    "p_acierto": 0.7294237575621595,
+    "tipo": "doble"
+   },
+   {
+    "n": 15,
+    "local": "Espanyol",
+    "visitante": "Barcelona",
+    "match_id": "2026-27_Espanyol_Barcelona",
+    "liga": "1",
+    "fecha": "2027-01-02",
+    "p": [
+     0.14553009909833364,
+     0.18065969044094624,
+     0.67381021046072
+    ],
+    "lh": 0.845781760031732,
+    "la": 2.117222350788203,
+    "orden": [
+     2,
+     1,
+     0
+    ],
+    "signo": "2",
+    "p_acierto": 0.67381021046072
+   }
+  ],
+  "aciertos": {
+   "esperados": 8.279030576630648,
+   "n": 14,
+   "al_menos": {
+    "10": 0.24862235745710293,
+    "11": 0.1029851591930392,
+    "12": 0.030107071284584893,
+    "13": 0.005495751192260611,
+    "14": 0.00046900212564676675
+   }
+  },
+  "faltan": [],
+  "pleno": [
+   [
+    "0-M",
+    0.15238097361983383
+   ],
+   [
+    "1-M",
+    0.12888104806353196
+   ],
+   [
+    "0-2",
+    0.11579414737160673
+   ],
+   [
+    "0-1",
+    0.10938307667921483
+   ]
+  ]
+ }
+}
