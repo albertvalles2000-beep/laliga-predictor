@@ -1097,5 +1097,6 @@ td.l a:hover, .qtab a:hover, .qtab2 a:hover, .qp-r .pt a:hover {{ background: rg
     if interno:
         from . import web as _web
         page = _web.con_shim(page.replace("<title>Quiniela · Al Segundo Palo</title>", "<title>Interno Quiniela</title>", 1), "q")
-    out.write_text(page, encoding="utf-8")
+    from . import diferido
+    out.write_text(diferido.sube_estilos(page), encoding="utf-8")   # los estilos, arriba (28/12/2026)
     return str(out)

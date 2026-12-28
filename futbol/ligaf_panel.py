@@ -1209,6 +1209,7 @@ def team_page(R, M, t, tab, ps: pd.DataFrame) -> str:
 
 def sigue_html(M, tab) -> tuple[str, str]:
     """«Sigue a tu equipo»: la misma franja que Primera (navegacion.JS), con su clave propia en el navegador."""
+    from . import navegacion as NAV
     teams = sorted(tab, key=lambda t: t.lower())
     hoy = pd.Timestamp.now(tz=TZ).tz_localize(None) + pd.Timedelta(days=1)
     sel = lambda: ("<select class='tu-s' aria-label='Elige tu equipo'><option value=''>Elige equipo…</option>"
@@ -1231,7 +1232,7 @@ def sigue_html(M, tab) -> tuple[str, str]:
                     f"<div class='tu-b'><button type='button' class='tu-c'>Cambiar</button>"
                     f"<button type='button' class='tu-q' aria-label='Dejar de seguir a {e(_corto(t))}'>Quitar</button></div></template>")
     franja = (f"<div class='tu' id='tu-eq' data-k='lab-tu-f' hidden><div class='tu-sel' hidden><span class='tu-l'>Sigue a tu equipo</span>"
-              f"{sel()}<button type='button' class='tu-x' aria-label='Cerrar'>×</button></div><div class='tu-on' hidden></div>{''.join(tpls)}</div>")
+              f"{sel()}<button type='button' class='tu-x' aria-label='Cerrar'>×</button></div><div class='tu-on' hidden></div>{''.join(tpls)}</div>{NAV.JS_TU}")
     return franja, f"<div class='tu-eqv'><span class='tu-l'>Tu equipo</span>{sel()}</div>"
 
 

@@ -678,6 +678,9 @@ JS_MOV = """<script>(() => {
                                          { rootMargin: '0px 0px -6% 0px' });
   const cuenta = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; cuenta.unobserve(e.target); anima(e.target); }), { threshold: .3 });
   const texto = el => [...el.childNodes].find(n => n.nodeType === 3 && n.nodeValue.trim());
+  // si la página ha tardado en llegar, lo que ya se está viendo se queda quieto: volver a entrar o a contar desde cero parecía un fallo (28/12/2026)
+  const fcp = performance.getEntriesByName('first-contentful-paint')[0], quietos = new WeakSet();
+  let tarde = !!fcp && performance.now() - fcp.startTime > 500;
   function anima(el) {
     const t = texto(el); if (!t) return;
     const m = t.nodeValue.match(NUM); if (!m) return;
@@ -692,7 +695,7 @@ JS_MOV = """<script>(() => {
     const kids = [...c.children].filter(k => !k.hidden && !/^(SCRIPT|STYLE|TEMPLATE|COLGROUP)$/.test(k.tagName));
     if (kids.length < 2 || kids.length > 400) return false;
     let n = 0;
-    kids.forEach(k => { if (k.classList.contains('mv-i')) return; k.classList.add('mv-i'); k.style.setProperty('--i', Math.min(n++, 14)); });
+    kids.forEach(k => { if (k.classList.contains('mv-i') || quietos.has(k)) return; k.classList.add('mv-i'); k.style.setProperty('--i', Math.min(n++, 14)); });
     return n > 0;
   }
   // pestañas con una raya bajo la elegida: la raya se desliza
@@ -719,7 +722,11 @@ JS_MOV = """<script>(() => {
     const nuevos = [];
     busca(GR).forEach(c => {
       if (c.classList.contains('mv-s')) { if (cambiados.has(c)) nuevos.push([c, 0]); return; }
-      if (!c.closest('.appbar, svg, .mv-no') && visto(c)) nuevos.push([c, enPantalla(c) ? 1 : 2]);
+      if (quietos.has(c) && !cambiados.has(c)) return;
+      if (!c.closest('.appbar, svg, .mv-no') && visto(c)) {
+        const v = enPantalla(c) ? 1 : 2;
+        if (tarde && v === 1) { quietos.add(c); for (const k of c.children) quietos.add(k); } else nuevos.push([c, v]);
+      }
     });
     const cifras = busca(CN).filter(el => {
       if (el.dataset.mvn || el.dataset.n || !visto(el)) return false;
@@ -728,7 +735,7 @@ JS_MOV = """<script>(() => {
     const ya = [];
     nuevos.forEach(([c, v]) => { if (!hijos(c) || !v) return; c.classList.add('mv-s'); if (v === 1) ya.push(c); else entra.observe(c); });
     if (ya.length) requestAnimationFrame(() => ya.forEach(c => c.classList.add('mv-on')));
-    cifras.forEach(el => { el.dataset.mvn = '1'; cuenta.observe(el); });
+    cifras.forEach(el => { el.dataset.mvn = '1'; if (!(tarde && enPantalla(el))) cuenta.observe(el); });
     busca(TABS).forEach(c => { if (visto(c)) raya(c); });
   }
   let tm = 0, sucio = new Set(); const luego = (ms = 50) => { clearTimeout(tm); tm = setTimeout(repasa, ms); };
@@ -748,9 +755,9 @@ JS_MOV = """<script>(() => {
     pinta(); new MutationObserver(pinta).observe(b, { childList: true, characterData: true, subtree: true }); });
   // gráficos de líneas: se dibujan al aparecer
   const graficos = () => busca('.lchart:not(.mv-s)').forEach(f => {
-    if (!visto(f)) return; f.classList.add('mv-s');
+    if (!visto(f) || quietos.has(f)) return; if (tarde && enPantalla(f)) { quietos.add(f); return; } f.classList.add('mv-s');
     if (enPantalla(f)) requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('mv-on'))); else entra.observe(f); });
-  graficos(); addEventListener('hashchange', () => setTimeout(graficos, 120)); addEventListener('click', () => setTimeout(graficos, 120));
+  graficos(); tarde = false; addEventListener('hashchange', () => setTimeout(graficos, 120)); addEventListener('click', () => setTimeout(graficos, 120));
   // del partido a la ficha, la fila crece hasta ser la cabecera: futbol/anima.py (25/12/2026)
   // tarjetas con relieve: se inclinan hacia el ratón, con un brillo que lo sigue (solo con ratón)
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -1206,10 +1213,11 @@ html body :is(.kp1, .es-c) { background: #fff !important; border: 0 !important; 
   .fr-grid > .fr-l, .fr-grid > .fr-r { display: flex; flex-direction: column; gap: 14px; }
   .fr-grid > div > * { flex: none; margin: 0; }
   .fr-grid > div > :last-child { flex: 1 0 auto; display: flex; flex-direction: column; }
-  /* Claves en números: anillos, goles previstos y marcadores, tres franjas que se reparten la altura */
+  /* Claves en números: anillos (en dos filas desde el 28/12/2026: en una, el bloque quedaba con mucho aire), goles previstos y
+     marcadores, tres franjas que se reparten la altura */
   .fr-grid .claves > .pb { flex: 1 0 auto; display: flex; flex-direction: column; }
-  .fr-grid .claves .rgs { flex: 2 0 auto; min-height: 140px; container-type: size; align-content: center; }
-  .fr-grid .claves .rng { --d: clamp(88px, min(100cqh - 40px, 22cqw), 130px); }
+  .fr-grid .claves .rgs { flex: 6 0 auto; min-height: 346px; container-type: size; align-content: center; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; padding: 0 0 12px; }
+  .fr-grid .claves .rng { --d: clamp(112px, min(50cqh - 48px, 34cqw), 190px); }
   .fr-grid .claves .rng svg { width: var(--d); height: var(--d); }
   .fr-grid .claves .rng b { top: calc(var(--d) / 2 - var(--d) * .155); font-size: calc(var(--d) * .3); }
   .fr-grid .claves .xg { flex: 1 0 auto; align-content: center; }

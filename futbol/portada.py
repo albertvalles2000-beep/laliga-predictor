@@ -14,7 +14,7 @@ import urllib.parse
 import numpy as np
 import pandas as pd
 
-from . import config, crests, nombres
+from . import config, crests, diferido, nombres
 from . import tema as _tema
 from .tema import pleg as _pleg   # lo secundario, plegado (20/12/2026)
 
@@ -1266,7 +1266,7 @@ def build() -> str:
         page = page.replace("</style>", falta + "</style>", 1) + idx_js
     except Exception as ex:
         print(f"[aviso] buscador de la Portada: {ex}")
-    page = tema.aplicar(page)
+    page = diferido.sube_estilos(tema.aplicar(page))
     OUT.write_text(page, encoding="utf-8")
     from . import baraja as _bj
     _bj.copiar(OUT.parent, page)

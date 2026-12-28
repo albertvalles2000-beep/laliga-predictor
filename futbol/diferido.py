@@ -171,7 +171,38 @@ def _jornadas(page: str, marca: str) -> str:
     return "".join(out)
 
 
+_RE_SUELTO = re.compile(r"<script\b[^>]*>.*?</script\s*>|<svg\b[^>]*>.*?</svg\s*>|<!--.*?-->|<style\b[^>]*>.*?</style\s*>|<template\b[^>]*>|</template\s*>", re.S | re.I)
+
+
+def sube_estilos(page: str) -> str:
+    """Los estilos sueltos del cuerpo, arriba, detrás del tema y en su mismo orden (28/12/2026). El acabado viaja al final para mandar
+    sobre los de cada bloque, y en un móvil la página se veía dos segundos con el aspecto antiguo y luego saltaba; además, cada
+    <style> que llega a mitad de carga obliga a recalcular todo. No se tocan los de las fichas (van dentro de su <template> o como
+    texto), los de un <svg> ni la hoja de escudos de lo diferido, que pesa un mega y no hace falta para pintar."""
+    i = page.find("<style id='tema'>")
+    if i < 0:
+        return page
+    k = page.index("</style>", i) + len("</style>")
+    out, sube, pos, hondo = [], [], k, 0
+    for m in _RE_SUELTO.finditer(page, k):
+        t = m.group(0)
+        if t[:9].lower() == "<template":
+            hondo += 1
+        elif t[:10].lower() == "</template":
+            hondo -= 1
+        elif not hondo and t[:6].lower() == "<style" and not t.startswith("<style>.crx-"):
+            out.append(page[pos:m.start()])
+            sube.append(t)
+            pos = m.end()
+    return page[:k] + "".join(sube) + "".join(out) + page[pos:]
+
+
 def diferir(page: str) -> str:
+    """La página con sus estilos arriba y lo que no se ve, como texto."""
+    return sube_estilos(_difiere(page))
+
+
+def _difiere(page: str) -> str:
     """La página con las fichas cerradas y las jornadas ocultas como texto (lo último antes de escribir el panel)."""
     marca = next((m for m in _MARCAS if m not in page), None)
     fichas = _fichas(page)

@@ -74,7 +74,7 @@ def build(matches: pd.DataFrame, fichas: set) -> tuple[str, str]:
     k = f"lab-tu-{config.LIGA}"
     franja = (f"<div class='tu' id='tu-eq' data-k='{k}' hidden><div class='tu-sel' hidden><span class='tu-l'>Sigue a tu equipo</span>"
               f"{_selector(teams)}<button type='button' class='tu-x' aria-label='Cerrar'>×</button></div><div class='tu-on' hidden></div>"
-              f"{''.join(tpls)}</div>")
+              f"{''.join(tpls)}</div>{JS_TU}")
     linea = f"<div class='tu-eqv'><span class='tu-l'>Tu equipo</span>{_selector(teams)}</div>"
     return franja, linea
 
@@ -130,7 +130,7 @@ a.tu-pr:hover { background: rgba(255,255,255,.08); box-shadow: 0 8px 18px -10px 
 }
 """
 
-JS = r"""<script>(() => {
+JS_TU = r"""<script>(() => {   // va pegado a la franja: si se pintaba al final de la carga, empujaba toda la página (28/12/2026)
   const box = document.getElementById("tu-eq"); if (!box) return;
   const K = box.dataset.k, sel = box.querySelector(".tu-sel"), on = box.querySelector(".tu-on");
   const lee = () => { try { return localStorage.getItem(K) || ""; } catch (e) { return ""; } };
@@ -163,7 +163,9 @@ JS = r"""<script>(() => {
     }
   });
   pinta(true);
+  document.addEventListener("DOMContentLoaded", () => { const v = lee(); if (plantilla(v)) document.querySelectorAll("select.tu-s").forEach(s => { s.value = v; }); });
 })();</script>"""
+JS = ""
 
 
 # ---------------------------------------------------------------------------------------------------------------------

@@ -1,7 +1,7 @@
 """Pone a un panel el mismo armazón que ponía la herramienta anterior al subirlo. Uso: python3 -I envolver.py <panel.html> [<panel.html>…] → index.html al lado
 Con «--aparte» delante de un panel, sus fichas de partidos, entrenadores, árbitros y crónicas van a fichas.json, que la página pide al abrirse
 (futbol/diferido.py). Segunda lo necesita: con todo en un solo fichero, claude.ai no podía revisarla y los invitados de fuera de la organización
-veían un error (26/12/2026; cada mitad por separado sí pasaba). Se quedan dentro las fichas de equipo y las de la próxima jornada."""
+veían un error (26/12/2026; cada mitad por separado sí pasaba). Primera también, desde el 28/12/2026, para que cargue antes en el móvil. Se quedan dentro las fichas de equipo y las de la próxima jornada."""
 import hashlib, json, os, re, sys
 CAB = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n'
 PIE = "\n</body></html>"

@@ -544,7 +544,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .ab-sub .tabs { margin-right: -16px; padding-right: 16px; }
   .ab-sub .tabs a { padding: 11px 12px; font-size: 12.5px; } }
 .wrap { max-width: 1200px; padding-block: 22px 60px; gap: 0; }
-#inicio { display: grid; }
+#inicio { display: grid; align-content: start; }   /* sin esto, mientras llega la página la franja de «Sigue a tu equipo» se estiraba y empujaba lo demás (28/12/2026) */
 .view { display: grid; gap: 26px; }
 h2 { font: 700 20px var(--display); text-transform: uppercase; letter-spacing: .01em; color: var(--navy); }
 .pagehead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; padding-bottom: 8px; border-bottom: 2px solid var(--navy); }
@@ -9517,7 +9517,9 @@ document.addEventListener("click", ev => {
     const cabe = W.map(w => w.scrollWidth <= w.clientWidth + 1); W.forEach((w, i) => { if (cabe[i]) w.classList.add("fit"); });
   }
   window.LabFijar = fijar;
-  document.querySelectorAll("table.sortt").forEach(t => {      // en móvil solo cabe una columna: se elige en un desplegable
+  // 28/12/2026: cada tabla se prepara cuando se va a ver (son 500 filas por tabla y frenaban la carga con la pestaña cerrada)
+  const alista = () => document.querySelectorAll("table.sortt:not([data-ok])").forEach(t => { if (!t.getClientRects().length) return; t.dataset.ok = "1"; prepara(t); });
+  function prepara(t) {      // en móvil solo cabe una columna: se elige en un desplegable
     const ths = Array.from(t.querySelectorAll("th[data-k]"));
     ths.forEach(th => { const k = +th.dataset.k, cs = Array.from(t.tBodies[0].rows).map(r => r.cells[k]);      // barra de cada celda: su valor frente al mayor de la columna
       const val = c => { const v = Math.abs(+c.dataset.v); return v < 1e8 ? v : 0; }, mx = Math.max(0, ...cs.map(val));
@@ -9526,7 +9528,7 @@ document.addEventListener("click", ev => {
       ths.forEach(th => { const o = document.createElement("option"); o.value = th.dataset.k; o.textContent = th.title || th.textContent.trim(); s.appendChild(o); });
       s.addEventListener("change", () => { t.dataset.key = s.value; t.dataset.asc = "0"; apply(t); });
       (t.closest(".tblw") || t).before(s); t._col = s; }
-    apply(t); });
+    ordena(t); }
   document.addEventListener("click", ev => {
     const th = ev.target.closest("table.sortt th[data-k]");
     if (th) { const t = th.closest("table"); const k = +th.dataset.k; t.dataset.asc = (+t.dataset.key === k && t.dataset.asc !== "1") ? "1" : "0"; t.dataset.key = k; apply(t); return; }
@@ -9538,8 +9540,8 @@ document.addEventListener("click", ev => {
       if (!abre) m.closest(".st-sec").scrollIntoView({block: "start"}); }
   });
   document.addEventListener("change", ev => { const s = ev.target.closest(".st-team"); if (s) apply(s.closest(".st-sec").querySelector("table.sortt")); });
-  fijar(); addEventListener("resize", fijar);
-  if (window.ResizeObserver) { let av = 0; const ro = new ResizeObserver(() => { cancelAnimationFrame(av); av = requestAnimationFrame(fijar); });
+  alista(); fijar(); addEventListener("resize", fijar);
+  if (window.ResizeObserver) { let av = 0; const ro = new ResizeObserver(() => { alista(); cancelAnimationFrame(av); av = requestAnimationFrame(fijar); });
     document.querySelectorAll(".tblw").forEach(w => { if (w.querySelector("table.sortt")) ro.observe(w); }); }
 })();
 </script>
@@ -9775,7 +9777,7 @@ JS = r"""
         const el = document.getElementById(id); const host = el && el.closest(".view"); if (host) v = host.dataset.view;
       }
       if (volver && s.v) v = s.v;
-      window.__lastView = v;
+      window.__lastView = v; document.documentElement.dataset.v = v;
       views.forEach(x => { x.hidden = x.dataset.view !== v; });
       tabs(v);
       if (volver) restaura(s, null);

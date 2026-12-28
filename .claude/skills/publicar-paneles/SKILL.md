@@ -49,7 +49,7 @@ cada fichero a una carpeta **nueva** del scratchpad (`mkdir -p` y `cp`; nunca `r
 
 | Panel | Fichero | Artifact | files |
 |---|---|---|---|
-| Primera | `reports/panel.html` | https://claude.ai/artifact/6BRH3UBEVrzesHpeF8CBYd | `archivo/<temporada>.json` ← `reports/archivo/<temporada>.json`, `archivo/indice.json` ← `reports/archivo/indice.json`, `jugadores/<temporada>.json` ← `reports/jugadores/<temporada>.json`, `onces/<temporada>.json` ← `reports/onces/<temporada>.json`, `tiros/<temporada>.json` ← `reports/tiros/<temporada>.json` (el mapa de tiros, 17/12/2026), `tacto/*` ← `reports/tacto/*` |
+| Primera | `reports/panel.html` | https://claude.ai/artifact/6BRH3UBEVrzesHpeF8CBYd | `fichas.json` (lo hace `envolver.py --aparte`, ver abajo), `archivo/<temporada>.json` ← `reports/archivo/<temporada>.json`, `archivo/indice.json` ← `reports/archivo/indice.json`, `jugadores/<temporada>.json` ← `reports/jugadores/<temporada>.json`, `onces/<temporada>.json` ← `reports/onces/<temporada>.json`, `tiros/<temporada>.json` ← `reports/tiros/<temporada>.json` (el mapa de tiros, 17/12/2026), `tacto/*` ← `reports/tacto/*` |
 | Segunda | `reports/segunda/panel.html` | https://claude.ai/artifact/8impMVJBH8xbATmmEG8X2u | `fichas.json` (lo hace `envolver.py --aparte`, ver abajo), `archivo/<temporada>.json` ← `reports/segunda/archivo/<temporada>.json`, `archivo/indice.json` ← `reports/segunda/archivo/indice.json`, `jugadores/<temporada>.json` ← `reports/segunda/jugadores/<temporada>.json`, `onces/<temporada>.json` ← `reports/segunda/onces/<temporada>.json`, `tacto/*` ← `reports/segunda/tacto/*` |
 | Quiniela | `reports/quiniela/panel.html` | https://claude.ai/artifact/2n5rtnrdgKVNrygcYhJWQJ | — |
 | Liga F | `reports/ligaf/panel.html` | https://claude.ai/artifact/D2WLo9ErCsoj71wFR5vHpD | cada `fotos/<equipo>.jpg` que nombre la página, desde `data/fotos/` (27 subidas el 23/12/2026), `tacto/*` ← `reports/ligaf/tacto/*` |
@@ -61,10 +61,10 @@ con `python3 -I .claude/skills/publicar-paneles/envolver.py <copia/panel.html>` 
 ni en `interno/segunda`, que ya llevan doctype). Se manda como `index.html`, con `base_version` de `get_artifact` y, si `read` no es `owner`,
 el mismo valor en `shared_live`. Lo que no se nombra se conserva: las fotos y los json solo se mandan si cambian.
 
-**Segunda, siempre con `--aparte`** (26/12/2026): `python3 -I .claude/skills/publicar-paneles/envolver.py --aparte <copia de segunda/panel.html>` deja al lado
+**Primera y Segunda, siempre con `--aparte`** (Segunda desde el 26/12/2026, Primera desde el 28/12): `python3 -I .claude/skills/publicar-paneles/envolver.py --aparte <copia de segunda/panel.html> --aparte <copia de primera/panel.html>` deja al lado de cada uno
 `index.html` y `fichas.json`, y se suben **los dos juntos**. Con todo en un fichero claude.ai no podía revisar la página y los invitados de fuera de la
-organización veían un error. Si `publish_files` avisa de que un `index.html` «can't be reviewed» en otro panel (Primera es el siguiente en tamaño), se hace
-lo mismo con él. El aviso habla de la versión anterior: para saber si la nueva pasa, se espera un minuto y se vuelve a mandar igual.
+organización veían un error; además, Primera tarda en el móvil unos 4,5 segundos en vez de 7. Si `publish_files` avisa de que un `index.html` «can't be
+reviewed» en otro panel, se hace lo mismo con él. Interno sigue en un solo fichero. El aviso habla de la versión anterior: para saber si la nueva pasa, se espera un minuto y se vuelve a mandar igual.
 
 **`tacto/`** (25/12/2026): los scripts y escudos de las piezas que se tocan (choque de escudos, la liga jornada a jornada). Van también a
 Interno (`tacto/*` de Primera y `segunda/tacto/*` de Segunda). Sin ellos, esos bloques salen como una caja azul vacía.
