@@ -5,24 +5,24 @@ las tesis de las previas, frente a lo que prometíamos. Lo leo antes de cada pre
 Cómo se aprende aquí: un partido suelto enseña poco; lo que se repite en muchos partidos se prueba con la skill
 experimento-motor y, si mejora fuera de muestra, entra en el motor (y en la sección 6 del manual).
 
-**Última revisión:** 2026-12-21 · 1622 puntos de lectura y 488 tesis comprobadas.
-- Lectura en Primera: se cumple un 80,5 % frente a un 80,8 % prometido (846 puntos).
-- Lectura en Segunda: se cumple un 77,8 % frente a un 79,4 % prometido (776 puntos).
+**Última revisión:** 2026-12-28 · 1631 puntos de lectura y 502 tesis comprobadas.
+- Lectura en Primera: se cumple un 80,6 % frente a un 80,8 % prometido (851 puntos).
+- Lectura en Segunda: se cumple un 77,9 % frente a un 79,4 % prometido (780 puntos).
 - Tesis de las previas: se cumplen un 78 % con una confianza media del 75 %.
 
 ## Por qué fallamos (causas apuntadas tras leer crónicas)
 
-199 fallos explicados (199 en las últimas cuatro semanas); 34 % se podían haber visto con lo que se sabía antes del partido.
+200 fallos explicados (175 en las últimas cuatro semanas); 34 % se podían haber visto con lo que se sabía antes del partido.
 
 | Causa | Total | Partidos | Últimas 4 semanas | ¿Previsible? |
 |---|---|---|---|---|
-| El marcador cambió el guion | 66 | 29 | 66 | no |
-| Azar normal | 56 | 39 | 56 | no |
+| El marcador cambió el guion | 66 | 29 | 49 | no |
+| Azar normal | 57 | 40 | 52 | no |
 | Nuestra lectura de los datos falló | 29 | 16 | 29 | sí |
-| Hecho que cambia el partido | 19 | 9 | 19 | no |
+| Hecho que cambia el partido | 19 | 9 | 17 | no |
 | El entrenador cambió el plan | 18 | 10 | 18 | sí |
 | Motivación y entorno | 6 | 2 | 6 | sí |
-| Once distinto del habitual | 4 | 3 | 4 | sí |
+| Once distinto del habitual | 4 | 3 | 3 | sí |
 | Decisión arbitral o del VAR | 1 | 1 | 1 | no |
 
 Fallos de **lectura** (lo nuestro; candidatos a probar con experimento-motor):
@@ -38,6 +38,7 @@ Fallos de **lectura** (lo nuestro; candidatos a probar con experimento-motor):
 - 2026-12-06 Girona - Valladolid: El Valladolid tiró 2 veces a puerta en 9 remates, con 0-0 hasta el 50 y 40 minutos por detrás: el marcador no lo explica. Llegaba con 6,7 tiros a puerta por partido en los diez últimos y la defensa del Girona, que concedía casi 14 remates, despejó 31 balones; el cabezazo de Latasa en el 77 iba a puerta y dio en su compañero Torres.
 
 Últimas causas apuntadas:
+- 2026-12-21 Celta B - Eldense · azar: El Celta B tiró 12 veces, dentro de lo esperado, pero cuatro remates los taparon los defensas y solo dos fueron a puerta
 - 2026-12-20 Castellón - Granada · rotaciones: Pacheta sacó un once muy distinto al de la Copa (solo repitieron Dylan y Gambín), con Pascual recuperado: el Granada robó arriba, salió rápido y puso siete tiros entre los palos, con siete paradas de Matthys. La mayoría llegaron con 0-0: Dylan en el primer minuto, Arnaiz en un mano a mano hacia el 15', Gambín, otra vez Dylan antes del descanso y Pascual al empezar la segunda parte; con 1-0, Alcaraz (71') y Bamba al final. La previa avisaba de que el Granada podía guardar a sus titulares para la Liga.
 - 2026-12-20 Castellón - Granada · azar: El Castellón remató 14 veces y solo el penalti de Suero (60') fue entre los palos; Alberto Flores no hizo ninguna parada. En los primeros diez minutos Lucas Alcázar falló un remate muy claro tras un córner y Raúl Sánchez y Suero tiraron fuera; luego el Granada cerró los espacios y el Castellón dominó sin encontrar huecos.
 - 2026-12-20 Castellón - Granada · planteamiento: El Castellón tuvo el 69,9 % con 0-0 hasta el penalti del 60' (el cálculo dice que no es el marcador). Tras los diez primeros minutos el Granada ajustó sus líneas para protegerse del juego de toque del Castellón y buscó robar y salir rápido; fuera de casa ya se había quedado en el 47 % o menos en seis de sus nueve partidos, y el Castellón pasó del 64 % en cuatro de sus ocho en Castalia.
@@ -49,7 +50,6 @@ Fallos de **lectura** (lo nuestro; candidatos a probar con experimento-motor):
 - 2026-12-20 Andorra - Cádiz · azar: Un solo gol, el de Lautaro de León en el 64' tras un despeje fallido de Kovacevic. El Andorra remató 18 veces y cuatro a puerta: Hugo López dio en el larguero al poco de empezar la segunda parte, Sidibe la mandó alta solo ante David Gil en el 58' y David Gil evitó el 2-0 al final. El Cádiz, muy replegado hasta el 1-0, tiró una sola vez entre los palos.
 - 2026-12-20 Albacete - Mallorca · azar: Un solo tiro entre los palos en diez remates, el penalti de Agus Medina en el 87'. Con 0-1, Higinio remató desviado un pase de Bernabéu al empezar la segunda parte y Álex Rubio no acertó en el 55' con el balón franco que le dejó Bernabéu
 - 2026-12-20 Rayo Vallecano - Málaga · marcador: El Rayo sacó 12 córners, su máximo de la temporada y más del doble de su media; siete llegaron con 3-1, con el Málaga volcado y el Rayo saliendo a la contra. Tres de sus cinco remates a balón parado fueron después del 52' (54', 73' y 81'); hasta entonces llevaba dos.
-- 2026-12-20 Rayo Vallecano - Málaga · arbitro: Partido de muy pocas faltas: 13 entre los dos y seis del Rayo, su cifra más baja de la temporada y la mitad de su media. Arbitró Cordero Vega, que pita unas 21 faltas por partido en sus otros diez de esta Liga, por casi 25 de media en la liga; y desde el 3-1 del 52' el Rayo se replegó.
 
 ## Lo que dicen fuera (pronósticos apuntados antes del partido)
 
@@ -76,7 +76,7 @@ sirve: lo que para antes de publicar y lo que llega a publicarse, frente a las p
 ### Primera
 
 Revisiones pasadas: 79 (partidos: 28). 3474 afirmaciones comprobadas (44 por revisión), 51 falsas y 22 sin fuente paradas antes de publicar.
-Crónicas: 36 revisiones, 1365 afirmaciones comprobadas y 8 paradas antes de publicar.
+Crónicas: 38 revisiones, 1425 afirmaciones comprobadas y 8 paradas antes de publicar.
 
 Errores de hecho que llegaron a publicarse (bajas dadas a quien estaba en la lista oficial, más los apuntados a mano):
 - Con revisión: 3 errores publicados en 2 de 28 previas.
@@ -105,7 +105,7 @@ Lo último que paró el revisor:
 ### Segunda
 
 Revisiones pasadas: 81 (partidos: 34). 3122 afirmaciones comprobadas (39 por revisión), 70 falsas y 33 sin fuente paradas antes de publicar.
-Crónicas: 44 revisiones, 1554 afirmaciones comprobadas y 13 paradas antes de publicar.
+Crónicas: 52 revisiones, 1772 afirmaciones comprobadas y 13 paradas antes de publicar.
 
 Errores de hecho que llegaron a publicarse (bajas dadas a quien estaba en la lista oficial, más los apuntados a mano):
 - Con revisión: 3 errores publicados en 2 de 34 previas.
@@ -130,13 +130,10 @@ Lo último que paró el revisor:
 - 2026-27_Tenerife_RealOviedo · falso (once): Sin Carlos Domínguez, sancionado, el Oviedo pierde a un fijo de su once en las últimas semanas
 
 ## Para probar (se repite dos semanas o más)
-- Segunda · fallos por lectura (nuestra lectura de los datos falló): 17 fallos en 9 partidos en las últimas 4 semanas. Ejemplo: Albacete - Mallorca, El Mallorca remató 16 veces, seis a puerta, y el Albacete diez, aunque el Albacete fue por detrás del 24' al 87' y tuvo el 57 % del balón: el marcador empujaba al revés. La zaga visitante, con Valjent titular pese a ser duda, aguantó, y el Albacete llegó con mucha gente pero con poca claridad en el último pase · desde 2026-12-07 (5 semanas) · `causa|Segunda|lectura`
-- Primera · fallos por lectura (nuestra lectura de los datos falló): 12 fallos en 7 partidos en las últimas 4 semanas. Ejemplo: Getafe - Levante, Cinco remates del Levante con el 0-0 hasta el 90+1', tres de ellos desde fuera del área. Fuera de casa solo había llegado a diez remates en cuatro de sus ocho salidas (8,6 de media, frente a 17,5 en casa); la tesis se apoyaba en una media que mezclaba casa y fuera. · desde 2026-12-07 (5 semanas) · `causa|Primera|lectura`
-- Primera · fallos por planteamiento (el entrenador cambió el plan): 8 fallos en 5 partidos en las últimas 4 semanas. Ejemplo: Deportivo - Real Madrid, El Madrid remató 14 veces, una menos de la línea. El Dépor no se encerró como ante el Athletic: presionó la salida, tuvo el balón a ratos y en la primera parte remató ocho veces por seis del Madrid, que con Camavinga amonestado en el 13' perdió el centro del campo hasta la entrada de Bernardo Silva en el descanso. Por delante desde el 20', el Madrid remató diez veces en los 74 minutos que fue ganando, por debajo de lo que suele cuando gana (16,3 cada 90). Hidalgo había dicho antes del partido que contra el Madrid no se podía dedicar solo a defender; la previa se selló el 17/12, antes de esas palabras. · desde 2026-12-07 (5 semanas) · `causa|Primera|planteamiento`
-- Segunda · fallos por planteamiento (el entrenador cambió el plan): 10 fallos en 5 partidos en las últimas 4 semanas. Ejemplo: Castellón - Granada, El Castellón tuvo el 69,9 % con 0-0 hasta el penalti del 60' (el cálculo dice que no es el marcador). Tras los diez primeros minutos el Granada ajustó sus líneas para protegerse del juego de toque del Castellón y buscó robar y salir rápido; fuera de casa ya se había quedado en el 47 % o menos en seis de sus nueve partidos, y el Castellón pasó del 64 % en cuatro de sus ocho en Castalia. · desde 2026-12-07 (5 semanas) · `causa|Segunda|planteamiento`
-
-## Nuevos esta semana
-- Tesis sobre «tiros_puerta_local»: se cumplen un 60 % (decíamos 81 %, 15 tesis) · desde 2026-12-21 (1 semanas) · `tesis|stat|tiros_puerta_local`
+- Segunda · fallos por lectura (nuestra lectura de los datos falló): 17 fallos en 9 partidos en las últimas 4 semanas. Ejemplo: Albacete - Mallorca, El Mallorca remató 16 veces, seis a puerta, y el Albacete diez, aunque el Albacete fue por detrás del 24' al 87' y tuvo el 57 % del balón: el marcador empujaba al revés. La zaga visitante, con Valjent titular pese a ser duda, aguantó, y el Albacete llegó con mucha gente pero con poca claridad en el último pase · desde 2026-12-07 (6 semanas) · `causa|Segunda|lectura`
+- Primera · fallos por lectura (nuestra lectura de los datos falló): 12 fallos en 7 partidos en las últimas 4 semanas. Ejemplo: Getafe - Levante, Cinco remates del Levante con el 0-0 hasta el 90+1', tres de ellos desde fuera del área. Fuera de casa solo había llegado a diez remates en cuatro de sus ocho salidas (8,6 de media, frente a 17,5 en casa); la tesis se apoyaba en una media que mezclaba casa y fuera. · desde 2026-12-07 (6 semanas) · `causa|Primera|lectura`
+- Primera · fallos por planteamiento (el entrenador cambió el plan): 8 fallos en 5 partidos en las últimas 4 semanas. Ejemplo: Deportivo - Real Madrid, El Madrid remató 14 veces, una menos de la línea. El Dépor no se encerró como ante el Athletic: presionó la salida, tuvo el balón a ratos y en la primera parte remató ocho veces por seis del Madrid, que con Camavinga amonestado en el 13' perdió el centro del campo hasta la entrada de Bernardo Silva en el descanso. Por delante desde el 20', el Madrid remató diez veces en los 74 minutos que fue ganando, por debajo de lo que suele cuando gana (16,3 cada 90). Hidalgo había dicho antes del partido que contra el Madrid no se podía dedicar solo a defender; la previa se selló el 17/12, antes de esas palabras. · desde 2026-12-07 (6 semanas) · `causa|Primera|planteamiento`
+- Segunda · fallos por planteamiento (el entrenador cambió el plan): 10 fallos en 5 partidos en las últimas 4 semanas. Ejemplo: Castellón - Granada, El Castellón tuvo el 69,9 % con 0-0 hasta el penalti del 60' (el cálculo dice que no es el marcador). Tras los diez primeros minutos el Granada ajustó sus líneas para protegerse del juego de toque del Castellón y buscó robar y salir rápido; fuera de casa ya se había quedado en el 47 % o menos en seis de sus nueve partidos, y el Castellón pasó del 64 % en cuatro de sus ocho en Castalia. · desde 2026-12-07 (6 semanas) · `causa|Segunda|planteamiento`
 
 ## Probados y adoptados
 - lectura|faltas-presion · desde 2026-12-08 (0 semanas) · Faltas bien leídas (una vez y con ubicación), K_PRESION 50 y presión acercada a la media (peso 0,3): error del % previsto −4,1 % en 2022-24 y 2024-26; lo cumplido a 1-2 puntos de lo previsto (antes 6-7 por debajo) · `lectura|faltas-presion`
@@ -151,6 +148,7 @@ Lo último que paró el revisor:
 - modelo|corners-fuerza-por-equipo · desde 2026-12-22 (0 semanas) · Solo Primera, 22/12/2026: córners con la fuerza de ataque y defensa de cada equipo (Poisson, peso 0,5, vida 365 días). ECM −1,9 % en 2015-19 y −1,2 % en 2019-22, sin usar antes; el primer intento (2022-26) falló la calibración en su lectura más estricta. En Segunda, para probar con los partidos que quedan de 2026-27. · `modelo|corners-fuerza-por-equipo`
 
 ## Probados y descartados
+- Tesis sobre «tiros_puerta_local»: se cumplen un 56 % (decíamos 81 %, 16 tesis) · desde 2026-12-21 (2 semanas) · Con el histórico no hay sesgo: líneas de «más de N» tiros a puerta del local entre el 75 y el 92 %, una por partido. Primera promete 81,8 y cumple 84,6 (2022-24), 81,2 y 84,7 (2024-26); Segunda 81,1 y 81,8, 82,2 y 83,4; 2026-27, 81,9 y 82,6, y 82,0 y 81,8. Las 16 tesis de la racha son muestra corta (28/12/2026). · `tesis|stat|tiros_puerta_local`
 - lectura|posesion-extremos · desde 2026-12-02 (0 semanas) · Estirar la posesión en choques extremos: Primera −0,6/+0,6 %, Segunda +0,6/−0,5 % de error absoluto fuera de muestra (la real se va 1-1,6 puntos más lejos en los partidos más desequilibrados, pero es ruido frente al error típico de 6,5) · `lectura|posesion-extremos`
 - lectura|estirar-tiros · desde 2026-12-08 (0 semanas) · Estirar la previsión de tiros alrededor de la media: Primera −0,29/−0,15 %, Segunda +0,06/−0,25 % de error cuadrático fuera de muestra (umbral −0,5 % en las cuatro celdas) · `lectura|estirar-tiros`
 - lectura|tiros-titulares-ausentes · desde 2026-12-08 (0 semanas) · Rebajar los tiros por los titulares que no salen: sin efecto (α entre −0,05 y +0,02; error ±0,1 %) en las dos ligas y los dos periodos; el equipo tira lo mismo sin ellos · `lectura|tiros-titulares-ausentes`

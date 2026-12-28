@@ -19,9 +19,9 @@
   },
   "causa|Primera|lectura": {
    "primera_vez": "2026-12-07",
-   "semanas": 5,
+   "semanas": 6,
    "estado": "para probar",
-   "ultima_vez": "2026-12-21",
+   "ultima_vez": "2026-12-28",
    "texto": "Primera · fallos por lectura (nuestra lectura de los datos falló): 12 fallos en 7 partidos en las últimas 4 semanas. Ejemplo: Getafe - Levante, Cinco remates del Levante con el 0-0 hasta el 90+1', tres de ellos desde fuera del área. Fuera de casa solo había llegado a diez remates en cuatro de sus ocho salidas (8,6 de media, frente a 17,5 en casa); la tesis se apoyaba en una media que mezclaba casa y fuera.",
    "z": 7.0,
    "n": 7,
@@ -29,9 +29,9 @@
   },
   "causa|Primera|planteamiento": {
    "primera_vez": "2026-12-07",
-   "semanas": 5,
+   "semanas": 6,
    "estado": "para probar",
-   "ultima_vez": "2026-12-21",
+   "ultima_vez": "2026-12-28",
    "texto": "Primera · fallos por planteamiento (el entrenador cambió el plan): 8 fallos en 5 partidos en las últimas 4 semanas. Ejemplo: Deportivo - Real Madrid, El Madrid remató 14 veces, una menos de la línea. El Dépor no se encerró como ante el Athletic: presionó la salida, tuvo el balón a ratos y en la primera parte remató ocho veces por seis del Madrid, que con Camavinga amonestado en el 13' perdió el centro del campo hasta la entrada de Bernardo Silva en el descanso. Por delante desde el 20', el Madrid remató diez veces en los 74 minutos que fue ganando, por debajo de lo que suele cuando gana (16,3 cada 90). Hidalgo había dicho antes del partido que contra el Madrid no se podía dedicar solo a defender; la previa se selló el 17/12, antes de esas palabras.",
    "z": 5.0,
    "n": 5,
@@ -39,9 +39,9 @@
   },
   "causa|Segunda|lectura": {
    "primera_vez": "2026-12-07",
-   "semanas": 5,
+   "semanas": 6,
    "estado": "para probar",
-   "ultima_vez": "2026-12-21",
+   "ultima_vez": "2026-12-28",
    "texto": "Segunda · fallos por lectura (nuestra lectura de los datos falló): 17 fallos en 9 partidos en las últimas 4 semanas. Ejemplo: Albacete - Mallorca, El Mallorca remató 16 veces, seis a puerta, y el Albacete diez, aunque el Albacete fue por detrás del 24' al 87' y tuvo el 57 % del balón: el marcador empujaba al revés. La zaga visitante, con Valjent titular pese a ser duda, aguantó, y el Albacete llegó con mucha gente pero con poca claridad en el último pase",
    "z": 9.0,
    "n": 9,
@@ -49,9 +49,9 @@
   },
   "causa|Segunda|planteamiento": {
    "primera_vez": "2026-12-07",
-   "semanas": 5,
+   "semanas": 6,
    "estado": "para probar",
-   "ultima_vez": "2026-12-21",
+   "ultima_vez": "2026-12-28",
    "texto": "Segunda · fallos por planteamiento (el entrenador cambió el plan): 10 fallos en 5 partidos en las últimas 4 semanas. Ejemplo: Castellón - Granada, El Castellón tuvo el 69,9 % con 0-0 hasta el penalti del 60' (el cálculo dice que no es el marcador). Tras los diez primeros minutos el Granada ajustó sus líneas para protegerse del juego de toque del Castellón y buscó robar y salir rápido; fuera de casa ya se había quedado en el 47 % o menos en seis de sus nueve partidos, y el Castellón pasó del 64 % en cuatro de sus ocho en Castalia.",
    "z": 5.0,
    "n": 5,
@@ -401,13 +401,15 @@
   },
   "tesis|stat|tiros_puerta_local": {
    "primera_vez": "2026-12-21",
-   "semanas": 1,
-   "estado": "nuevo",
-   "ultima_vez": "2026-12-21",
-   "texto": "Tesis sobre «tiros_puerta_local»: se cumplen un 60 % (decíamos 81 %, 15 tesis)",
-   "z": -2.1,
-   "n": 15,
-   "tipo": "tesis"
+   "semanas": 2,
+   "estado": "descartado",
+   "ultima_vez": "2026-12-28",
+   "texto": "Tesis sobre «tiros_puerta_local»: se cumplen un 56 % (decíamos 81 %, 16 tesis)",
+   "z": -2.6,
+   "n": 16,
+   "tipo": "tesis",
+   "nota": "Con el histórico no hay sesgo: líneas de «más de N» tiros a puerta del local entre el 75 y el 92 %, una por partido. Primera promete 81,8 y cumple 84,6 (2022-24), 81,2 y 84,7 (2024-26); Segunda 81,1 y 81,8, 82,2 y 83,4; 2026-27, 81,9 y 82,6, y 82,0 y 81,8. Las 16 tesis de la racha son muestra corta (28/12/2026).",
+   "probado": "2026-12-28"
   },
   "lectura|campo-por-equipo": {
    "primera_vez": "2026-12-21",
@@ -556,6 +558,28 @@
    "tesis_resumen": {
     "acierto": 0.7807377049180327,
     "confianza": 0.7473360655737703
+   },
+   "patrones": 5
+  },
+  {
+   "fecha": "2026-12-28",
+   "puntos": 1631,
+   "tesis": 502,
+   "lectura": {
+    "Primera": {
+     "n": 851,
+     "real": 0.8061104582843713,
+     "prev": 0.8078899516732244
+    },
+    "Segunda": {
+     "n": 780,
+     "real": 0.7794871794871795,
+     "prev": 0.7936873049706139
+    }
+   },
+   "tesis_resumen": {
+    "acierto": 0.7848605577689243,
+    "confianza": 0.7497211155378486
    },
    "patrones": 5
   }

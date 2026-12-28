@@ -1,11 +1,11 @@
 {
  "jornada": 19,
  "temporada": "2026-27",
- "partidos": 10,
- "con_prediccion_real": 10,
+ "partidos": 11,
+ "con_prediccion_real": 11,
  "resultado": {
   "favorito_gana": 6,
-  "esperado_fav": 4.763372489588362,
+  "esperado_fav": 5.1676855502100665,
   "sorpresas": [
    {
     "partido": "Almería - Valladolid",
@@ -49,6 +49,13 @@
    "z": 2.5
   },
   {
+   "partido": "Burgos - Girona",
+   "stat": "Tarjetas visitante",
+   "esperado": 2.9,
+   "real": 7.0,
+   "z": 2.4
+  },
+  {
    "partido": "Castellón - Granada",
    "stat": "Tiros a puerta local",
    "esperado": 6.1,
@@ -56,135 +63,135 @@
    "z": -2.1
   }
  ],
- "fallos_grandes_esperados": 5.0,
- "fallos_grandes_n": 5,
+ "fallos_grandes_esperados": 5.5,
+ "fallos_grandes_n": 6,
  "sesgos": [
   {
    "stat": "fouls",
    "nombre": "Faltas totales",
-   "jornada": 3.0561607639094865,
-   "temporada": 0.6512002834544719,
-   "n": 207,
-   "t": 1.7480055212675476,
-   "rel": 0.023950538673023967,
+   "jornada": 2.6035916271097643,
+   "temporada": 0.6388286487220586,
+   "n": 208,
+   "t": 1.7221421345483179,
+   "rel": 0.023488325050847584,
    "patron": false,
    "vigilar": false
   },
   {
    "stat": "hcards",
    "nombre": "Tarjetas local",
-   "jornada": 0.4162754179756347,
-   "temporada": 0.18005400275748906,
-   "n": 207,
-   "t": 1.662911856837856,
-   "rel": 0.07116503244769153,
+   "jornada": 0.3047022048128735,
+   "temporada": 0.1752891761730072,
+   "n": 208,
+   "t": 1.6251573770144616,
+   "rel": 0.06924480369356384,
    "patron": false,
    "vigilar": false
   },
   {
    "stat": "home_goals",
    "nombre": "Goles local",
-   "jornada": 0.03197116715691863,
-   "temporada": 0.14296224967781362,
-   "n": 207,
-   "t": 1.6428964246213016,
-   "rel": 0.10155282659638286,
+   "jornada": -0.028491676526004452,
+   "temporada": 0.13923108447092397,
+   "n": 208,
+   "t": 1.6062766409608114,
+   "rel": 0.0988263446969386,
    "patron": false,
    "vigilar": false
   },
   {
    "stat": "acards",
    "nombre": "Tarjetas visitante",
-   "jornada": -0.5804307395980265,
-   "temporada": 0.13500583859074827,
-   "n": 207,
-   "t": 1.2085642818824003,
-   "rel": 0.04665058295086917,
+   "jornada": -0.3558671404954233,
+   "temporada": 0.14344219922507456,
+   "n": 208,
+   "t": 1.2812770024488358,
+   "rel": 0.049547924354421125,
    "patron": false,
    "vigilar": false
   },
   {
    "stat": "as",
    "nombre": "Tiros visitante",
-   "jornada": -0.4618538812070481,
-   "temporada": 0.29408641343331654,
-   "n": 207,
-   "t": 0.9445168693161606,
-   "rel": 0.02626084050226438,
+   "jornada": -0.12798031168808469,
+   "temporada": 0.30810886040479846,
+   "n": 208,
+   "t": 0.9933281823701594,
+   "rel": 0.027506019814286735,
    "patron": false,
    "vigilar": false
   },
   {
    "stat": "hs",
    "nombre": "Tiros local",
-   "jornada": -1.3175679039257193,
-   "temporada": 0.29562737980684256,
-   "n": 207,
-   "t": 0.8216490922260894,
-   "rel": 0.020640434999143607,
-   "patron": false,
-   "vigilar": false
-  },
-  {
-   "stat": "hst",
-   "nombre": "Tiros a puerta local",
-   "jornada": -1.6857649529774335,
-   "temporada": 0.11092449997633566,
-   "n": 207,
-   "t": 0.6612767506264369,
-   "rel": 0.023075859406184295,
+   "jornada": -1.3105412589343655,
+   "temporada": 0.2882432346682481,
+   "n": 208,
+   "t": 0.8048344838911894,
+   "rel": 0.02013219565634062,
    "patron": false,
    "vigilar": false
   },
   {
    "stat": "away_goals",
    "nombre": "Goles visitante",
-   "jornada": -0.13343513558249578,
-   "temporada": 0.0410922288873931,
-   "n": 207,
-   "t": 0.5766924340757107,
-   "rel": 0.0377220450509511,
+   "jornada": 0.03934503405199914,
+   "temporada": 0.049390567836958235,
+   "n": 208,
+   "t": 0.6917880843902972,
+   "rel": 0.045311096160211964,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hst",
+   "nombre": "Tiros a puerta local",
+   "jornada": -1.7586103245910543,
+   "temporada": 0.09843417045372224,
+   "n": 208,
+   "t": 0.5880137124518641,
+   "rel": 0.02048402317926373,
    "patron": false,
    "vigilar": false
   },
   {
    "stat": "ac",
    "nombre": "Córners visitante",
-   "jornada": -0.7684991055127646,
-   "temporada": 0.07774029701583052,
-   "n": 207,
-   "t": 0.4846717876315164,
-   "rel": 0.018627268158683617,
+   "jornada": -0.7499939498360252,
+   "temporada": 0.07465047639042452,
+   "n": 208,
+   "t": 0.46757452284564716,
+   "rel": 0.01787885684020279,
    "patron": false,
    "vigilar": false
   },
   {
    "stat": "hc",
    "nombre": "Córners local",
-   "jornada": 0.030648624995748275,
-   "temporada": -0.013272141816076742,
-   "n": 207,
-   "t": -0.06539335672145313,
-   "rel": -0.002502701006368197,
+   "jornada": -0.3536843281450274,
+   "temporada": -0.03338628468981084,
+   "n": 208,
+   "t": -0.16584584316284703,
+   "rel": -0.006296190041693869,
    "patron": false,
    "vigilar": false
   },
   {
    "stat": "ast",
    "nombre": "Tiros a puerta visitante",
-   "jornada": 0.3718748139495462,
-   "temporada": 0.0013179018311763931,
-   "n": 207,
-   "t": 0.00913495381693317,
-   "rel": 0.00035167734359541324,
+   "jornada": 0.33315118774036745,
+   "temporada": 0.001051541368760065,
+   "n": 208,
+   "t": 0.0073239769281886165,
+   "rel": 0.00028048968407103363,
    "patron": false,
    "vigilar": false
   }
  ],
  "tesis": {
-  "n": 69,
-  "aciertos": 54,
-  "esperado": 56.39999999999999,
+  "n": 76,
+  "aciertos": 60,
+  "esperado": 62.23,
   "falladas_confianza_alta": [
    {
     "partido": "Albacete - Mallorca",
@@ -227,6 +234,12 @@
     "tesis": "El Granada no pasará de 4 tiros a puerta ante una defensa que concede menos de nueve remates por partido.",
     "confianza": 0.85,
     "real": 7.0
+   },
+   {
+    "partido": "Celta B - Eldense",
+    "tesis": "El Celta B pondrá al menos 3 tiros entre los palos.",
+    "confianza": 0.8,
+    "real": 2.0
    },
    {
     "partido": "Real Sociedad B - Córdoba",
@@ -279,10 +292,10 @@
   ]
  },
  "conclusiones": [
-  "Favorito: ganó 6 de 10 (lo esperable era 4.8).",
-  "Fallos grandes en estadísticas (|z| ≥ 2): 5, frente a 5.0 esperables por azar.",
-  "Ningún sesgo de temporada es significativo: los fallos de la jornada son compatibles con el azar. El más marcado, faltas totales (+0.65 por partido, t = 1.7, 207 partidos).",
-  "Tesis: 54 de 69 (esperado 56.4); 15 falladas con confianza ≥ 75 %."
+  "Favorito: ganó 6 de 11 (lo esperable era 5.2).",
+  "Fallos grandes en estadísticas (|z| ≥ 2): 6, frente a 5.5 esperables por azar.",
+  "Ningún sesgo de temporada es significativo: los fallos de la jornada son compatibles con el azar. El más marcado, faltas totales (+0.64 por partido, t = 1.7, 208 partidos).",
+  "Tesis: 60 de 76 (esperado 62.2); 16 falladas con confianza ≥ 75 %."
  ],
- "creado": "2026-12-21T09:25:24.126221+00:00"
+ "creado": "2026-12-28T08:53:06.359229+00:00"
 }
