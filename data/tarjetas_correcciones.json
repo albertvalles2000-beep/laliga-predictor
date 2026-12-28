@@ -14,5 +14,13 @@
   "ajuste": -1,
   "motivo": "La ficha oficial de LaLiga le da 3 amarillas; la de Getafe (minuto 77) solo consta en ESPN",
   "fuente": "https://www.laliga.com/jugador/castrin"
+ },
+ {
+  "equipo": "Sevilla",
+  "jugador": "Isaac Romero",
+  "fecha": "2026-10-26",
+  "ajuste": -1,
+  "motivo": "La amarilla ante Osasuna no consta en el acta; el acta de la jornada 17 lo amonesta sin ciclo cumplido, así que lleva cuatro",
+  "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf"
  }
 ]

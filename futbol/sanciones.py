@@ -38,7 +38,7 @@ def status(matches: pd.DataFrame | None = None, ps: pd.DataFrame | None = None) 
     if ps is None or ps.empty:
         return {}
     season = matches[matches.played].season.max()
-    played = matches[matches.played & (matches.season == season)][["match_id", "date", "home", "away"]]
+    played = matches[matches.played & (matches.season == season)][["match_id", "date", "matchday", "home", "away"]]
     p = ps[ps.match_id.isin(set(played.match_id))].merge(played[["match_id", "date"]], on="match_id")
     if p.empty:
         return {}
@@ -73,6 +73,8 @@ def status(matches: pd.DataFrame | None = None, ps: pd.DataFrame | None = None) 
     p = u
     p["acum"] = p.groupby(["team", "player"]).am.cumsum()
     out = {}
+    jorn = dict(zip(played.match_id, played.matchday))
+    equipos = sorted(set(played.home) | set(played.away))
     for team, g in p.groupby("team"):
         last_mid = played[(played.home == team) | (played.away == team)].sort_values("date").match_id.iloc[-1]
         last = g[g.match_id == last_mid]
@@ -86,8 +88,21 @@ def status(matches: pd.DataFrame | None = None, ps: pd.DataFrame | None = None) 
             elif x.am > 0 and x.acum % 5 == 0:
                 susp.append({"jugador": x.player, "motivo": f"ciclo de amarillas ({int(x.acum)}.ª)", "titularidades": float(usage.get(x.player, 0)),
                              "pos": pos.get(x.player)})
+        # con el acta de esa jornada ya publicada, el ciclo lo dice ella y no nuestro recuento (28/12/2026)
+        try:
+            from . import actas
+            oficial = actas.ciclo(team, jorn.get(last_mid), equipos, sorted(g.player.dropna().unique()))
+        except Exception:
+            oficial = None
+        de_mas = set()
+        if oficial is not None:
+            de_mas = {s["jugador"] for s in susp if s["motivo"].startswith("ciclo") and s["jugador"] not in oficial}
+            susp = [s for s in susp if s["jugador"] not in de_mas]
+            for pl in sorted(oficial - {s["jugador"] for s in susp}):
+                susp.append({"jugador": pl, "motivo": "ciclo de amarillas", "titularidades": float(usage.get(pl, 0)), "pos": pos.get(pl)})
         tot = g.groupby("player").am.sum()
         for pl, a in tot.items():
+            a = a - 1 if pl in de_mas else a
             if a % 5 == 4 and pl not in {s["jugador"] for s in susp}:
                 warn.append({"jugador": pl, "amarillas": int(a), "titularidades": float(usage.get(pl, 0))})
         out[team] = {"sancionados": susp, "apercibidos": sorted(warn, key=lambda w: -w["titularidades"])}

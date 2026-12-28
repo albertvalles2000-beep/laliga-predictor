@@ -396,7 +396,8 @@
       "https://www.canarias7.es/deportes/ud-las-palmas/sanchez-frena-euforia-ambicion-hablamos-ascenso-ganar-20261205102406-nt.html",
       "https://www.eldiario.es/canariasahora/Deportes/futbol/sandro-ramirez-rafa-cruz-24-convocados-sabadell-palmas_1_13747956.html"
     ],
-    "motivo": "Meniscopatía de la rodilla izquierda; tratamiento conservador"
+    "motivo": "Meniscopatía de la rodilla izquierda; tratamiento conservador",
+    "hasta": "2027-01-02"
   },
   {
     "equipo": "Valladolid",
@@ -456,7 +457,8 @@
       "https://www.infobae.com/espana/agencias/2026/12/19/el-leganes-viaja-a-terreno-maldito-ante-un-sporting-que-trata-de-cortar-su-mala-racha/",
       "https://www.soysportinguista.com/2026/12/el-dia-dia-del-sporting-previa-del_01312527705.html"
     ],
-    "motivo": "Luxación del hombro derecho; operado"
+    "motivo": "Luxación del hombro derecho; operado",
+    "hasta": "2027-01-02"
   },
   {
     "equipo": "Córdoba",
@@ -487,5 +489,110 @@
       "https://deporpress.com/a-despedir-el-ano-con-buen-sabor-de-boca-en-el-heliodoro/"
     ],
     "motivo": "Lesión muscular, para más de cuatro semanas"
+  },
+  {
+    "equipo": "Real Sociedad B",
+    "jugador": "Aitor Fraga",
+    "pos": "POR",
+    "importancia": "titular",
+    "desde": "2026-12-28",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J19.pdf?cb=0bf38da5",
+    "motivo": "Sancionado por roja directa",
+    "hasta": "2027-01-02"
+  },
+  {
+    "equipo": "Real Sociedad B",
+    "jugador": "Alex Lebarbier",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-28",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J19.pdf?cb=0bf38da5",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2027-01-02"
+  },
+  {
+    "equipo": "Girona",
+    "jugador": "Paulo Gazzaniga",
+    "pos": "POR",
+    "importancia": "titular",
+    "desde": "2026-12-28",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J19.pdf?cb=0bf38da5",
+    "motivo": "Sancionado dos partidos por roja directa",
+    "hasta": "2027-01-10"
+  },
+  {
+    "equipo": "Girona",
+    "jugador": "Fran Beltrán",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-28",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J19.pdf?cb=0bf38da5",
+    "motivo": "Sancionado por doble amarilla",
+    "hasta": "2027-01-02"
+  },
+  {
+    "equipo": "Valladolid",
+    "jugador": "Iván Alejo",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-28",
+    "fuente": "https://www.realvalladolid.es/noticias/ivan-alejo-baja-contra-el-burgos-cf-por-sancion",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2027-01-02"
+  },
+  {
+    "equipo": "Burgos",
+    "jugador": "Pablo Galdames",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-28",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J19.pdf?cb=0bf38da5",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2027-01-02"
+  },
+  {
+    "equipo": "Burgos",
+    "jugador": "Unai Vencedor",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-28",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J19.pdf?cb=0bf38da5",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2027-01-02"
+  },
+  {
+    "equipo": "Burgos",
+    "jugador": "Álex Lizancos",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-28",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J19.pdf?cb=0bf38da5",
+    "motivo": "Sancionado por roja directa",
+    "hasta": "2027-01-02"
+  },
+  {
+    "equipo": "Almería",
+    "jugador": "Quim Junyent",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-28",
+    "fuente": "https://www.lavozdealmeria.com/ud-almeria/735259/importante-mirarnos-cara-perder.html",
+    "fuentes": [
+      "https://www.lavozdealmeria.com/ud-almeria/735259/importante-mirarnos-cara-perder.html",
+      "https://www.diariodealmeria.es/ud-almeria/almeria-confia-recuperar-quim-mediados_0_2008805623.html",
+      "https://cope.es/emisoras/andalucia/almeria-provincia/almeria/podcast/episodios/08-24h-28-diciembre-2026-herrera-cope-almeria-20261228_3500386.html"
+    ],
+    "motivo": "Rotura muscular en los isquiotibiales",
+    "hasta": "2027-01-10"
+  },
+  {
+    "equipo": "Andorra",
+    "jugador": "Hugo Solozabal",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-28",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J19.pdf?cb=0bf38da5",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2027-01-03"
   }
 ]

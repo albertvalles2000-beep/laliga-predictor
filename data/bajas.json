@@ -86,8 +86,14 @@
     "importancia": "rotacion",
     "desde": "2026-12-07",
     "fuente": "https://www.marca.com/futbol/betis/2026/12/05/lista-pellegrini-visita-metropolitano-cuatro-ausencias.html",
-    "motivo": "Distensión de ligamento; cuatro o cinco semanas",
-    "hasta": "2027-01-01"
+    "motivo": "Distensión de ligamento en la rodilla; vuelta a mediados de enero",
+    "hasta": "2027-01-04",
+    "fuentes": [
+      "https://www.marca.com/futbol/betis/2026/12/05/lista-pellegrini-visita-metropolitano-cuatro-ausencias.html",
+      "https://www.estadiodeportivo.com/futbol/betis/pellegrini-actualiza-el-parte-medico-del-betis-no-recupera-a-nadie-ante-el-athletic-y-confirma-tres-bajas-contra-el-alaves-20261220-552658.html",
+      "https://www.diariodesevilla.es/realbetis/betis-reseteo-mental-fisico-futbolistico_0_2008822730.html",
+      "https://www.jornadaperfecta.com/blog/fornals-estado-j18-real-betis/"
+    ]
   },
   {
     "equipo": "Atlético de Madrid",
@@ -312,8 +318,14 @@
     "importancia": "titular",
     "desde": "2026-12-14",
     "fuente": "https://www.mundodeportivo.com/futbol/betis/20261211/1004261822/pruebas-confirman-lesiones-antony-ceballos.html",
-    "motivo": "Lesión muscular en el isquio derecho; no vuelve este año",
-    "hasta": "2026-12-31"
+    "motivo": "Lesión muscular en el isquio derecho; vuelta a mediados de enero",
+    "hasta": "2027-01-04",
+    "fuentes": [
+      "https://www.mundodeportivo.com/futbol/betis/20261211/1004261822/pruebas-confirman-lesiones-antony-ceballos.html",
+      "https://www.estadiodeportivo.com/futbol/betis/pellegrini-actualiza-el-parte-medico-del-betis-no-recupera-a-nadie-ante-el-athletic-y-confirma-tres-bajas-contra-el-alaves-20261220-552658.html",
+      "https://www.diariodesevilla.es/realbetis/betis-reseteo-mental-fisico-futbolistico_0_2008822730.html",
+      "https://www.jornadaperfecta.com/blog/fornals-estado-j18-real-betis/"
+    ]
   },
   {
     "equipo": "Real Betis",
@@ -322,8 +334,14 @@
     "importancia": "rotacion",
     "desde": "2026-12-14",
     "fuente": "https://www.mundodeportivo.com/futbol/betis/20261211/1004261822/pruebas-confirman-lesiones-antony-ceballos.html",
-    "motivo": "Molestias musculares; no vuelve hasta 2027",
-    "hasta": "2026-12-31"
+    "motivo": "Lesión muscular; vuelta a mediados de enero",
+    "hasta": "2027-01-04",
+    "fuentes": [
+      "https://www.mundodeportivo.com/futbol/betis/20261211/1004261822/pruebas-confirman-lesiones-antony-ceballos.html",
+      "https://www.estadiodeportivo.com/futbol/betis/pellegrini-actualiza-el-parte-medico-del-betis-no-recupera-a-nadie-ante-el-athletic-y-confirma-tres-bajas-contra-el-alaves-20261220-552658.html",
+      "https://www.diariodesevilla.es/realbetis/betis-reseteo-mental-fisico-futbolistico_0_2008822730.html",
+      "https://www.jornadaperfecta.com/blog/fornals-estado-j18-real-betis/"
+    ]
   },
   {
     "equipo": "Real Sociedad",
@@ -472,7 +490,7 @@
       "https://www.futbolfantasy.com/laliga/lesionados"
     ],
     "motivo": "Lesión muscular en el sóleo de la pierna izquierda; de tres a cuatro semanas desde el 14 de diciembre",
-    "hasta": "2027-01-04"
+    "hasta": "2027-01-02"
   },
   {
     "equipo": "Málaga",
@@ -687,7 +705,8 @@
       "https://www.sportaragon.com/futbol-aragon/lesion-sorloth-que-tiene-cuanto-tiempo-estara-baja-que-partidos-pierde/20261127131639163751.html",
       "https://www.comuniate.com/noticias/39366/sorloth-vuelve-a-frenarse-lesion-muscular-cuando-regresa"
     ],
-    "motivo": "Lesión muscular en la pierna derecha; aún no ha vuelto con el grupo"
+    "motivo": "Lesión muscular en la pierna derecha; aún no ha vuelto con el grupo",
+    "hasta": "2027-01-01"
   },
   {
     "equipo": "Getafe",
@@ -808,5 +827,74 @@
       "https://dxtcampeon.elidealgallego.com/deportivo/depor/2026-12-22/plaga-de-lesiones-en-la-medular-del-athletic-a-dos-semanas-de-la-visita-del-depor-en-copa-898254.html"
     ],
     "motivo": "Esguince del ligamento lateral interno de la rodilla izquierda"
+  },
+  {
+    "equipo": "Valencia",
+    "jugador": "Jesús Vázquez",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-28",
+    "fuente": "https://www.mundodeportivo.com/futbol/valencia/20261223/1004266380/jesus-vazquez-vuelve-caer-lesionado.html",
+    "fuentes": [
+      "https://www.mundodeportivo.com/futbol/valencia/20261223/1004266380/jesus-vazquez-vuelve-caer-lesionado.html",
+      "https://www.lasprovincias.es/valenciacf/jesus-vazquez-vuelve-lesionar-20261223162920-nt.html",
+      "https://as.com/futbol/primera/solo-sato-saldra-del-valencia-antes-de-la-copa-f202612-n/"
+    ],
+    "motivo": "Rotura muscular en el muslo derecho"
+  },
+  {
+    "equipo": "Sevilla",
+    "jugador": "Lucien Agoumé",
+    "pos": "MED",
+    "importancia": "clave",
+    "desde": "2026-12-28",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf?cb=22e14655",
+    "motivo": "Sancionado un partido por acumulación de amarillas",
+    "hasta": "2027-01-03"
+  },
+  {
+    "equipo": "Getafe",
+    "jugador": "Ramón Terrats",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-28",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf?cb=22e14655",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2027-01-03"
+  },
+  {
+    "equipo": "Getafe",
+    "jugador": "Christantus Uche",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-28",
+    "fuente": "https://www.flashscore.es/noticias/futbol-laliga-getafe-muestra-apoyo-christantus-uche-peor-pronostico/QVDqjVid/",
+    "fuentes": [
+      "https://www.flashscore.es/noticias/futbol-laliga-getafe-muestra-apoyo-christantus-uche-peor-pronostico/QVDqjVid/",
+      "https://www.futbolfantasy.com/laliga/noticias/149247-christantus-uche-operado-con-exito-estara-unos-nueve-meses-de-baja",
+      "https://www.comuniate.com/noticias/37108/uche-dice-adios-a-la-temporada"
+    ],
+    "motivo": "Lesión grave en la rodilla derecha; operado, fuera toda la temporada",
+    "hasta": "2027-04-30"
+  },
+  {
+    "equipo": "Athletic Club",
+    "jugador": "Iñaki Williams",
+    "pos": "DEL",
+    "importancia": "clave",
+    "desde": "2026-12-28",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf?cb=22e14655",
+    "motivo": "Sancionado un partido por la roja directa ante el Betis",
+    "hasta": "2027-01-03"
+  },
+  {
+    "equipo": "Alavés",
+    "jugador": "Abde Rebbach",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-28",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf?cb=22e14655",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2027-01-04"
   }
 ]

@@ -386,6 +386,25 @@ def ajustes() -> list[dict]:
     return _MEM["v"]
 
 
+def ciclo(team: str, jornada, equipos: list[str], plantilla: list[str]) -> set | None:
+    """Quién cumple ciclo de amarillas según el acta de esa jornada (nombres nuestros). None si no hay acta, no trae al
+    equipo o algún nombre no se puede casar: entonces vale el recuento. Con acta, manda ella (Isaac Romero, 28/12/2026)."""
+    try:
+        a = leer(int(jornada))
+    except (TypeError, ValueError):
+        return None
+    if not a or not any(equipo(x["club"], equipos) == team for x in a["amonestados"]):
+        return None
+    out = set()
+    for s in a["suspensiones"]:
+        if "ACUMULACI" in s["seccion"] and equipo(s["club"], equipos) == team:
+            jug = emparejar(s, plantilla)
+            if not jug:
+                return None
+            out.add(jug)
+    return out
+
+
 RESUMEN = DIR / "contraste.json"
 
 

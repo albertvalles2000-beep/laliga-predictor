@@ -32,5 +32,19 @@
     "pid": "334268",
     "puesto": "delantero centro",
     "hasta": "junio de 2029"
+  },
+  {
+    "jugador": "Malcom Adu Ares",
+    "pos": "DEL",
+    "de": "Eibar",
+    "a": "Krasnodar",
+    "tipo": "traspaso",
+    "opcion_compra": "desconocido",
+    "fecha": "2026-12-28",
+    "fuentes": [
+      "https://www.sdeibar.com/noticias/la-sd-eibar-traspasa-a-adu-ares-al-fk-krasnodar"
+    ],
+    "pid": "347412",
+    "puesto": "extremo"
   }
 ]
