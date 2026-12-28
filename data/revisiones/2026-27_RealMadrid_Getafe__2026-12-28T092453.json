@@ -1,0 +1,255 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Madrid tendrá el balón casi todo el partido, el Getafe defenderá cerca de su área y un gol pronto lo dejaría cuesta arriba",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el dossier espera ~68 % de posesión del Madrid"
+    },
+    {
+      "texto": "Al Getafe le quedan los centros, la pelota parada y algún disparo lejano",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor: ocasiones tras centro 26 % (alto), balón parado 1,9 (alto), tiros desde fuera 48 % (muy alto)"
+    },
+    {
+      "texto": "El Getafe todavía no ha marcado fuera de casa en esta Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "data/raw/fd_2627.csv: ocho salidas (Alavés, Osasuna, Betis, Barcelona, Athletic, Villarreal, Espanyol y Real Sociedad), 0 goles"
+    },
+    {
+      "texto": "El Madrid cerró el año con un 0-3 en Riazor",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 20/12 fuera ante Deportivo 3-0"
+    },
+    {
+      "texto": "Lleva cuatro partidos de Liga sin perder, con 13 goles a favor y uno en contra",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 4-0 Real Sociedad, 1-1 Athletic, 5-0 Osasuna, 3-0 Deportivo; antes, 1-2 con el Alavés"
+    },
+    {
+      "texto": "En el Bernabéu ha ganado siete de los ocho partidos de Liga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "data/raw/fd_2627.csv: 7 victorias y la derrota 1-2 con el Alavés; 21 puntos en casa"
+    },
+    {
+      "texto": "Mourinho entrena al Madrid",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, Entrenadores"
+    },
+    {
+      "texto": "Sigue sin Asencio, operado de la tibia",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 27/12: segunda operación en la tibia derecha, vuelta a mediados de febrero"
+    },
+    {
+      "texto": "Huijsen tiene un esguince de rodilla",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 16/12 y parte médico del club del 16/12: esguince del ligamento lateral externo de la rodilla derecha"
+    },
+    {
+      "texto": "Huijsen tiene este partido como objetivo, sin plazo del club",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS, vía futbolfantasy.com/laliga/noticias/158093: su objetivo es reaparecer ante el Getafe el 3 de enero; parte del club del 16/12: «pendiente de evolución», sin plazo"
+    },
+    {
+      "texto": "Rodrygo apura la recuperación de la rotura del cruzado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 28/12 y Marca 28/12: en la recta final de su recuperación tras la rotura del cruzado"
+    },
+    {
+      "texto": "Diomande le ha quitado a Vinicius la banda izquierda",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Marca 28/12: «Diomande le ha ganado el sitio de manera clara y rotunda»"
+    },
+    {
+      "texto": "Mbappé y Camavinga están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, Sanciones: 4 amarillas cada uno; coincide con player_stats y con betbrothers.es (jornada 18)"
+    },
+    {
+      "texto": "El Getafe ganó 1-0 al Levante con un penalti de Enes Ünal en el descuento",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 90'+1' de penalti"
+    },
+    {
+      "texto": "Antes llevaba cinco partidos de Liga sin marcar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Villarreal, Atlético, Espanyol, Valencia y Real Sociedad; el anterior, 3-1 al Sevilla"
+    },
+    {
+      "texto": "Suma 16 puntos y tiene muy cerca los puestos de descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 16.º con 16; el 18.º, Levante, 13"
+    },
+    {
+      "texto": "Terrats no juega, sancionado por acumulación de amarillas",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF de la jornada 17 (23/12): 1 partido por acumulación de amonestaciones"
+    },
+    {
+      "texto": "Juanmi, baja, operado de la rodilla",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "COPE y Marca 11/12"
+    },
+    {
+      "texto": "Uche, baja, operado de la rodilla",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Flashscore (club: se perderá toda la temporada) y allafrica.com/africasoccer.com, agosto de 2026 (operado)"
+    },
+    {
+      "texto": "Mangala se recupera de una lesión muscular",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "futbolfantasy.com 21/12: sigue recuperándose de una lesión muscular en la pierna izquierda"
+    },
+    {
+      "texto": "Kiko Femenía es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "futbolfantasy.com: «Duda para la jornada 18»; fuera de la lista ante el Levante y pendiente de la vuelta al trabajo (21/12)"
+    },
+    {
+      "texto": "El Getafe venía de siete partidos en 20 días",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: del 30/11 al 20/12, siete partidos"
+    },
+    {
+      "texto": "Recuperó ante el Levante a Carvajal",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "jornadaperfecta.com 20/12 (vuelve a la lista) y player_stats: titular, 66 minutos"
+    },
+    {
+      "texto": "Carvajal, a punto de pisar el Bernabéu por primera vez como rival",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "okdiario.com y defensacentral.com: vuelve al Bernabéu el 3 de enero; fichó por el Getafe en octubre de 2026"
+    },
+    {
+      "texto": "El Getafe acierta el 72 % de sus pases, de los porcentajes más pobres de Primera, y juega mucho en largo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor: 72 % (muy bajo), balón largo 22 % (muy alto)"
+    },
+    {
+      "texto": "El Madrid hace el 86 % de sus faltas en campo rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor, Defensa organizada"
+    },
+    {
+      "texto": "El Madrid saca 7,1 córners por partido y el Getafe concede algo más de cinco",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor: 7,1 y 5,2"
+    },
+    {
+      "texto": "El Getafe no concede muchos tiros, pero son de los más claros de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor: 13,3 tiros (medio), 0,13 de xG por tiro (muy alto)"
+    },
+    {
+      "texto": "Mbappé tira 5,3 veces cada 90 minutos y marca un gol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "player_stats (ESPN), Liga 2026-27: 89 tiros y 17 goles en 1.524 minutos = 5,3 tiros y 1,00 goles por 90"
+    },
+    {
+      "texto": "El Madrid es gran favorito, también para marcar primero, y ese gol suele llegar antes de la media hora",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier del motor, Guion: marca primero el Madrid 85 %; primer gol antes del 30' en el 60 %"
+    },
+    {
+      "texto": "Con ventaja casi nunca suelta el partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor, Guion: gana 9 de cada 10 veces que se adelanta"
+    },
+    {
+      "texto": "El Getafe genera un 15 % más de peligro cuando va perdiendo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor, Guion"
+    },
+    {
+      "texto": "Ha marcado nueve goles en 17 jornadas, menos que nadie",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "data/raw/fd_2627.csv: Getafe 9; el siguiente, Celta, 14"
+    },
+    {
+      "texto": "Si el Getafe se adelanta se cerrará aún más; el 0-0 sería una rareza",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Dossier del motor, Guion: genera un 23 % menos por delante; 0-0 en el 3 %"
+    },
+    {
+      "texto": "Tres o más córners del Madrid al descanso querrán decir que el Getafe no sale de su campo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Getafe ganó 0-1 en el Bernabéu el pasado 2 de marzo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier del motor, Cara a cara: 2026-03-02 Real Madrid 0-1 Getafe"
+    },
+    {
+      "texto": "Con un partido trabado el Madrid tendrá menos llegadas y más prisa",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "En sus 19 últimos partidos de Liga el Madrid ha marcado ocho goles más de los que valían sus ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor: +8,0; recalculado con lectura_tm: 49 goles y 41,0 xG"
+    },
+    {
+      "texto": "El Madrid llega tras dos semanas sin competir",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: último partido el 20/12 (14 días)"
+    },
+    {
+      "texto": "En Riazor ganó con holgura, pero solo remató 14 veces, por debajo de su media",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "data/raw/fd_2627.csv: 14 tiros; media 17,9 en el dossier"
+    },
+    {
+      "texto": "Tesis 1 a 6 (posesión, remates de cabeza y a balón parado, córners, tiros del Getafe, resultado)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; no se apoyan en ningún hecho nuevo"
+    }
+  ],
+  "resumen": "36 afirmaciones de hecho comprobadas, todas correctas; nada que corregir.",
+  "match_id": "2026-27_RealMadrid_Getafe",
+  "clase": "previa",
+  "huella": "eacf4d7fab887daa9162d46fd96d3447ffc691a2929668b254b1391d5c778912",
+  "hecha": "2026-12-28T09:24:53.880319+00:00"
+}

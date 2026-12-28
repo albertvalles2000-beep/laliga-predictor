@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl Cádiz y el Albacete se juegan la permanencia en un partido muy igualado, sin favorito. Ninguno quiere demasiado la pelota y los dos llegarán en una medida parecida, con más córners para el Albacete. Al Cádiz se le han escapado cinco partidos de Liga que iba ganando. El Albacete no ha ganado ningún partido de Liga en el que encajó primero, así que marcar antes valdrá media victoria.\n\n## La actualidad\n\nEl Cádiz está en descenso, con 15 puntos. Lleva cuatro partidos de Liga sin ganar y cerró el año con un 1-0 en Andorra en el que tiró una sola vez a puerta. Antes se había dejado empatar un 2-0 en casa ante el Sabadell y había perdido 4-3 en Burgos en el 90+5', tras adelantarse dos veces. También cayó en la Copa, 2-4 ante el Sporting. Vuelve Álvaro García Pascual, que ha cumplido sanción. No está Tabatadze, con una lesión grave de rodilla desde hace casi un año.\n\nEl Albacete, con 19 puntos, acabó el año fuera del descenso, algo impensable en octubre. Sumó un punto en las diez primeras jornadas y 18 en las nueve siguientes. No pierde en Liga desde el 22 de noviembre y viene de tres empates. Sigue fuera Puertas, con una rotura del cruzado, y Etxeberria confía en recuperar a Jesús Vallejo para este partido.\n\nEn los cuatro últimos partidos de Liga entre los dos ganó siempre el equipo de casa.\n\n## Dónde se decide\n\n**La banda derecha del Cádiz.** Borja Vázquez, extremo de origen, se ha quedado de lateral. Da mucho juego arriba, pero por su lado aparece Bernabeu, que recibe más de dos faltas cada 90 minutos, y a Borja Vázquez le falta una amarilla para la suspensión.\n\n**Los córners.** El Albacete fuerza casi seis por partido, de los que más en Segunda. El Cádiz concede otros tantos en su campo. Es una vía muy clara para los visitantes en un partido de pocas ocasiones limpias.\n\n**Los remates.** Al Cádiz le tiran 15 veces por partido, también en casa. El Albacete tira 12 fuera, con los remates muy repartidos. Se esperan unos 13 por equipo, y la puntería de Izeta puede inclinar la tarde.\n\n## Cómo puede ir\n\nPuede ser un partido con miedo, y el primer gol puede tardar. Quien lo marque dará un paso atrás, porque los dos lo hacen con ventaja, y el Albacete más. El que vaya por detrás tendrá la pelota y tiempo.\n\nEl Cádiz ha marcado primero en siete partidos de Liga y solo ha ganado dos. El Albacete ha perdido ocho de los diez en los que encajó antes. En directo hay que mirar los córners visitantes. Tres o más en la primera parte dirían que el Cádiz está defendiendo demasiado cerca de David Gil.\n\n## Dónde puede fallar\n\nEl Albacete fuera de casa. Solo ha ganado una de sus diez salidas, y la mejoría se ha visto más en el Belmonte. Si el Cádiz arranca fuerte, los visitantes pueden sufrir.\n\nEl banquillo. Agus Medina salió de suplente en los dos últimos partidos de Liga y marcó de penalti en ambos, y en Almería empató otro suplente, Pepe Sánchez. Un partido cerrado puede romperse en la última media hora por gente que no esté en el once.\n\nEl mercado. El Cádiz quiere rehacer la plantilla en enero, y el once del domingo puede traer alguna novedad.\n",
+  "tesis": [
+    {
+      "texto": "El Albacete rematará al menos diez veces ante un Cádiz que concede 15 por partido.",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.78,
+      "p_modelo": 0.7757
+    },
+    {
+      "texto": "El Cádiz también llegará a los diez remates.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.78,
+      "p_modelo": 0.7826
+    },
+    {
+      "texto": "El Albacete sacará al menos tres córners.",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.84,
+      "p_modelo": 0.8395
+    },
+    {
+      "texto": "El Cádiz sacará al menos tres córners.",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.8,
+      "p_modelo": 0.802
+    },
+    {
+      "texto": "Balón repartido: el Cádiz tendrá al menos el 42 % de la posesión.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 42,
+      "confianza": 0.79,
+      "p_modelo": 0.7896
+    },
+    {
+      "texto": "El Albacete pondrá al menos tres tiros entre los palos.",
+      "stat": "tiros_puerta_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.8,
+      "p_modelo": 0.8
+    },
+    {
+      "texto": "Partido tenso: al menos cuatro tarjetas entre los dos.",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.78,
+      "p_modelo": 0.7809
+    }
+  ],
+  "revision": "9d5a904e82a03b7507e1bc49db4c0a503cf3bb5600146e8f8bfdb7be208faa81",
+  "match_id": "2026-27_Cádiz_Albacete",
+  "created_at": "2026-12-28T09:23:25.310451+00:00",
+  "sha256": "fdfca7e1543eb98b6a5b860501e04596c14efc9880adf1cb0878eb40c62d8468"
+}

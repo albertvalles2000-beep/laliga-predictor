@@ -46,5 +46,22 @@
     ],
     "pid": "347412",
     "puesto": "extremo"
+  },
+  {
+    "jugador": "Dominik Prpić",
+    "pos": "DEF",
+    "de": "Oporto",
+    "a": "Levante",
+    "tipo": "cesion",
+    "opcion_compra": "si",
+    "fecha": "2026-12-27",
+    "fuentes": [
+      "https://www.infobae.com/espana/agencias/2026/12/27/el-defensa-croata-dominik-prpic-cedido-al-levante-por-el-oporto/",
+      "https://www.elgoldigital.com/futbol/levante-ud/dominik-prpic-levante-cesion-oporto-central",
+      "https://as.com/futbol/primera/dominik-prpic-refuerza-la-defensa-del-levante-f202612-n/"
+    ],
+    "pid": "345752",
+    "puesto": "central",
+    "hasta": "final de temporada"
   }
 ]

@@ -1,0 +1,357 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Elche debería tener más el balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión 54 % frente a 47 %; posesión esperada del Málaga 42-43 %"
+    },
+    {
+      "texto": "El Málaga deja rematar mucho",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 16,7 tiros por partido, percentil muy alto"
+    },
+    {
+      "texto": "El Elche defiende muy adelantado / juega muy arriba",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: fueras de juego que provoca (línea alta) 3,5, muy alto. Es un indicador indirecto de la altura de la línea"
+    },
+    {
+      "texto": "Coudet, en su primer partido con el Elche",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Málaga Hoy 27/12, https://www.malagahoy.es/malaga_cf/elche-proximo-rival-malaga-cf_0_2008828253.html; Marca 27/12"
+    },
+    {
+      "texto": "Paco López, en el segundo con el Málaga",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Diario Sur 27/12, https://www.diariosur.es/malagacf/malaga-regresa-lunes-entrenamientos-tras-paron-navideno-20261227122416-nt.html: «será solamente su segundo partido»"
+    },
+    {
+      "texto": "El Málaga es último con cinco puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 20.º, 5 puntos en 17"
+    },
+    {
+      "texto": "No ha ganado en las 17 jornadas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 0G 5E 12P"
+    },
+    {
+      "texto": "Siete derrotas seguidas en Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: del 31/10 (Betis) al 20/12 (Rayo); antes, 1-1 en Vitoria el 23/10. Marca 21/12 lo confirma"
+    },
+    {
+      "texto": "En Vallecas perdió 3-2, con dos goles de Niño",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: goles de Niño en el 3' y el 82'"
+    },
+    {
+      "texto": "Remató 17 veces, las mismas que el Rayo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "ESPN, estadística del Rayo - Málaga (401882759): 17 y 17 tiros"
+    },
+    {
+      "texto": "Era el debut de Paco López",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 27/12, https://www.mundodeportivo.com/futbol/malaga/20261227/1004267189/malaga-vuelve-trabajo-lunes-novedad-importante.html"
+    },
+    {
+      "texto": "Paco López quiere asentar un 4-4-2 y apretar más arriba",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Relevo, https://www.relevo.com/futbol/liga-primera/paco-lopez-malaga-entrenador.html: «robe arriba», 1-4-4-2 de cabecera; Diario Sur 21/12, https://www.diariosur.es/malagacf/claves-debut-paco-lopez-entrenador-malaga-20261221174433-nt.html"
+    },
+    {
+      "texto": "Sigue fuera Lobete",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas (parte del club, cruzado); baja hasta abril en FútbolFantasy, lesionados, https://www.futbolfantasy.com/laliga/lesionados"
+    },
+    {
+      "texto": "Sigue fuera Aarón Ochoa",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas (club: operado del menisco); larga duración en Diario Sur 19/12 y lesionado en FútbolFantasy, lesionados, https://www.futbolfantasy.com/laliga/lesionados"
+    },
+    {
+      "texto": "Sigue fuera Rafa Garrido",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas; Mundo Deportivo 27/12, https://www.mundodeportivo.com/futbol/malaga/20261227/1004267189/malaga-vuelve-trabajo-lunes-novedad-importante.html: no estará disponible, en el último tramo de su recuperación"
+    },
+    {
+      "texto": "Dotor se recupera de una lesión muscular",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas (bíceps femoral); Mundo Deportivo 27/12, https://www.mundodeportivo.com/futbol/malaga/20261227/1004267189/malaga-vuelve-trabajo-lunes-novedad-importante.html"
+    },
+    {
+      "texto": "Dani Lorenzo se recupera de una lesión muscular",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas (sóleo); Mundo Deportivo 27/12, https://www.mundodeportivo.com/futbol/malaga/20261227/1004267189/malaga-vuelve-trabajo-lunes-novedad-importante.html. FútbolFantasy lo da de baja hasta mediados de enero"
+    },
+    {
+      "texto": "Paco López confía en tener a alguno",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 27/12, https://www.mundodeportivo.com/futbol/malaga/20261227/1004267189/malaga-vuelve-trabajo-lunes-novedad-importante.html: «espera contar con algunos de los jugadores» lesionados, entre ellos Dotor o Dani Lorenzo"
+    },
+    {
+      "texto": "Calero es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Diario Sur 27/12, https://www.diariosur.es/malagacf/malaga-regresa-lunes-entrenamientos-tras-paron-navideno-20261227122416-nt.html: sustituido ante el Rayo por un problema muscular, posible reaparición; duda para la jornada 18 en FútbolFantasy, lesionados, https://www.futbolfantasy.com/laliga/lesionados"
+    },
+    {
+      "texto": "Puga vuelve tras cumplir su sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 27/12, https://www.mundodeportivo.com/futbol/malaga/20261227/1004267189/malaga-vuelve-trabajo-lunes-novedad-importante.html: «estará ya disponible». También arrastraba molestias físicas. Quinta amarilla en el acta de la jornada 16"
+    },
+    {
+      "texto": "El club ha fichado al lateral izquierdo Akieme",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 27/12, https://www.mundodeportivo.com/futbol/malaga/20261227/1004267189/malaga-vuelve-trabajo-lunes-novedad-importante.html: cedido por el Stade de Reims hasta final de temporada"
+    },
+    {
+      "texto": "Akieme no puede ser inscrito hasta el 2 de enero",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 27/12, https://www.mundodeportivo.com/futbol/malaga/20261227/1004267189/malaga-vuelve-trabajo-lunes-novedad-importante.html y Diario Sur 27/12, https://www.diariosur.es/malagacf/malaga-regresa-lunes-entrenamientos-tras-paron-navideno-20261227122416-nt.html: el mercado se abre el 2 de enero"
+    },
+    {
+      "texto": "Larrubia y Chupete están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: cuatro amarillas cada uno. Actas RFEF y FútbolFantasy lo confirman (Larrubia J2, J6, J7, J11; Chupete J3, J8, J9, J12)"
+    },
+    {
+      "texto": "El Elche suma 12 puntos, también en puestos de descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 19.º con 12; el 17.º tiene 14"
+    },
+    {
+      "texto": "Siete jornadas sin ganar, con dos empates y tres goles",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: del 1/11 al 20/12, 2E 5P y 3 goles a favor; Relevo lo confirma"
+    },
+    {
+      "texto": "Cerró el año con un 2-0 en Vitoria",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Alavés 2-0 Elche, 20/12"
+    },
+    {
+      "texto": "Sin tirar una sola vez en la primera parte de Vitoria",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración de ESPN (401882766): el primer tiro del Elche es de Revivo en el 58'"
+    },
+    {
+      "texto": "Coudet llega con menos de una semana de entrenamientos",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Primera sesión el 28/12 y partido el 3/01; seis días de trabajo según Relevo, https://www.relevo.com/futbol/liga-primera/coudet-elche-estilo-cambios-retos.html"
+    },
+    {
+      "texto": "Recupera a Buonanotte, ya sin sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Málaga Hoy 27/12, https://www.malagahoy.es/malaga_cf/elche-proximo-rival-malaga-cf_0_2008828253.html: cumplidos sus tres partidos"
+    },
+    {
+      "texto": "Recupera a Fede Redondo, ya sin sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Málaga Hoy 27/12, https://www.malagahoy.es/malaga_cf/elche-proximo-rival-malaga-cf_0_2008828253.html: cumplida la sanción por cinco amarillas"
+    },
+    {
+      "texto": "Tiene en duda a Bigas",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Molestias en el bíceps femoral en Vitoria; duda para la jornada 18 en FútbolFantasy, lesionados, https://www.futbolfantasy.com/laliga/lesionados. Alicante Plaza 22/12 espera que entre en la lista, con precaución: https://alicanteplaza.es/alicanteplaza/deportesalicante/coudet-podra-contar-con-bigas-y-lemar-en-malaga"
+    },
+    {
+      "texto": "Tiene en duda a Lemar",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Málaga Hoy 27/12, https://www.malagahoy.es/malaga_cf/elche-proximo-rival-malaga-cf_0_2008828253.html: «podría contar» con él; duda en FútbolFantasy, lesionados, https://www.futbolfantasy.com/laliga/lesionados. Alicante Plaza 22/12: se confía en el alta para La Rosaleda"
+    },
+    {
+      "texto": "Sus dos victorias de esta Liga llegaron fuera, ante el Espanyol y el Rayo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "ESPN: Espanyol 1-3 (18/09) y Rayo 0-3 (24/10); Hechos de referencia: 2G en 17"
+    },
+    {
+      "texto": "El Elche promedia el 54 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 54 % (alto)"
+    },
+    {
+      "texto": "El 41 % de sus tiros sale desde fuera del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde fuera 41 % (alto)"
+    },
+    {
+      "texto": "El Málaga concede casi 17 remates por partido, más que casi todos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 16,7, muy alto; en la temporada (futbol.db) 16,3, solo por detrás del Racing"
+    },
+    {
+      "texto": "El Málaga no suele ir a buscar al rival arriba",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: faltas en campo rival 70 %, muy bajo; PPDA 12,9, medio"
+    },
+    {
+      "texto": "El Elche provoca 3,5 fueras de juego por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 3,5, muy alto"
+    },
+    {
+      "texto": "Niño dispara 3,4 veces cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db, player_stats, Liga 2026-27: 34 tiros en 892 minutos (13 partidos) = 3,43 por 90"
+    },
+    {
+      "texto": "Niño lleva nueve goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db, player_stats, Liga 2026-27: 9 goles (jornadas 5, 8, 9, 10, 11, dos en la 14 y dos en la 17)"
+    },
+    {
+      "texto": "El Málaga es de los que más tiros reciben al contraataque",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1,0 por partido, muy alto"
+    },
+    {
+      "texto": "Las pérdidas del Málaga son un punto débil",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Diario Sur 21/12, https://www.diariosur.es/malagacf/claves-debut-paco-lopez-entrenador-malaga-20261221174433-nt.html: «numerosas pérdidas que derivan en transiciones»"
+    },
+    {
+      "texto": "A Coudet le gustan los ataques rápidos después de robar",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Relevo, https://www.relevo.com/futbol/liga-primera/coudet-elche-estilo-cambios-retos.html: «ataques muy directos tras robar»"
+    },
+    {
+      "texto": "Partido abierto, sin favorito claro y con sitio para el empate",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 31 / 34 / 35"
+    },
+    {
+      "texto": "Quien marque primero gana seis de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 6 de cada 10 para los dos"
+    },
+    {
+      "texto": "El Málaga genera un 21 % menos de peligro cuando va por delante y el Elche aprieta en la misma medida cuando pierde",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 21 % menos y 21 % más"
+    },
+    {
+      "texto": "Una de cada cuatro veces el primer gol no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 26 %"
+    },
+    {
+      "texto": "Coudet prefiere un fútbol más directo, con presión alta y dos delanteros",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Relevo, https://www.relevo.com/futbol/liga-primera/coudet-elche-estilo-cambios-retos.html: presiones altas, ataques directos y «convencido de la doble punta». Su exayudante Graff (AS 25/12) matiza: mucha posesión y salida elaborada"
+    },
+    {
+      "texto": "El Málaga ya tuvo la mitad del balón en Vallecas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "ESPN, estadística del Rayo - Málaga (401882759): 51,5 %"
+    },
+    {
+      "texto": "El Málaga ha encajado bastantes más goles de los que valían las ocasiones rivales",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: +10,1 encajados frente a xG en 19 partidos con narración"
+    },
+    {
+      "texto": "La Rosaleda espera la primera victoria",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 0 victorias, 3 puntos en casa"
+    },
+    {
+      "texto": "Tesis 3: el Málaga concede mucho por arriba",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede 2,4 (alto)"
+    },
+    {
+      "texto": "El Málaga buscará a Adrián Niño en cuanto recupere",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura de quien escribe"
+    },
+    {
+      "texto": "El partido pasa por ver si el Elche convierte su dominio en llegadas al área",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura de quien escribe"
+    },
+    {
+      "texto": "El Elche puede pisar el área más de lo que acostumbra",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura de quien escribe"
+    },
+    {
+      "texto": "Si al descanso sus remates son casi todos lejanos, el Málaga estará cómodo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura de quien escribe"
+    },
+    {
+      "texto": "El cambio de entrenador puede alterarlo todo; el Elche puede renunciar a parte de la posesión",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura de quien escribe"
+    },
+    {
+      "texto": "Los nervios también pesan",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura de quien escribe"
+    }
+  ],
+  "resumen": "52 afirmaciones de hecho comprobadas, todas confirmadas, y 6 opiniones; nada que corregir. No hay lista de convocados todavía: las dudas (Calero, Dotor, Dani Lorenzo, Bigas y Lemar) valen a 28/12.",
+  "match_id": "2026-27_Málaga_Elche",
+  "clase": "previa",
+  "huella": "89fdef0ffd4ac20a345cbfcffa40edd3878bf2e469f78a471b89ce94ee64a2f6",
+  "hecha": "2026-12-28T09:26:02.938486+00:00"
+}

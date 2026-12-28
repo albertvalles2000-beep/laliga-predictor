@@ -1,0 +1,303 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "La Real tendrá el balón y presiona arriba",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión 53-54 %, faltas en campo rival 80 % (alto)"
+    },
+    {
+      "texto": "La Real sacará muchos córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 6,5 por partido (muy alto); 6,8 esperados"
+    },
+    {
+      "texto": "Osasuna contestará con centros para Budimir",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 20,5 centros por partido (alto); ocasiones tras centro 37 % (muy alto)"
+    },
+    {
+      "texto": "Muchos de los tiros de la Real son lejanos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde fuera 44 % (muy alto); desde dentro 56 % (bajo)"
+    },
+    {
+      "texto": "Le sobran los goles que encaja después del descanso",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Diario Vasco 28/12 (La Real se cae en las segundas partes): 26 de 37 en las segundas partes"
+    },
+    {
+      "texto": "Es favorita",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1 48 % · X 28 % · 2 24 %"
+    },
+    {
+      "texto": "Con una defensa tan frágil ninguna ventaja será cómoda",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "La Real ha perdido cinco de sus seis últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Racing, Sevilla, Real Madrid, Villarreal y Barcelona perdidos; Getafe ganado"
+    },
+    {
+      "texto": "Solo ganó al Getafe (2-0)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 13/12 2-0"
+    },
+    {
+      "texto": "Cerró el año con un 3-0 en el campo del Barça",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 19/12 Barcelona 3-0"
+    },
+    {
+      "texto": "Sigue en la pelea por Europa, con 25 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 8.º con 25; el 6.º tiene 27"
+    },
+    {
+      "texto": "En casa ha ganado cinco de nueve",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "futbol.db (matches/player_stats, temporada 2026-27): Espanyol, Deportivo, Levante, Rayo y Getafe en nueve partidos de Liga en casa"
+    },
+    {
+      "texto": "Ha encajado 37 goles y 26 llegaron en la segunda parte, más que ningún otro equipo de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 37 en contra; Diario Vasco 28/12 (La Real se cae en las segundas partes): 26, por delante de Málaga (20)"
+    },
+    {
+      "texto": "Osasuna viene de dos derrotas seguidas en Liga, 5-0 en el Bernabéu y 1-3 con el Villarreal en El Sadar",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 13/12 y 19/12"
+    },
+    {
+      "texto": "Tiene 19 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 14.º, 19 puntos en 17"
+    },
+    {
+      "texto": "Solo ha ganado una de sus ocho salidas de Liga, en Balaídos",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "futbol.db (matches/player_stats, temporada 2026-27): ocho salidas; única victoria, Celta 1-2 (27/08)"
+    },
+    {
+      "texto": "Ha recibido 25 goles en esas salidas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db (matches/player_stats, temporada 2026-27): 1+5+4+5+2+2+1+5 = 25"
+    },
+    {
+      "texto": "Pierde a dos titulares fijos (Boyomo y Moncayola)",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier: los dos, titulares en el 100 % de los últimos 10"
+    },
+    {
+      "texto": "Boyomo está sancionado por su expulsión ante el Villarreal",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF jornada 17: 1 partido por expulsión directa"
+    },
+    {
+      "texto": "Moncayola está sancionado por la quinta amarilla",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF jornada 17: 1 partido por acumulación de amonestaciones; FútbolFantasy: quinta amarilla"
+    },
+    {
+      "texto": "En la Real no está Barrenetxea, lesionado de larga duración",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Diario Vasco 28/12: baja confirmada, lesionado de larga duración; baja registrada con fuente"
+    },
+    {
+      "texto": "Gorrotxategi es duda por una fractura de nariz",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Parte del club 20/12 (fractura no desplazada); Diario Vasco 20/12 y Mundo Deportivo 20/12 lo dan como duda para Osasuna. Las notas de vuelta al trabajo del 27-28/12 no lo citan: revisar antes del partido"
+    },
+    {
+      "texto": "Ochieng es duda por un esguince de tobillo",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Diario Vasco 28/12: duda, esguince de tobillo; Mundo Deportivo 28/12: pendiente de su evolución"
+    },
+    {
+      "texto": "La Real hace ocho de cada diez faltas en campo rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 80 %"
+    },
+    {
+      "texto": "Osasuna acierta el 79 % de sus pases",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 79 %"
+    },
+    {
+      "texto": "Sin Moncayola tendrá una opción menos para salir jugando y acabará buscando a Budimir en largo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; la ausencia de Moncayola está confirmada y el juego directo es del 16 % (alto)"
+    },
+    {
+      "texto": "La Real saca más de seis córners por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 6,5"
+    },
+    {
+      "texto": "Osasuna concede casi otros tantos, así que se esperan unos siete",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 5,8 (6,4 en la tabla de estilo); 6,8 esperados"
+    },
+    {
+      "texto": "A Osasuna le rematan mucho a balón parado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,5 por partido (muy alto)"
+    },
+    {
+      "texto": "Boyomo no estará para despejar",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Acta RFEF jornada 17"
+    },
+    {
+      "texto": "Budimir ha marcado diez de los 17 goles de su equipo en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db (matches/player_stats, temporada 2026-27): Budimir 10; Hechos de referencia: 17 goles a favor"
+    },
+    {
+      "texto": "Más de un tercio de las ocasiones de Osasuna nacen de un centro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 37 % (muy alto)"
+    },
+    {
+      "texto": "Pocos equipos rematan tan cerca de la portería",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde dentro del área 71 % (muy alto)"
+    },
+    {
+      "texto": "La Real rondará el 60 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 61-62 % esperado"
+    },
+    {
+      "texto": "La Real rematará unas 17 veces por 10 u 11 de Osasuna",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 17,3-17,4 y 10,4-10,8"
+    },
+    {
+      "texto": "Contra un rival metido atrás puede pisar más el área de lo que acostumbra",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura, apoyada en el cruce del dossier"
+    },
+    {
+      "texto": "Oyarzabal, Guedes y Sucic son los que más tiran",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db (matches/player_stats, temporada 2026-27): 42, 36 y 38 tiros en Liga, los tres primeros"
+    },
+    {
+      "texto": "Sucic, su máximo goleador en Liga con seis tantos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db (player_stats, Liga 2026-27): Sucic 6, por delante de Oyarzabal y Óskarsson (4)"
+    },
+    {
+      "texto": "A los dos les baja mucho el peligro cuando van ganando",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: guion: 28 % menos la Real y 27 % menos Osasuna"
+    },
+    {
+      "texto": "A la Real le iría mejor marcar pronto y seguir atacando; Osasuna tendrá sus ocasiones si llega vivo a la última media hora",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tres córners de la Real antes del descanso como señal",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; coincide con «Qué vigilar» del dossier"
+    },
+    {
+      "texto": "Más de la mitad de los goles que ha recibido la Real llegaron a partir de la hora de juego",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Diario Vasco 28/12 (La Real se cae en las segundas partes): 20 de 37 (54 %) desde el minuto 60"
+    },
+    {
+      "texto": "Osasuna marca bastante menos de lo que merecen sus ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: −7,6 goles frente a xG en 19 partidos con narración"
+    },
+    {
+      "texto": "Osasuna ganó en Anoeta dos veces en 2024 sin encajar",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier: cara a cara: 10/02/2024 0-1 y 27/10/2024 0-2"
+    },
+    {
+      "texto": "La Real se llevó los dos derbis del curso pasado, ambos con tres goles",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier: cara a cara: 22/11/2025 1-3 y 15/03/2026 3-1"
+    },
+    {
+      "texto": "Matarazzo es el entrenador de la Real",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: desde 20/12/2025"
+    },
+    {
+      "texto": "La Real tiene por delante un enero muy cargado",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Diario Vasco 28/12 y Mundo Deportivo 27/12: nueve partidos previstos en 30 días"
+    },
+    {
+      "texto": "La Real tiene varios jugadores tocados",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Diario Vasco 28/12 (Ochieng) y parte del club 20/12 (Gorrotxategi); Odriozola, en la recta final de su recuperación"
+    },
+    {
+      "texto": "Si reserva a alguno, el centro del campo perdería parte de su control",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    }
+  ],
+  "resumen": "Segunda vuelta: 43 afirmaciones comprobadas, todas ok, y 6 opiniones; nada que corregir.",
+  "match_id": "2026-27_RealSociedad_Osasuna",
+  "clase": "previa",
+  "huella": "a20e4e67adc3649901b6359baac1b1475e82b23c1e1e891988633adb174845a3",
+  "hecha": "2026-12-28T09:19:33.312148+00:00"
+}

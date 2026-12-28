@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Betis tendrá el balón en La Cartuja y el Alavés esperará con cinco defensas para salir rápido. El Betis rematará más, pero muchas veces desde lejos, y necesita que Isco encuentre a alguien dentro del área. El peligro visitante está en las contras y en la pareja de Toni Martínez y Boyé. Una ventaja corta del Betis no cerraría nada, porque el Alavés crece cuando va por detrás.\n\n## La actualidad\nEl Betis tiene 31 puntos y pelea por los puestos de Champions, aunque llegó cansado al parón. Ha ganado uno de sus cinco últimos partidos de Liga. En casa no vence en el campeonato desde el 2-1 al Málaga del 31 de octubre. El 21 de diciembre perdió 2-1 en San Mamés después de jugar toda la segunda parte con uno más. Pellegrini no tiene a Antony, Ceballos ni Lo Celso, lesionados. Fornals y Bellerín son duda, y Valentín Gómez apunta a volver. Junior Firpo está a una amarilla de la suspensión.\n\nEl Alavés llega mucho mejor. Lleva seis jornadas sin perder, con victoria en el Bernabéu incluida, y suma 24 puntos. Antes de Navidad ganó 2-0 al Elche con goles de Toni Martínez y Boyé. Quique Sánchez Flores pierde a Rebbach, sancionado por acumulación de amarillas, y Yusi asoma como recambio en el carril izquierdo. Tampoco están Novoa, Garcés ni Mikel Rodríguez, los tres con lesiones de rodilla. Guevara es duda tras operarse de una fractura en la cara. Tenaglia y Ángel Pérez están apercibidos.\n\n## Dónde se decide\nEl Betis tiene que pisar más el área. El 41 % de sus tiros sale desde fuera. Contra un rival que cede la pelota tendrá tiempo para acercarse, pero también muchas piernas delante. De los 24 puntos del Alavés, 23 han llegado con la misma línea de cinco, y a esa línea le falta ahora Rebbach.\n\nLas pérdidas pueden decidirlo. Los dos sacan muchos tiros al contraataque, pero el Betis concede bastantes y el Alavés, muy pocos. Además, las ocasiones visitantes suelen ser muy claras. Toni Martínez tira 3,3 veces cada 90 minutos y lleva seis goles en Liga.\n\nEl Betis también sufre a balón parado y permite 2,3 remates de este tipo por partido, una cifra muy alta. Boyé le marcó así al Elche, de cabeza.\n\n## Cómo puede ir\nEl Betis es favorito, también para marcar primero, y cuando lo hace gana ocho de cada diez veces. Aun así suele bajar el ritmo con ventaja y genera un 20 % menos de peligro, mientras que el Alavés sube un 25 % cuando pierde. Si se adelanta el Alavés, el Betis tendrá que atacar a una defensa de cinco metida en su área, y empata o remonta seis de cada diez veces. El empate sin goles es poco probable.\n\nEn directo interesa ver desde dónde remata el Betis. Si al descanso ha tirado sobre todo desde dentro del área, tendrá el partido encarrilado.\n\n## Dónde puede fallar\nEl estado del Betis es la gran incógnita. Sin Ceballos, y con Fornals pendiente, Isco tiene menos socios para mover una defensa tan cerrada. Si el parón no le ha devuelto frescura, el dominio será lento y le dará al Alavés justo el partido que busca.\n\nEl Alavés ya sabe ganarle. Se impuso 2-1 en Vitoria en enero de 2026 y 1-3 en Sevilla un año antes. En contra tiene sus números a domicilio, con una sola victoria en ocho salidas de Liga, y un carril izquierdo por recomponer.\n",
+  "tesis": [
+    {
+      "texto": "El Betis tendrá al menos la mitad del balón.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 50,
+      "confianza": 0.82,
+      "p_modelo": 0.8173
+    },
+    {
+      "texto": "El Betis rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.86,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Alavés rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.81,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Alavés rematará al menos una vez a balón parado, donde el Betis concede mucho.",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.78,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Betis hará al menos 12 remates.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 12,
+      "confianza": 0.83,
+      "p_modelo": 0.8329
+    },
+    {
+      "texto": "El Betis marcará al menos un gol.",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.85,
+      "p_modelo": 0.8472
+    },
+    {
+      "texto": "El Alavés verá al menos dos tarjetas.",
+      "stat": "tarjetas_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.78,
+      "p_modelo": 0.7825
+    }
+  ],
+  "revision": "c28e207fb6627cc023405a08b5a4c0dc8f7d7b99ef7b1fbc1f0050fbeae6e4db",
+  "match_id": "2026-27_RealBetis_Alavés",
+  "created_at": "2026-12-28T09:26:28.854151+00:00",
+  "sha256": "27a56d00608a530d549beaf8b4c6e5302802bf2745b89343e9d0f7fc889c7f01"
+}

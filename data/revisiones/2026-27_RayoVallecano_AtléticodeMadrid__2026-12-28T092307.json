@@ -1,0 +1,327 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Atlético tendrá más tiempo el balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión 57 % frente a 49-50 %; posesión local esperada 40-43 %"
+    },
+    {
+      "texto": "El Rayo buscará el área con centros, contras y balón parado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: centros 21,1, contraataque 1,0 y balón parado 2,9, los tres «muy alto»"
+    },
+    {
+      "texto": "Los dos tiran mucho desde lejos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 45 % de tiros desde fuera en ambos (muy alto)"
+    },
+    {
+      "texto": "El Atlético es favorito",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 22/22/56"
+    },
+    {
+      "texto": "El Rayo remata mucho en Vallecas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos de Liga 2026-27: 16,6 tiros por partido en casa, 7.º local de Primera"
+    },
+    {
+      "texto": "El Rayo suele crecer cuando va por detrás",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: perdiendo 15,8 tiros/90 frente a 14,7 empatando y 13,1 ganando; 27 % más de peligro"
+    },
+    {
+      "texto": "El Rayo cerró el año con un 3-2 al Málaga; ganaba 3-1 y acabó defendiendo el resultado",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia 20/12 (goles 3-1 en el 52', 3-2 en el 82'); Mundo Deportivo 21/12: «Acabó defendiendo un 3-2»"
+    },
+    {
+      "texto": "Ha ganado tres de sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Betis, Levante y Málaga ganados; Athletic y Villarreal perdidos"
+    },
+    {
+      "texto": "En ese tramo el Athletic le metió cinco en Vallecas",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 09/12 en casa 0-5"
+    },
+    {
+      "texto": "Está en mitad de la tabla, con 21 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 11.º, 21 puntos en 17"
+    },
+    {
+      "texto": "Beñat San José entrena al Rayo",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: desde 2026-06-18"
+    },
+    {
+      "texto": "Marca más que hace un año y también recibe más, 32 goles en 17 jornadas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tras 17 jornadas: 21-32 ahora y 13-20 en 2025-26 (football-data; Mundo Deportivo 21/12)"
+    },
+    {
+      "texto": "El Atlético ganó 0-2 en Balaídos después de tres jornadas de Liga sin hacerlo",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Barcelona 1-2, Betis 5-6, Valencia 2-2 y 20/12 0-2; Mundo Deportivo 27/12 (enfermería)"
+    },
+    {
+      "texto": "Ha ganado ocho de sus diez salidas de Liga y solo perdió en San Mamés y en el campo del Barça",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 28/12: ocho victorias y derrotas ante Athletic y Barcelona; 24 puntos fuera en la clasificación"
+    },
+    {
+      "texto": "Simeone terminó 2026 con la enfermería llena",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 22/12 (así está la enfermería): cinco lesionados"
+    },
+    {
+      "texto": "Julián Álvarez, con dolor en el talón, es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 22/12 (así está la enfermería) y 27/12: dolor en el talón, sin fecha fijada; el 2 de enero es el primer objetivo. Aún no hay lista de convocados"
+    },
+    {
+      "texto": "Baena se lesionó el muslo el 9 de diciembre y no se le esperaba antes de 2027",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 22/12 (así está la enfermería): muslo izquierdo, ante el PSV el 9/12; Mundo Deportivo 11/12: no jugará hasta 2027"
+    },
+    {
+      "texto": "Sørloth lleva parado desde finales de noviembre",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 22/12 (así está la enfermería): lesión muscular ante el Viking el 25/11; ya pisa césped, al margen del grupo"
+    },
+    {
+      "texto": "Hjulmand es el que más difícil tiene llegar",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 27/12 («Más complicado se antoja el regreso de Hjulmand») y 22/12 («su presencia resulta más complicada»); lesionado el 16/12"
+    },
+    {
+      "texto": "A Lookman lo esperaba Simeone hacia el 10 de enero",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 18/12, cita de Simeone: «sea por el 10 de enero»; también 22 y 27/12"
+    },
+    {
+      "texto": "Lookman ya trabaja con balón",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 18, 22 y 27/12: ejercicios con balón con Óscar Pitillas, al margen del grupo"
+    },
+    {
+      "texto": "Luiz Felipe está fuera toda la temporada con el cruzado roto",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Comuniate (anuncio del club): rotura del ligamento cruzado anterior de la rodilla derecha, se pierde toda la temporada"
+    },
+    {
+      "texto": "Lejeune, titular en 16 de las 17 jornadas",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base de datos (player_stats): titular de la 1 a la 16; Málaga Hoy 18/12: 16 partidos, todos como titular"
+    },
+    {
+      "texto": "Su entrenador le calculó el día 18 dos o tres semanas de baja a Lejeune",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Infobae/EFE 18/12: «Va a estar dos o tres semanas fuera»"
+    },
+    {
+      "texto": "El Rayo remata casi tres veces por partido a balón parado y pocos equipos de Primera llegan a tanto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,9 (muy alto); 2.º de la Liga con 2,88, tras el Athletic (2,94)"
+    },
+    {
+      "texto": "El Atlético es de los que mejor defiende el balón parado: le rematan así una vez por encuentro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 1,0 (muy bajo); 1,06 en Liga, solo mejor el Barcelona"
+    },
+    {
+      "texto": "Casi ocho de cada diez faltas del Atlético son en campo rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 78 %"
+    },
+    {
+      "texto": "Eso es señal de que aprieta muy arriba",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura del dato (dossier: «presiona arriba»; PPDA 11,7, medio)"
+    },
+    {
+      "texto": "El Rayo acierta el 82 % de sus pases",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: precisión 82 %"
+    },
+    {
+      "texto": "Audero es el portero del Rayo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base de datos: titular en todas las jornadas de la 5 a la 17; once probable del dossier"
+    },
+    {
+      "texto": "Solo el 55 % de los remates del Atlético salen de dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 55 % (muy bajo)"
+    },
+    {
+      "texto": "El Rayo concede unos 15 remates por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 15,2-15,3"
+    },
+    {
+      "texto": "Kang-In Lee es quien más ha rematado (del Atlético), con 37 tiros en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos, Liga 2026-27 (player_stats y narración): 37 tiros; Baena 34, Julián Álvarez 33"
+    },
+    {
+      "texto": "Grimaldo, con ocho goles, es el máximo goleador del equipo en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 28/12 y base de datos: 8 goles; Baena, 7"
+    },
+    {
+      "texto": "El Atlético rondará el 60 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión local media 40,2"
+    },
+    {
+      "texto": "Se esperan casi los mismos remates por lado, unos 14",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 13,9 y 13,8 (14,3 y 14,0 en la lectura)"
+    },
+    {
+      "texto": "El Rayo necesita menos pases para llegar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 410 pases frente a 592 con remates parecidos"
+    },
+    {
+      "texto": "El Rayo sale a la contra más que casi nadie en Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1,0 tiros al contraataque (muy alto); 0,94 en Liga, solo supera claramente el Betis (1,18), empatado con el Alavés"
+    },
+    {
+      "texto": "El Rayo centra unas 21 veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 21,1"
+    },
+    {
+      "texto": "El Rayo genera bastante más peligro cuando pierde",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 27 % más de peligro"
+    },
+    {
+      "texto": "Si se adelanta el Rayo, tendrá que aguantar ante un rival con recursos para remontar",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el guion da que el Atlético empata o remonta en el 57 % de los casos"
+    },
+    {
+      "texto": "Es fácil que haya un gol antes de la media hora",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: el primer gol llega antes del 30' en el 57 % de los casos"
+    },
+    {
+      "texto": "Se esperan tres goles en total",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles_total media 3,0"
+    },
+    {
+      "texto": "Si el Atlético empieza a rematar dentro del área, el Rayo tendrá un problema",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Al Atlético le faltaron cinco jugadores en Balaídos, cuatro de ellos de ataque o de la media punta",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 20/12: Lookman, Baena, Julián Álvarez, Sørloth y Hjulmand; este último, mediocentro"
+    },
+    {
+      "texto": "Ha tenido pocos días para recuperarlos",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 22/12 (así está la enfermería): vuelve el 28/12, «apenas cinco días» para preparar el partido, «un margen reducido». Han pasado 13 días desde Balaídos, siete de vacaciones"
+    },
+    {
+      "texto": "El césped de Vallecas también preocupa",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 24/12: «El césped de Vallecas, otra preocupación para el Atlético»"
+    },
+    {
+      "texto": "El Rayo ha tapado el césped para protegerlo del frío",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS 22/12 y Mundo Deportivo 24/12: manta térmica"
+    },
+    {
+      "texto": "El estadio acoge la San Silvestre el día 31",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "AS 22/12: Vallecas es donde termina la San Silvestre el 31-D"
+    },
+    {
+      "texto": "El curso pasado este partido se tuvo que llevar a Butarque y el Rayo ganó 3-0",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 24/12 y nota de LaLiga; dossier: 2026-02-15 Rayo 3-0 Atlético"
+    },
+    {
+      "texto": "El Rayo marca menos de lo que merecen sus ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: −4,5 goles frente a xG en 19 partidos"
+    },
+    {
+      "texto": "El partido es un derbi",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier: DERBI"
+    },
+    {
+      "texto": "Tesis 1 a 7: predicciones, sin datos de hecho añadidos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Probabilidades acordes con el dossier (0,87; 0,86; 0,84; 0,81; 0,85; 0,80; 0,78)"
+    }
+  ],
+  "resumen": "Segunda vuelta: 49 afirmaciones de hecho comprobadas, todas correctas; las dos frases corregidas están confirmadas y el resto del texto no cambia.",
+  "match_id": "2026-27_RayoVallecano_AtléticodeMadrid",
+  "clase": "previa",
+  "huella": "3228b3a825314e37d5a1a772ef3bfcceb467e42634cb9dc792452dd4687eb1c2",
+  "hecha": "2026-12-28T09:23:07.273333+00:00"
+}

@@ -101,7 +101,20 @@ def status(matches: pd.DataFrame | None = None, ps: pd.DataFrame | None = None) 
             for pl in sorted(oficial - {s["jugador"] for s in susp}):
                 susp.append({"jugador": pl, "motivo": "ciclo de amarillas", "titularidades": float(usage.get(pl, 0)), "pos": pos.get(pl)})
         tot = g.groupby("player").am.sum()
+        # el ciclo que ya consta en un acta anterior se cierra ahí y se cuenta desde cero: José María Giménez cumplió su
+        # sanción en la jornada 16 y salía con cuatro por una amarilla que ESPN no apuntó (28/12/2026)
+        cerrado = {}
+        try:
+            from . import actas
+            nombres_t = sorted(g.player.dropna().unique())
+            for x in played[(played.home == team) | (played.away == team)].sort_values("date").itertuples():
+                for pl in (actas.ciclo(team, x.matchday, equipos, nombres_t) or ()):
+                    cerrado[pl] = x.date
+        except Exception:
+            cerrado = {}
         for pl, a in tot.items():
+            if pl in cerrado and pl not in de_mas:
+                a = g[(g.player == pl) & (g.date > cerrado[pl])].am.sum()
             a = a - 1 if pl in de_mas else a
             if a % 5 == 4 and pl not in {s["jugador"] for s in susp}:
                 warn.append({"jugador": pl, "amarillas": int(a), "titularidades": float(usage.get(pl, 0))})

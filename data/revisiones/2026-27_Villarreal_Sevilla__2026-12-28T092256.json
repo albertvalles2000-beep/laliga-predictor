@@ -1,0 +1,338 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Sevilla está cómodo sin el balón y ataca directo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión 43 % (liga 49 %), juego directo 15-16 % (alto)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal rematará más, muchas veces desde lejos; el Sevilla buscará el balón parado y los cambios; favorito el Villarreal",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el modelo da 50/25/24 y 16-12 en tiros",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal ha ganado sus cuatro últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 2-1 en Balaídos, 3-1 a la Real, 2-0 al Rayo, 3-1 en Osasuna",
+      "correccion": ""
+    },
+    {
+      "texto": "Es una racha que Íñigo Pérez no había logrado antes como entrenador",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Datos de Liga 2026-27 (futbol.db): en sus partidos de Liga con el Rayo (desde febrero de 2024) nunca pasó de tres victorias seguidas; antes tampoco esta temporada",
+      "correccion": ""
+    },
+    {
+      "texto": "El último fue un 1-3 en El Sadar",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 19/12, Osasuna 1-3 Villarreal",
+      "correccion": ""
+    },
+    {
+      "texto": "En casa dejó atrás un mal arranque",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Datos de Liga 2026-27 (futbol.db): 2-3 Deportivo, 1-2 Betis, 3-1 Levante, 0-0 Elche, 0-1 Espanyol",
+      "correccion": ""
+    },
+    {
+      "texto": "Ha ganado los tres más recientes en casa, a Getafe, Real y Rayo, con un solo gol en contra",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 2-0, 3-1 y 2-0 en Liga",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sevilla tiene dos puntos más, 29 por 27",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: clasificación oficial, 5.º con 29 y 7.º con 27",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sevilla no pierde en Liga desde el 1 de noviembre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/11, 3-1 en Getafe; después, seis partidos sin perder",
+      "correccion": ""
+    },
+    {
+      "texto": "En esos seis partidos suma tres victorias y tres empates",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Alavés, Betis y Elche (E); Real Sociedad, Málaga y Racing (G)",
+      "correccion": ""
+    },
+    {
+      "texto": "En sus dos últimos partidos en Nervión marcó seis al Málaga y cuatro al Racing",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 6-1 (07/12) y 4-0 (19/12)",
+      "correccion": ""
+    },
+    {
+      "texto": "Los dos pelean por Europa",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 5.º y 7.º; el 6.º tiene 27 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "Cada uno pierde a un centrocampista por la quinta amarilla (Comesaña y Agoumé)",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta oficial de la RFEF de la jornada 17, leída: un partido a Comesaña y a Agoumé por acumulación (art. 119)",
+      "correccion": ""
+    },
+    {
+      "texto": "Agoumé había sido titular en los 17 partidos de Liga",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Datos de Liga 2026-27 (futbol.db): 17 titularidades en 17 jornadas",
+      "correccion": ""
+    },
+    {
+      "texto": "Al Sevilla le duele más",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración",
+      "correccion": ""
+    },
+    {
+      "texto": "Sigue lesionado Buchanan",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 27/12: sigue al margen del grupo; FutbolFantasy 28/12",
+      "correccion": ""
+    },
+    {
+      "texto": "Sigue lesionado Diatta",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 27/12: sigue al margen del grupo; FutbolFantasy 28/12 (vuelta en abril)",
+      "correccion": ""
+    },
+    {
+      "texto": "Sigue lesionado Saliba",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 27/12: sigue al margen del grupo; FutbolFantasy 28/12 (vuelta a finales de febrero)",
+      "correccion": ""
+    },
+    {
+      "texto": "Renato Veiga es duda por la rodilla",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "FutbolFantasy 28/12: duda para la jornada 18 por la rodilla (lesionado el 29/11 en Balaídos; descartado ante Osasuna). Mundo Deportivo 27/12 no lo cita entre los lesionados del regreso: mirar la sesión del 28/12",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sevilla no tiene a Carmona, Alfonso González ni Peque, bajas de larga duración",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Diario de Sevilla 28/12: Carmona, Alfon y Peque se pierden lo que resta de temporada",
+      "correccion": ""
+    },
+    {
+      "texto": "Miguel Sierra ya se entrena con el grupo",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 08/12 y 26/12; Mundo Deportivo 08/12",
+      "correccion": ""
+    },
+    {
+      "texto": "Sierra lleva dos meses y medio parado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 26/12: «dos meses y medio después»; se lesionó el 12/10 ante el Levante",
+      "correccion": ""
+    },
+    {
+      "texto": "A Miguel Sierra se le espera en enero",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Diario de Sevilla 18/12: en condiciones de competir en los primeros compromisos de enero; Marca 26/12: disponible cuando se abra el mercado de invierno; FutbolFantasy 28/12: vuelta en enero",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal acierta el 87 % de sus pases",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: precisión 87 % (temporada, 88 %)",
+      "correccion": ""
+    },
+    {
+      "texto": "En casa supera el 60 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos de Liga 2026-27 (futbol.db): 62 % de media en casa",
+      "correccion": ""
+    },
+    {
+      "texto": "García Plaza es el entrenador del Sevilla",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: desde el 25/03/2026",
+      "correccion": ""
+    },
+    {
+      "texto": "García Plaza tiene que encontrar a otro que tape la zona por la que aparecen Moleiro y Pépé",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura",
+      "correccion": ""
+    },
+    {
+      "texto": "Cuatro de cada diez tiros del Villarreal salen de fuera del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 40 % (últimos partidos); 38 % de media por partido y 36 % del total de tiros en la temporada",
+      "correccion": ""
+    },
+    {
+      "texto": "Las ocasiones que concede el Sevilla están entre las menos claras de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier y Datos de Liga 2026-27 (futbol.db): 0,09 xG por tiro concedido, el más bajo de la Liga",
+      "correccion": ""
+    },
+    {
+      "texto": "Mikautadze lleva ocho goles, desde dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos de Liga 2026-27 (futbol.db): ocho en Liga, los ocho en el área (dos de penalti). Con la Champions son más (marcó al Sabah)",
+      "correccion": ""
+    },
+    {
+      "texto": "Las jugadas de estrategia del Sevilla están entre las más peligrosas de la categoría",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG a balón parado 0,38 (muy alto); cuarto de la Liga en la temporada",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal también remata a balón parado un par de veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,1",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal saca en casa ocho córners de media",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos de Liga 2026-27 (futbol.db): 64 en ocho partidos, 8,0",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal rondará el 60 % del balón y unos 16 tiros por 12 del Sevilla",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada 63 %, tiros 16,2 y 12,2",
+      "correccion": ""
+    },
+    {
+      "texto": "Fuera de casa el Sevilla se queda por debajo del 45 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos de Liga 2026-27 (futbol.db): 41 % de media fuera",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal tira menos cuando gana y le llegan mucho más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ganando 11,2 tiros y 15,4 concedidos por 90; empatando 17,2 y 10,0",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sevilla aprieta si va perdiendo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 14,0 tiros por 90 perdiendo frente a 11,6 empatando; un 13 % más de peligro",
+      "correccion": ""
+    },
+    {
+      "texto": "Si marca el Sevilla, el Villarreal tendrá balón y tiempo para contestar",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; dossier: empata o remonta en el 53 % de los casos",
+      "correccion": ""
+    },
+    {
+      "texto": "El primer gol puede caer antes de la media hora",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: antes del 30 en el 56 % de los casos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sevilla suele crecer en el tramo final",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos de Liga 2026-27 (futbol.db): 13 de sus 32 goles desde el minuto 75, solo le supera el Barcelona y le iguala el Real Madrid",
+      "correccion": ""
+    },
+    {
+      "texto": "Los suplentes del Sevilla han marcado once goles en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos de Liga 2026-27 (futbol.db): once goles de jugadores que salieron del banquillo",
+      "correccion": ""
+    },
+    {
+      "texto": "Cuatro de esos goles son de Isaac Romero",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos de Liga 2026-27 (futbol.db): Athletic, Levante, Real Sociedad y Málaga, los cuatro saliendo del banquillo",
+      "correccion": ""
+    },
+    {
+      "texto": "Con el partido igualado a la hora de los cambios, la ventaja sería del Sevilla",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura",
+      "correccion": ""
+    },
+    {
+      "texto": "En Balaídos al Villarreal le bastaron cinco remates para el 1-2",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Datos de Liga 2026-27 (futbol.db): 29/11, Celta 1-2 Villarreal, 11 tiros a 5",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal ha ganado alguno de estos partidos con más acierto que ocasiones",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura apoyada en Balaídos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sevilla ya ganó 2-3 en este campo en mayo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 13/05/2026, Villarreal 2-3 Sevilla",
+      "correccion": ""
+    },
+    {
+      "texto": "Los cinco últimos duelos de Liga tuvieron al menos tres goles",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 3-2, 1-2, 4-2, 1-2 y 2-3",
+      "correccion": ""
+    }
+  ],
+  "resumen": "Segunda vuelta: 41 afirmaciones de hecho comprobadas y 6 opiniones; 0 que corregir. Las dos frases cambiadas son correctas y el resto del texto es igual.",
+  "match_id": "2026-27_Villarreal_Sevilla",
+  "clase": "previa",
+  "huella": "b871809122239484fb56b3bc1f62119c0e9d2d7908a3f27d655c84efd0e7fede",
+  "hecha": "2026-12-28T09:22:56.852972+00:00"
+}

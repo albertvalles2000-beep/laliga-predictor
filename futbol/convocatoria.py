@@ -68,8 +68,9 @@ def plantilla(team: str, date: pd.Timestamp) -> set[str]:
     return {n for n in names if n}
 
 
-def registradas(team: str) -> list[dict]:
-    return [b for b in B.load() if b.get("equipo") == team]
+def registradas(team: str, date=None) -> list[dict]:
+    """Las bajas apuntadas de un equipo; con fecha, solo las que siguen ese día (una «hasta el 1 de enero» no cuenta el 3)."""
+    return [b for b in B.load() if b.get("equipo") == team and (date is None or B.sigue(b, date))]
 
 
 def prensa(team: str, date: pd.Timestamp, dias: int = 4) -> list[dict]:
@@ -246,7 +247,7 @@ def comprobar_previa(home: str, away: str, date: pd.Timestamp, texto: str) -> tu
         for n in (conv.get(t, {}).get("once", []) + conv.get(t, {}).get("banquillo", [])):
             equipo_de[n] = t
     idx = _indice(equipo_de)
-    conf = {t: [b["jugador"] for b in registradas(t)] + sancionados(t) for t in (home, away)}
+    conf = {t: [b["jugador"] for b in registradas(t, date)] + sancionados(t) for t in (home, away)}
     errores, avisos, vistos = [], [], set()
     pila = _nombres_de_pila(date)
     for f in _frases(texto):
@@ -297,7 +298,7 @@ def resumen(home: str, away: str, date: pd.Timestamp) -> dict:
     """Para el dossier: lista oficial si existe, bajas registradas con fuente y lo que dice la prensa."""
     conv = oficial(home, away, date)
     return {"oficial": conv,
-            "registradas": {t: registradas(t) for t in (home, away)},
+            "registradas": {t: registradas(t, date) for t in (home, away)},
             "prensa": {t: prensa(t, date) for t in (home, away)}}
 
 
@@ -354,7 +355,7 @@ def revisar_proximos(horas: float = 3.0) -> list[tuple[str, str, str]]:
         donde = f"{liga} · {r.home} - {r.away}"
         for t in (r.home, r.away):
             todos = conv[t]["once"] + conv[t]["banquillo"]
-            for b in registradas(t):
+            for b in registradas(t, r.date):
                 if any(mismo(b["jugador"], n) for n in todos):
                     out.append(("aviso", donde, f"{b['jugador']} está registrado como baja pero entra en la lista oficial: "
                                                f"quítalo de `bajas` y vuelve a calcular."))

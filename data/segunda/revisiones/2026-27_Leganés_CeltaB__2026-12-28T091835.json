@@ -1,0 +1,327 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Dos equipos en apuros",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Leganés 17.º con 20 puntos, Celta B 20.º con 16"
+    },
+    {
+      "texto": "Dos defensas a las que se llega con facilidad",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db 2026-27: el Leganés concede 16,3 tiros por partido (el que más) y el Celta B 14,9 (entre los cinco que más)"
+    },
+    {
+      "texto": "El Leganés tendrá algo más la pelota y rematará más",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Previsión del dossier: posesión 53 %, tiros 14,1 frente a 12,0"
+    },
+    {
+      "texto": "Álvaro Marín ha marcado diez goles en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "player_stats 2026-27: 10 goles en 19 partidos"
+    },
+    {
+      "texto": "El Leganés es favorito en Butarque",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier: 1 50 %, X 23 %, 2 26 %"
+    },
+    {
+      "texto": "El Leganés no gana en Liga desde la visita a Andorra del 20 de noviembre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 20/11 3-1 en Andorra; después no gana en Liga"
+    },
+    {
+      "texto": "Desde entonces, dos empates y dos derrotas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 0-0 Sabadell, 0-2 Real Sociedad B, 3-3 Ceuta, 0-3 Sporting"
+    },
+    {
+      "texto": "La última, un 3-0 en Gijón en el que encajó tres goles con tres tiros a puerta del rival",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "futbol.db: 4 tiros del Sporting, 3 a puerta; Carrión en cdleganes.com: «tres tiros a puerta y hemos quedado tres a cero»"
+    },
+    {
+      "texto": "Carrión no ha escondido que le preocupa lo fácil que le marcan",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "cdleganes.com, post Sporting J19: «Nos tiran dos veces y nos meten dos goles. Eso nos pasa en demasiados partidos»; AS 20/12: califica de «increíble» la facilidad con la que los rivales ven puerta"
+    },
+    {
+      "texto": "Luis Carrión es el entrenador del Leganés",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia y cdleganes.com (diciembre de 2026)"
+    },
+    {
+      "texto": "El equipo tiene 20 puntos y el descenso muy cerca",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 20 puntos, 19.º con 17; tres por encima del descenso"
+    },
+    {
+      "texto": "Recupera a Miguel Atienza, que cumplió sanción en El Molinón",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "RFEF J18 (bajas_hist.jsonl), previa oficial de cdleganes.com y El Gol Digital 27/12; no jugó el 20/12 y no figura en las sanciones pendientes"
+    },
+    {
+      "texto": "Atienza, fijo en el centro del campo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "player_stats: 15 titularidades en 19 jornadas, titular en las seis anteriores a la sanción"
+    },
+    {
+      "texto": "Morata se lesionó el 12 de diciembre ante el Ceuta",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 12/12 («se fue lesionado») y Gigantum 14/12: pinchazo en el isquio según Carrión"
+    },
+    {
+      "texto": "Morata es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Gigantum 14/12: vuelve en 2027 y no está garantizado para el primer partido tras el parón; FútbolFantasy lo da como duda para la jornada 20. Sin parte ni lista del club todavía: volver a mirarlo la víspera"
+    },
+    {
+      "texto": "Rubén Peña es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Carrión en cdleganes.com (previa del Ceuta): lesión en el cuádriceps, idea de volver a finales de diciembre; siguió de baja en Gijón (cdleganes.com); FútbolFantasy lo da como duda para la jornada 20. Volver a mirarlo la víspera"
+    },
+    {
+      "texto": "El Celta B está en puestos de descenso, con 16 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 20.º, 16 puntos"
+    },
+    {
+      "texto": "Encadena diez partidos de Liga sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "futbol.db: última victoria el 10/10 (4-1 a la Real Sociedad B, J9); de la J10 a la J19, diez sin ganar; AS 22/12: «acumula diez jornadas sin ganar»"
+    },
+    {
+      "texto": "Ante el Eldense se adelantó y acabó perdiendo 1-3",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Marín 26'; Eldense 38', 41' y 48'"
+    },
+    {
+      "texto": "Fredi se quejó después de lo poco que puede entrenar con todos sus jugadores",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "AS 22/12 «Fredi explota: “Así es imposible”» y Gigantum 22/12: no puede juntar a 20 para entrenar de lunes a sábado"
+    },
+    {
+      "texto": "Fredi es el entrenador del Celta B",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "AS 22/12 y Gigantum 22/12: Fredi Álvarez, entrenador del Celta Fortuna (el Alfredo Álvarez Paredes del paquete)"
+    },
+    {
+      "texto": "Falta Anxo Rodríguez, lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Parte médico oficial del Celta Fortuna (rccelta.es, actualizado 22/12/2026): rotura fibrilar en el bíceps femoral izquierdo (12/12), entrenamiento individual"
+    },
+    {
+      "texto": "Falta Seyni Ndiaye, lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Parte médico oficial del Celta Fortuna (rccelta.es, actualizado 22/12/2026): rotura fibrilar en el isquiotibial izquierdo (09/12), entrenamiento individual"
+    },
+    {
+      "texto": "Falta Pablo Gavián, lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Parte médico oficial del Celta Fortuna (rccelta.es, actualizado 22/12/2026): ligamento cruzado anterior, operado el 17/11"
+    },
+    {
+      "texto": "Falta Somuah, lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Parte médico oficial del Celta Fortuna (rccelta.es, actualizado 22/12/2026): sindesmosis del tobillo izquierdo, operado el 28/09, entrenamiento individual"
+    },
+    {
+      "texto": "Falta Khayat, lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Parte médico oficial del Celta Fortuna (rccelta.es, actualizado 22/12/2026): ligamento cruzado anterior, operado el 28/05, baja estimada de ocho meses"
+    },
+    {
+      "texto": "Joel López es duda, porque se hizo daño en el isquio en ese partido",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Parte médico oficial del Celta Fortuna (rccelta.es, actualizado 22/12/2026): lesión fibrilar en el isquiotibial derecho ante el Eldense, «pendiente de pruebas»; MinutoNoventa: sin plazo de recuperación. Si las pruebas dan rotura, pasa a baja: volver a mirar el parte"
+    },
+    {
+      "texto": "El Leganés concede más de 16 remates por partido en la temporada, más que nadie en Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "team_box 2026-27: 16,26 por partido, primero de los 22 (segundo, Eibar 15,7)"
+    },
+    {
+      "texto": "En Butarque ningún rival ha bajado de diez remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db: nueve partidos en casa, mínimo 10 (Mallorca y Ceuta)"
+    },
+    {
+      "texto": "El Celta B juega con tres centrales",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "team_box: 3-4-3 o 3-4-2-1 en los 19 partidos"
+    },
+    {
+      "texto": "Anxo Rodríguez y Joel López son dos de los centrales habituales",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "player_stats: 12 y 15 titularidades en 19 jornadas"
+    },
+    {
+      "texto": "Fuera de casa al Celta B le rematan unas 16 veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "team_box: 16,1 en nueve salidas"
+    },
+    {
+      "texto": "Álex Millán, con cuatro goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "player_stats: 4 goles"
+    },
+    {
+      "texto": "Sancris suma seis asistencias",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "player_stats: 6 asistencias"
+    },
+    {
+      "texto": "Marín ha marcado diez de los 24 goles del filial",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "player_stats: 10; clasificación: 24 goles a favor"
+    },
+    {
+      "texto": "Pulido y Montero, si repiten como pareja de centrales",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Once del 20/12 en Gijón: Pulido (central derecho) y Montero (central izquierdo)"
+    },
+    {
+      "texto": "El Leganés rondará el 53 % de posesión",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Previsión del modelo: 53,0"
+    },
+    {
+      "texto": "La vuelta de Atienza le da orden; Carrión no termina de encontrarle pareja",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura. Apoyo: con Carrión ha formado con Buurmeester, Dani Rodríguez y Andrés Campos (onces de ESPN) y El Gol Digital 27/12 cuenta que el club busca un pivote para acompañarlo"
+    },
+    {
+      "texto": "El primer gol puede llegar pronto, y es más fácil ver tres goles que quedarse en dos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Dossier: primer gol antes del 30' en el 58 %; tres o más goles, 58 %"
+    },
+    {
+      "texto": "El Leganés suele echarse atrás cuando va por delante",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: «Por delante, el Leganés suele echarse atrás y genera un 29 % menos de peligro»"
+    },
+    {
+      "texto": "Ya se le escapó el triunfo ante el Ceuta en el 90'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 3-3, Camacho en el 90' con 3-2"
+    },
+    {
+      "texto": "Si golpea primero el Celta B, Butarque se pondrá nervioso",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Celta B encajó dos goles en tres minutos ante el Eldense, justo antes del descanso",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Goles en el 38' y el 41'; al descanso 1-2 (paquete de la crónica)"
+    },
+    {
+      "texto": "Con un 1-0 a favor, ese es el momento de ir a por el segundo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Leganés solo ha ganado tres de sus nueve partidos de Liga en casa",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "futbol.db: ganó a Eldense, Granada y Burgos; nueve jugados en Butarque"
+    },
+    {
+      "texto": "La grada está desencantada",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS 24/12 «Butarque como síntoma»: baja la asistencia media de los tres últimos partidos y «influye el desencanto»"
+    },
+    {
+      "texto": "Los dos delanteros llevan cuatro tantos cada uno",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "player_stats: Millán 4, Morata 4"
+    },
+    {
+      "texto": "Si Morata no llega casi todo el peso cae en Millán",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El parón: dos semanas",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Leganés del 20/12 al 04/01 (15 días); Celta B del 21/12 al 04/01 (14 días)"
+    },
+    {
+      "texto": "Si Joel López llega, el filial defenderá mejor de lo que hizo en diciembre",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tesis 1: el Celta B concede unas 16 fuera de casa",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "team_box: 16,1 en nueve salidas"
+    },
+    {
+      "texto": "Tesis 2: en Butarque ningún rival ha bajado de diez",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db: mínimo 10 en nueve partidos"
+    },
+    {
+      "texto": "Tesis 3 a 7",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; umbrales y confianzas coinciden con las probabilidades del dossier"
+    }
+  ],
+  "resumen": "44 afirmaciones de hecho comprobadas, todas ok; ninguna falsa ni sin fuente. A vigilar antes del partido: Morata, Rubén Peña y Joel López (pendiente de pruebas), que siguen como duda sin lista ni parte posterior al 22/12.",
+  "match_id": "2026-27_Leganés_CeltaB",
+  "clase": "previa",
+  "huella": "8491448d2b62aa7956cae539b0b24b34c0c9298e050b4623d6e179913b53540a",
+  "hecha": "2026-12-28T09:18:35.971254+00:00"
+}

@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl Villarreal tendrá el balón y jugará cerca del área del Sevilla, que está cómodo sin él y ataca directo. El Villarreal rematará más, muchas veces desde lejos, y el Sevilla buscará su momento a balón parado y con los cambios. Se esperan goles, con el Villarreal como favorito y sin nada hecho aunque marque primero.\n\n## La actualidad\n\nEl Villarreal ha ganado sus cuatro últimos partidos de Liga, una racha que Íñigo Pérez no había logrado antes como entrenador. El último fue un 1-3 en El Sadar. En casa ha dejado atrás un mal arranque: ha ganado los tres más recientes, a Getafe, Real y Rayo, con un solo gol en contra.\n\nEl Sevilla tiene dos puntos más, 29 por 27, y no pierde en Liga desde el 1 de noviembre. En esos seis partidos suma tres victorias y tres empates. En sus dos últimos partidos en Nervión le marcó seis al Málaga y cuatro al Racing. Los dos pelean por Europa.\n\nCada uno pierde a un centrocampista por la quinta amarilla. Al Sevilla le duele más, porque Agoumé había sido titular en los 17 partidos de Liga. En el Villarreal falta Comesaña, y siguen lesionados Buchanan, Diatta y Saliba. Renato Veiga es duda por la rodilla. El Sevilla tampoco tiene a Carmona, Alfonso González ni Peque, bajas de larga duración. Miguel Sierra ya se entrena con el grupo tras dos meses y medio parado y se le espera en enero.\n\n## Dónde se decide\n\n**El centro del campo del Sevilla.** El Villarreal acierta el 87 % de sus pases y en casa supera el 60 % de posesión. Sin Agoumé, García Plaza tiene que encontrar a otro que tape la zona por la que aparecen Moleiro y Pépé.\n\n**La frontal.** Cuatro de cada diez tiros del Villarreal salen de fuera del área. Las ocasiones que concede el Sevilla están entre las menos claras de Primera. Al Villarreal le hará falta llegar más adentro, donde Mikautadze lleva ocho goles.\n\n**El balón parado del Sevilla.** Sus jugadas de estrategia están entre las más peligrosas de la categoría. El Villarreal también remata así un par de veces por partido, y en casa saca ocho córners de media.\n\n## Cómo puede ir\n\nEl Villarreal rondará el 60 % del balón y rematará unas 16 veces por 12 del Sevilla. Fuera de casa el Sevilla se queda por debajo del 45 % de posesión, y no le molesta.\n\nMarcar primero ayudará, pero no cerrará el partido. El Villarreal tira menos cuando gana y le llegan mucho más, y el Sevilla aprieta si va perdiendo. Si el gol es del Sevilla, el Villarreal tendrá balón y tiempo para contestar. El primero puede caer antes de la media hora.\n\nEl Sevilla suele crecer en el tramo final. Sus suplentes han marcado once goles en Liga, cuatro de ellos de Isaac Romero.\n\nEn directo hay que fijarse en cuántas veces remata el Villarreal dentro del área.\n\n## Dónde puede fallar\n\nEl Sevilla puede cerrarse bien sin Agoumé y obligar al Villarreal a tirar de lejos. Con el partido igualado a la hora de los cambios, la ventaja sería suya.\n\nEl Villarreal ha ganado alguno de estos partidos con más acierto que ocasiones. En Balaídos le bastaron cinco remates para el 1-2.\n\nEl Sevilla ya ganó 2-3 en este campo en mayo. Los cinco últimos duelos de Liga entre los dos tuvieron al menos tres goles, así que un partido tranquilo sería la sorpresa.\n",
+  "tesis": [
+    {
+      "texto": "El Villarreal tendrá al menos el 53 % del balón.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 53,
+      "confianza": 0.9,
+      "p_modelo": 0.8984
+    },
+    {
+      "texto": "El Villarreal rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.83,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Villarreal rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.81,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Sevilla rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.78,
+      "p_modelo": null
+    },
+    {
+      "texto": "Habrá al menos dos goles en el partido.",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.81,
+      "p_modelo": 0.807
+    },
+    {
+      "texto": "Se sacarán al menos siete córners entre los dos.",
+      "stat": "corners_total",
+      "op": ">=",
+      "valor": 7,
+      "confianza": 0.79,
+      "p_modelo": 0.7866
+    },
+    {
+      "texto": "Se verán al menos cuatro tarjetas.",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.79,
+      "p_modelo": 0.7899
+    }
+  ],
+  "revision": "b871809122239484fb56b3bc1f62119c0e9d2d7908a3f27d655c84efd0e7fede",
+  "match_id": "2026-27_Villarreal_Sevilla",
+  "created_at": "2026-12-28T09:23:05.631821+00:00",
+  "sha256": "f813609791821f421bd6b2dc2f1c145384a74f670b4e944e477683115260f1c2"
+}

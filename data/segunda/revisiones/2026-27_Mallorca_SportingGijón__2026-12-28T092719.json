@@ -1,0 +1,273 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Mallorca tendrá algo más la pelota y rematará más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión 53 %, tiros 13,7 frente a 10,7"
+    },
+    {
+      "texto": "El Sporting sabe esperar y golpear con muy poco",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Se esperan pocos goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,3 goles de media; +2,5 al 42-43 %"
+    },
+    {
+      "texto": "El Mallorca es favorito en Son Moix",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1 52 % / X 26 % / 2 21 %"
+    },
+    {
+      "texto": "Ha sumado 20 de sus 32 puntos en Son Moix",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 32 pts, 20 en casa"
+    },
+    {
+      "texto": "El Mallorca empieza el año con dos partidos seguidos en casa",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 03/01 Sporting y 09/01 Oviedo, ambos en casa"
+    },
+    {
+      "texto": "En Son Moix solo ha perdido uno de sus nueve partidos de Liga, ante el Almería",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base (matches/team_box/player_stats 2026-27): 9 en casa, 6G 2E 1P; 27/09 Mallorca-Almería 0-1"
+    },
+    {
+      "texto": "Empató en Albacete, donde le igualaron de penalti en el 87'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 20/12 1-1, Agus Medina de penalti 87'"
+    },
+    {
+      "texto": "Recupera a dos sancionados, Miguel Calatayud y Fuentes",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "RFEF, acta J18 (16/12): un partido a cada uno, cumplido en Albacete; el acta J19 no les pone otra sanción"
+    },
+    {
+      "texto": "Fuentes, máximo goleador del equipo con siete tantos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base (matches/team_box/player_stats 2026-27): 7 goles; Última Hora 22/12"
+    },
+    {
+      "texto": "Soumahoro no estará: cumple el tercero de sus cuatro partidos de sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Marca 11/12: Burgos, Albacete, Sporting y Oviedo; Última Hora 25/12: le quedan dos"
+    },
+    {
+      "texto": "No estarán Morlanes ni Antoniu Roca, lesionados",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas con parte del club; Última Hora 17 y 20/12: siguen de baja, larga duración. Sin noticia de su vuelta"
+    },
+    {
+      "texto": "John Donald no viajó a Albacete por molestias musculares",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mallorcadiario, convocatoria para Albacete (leído en el resultado del buscador; la página da 403): se queda en la isla por molestias musculares; Última Hora 17/12: duda por molestias musculares; en la base no jugó el 20/12"
+    },
+    {
+      "texto": "Falta saber si John Donald llega",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Sin parte ni noticia posterior sobre él; Última Hora 28/12, en la vuelta al trabajo, no lo menciona"
+    },
+    {
+      "texto": "Faltarán en el banquillo dos ayudantes del técnico, sancionados por protestar al árbitro en Albacete",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "RFEF, acta J19: dos partidos a Joaquín López Mari y dos (1+1) a Marc Giménez; Mundo Deportivo 26/12: técnico auxiliar y preparador físico, se pierden Sporting y Oviedo"
+    },
+    {
+      "texto": "El Sporting ganó 3-0 al Leganés en su último partido",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 20/12 3-0"
+    },
+    {
+      "texto": "Cortó una racha de seis jornadas de Liga sin vencer",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "De Valladolid (08/11) a Eibar (13/12): 0G 3E 3P; Mundo Deportivo 20/12"
+    },
+    {
+      "texto": "Larcamón nunca ha tenido a toda su plantilla disponible y ahora se acerca",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "El Comercio 25/12 y AS 26 y 27/12"
+    },
+    {
+      "texto": "Andrés Ferrari ya cumplió su sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "RFEF, acta J18: un partido; El Comercio 25/12: cumplido ante el Leganés"
+    },
+    {
+      "texto": "Sarco, Corredera y Manu Rodríguez están en la recta final de su recuperación y se les espera, según evolucionen",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "El Comercio 25/12: los tres en la recta final; AS 27/12: a los tres se les espera para el primer partido del año, a falta de ver cómo evolucionan"
+    },
+    {
+      "texto": "Konrad de la Fuente sigue de baja",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 27/12: el único lesionado; registrada con parte del club"
+    },
+    {
+      "texto": "Se esperan unos 14 tiros del Mallorca y unos 11 del Sporting",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 13,7 y 10,7"
+    },
+    {
+      "texto": "Álex Sala es quien más prueba, con 2,6 tiros cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base (player_stats 2026-27): 46 tiros en 1.587 minutos de Liga = 2,61 por 90; el que más tiros suma del equipo (el dossier da 2,5)"
+    },
+    {
+      "texto": "Al Leganés le hizo tres goles con cuatro remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base (matches/team_box/player_stats 2026-27): 4 tiros, 3 a puerta, 3 goles"
+    },
+    {
+      "texto": "En los cinco partidos anteriores de Liga había marcado dos",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 2-2, 0-2, 0-1, 0-0, 0-0"
+    },
+    {
+      "texto": "Antonio Casas, con cuatro goles en poco más de doscientos minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base (matches/team_box/player_stats 2026-27): 4 goles en 214 minutos de Liga (sin contar la Copa)"
+    },
+    {
+      "texto": "Casas pide sitio al lado de Otero",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Cerdà recibe más de dos faltas cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,3 por 90"
+    },
+    {
+      "texto": "Por su lado tendrá a Guillermo Rosas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier: Cerdà por la izquierda frente a Rosas, lateral derecho, en el once probable"
+    },
+    {
+      "texto": "Rosas ya lleva tres goles en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base (matches/team_box/player_stats 2026-27): 3 goles"
+    },
+    {
+      "texto": "El Mallorca, en torno al 53 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 52,8 %"
+    },
+    {
+      "texto": "Al descanso se puede llegar con un gol o ninguno",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: dos o más en la primera parte, 27 %"
+    },
+    {
+      "texto": "Los tres goles son algo menos probables que quedarse en dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ≥3, 42 %"
+    },
+    {
+      "texto": "Si se adelanta, el Mallorca suele dar un paso atrás y el Sporting aprieta cuando pierde",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: -21 % de peligro el Mallorca por delante; +18 % el Sporting por detrás"
+    },
+    {
+      "texto": "Con el Sporting por delante, el Mallorca tendrá tiempo y remates para volver",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: empata o remonta el 54 % y genera un 21 % más"
+    },
+    {
+      "texto": "Ante el Castellón, a finales de noviembre, no puso ningún tiro a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base (matches/team_box/player_stats 2026-27): 29/11, 6 tiros, 0 a puerta"
+    },
+    {
+      "texto": "Cuanto más dure el 0-0, más cómodo estará el Sporting",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Sporting ha ganado cuatro de sus nueve salidas de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base (matches/team_box/player_stats 2026-27): Tenerife, Andorra, Cádiz y Ceuta; 4G 2E 3P"
+    },
+    {
+      "texto": "Tres de ellas con menos balón que el rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base (matches/team_box/player_stats 2026-27): posesión del rival en Tenerife 50,8, Andorra 60,9 y Cádiz 53,9; en Ceuta tuvo más el Sporting (50,4)"
+    },
+    {
+      "texto": "El Sporting recibe al Barça el jueves siguiente en la Copa",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: jueves 07/01 21:00"
+    },
+    {
+      "texto": "Nadie ha hablado de rotaciones",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Revisada la prensa del 18 al 28/12 (El Comercio, AS, Marca) y buscado en la web: ninguna mención a rotar en Mallorca"
+    },
+    {
+      "texto": "Larcamón podría pensar en ello",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Raíllo tuvo que parar en diciembre por un problema en la tibia",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Última Hora 17/12 «Problema central en el Mallorca para Albacete»: edema óseo en la meseta tibial, paró una semana antes; volvió desde el banquillo en Albacete (26 minutos)"
+    },
+    {
+      "texto": "Valjent necesita a su lado a un Raíllo entero",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    }
+  ],
+  "resumen": "Segunda vuelta: 39 hechos comprobados, todos ok, y 5 opiniones; nada que corregir.",
+  "match_id": "2026-27_Mallorca_SportingGijón",
+  "clase": "previa",
+  "huella": "e0321c3068f87027c8679de2a53086604dd13400eeb571bc6267f527603e6756",
+  "hecha": "2026-12-28T09:27:19.234160+00:00"
+}

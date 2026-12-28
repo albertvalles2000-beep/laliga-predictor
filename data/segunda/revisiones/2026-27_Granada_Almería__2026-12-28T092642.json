@@ -1,0 +1,255 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Granada, un poco por delante por jugar en Los Cármenes",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier: 42/26/32"
+    },
+    {
+      "texto": "El Almería tendrá más la pelota, pero fuera de casa le rematan mucho",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base propia (ESPN, partidos de Liga 2026-27): 54,0 % de posesión y 17,3 tiros en contra fuera"
+    },
+    {
+      "texto": "El Granada lleva cuatro partidos de Liga sin marcar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 0-0 Sporting, 0-2 Tenerife, 0-0 Girona, 0-1 Castellón"
+    },
+    {
+      "texto": "Quien se adelante tendrá medio partido hecho",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (guion del dossier)"
+    },
+    {
+      "texto": "El Granada llegó al parón tras siete partidos en tres semanas, fundido",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (29/11 a 20/12) y Granada Hoy 23/12: siete partidos en 21 días; Ideal 27/12: mermado físicamente"
+    },
+    {
+      "texto": "Llegó casi sin laterales",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Ideal 27/12: caídas de Sergio López, Casadesús, Diallo, Pampín y Angelo en distintos momentos"
+    },
+    {
+      "texto": "No gana en Liga desde el 3-1 al Ceuta del 29 de noviembre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia"
+    },
+    {
+      "texto": "En Castellón perdió 1-0",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 20/12"
+    },
+    {
+      "texto": "Puso siete tiros entre los palos y Matthys lo evitó",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base propia (ESPN, partidos de Liga 2026-27): 7 tiros a puerta y 7 paradas de Matthys; Ideal 20/12"
+    },
+    {
+      "texto": "Tiene 32 puntos y pelea por el playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 6.º con 32"
+    },
+    {
+      "texto": "Vuelve Gumbau, que ha cumplido sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J18 (un partido por acumulación); no jugó en Castellón; Ideal 21/12 y Granada Hoy 22/12"
+    },
+    {
+      "texto": "Jorge Pascual se torció el tobillo ante el Athletic en la Copa",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Ideal 19/12 (dos artículos) y 21/12: torcedura del tobillo izquierdo en los minutos que jugó contra el Athletic; por la prensa, Pacheta dijo que se hizo daño en un entreno (resumen del buscador, sin poder abrir el artículo)"
+    },
+    {
+      "texto": "Jugó tocado en Castellón",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Granada Hoy 23/12: jugó con un fuerte golpe en el tobillo; ESPN: titular, 82 minutos"
+    },
+    {
+      "texto": "Ha tenido el parón para recuperarse",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Ideal 21/12 y Granada Hoy 23/12; el equipo volvió a entrenar el 28/12 (Ideal 27/12)"
+    },
+    {
+      "texto": "El Almería es segundo, con 39 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia"
+    },
+    {
+      "texto": "Suma tres partidos de Liga sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 0-2 Castellón, 3-3 Albacete, 1-3 Valladolid"
+    },
+    {
+      "texto": "Perdió 1-3 ante el Valladolid, su primera derrota de Liga en casa",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base propia (ESPN, partidos de Liga 2026-27): en los otros nueve partidos en casa, 7 victorias y 2 empates"
+    },
+    {
+      "texto": "No tiene a Quim Junyent, con una rotura muscular",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "La Voz de Almería 19/12 (García Pimienta) y Diario de Almería 23/12: grado II, no estará ante el Granada"
+    },
+    {
+      "texto": "Chirino se llevó un golpe ese día",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "La Voz de Almería 19/12 (García Pimienta); fue sustituido en el minuto 11"
+    },
+    {
+      "texto": "Chirino es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Diario de Almería 20/12: se comprobará a la vuelta (28/12) cómo está; el 23/12 lo cuenta entre las bajas puntuales. Aún no hay lista ni parte: volver a mirarlo con la convocatoria"
+    },
+    {
+      "texto": "Miguel de la Fuente lleva semanas jugando con molestias en un hombro",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "García Pimienta 9/12 (El Digital de Albacete y Andalucía Información, vistos en el resumen del buscador): molestias desde el Sporting (29/11); La Voz de Almería tras el Valladolid: arrastra molestias en un hombro (https://www.lavozdealmeria.com/ud-almeria/735322/almeria-poner-miguel-muletas.html)"
+    },
+    {
+      "texto": "El 2 de diciembre el Granada ganó 0-2 en Almería en la Copa, con dos goles de Arnaiz",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia y Diario de Almería 27/12"
+    },
+    {
+      "texto": "Desde esa noche ni el Granada ha vuelto a marcar ni el Almería ha vuelto a ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (todas las competiciones)"
+    },
+    {
+      "texto": "El Almería concede 17,3 tiros por partido fuera, más de seis por encima que en su campo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base propia (ESPN, partidos de Liga 2026-27): 17,3 fuera y 10,7 en casa"
+    },
+    {
+      "texto": "El Granada tira 15 en Los Cármenes",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base propia (ESPN, partidos de Liga 2026-27): 15,2"
+    },
+    {
+      "texto": "Se le esperan también unos 15 tiros esta vez",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: media 15,1"
+    },
+    {
+      "texto": "El Almería ronda el 54 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base propia (ESPN, partidos de Liga 2026-27): 54,0 %"
+    },
+    {
+      "texto": "El Granada vive cómodo sin la pelota",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (posesión 46-48 %)"
+    },
+    {
+      "texto": "Esperar, robar y salir rápido, como hicieron a ratos en Castellón",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Crónica propia del Castellón-Granada (robó arriba y salió rápido); 30,1 % de posesión"
+    },
+    {
+      "texto": "El Almería remata nueve veces por partido fuera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base propia (ESPN, partidos de Liga 2026-27): 9,3"
+    },
+    {
+      "texto": "Ha ganado cinco de nueve salidas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base propia (ESPN, partidos de Liga 2026-27): Córdoba, Mallorca, Real Sociedad B, Girona y Ceuta, de nueve"
+    },
+    {
+      "texto": "Sergio Arribas marcó tres goles en este campo en abril",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Diario de Almería 27/12 y base propia (26/04/2026)"
+    },
+    {
+      "texto": "El primer gol puede tardar",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Almería no ha perdido ninguno de los 13 partidos de Liga en los que marcó antes",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base propia (ESPN, partidos de Liga 2026-27): 13 (11 victorias y 2 empates)"
+    },
+    {
+      "texto": "El Granada, ninguno de los nueve en los que marcó antes",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base propia (ESPN, partidos de Liga 2026-27): 9 (7 victorias y 2 empates)"
+    },
+    {
+      "texto": "Pacheta entrena al Granada",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia"
+    },
+    {
+      "texto": "Andrés Fernández es el portero del Almería",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier (once probable) y Marca 27/12: ha jugado todos los minutos"
+    },
+    {
+      "texto": "Ante el Girona y el Tenerife tiró 36 veces en casa y no marcó",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base propia (ESPN, partidos de Liga 2026-27): 20 y 16 (la ficha de equipo de ESPN da 15 ante el Girona, 35 en total); 0-0 y 0-2"
+    },
+    {
+      "texto": "Pascual tiene un problema en el tobillo y puede no llegar bien",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Ideal 21/12 y Granada Hoy 23/12"
+    },
+    {
+      "texto": "El Almería ganó aquí 2-4 en abril",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 26/04/2026"
+    },
+    {
+      "texto": "Tesis 2: al Almería fuera le tiran 17",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base propia (ESPN, partidos de Liga 2026-27): 17,3"
+    }
+  ],
+  "resumen": "38 afirmaciones comprobadas, todas bien; nada que corregir. Chirino, a revisar con la convocatoria.",
+  "match_id": "2026-27_Granada_Almería",
+  "clase": "previa",
+  "huella": "d997a451533a24b0d1e94c8c00936a2403c5d21d7f8bb6083e20d924f225baae",
+  "hecha": "2026-12-28T09:26:42.177386+00:00"
+}

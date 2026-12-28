@@ -345,8 +345,12 @@ def build_features(matches: pd.DataFrame, use_context: bool = True, lineups: dic
         if ps is not None and not ps.empty:
             from . import bajas as _bajas
             out_players = {}
-            for b in _bajas.load():      # bajas registradas (lesión/sanción): fuera del once probable
-                out_players.setdefault(b["equipo"], set()).add(b["jugador"])
+            _p = matches[~matches.played]
+            _sig = pd.concat([_p[["home", "date"]].rename(columns={"home": "t"}), _p[["away", "date"]].rename(columns={"away": "t"})]
+                             ).groupby("t").date.min()
+            for b in _bajas.load():      # bajas que siguen en su próximo partido (lesión/sanción): fuera del once probable
+                if b["equipo"] not in _sig.index or _bajas.sigue(b, _sig[b["equipo"]]):
+                    out_players.setdefault(b["equipo"], set()).add(b["jugador"])
             try:                         # sancionados para su próximo partido (ciclo de amarillas o roja)
                 from . import sanciones
                 for t, v in sanciones.status(matches, ps).items():

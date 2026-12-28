@@ -1,0 +1,352 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Barça tendrá el balón casi siempre y jugará en campo del Espanyol, que defenderá junto y buscará correr",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; posesión esperada del Barça ~67 % (dossier)",
+      "correccion": ""
+    },
+    {
+      "texto": "El peligro azulgrana llega de tiros muy cercanos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 69 % de tiros dentro del área (alto) y xG por tiro 0,14 (muy alto)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça ha marcado en todos los partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "data/futbol.db (matches, 2026-27): mínimo de un gol en los 18 partidos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Espanyol lleva dos meses sin perder en Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (resultados ESPN): última derrota de Liga, 24/10 en Racing (2-1)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça es gran favorito",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier: 67 % de victoria visitante",
+      "correccion": ""
+    },
+    {
+      "texto": "El Espanyol no pierde en Liga desde que cambió de entrenador",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (resultados ESPN): siete partidos sin perder desde el 30/10; Sarabia anunciado el 28/10",
+      "correccion": ""
+    },
+    {
+      "texto": "Con el interino Sergio García ganó en Villarreal",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (resultados ESPN): 30/10, 0-1 en Villarreal; Ara 30/10 confirma a Sergio García como interino, https://es.ara.cat/deportes/rcd-espanyol/espanol-entrenadores-resucita-villarreal_1_5895767.html",
+      "correccion": ""
+    },
+    {
+      "texto": "Con Eder Sarabia ha sumado dos victorias y cuatro empates",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (resultados ESPN): gana en Athletic y Valencia; empata con Deportivo, Getafe, Alavés y Celta",
+      "correccion": ""
+    },
+    {
+      "texto": "En esos siete partidos ha encajado solo tres goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (resultados ESPN) y data/futbol.db (matches, 2026-27): Villarreal 0, Deportivo 0, Athletic 0, Getafe 0, Alavés 2, Celta 1, Valencia 0 = 3 goles encajados",
+      "correccion": ""
+    },
+    {
+      "texto": "Ganó 0-2 en Mestalla antes del parón",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (resultados ESPN): 19/12 en Valencia",
+      "correccion": ""
+    },
+    {
+      "texto": "No gana en su campo desde la primera jornada, un 3-0 al Levante",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 26/12 y data/futbol.db (matches, 2026-27): 16/08, 3-0; después, cuatro empates y tres derrotas en casa",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça ha ganado 17 de sus 18 partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Clasificación: 17G 0E 1P",
+      "correccion": ""
+    },
+    {
+      "texto": "Solo falló contra el Madrid, en octubre",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "data/futbol.db (matches, 2026-27): 25/10, Barcelona 1-2 Real Madrid",
+      "correccion": ""
+    },
+    {
+      "texto": "Desde entonces ha encadenado ocho victorias (de Liga)",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "data/futbol.db (matches, 2026-27): ocho triunfos de Liga del 31/10 al 19/12",
+      "correccion": ""
+    },
+    {
+      "texto": "Suma 71 goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: 71-18",
+      "correccion": ""
+    },
+    {
+      "texto": "Raphinha ha firmado 24",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "data/futbol.db (player_stats): 24 goles en Liga",
+      "correccion": ""
+    },
+    {
+      "texto": "Gerard Martín, sancionado por su expulsión ante la Real",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF jornada 17: un partido; Mundo Deportivo 23/12, https://www.mundodeportivo.com/futbol/fc-barcelona/20261223/1004266431/gerard-martin-sancionado-partido.html",
+      "correccion": ""
+    },
+    {
+      "texto": "Flick tiene que rehacer la defensa",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 23/12: «obligará a Hansi Flick a diseñar una nueva defensa»",
+      "correccion": ""
+    },
+    {
+      "texto": "No está De Jong, lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 22/12: Flick no lo espera para el Espanyol sino para el 10/01 ante Osasuna, https://www.mundodeportivo.com/futbol/fc-barcelona/20261222/1004265844/flick-fecha-marcada-regreso-jong.html",
+      "correccion": ""
+    },
+    {
+      "texto": "No está Bardghji, lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente oficial del FC Barcelona: cruzado, seis o siete meses desde agosto",
+      "correccion": ""
+    },
+    {
+      "texto": "Flick contaba antes del parón con tener a Lamine Yamal en el derbi",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 22/12: «se le espera, como ya confirmó el propio Flick, para el partido del 2 de enero»",
+      "correccion": ""
+    },
+    {
+      "texto": "Un mes después de su lesión muscular",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 19/12: bíceps femoral, lesionado el 2/12 ante el Atlético",
+      "correccion": ""
+    },
+    {
+      "texto": "Joan García, con una fractura de nariz, es duda y puede necesitar máscara",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "ESPN 19/12 (Flick confirma la fractura); Ara 20/12: no está asegurado que juegue y se valora la máscara. Al 28/12 no hay parte que lo aclare: revisar tras el entrenamiento del 29/12",
+      "correccion": ""
+    },
+    {
+      "texto": "Si no llega, jugará Livakovic",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Comuniate 20/12: Livakovic sería la alternativa; Mundo Deportivo 20/12: le sustituyó ante la Real y está por delante de Szczesny según la prensa croata",
+      "correccion": ""
+    },
+    {
+      "texto": "Christensen se lesionó a principios de diciembre y no se le esperaba antes de 2027",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 05/12: se le espera para 2027; Mundo Deportivo 22/12: lesionado el 2/12 ante el Atlético",
+      "correccion": ""
+    },
+    {
+      "texto": "Falta Edu Expósito, operado del hombro",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con parte oficial del club: luxación acromioclavicular, operado el 21/12; Mundo Deportivo 27/12: lesionado de larga duración",
+      "correccion": ""
+    },
+    {
+      "texto": "Falta Moscardo, con el cruzado roto",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 05/12: rotura del ligamento cruzado anterior confirmada por el club",
+      "correccion": ""
+    },
+    {
+      "texto": "Falta Cala, con el cruzado roto",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 28/12: Calatrava y Moscardo, ambos con rotura del ligamento cruzado",
+      "correccion": ""
+    },
+    {
+      "texto": "El 82 % de las faltas del Barça son en campo rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 82 % (muy alto)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Espanyol acierta el 81 % de sus pases",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 81 %",
+      "correccion": ""
+    },
+    {
+      "texto": "Cada pérdida cerca de su área puede acabar en ocasión",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura",
+      "correccion": ""
+    },
+    {
+      "texto": "El Espanyol concede unos 14 remates por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 14,1-14,2; data/futbol.db (matches, 2026-27): 13,8",
+      "correccion": ""
+    },
+    {
+      "texto": "Casi siempre incómodos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: calidad de lo que concede 0,10 de xG por tiro (muy bajo)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça tira 20 veces por encuentro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 20,2; data/futbol.db (matches, 2026-27): 20,5",
+      "correccion": ""
+    },
+    {
+      "texto": "Siete de cada diez son desde dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 69 %; lectura_tm de esta temporada: 69,7 %",
+      "correccion": ""
+    },
+    {
+      "texto": "Nadie en Primera concede menos remates, siete u ocho por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "data/futbol.db (matches, 2026-27): 7,4, el mínimo de los 20 (2.º Athletic, 10,9); dossier 8,0",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça juega con la línea muy adelantada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 3,7 fueras de juego provocados (muy alto)",
+      "correccion": ""
+    },
+    {
+      "texto": "Roberto Fernández ha marcado nueve de los 19 goles del Espanyol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "data/futbol.db (player_stats): 9 goles; clasificación calculada: 19 a favor",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça, cerca de los dos tercios de posesión, unas 18 veces por 10 del Espanyol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión local 32,7 %; tiros 18,4 y 9,7",
+      "correccion": ""
+    },
+    {
+      "texto": "Debería sacar unos seis córners, porque el Espanyol concede muchos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners esperados 6,0; data/futbol.db (matches, 2026-27): concede 6,2, el tercero que más",
+      "correccion": ""
+    },
+    {
+      "texto": "El Espanyol se lanza cuando pierde y remata mucho más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 19,6 tiros por 90 perdiendo, 9,7 empatando o ganando",
+      "correccion": ""
+    },
+    {
+      "texto": "Pero también deja más campo a Raphinha",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el dossier no lo mide (perdiendo concede 10,8 tiros por 90, menos que empatando, 13,7)",
+      "correccion": ""
+    },
+    {
+      "texto": "Con el Espanyol por delante, al Barça le sobra tiempo y pegada para darle la vuelta",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; dossier: el Barça empata o remonta en el 68 % de los casos",
+      "correccion": ""
+    },
+    {
+      "texto": "Tres córners del Barça antes del descanso, señal de que el Espanyol está encerrado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; dossier, «Qué vigilar»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Espanyol ha dejado la portería a cero en cinco de sus siete últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (resultados ESPN): Villarreal, Deportivo, Athletic, Getafe y Valencia",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça vuelve con una defensa retocada y sin saber quién será el portero",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Sanción de Gerard Martín y duda de Joan García (ver arriba)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barça marca bastante más de lo que dicen sus ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: +17,9 goles sobre xG en 19 partidos; data/futbol.db (matches, 2026-27): 71 goles por 58,5 de xG",
+      "correccion": ""
+    },
+    {
+      "texto": "0-2 en sus dos últimas visitas de Liga a este campo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 15/05/2025 y 03/01/2026, 0-2 las dos",
+      "correccion": ""
+    },
+    {
+      "texto": "Se verán al menos cuatro tarjetas en el derbi: es un derbi",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: DERBI, 02/01/2027",
+      "correccion": ""
+    }
+  ],
+  "resumen": "Segunda vuelta: 49 afirmaciones, 44 ok y 5 de opinión; corregidos los goles encajados (tres), nada pendiente.",
+  "match_id": "2026-27_Espanyol_Barcelona",
+  "clase": "previa",
+  "huella": "2234dab429cc4084b28a42663d45c8b19edc2f852afee0e41f8e2a37f656cbdf",
+  "hecha": "2026-12-28T09:19:20.349793+00:00"
+}

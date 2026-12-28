@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl Levante llevará la iniciativa y cargará el área con centros, mientras el Valencia espera atrás para salir rápido. El Levante rematará más y el Valencia, menos veces pero desde mejores sitios. Será un derbi con muchas faltas y tarjetas, con el Levante como ligero favorito y mucho sitio para el empate.\n\n## La actualidad\n\nEl Levante lleva ocho partidos de Liga sin ganar, con tres empates y cinco derrotas. La última victoria en Liga fue el 3-1 al Athletic en octubre. Despidió el año con un 0-1 en Getafe, con el gol en el descuento, y está en puestos de descenso con 13 puntos. En casa es otro equipo: allí ha marcado 18 de sus 22 goles.\n\nEl Valencia tiene cuatro puntos más y vive al revés. No ha ganado en Mestalla y ha sumado fuera 14 de sus 17 puntos. Con Aguirre lleva tres victorias y dos empates en cinco salidas de Liga, incluido el 2-2 en el Metropolitano. Antes del parón perdió 0-2 en casa con el Espanyol.\n\nA Luís Castro le falta un lateral derecho. Nacho Pérez cumple sanción tras su expulsión en Getafe. Toljan es duda tras una lesión muscular. El domingo 27 solo hizo una parte del entrenamiento con el grupo, lo mismo que Oriol Rey. Manu Sánchez está fuera hasta final de temporada. Falta saber si Prpić, central cedido por el Oporto, puede estrenarse. En el Valencia no están Jesús Vázquez, Dieng ni Diego López, lesionados. Hugo Duro ya ha cumplido su sanción.\n\n## Dónde se decide\n\n**El área del Valencia.** Le rematan 15 veces y media por partido, y más de dos llegan a balón parado, dos cifras de las más altas de Primera. El Levante vive de eso: centra 19 veces por encuentro y en casa supera los tres remates de cabeza de media.\n\n**La contra del Valencia.** Fuera de casa tira poco, siete u ocho veces por partido, pero elige bien. En las últimas jornadas sus ocasiones han estado entre las más claras de Primera, y busca el pase al hueco más que casi nadie. Danjuma y Sadiq son los que más rematan.\n\n**El costado derecho del Levante.** Sin Nacho Pérez, y con Toljan en el aire, Castro puede retrasar a Víctor García o llevar a Dela a la banda. Por ahí aparecerá Gayà.\n\n## Cómo puede ir\n\nLa posesión estará repartida, algo más del lado del Levante, que debería rematar unas 16 veces por 11 del Valencia. Al Levante le cuesta convertir ese volumen en ocasiones claras, porque tira mucho desde lejos.\n\nSi marca primero el Levante, el Valencia tendrá que salir de su campo, donde menos cómodo está. Con un gol del Valencia, el partido se jugaría cerca de Dimitrievski: los de Aguirre se echan atrás cuando mandan en el marcador. Aun así, el Levante empata o remonta la mitad de esas veces.\n\nLos nervios se verán pronto. Se esperan siete tarjetas, y en los dos derbis del curso pasado hubo trece.\n\nEn directo, atención a los centros del Levante. Si encuentran cabeza, el gol estará cerca.\n\n## Dónde puede fallar\n\nEl plan de Aguirre funciona fuera de casa. El Valencia ganó 0-3 en Getafe y 0-1 en Vallecas dejando el balón al rival, y el Levante también puede estrellarse contra ese muro. Los dos derbis de la temporada pasada, además, los ganó sin encajar.\n\nLa clasificación aprieta más al Levante. Si el gol no llega en la primera hora, los nervios de la grada jugarán a favor del Valencia.\n\nLuís Castro tampoco tiene cerrada la defensa. Si improvisa en la derecha y Danjuma o Sadiq encuentran campo para correr, al Valencia le bastarán dos o tres llegadas.\n",
+  "tesis": [
+    {
+      "texto": "El Levante rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.89,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Levante rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.83,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Levante tendrá al menos el 45 % del balón ante un Valencia que suele cederlo.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 45,
+      "confianza": 0.75,
+      "p_modelo": 0.7524
+    },
+    {
+      "texto": "El Valencia rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.78,
+      "p_modelo": null
+    },
+    {
+      "texto": "Se verán al menos cinco tarjetas en el derbi.",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.84,
+      "p_modelo": 0.8418
+    },
+    {
+      "texto": "Se pitarán al menos 22 faltas.",
+      "stat": "faltas_total",
+      "op": ">=",
+      "valor": 22,
+      "confianza": 0.82,
+      "p_modelo": 0.8236
+    },
+    {
+      "texto": "El Levante marcará al menos un gol.",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.81,
+      "p_modelo": 0.8118
+    }
+  ],
+  "revision": "14500c298689ef8059e67bffdb98464c09ebb5e2b45ed4221ef7d3b4fbcf054f",
+  "match_id": "2026-27_Levante_Valencia",
+  "created_at": "2026-12-28T09:24:32.658745+00:00",
+  "sha256": "47d9e2b672c22c20521c98b7d5c72c8590fe1dcae6876c00d3236da56fb94885"
+}

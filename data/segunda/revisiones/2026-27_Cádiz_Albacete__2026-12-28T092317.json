@@ -1,0 +1,285 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Partido muy igualado, sin favorito",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 36 % / 27 % / 37 %"
+    },
+    {
+      "texto": "Ninguno quiere demasiado la pelota",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión 46 % y 48 % (media 49 %), percentil bajo en los dos"
+    },
+    {
+      "texto": "Los dos llegarán en una medida parecida, con más córners para el Albacete",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 12,8 y 12,8; córners 4,5 y 4,9"
+    },
+    {
+      "texto": "Al Cádiz se le han escapado cinco partidos de Liga que iba ganando",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (partidos y goles 2026-27): Valladolid 1-1, Mallorca 2-1, Córdoba 1-3, Burgos 4-3 y Sabadell 2-2"
+    },
+    {
+      "texto": "El Albacete no ha ganado ningún partido de Liga en el que encajó primero",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (partidos y goles 2026-27): 10 partidos encajando primero: 0 victorias, 2 empates (Granada, Mallorca), 8 derrotas"
+    },
+    {
+      "texto": "Marcar antes valdrá media victoria",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Cádiz está en descenso, con 15 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 21.º, 15 puntos"
+    },
+    {
+      "texto": "Lleva cuatro partidos de Liga sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Córdoba 1-3, Burgos 3-4, Sabadell 2-2, Andorra 0-1; antes ganó 0-3 a la Real Sociedad B"
+    },
+    {
+      "texto": "Cerró el año con un 1-0 en Andorra en el que tiró una sola vez a puerta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 20/12, 0-1; base de datos: 1 tiro a puerta"
+    },
+    {
+      "texto": "Se había dejado empatar un 2-0 en casa ante el Sabadell",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 12/12, 2-2; goles 10', 38', 54' y 57'"
+    },
+    {
+      "texto": "Había perdido 4-3 en Burgos en el 90+5', tras adelantarse dos veces",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 07/12; crónica: Karrikaburu en el 90+5; 0-1 y 1-2 del Cádiz"
+    },
+    {
+      "texto": "Cayó en la Copa, 2-4 ante el Sporting",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 17/12, 2-4 (en la prórroga)"
+    },
+    {
+      "texto": "Vuelve Álvaro García Pascual, que ha cumplido sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Diario de Cádiz: quinta amarilla ante el Sabadell; EFE/Infobae 19/12: un partido de suspensión en Andorra; no jugó allí y no figura entre los sancionados"
+    },
+    {
+      "texto": "No está Tabatadze, con una lesión grave de rodilla desde hace casi un año",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada; parte médico de cadizcf.com (cruzado y menisco, lesión del 18/01/2026 en Albacete); Diario de Cádiz, dic. 2026: once meses sin jugar y sin fecha de vuelta"
+    },
+    {
+      "texto": "El Albacete, con 19 puntos, acabó el año fuera del descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 18.º, 19 puntos; 19.º Real Sociedad B, 17"
+    },
+    {
+      "texto": "Algo impensable en octubre",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; tenía 1 punto tras diez jornadas"
+    },
+    {
+      "texto": "Sumó un punto en las diez primeras jornadas y 18 en las nueve siguientes",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (partidos y goles 2026-27): J1-J10: 1 empate y 9 derrotas; J11-J19: 5 victorias, 3 empates y 1 derrota = 18"
+    },
+    {
+      "texto": "No pierde en Liga desde el 22 de noviembre y viene de tres empates",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 22/11 0-1 en Burgos; después 4-0, 0-0, 3-3 y 1-1"
+    },
+    {
+      "texto": "Sigue fuera Puertas, con una rotura del cruzado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada; parte médico de albacetebalompie.es: rotura del ligamento cruzado anterior de la pierna derecha"
+    },
+    {
+      "texto": "Etxeberria confía en recuperar a Jesús Vallejo para este partido",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "El Digital de Albacete 20/12: «confiamos en que estará para Cádiz»; web del Albacete: «En enero esperamos contar con Vallejo…» (https://www.eldigitaldealbacete.com/2026/12/20/lo-que-le-ha-pasado-a-jesus-vallejo-y-cuando-espera-etxeberria-recuperarlo-para-el-albacete/)"
+    },
+    {
+      "texto": "En los cuatro últimos partidos de Liga entre los dos ganó siempre el equipo de casa",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier: 1-0, 3-0, 2-1 y 1-0, siempre el local"
+    },
+    {
+      "texto": "Borja Vázquez, extremo de origen, se ha quedado de lateral",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Diario de Cádiz: «el atacante reconvertido a lateral Borja Vázquez»; titular en la derecha de la defensa en los cinco últimos partidos de Liga"
+    },
+    {
+      "texto": "Da mucho juego arriba",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; 29 tiros y 4 goles en Liga"
+    },
+    {
+      "texto": "Por su lado aparece Bernabeu",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Titular en la izquierda (LM) en Almería y ante el Mallorca; once probable del dossier"
+    },
+    {
+      "texto": "Bernabeu recibe más de dos faltas cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,3 por 90 minutos"
+    },
+    {
+      "texto": "A Borja Vázquez le falta una amarilla para la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: apercibidos, 4 amarillas; Diario de Cádiz lo confirma y no vio tarjeta en Andorra"
+    },
+    {
+      "texto": "El Albacete fuerza casi seis córners por partido, de los que más en Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (partidos y goles 2026-27): 5,74 por partido, tercero empatado con el Sabadell; dossier 5,8, percentil muy alto"
+    },
+    {
+      "texto": "El Cádiz concede otros tantos en su campo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (partidos y goles 2026-27): 5,8 en casa"
+    },
+    {
+      "texto": "Es una vía muy clara para los visitantes en un partido de pocas ocasiones limpias",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Al Cádiz le tiran 15 veces por partido, también en casa",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (partidos y goles 2026-27): 14,9 en total y 14,8 en casa"
+    },
+    {
+      "texto": "El Albacete tira 12 fuera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (partidos y goles 2026-27): 11,8 por salida"
+    },
+    {
+      "texto": "El Albacete tira fuera con los remates muy repartidos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda: 118 tiros en diez salidas de Liga; el que más, Soberón con 13, y seis jugadores entre 11 y 13"
+    },
+    {
+      "texto": "Se esperan unos 13 remates por equipo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 12,8 y 12,8"
+    },
+    {
+      "texto": "La puntería de Izeta puede inclinar la tarde",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El primer gol puede tardar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier: guion: «El primer gol puede tardar»"
+    },
+    {
+      "texto": "Los dos dan un paso atrás con ventaja, y el Albacete más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: por delante, el Cádiz genera un 21 % menos y el Albacete un 41 % menos"
+    },
+    {
+      "texto": "El Cádiz ha marcado primero en siete partidos de Liga y solo ha ganado dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (partidos y goles 2026-27): Valladolid, Leganés (G), Mallorca, Real Sociedad B (G), Córdoba, Burgos y Sabadell"
+    },
+    {
+      "texto": "El Albacete ha perdido ocho de los diez en los que encajó antes",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (partidos y goles 2026-27): 8 derrotas y 2 empates"
+    },
+    {
+      "texto": "Tres córners visitantes o más en la primera parte dirían que el Cádiz defiende demasiado cerca de David Gil",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; David Gil es el portero titular en los seis últimos partidos de Liga"
+    },
+    {
+      "texto": "El Albacete solo ha ganado una de sus diez salidas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (partidos y goles 2026-27): solo 1-3 en Leganés; diez salidas de Liga"
+    },
+    {
+      "texto": "La mejoría se ha visto más en el Belmonte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (partidos y goles 2026-27): desde la J11, 13 de 15 puntos en casa y 5 de 12 fuera"
+    },
+    {
+      "texto": "Agus Medina salió de suplente en los dos últimos partidos de Liga y marcó de penalti en ambos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Crónicas: Almería 3-3 (11/12, penalti en el 62', acababa de entrar) y Mallorca 1-1 (20/12, suplente, penalti en el 87')"
+    },
+    {
+      "texto": "En Almería empató otro suplente, Pepe Sánchez",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Crónica Almería-Albacete: entró en el 76' e hizo el 3-3 en el 83'"
+    },
+    {
+      "texto": "El Cádiz quiere rehacer la plantilla en enero",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Borja Jiménez en cadizcf.com tras Andorra: el mercado «es fundamental para reestructurar la plantilla»; Diario de Cádiz 27/12: abre el 2 de enero"
+    },
+    {
+      "texto": "El partido es en domingo",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: domingo 03/01, 16:15"
+    },
+    {
+      "texto": "Tesis 1: el Cádiz concede 15 tiros por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (partidos y goles 2026-27): 14,9"
+    }
+  ],
+  "resumen": "Segunda vuelta: 40 afirmaciones de hecho comprobadas (6 más son opinión), todas bien; las dos frases corregidas son correctas y no hay nada que corregir.",
+  "match_id": "2026-27_Cádiz_Albacete",
+  "clase": "previa",
+  "huella": "9d5a904e82a03b7507e1bc49db4c0a503cf3bb5600146e8f8bfdb7be208faa81",
+  "hecha": "2026-12-28T09:23:17.698968+00:00"
+}

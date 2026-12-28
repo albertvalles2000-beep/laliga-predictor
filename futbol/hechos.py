@@ -222,14 +222,15 @@ class Datos:
     def bajas(self, team: str) -> list[str]:
         try:
             from . import bajas
-            return [b["jugador"] for b in bajas.load() if b.get("equipo") == team]
+            return [b["jugador"] for b in bajas.load() if b.get("equipo") == team and bajas.sigue(b, self.r.date)]
         except Exception:
             return []
 
     def bajas_sin_fuente(self, team: str) -> list[str]:
         try:
             from . import bajas
-            return [b["jugador"] for b in bajas.load() if b.get("equipo") == team and not b.get("fuente")]
+            return [b["jugador"] for b in bajas.load() if b.get("equipo") == team and not b.get("fuente")
+                    and bajas.sigue(b, self.r.date)]
         except Exception:
             return []
 
@@ -548,20 +549,38 @@ def _nombra(frase_plana: str, jugador: str) -> bool:
     return bool(toks) and re.search(r"\b" + toks[-1] + r"\b", frase_plana) is not None
 
 
+def _es_nombre_de_otro(frase: str, jugador: str) -> bool:
+    """El apellido del registrado es aquí el nombre de pila de otro: «Martí Vilà» (Andorra) no es Jacobo Martí (Córdoba)."""
+    suyo = set(re.split(r"[^a-z]+", _plano(jugador)))
+    toks = [w for w in re.split(r"[^a-z]+", _plano(jugador)) if len(w) >= 4]
+    if not toks:
+        return False
+    pal = re.findall(r"[^\W\d_]+", frase)
+    veces = [i for i, w in enumerate(pal) if _plano(w) == toks[-1]]
+    otro = [i for i in veces if i + 1 < len(pal) and pal[i + 1][:1].isupper() and _plano(pal[i + 1]) not in suyo
+            and re.search(re.escape(pal[i]) + r" " + re.escape(pal[i + 1]), frase) and not (i and _plano(pal[i - 1]) in suyo)]
+    return bool(veces) and len(otro) == len(veces)
+
+
+def _r90(x: dict, k: str) -> float:
+    """La cifra por 90 minutos de verdad (la que se escribe); si el dossier es viejo, la del modelo."""
+    return (x.get("real90") or x).get(k, x.get(k, 0)) or 0
+
+
 def r_jugadores(D: Datos, Q: Quien, par: str, frase: str, off: int, out: list, prev: str = ""):
     fp = _plano(frase)
     J = _jugadores(D)
     nombrados = [(j, v) for j, v in J.items() if _nombra(fp, j)]
     if nombrados and re.search(r"\bpor partido\b|\bcada partido\b|\bpor encuentro\b", fp) and not re.search(r"por (cada )?90|noventa", fp):
         _aviso(out, "error", "por90", frase, "Las cifras de jugadores del dossier son por 90 minutos jugados, no por partido: "
-               + "; ".join(f"{j}: {v[1].get('totalShots', 0):.1f} tiros/90, {v[1].get('foulsSuffered', 0):.1f} faltas recibidas/90" for j, v in nombrados[:3]) + ".")
+               + "; ".join(f"{j}: {_r90(v[1], 'totalShots'):.1f} tiros/90, {_r90(v[1], 'foulsSuffered'):.1f} faltas recibidas/90" for j, v in nombrados[:3]) + ".")
     if nombrados and re.search(r"\bel que mas (remata|tira|dispara|chuta)\b", fp):
         dos = bool(re.search(r"de los dos|del partido", fp))
         for j, (t, x) in nombrados:
-            riv = [(k, y) for k, (tt, y) in J.items() if (dos or tt == t) and k != j and y.get("totalShots", 0) > x.get("totalShots", 0) + 0.05]
+            riv = [(k, y) for k, (tt, y) in J.items() if (dos or tt == t) and k != j and _r90(y, "totalShots") > _r90(x, "totalShots") + 0.05]
             if riv:
-                k, y = max(riv, key=lambda a: a[1].get("totalShots", 0))
-                _aviso(out, "error", "superlativo", frase, f"{j} ({x.get('totalShots', 0):.1f} tiros/90) no es el que más remata: {k} tira {y.get('totalShots', 0):.1f} por 90 minutos.")
+                k, y = max(riv, key=lambda a: _r90(a[1], "totalShots"))
+                _aviso(out, "error", "superlativo", frase, f"{j} ({_r90(x, 'totalShots'):.1f} tiros/90) no es el que más remata: {k} tira {_r90(y, 'totalShots'):.1f} por 90 minutos.")
                 break
 
 
@@ -638,7 +657,7 @@ def r_bajas(D: Datos, Q: Quien, par: str, frase: str, off: int, out: list, prev:
                 _aviso(out, "error", "baja", frase, f"{j} está registrado como baja de {t} sin fuente: no se cita hasta confirmarla. Busca la noticia "
                        "o la lista de convocados (`prensa`, `articulo`, `convocatoria`) y regístrala con `bajas add … --fuente`; si no se confirma, quítala del registro y del texto.")
         for j in D.bajas(t):
-            if _nombra(fp, j) and cond:
+            if _nombra(fp, j) and cond and not _es_nombre_de_otro(frase, j):
                 _aviso(out, "error", "baja", frase, f"{j} está registrado como baja de {t}: no puede ser duda, disponible ni ir en condicional. Escríbelo como baja (o quítalo del registro si ha entrado en la lista).")
                 dicho = True
     if duda and not dicho:

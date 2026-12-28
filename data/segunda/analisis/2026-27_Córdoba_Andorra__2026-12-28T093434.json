@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl Córdoba es favorito en El Arcángel, en un partido entre los dos equipos que más rematan de Segunda. Los dos quieren la pelota, pero el Andorra pierde mucha fuerza cuando sale de su campo. El Córdoba llegará bastante más y tendrá muchos córners a favor. Se esperan goles, porque los locales marcan casi siempre y también encajan con facilidad.\n\n## La actualidad\n\nEl Córdoba se dejó dos puntos en Zubieta, donde ganaba 1-2 y jugaba con uno más hasta que el Sanse empató en el 82'. Seis días antes había caído 1-4 en casa ante el Castellón. Tiene 30 puntos y el playoff cerca. No está Budesca, titular fijo, por acumulación de amarillas, y las opciones para su sitio son Albarrán y Egoitz Muñoz. Siguen fuera por lesión Jacobo Martí, Fomeyem y Adilson Mendes. Juan Gutiérrez y Álex Martín son duda.\n\nEl Andorra ha dado la vuelta a su temporada en diciembre. Ha ganado sus cuatro últimos partidos de Liga, ante el Oviedo, el Mallorca, el Eldense y el Cádiz, y ha subido a 23 puntos. Entre medias cayó en la Copa ante el Tenerife, en los penaltis. No tiene a Solozabal, que cumple ciclo de amarillas, ni a Owono, con una sanción larga. Tampoco a Le Normand, con una lesión grave de rodilla. Martí Vilà acabó el año con problemas físicos y falta saber si llega.\n\nLa temporada pasada, el Andorra ganó los dos partidos al Córdoba. Aquí se llevó un 1-4 en marzo.\n\n## Dónde se decide\n\n**El Andorra lejos de casa.** En su campo remata 20 veces por partido y fuera se queda en diez. Ha perdido cinco de sus nueve salidas. En Elda ganó 1-2 con solo seis tiros y tras aguantar 26 del rival.\n\n**La pelota.** El Andorra ronda el 57 % de posesión esta temporada y el Córdoba se queda cerca. Con su gente, el Córdoba debería tenerla algo más, y obligar al rival a correr detrás de ella es la mejor manera de quitarle peligro.\n\n**Los córners.** Nadie saca más córners en casa en Segunda que el Córdoba, siete por partido. Se esperan seis o siete. Percan, con diez goles en Liga, es quien más remata de los suyos.\n\n## Cómo puede ir\n\nEl primer gol suele llegar pronto, y lo más probable es que lo marque el Córdoba. El Andorra solo ha ganado uno de los nueve partidos de Liga en los que encajó primero. Con ventaja, los locales bajan el ritmo y ahí el Andorra puede crecer con Hugo López y Lautaro De León.\n\nSi se adelanta el Andorra, el Córdoba tendría empuje para remontar. En directo, siete u ocho remates del Córdoba al descanso y cuatro córners indicarían que manda. Si el Andorra pasa de cinco tiros antes de la pausa, el partido será otro.\n\n## Dónde puede fallar\n\nEl Córdoba no sabe guardar una ventaja. Ha abierto el marcador en 13 partidos de Liga y ha perdido cinco de ellos, también el del Castellón. Un 1-0 a la media hora no dará tranquilidad a nadie.\n\nQue el Andorra le quite la pelota. Si junta pases en el medio, como en sus mejores tardes, el Córdoba tendrá que defender más de lo que le gusta. Además, es de los que más faltas hacen y más amarillas ven en Segunda, y un partido largo sin balón le puede costar caro.\n",
+  "tesis": [
+    {
+      "texto": "El Córdoba tendrá al menos la mitad de la posesión, pese a que el Andorra también la quiere.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 50,
+      "confianza": 0.79,
+      "p_modelo": 0.789
+    },
+    {
+      "texto": "El Córdoba rematará al menos 12 veces.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 12,
+      "confianza": 0.84,
+      "p_modelo": 0.8437
+    },
+    {
+      "texto": "El Córdoba pondrá al menos cuatro tiros entre los palos.",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.82,
+      "p_modelo": 0.822
+    },
+    {
+      "texto": "El Córdoba, de los que más córners sacan de Segunda (6,3 por partido), tendrá al menos cuatro.",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.86,
+      "p_modelo": 0.8621
+    },
+    {
+      "texto": "El Córdoba marcará al menos un gol, como en ocho de sus nueve partidos de Liga en casa.",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.87,
+      "p_modelo": 0.8657
+    },
+    {
+      "texto": "Habrá al menos dos goles.",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.83,
+      "p_modelo": 0.8347
+    },
+    {
+      "texto": "El Andorra verá al menos dos tarjetas.",
+      "stat": "tarjetas_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.85,
+      "p_modelo": 0.852
+    }
+  ],
+  "revision": "833fbd92617531bae2b758aac7cd1b51da164224a5d8eb48d083ba24cfffd088",
+  "match_id": "2026-27_Córdoba_Andorra",
+  "created_at": "2026-12-28T09:34:34.619674+00:00",
+  "sha256": "121c66c862ba23791704586ef1c5dd06a1ebca42de7ec42a807a7e6ed1b9daa4"
+}

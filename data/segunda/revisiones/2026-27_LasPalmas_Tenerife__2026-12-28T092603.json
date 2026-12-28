@@ -1,0 +1,321 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Las Palmas llevará el derbi con la pelota y el Tenerife lo esperará en su campo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Dossier: posesión esperada de Las Palmas 56-57 %"
+    },
+    {
+      "texto": "Las Palmas rematará más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 13,8 y 10,0"
+    },
+    {
+      "texto": "Las Palmas es favorita",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 53/25/22"
+    },
+    {
+      "texto": "Las Palmas encaja con facilidad",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 30 goles en 19 jornadas (7.º que más encaja de 22, Base de datos del proyecto (2026-27))"
+    },
+    {
+      "texto": "Sumó un punto en sus tres últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 1-4 en Córdoba, 1-1 con el Celta B, 1-2 en Sabadell"
+    },
+    {
+      "texto": "En Sabadell dejó escapar una ventaja en los diez minutos finales",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 0-1 en el 55', goles del Sabadell en el 80' y el 85'"
+    },
+    {
+      "texto": "Antes venía de ganar en Gijón y de meterle cuatro al Andorra",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 22/11 0-2 en Gijón; 28/11 4-1 al Andorra"
+    },
+    {
+      "texto": "Miyashiro, su máximo goleador con cinco tantos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Marca 27/12 «Pido perdón y me disculpo con la afición» y Base de datos del proyecto (2026-27): 5 goles"
+    },
+    {
+      "texto": "Miyashiro ya se entrena con el grupo tras el esguince de tobillo",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "udlaspalmas.net 27/12 y Radio Marca Tenerife 27/12; Marca 27/12 «Pido perdón y me disculpo con la afición» lo da por disponible"
+    },
+    {
+      "texto": "Jesé ha cumplido su sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Marca 27/12 «Pido perdón y me disculpo con la afición»; Canarias7 25/12"
+    },
+    {
+      "texto": "No estará Recoba, sancionado",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 5/12: seis partidos, vuelve el 24 de enero"
+    },
+    {
+      "texto": "Caro, el portero titular, es duda por una lesión muscular",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 27/12 «Pido perdón y me disculpo con la afición»: «más complicado lo tendrá»; Marca y AS 15/12: rotura fibrilar en el isquiotibial izquierdo; Diario de Avisos, dic. 2026, «llegan con dudas al derbi canario»"
+    },
+    {
+      "texto": "Si no llega, jugará Adri Suárez, que ya fue titular en Sabadell",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (2026-27): titular el 19/12, 90 minutos; Diario de Avisos, dic. 2026, «llegan con dudas al derbi canario» lo señala como recambio"
+    },
+    {
+      "texto": "El Tenerife ha ganado uno de sus cinco últimos partidos de Liga, el 0-2 de Granada",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 0-4, 1-1, 2-0 en Granada, 1-2, 0-0"
+    },
+    {
+      "texto": "Despidió 2026 con un 0-0 ante el Oviedo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 20/12"
+    },
+    {
+      "texto": "En el que mereció algo más",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Base de datos del proyecto (2026-27): 14 tiros a 9 y 9 córners a 1; Cervera (deporpress) también lo ve así"
+    },
+    {
+      "texto": "José León arrastra una lesión desde diciembre y lo tiene muy difícil para llegar",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 28/12 «Larga nómina de lesionados»: problema muscular, «más complicado»; Diario de Avisos, dic. 2026: «seria duda». Soccerway fecha la lesión el 29/11, un día antes de diciembre; no ha entrado en ninguna lista desde el 28/11 y Cervera lo dio por no recuperado el 4/12"
+    },
+    {
+      "texto": "Ranos arrastra una lesión desde diciembre y lo tiene muy difícil para llegar",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 28/12 «Larga nómina de lesionados»: «más complicado»; Base de datos del proyecto (2026-27): jugó 45 minutos el 9/12 y no ha vuelto a entrar; Cervera (Radio Marca Tenerife) ya lo dio de baja para Valladolid"
+    },
+    {
+      "texto": "Marc Mateu arrastra una lesión desde diciembre y lo tiene muy difícil para llegar",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 28/12 «Larga nómina de lesionados»: pronóstico «más reservado», «más complicado»; RTVC 8/12: tres o cuatro semanas de baja; Diario de Avisos, dic. 2026: «seria duda»"
+    },
+    {
+      "texto": "Gerard Valentín es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 28/12 «Larga nómina de lesionados»: el parón le puede haber venido bien para estar; Diario de Avisos, dic. 2026: «seria duda»"
+    },
+    {
+      "texto": "Víctor Moreno es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 28/12 «Larga nómina de lesionados»: pubalgia, «dependerá de sus sensaciones»; jornadaperfecta.com: duda"
+    },
+    {
+      "texto": "Viereck es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 28/12 «Larga nómina de lesionados»: en la misma situación que Gerard Valentín; jornadaperfecta.com: duda"
+    },
+    {
+      "texto": "El lateral Jureskin es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 28/12 «Larga nómina de lesionados»: pidió el cambio ante el Oviedo por un pinchazo y se espera que pueda estar"
+    },
+    {
+      "texto": "Tener que pagar aparte la entrada del derbi enfadó a muchos abonados de Las Palmas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Marca 27/12 «Pido perdón y me disculpo con la afición»; Marca 24/12; RTVC 26/12: los abonados pagan entre 25 y 55 euros"
+    },
+    {
+      "texto": "El presidente acabó pidiendo perdón",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 27/12 «Pido perdón y me disculpo con la afición»"
+    },
+    {
+      "texto": "El Tenerife agotó las suyas en minutos",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "RTVC 26/12 y Radio Marca Tenerife"
+    },
+    {
+      "texto": "El Tenerife solo ha tenido más la pelota que su rival en dos de sus 19 partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (2026-27): 50,8 % con el Sporting y 62,5 % en Albacete"
+    },
+    {
+      "texto": "Las Palmas rondará el 57 % en su campo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ~57 % (media 56,4)"
+    },
+    {
+      "texto": "Se esperan 13 o 14 remates de Las Palmas y unos diez del Tenerife",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 13,8/13,2 y 10,0/10,5"
+    },
+    {
+      "texto": "Las Palmas tira unas 11 veces por partido en casa, poco para lo que toca",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (2026-27): 100 tiros en 9 partidos en casa (11,1); en casa es 6.ª en posesión (54,2 %)"
+    },
+    {
+      "texto": "Manu Fuster e Iván Jaime entre líneas",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier: los dos en el once probable y titulares en los siete últimos partidos de Liga"
+    },
+    {
+      "texto": "Enric Gallego ha marcado nueve de los 21 goles del Tenerife en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (2026-27): 9 goles; Hechos de referencia: 21 a favor"
+    },
+    {
+      "texto": "Las Palmas concede unos 14 remates por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 14,4"
+    },
+    {
+      "texto": "Enric Gallego tira 3,3 veces cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (2026-27): 46 tiros en 1.267 minutos de Liga esta temporada (3,27). El 2,6 del dossier mezcla temporadas"
+    },
+    {
+      "texto": "El Tenerife saca más de cinco córners por partido en sus últimos encuentros, una cifra alta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 5,2 (alto); 32 en los cinco últimos"
+    },
+    {
+      "texto": "Lo más probable es que marque primero Las Palmas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 61 %"
+    },
+    {
+      "texto": "Con ventaja suele bajar el ritmo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: genera un 20 % menos por delante"
+    },
+    {
+      "texto": "Eso le costó los puntos en Sabadell",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el 0-1 acabó en 2-1"
+    },
+    {
+      "texto": "Si se adelanta el Tenerife, se cerrará",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: genera un 25 % menos por delante"
+    },
+    {
+      "texto": "Defiende cómodo cerca de su área",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Los tres goles están cerca de la moneda al aire",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 47-48 %"
+    },
+    {
+      "texto": "Marvin tendrá trabajo con Nacho Gil",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier: duelo por esa banda; los dos en el once probable"
+    },
+    {
+      "texto": "Nacho Gil recibe más de tres faltas cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 3,2"
+    },
+    {
+      "texto": "Dani Martín, portero del Tenerife",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier: once probable; titular en los seis últimos que constan"
+    },
+    {
+      "texto": "Cervera entrena al Tenerife",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia"
+    },
+    {
+      "texto": "Adri Suárez afrontará el derbi con poco más de cien minutos de Liga esta temporada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (2026-27): 19 + 90 = 109"
+    },
+    {
+      "texto": "Miyashiro no juega desde el 28 de noviembre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (2026-27): último partido, el 28/11 con el Andorra; sin minutos en la Copa en Albacete (udlaspalmas.net)"
+    },
+    {
+      "texto": "Puede que Miyashiro empiece en el banquillo",
+      "tipo": "once",
+      "estado": "opinion",
+      "fuente": "Conjetura, escrita como tal"
+    },
+    {
+      "texto": "El Tenerife ha encajado 18 goles en nueve salidas de Liga, por seis en diez partidos en casa",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (2026-27): 18 en 9 y 6 en 10"
+    },
+    {
+      "texto": "Cuatro días después le espera el Sevilla en la Copa",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 07/01 Copa, Tenerife - Sevilla"
+    },
+    {
+      "texto": "Tesis 2: el Tenerife concede más lejos de su campo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (2026-27): 13,6 tiros por salida frente a 10,5 en casa"
+    },
+    {
+      "texto": "Tesis 3: el Tenerife tiene poco el balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 44 %, muy bajo"
+    }
+  ],
+  "resumen": "47 afirmaciones comprobadas, todas bien; nada que corregir. Segunda vuelta: cambian las bajas del Tenerife y los tiros de Enric Gallego; el resto del texto es igual.",
+  "match_id": "2026-27_LasPalmas_Tenerife",
+  "clase": "previa",
+  "huella": "fd4a3bd26240557ca2ecea49cb78b2abf0f04db69d8abb2a2a1ef232fb49bfa5",
+  "hecha": "2026-12-28T09:26:03.051082+00:00"
+}

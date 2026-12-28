@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Celta tendrá algo más de balón en un derbi igualado y buscará mucho el disparo desde fuera del área. El Dépor atacará con centros y a balón parado, que es por donde más llega. Ninguno de los dos crea demasiado, así que el primer gol puede tardar y pesará mucho. Con ventaja, el Dépor suele encerrarse, y eso dejaría un tramo largo de empuje del Celta.\n\n## La actualidad\nBalaídos no veía un Celta-Dépor desde mayo de 2018 y ha agotado las entradas. El Celta llega con urgencias: lleva ocho jornadas sin ganar y suma 14 puntos, muy cerca de los puestos de descenso. Perdió 0-2 con el Atlético antes del parón. Giráldez no tiene a Iago Aspas, con una rotura fibrilar en el bíceps femoral. Starfelt y Cáceres, con lesiones musculares, y Álvaro Núñez, operado de apendicitis, llegan muy justos. Borja Iglesias es duda. Ilaix Moriba, Javi Rueda y Marcos Alonso están a una amarilla de la suspensión.\n\nEl Dépor tiene 19 puntos y ha ganado uno de sus cinco últimos partidos de Liga, el 1-2 en el campo del Racing. Cerró el año con un 0-3 ante el Madrid engañoso, porque remató 14 veces, las mismas que su rival. Vuelve José María Giménez tras cumplir sanción. Eddahchouri y Noé Carrillo son duda. Hidalgo ya no rota tanto. Amatucci y Mario Soriano suelen ser titulares en el centro del campo, y Villares, que jugó ante el Madrid, disputa el otro puesto a Casadó. Quagliata y Amatucci también están a una tarjeta de perderse un partido.\n\n## Dónde se decide\nEl Dépor puede sufrir al sacar el balón. El Celta hace el 81 % de sus faltas en campo rival, aunque no aprieta siempre y también deja dar muchos pases. El Madrid ya castigó al Dépor por ahí, porque el 0-2 nació de una pérdida de Soriano cuando el Dépor sacaba el balón.\n\nLos centros son el camino visitante. El 27 % de las ocasiones del Dépor llega tras un centro, y remata 1,8 veces por partido a balón parado. El Celta concede dos de esos tiros y no sabe si contará con Starfelt y Cáceres, dos de sus centrales. Aubameyang es el rematador, con siete goles en Liga.\n\nEl Celta, por su parte, tira demasiado de lejos. El 44 % de sus remates sale desde fuera del área, uno de los porcentajes más altos de Primera. El Dépor deja tirar mucho, más de 16 veces por partido, y sufre con los cabezazos. Si Jutglà y Pablo Durán reciben dentro, el Celta será mucho más peligroso.\n\n## Cómo puede ir\nEl Celta es ligero favorito y el empate tiene mucho sitio. Si marca primero, gana siete de cada diez veces, aunque el Dépor crece cuando va por detrás. Si golpea antes el Dépor, su ataque baja un 30 % a partir de ahí. El Celta acaba empatando o remontando la mitad de esas veces. Una de cada cuatro veces no hay goles hasta la segunda parte. Con tanto en juego y tantos apercibidos, las tarjetas deberían aparecer.\n\nEn directo, hay que fijarse en dónde roba el Celta. Si hace muchas faltas en campo contrario, el Dépor no estará saliendo.\n\n## Dónde puede fallar\nEl Celta llega con más que perder. Ha ganado dos de sus nueve partidos de Liga en Balaídos y su entrenador se ha declarado convencido de ganar el derbi. Un gol en contra pronto cargaría el ambiente y dejaría espacios.\n\nEl Dépor, además, puede no esperar atrás. Ante el Madrid presionó y tuvo el balón a ratos, y ya ha ganado en Villarreal y en Santander. Si repite ese plan, el reparto de la pelota será más parejo y el partido, más abierto de lo que parece.\n",
+  "tesis": [
+    {
+      "texto": "El Celta tendrá al menos el 46 % del balón.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 46,
+      "confianza": 0.8,
+      "p_modelo": 0.8027
+    },
+    {
+      "texto": "El Celta rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.85,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Dépor rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.82,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Dépor rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.78,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Dépor no pasará de 14 remates.",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 14,
+      "confianza": 0.84,
+      "p_modelo": 0.8365
+    },
+    {
+      "texto": "El derbi dejará al menos cinco tarjetas.",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.78,
+      "p_modelo": 0.7813
+    },
+    {
+      "texto": "El Celta marcará al menos un gol.",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.79,
+      "p_modelo": 0.7858
+    }
+  ],
+  "revision": "49bf0ff5484e7572de1382aaf3931ea9ae16818dec762bca2637c6cb0770b8b2",
+  "match_id": "2026-27_CeltadeVigo_Deportivo",
+  "created_at": "2026-12-28T09:26:43.873547+00:00",
+  "sha256": "c4ab0647074785d7b47781ebdcf243c65986c7b596c937fad63dd9ace81729c0"
+}

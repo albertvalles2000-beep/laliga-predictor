@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Elche debería tener más el balón y el Málaga buscará a Adrián Niño en cuanto recupere. Habrá ocasiones en las dos áreas, porque el Málaga deja rematar mucho y el Elche defiende muy adelantado. El partido pasa por ver si el Elche convierte su dominio en llegadas al área o se conforma con tirar de lejos. Los dos estrenan ideas de banquillo, con Coudet en su primer partido y Paco López en el segundo, y quien se adelante tendrá mucho ganado.\n\n## La actualidad\nEl Málaga es último con cinco puntos y no ha ganado en las 17 jornadas. Lleva siete derrotas seguidas en Liga, aunque en Vallecas mejoró: perdió 3-2, con dos goles de Niño, y remató 17 veces, las mismas que el Rayo. Era el debut de Paco López, que quiere asentar un 4-4-2 y apretar más arriba. Siguen fuera Lobete, Aarón Ochoa y Rafa Garrido. Dotor y Dani Lorenzo se recuperan de lesiones musculares y Paco López confía en tener a alguno. Calero es duda y Puga vuelve tras cumplir su sanción. El club ha fichado al lateral izquierdo Akieme, que no puede ser inscrito hasta el 2 de enero. Larrubia y Chupete están a una amarilla de la suspensión.\n\nEl Elche suma 12 puntos, también en puestos de descenso. Lleva siete jornadas sin ganar, con dos empates y tres goles en ese tramo, y cerró el año con un 2-0 en Vitoria sin tirar una sola vez en la primera parte. Coudet llega con menos de una semana de entrenamientos. Recupera a Buonanotte y a Fede Redondo, ya sin sanción, y tiene en duda a Bigas y a Lemar. Sus dos victorias de esta Liga llegaron fuera de casa, ante el Espanyol y el Rayo.\n\n## Dónde se decide\nEl Elche tiene que hacer algo con la pelota. Promedia el 54 % de posesión, pero el 41 % de sus tiros sale desde fuera del área. El Málaga concede casi 17 remates por partido, más que casi todos, y no suele ir a buscar al rival arriba. Ahí el Elche puede pisar el área más de lo que acostumbra.\n\nEl Málaga puede encontrar metros a la espalda de la defensa ilicitana, que juega muy arriba y provoca 3,5 fueras de juego por partido. Si acierta con el primer pase, Niño correrá solo: dispara 3,4 veces cada 90 minutos y lleva nueve goles.\n\nLas pérdidas del Málaga son el otro punto débil. Es uno de los equipos que más tiros reciben al contraataque, y a Coudet le gustan los ataques rápidos después de robar.\n\n## Cómo puede ir\nEs un partido abierto, sin favorito claro y con mucho sitio para el empate. Quien marque primero gana seis de cada diez veces, pero ninguna ventaja será segura. El Málaga genera un 21 % menos de peligro cuando va por delante y el Elche aprieta en la misma medida cuando pierde. El primer gol puede tardar, y una de cada cuatro veces no llega hasta la segunda parte. Después del 1-0 o del 0-1, el encuentro debería romperse.\n\nEn directo hay que mirar desde dónde tira el Elche. Si al descanso sus remates son casi todos lejanos, el Málaga estará cómodo.\n\n## Dónde puede fallar\nEl cambio de entrenador puede alterarlo todo. Coudet prefiere un fútbol más directo, con presión alta y dos delanteros. Si lo aplica desde el primer día, el Elche puede renunciar a parte de la posesión y el partido será más de ida y vuelta. El Málaga ya tuvo la mitad del balón en Vallecas.\n\nLos nervios también pesan. El Málaga ha encajado bastantes más goles de los que valían las ocasiones de sus rivales, y un error atrás puede torcer pronto una tarde en la que La Rosaleda espera la primera victoria.\n",
+  "tesis": [
+    {
+      "texto": "El Elche tendrá más balón que el Málaga, aunque con Coudet puede jugar más directo.",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 49,
+      "confianza": 0.8,
+      "p_modelo": 0.8293
+    },
+    {
+      "texto": "El Málaga rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.85,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Elche rematará al menos una vez de cabeza ante una defensa que concede mucho por arriba.",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.78,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Elche rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.78,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Málaga hará al menos 11 remates.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.86,
+      "p_modelo": 0.8613
+    },
+    {
+      "texto": "Adrián Niño tirará al menos dos veces.",
+      "stat": "jugador_tiros:Adrián Niño",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.78,
+      "p_modelo": 0.7777
+    },
+    {
+      "texto": "Habrá al menos dos goles.",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.78,
+      "p_modelo": 0.7835
+    }
+  ],
+  "revision": "89fdef0ffd4ac20a345cbfcffa40edd3878bf2e469f78a471b89ce94ee64a2f6",
+  "match_id": "2026-27_Málaga_Elche",
+  "created_at": "2026-12-28T09:26:14.199354+00:00",
+  "sha256": "8895943092de9d8cafb0792f6783de8125cd3972baa5c238c906f7cc2b47722b"
+}

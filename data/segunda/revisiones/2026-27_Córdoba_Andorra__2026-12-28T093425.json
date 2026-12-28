@@ -1,0 +1,303 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Córdoba es favorito en El Arcángel",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier: 55/22/23",
+      "correccion": ""
+    },
+    {
+      "texto": "Los dos equipos que más rematan de Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda 2026-27 (19 jornadas, matches/team_box/pbp_goals): Córdoba 15,9 y Andorra 15,4 por partido, 1.º y 2.º; Ceuta 14,6",
+      "correccion": ""
+    },
+    {
+      "texto": "El Andorra pierde mucha fuerza cuando sale de su campo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda 2026-27 (19 jornadas, matches/team_box/pbp_goals): 20,4 tiros en casa, 9,9 fuera; 15 puntos en casa y 8 fuera",
+      "correccion": ""
+    },
+    {
+      "texto": "Los locales marcan casi siempre y también encajan con facilidad",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda 2026-27 (19 jornadas, matches/team_box/pbp_goals): marca en 18 de 19 jornadas; 33 goles encajados",
+      "correccion": ""
+    },
+    {
+      "texto": "El Córdoba se dejó dos puntos en Zubieta: ganaba 1-2 y jugaba con uno más hasta que el Sanse empató en el 82'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: 2-2, goles 7', 22', 39' y 82'; expulsión del Sanse en el 59' (narración)",
+      "correccion": ""
+    },
+    {
+      "texto": "Seis días antes había caído 1-4 en casa ante el Castellón",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: 13/12, 1-4",
+      "correccion": ""
+    },
+    {
+      "texto": "Tiene 30 puntos y el playoff cerca",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Paquete: 8.º con 30; 6.º Granada 32",
+      "correccion": ""
+    },
+    {
+      "texto": "No está Budesca, por acumulación de amarillas",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J19 (paquete); Cordópolis 27/12, https://cordopolis.eldiario.es/deportes/ccf/cordoba-cf-vuelta-trabajo-frentes-abiertos_1_13760731.html",
+      "correccion": ""
+    },
+    {
+      "texto": "Budesca, titular fijo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base: titular en 15 de las 17 jornadas que jugó; dossier: 100 % de los últimos 10",
+      "correccion": ""
+    },
+    {
+      "texto": "Las opciones para su sitio son Albarrán y Egoitz Muñoz",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Cordópolis, https://cordopolis.eldiario.es/deportes/ccf/ciclos-tarjetas-amarillas-dolor-cabeza-cordoba-cf_1_13749366.html: los apunta a los dos como relevos",
+      "correccion": ""
+    },
+    {
+      "texto": "Siguen fuera por lesión Jacobo Martí y Fomeyem",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Cordópolis 27/12, https://cordopolis.eldiario.es/deportes/ccf/cordoba-cf-vuelta-trabajo-frentes-abiertos_1_13760731.html: aún sin plazos; bajas registradas",
+      "correccion": ""
+    },
+    {
+      "texto": "Sigue fuera por lesión Adilson Mendes",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Cordópolis 27/12, https://cordopolis.eldiario.es/deportes/ccf/cordoba-cf-vuelta-trabajo-frentes-abiertos_1_13760731.html: sigue recuperándose de la rodilla; bajas registradas",
+      "correccion": ""
+    },
+    {
+      "texto": "Juan Gutiérrez es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Cordópolis 27/12, https://cordopolis.eldiario.es/deportes/ccf/cordoba-cf-vuelta-trabajo-frentes-abiertos_1_13760731.html: lesionado ante el Castellón, su vuelta es una incógnita; sanción ya cumplida",
+      "correccion": ""
+    },
+    {
+      "texto": "Álex Martín es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Cordópolis 26/12, https://cordopolis.eldiario.es/deportes/ccf/notas-cordoba-cf-navidad-ii-defensas_1_13759612.html: distensión en la pierna izquierda; Cordópolis 27/12, https://cordopolis.eldiario.es/deportes/ccf/cordoba-cf-vuelta-trabajo-frentes-abiertos_1_13760731.html: su vuelta depende de cómo evolucione, sanción ya cumplida",
+      "correccion": ""
+    },
+    {
+      "texto": "El Andorra ha ganado sus cuatro últimos partidos de Liga: Oviedo, Mallorca, Eldense y Cádiz",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Paquete: 5/12, 9/12, 14/12 y 20/12",
+      "correccion": ""
+    },
+    {
+      "texto": "Ha subido a 23 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Paquete: 16.º, 23 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "Entre medias cayó en la Copa ante el Tenerife, en los penaltis",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: 17/12, 1-1 (1-3 en penaltis)",
+      "correccion": ""
+    },
+    {
+      "texto": "No tiene a Solozabal, que cumple ciclo de amarillas",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J19 (paquete)",
+      "correccion": ""
+    },
+    {
+      "texto": "Ni a Owono, con una sanción larga",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Libertad Digital 13/11: 12 partidos, sin volver hasta febrero; Infobae/agencias 19/12, https://www.infobae.com/espana/agencias/2026/12/19/andorra-y-cadiz-un-duelo-entre-dos-rivales-directos-por-evitar-el-descenso/: sancionado",
+      "correccion": ""
+    },
+    {
+      "texto": "Tampoco a Le Normand, con una lesión grave de rodilla",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Fondo Segunda (enlace del paquete): rotura del ligamento cruzado, hasta febrero de 2027; Infobae/agencias 19/12, https://www.infobae.com/espana/agencias/2026/12/19/andorra-y-cadiz-un-duelo-entre-dos-rivales-directos-por-evitar-el-descenso/",
+      "correccion": ""
+    },
+    {
+      "texto": "Martí Vilà acabó el año con problemas físicos y falta saber si llega",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Infobae/agencias 19/12: baja por lesión ante el Cádiz (https://www.infobae.com/espana/agencias/2026/12/19/andorra-y-cadiz-un-duelo-entre-dos-rivales-directos-por-evitar-el-descenso/); Fondo Segunda: «entre algodones»; no juega desde el 2/11 y no hay fecha de vuelta publicada. El aviso del comprobador lo confunde con Jacobo Martí, del Córdoba",
+      "correccion": ""
+    },
+    {
+      "texto": "La temporada pasada el Andorra ganó los dos partidos al Córdoba; aquí, 1-4 en marzo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 3-1 (14/09/2025) y 1-4 (02/03/2026)",
+      "correccion": ""
+    },
+    {
+      "texto": "En su campo remata 20 veces por partido y fuera se queda en diez",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda 2026-27 (19 jornadas, matches/team_box/pbp_goals): 20,4 y 9,9",
+      "correccion": ""
+    },
+    {
+      "texto": "Ha perdido cinco de sus nueve salidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de Segunda 2026-27 (19 jornadas, matches/team_box/pbp_goals): Celta B, Valladolid, Girona, Almería y Las Palmas",
+      "correccion": ""
+    },
+    {
+      "texto": "En Elda ganó 1-2 con solo seis tiros y tras aguantar 26",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Base de Segunda 2026-27 (19 jornadas, matches/team_box/pbp_goals): 14/12, 6 tiros a 26",
+      "correccion": ""
+    },
+    {
+      "texto": "El Andorra ronda el 57 % de posesión y el Córdoba se queda cerca",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda 2026-27 (19 jornadas, matches/team_box/pbp_goals): 57,4 % y 55,5 %",
+      "correccion": ""
+    },
+    {
+      "texto": "El Córdoba debería tener la pelota algo más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada 54-55,6 %",
+      "correccion": ""
+    },
+    {
+      "texto": "Nadie saca más córners en casa en Segunda que el Córdoba",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda 2026-27 (19 jornadas): 7,2 por partido en casa; el siguiente, el Ceuta, 6,9 (7,1 en ESPN)",
+      "correccion": ""
+    },
+    {
+      "texto": "Siete córners por partido en casa",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda 2026-27 (19 jornadas): 7,2",
+      "correccion": ""
+    },
+    {
+      "texto": "Se esperan seis o siete córners del Córdoba",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: media 6,5",
+      "correccion": ""
+    },
+    {
+      "texto": "Percan, con diez goles en Liga, es quien más remata de los suyos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base: 10 goles y 52 tiros; el segundo, Bri, 36",
+      "correccion": ""
+    },
+    {
+      "texto": "El primer gol suele llegar pronto y lo más probable es que lo marque el Córdoba",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: antes del 30' en el 60 %; marca primero el Córdoba 62 %",
+      "correccion": ""
+    },
+    {
+      "texto": "El Andorra solo ha ganado uno de los nueve partidos de Liga en los que encajó primero",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de Segunda 2026-27 (19 jornadas, matches/team_box/pbp_goals): 9 veces, solo ganó en Granada (2-3)",
+      "correccion": ""
+    },
+    {
+      "texto": "Con ventaja, los locales bajan el ritmo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: genera un 21 % menos de peligro por delante",
+      "correccion": ""
+    },
+    {
+      "texto": "Si se adelanta el Andorra, el Córdoba tendría empuje para remontar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: empata o remonta en el 61 %",
+      "correccion": ""
+    },
+    {
+      "texto": "Señales en directo: siete u ocho remates y cuatro córners al descanso; más de cinco tiros del Andorra",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura",
+      "correccion": ""
+    },
+    {
+      "texto": "Ha abierto el marcador en 13 partidos de Liga y ha perdido cinco de ellos, también el del Castellón",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de Segunda 2026-27 (19 jornadas, matches/team_box/pbp_goals): 13 veces; derrotas con Burgos, Granada, Valladolid, Eldense y Castellón",
+      "correccion": ""
+    },
+    {
+      "texto": "Si el Andorra junta pases, el Córdoba tendrá que defender más de lo que le gusta",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura",
+      "correccion": ""
+    },
+    {
+      "texto": "Es de los que más faltas hacen en Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda 2026-27 (19 jornadas): 323, el que más",
+      "correccion": ""
+    },
+    {
+      "texto": "Es de los que más amarillas ven en Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda 2026-27 (19 jornadas): 64, empatado con el Leganés; Cordópolis: el que más, 63",
+      "correccion": ""
+    },
+    {
+      "texto": "Tesis 4: el Córdoba, de los que más córners sacan de Segunda (6,3 por partido)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda 2026-27 (19 jornadas): 6,26 por partido, a la par del Ceuta y por delante del resto",
+      "correccion": ""
+    },
+    {
+      "texto": "Tesis 5: el Córdoba ha marcado en ocho de sus nueve partidos de Liga en casa",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de Segunda 2026-27 (19 jornadas): en todos menos el 0-2 con el Almería (12/09/2026)",
+      "correccion": ""
+    }
+  ],
+  "resumen": "Segunda vuelta: 42 afirmaciones revisadas, 40 confirmadas, 2 de opinión y 0 falsas o sin fuente. Nada que corregir.",
+  "match_id": "2026-27_Córdoba_Andorra",
+  "clase": "previa",
+  "huella": "833fbd92617531bae2b758aac7cd1b51da164224a5d8eb48d083ba24cfffd088",
+  "hecha": "2026-12-28T09:34:25.513009+00:00"
+}

@@ -1,0 +1,291 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El partido se juega en La Cartuja",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "FútbolFantasy 158292 y estadio de los ocho partidos de Liga en casa (base de datos)"
+    },
+    {
+      "texto": "El Alavés suele jugar con cinco defensas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Sistemas de ESPN: 3-5-2, 5-3-2 o 3-1-4-2 en 15 de 17 jornadas"
+    },
+    {
+      "texto": "El Betis tira más, pero muchas veces desde lejos (41 % desde fuera del área)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde fuera 41 % (alto); tiros esperados 16,2 y 11,8"
+    },
+    {
+      "texto": "El Alavés crece cuando va por detrás (un 25 % más de peligro)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "El Betis tiene 31 puntos y pelea por los puestos de Champions",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 4.º con 31 puntos en 17"
+    },
+    {
+      "texto": "El Betis llegó cansado al parón",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Diario de Sevilla, «reseteo mental, físico…»"
+    },
+    {
+      "texto": "El Betis ha ganado uno de sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: E Sevilla, P Rayo, G Atlético, E Racing, P Athletic"
+    },
+    {
+      "texto": "En casa no vence en el campeonato desde el 2-1 al Málaga del 31 de octubre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos: 31/10 2-1 al Málaga; después 0-1 Rayo y 1-1 Racing"
+    },
+    {
+      "texto": "El 21 de diciembre perdió 2-1 en San Mamés",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia"
+    },
+    {
+      "texto": "Jugó toda la segunda parte en San Mamés con uno más",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Narración de ESPN: roja a Iñaki Williams en el 44'; ninguna roja del Betis"
+    },
+    {
+      "texto": "Antony, Ceballos y Lo Celso no están, lesionados",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas; Diario de Sevilla, Jornada Perfecta 26/12 y Estadio Deportivo 20/12: vuelta a mediados de enero"
+    },
+    {
+      "texto": "Fornals es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Diario de Sevilla, «reseteo mental, físico…»; Jornada Perfecta 26/12; ComunioMagazine J18"
+    },
+    {
+      "texto": "Bellerín es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "FútbolFantasy 158292 (inicio de vacaciones del Betis): pidió el cambio en el 61' en San Mamés por molestias, pendiente de evolución"
+    },
+    {
+      "texto": "Valentín Gómez apunta a volver",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Diario de Sevilla, «reseteo mental, físico…»; Jornada Perfecta 26/12; FútbolFantasy 158292 (inicio de vacaciones del Betis)"
+    },
+    {
+      "texto": "Junior Firpo está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 4 amarillas, recuento contrastado con las actas"
+    },
+    {
+      "texto": "El Alavés lleva seis jornadas sin perder",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: seis partidos de Liga sin perder desde el 1-6 en Barcelona del 31/10"
+    },
+    {
+      "texto": "El Alavés ganó en el Bernabéu",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11, 2-1 a favor"
+    },
+    {
+      "texto": "El Alavés suma 24 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 9.º con 24"
+    },
+    {
+      "texto": "Ganó 2-0 al Elche con goles de Toni Martínez y Boyé",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 20/12, goles en el 59' y el 71'"
+    },
+    {
+      "texto": "Rebbach, sancionado por acumulación de amarillas",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta de la RFEF de la jornada 17; FútbolFantasy 158160"
+    },
+    {
+      "texto": "Yusi asoma como recambio en el carril izquierdo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Noticias de Álava 22/12 «Vía libre para Yusi en el carril izquierdo»; ComunioMagazine J18"
+    },
+    {
+      "texto": "Novoa, Garcés y Mikel Rodríguez no están, los tres con lesiones de rodilla",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas (varias fuentes): ligamento colateral medial Novoa; cruzado anterior Garcés y Mikel Rodríguez"
+    },
+    {
+      "texto": "Guevara es duda tras operarse de una fractura en la cara",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "FútbolFantasy 158284 (21/12): operado y pendiente de evolución; Noticias de Álava 18/12; estimación de dos a tres semanas desde el 18/12. ComunioMagazine lo da por baja, sin parte del club"
+    },
+    {
+      "texto": "Tenaglia y Ángel Pérez están apercibidos",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 4 amarillas cada uno"
+    },
+    {
+      "texto": "El Alavés cede la pelota",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión 42 % (muy bajo)"
+    },
+    {
+      "texto": "De los 24 puntos del Alavés, 23 han llegado con la misma línea de cinco",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Sistemas de ESPN (team_box) y resultados: 11 puntos con 3-5-2, 9 con 5-3-2 y 3 con 3-1-4-2; el otro, en Levante con 4-4-2"
+    },
+    {
+      "texto": "A esa línea le falta ahora Rebbach",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Carrilero izquierdo habitual según las alineaciones de ESPN; sancionado (RFEF)"
+    },
+    {
+      "texto": "Los dos sacan muchos tiros al contraataque",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1,2 y 0,9 por partido (muy alto los dos)"
+    },
+    {
+      "texto": "El Betis concede bastantes tiros al contraataque y el Alavés, muy pocos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 0,7 (alto) y 0,3 (bajo); en esta Liga el Alavés es el segundo que menos concede"
+    },
+    {
+      "texto": "Las ocasiones visitantes suelen ser muy claras",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG por tiro 0,13 (muy alto)"
+    },
+    {
+      "texto": "Toni Martínez tira 3,3 veces cada 90 minutos y lleva seis goles en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "player_stats 2026-27: 38 tiros y 6 goles en 1.032 minutos (3,31 por 90)"
+    },
+    {
+      "texto": "El Betis permite 2,3 remates a balón parado por partido, una cifra muy alta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,3 (muy alto)"
+    },
+    {
+      "texto": "Boyé le marcó al Elche de cabeza a balón parado",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 71', cabezazo tras jugada a balón parado"
+    },
+    {
+      "texto": "El Betis es favorito, también para marcar primero",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 57 % y 65 %"
+    },
+    {
+      "texto": "Cuando marca primero, el Betis gana ocho de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "Con ventaja, el Betis genera un 20 % menos de peligro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "Si se adelanta el Alavés, el Betis empata o remonta seis de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 61 %"
+    },
+    {
+      "texto": "El empate sin goles es poco probable",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 6 %"
+    },
+    {
+      "texto": "El Alavés se impuso 2-1 en Vitoria en enero de 2026",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 25/01/2026"
+    },
+    {
+      "texto": "El Alavés ganó 1-3 en Sevilla un año antes",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 18/01/2025"
+    },
+    {
+      "texto": "El Alavés tiene una sola victoria en ocho salidas de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: 1 victoria, 4 empates y 3 derrotas en ocho salidas (7 puntos)"
+    },
+    {
+      "texto": "El Betis concede mucho a balón parado (tesis 4)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,3 (muy alto)"
+    },
+    {
+      "texto": "Una ventaja corta del Betis no cerraría nada",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura, no un hecho"
+    },
+    {
+      "texto": "El Alavés llega mucho mejor",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura, no un hecho"
+    },
+    {
+      "texto": "El Betis tiene que pisar más el área; las pérdidas pueden decidirlo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura, no un hecho"
+    },
+    {
+      "texto": "Si el Betis tira desde dentro del área al descanso, tendrá el partido encarrilado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura, no un hecho"
+    },
+    {
+      "texto": "Isco tiene menos socios sin Ceballos y con Fornals pendiente",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura, no un hecho"
+    }
+  ],
+  "resumen": "42 afirmaciones comprobadas, todas correctas; nada que corregir.",
+  "match_id": "2026-27_RealBetis_Alavés",
+  "clase": "previa",
+  "huella": "c28e207fb6627cc023405a08b5a4c0dc8f7d7b99ef7b1fbc1f0050fbeae6e4db",
+  "hecha": "2026-12-28T09:26:16.358479+00:00"
+}

@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl Barça tendrá el balón casi siempre y jugará en campo del Espanyol, que defenderá junto y buscará correr. El peligro azulgrana llega de tiros muy cercanos y de un ataque que ha marcado en todos los partidos de Liga. El Barça es gran favorito, aunque se cruza con un Espanyol que lleva dos meses sin perder en Liga.\n\n## La actualidad\n\nEl Espanyol no pierde en Liga desde que cambió de entrenador. Con el interino Sergio García ganó en Villarreal y con Eder Sarabia ha sumado dos victorias y cuatro empates. En esos siete partidos ha encajado solo tres goles. Ganó 0-2 en Mestalla antes del parón. Le falta hacerlo en su campo, donde no gana desde la primera jornada, un 3-0 al Levante.\n\nEl Barça ha ganado 17 de sus 18 partidos de Liga. Solo falló contra el Madrid, en octubre, y desde entonces ha encadenado ocho victorias. Suma 71 goles, y Raphinha ha firmado 24.\n\nFlick tiene que rehacer la defensa sin Gerard Martín, sancionado por su expulsión ante la Real. Tampoco están De Jong ni Bardghji, lesionados. Flick contaba antes del parón con tener a Lamine Yamal en el derbi, un mes después de su lesión muscular. Joan García, con una fractura de nariz, es duda y puede necesitar máscara. Si no llega, jugará Livakovic. Christensen se lesionó a principios de diciembre y no se le esperaba antes de 2027. En el Espanyol faltan Edu Expósito, operado del hombro, y Moscardo y Cala, los dos con el cruzado roto.\n\n## Dónde se decide\n\n**La salida del Espanyol.** El Barça roba muy arriba: el 82 % de sus faltas son en campo rival. El Espanyol acierta el 81 % de sus pases, y cada pérdida cerca de su área puede acabar en ocasión.\n\n**La muralla de Sarabia.** El Espanyol concede remates, unos 14 por partido, pero casi siempre incómodos. El Barça tira 20 veces por encuentro y siete de cada diez son desde dentro del área.\n\n**La espalda de la defensa del Barça.** Nadie en Primera concede menos remates, siete u ocho por partido, y a cambio juega con la línea muy adelantada. Bryan Zaragoza y Roberto Fernández, que ha marcado nueve de los 19 goles del Espanyol, tendrán que medir bien el desmarque.\n\n## Cómo puede ir\n\nEl Barça se moverá cerca de los dos tercios de posesión y rematará unas 18 veces por 10 del Espanyol. También debería sacar unos seis córners, porque el Espanyol concede muchos.\n\nUn gol temprano del Barça dejaría el partido muy cuesta arriba. El Espanyol se lanza cuando pierde y remata mucho más, pero también deja más campo a Raphinha. Con el Espanyol por delante tocaría resistir, y al Barça le sobra tiempo y pegada para darle la vuelta.\n\nCuanto más dure el 0-0, más cerca estará el Espanyol del partido que busca. En directo, tres córners del Barça antes del descanso serían la señal de que está encerrado.\n\n## Dónde puede fallar\n\nEl Espanyol ha dejado la portería a cero en cinco de sus siete últimos partidos de Liga. Si repite hasta el descanso, el derbi será otro.\n\nEl parón llega en mal momento para el Barça. Iba lanzado y vuelve con una defensa retocada y sin saber quién será el portero.\n\nEl Barça marca bastante más de lo que dicen sus ocasiones. Basta una noche normal de cara a puerta para que el resultado sea corto, como el 0-2 de sus dos últimas visitas de Liga a este campo.\n",
+  "tesis": [
+    {
+      "texto": "El Barça tendrá al menos el 59 % del balón.",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 41,
+      "confianza": 0.86,
+      "p_modelo": 0.856
+    },
+    {
+      "texto": "El Espanyol rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.82,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Barça rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.78,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Barça rematará al menos 14 veces.",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 14,
+      "confianza": 0.8,
+      "p_modelo": 0.8
+    },
+    {
+      "texto": "El Barça marcará al menos un gol.",
+      "stat": "goles_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.88,
+      "p_modelo": 0.8796
+    },
+    {
+      "texto": "El Barça rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.77,
+      "p_modelo": null
+    },
+    {
+      "texto": "Se verán al menos cuatro tarjetas en el derbi.",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.89,
+      "p_modelo": 0.8949
+    }
+  ],
+  "revision": "2234dab429cc4084b28a42663d45c8b19edc2f852afee0e41f8e2a37f656cbdf",
+  "match_id": "2026-27_Espanyol_Barcelona",
+  "created_at": "2026-12-28T09:19:31.585668+00:00",
+  "sha256": "189b6f9118769041006ff354cc2af047dc7eff3104a60b22858f774bda7d33aa"
+}

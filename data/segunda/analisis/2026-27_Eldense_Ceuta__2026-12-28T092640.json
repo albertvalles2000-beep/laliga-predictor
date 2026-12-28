@@ -1,0 +1,73 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl Eldense mandará con la pelota y rematará bastante más, como casi siempre en Elda. El Ceuta llega y saca muchos córners, pero falla casi todo lo que tira, y ahí se le ha ido media temporada. El Eldense es claro favorito, y su único enemigo serio es la puntería, que en casa ya le ha costado algún disgusto.\n\n## La actualidad\n\nEl Eldense se fue de vacaciones con una victoria de las que alivian, el 1-3 de Vigo ante el Celta B. Roberto López hizo dos goles y dio el otro. En casa, en cambio, perdió el 14 de diciembre 1-2 con el Andorra en un partido en el que remató 26 veces.\n\nNo estará Pau Cabanes, con el ligamento cruzado roto. Rastrojo, que se lesionó nada más empezar en Vigo, es duda, igual que Jesus Clemente, Mariano Carmona y Guillermo Macho, que ya arrastraban problemas antes del parón.\n\nEl Ceuta es último, con siete puntos y una sola victoria en Liga, la del 26 de septiembre ante la Real Sociedad B. Desde entonces suma doce partidos de Liga sin ganar. Lobera lamentó tras perder con el Eibar que su equipo jugara con más corazón que cabeza después del primer gol.\n\nAl menos recupera a dos pilares. Kuki Zalazar y Carlos Hernández, los dos con más minutos del equipo, ya cumplieron sanción. Jordi Escobar no volverá esta temporada por una rotura de ligamento.\n\n## Dónde se decide\n\n**El volumen del Eldense.** En su campo remata unas 17 veces por partido, y pasa de seis córners. Contra el Ceuta se esperan unos 15 tiros. Roberto López, con seis goles, y Manuel Nieto son los que más prueban.\n\n**La puntería del Ceuta.** Tira casi 15 veces por partido, de los que más en Segunda, y nadie aprovecha peor lo que genera. Ha marcado 16 goles en 19 jornadas. Kuki Zalazar lleva 50 remates y un gol. Sadik, el nueve, todavía no se ha estrenado en Liga.\n\n**Los córners.** El Ceuta saca más de seis por partido, y ahora recupera para el área a Carlos Hernández, un central con cuatro goles.\n\n**El balón.** El Eldense rondará el 57 %. Ha tenido más de la mitad en sus siete últimos partidos de Liga en casa.\n\n## Cómo puede ir\n\nLo más probable es que marque primero el Eldense y que lo haga pronto. Si pasa, tendrá el partido muy encarrilado, aunque suele bajar el ritmo con ventaja y el Ceuta se anima cuando pierde. Si es el Ceuta quien golpea, le quedará aguantar un asedio largo, y fuera de casa aún no ha ganado en Liga.\n\nHay margen para ver tres goles. En directo, la pista está en cuántos remates del Eldense acaban entre los palos. El Andorra solo le tiró dos veces entre los palos y las dos acabaron en gol. Un descanso con dominio y sin goles pondría los nervios del lado local.\n\n## Dónde puede fallar\n\nLa vuelta de Kuki Zalazar y Carlos Hernández cambia al Ceuta. Sin ellos, ante el Eibar, remató 16 veces y solo puso dos entre los palos.\n\nEl Eldense ya ha perdido tres de sus nueve partidos de Liga en Elda, y en los tres remató más que su rival. Mandar no le garantiza ganar.\n\nEl ataque local puede llegar justo si Rastrojo no se recupera, con Cabanes ya fuera.\n",
+  "tesis": [
+    {
+      "texto": "El Eldense llevará el partido con al menos el 52 % de posesión.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 52,
+      "confianza": 0.8,
+      "p_modelo": 0.8
+    },
+    {
+      "texto": "El Eldense rematará al menos 11 veces en su campo, donde ronda las 17.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.84,
+      "p_modelo": 0.8412
+    },
+    {
+      "texto": "El Ceuta rematará al menos 8 veces, porque llega aunque no acierte.",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 8,
+      "confianza": 0.81,
+      "p_modelo": 0.808
+    },
+    {
+      "texto": "El Ceuta no pasará de cinco tiros a puerta: remata mucho y afina poco.",
+      "stat": "tiros_puerta_visitante",
+      "op": "<=",
+      "valor": 5,
+      "confianza": 0.88,
+      "p_modelo": 0.8847
+    },
+    {
+      "texto": "El Eldense sacará al menos 4 córners.",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.76,
+      "p_modelo": 0.7594
+    },
+    {
+      "texto": "El Ceuta sacará al menos 2 córners.",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.89,
+      "p_modelo": 0.8881
+    },
+    {
+      "texto": "El Eldense marcará al menos un gol.",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.85,
+      "p_modelo": 0.8465
+    },
+    {
+      "texto": "Habrá al menos dos goles.",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.78,
+      "p_modelo": 0.7785
+    }
+  ],
+  "revision": "6334f1dcdafa2d2792b938ac99b4b3dfa349546fe5f81988d1b3c2094e736bf4",
+  "match_id": "2026-27_Eldense_Ceuta",
+  "created_at": "2026-12-28T09:26:40.178845+00:00",
+  "sha256": "d6f39ffb618b0deeb50eada00f2c1224520c3654eabe0e9f11a41a0ea7b459bc"
+}

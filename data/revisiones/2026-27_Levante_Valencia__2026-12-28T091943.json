@@ -1,0 +1,352 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Levante lleva ocho partidos de Liga sin ganar, con tres empates y cinco derrotas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "futbol.db y Hechos de referencia: del 25/10 al 20/12, E ante Celta, Elche y Alavés; P ante Real Sociedad, Atlético, Racing, Rayo y Getafe",
+      "correccion": ""
+    },
+    {
+      "texto": "La última victoria en Liga fue el 3-1 al Athletic en octubre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "futbol.db: 21/10 Levante 3-1 Athletic; ninguna victoria en Liga después",
+      "correccion": ""
+    },
+    {
+      "texto": "Despidió el año con un 0-1 en Getafe, con el gol en el descuento",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 20/12, Getafe 1-0, Enes Ünal de penalti en el 90'+1'",
+      "correccion": ""
+    },
+    {
+      "texto": "Está en puestos de descenso con 13 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, clasificación oficial: 18.º, 13 puntos en 17",
+      "correccion": ""
+    },
+    {
+      "texto": "En casa ha marcado 18 de sus 22 goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db: 5+2+3+3+0+1+1+3 = 18 en casa; 22 en total",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valencia tiene cuatro puntos más y 17 en total",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 15.º, 17 puntos en 17",
+      "correccion": ""
+    },
+    {
+      "texto": "No ha ganado en Mestalla",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "futbol.db: nueve partidos de Liga en casa, 3 empates y 6 derrotas; las tres eliminatorias de Copa fueron fuera",
+      "correccion": ""
+    },
+    {
+      "texto": "Ha sumado fuera 14 de sus 17 puntos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: puntos en casa 3, fuera 14",
+      "correccion": ""
+    },
+    {
+      "texto": "Con Aguirre, tres victorias y dos empates en cinco salidas de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (Aguirre desde el 23/09) y futbol.db: Racing 2-2, Elche 0-1, Rayo 0-1, Getafe 0-3, Atlético 2-2",
+      "correccion": ""
+    },
+    {
+      "texto": "El entrenador del Valencia es Aguirre",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, entrenadores",
+      "correccion": ""
+    },
+    {
+      "texto": "2-2 en el Metropolitano",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 13/12",
+      "correccion": ""
+    },
+    {
+      "texto": "Antes del parón perdió 0-2 en casa con el Espanyol",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 19/12",
+      "correccion": ""
+    },
+    {
+      "texto": "El entrenador del Levante es Luís Castro",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, entrenadores",
+      "correccion": ""
+    },
+    {
+      "texto": "Nacho Pérez cumple sanción tras su expulsión en Getafe",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF de la jornada 17: un partido por doble amonestación, alegaciones del club desestimadas; AS 21/12 «se pierde el derbi». Mundo Deportivo 26/12: queda pendiente un segundo recurso",
+      "correccion": ""
+    },
+    {
+      "texto": "Toljan sale de una lesión muscular y es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 26/12 (Problemas en el Levante): lesión moderada en los isquiotibiales y disponibilidad pendiente de su evolución; Castro no garantizó que llegue al Valencia. Aún no hay lista",
+      "correccion": ""
+    },
+    {
+      "texto": "El domingo 27 Toljan solo hizo una parte del entrenamiento con el grupo, lo mismo que Oriol Rey",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 27/12 (vuelta al trabajo): ambos participaron en la primera parte",
+      "correccion": ""
+    },
+    {
+      "texto": "Manu Sánchez está fuera hasta final de temporada",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 10/12: operado, se perderá lo que queda de temporada; Marca 24/11: seis meses como mínimo",
+      "correccion": ""
+    },
+    {
+      "texto": "Prpić es un central cedido por el Oporto y falta saber si puede estrenarse",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Marca, AS y Mundo Deportivo 27/12: cedido hasta final de temporada; la cesión rige desde el 2 de enero",
+      "correccion": ""
+    },
+    {
+      "texto": "Jesús Vázquez no está, lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 23/12, con el parte del club: rotura muscular en el muslo derecho; AS: baja para la primera semana de enero",
+      "correccion": ""
+    },
+    {
+      "texto": "Dieng no está, lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 07/12, con el parte del club: más de un mes; AS: baja para la primera semana de enero",
+      "correccion": ""
+    },
+    {
+      "texto": "Diego López no está, lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS («Solo Sato saldrá…»): sigue de baja y no se le inscribe de momento; Futbolfantasy 21/12: en rehabilitación de la rodilla",
+      "correccion": ""
+    },
+    {
+      "texto": "Hugo Duro ya ha cumplido su sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF de la jornada 16: un partido; futbol.db: no jugó ante el Espanyol; Futbolfantasy 21/12: vuelve a estar disponible",
+      "correccion": ""
+    },
+    {
+      "texto": "Al Valencia le rematan 15 veces y media por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 15,4-15,5",
+      "correccion": ""
+    },
+    {
+      "texto": "Más de dos remates en contra llegan a balón parado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,3; futbol.db: 2,24 esta temporada",
+      "correccion": ""
+    },
+    {
+      "texto": "Las dos cifras, de las más altas de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: «muy alto» en ambas; futbol.db: 3.º en tiros concedidos y 3.º-4.º a balón parado",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante centra 19 veces por encuentro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 19,1-19,2",
+      "correccion": ""
+    },
+    {
+      "texto": "En casa supera los tres remates de cabeza de media",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db: 26 en ocho partidos, 3,25",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valencia fuera tira siete u ocho veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db: 60 tiros en ocho salidas, 7,5",
+      "correccion": ""
+    },
+    {
+      "texto": "En las últimas jornadas sus ocasiones han estado entre las más claras de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG por tiro 0,14, «muy alto»",
+      "correccion": ""
+    },
+    {
+      "texto": "Busca el pase al hueco más que casi nadie",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ocasiones tras pase filtrado 6 %, «muy alto»",
+      "correccion": ""
+    },
+    {
+      "texto": "Danjuma y Sadiq son los que más rematan",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,2 tiros por 90 minutos cada uno; futbol.db: 10 y 9 tiros en las siete últimas jornadas, los dos primeros. En el total de la temporada Javier Guerra (20) supera a Sadiq (12)",
+      "correccion": ""
+    },
+    {
+      "texto": "Castro puede retrasar a Víctor García o llevar a Dela a la banda",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 26/12 (Problemas en el Levante)",
+      "correccion": ""
+    },
+    {
+      "texto": "Por ahí aparecerá Gayà (lateral izquierdo)",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier, once probable; futbol.db: titular en los últimos cuatro partidos de Liga",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante debería rematar unas 16 veces por 11 del Valencia",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 15,7-15,9 y 10,6-10,7",
+      "correccion": ""
+    },
+    {
+      "texto": "Posesión repartida, algo más del lado del Levante",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 50-52 % esperado",
+      "correccion": ""
+    },
+    {
+      "texto": "Al Levante le cuesta sacar ocasiones claras porque tira mucho desde lejos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG por tiro 0,10 (muy bajo), 42 % de tiros desde fuera (alto)",
+      "correccion": ""
+    },
+    {
+      "texto": "Los de Aguirre se echan atrás cuando mandan en el marcador",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ganando 7,5 tiros a favor y 17,9 en contra por 90'; un 30 % menos de peligro",
+      "correccion": ""
+    },
+    {
+      "texto": "Con gol del Valencia, el Levante empata o remonta la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 50 %",
+      "correccion": ""
+    },
+    {
+      "texto": "Se esperan siete tarjetas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: media 7,2",
+      "correccion": ""
+    },
+    {
+      "texto": "En los dos derbis del curso pasado hubo trece tarjetas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db: 21/11/2025, 7 amarillas; 15/02/2026, 5 amarillas y 1 roja",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valencia ganó 0-3 en Getafe y 0-1 en Vallecas dejando el balón al rival",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 y 21/11; futbol.db: 40,5 % y 36,1 % de posesión",
+      "correccion": ""
+    },
+    {
+      "texto": "Los dos derbis de la temporada pasada los ganó sin encajar",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 1-0 el 21/11/2025 y 0-2 el 15/02/2026",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante, ligero favorito, con mucho sitio para el empate",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 43 % / 31 % / 25 %",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante rematará más y el Valencia, menos pero desde mejores sitios",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 15,9 frente a 10,7 tiros; xG por tiro 0,10 y 0,14",
+      "correccion": ""
+    },
+    {
+      "texto": "Tesis 3: el Valencia suele ceder el balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 43 % de posesión",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valencia tendrá que salir de su campo, donde menos cómodo está",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura",
+      "correccion": ""
+    },
+    {
+      "texto": "La clasificación aprieta más al Levante y los nervios de la grada jugarán a favor del Valencia",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura",
+      "correccion": ""
+    },
+    {
+      "texto": "Al Valencia le bastarán dos o tres llegadas",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura",
+      "correccion": ""
+    },
+    {
+      "texto": "Si los centros del Levante encuentran cabeza, el gol estará cerca",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura",
+      "correccion": ""
+    }
+  ],
+  "resumen": "Segunda vuelta: 45 afirmaciones de hecho comprobadas, todas ok; 4 lecturas marcadas como opinión; nada falso ni sin fuente.",
+  "match_id": "2026-27_Levante_Valencia",
+  "clase": "previa",
+  "huella": "7aa1aa0dfbadbb8f7f126c99579c89a0b131040fda018cf4cae12d1b88b585ed",
+  "hecha": "2026-12-28T09:19:43.810686+00:00"
+}

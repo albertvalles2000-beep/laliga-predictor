@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl Eibar es claro favorito en Ipurua, donde tiene más la pelota y remata bastante más que en sus salidas. El Sanse juega sin Fraga, su portero, y fuera de casa le tiran casi 18 veces por partido. Todo pasa por la puntería del Eibar, porque si se adelanta el filial lo tendrá muy cuesta arriba. Mientras aguante el empate, el Sanse tiene remate para dar un susto.\n\n## La actualidad\n\nEl Eibar cerró el año con un 0-2 en Ceuta que cortó tres partidos de Liga sin marcar. Está en puestos de playoff, con 32 puntos, y en Ipurua solo ha perdido uno de nueve. Adu Ares se marchó al Krasnodar el 28 de diciembre. En Ceuta entró por él Jon Guruzeta, que dio el pase del segundo gol a Martón. Vuelve Arbilla, ya cumplida su sanción, y son duda Nolaskoain y Sergio Álvarez, que se perdieron el partido de Ceuta.\n\nEl Sanse está en descenso, con 17 puntos. El 19 de diciembre sacó un 2-2 ante el Córdoba con diez, gracias a un gol de Mariezkurrena recién salido del banquillo. Aquella tarde le cuesta ahora dos titulares: Fraga cumple sanción por la roja y Lebarbier, por acumulación de amarillas. Tampoco está Orobengoa, con una lesión larga. Daniel Díaz e Ibai Aguirre se fueron ese día con el primer equipo, y que estén en Eibar depende de otra llamada.\n\nLa temporada pasada el Eibar ganó los dos partidos al filial.\n\n## Dónde se decide\n\n**Los remates en el área del Sanse.** El filial concede 17,6 tiros por partido fuera de casa. El Eibar tira 16 en Ipurua y solo diez cuando viaja. Se esperan unos 15 remates locales, con Jon Bautista como el que más prueba.\n\n**La pelota.** El Sanse se queda en el 42 % de posesión en sus salidas y falla más pases que casi todos. El Eibar debería rondar el 57 %, y sin balón el filial corta mucho el juego. Hace 17 faltas por partido, la segunda cifra más alta de Segunda.\n\n**Lo que concede el Eibar.** El Sanse también tira cuando sale, 13 veces por partido. Soroeta y Carrera serán los que busquen a una defensa que en casa recibe unos 12 remates.\n\n## Cómo puede ir\n\nLo más probable es un Eibar delante desde pronto. Ha marcado primero en nueve partidos de Liga y ha ganado ocho, mientras que el Sanse no ha ganado ninguno de los diez en los que encajó antes. Con el 1-0, el filial tendrá que adelantar líneas y ahí habrá más ocasiones en las dos áreas.\n\nSi golpea antes el Sanse, el Eibar todavía tendría tiempo y remates para darle la vuelta. En directo, siete u ocho tiros del Eibar al descanso, con tres a puerta, dirían que el partido va por donde se espera.\n\n## Dónde puede fallar\n\nLos empates en Ipurua. Cuatro de los cinco últimos partidos de Liga del Eibar en casa acabaron igualados, y ante el Sporting tiró 18 veces, nueve entre los palos, sin marcar. Otra tarde así dejaría al Sanse vivo hasta el final.\n\nEl once del filial. Si el primer equipo le devuelve a Daniel Díaz y a Ibai Aguirre, subirá de nivel justo donde más le falta. El parón también iguala, con los dos equipos dos semanas sin competir.\n",
+  "tesis": [
+    {
+      "texto": "El Eibar tendrá al menos el 52 % de la posesión ante un filial que fuera de casa se queda en el 42 %.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 52,
+      "confianza": 0.79,
+      "p_modelo": 0.7947
+    },
+    {
+      "texto": "El Eibar rematará al menos 11 veces, como ha hecho en todos sus partidos de Liga en Ipurua.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.84,
+      "p_modelo": 0.8436
+    },
+    {
+      "texto": "El Eibar pondrá al menos cuatro tiros entre los palos.",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.79,
+      "p_modelo": 0.7902
+    },
+    {
+      "texto": "El Sanse también llegará: rematará al menos nueve veces.",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 9,
+      "confianza": 0.79,
+      "p_modelo": 0.7887
+    },
+    {
+      "texto": "El Eibar sacará al menos cuatro córners.",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.75,
+      "p_modelo": 0.7526
+    },
+    {
+      "texto": "El Sanse, que hace muchas faltas, verá al menos dos tarjetas.",
+      "stat": "tarjetas_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.86,
+      "p_modelo": 0.865
+    },
+    {
+      "texto": "El Eibar marcará al menos un gol.",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.87,
+      "p_modelo": 0.8706
+    }
+  ],
+  "revision": "06b24af9e5753087ca709ccc6c82ebb6ec98f56dcaad2ff0a2a965c7a00d10af",
+  "match_id": "2026-27_Eibar_RealSociedadB",
+  "created_at": "2026-12-28T09:24:42.583289+00:00",
+  "sha256": "5c72de6896978558dafc1c23110133fc8eb90631907e7ac28a5f8cf53df1b11a"
+}

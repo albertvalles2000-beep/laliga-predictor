@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nLas Palmas llevará el derbi con la pelota y el Tenerife lo esperará en su campo, sin prisa por tenerla. Las Palmas rematará más, y el Tenerife fiará su suerte a Enric Gallego y a lo que saque de los córners. Las Palmas es favorita, pero encaja con facilidad y un gol del Tenerife le complicaría mucho la tarde.\n\n## La actualidad\n\nLas Palmas cerró el año torcida. Sumó un punto en sus tres últimos partidos de Liga y en Sabadell dejó escapar una ventaja en los diez minutos finales. Antes venía de ganar en Gijón y de meterle cuatro al Andorra.\n\nPara el derbi recupera pólvora. Miyashiro, su máximo goleador con cinco tantos, ya se entrena con el grupo tras el esguince de tobillo, y Jesé ha cumplido su sanción. No estará Recoba, sancionado. Caro, el portero titular, es duda por una lesión muscular. Si no llega, jugará Adri Suárez, que ya fue titular en Sabadell.\n\nEl Tenerife ha ganado uno de sus cinco últimos partidos de Liga, el 0-2 de Granada, y despidió 2026 con un 0-0 ante el Oviedo en el que mereció algo más. La enfermería le aprieta. José León, Ranos y Marc Mateu arrastran lesiones desde diciembre y lo tienen muy difícil para llegar. Gerard Valentín, Víctor Moreno, Viereck y el lateral Jureskin son duda.\n\nLa grada también cuenta. Tener que pagar aparte la entrada del derbi enfadó a muchos abonados de Las Palmas, y el presidente acabó pidiendo perdón. El Tenerife agotó las suyas en minutos.\n\n## Dónde se decide\n\n**El balón.** El Tenerife solo ha tenido más la pelota que su rival en dos de sus 19 partidos de Liga. Las Palmas rondará el 57 % en su campo.\n\n**Los remates.** Se esperan 13 o 14 de Las Palmas y unos diez del Tenerife. Las Palmas tira poco para ser un equipo que toca tanto, unas 11 veces por partido en casa. Necesita que Manu Fuster e Iván Jaime encuentren sitio entre líneas.\n\n**Enric Gallego.** Ha marcado nueve de los 21 goles del Tenerife en Liga. Las Palmas concede unos 14 remates por partido, y él tira 3,3 veces cada 90 minutos.\n\n**Los córners.** El Tenerife saca más de cinco por partido en sus últimos encuentros, una cifra alta para lo poco que tiene la pelota.\n\n## Cómo puede ir\n\nLo más probable es que marque primero Las Palmas. Con ventaja suele bajar el ritmo, y eso le costó los puntos en Sabadell. Si se adelanta el Tenerife, se cerrará y a Las Palmas le tocará remar ante un equipo que defiende cómodo cerca de su área.\n\nLos tres goles están cerca de la moneda al aire. Habrá tarjetas, como en casi todos los derbis, y Marvin tendrá trabajo con Nacho Gil, que recibe más de tres faltas cada 90 minutos.\n\nEn directo conviene fijarse en los tiros a puerta de Las Palmas, más que en su posesión. Si toca mucho y no obliga a Dani Martín en la primera media hora, el partido irá por donde quiere Cervera.\n\n## Dónde puede fallar\n\nLa portería. Si Caro no llega, Adri Suárez afrontará el derbi con poco más de cien minutos de Liga esta temporada.\n\nEl ritmo de los que vuelven. Miyashiro no juega desde el 28 de noviembre y puede que empiece en el banquillo.\n\nEl Tenerife de fuera. Ha encajado 18 goles en nueve salidas de Liga, por seis en diez partidos en casa. Si repite esas tardes, el derbi puede abrirse antes de lo previsto. Y cuatro días después le espera el Sevilla en la Copa, aunque en un derbi cuesta imaginar que se guarde a nadie.\n",
+  "tesis": [
+    {
+      "texto": "Las Palmas tendrá más la pelota que el Tenerife, con al menos el 51 % de posesión.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 51,
+      "confianza": 0.78,
+      "p_modelo": 0.7796
+    },
+    {
+      "texto": "Las Palmas rematará al menos 11 veces ante un Tenerife que concede más lejos de su campo.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.76,
+      "p_modelo": 0.7697
+    },
+    {
+      "texto": "El Tenerife sacará al menos 3 córners, aunque tenga poco el balón.",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.79,
+      "p_modelo": 0.7871
+    },
+    {
+      "texto": "El Tenerife pondrá al menos 2 tiros entre los palos.",
+      "stat": "tiros_puerta_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.83,
+      "p_modelo": 0.8334
+    },
+    {
+      "texto": "Habrá al menos 7 córners entre los dos.",
+      "stat": "corners_total",
+      "op": ">=",
+      "valor": 7,
+      "confianza": 0.81,
+      "p_modelo": 0.8146
+    },
+    {
+      "texto": "Las Palmas marcará al menos un gol.",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.8,
+      "p_modelo": 0.7985
+    },
+    {
+      "texto": "El derbi acabará con al menos 4 tarjetas.",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.85,
+      "p_modelo": 0.8519
+    }
+  ],
+  "revision": "fd4a3bd26240557ca2ecea49cb78b2abf0f04db69d8abb2a2a1ef232fb49bfa5",
+  "match_id": "2026-27_LasPalmas_Tenerife",
+  "created_at": "2026-12-28T09:26:13.859422+00:00",
+  "sha256": "345a5117532cf4e3bb37adf1a5718a237e33d6f78f4ec12af585991e4a2dfa75"
+}

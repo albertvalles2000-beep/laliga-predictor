@@ -1,0 +1,351 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Celta tendrá algo más de balón en un derbi igualado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor: posesión esperada del Celta ~53 %; 1X2 47/31/22"
+    },
+    {
+      "texto": "Buscará mucho el disparo desde fuera del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor: tiros desde fuera 44 % (muy alto)"
+    },
+    {
+      "texto": "El Dépor atacará con centros y a balón parado, por donde más llega",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor: ocasiones tras centro 27 % (alto) y tiros a balón parado 1,8 (alto), sus dos apartados de ataque altos frente a la liga"
+    },
+    {
+      "texto": "Ninguno de los dos crea demasiado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor: xG por partido 1,11 y 1,14, los dos (bajo)"
+    },
+    {
+      "texto": "El primer gol puede tardar y pesará mucho",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (guion del dossier)"
+    },
+    {
+      "texto": "Con ventaja, el Dépor suele encerrarse",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor: por delante suele echarse atrás; ganando remata 5,2 y concede 19,4 por 90"
+    },
+    {
+      "texto": "Balaídos no veía un Celta-Dépor desde mayo de 2018",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Cara a cara: 05/05/2018 Celta 1-1 Deportivo; Mundo Deportivo 25/12: último derbi en Balaídos, 1-1 en mayo de 2018"
+    },
+    {
+      "texto": "Ha agotado las entradas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "El Español (Treintayseis) 17/12: entradas agotadas en minutos, solo quedaban VIP y las que liberen los socios https://www.elespanol.com/treintayseis/deporte/celta-de-vigo/20261217/agotadas-minutos-entradas-celta-depor-solo-queda-suerte-liberacion-asientos/1003744498120_0.html"
+    },
+    {
+      "texto": "El Celta lleva ocho jornadas sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de partidos: desde el 2-1 al Alavés (18/10), Betis E, Rayo P, Levante E, Real Madrid P, Villarreal P, Barcelona P, Espanyol E, Atlético P; Mundo Deportivo 23/12"
+    },
+    {
+      "texto": "Suma 14 puntos, muy cerca de los puestos de descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 17.º con 14; 18.º Levante con 13"
+    },
+    {
+      "texto": "Perdió 0-2 con el Atlético antes del parón",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 20/12 en casa 0-2"
+    },
+    {
+      "texto": "Giráldez no tiene a Iago Aspas, con una rotura fibrilar en el bíceps femoral",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 09/12 y 27/12 (rotura de bajo grado en el bíceps femoral derecho; se perderá el derbi salvo gran sorpresa); baja registrada"
+    },
+    {
+      "texto": "Starfelt, con lesión muscular, llega muy justo",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 20/12: lesión en los isquiotibiales derechos, muy complicado que llegue al derbi; Mundo Deportivo 21/12, parte médico sin plazo"
+    },
+    {
+      "texto": "Cáceres, con lesión muscular, llega muy justo",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 12/12: rotura de grado I en el bíceps femoral, unas tres semanas y duda para el derbi"
+    },
+    {
+      "texto": "Álvaro Núñez, operado de apendicitis, llega muy justo",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 09/12: operado el lunes 7/12, aproximadamente un mes de baja"
+    },
+    {
+      "texto": "Borja Iglesias es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 26/12 «Borja Iglesias, operación derbi»: sigue en tratamiento por molestias en el sóleo con la intención de jugar; fuera de la lista ante el Atlético (Marca 19/12)"
+    },
+    {
+      "texto": "Ilaix Moriba, Javi Rueda y Marcos Alonso están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas (4 cada uno); actas RFEF: Moriba J10, J15, J16 y J17; Rueda J2, J7 y J15 más la J8 (ESPN); Marcos Alonso J4, J14 y J15 más la J6 (ESPN)"
+    },
+    {
+      "texto": "El Dépor tiene 19 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 13.º con 19"
+    },
+    {
+      "texto": "Ha ganado uno de sus cinco últimos partidos de Liga, el 1-2 en el campo del Racing",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Alavés P, Barcelona P, Racing G (2-1 fuera), Athletic E, Real Madrid P"
+    },
+    {
+      "texto": "Cerró el año con un 0-3 ante el Madrid, en el que remató 14 veces, las mismas que su rival",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Estadística oficial del Deportivo-Real Madrid (20/12): tiros 14/14"
+    },
+    {
+      "texto": "El 0-3 fue engañoso",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración apoyada en los 14 remates de cada equipo"
+    },
+    {
+      "texto": "Vuelve José María Giménez tras cumplir sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J16: un partido por acumulación; no estuvo ante el Madrid; Riazor.org: podrá jugar ante el Celta"
+    },
+    {
+      "texto": "Eddahchouri es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "MinutoNoventa: molestia en los isquiotibiales confirmada por el club, baja ante el Madrid y sin plazo https://minutonoventa.com/deportivo-vuelta-abegondo-mella-eddahchouri-aubameyang-derbi"
+    },
+    {
+      "texto": "Noé Carrillo es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Riazor.org, «Noé Carrillo es duda»: dolencia en el sóleo que lo mantiene al margen https://www.riazor.org/deportivo-busca-llegar-sin-bajas-derbi-celta/ ; también duda para la J18 en FútbolFantasy"
+    },
+    {
+      "texto": "Hidalgo ya no rota tanto",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "AS 27/12 «Las rotaciones de Hidalgo en Liga adelgazan» (titular y entradilla: once muy definido)"
+    },
+    {
+      "texto": "Amatucci y Mario Soriano suelen ser titulares en el centro del campo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "player_stats, Liga 2026-27: titulares en 13 y 15 de los 17 partidos del Dépor, los dos en el once ante el Madrid"
+    },
+    {
+      "texto": "Villares, que jugó ante el Madrid, disputa el otro puesto a Casadó",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Once del 20/12: Villares titular y Casadó suplente; FútbolFantasy: vuelve a discutirle a Casadó un puesto junto a Amatucci para Balaídos https://www.futbolfantasy.com/laliga/noticias/158249-villares-abre-una-tercera-via-en-una-calle-para-dos"
+    },
+    {
+      "texto": "Quagliata y Amatucci también están a una tarjeta de perderse un partido",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas (4 cada uno); Riazor.org: cuatro amarillas cada uno"
+    },
+    {
+      "texto": "El Dépor puede sufrir al sacar el balón",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura del cruce del dossier (acierta el 82 % de sus pases)"
+    },
+    {
+      "texto": "El Celta hace el 81 % de sus faltas en campo rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor: 81 % (alto)"
+    },
+    {
+      "texto": "No aprieta siempre y también deja dar muchos pases",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor: PPDA 15,1 (muy alto)"
+    },
+    {
+      "texto": "El 0-2 del Madrid nació de una pérdida de Soriano cuando el Dépor sacaba el balón",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Crónica del Deportivo-Real Madrid: gol del 65' tras error de Soriano en la salida; AS 20/12 (fallos graves de Mella y Soriano); Riazor.org, error de salida"
+    },
+    {
+      "texto": "El 27 % de las ocasiones del Dépor llega tras un centro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor: 27 % (alto)"
+    },
+    {
+      "texto": "Remata 1,8 veces por partido a balón parado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor: 1,8 (alto)"
+    },
+    {
+      "texto": "El Celta concede dos de esos tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor: tiros a balón parado que concede 2,0"
+    },
+    {
+      "texto": "No sabe si contará con Starfelt y Cáceres, dos de sus centrales",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 12/12 y 20/12; los dos son defensas centrales"
+    },
+    {
+      "texto": "Aubameyang es el rematador, con siete goles en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "player_stats, Liga 2026-27: 7 goles en 14 partidos (1.062 minutos), máximo goleador del Dépor; el siguiente, Nsongo, lleva 3"
+    },
+    {
+      "texto": "El 44 % de los remates del Celta sale desde fuera del área, uno de los porcentajes más altos de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor: 44 % (muy alto); en la temporada, 44,6 %, el cuarto de la liga"
+    },
+    {
+      "texto": "El Dépor deja tirar más de 16 veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor: 16,2 en la lectura; 17,6 en el estilo"
+    },
+    {
+      "texto": "Sufre con los cabezazos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor: remates de cabeza que concede 2,5 (muy alto)"
+    },
+    {
+      "texto": "Si Jutglà y Pablo Durán reciben dentro, el Celta será mucho más peligroso",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; los dos figuran en el once probable y son sus principales amenazas"
+    },
+    {
+      "texto": "El Celta es ligero favorito y el empate tiene mucho sitio",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor: 47/31/22"
+    },
+    {
+      "texto": "Si marca primero, el Celta gana siete de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor, guion: 7 de cada 10"
+    },
+    {
+      "texto": "El Dépor crece cuando va por detrás",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor, guion: 17 % más de peligro cuando pierde"
+    },
+    {
+      "texto": "Si golpea antes el Dépor, su ataque baja un 30 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor, guion: 30 % menos de peligro"
+    },
+    {
+      "texto": "El Celta acaba empatando o remontando la mitad de esas veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor, guion: 50 %"
+    },
+    {
+      "texto": "Una de cada cuatro veces no hay goles hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier del motor, guion: 27 %"
+    },
+    {
+      "texto": "Tantos apercibidos",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Cinco: Moriba, Rueda, Marcos Alonso, Quagliata y Amatucci"
+    },
+    {
+      "texto": "Las tarjetas deberían aparecer",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Pronóstico"
+    },
+    {
+      "texto": "Si el Celta hace muchas faltas en campo contrario, el Dépor no estará saliendo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Celta llega con más que perder",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Ha ganado dos de sus nueve partidos de Liga en Balaídos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de partidos: 9 en casa, victorias ante Racing (5-0) y Alavés (2-1)"
+    },
+    {
+      "texto": "Su entrenador se ha declarado convencido de ganar el derbi",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 22/12: «Estoy convencido que lo vamos a sacar, que lo vamos a ganar»"
+    },
+    {
+      "texto": "Un gol en contra pronto cargaría el ambiente y dejaría espacios",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Ante el Madrid, el Dépor presionó y tuvo el balón a ratos",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Crónica del Deportivo-Real Madrid; 44 % de posesión; Riazor.org recoge la presión alta"
+    },
+    {
+      "texto": "Ya ha ganado en Villarreal y en Santander",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Base de partidos: Villarreal 2-3 (05/09) y Racing 1-2 (05/12)"
+    },
+    {
+      "texto": "Tesis 1 a 7 (posesión, cabeza, balón parado, remates, tarjetas y gol del Celta)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones: no llevan apoyado ningún hecho aparte"
+    }
+  ],
+  "resumen": "Segunda vuelta: 48 afirmaciones de hecho comprobadas y todas bien; nada que corregir.",
+  "match_id": "2026-27_CeltadeVigo_Deportivo",
+  "clase": "previa",
+  "huella": "49bf0ff5484e7572de1382aaf3931ea9ae16818dec762bca2637c6cb0770b8b2",
+  "hecha": "2026-12-28T09:26:30.939324+00:00"
+}

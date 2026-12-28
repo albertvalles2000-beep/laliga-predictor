@@ -1,0 +1,289 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Eibar tiene más la pelota en Ipurua que en sus salidas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (Liga 2026-27): 53,3 % en casa y 42,6 % fuera",
+      "correccion": ""
+    },
+    {
+      "texto": "En Ipurua remata bastante más que en sus salidas; tira 16 en casa y solo diez cuando viaja",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (Liga 2026-27): 16,0 tiros en casa (9 partidos) y 10,1 fuera (10)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sanse juega sin Fraga, su portero, que cumple sanción por la roja ante el Córdoba",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF de la jornada 19: 1 partido por expulsión directa; titular en 14 partidos de Liga",
+      "correccion": ""
+    },
+    {
+      "texto": "Fuera de casa al Sanse le tiran casi 18 veces por partido / concede 17,6",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (Liga 2026-27): 17,56 en 9 salidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar cerró el año con un 0-2 en Ceuta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 19/12 fuera ante Ceuta 2-0 G",
+      "correccion": ""
+    },
+    {
+      "texto": "Cortó tres partidos de Liga sin marcar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Sabadell 0-0, Castellón 0-2 y Sporting 0-0",
+      "correccion": ""
+    },
+    {
+      "texto": "Está en puestos de playoff, con 32 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 4.º, 32 puntos en 19",
+      "correccion": ""
+    },
+    {
+      "texto": "En Ipurua solo ha perdido uno de nueve",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (Liga 2026-27): 4 victorias, 4 empates y 1 derrota (Tenerife)",
+      "correccion": ""
+    },
+    {
+      "texto": "Adu Ares se marchó al Krasnodar el 28 de diciembre",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Comunicado de la SD Eibar (sdeibar.com) y Metaratings, 28/12/2026",
+      "correccion": ""
+    },
+    {
+      "texto": "En Ceuta entró por Adu Ares Jon Guruzeta",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN: cambio en el descanso, Guruzeta por Adu Ares",
+      "correccion": ""
+    },
+    {
+      "texto": "Guruzeta dio el pase del segundo gol a Martón",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "ESPN: gol de Martón en el 65', asistencia de Guruzeta",
+      "correccion": ""
+    },
+    {
+      "texto": "Vuelve Arbilla, ya cumplida su sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF de la jornada 18: 1 partido; no jugó en Ceuta (jornada 19) y no hay otra sanción en el acta de la 19",
+      "correccion": ""
+    },
+    {
+      "texto": "Nolaskoain y Sergio Álvarez se perdieron el partido de Ceuta",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "EFE/Infobae 18/12 «Tres puntos para enderezar los rumbos»: «siguen lesionados»; ninguno de los dos está en el once ni en el banquillo de ESPN",
+      "correccion": ""
+    },
+    {
+      "texto": "Son duda Nolaskoain y Sergio Álvarez",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Parte y lista del club (AS, 12/12): sobrecarga y molestia en el sóleo «pendiente de evolución»; EFE/Infobae 18/12 «Tres puntos para enderezar los rumbos»: lesionados. Sin plazo ni noticia posterior de vuelta: duda es lo que se puede decir hoy; mirar la lista de la víspera",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sanse está en descenso, con 17 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 19.º, 17 puntos; Mundo Deportivo 22/12",
+      "correccion": ""
+    },
+    {
+      "texto": "El 19 de diciembre sacó un 2-2 ante el Córdoba con diez",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia; Mundo Deportivo 19/12: roja a Fraga en el 60' con 1-2",
+      "correccion": ""
+    },
+    {
+      "texto": "Gol de Mariezkurrena recién salido del banquillo",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "ESPN: entra en el 81' y marca en el 82'; Mundo Deportivo 19/12: «en su primer balón»",
+      "correccion": ""
+    },
+    {
+      "texto": "Lebarbier, sancionado por acumulación de amarillas",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF de la jornada 19: 1 partido",
+      "correccion": ""
+    },
+    {
+      "texto": "Fraga y Lebarbier son titulares",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (Liga 2026-27): Fraga 14 titularidades y Lebarbier 9; los dos de inicio ante el Córdoba",
+      "correccion": ""
+    },
+    {
+      "texto": "Tampoco está Orobengoa, con una lesión larga",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "EFE/Infobae 18/12 y Mundo Deportivo 18/12: ausencia de larga duración",
+      "correccion": ""
+    },
+    {
+      "texto": "Daniel Díaz e Ibai Aguirre se fueron ese día con el primer equipo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 18/12; los dos jugaron en el Barcelona - Real Sociedad del 19/12",
+      "correccion": ""
+    },
+    {
+      "texto": "Que estén en Eibar depende de otra llamada",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Consecuencia de lo anterior; el primer equipo juega el mismo 2/01 ante Osasuna",
+      "correccion": ""
+    },
+    {
+      "texto": "La temporada pasada el Eibar ganó los dos partidos al filial",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier: 21/09/2025 2-1 y 02/04/2026 0-1",
+      "correccion": ""
+    },
+    {
+      "texto": "Se esperan unos 15 remates locales",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_local media 15,1",
+      "correccion": ""
+    },
+    {
+      "texto": "Jon Bautista es el que más prueba en el Eibar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (Liga 2026-27): 35 tiros, el que más del equipo; dossier 3,1 por 90 minutos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sanse se queda en el 42 % de posesión en sus salidas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (Liga 2026-27): 42,2 %",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sanse falla más pases que casi todos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (Liga 2026-27): 78,9 % de acierto, cuarto peor de 22; 79 fallados por partido, quinto que más",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar debería rondar el 57 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 57,8 de media y unos 56 en el guion",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sanse hace 17 faltas por partido, la segunda cifra más alta de Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (Liga 2026-27): 16,95, solo por detrás del Córdoba (17,0) y empatado con el Sabadell",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sanse tira 13 veces por partido cuando sale",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (Liga 2026-27): 13,4",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar en casa recibe unos 12 remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (Liga 2026-27): 12,0",
+      "correccion": ""
+    },
+    {
+      "texto": "Soroeta y Carrera serán los que busquen a la defensa",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura; el dossier los da como amenaza",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar ha marcado primero en nueve partidos de Liga y ha ganado ocho",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (Liga 2026-27): todos victorias menos el 1-1 ante el Cádiz",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sanse no ha ganado ninguno de los diez en los que encajó antes",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (Liga 2026-27): 10 partidos, 3 empates y 7 derrotas",
+      "correccion": ""
+    },
+    {
+      "texto": "Cuatro de los cinco últimos partidos de Liga del Eibar en casa acabaron igualados",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Mallorca, Almería, Cádiz y Sporting, empates; Burgos, 3-0",
+      "correccion": ""
+    },
+    {
+      "texto": "Ante el Sporting tiró 18 veces, nueve entre los palos, sin marcar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (Liga 2026-27) (football-data): 18 tiros y 9 a puerta, 0-0. ESPN cuenta 8 a puerta: diferencia de recuento entre fuentes",
+      "correccion": ""
+    },
+    {
+      "texto": "Los dos equipos llevan dos semanas sin competir",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Los dos jugaron por última vez el 19/12; el partido es el 2/01",
+      "correccion": ""
+    },
+    {
+      "texto": "Tesis 2: al menos 11 remates en todos sus partidos de Liga en Ipurua",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (Liga 2026-27): el mínimo es 11 (Granada)",
+      "correccion": ""
+    },
+    {
+      "texto": "Tesis 1 y 6: el filial se queda en el 42 % fuera y hace muchas faltas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Comprobado arriba",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar es claro favorito; todo pasa por su puntería; lo más probable es un Eibar delante desde pronto",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura, coherente con el dossier (62 % / 21 % / 17 %)",
+      "correccion": ""
+    }
+  ],
+  "resumen": "37 afirmaciones de hecho comprobadas, todas correctas, y 3 de opinión; nada que corregir.",
+  "match_id": "2026-27_Eibar_RealSociedadB",
+  "clase": "previa",
+  "huella": "06b24af9e5753087ca709ccc6c82ebb6ec98f56dcaad2ff0a2a965c7a00d10af",
+  "hecha": "2026-12-28T09:24:34.322220+00:00"
+}

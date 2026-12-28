@@ -1,0 +1,57 @@
+{
+  "previa": "## La lectura en tres frases\nEl Madrid tendrá el balón casi todo el partido y el Getafe defenderá cerca de su área. Las ocasiones blancas deberían llegar por los robos en campo contrario y por los córners, con Mbappé como primer rematador. Al Getafe le quedan los centros, la pelota parada y algún disparo lejano, y todavía no ha marcado fuera de casa en esta Liga. Un gol pronto del Madrid dejaría el partido muy cuesta arriba para los de Bordalás.\n\n## La actualidad\nEl Madrid cerró el año con un 0-3 en Riazor. Lleva cuatro partidos de Liga sin perder, con 13 goles a favor y uno en contra, y en el Bernabéu ha ganado siete de los ocho que ha jugado en el campeonato. Mourinho sigue sin Asencio, operado de la tibia. Huijsen, con un esguince de rodilla, tiene este partido como objetivo, sin plazo del club. Rodrygo apura la recuperación de la rotura del cruzado. Arriba, Diomande le ha quitado a Vinicius la banda izquierda. Mbappé y Camavinga están a una amarilla de la suspensión.\n\nEl Getafe ganó 1-0 al Levante en la última jornada con un penalti de Enes Ünal en el descuento. Antes llevaba cinco partidos de Liga sin marcar. Suma 16 puntos y tiene muy cerca los puestos de descenso. Terrats no juega, sancionado por acumulación de amarillas, y tampoco están Juanmi ni Uche, operados de la rodilla. Mangala se recupera de una lesión muscular. Kiko Femenía es duda. El parón le ha venido bien a un equipo que venía de siete partidos en 20 días, y que recuperó ante el Levante a Carvajal, a punto de pisar el Bernabéu por primera vez como rival.\n\n## Dónde se decide\nAl Getafe le cuesta mucho salir jugando. Acierta el 72 % de sus pases, uno de los porcentajes más pobres de Primera, y por eso juega mucho en largo. Enfrente tendrá a un Madrid que hace el 86 % de sus faltas en campo rival, señal de lo arriba que aprieta. Cada robo cerca del área puede acabar en remate.\n\nLos córners también caen del lado blanco. El Madrid saca 7,1 por partido y el Getafe concede algo más de cinco. Con el rival tan metido atrás, habrá muchos centros rechazados y muchas segundas jugadas.\n\nDavid Soria, además, suele recibir tiros peligrosos. El Getafe no concede muchos, pero son de los más claros de Primera. Mbappé tira 5,3 veces cada 90 minutos y marca un gol.\n\n## Cómo puede ir\nEl Madrid es gran favorito, también para marcar primero, y ese gol suele llegar antes de la media hora. Con ventaja casi nunca suelta el partido. El Getafe se estira cuando va perdiendo y genera un 15 % más de peligro, pero parte de muy poco: ha marcado nueve goles en 17 jornadas, menos que nadie. Si se adelanta con un centro o una falta lateral, se cerrará aún más y al Madrid le quedará tiempo de sobra para buscar la remontada. El 0-0 sería una rareza.\n\nEn directo conviene contar los córners del Madrid. Tres o más al descanso querrán decir que el Getafe no consigue salir de su campo.\n\n## Dónde puede fallar\nEl Getafe ya ganó 0-1 en el Bernabéu el pasado 2 de marzo. Si Bordalás consigue un partido trabado, con muchas faltas y poco ritmo, el Madrid tendrá menos llegadas y más prisa según pasen los minutos.\n\nLa puntería es el otro riesgo. En sus 19 últimos partidos de Liga el Madrid ha marcado ocho goles más de los que valían sus ocasiones. Con un día normal de cara a gol, y tras dos semanas sin competir, el marcador puede quedarse más corto que el dominio. En Riazor ganó con holgura, pero solo remató 14 veces, por debajo de su media.\n",
+  "tesis": [
+    {
+      "texto": "El Madrid tendrá al menos el 62 % del balón.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 62,
+      "confianza": 0.82,
+      "p_modelo": 0.8171
+    },
+    {
+      "texto": "El Madrid rematará al menos una vez de cabeza ante un Getafe encerrado.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.87,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Madrid rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.85,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Madrid sacará al menos cinco córners.",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.78,
+      "p_modelo": 0.7772
+    },
+    {
+      "texto": "El Getafe no pasará de 12 remates.",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 12,
+      "confianza": 0.84,
+      "p_modelo": 0.8424
+    },
+    {
+      "texto": "El Madrid ganará el partido.",
+      "stat": "resultado",
+      "op": "==",
+      "valor": "1",
+      "confianza": 0.84,
+      "p_modelo": 0.8436
+    }
+  ],
+  "revision": "eacf4d7fab887daa9162d46fd96d3447ffc691a2929668b254b1391d5c778912",
+  "match_id": "2026-27_RealMadrid_Getafe",
+  "created_at": "2026-12-28T09:25:02.672137+00:00",
+  "sha256": "db46c4e0bf0d3603311c9914ede40cf5c63bb097b36d8b966c0736a9f62dd914"
+}

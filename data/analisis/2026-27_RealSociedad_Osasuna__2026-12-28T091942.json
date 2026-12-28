@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nLa Real tendrá el balón, apretará arriba y sacará muchos córners, y Osasuna contestará con centros para Budimir. A la Real le falta entrar más en el área, porque muchos de sus tiros son lejanos, y le sobran los goles que encaja después del descanso. Es favorita, pero con una defensa tan frágil ninguna ventaja será cómoda.\n\n## La actualidad\n\nLa Real ha perdido cinco de sus seis últimos partidos de Liga. Solo ganó al Getafe (2-0) y cerró el año con un 3-0 en el campo del Barça. Sigue en la pelea por Europa, con 25 puntos, y en casa ha ganado cinco de nueve. Su problema está atrás: ha encajado 37 goles y 26 llegaron en la segunda parte, más que ningún otro equipo de Primera.\n\nOsasuna viene de dos derrotas seguidas en Liga, el 5-0 del Bernabéu y el 1-3 con el Villarreal en El Sadar. Tiene 19 puntos y sufre lejos de Pamplona. Solo ha ganado una de sus ocho salidas de Liga, en Balaídos, y ha recibido 25 goles en ellas.\n\nPierde además a dos titulares fijos. Boyomo está sancionado por su expulsión ante el Villarreal y Moncayola, por la quinta amarilla. En la Real no está Barrenetxea, lesionado de larga duración. Gorrotxategi es duda por una fractura de nariz y Ochieng, por un esguince de tobillo.\n\n## Dónde se decide\n\n**La salida de Osasuna.** La Real presiona arriba: ocho de cada diez faltas las hace en campo rival. Osasuna acierta el 79 % de sus pases y sin Moncayola tendrá una opción menos para salir jugando. Acabará buscando a Budimir en largo.\n\n**Los córners de la Real.** Saca más de seis por partido y Osasuna concede casi otros tantos, así que se esperan unos siete. A Osasuna le rematan mucho a balón parado, y Boyomo no estará para despejar.\n\n**Budimir contra los centrales de la Real.** Ha marcado diez de los 17 goles de su equipo en Liga. Más de un tercio de las ocasiones de Osasuna nacen de un centro, y pocos equipos rematan tan cerca de la portería.\n\n## Cómo puede ir\n\nLa Real rondará el 60 % de posesión y debería rematar unas 17 veces por 10 u 11 de Osasuna. Contra un rival metido atrás puede pisar más el área de lo que acostumbra. Oyarzabal, Guedes y Sucic, su máximo goleador en Liga con seis tantos, son los que más tiran.\n\nQuien se adelante tenderá a protegerse, porque a los dos les baja mucho el peligro cuando van ganando. A la Real le iría mejor marcar pronto y seguir atacando. Osasuna sabe que, si llega vivo a la última media hora, tendrá sus ocasiones.\n\nEn directo, tres córners de la Real antes del descanso indicarían que el partido se juega donde ella quiere.\n\n## Dónde puede fallar\n\nLa Real se cae en las segundas partes. Más de la mitad de los goles que ha recibido llegaron a partir de la hora de juego, así que una ventaja corta al descanso no la protege.\n\nOsasuna marca bastante menos de lo que merecen sus ocasiones. Budimir necesita poco para corregirlo, y su equipo ya ganó en Anoeta dos veces en 2024 sin encajar. La Real se llevó los dos derbis del curso pasado, ambos con tres goles.\n\nMatarazzo tiene por delante un enero muy cargado y varios jugadores tocados. Si reserva a alguno, el centro del campo de la Real perdería parte de su control.\n",
+  "tesis": [
+    {
+      "texto": "La Real tendrá al menos el 56 % del balón.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 56,
+      "confianza": 0.78,
+      "p_modelo": 0.7757
+    },
+    {
+      "texto": "La Real rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.85,
+      "p_modelo": null
+    },
+    {
+      "texto": "Osasuna rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.78,
+      "p_modelo": null
+    },
+    {
+      "texto": "Osasuna rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.78,
+      "p_modelo": null
+    },
+    {
+      "texto": "La Real sacará al menos cuatro córners.",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.86,
+      "p_modelo": 0.8644
+    },
+    {
+      "texto": "La Real marcará al menos un gol.",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.82,
+      "p_modelo": 0.8157
+    },
+    {
+      "texto": "Se pitarán al menos 20 faltas.",
+      "stat": "faltas_total",
+      "op": ">=",
+      "valor": 20,
+      "confianza": 0.84,
+      "p_modelo": 0.8429
+    }
+  ],
+  "revision": "a20e4e67adc3649901b6359baac1b1475e82b23c1e1e891988633adb174845a3",
+  "match_id": "2026-27_RealSociedad_Osasuna",
+  "created_at": "2026-12-28T09:19:42.166819+00:00",
+  "sha256": "3920670aabe0a6235800d7a7d2ce912e542c326214f89432b83cd7f7f3bef494"
+}

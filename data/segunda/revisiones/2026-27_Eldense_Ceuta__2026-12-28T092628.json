@@ -1,0 +1,243 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Eldense mandará con la pelota y rematará bastante más, como casi siempre en Elda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "data/segunda/futbol.db (matches/team_box/player_stats, Liga 2026-27): más del 50 % del balón en 7 de 9 partidos en casa y más tiros que el rival en 8 de 9"
+    },
+    {
+      "texto": "El Ceuta llega y saca muchos córners, pero falla casi todo lo que tira",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "data/segunda/futbol.db (matches/team_box/player_stats, Liga 2026-27): 14,6 tiros y 6,3 córners por partido; 16 goles en 278 tiros, la peor conversión de Segunda"
+    },
+    {
+      "texto": "El Eldense es claro favorito",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el modelo le da el 58 %"
+    },
+    {
+      "texto": "En casa la puntería ya le ha costado algún disgusto al Eldense",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "24 tiros y 1-2 con el Eibar; 13 y 0-2 con el Granada; 26 y 1-2 con el Andorra"
+    },
+    {
+      "texto": "Ganó 1-3 en Vigo ante el Celta B antes del parón",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 21/12, 3-1 G fuera"
+    },
+    {
+      "texto": "Roberto López hizo dos goles y dio el otro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "AS y Mundo Deportivo 21/12: doblete y asistencia a Nieto"
+    },
+    {
+      "texto": "Perdió en casa el 14 de diciembre 1-2 con el Andorra, partido en el que remató 26 veces",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia; data/segunda/futbol.db (matches/team_box/player_stats, Liga 2026-27): 26 tiros en matches (24 en la caja de ESPN)"
+    },
+    {
+      "texto": "No estará Pau Cabanes, con el ligamento cruzado roto",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada; Alicante Plaza 17/12 (valoración médica del club): fuera hasta la próxima pretemporada; AS 16/12: cruzado"
+    },
+    {
+      "texto": "Rastrojo se lesionó nada más empezar en Vigo",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 21/12: a los 70 segundos; cambiado en el 4'"
+    },
+    {
+      "texto": "Rastrojo es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Lesionado el 21/12 y sin parte ni plazo de vuelta publicados que se hayan encontrado: su presencia está sin aclarar. Volver a mirar antes del partido"
+    },
+    {
+      "texto": "Jesus Clemente, Mariano Carmona y Guillermo Macho son duda; ya arrastraban problemas antes del parón",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Alicante Plaza 19/12 (previa de Calleja): los tres, baja por lesión en Vigo, sin plazo de vuelta; ninguno estuvo en el once ni en el banquillo (ESPN). Sin noticia posterior: volver a mirar antes del partido"
+    },
+    {
+      "texto": "El Ceuta es último con siete puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 22.º, 7 pts en 19"
+    },
+    {
+      "texto": "Una sola victoria en Liga, la del 26 de septiembre ante la Real Sociedad B",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Clasificación: 1G 4E 14P en Liga; 3-1 el 26/09"
+    },
+    {
+      "texto": "Desde entonces suma doce partidos de Liga sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "data/segunda/futbol.db (matches/team_box/player_stats, Liga 2026-27): jornadas 8 a 19, doce partidos"
+    },
+    {
+      "texto": "Lobera lamentó tras perder con el Eibar que su equipo jugara con más corazón que cabeza después del primer gol",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "El Faro de Ceuta y CeutaTV 19/12"
+    },
+    {
+      "texto": "El Ceuta recupera a Kuki Zalazar y Carlos Hernández, que ya cumplieron sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "RFEF, acta J18: un partido cada uno por acumulación; ninguno estuvo ante el Eibar; ninguno sancionado en el acta J19"
+    },
+    {
+      "texto": "Son los dos con más minutos del equipo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "data/segunda/futbol.db (matches/team_box/player_stats, Liga 2026-27): 1.544 y 1.543 minutos, los dos primeros"
+    },
+    {
+      "texto": "Jordi Escobar no volverá esta temporada por una rotura de ligamento",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente (Infobae/EFE 28/11): operado del cruzado, hasta 30/06/2027"
+    },
+    {
+      "texto": "El Eldense remata en su campo unas 17 veces por partido y pasa de seis córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "data/segunda/futbol.db (matches/team_box/player_stats, Liga 2026-27): 17,3 tiros y 6,7 córners en casa"
+    },
+    {
+      "texto": "Contra el Ceuta se esperan unos 15 tiros del Eldense",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: media 15,0"
+    },
+    {
+      "texto": "Roberto López, con seis goles, y Manuel Nieto son los que más prueban",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "data/segunda/futbol.db (matches/team_box/player_stats, Liga 2026-27): 40 y 32 tiros; seis goles de Roberto López"
+    },
+    {
+      "texto": "El Ceuta tira casi 15 veces por partido, de los que más en Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "data/segunda/futbol.db (matches/team_box/player_stats, Liga 2026-27): 14,6, tercero de 22"
+    },
+    {
+      "texto": "Nadie aprovecha peor lo que genera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "data/segunda/futbol.db (matches/team_box/player_stats, Liga 2026-27): 5,8 % de goles por tiro, el último de 22"
+    },
+    {
+      "texto": "Ha marcado 16 goles en 19 jornadas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación: goles 16-43"
+    },
+    {
+      "texto": "Kuki Zalazar lleva 50 remates y un gol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "data/segunda/futbol.db (matches/team_box/player_stats, Liga 2026-27)"
+    },
+    {
+      "texto": "Sadik, el nueve, todavía no se ha estrenado en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "data/segunda/futbol.db (matches/team_box/player_stats, Liga 2026-27): 14 partidos, 24 tiros, 0 goles"
+    },
+    {
+      "texto": "El Ceuta saca más de seis córners por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "data/segunda/futbol.db (matches/team_box/player_stats, Liga 2026-27): 6,3"
+    },
+    {
+      "texto": "Carlos Hernández, un central con cuatro goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "data/segunda/futbol.db (matches/team_box/player_stats, Liga 2026-27): CD-R, 4 goles"
+    },
+    {
+      "texto": "El Eldense rondará el 57 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: esperada ~57 % (media 57,9)"
+    },
+    {
+      "texto": "Ha tenido más de la mitad del balón en sus siete últimos partidos de Liga en casa",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "data/segunda/futbol.db (matches/team_box/player_stats, Liga 2026-27): 64,1 - 54,1 - 50,8 - 59,0 - 74,0 - 66,8 - 67,1 %"
+    },
+    {
+      "texto": "Lo más probable es que marque primero el Eldense y pronto; entonces lo tendrá encarrilado",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 67 %; primer gol antes del 30' en el 57 %; gana 8 de cada 10 si se adelanta"
+    },
+    {
+      "texto": "Suele bajar el ritmo con ventaja y el Ceuta se anima cuando pierde",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: -31 % y +18 % de peligro"
+    },
+    {
+      "texto": "El Ceuta fuera de casa aún no ha ganado en Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "data/segunda/futbol.db: nueve salidas de Liga, 2 empates y 7 derrotas; la victoria en el campo del Poblense (29/10) fue en Copa"
+    },
+    {
+      "texto": "Hay margen para ver tres goles",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Modelo: tres o más, 54 %"
+    },
+    {
+      "texto": "El Andorra solo le tiró dos veces entre los palos y las dos acabaron en gol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "data/segunda/futbol.db (matches/team_box/player_stats, Liga 2026-27): 2 tiros a puerta, 2 goles"
+    },
+    {
+      "texto": "Sin Kuki Zalazar y Carlos Hernández, ante el Eibar, remató 16 veces y puso dos entre los palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Crónica y data/segunda/futbol.db (matches/team_box/player_stats, Liga 2026-27)"
+    },
+    {
+      "texto": "El Eldense ha perdido tres de sus nueve partidos de Liga en Elda y en los tres remató más que su rival",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "data/segunda/futbol.db (matches/team_box/player_stats, Liga 2026-27): Eibar 24-8, Granada 13-8, Andorra 26-6"
+    },
+    {
+      "texto": "El ataque local puede llegar justo si Rastrojo no se recupera, con Cabanes ya fuera",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura. No recoge que AS (27/12) da por acordada la cesión del extremo Sato hasta final de temporada y que AS y Mundo Deportivo (26/12) ven cerca al delantero Martín Pino"
+    },
+    {
+      "texto": "Tesis 1 a 8: datos en que se apoyan (ronda los 17 tiros en casa; el Ceuta remata mucho y afina poco)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "data/segunda/futbol.db (matches/team_box/player_stats, Liga 2026-27); las confianzas coinciden con el dossier"
+    }
+  ],
+  "resumen": "Segunda vuelta: 39 afirmaciones revisadas (3 son opinión), ninguna falsa ni sin fuente. Las dos frases cambiadas son correctas y el resto del texto es igual.",
+  "match_id": "2026-27_Eldense_Ceuta",
+  "clase": "previa",
+  "huella": "6334f1dcdafa2d2792b938ac99b4b3dfa349546fe5f81988d1b3c2094e736bf4",
+  "hecha": "2026-12-28T09:26:28.479887+00:00"
+}

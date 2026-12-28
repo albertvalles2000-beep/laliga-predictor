@@ -374,6 +374,27 @@ def _sanciones(r) -> dict:
         return {}
 
 
+_REG: dict = {}
+
+
+def _registro(pid, team: str, fecha) -> dict:
+    """Lo que lleva de verdad el jugador en la Liga de esta temporada, para citarlo: `profile` acerca las cifras a la media del
+    puesto (sirve para predecir, no para contarlo) y las previas del 28/12/2026 decían 0,74 goles de Zabiri, que lleva 0,94."""
+    if "ps" not in _REG:
+        m = db.load_matches()
+        m = m[m.season == m.season.max()]
+        p = db.load_table("player_stats")
+        _REG["ps"] = p[p.match_id.isin(set(m.match_id))].assign(date=lambda d: d.match_id.map(dict(zip(m.match_id, m.date))))
+    p = _REG["ps"]
+    p = p[(p.player_id == pid) & (p.team == team) & (p.date < pd.Timestamp(fecha))]
+    mins = float(p.minutes.fillna(0).sum())
+    if mins < 180:
+        return {}
+    cols = ("totalShots", "totalGoals", "foulsSuffered", "foulsCommitted", "yellowCards")
+    t = {c: int(p[c].fillna(0).sum()) for c in cols}
+    return {"real": {**t, "minutes": int(mins)}, "real90": {c: round(v * 90 / mins, 3) for c, v in t.items()}}
+
+
 def dossier(match_id: str, state: dict | None = None) -> tuple[dict, str]:
     """Expediente completo del partido. `state` permite reutilizar cálculos pesados entre partidos
     (claves: matches, feats, an, lineups). Devuelve (dict, texto legible)."""
@@ -437,7 +458,7 @@ def dossier(match_id: str, state: dict | None = None) -> tuple[dict, str]:
                  "concede": {k: round(v, 3) for k, v in an.style_against[t].items()}} for t in (r.home, r.away)}
     key_players = {}
     for sd, t in (("home", r.home), ("away", r.away)):
-        prof = [an.profile(i) for i, _ in xi[sd]]
+        prof = [{**an.profile(i), **_registro(i, t, r.date)} for i, _ in xi[sd]]
         key_players[t] = {
             "amenaza": sorted(prof, key=lambda p: -(p["totalShots"] + 3 * p["totalGoals"]))[:3],
             "provocan_faltas": sorted(prof, key=lambda p: -p["foulsSuffered"])[:2],
@@ -584,11 +605,14 @@ def render(D: dict) -> str:
         lines.append(f"- Atacan {L if d['atacan'] == 'home' else V} por banda {d['banda_ataque']}: {a}  VS  {f} "
                      f"(riesgo tarjeta {d['riesgo_tarjeta']})")
     lines += ["", "## Jugadores clave",
-              "*Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*"]
+              "*Todas las cifras son por 90 minutos jugados (no por partido) en la Liga de esta temporada: al escribirlas, «por 90 "
+              "minutos». El modelo usa las suyas, acercadas a la media del puesto; esas no se escriben.*"]
     for t, k in D["jugadores_clave"].items():
-        lines.append(f"- {t} · amenaza: " + ", ".join(f"{x['jugador']} ({x['totalShots']:.1f} tiros/90, {x['totalGoals']:.2f} goles/90)" for x in k["amenaza"])
-                     + " · provocan faltas: " + ", ".join(f"{x['jugador']} ({x['foulsSuffered']:.1f} faltas recibidas/90)" for x in k["provocan_faltas"])
-                     + " · tarjetas: " + ", ".join(f"{x['jugador']} ({x['yellowCards']:.2f} amarillas/90)" for x in k["candidatos_tarjeta"]))
+        n = lambda x, s, d=1: f"{(x.get('real90') or x).get(s, x[s]):.{d}f}"
+        lt = lambda x: (f"; {x['real']['totalGoals']} goles y {x['real']['totalShots']} tiros en {x['real']['minutes']} minutos" if x.get("real") else "")
+        lines.append(f"- {t} · amenaza: " + ", ".join(f"{x['jugador']} ({n(x, 'totalShots')} tiros/90, {n(x, 'totalGoals', 2)} goles/90{lt(x)})" for x in k["amenaza"])
+                     + " · provocan faltas: " + ", ".join(f"{x['jugador']} ({n(x, 'foulsSuffered')} faltas recibidas/90)" for x in k["provocan_faltas"])
+                     + " · tarjetas: " + ", ".join(f"{x['jugador']} ({n(x, 'yellowCards', 2)} amarillas/90)" for x in k["candidatos_tarjeta"]))
     if D.get("prob_modelo"):
         lines += ["", "## Probabilidades del modelo (punto de partida de las tesis)",
                   "La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo "

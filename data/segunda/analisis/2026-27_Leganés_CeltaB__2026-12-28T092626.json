@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nDos equipos en apuros y dos defensas a las que se llega con facilidad, así que habrá ocasiones en las dos áreas. El Leganés tendrá algo más la pelota y rematará más, y el Celta B contestará con Álvaro Marín, que ha marcado diez goles en Liga. El Leganés es favorito en Butarque, aunque con lo que concede ninguna ventaja le durará tranquila.\n\n## La actualidad\n\nEl Leganés no gana en Liga desde la visita a Andorra del 20 de noviembre. Desde entonces, dos empates y dos derrotas, la última un 3-0 en Gijón en el que encajó tres goles con tres tiros a puerta del rival. Carrión no ha escondido que le preocupa lo fácil que le marcan. El equipo tiene 20 puntos y el descenso muy cerca.\n\nRecupera a Miguel Atienza, fijo en el centro del campo, que cumplió sanción en El Molinón. Morata, que se lesionó el 12 de diciembre ante el Ceuta, es duda, igual que Rubén Peña.\n\nEl Celta B está en puestos de descenso, con 16 puntos, y encadena diez partidos de Liga sin ganar. Ante el Eldense se adelantó y acabó perdiendo 1-3. Fredi se quejó después de lo poco que puede entrenar con todos sus jugadores. No es para menos. Faltan Anxo Rodríguez, Seyni Ndiaye, Pablo Gavián, Somuah y Khayat, todos lesionados. Joel López es duda, porque se hizo daño en el isquio en ese partido.\n\n## Dónde se decide\n\n**La defensa del Leganés.** Concede más de 16 remates por partido en la temporada, más que nadie en Segunda. En Butarque ningún rival ha bajado de diez.\n\n**La defensa del Celta B.** Juega con tres centrales y puede llegar sin dos de los habituales, Anxo Rodríguez y quizá Joel López. Fuera de casa también le rematan unas 16 veces por partido. Ahí deben aparecer Álex Millán, con cuatro goles, y Sancris, que suma seis asistencias.\n\n**Álvaro Marín.** Ha marcado diez de los 24 goles del filial. Pulido y Montero, si repiten como pareja de centrales, tendrán que estar encima de él toda la tarde.\n\n**El balón.** El Leganés rondará el 53 %. La vuelta de Atienza le da orden en el centro del campo, donde Carrión no termina de encontrarle pareja.\n\n## Cómo puede ir\n\nEl primer gol puede llegar pronto, y es más fácil ver tres goles que quedarse en dos. Si marca el Leganés, tendrá mucho ganado, pero suele echarse atrás y ya se le escapó el triunfo ante el Ceuta en el 90'. Si golpea primero el Celta B, Butarque se pondrá nervioso y al Leganés le tocará remontar con prisas.\n\nEn directo, atención a cómo reacciona cada uno al primer golpe. El Celta B encajó dos goles en tres minutos ante el Eldense, justo antes del descanso. Con un 1-0 a favor, ese es el momento en el que el Leganés debe ir a por el segundo.\n\n## Dónde puede fallar\n\nLa cabeza. El Leganés solo ha ganado tres de sus nueve partidos de Liga en casa y la grada está desencantada. Un mal arranque puede pesar más que sus números.\n\nEl gol, si Morata no llega. Los dos delanteros llevan cuatro tantos cada uno, y casi todo el peso caería en Millán.\n\nEl parón. Dos semanas dan tiempo al Celta B para recuperar gente. Si Joel López llega, el filial defenderá mejor de lo que hizo en diciembre.\n",
+  "tesis": [
+    {
+      "texto": "El Leganés rematará al menos 10 veces ante un Celta B que concede unas 16 fuera de casa.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.86,
+      "p_modelo": 0.856
+    },
+    {
+      "texto": "El Celta B rematará al menos 8 veces en Butarque, donde ningún rival ha bajado de diez.",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 8,
+      "confianza": 0.87,
+      "p_modelo": 0.8711
+    },
+    {
+      "texto": "El Leganés tendrá al menos el 47 % de la posesión.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 47,
+      "confianza": 0.8,
+      "p_modelo": 0.8031
+    },
+    {
+      "texto": "El Leganés sacará al menos 3 córners.",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.88,
+      "p_modelo": 0.8829
+    },
+    {
+      "texto": "El Celta B pondrá al menos 3 tiros entre los palos.",
+      "stat": "tiros_puerta_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.76,
+      "p_modelo": 0.7573
+    },
+    {
+      "texto": "Habrá al menos dos goles.",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.8,
+      "p_modelo": 0.8012
+    },
+    {
+      "texto": "El Leganés marcará al menos un gol.",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.83,
+      "p_modelo": 0.8314
+    }
+  ],
+  "revision": "ab19b545388519652bfe70d82aa85e53a175281ce4001653f1261e4d1fe8de95",
+  "match_id": "2026-27_Leganés_CeltaB",
+  "created_at": "2026-12-28T09:26:26.461796+00:00",
+  "sha256": "4e37abc8788e97b2d8801f3bcbcad771595d418f9d963d6336fb6b2ee048d085"
+}

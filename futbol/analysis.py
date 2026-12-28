@@ -133,8 +133,13 @@ class Analyzer:
         w = {k: (rec.get(k, 0.0) + ONCE_HABITUAL * v) * (ONCE_AUSENTE if last is not None and k not in last else 1.0)
              for k, v in hab.items()}
         fuera = self._fuera(team, exclude)
-        cand = [k for k in sorted(w, key=lambda k: -w[k]) if not fuera(k)]
+        visto = getattr(self, "visto", {}).get(team) or {}
+        cand = [k for k in sorted(w, key=lambda k: -w[k]) if not fuera(k) and (not visto or k in visto)]
         gk = [k for k in cand if self.pos.get(k) == "G"]
+        if not gk:      # el titular no está: el portero que ha entrado por él, aunque aún no haya sido titular en Liga
+            gk = [k for k in getattr(self, "porteros", {}).get(team, []) if not fuera(k)]
+            for k in gk[:1]:
+                self.pos.setdefault(k, "G")
         campo = [k for k in cand if self.pos.get(k) != "G"]
         return (gk[:1] + campo[:10]) if gk else cand[:11]
 
@@ -368,6 +373,7 @@ def build(ps: pd.DataFrame, tb: pd.DataFrame, matches: pd.DataFrame, lineups: di
         with path.open("wb") as fh:
             pickle.dump({"key": key, "F": F, "an": an, "PR": PR}, fh, protocol=pickle.HIGHEST_PROTOCOL)
     an.sin_dato = sin_dato(tb, matches)
+    an.visto, an.porteros = vistos(ps, matches)
     _un_nombre_por_id(an, ps)
     for lu in (lineups or {}).values():   # debutantes sin partidos: el once confirmado trae su nombre
         for pid, nm in (lu.get("names") or {}).items():
@@ -377,6 +383,30 @@ def build(ps: pd.DataFrame, tb: pd.DataFrame, matches: pd.DataFrame, lineups: di
     if player_rows:
         return F_all, an, pd.concat([PR, PRp], ignore_index=True)
     return F_all, an
+
+
+def vistos(ps: pd.DataFrame, matches: pd.DataFrame, dias: int = 330) -> tuple[dict, dict]:
+    """(quién ha jugado con cada equipo en los últimos `dias`, sus porteros del que más ha jugado al que menos). Las
+    titularidades pesan menos con el tiempo pero no se borran: el 28/12/2026 el Girona, sin Gazzaniga, salía con Juan Carlos,
+    que no jugaba en Segunda desde 2022 y ya no está en el club."""
+    f = dict(zip(matches.match_id, matches.date))
+    x = ps[["match_id", "team", "player_id", "minutes", "pos"]].copy()
+    x["date"] = x.match_id.map(f)
+    x = x[(x.minutes.fillna(0) > 0) & x.date.notna()]
+    if x.empty:
+        return {}, {}
+    x = x[x.date >= x.groupby("team").date.transform("max") - pd.Timedelta(days=dias)]
+    visto = {t: set(g.player_id) for t, g in x.groupby("team")}
+    try:       # el suplente entra como «SUB», sin puesto: el suyo está en su biografía
+        import json
+        from . import config
+        bio = json.loads((config.ROOT / "data" / "jugadores_bio.json").read_text(encoding="utf-8"))
+        gk = {k for k, v in bio.items() if v.get("pos") == "Portero"}
+    except Exception:
+        gk = set()
+    para = x[(x.pos == "G") | x.player_id.astype(str).isin(gk)]
+    por = {t: list(g.groupby("player_id").date.max().sort_values(ascending=False).index) for t, g in para.groupby("team")}
+    return visto, por
 
 
 def _un_nombre_por_id(an: "Analyzer", ps: pd.DataFrame) -> None:

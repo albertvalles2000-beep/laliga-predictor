@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl Mallorca tendrá algo más la pelota y rematará más, ante un Sporting que sabe esperar y golpear con muy poco. Se esperan pocos goles, y el primero pesará muchísimo. El Mallorca es favorito en Son Moix, donde ha sumado 20 de sus 32 puntos.\n\n## La actualidad\n\nEl Mallorca empieza el año con dos partidos seguidos en casa y la obligación de no soltarse de los de arriba. En Son Moix solo ha perdido uno de sus nueve partidos de Liga, ante el Almería. En su último partido empató en Albacete, donde le igualaron de penalti en el 87'.\n\nLuis García recupera a dos sancionados, Miguel Calatayud y Fuentes, el máximo goleador del equipo con siete tantos. No estarán Soumahoro, que cumple el tercero de sus cuatro partidos de sanción, ni Morlanes y Antoniu Roca, lesionados. John Donald no viajó a Albacete por molestias musculares y falta saber si llega. En el banquillo faltarán dos ayudantes del técnico, sancionados por protestar al árbitro en Albacete.\n\nEl Sporting ganó 3-0 al Leganés en su último partido y cortó una racha de seis jornadas de Liga sin vencer. Larcamón nunca ha tenido a toda su plantilla disponible y ahora se acerca. Andrés Ferrari ya cumplió su sanción. Sarco, Corredera y Manu Rodríguez están en la recta final de su recuperación y se les espera, según evolucionen. Konrad de la Fuente sigue de baja.\n\n## Dónde se decide\n\n**Los remates.** Se esperan unos 14 del Mallorca y unos 11 del Sporting. Álex Sala es quien más prueba, con 2,6 tiros cada 90 minutos, y Fuentes el que acierta.\n\n**La puntería del Sporting.** Al Leganés le hizo tres goles con cuatro remates. En los cinco partidos anteriores de Liga había marcado dos. Antonio Casas, con cuatro goles en poco más de doscientos minutos, pide sitio al lado de Otero.\n\n**La banda de Cerdà.** Recibe más de dos faltas cada 90 minutos y por su lado tendrá a Guillermo Rosas, un lateral que ya lleva tres goles en Liga. El que obligue al otro a correr hacia atrás ganará terreno.\n\n**El balón.** Se reparte bastante, con el Mallorca en torno al 53 %.\n\n## Cómo puede ir\n\nSe espera un arranque con cautela. Al descanso se puede llegar con un gol o ninguno, y los tres goles son algo menos probables que quedarse en dos. Si se adelanta el Mallorca, tendrá el partido donde lo quiere, aunque suele dar un paso atrás y el Sporting aprieta cuando pierde. Con el Sporting por delante, el Mallorca tendrá tiempo y remates para volver.\n\nEn directo, los tiros a puerta del Mallorca dirán más que su dominio. Ante el Castellón, a finales de noviembre, no puso ninguno en todo el partido. Cuanto más dure el 0-0, más cómodo estará el Sporting.\n\n## Dónde puede fallar\n\nEl Sporting de fuera. Ha ganado cuatro de sus nueve salidas de Liga, tres de ellas con menos balón que el rival.\n\nLa Copa. El Sporting recibe al Barça el jueves siguiente. Nadie ha hablado de rotaciones, pero Larcamón podría pensar en ello.\n\nLa defensa del Mallorca. Soumahoro no está. Valjent necesita a su lado a un Raíllo entero, después de un diciembre en el que tuvo que parar por un problema en la tibia.\n",
+  "tesis": [
+    {
+      "texto": "El Mallorca rematará al menos 11 veces en Son Moix.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.77,
+      "p_modelo": 0.7655
+    },
+    {
+      "texto": "El Sporting rematará al menos 8 veces.",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 8,
+      "confianza": 0.8,
+      "p_modelo": 0.7968
+    },
+    {
+      "texto": "El Mallorca tendrá al menos el 47 % de la posesión, con el balón bastante repartido.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 47,
+      "confianza": 0.8,
+      "p_modelo": 0.7952
+    },
+    {
+      "texto": "El Mallorca sacará al menos 3 córners.",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.85,
+      "p_modelo": 0.8497
+    },
+    {
+      "texto": "El partido no pasará de tres goles.",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 3,
+      "confianza": 0.79,
+      "p_modelo": 0.7907
+    },
+    {
+      "texto": "El Mallorca marcará al menos un gol.",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.77,
+      "p_modelo": 0.7749
+    },
+    {
+      "texto": "El partido acabará con al menos 3 tarjetas.",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.89,
+      "p_modelo": 0.8862
+    }
+  ],
+  "revision": "e0321c3068f87027c8679de2a53086604dd13400eeb571bc6267f527603e6756",
+  "match_id": "2026-27_Mallorca_SportingGijón",
+  "created_at": "2026-12-28T09:27:27.184105+00:00",
+  "sha256": "12617230b5007f7177adeb976785b2312f8301b24824d7f505db936727447583"
+}

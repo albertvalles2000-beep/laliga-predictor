@@ -222,52 +222,7 @@
       "https://www.realoviedo.es/noticias/alcance-de-la-lesion-de-dani-calvo",
       "https://www.infobae.com/espana/agencias/2026/12/19/el-tenerife-recibe-al-oviedo-que-busca-su-segundo-triunfo-seguido-con-raul/"
     ],
-    "motivo": "Lesión del complejo posteromedial de la rodilla izquierda; operado"
-  },
-  {
-    "equipo": "Tenerife",
-    "jugador": "Gerard Valentín",
-    "pos": "MED",
-    "importancia": "rotacion",
-    "desde": "2026-12-22",
-    "fuente": "https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/",
-    "fuentes": [
-      "https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/",
-      "https://www.infobae.com/espana/agencias/2026/12/19/el-tenerife-recibe-al-oviedo-que-busca-su-segundo-triunfo-seguido-con-raul/",
-      "https://deporpress.com/a-despedir-el-ano-con-buen-sabor-de-boca-en-el-heliodoro/",
-      "https://www.jornadaperfecta.com/segunda/lesionados"
-    ],
-    "motivo": "Lesionado"
-  },
-  {
-    "equipo": "Tenerife",
-    "jugador": "Víctor Moreno",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-22",
-    "fuente": "https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/",
-    "fuentes": [
-      "https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/",
-      "https://www.infobae.com/espana/agencias/2026/12/19/el-tenerife-recibe-al-oviedo-que-busca-su-segundo-triunfo-seguido-con-raul/",
-      "https://deporpress.com/a-despedir-el-ano-con-buen-sabor-de-boca-en-el-heliodoro/",
-      "https://www.jornadaperfecta.com/segunda/lesionados"
-    ],
-    "motivo": "Lesionado"
-  },
-  {
-    "equipo": "Tenerife",
-    "jugador": "Grant-Leon Ranos",
-    "pos": "MED",
-    "importancia": "rotacion",
-    "desde": "2026-12-22",
-    "fuente": "https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/",
-    "fuentes": [
-      "https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/",
-      "https://www.infobae.com/espana/agencias/2026/12/19/el-tenerife-recibe-al-oviedo-que-busca-su-segundo-triunfo-seguido-con-raul/",
-      "https://deporpress.com/a-despedir-el-ano-con-buen-sabor-de-boca-en-el-heliodoro/",
-      "https://www.jornadaperfecta.com/segunda/lesionados"
-    ],
-    "motivo": "Lesionado"
+    "motivo": "Lesión del complejo posteromedial de la rodilla izquierda; tiene que operarse"
   },
   {
     "equipo": "Granada",
@@ -488,7 +443,8 @@
       "https://www.infobae.com/espana/agencias/2026/12/19/el-tenerife-recibe-al-oviedo-que-busca-su-segundo-triunfo-seguido-con-raul/",
       "https://deporpress.com/a-despedir-el-ano-con-buen-sabor-de-boca-en-el-heliodoro/"
     ],
-    "motivo": "Lesión muscular, para más de cuatro semanas"
+    "motivo": "Lesión muscular, para más de cuatro semanas",
+    "hasta": "2027-01-04"
   },
   {
     "equipo": "Real Sociedad B",

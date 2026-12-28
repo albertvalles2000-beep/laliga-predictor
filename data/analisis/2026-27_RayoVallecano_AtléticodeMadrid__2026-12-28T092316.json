@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl Atlético tendrá más tiempo el balón y el Rayo buscará el área con centros, contras y jugadas a balón parado. Los dos tiran mucho desde lejos, así que hará más daño el que consiga acercarse a la portería. El Atlético es favorito, pero el Rayo remata mucho en Vallecas y suele crecer cuando va por detrás.\n\n## La actualidad\n\nEl Rayo cerró el año con un 3-2 al Málaga más apurado de la cuenta: ganaba 3-1 y acabó defendiendo el resultado. Ha ganado tres de sus cinco últimos partidos de Liga, aunque en ese tramo el Athletic le metió cinco en Vallecas. Está en mitad de la tabla, con 21 puntos. Con Beñat San José marca más que hace un año y también recibe más, 32 goles en 17 jornadas.\n\nEl Atlético ganó 0-2 en Balaídos después de tres jornadas de Liga sin hacerlo. Fuera de casa falla poco: ha ganado ocho de sus diez salidas de Liga y solo perdió en San Mamés y en el campo del Barça.\n\nSimeone terminó 2026 con la enfermería llena. Julián Álvarez, con dolor en el talón, es duda. Baena se lesionó el muslo el 9 de diciembre y no se le esperaba antes de 2027, y Sørloth lleva parado desde finales de noviembre. Hjulmand es el que más difícil tiene llegar. A Lookman lo esperaba Simeone hacia el 10 de enero, aunque ya trabaja con balón. En el Rayo, Luiz Felipe está fuera toda la temporada con el cruzado roto. A Lejeune, titular en 16 de las 17 jornadas, su entrenador le calculó el día 18 dos o tres semanas de baja.\n\n## Dónde se decide\n\n**El balón parado del Rayo.** Remata casi tres veces por partido en este tipo de jugadas, y pocos equipos de Primera llegan a tanto. Enfrente tiene a uno de los que mejor las defiende: al Atlético le rematan así una vez por encuentro.\n\n**La presión del Atlético.** Casi ocho de cada diez faltas las hace en campo rival, señal de que aprieta muy arriba. El Rayo acierta el 82 % de sus pases y tendrá que sacar el balón limpio para no regalar ocasiones cerca de Audero.\n\n**La distancia de los tiros.** Solo el 55 % de los remates del Atlético salen de dentro del área. El Rayo concede unos 15 por partido, así que habrá ocasiones para llegar más adentro. Kang-In Lee es quien más ha rematado, con 37 tiros, y Grimaldo, con ocho goles, el máximo goleador del equipo en Liga.\n\n## Cómo puede ir\n\nEl Atlético rondará el 60 % de posesión, pero se esperan casi los mismos remates por lado, unos 14. El Rayo necesita menos pases para llegar: sale a la contra más que casi nadie en Primera y centra unas 21 veces por partido.\n\nUn gol del Atlético pesaría mucho, aunque el Rayo genera bastante más peligro cuando pierde. Si se adelanta el Rayo, le quedará un buen rato de aguantar ante un rival con recursos para remontar. Es fácil que haya un gol antes de la media hora, y se esperan tres en total.\n\nEn directo conviene mirar desde dónde tira el Atlético. Si empieza a rematar dentro del área, el Rayo tendrá un problema.\n\n## Dónde puede fallar\n\nAl Atlético le faltaron cinco jugadores en Balaídos, cuatro de ellos de ataque o de la media punta, y ha tenido pocos días para recuperarlos. Cuantos más falten, menos cambios tendrá Simeone para la última media hora.\n\nEl césped de Vallecas también preocupa. El Rayo lo ha tapado para protegerlo del frío y el estadio acoge la San Silvestre el día 31. Con un campo pesado, al Atlético le costará más mover el balón. El curso pasado este partido se tuvo que llevar a Butarque y el Rayo ganó 3-0.\n\nEl Rayo marca menos de lo que merecen sus ocasiones. Una tarde acertada cambiaría el partido.\n",
+  "tesis": [
+    {
+      "texto": "El Atlético tendrá al menos la mitad del balón en Vallecas.",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 50,
+      "confianza": 0.87,
+      "p_modelo": 0.8945
+    },
+    {
+      "texto": "El Rayo rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.86,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Rayo rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.84,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Atlético rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.81,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Atlético marcará al menos un gol.",
+      "stat": "goles_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.85,
+      "p_modelo": 0.8473
+    },
+    {
+      "texto": "Se sacarán al menos ocho córners entre los dos.",
+      "stat": "corners_total",
+      "op": ">=",
+      "valor": 8,
+      "confianza": 0.8,
+      "p_modelo": 0.8026
+    },
+    {
+      "texto": "Se verán al menos cuatro tarjetas en el derbi.",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.78,
+      "p_modelo": 0.7802
+    }
+  ],
+  "revision": "3228b3a825314e37d5a1a772ef3bfcceb467e42634cb9dc792452dd4687eb1c2",
+  "match_id": "2026-27_RayoVallecano_AtléticodeMadrid",
+  "created_at": "2026-12-28T09:23:16.079049+00:00",
+  "sha256": "0e885641818a6e29d5f7ed1df3c5cb86e43bf82fb7958b0fd05bd243cbaa8871"
+}

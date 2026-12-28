@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl Girona es ligero favorito en Montilivi, pero el empate tiene mucho sitio y se esperan pocos goles. Tendrá algo más la pelota ante un Sabadell que deja rematar muy poco y saca muchos córners. El Girona llega sin Gazzaniga ni Fran Beltrán, sancionados, y el Sabadell, con cinco partidos de Liga seguidos sin perder. El primer gol pesará mucho, sobre todo si es del Girona.\n\n## La actualidad\n\nEl Girona acabó mal el año. En Burgos ganaba 0-1 y jugaba con uno más, pero acabó con nueve y perdió 3-1. Tres días antes lo había eliminado el Alavés de la Copa, y Quique Álvarez llegó al parón con el puesto en el aire. Tiene 31 puntos, al borde del playoff, y solo ha ganado uno de sus cuatro últimos partidos de Liga.\n\nLas dos expulsiones de Burgos se pagan ahora. Gazzaniga cumple el primero de sus dos partidos de sanción y Fran Beltrán, el suyo. Krapyvtsov, que ya sustituyó a Gazzaniga en Tenerife y en Burgos, es el candidato a la portería. Siguen fuera Van de Beek y Furtado, lesionados. Stuani y Jastin García también arrastraban lesiones antes del parón y son duda.\n\nEl Sabadell ganó 2-1 a Las Palmas con dos goles en los últimos diez minutos, su primera victoria en Liga desde el 10 de octubre. Suma 25 puntos. No tiene a Gioacchini, con una lesión grave de rodilla. Bonaldo, Nuamah, Owusu y Genar son duda tras aprovechar el parón para recuperarse. Ferran Costa, su entrenador, está sancionado y no podrá sentarse en el banquillo.\n\n## Dónde se decide\n\n**El muro del Sabadell.** Concede 9,8 remates por partido, la segunda cifra más baja de Segunda. El Girona tira casi 16 en Montilivi, donde ha marcado 20 de sus 31 goles. Se esperan unos 13.\n\n**La puntería visitante.** El Sabadell remata 13 veces en sus salidas, pero apenas pone dos entre los palos y lleva seis goles en diez partidos. Joel Priego es quien más remata.\n\n**Los córners.** El Sabadell fuerza casi seis por partido, más que casi nadie. Con otro portero enfrente, cada uno será una ocasión para ponerlo a prueba.\n\n## Cómo puede ir\n\nEl primer gol puede tardar. Si es del Girona, tendrá mucho ganado, porque el Sabadell marca poco y se verá obligado a abrirse. Vanat y Asprilla serían entonces los que más espacio encuentren.\n\nSi se adelanta el Sabadell, se cerrará cerca de su área y el Girona aún tendrá tiempo de buscar el empate. Un 0-0 al descanso le vendría bien al visitante, que ya ha empatado cinco de sus diez salidas. En directo conviene mirar los tiros a puerta del Girona. Con dos o menos en la primera parte, el Sabadell estaría jugando su partido.\n\n## Dónde puede fallar\n\nEl centro del campo del Girona. Beltrán había sido titular en las diez últimas jornadas y sin él puede costarle más mandar con la pelota. En Montilivi ya se quedó por debajo de la mitad de la posesión en cinco de diez partidos.\n\nLa cabeza. Si la grada se impacienta pronto, un equipo que se ha quedado varias veces con uno menos puede volver a perder el control. El Sabadell, además, viene de levantar un 2-0 en Cádiz y un 0-1 ante Las Palmas.\n",
+  "tesis": [
+    {
+      "texto": "El Girona tendrá al menos la mitad de la posesión. Algo menos de confianza que la cifra de partida porque falta Fran Beltrán.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 50,
+      "confianza": 0.76,
+      "p_modelo": 0.7871
+    },
+    {
+      "texto": "El Sabadell rematará al menos diez veces, cerca de lo que suele tirar fuera.",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.79,
+      "p_modelo": 0.7855
+    },
+    {
+      "texto": "El Sabadell tirará mucho y acertará poco: cinco tiros a puerta como máximo.",
+      "stat": "tiros_puerta_visitante",
+      "op": "<=",
+      "valor": 5,
+      "confianza": 0.83,
+      "p_modelo": 0.8267
+    },
+    {
+      "texto": "El Sabadell sacará al menos tres córners.",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.84,
+      "p_modelo": 0.8425
+    },
+    {
+      "texto": "Partido trabado: al menos 23 faltas entre los dos.",
+      "stat": "faltas_total",
+      "op": ">=",
+      "valor": 23,
+      "confianza": 0.85,
+      "p_modelo": 0.8463
+    },
+    {
+      "texto": "No habrá más de tres goles.",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 3,
+      "confianza": 0.81,
+      "p_modelo": 0.8067
+    },
+    {
+      "texto": "El Sabadell marcará como mucho un gol.",
+      "stat": "goles_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.76,
+      "p_modelo": 0.7602
+    }
+  ],
+  "revision": "6356899b1ae431a9c5521d4fc7613cc3ba9d9dd406c68f79563bdd47f4f34771",
+  "match_id": "2026-27_Girona_Sabadell",
+  "created_at": "2026-12-28T09:27:17.782777+00:00",
+  "sha256": "7ac33a0929a9e7c3293f293fa14188ecd40351fe28323281d1e98ed9e76ee2db"
+}
