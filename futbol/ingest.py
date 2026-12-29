@@ -536,6 +536,10 @@ def build_matches(refresh_current: bool = True, today: date | None = None) -> pd
                 if nuevos:
                     df = pd.concat([df, pd.DataFrame(nuevos)], ignore_index=True)
                     print(f"[calendario] {len(nuevos)} partidos de Segunda por jugar añadidos")
+                    if refresh_current:   # su día y hora, si LaLiga ya los ha publicado (ESPN, los próximos 28 días)
+                        df["date"] = pd.to_datetime(df["date"])
+                        df["played"] = df["played"].astype(bool)
+                        df = apply_espn_horarios(df)
         except Exception as ex:   # si falla, se queda la jornada estimada
             print(f"[aviso] calendario oficial de Segunda no disponible: {ex}")
     df["match_id"] = df["season"] + "_" + df["home"].str.replace(" ", "") + "_" + df["away"].str.replace(" ", "")

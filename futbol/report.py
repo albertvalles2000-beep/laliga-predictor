@@ -9971,6 +9971,11 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     if fast and SNAP.exists() and not snapshot_is_current():
         print("[aviso] hay una predicción guardada más reciente que la del panel: se recalcula todo")
         fast = False
+    if fast and not SNAP.exists():   # contenedor nuevo: la instantánea se rehace con lo ya emitido, sin emitir nada
+        r_ = engine.con_lo_guardado(engine.predict_upcoming(days_ahead=days_ahead, store=False, lo=lo, hi=hi), matches, lo, hi)
+        if r_:
+            print(f"[panel] instantánea rehecha con la predicción guardada {r_['run_id']}")
+            save_snapshot(r_)
     if fast and SNAP.exists():
         with SNAP.open("rb") as fh:
             snap = pickle.load(fh)

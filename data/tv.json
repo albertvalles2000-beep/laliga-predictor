@@ -274,6 +274,23 @@
    "canales": [],
    "frases": [],
    "error": null
+  },
+  "https://www.lasprovincias.es/valenciacf/levante-valencia-horario-ver-derbi-valenciano-directo-20261229223854-nt.html": {
+   "src": "Las Provincias",
+   "fecha": "2026-12-29T21:38",
+   "titulo": "Levante UD - Valencia CF: horario y dónde ver el derbi valenciano en directo por televisión",
+   "canales": [
+    "DAZN"
+   ],
+   "frases": [
+    "DAZN será la operadora encargada de retransmitir el partido en directo.",
+    "DAZN .",
+    "DAZN .",
+    "DAZN .",
+    "DAZN .",
+    "DAZN ."
+   ],
+   "error": null
   }
  },
  "partidos": {

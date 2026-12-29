@@ -25,5 +25,20 @@
    "British Virgin",
    "Islas Vírgenes"
   ]
+ },
+ "311586": {
+  "nombre": "Nacho Martínez",
+  "nombre_bueno": "Nacho Martín",
+  "nota": "ESPN lo llama Nacho Martínez; es Nacho Martín Gómez (19/3/2002, Sporting), según Wikipedia"
+ },
+ "113187": {
+  "nombre": "Victor Sánchez",
+  "nombre_bueno": "Víctor Sánchez",
+  "nota": "tilde que falta en ESPN"
+ },
+ "307986": {
+  "nombre": "Lucas Nuñez",
+  "nombre_bueno": "Lucas Núñez",
+  "nota": "tilde que falta en ESPN"
  }
 }

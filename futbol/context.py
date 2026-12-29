@@ -83,13 +83,38 @@ def bdfutbol_season(start_year: int, current: bool = False) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def _calendario_guardado(code: str) -> pd.DataFrame:
+    """Copia del calendario de Segunda que va en el repositorio (`data/segunda/calendario.json`). BDFutbol responde 403 a
+    algunos servidores: en un entorno nuevo, sin copia local, Segunda se quedaba sin las jornadas que faltan (29/12/2026)."""
+    path = config.DATA_DIR / "calendario.json"
+    if not path.exists():
+        return pd.DataFrame()
+    d = json.loads(path.read_text(encoding="utf-8"))
+    if d.get("temporada") != code:
+        return pd.DataFrame()
+    df = pd.DataFrame(d["partidos"], columns=["jornada", "home", "away", "fecha"])
+    df["fecha"] = pd.to_datetime(df.fecha, errors="coerce")
+    return df[["home", "away", "jornada", "fecha"]]
+
+
+def _guarda_calendario(code: str, df: pd.DataFrame) -> None:
+    if len(df) < 400:   # incompleto: no pisa la copia buena
+        return
+    filas = [[int(r.jornada), r.home, r.away, None if pd.isna(r.fecha) else f"{r.fecha:%Y-%m-%d}"]
+             for r in df.sort_values(["jornada", "home"]).itertuples()]
+    txt = '{"temporada": "%s", "partidos": [\n%s\n]}\n' % (code, ",\n".join(json.dumps(f, ensure_ascii=False) for f in filas))
+    path = config.DATA_DIR / "calendario.json"
+    if not path.exists() or path.read_text(encoding="utf-8") != txt:
+        path.write_text(txt, encoding="utf-8")
+
+
 def calendario_segunda(start_year: int) -> pd.DataFrame:
     """Calendario oficial de Segunda (BDFutbol): jornada de cada partido, jugado o por jugar. La fecha de un
-    aplazado es la original, así que de aquí solo se toma el número de jornada."""
+    aplazado es la original, así que de aquí solo se toma el número de jornada. Si BDFutbol no responde, la copia guardada."""
     code = f"{start_year}-{(start_year + 1) % 100:02d}"
     html = _get(f"https://www.bdfutbol.com/es/t/t{code}2a.html", f"bdf_{code}_2a.html", 12 * 3600, kind="text", pause=2.0)
     if not html:
-        return pd.DataFrame()
+        return _calendario_guardado(code)
     rows = []
     for md, tr in re.findall(r"<tr[^>]*data-jornada='(\d+)'[^>]*>(.*?)</tr>", html, re.S):
         tds = _CELL.findall(tr)
@@ -97,7 +122,45 @@ def calendario_segunda(start_year: int) -> pd.DataFrame:
             continue
         fecha = pd.to_datetime(_TXT(tds[0]), format="%d/%m/%Y", errors="coerce")
         rows.append({"home": canonical(_TXT(tds[1])), "away": canonical(_TXT(tds[3])), "jornada": int(md), "fecha": fecha})
-    return pd.DataFrame(rows)
+    df = pd.DataFrame(rows)
+    if len(df) < 400:
+        return _calendario_guardado(code)
+    _guarda_calendario(code, df)
+    return df
+
+
+def _misma_temporada(key: pd.DataFrame) -> pd.DataFrame:
+    """Una fila por partido: la de su misma temporada (la que empieza en agosto) y la fecha más cercana. Antes valía
+    cualquiera a menos de 200 días y se elegía por orden alfabético: si el mismo partido se jugaba en mayo y en agosto, los
+    dos se quedaban con el mismo árbitro (128 casos comprobados con ESPN el 29/12/2026)."""
+    d = (key.date - key.date_r).abs()
+    ano = lambda s: (s - pd.DateOffset(months=7)).dt.year      # noqa: E731
+    ok = key.date_r.notna() & (ano(key.date) == ano(key.date_r)) & (d <= pd.Timedelta(days=200))
+    return key[ok].assign(_d=d[ok]).sort_values("_d").drop_duplicates("match_id").drop(columns="_d")
+
+
+def _arbitros_guardados(matches: pd.DataFrame, nuevos: pd.DataFrame) -> pd.DataFrame:
+    """Árbitro de cada partido de Primera: lo que da BDFutbol y, donde falte, la copia del repositorio
+    (`data/arbitros_hist.json`, desde 2015-16), que se completa con lo nuevo. Sin ella, un entorno nuevo al que BDFutbol
+    le responda 403 perdía el historial de los árbitros (29/12/2026)."""
+    path = config.DATA_DIR / "arbitros_hist.json"
+    hist = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    m = matches[["match_id", "season", "date", "home", "away"]]
+    if not nuevos.empty:
+        k = m.merge(nuevos.dropna(subset=["referee"])[["home", "away", "date", "referee"]], on=["home", "away"], suffixes=("", "_r"))
+        k = _misma_temporada(k)
+        k = k[k.season >= "2015-16"]
+        junto = {**hist, **dict(zip(k.match_id, k.referee))}
+        if junto != hist:
+            path.write_text(json.dumps(junto, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+    falta = m[m.match_id.isin(hist)].copy()
+    if not nuevos.empty:
+        tiene = set(k.match_id)
+        falta = falta[~falta.match_id.isin(tiene)]
+    falta["referee"] = falta.match_id.map(hist)
+    falta["stadium"] = None
+    frames = [f for f in (nuevos, falta[["date", "home", "away", "referee", "stadium"]]) if not f.empty]
+    return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
 
 
 def referees(matches: pd.DataFrame, current_start: int) -> pd.DataFrame:
@@ -110,8 +173,8 @@ def referees(matches: pd.DataFrame, current_start: int) -> pd.DataFrame:
         return r.drop(columns="match_id").assign(stadium=None)
     first = int(matches.season.str[:4].astype(int).min())
     frames = [bdfutbol_season(y, current=(y >= current_start - 1)) for y in range(first, current_start + 1)]
-    df = pd.concat([f for f in frames if not f.empty], ignore_index=True)
-    return df
+    frames = [f for f in frames if not f.empty]
+    return _arbitros_guardados(matches, pd.concat(frames, ignore_index=True) if frames else pd.DataFrame())
 
 
 # ----------------------------------------------------------------------------
@@ -374,8 +437,7 @@ def build(matches: pd.DataFrame, current_start: int, verbose: bool = True) -> pd
         if not refs.empty:
             r = refs.drop_duplicates(["home", "away", "date"])
             key = m[["match_id", "home", "away", "date"]].merge(r, on=["home", "away"], how="left", suffixes=("", "_r"))
-            key = key[(key.date_r.isna()) | ((key.date - key.date_r).abs() <= pd.Timedelta(days=200))]
-            key = key.sort_values("referee").drop_duplicates("match_id")
+            key = _misma_temporada(key)
             out = out.merge(key[["match_id", "referee", "stadium"]], on="match_id", how="left")
             if verbose:
                 print(f"[contexto] árbitro conocido en {out.referee.notna().sum()} partidos")

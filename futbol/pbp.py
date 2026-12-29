@@ -195,6 +195,17 @@ def _minute(p: dict) -> float:
     return float(mm.group(1)) if mm else float("nan")
 
 
+def _con_lo_anterior(tabla: str, nueva: pd.DataFrame, hechos: set, validos: set) -> pd.DataFrame:
+    try:
+        v = db.load_table(tabla)
+    except Exception:
+        return nueva
+    v = v[~v.match_id.isin(hechos) & v.match_id.isin(validos)]
+    if v.empty:
+        return nueva
+    return pd.concat([v, nueva], ignore_index=True) if len(nueva) else v.reset_index(drop=True)
+
+
 def build_tables(verbose: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Tablas pbp_shots (un tiro por fila) y pbp_events (faltas, fueras de juego, córners, regates, tarjetas)
     con el marcador de cada momento, para todos los partidos con jugadas en caché."""
@@ -203,6 +214,7 @@ def build_tables(verbose: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
     ev = ev[ev.match_id.isin(set(m.match_id))]
     info = m.set_index("match_id")
     shots, evs, goals, check = [], [], [], [0, 0]
+    hechos = set()
     for mid, eid in zip(ev.match_id, ev.event_id.astype(str)):
         path = CACHE / f"{eid}.json"
         if not path.exists() or mid not in info.index:
@@ -212,6 +224,7 @@ def build_tables(verbose: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
             plays = json.loads(path.read_text(encoding="utf-8"))["plays"]
         except Exception:
             continue
+        hechos.add(mid)
         gh = ga = 0
         vistas = set()
         for p in plays:
@@ -262,6 +275,9 @@ def build_tables(verbose: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
         check[0] += 1
         check[1] += int(r.played and (gh, ga) != (int(r.fthg), int(r.ftag)))
     S, E, G = pd.DataFrame(shots), pd.DataFrame(evs), pd.DataFrame(goals)
+    # Los partidos sin narración en el disco conservan lo que ya había en la base: en un contenedor nuevo solo se baja la
+    # temporada en curso, y rehacer las tablas borraba las anteriores (29/12/2026: de 100.368 tiros quedaban 4.725)
+    S, E, G = (_con_lo_anterior(n, d, hechos, set(info.index)) for n, d in (("pbp_shots", S), ("pbp_events", E), ("pbp_goals", G)))
     with db.connect() as con:
         S.to_sql("pbp_shots", con, if_exists="replace", index=False)
         E.to_sql("pbp_events", con, if_exists="replace", index=False)

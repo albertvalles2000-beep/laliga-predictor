@@ -19,6 +19,7 @@ from . import config, db
 from . import markets as mk
 
 OUT = config.REPORTS_DIR / "archivo"
+PRON = config.DATA_DIR / "archivo_pron.json"
 EXP_KEYS = ["hs", "as", "hst", "ast", "hc", "ac", "hcards", "acards", "fouls", "hoff", "aoff", "hsav", "asav", "hposs"]
 RES = {"win": 1, "lose": 0, "void": 2}
 
@@ -88,7 +89,9 @@ def build(seasons: list[str] | None = None, verbose: bool = True) -> dict:
             if all(x is not None and x > 0 for x in pr):   # ESPN deja la caja vacía (posesión 0) en unos 45 partidos: sin dato
                 poss[mid] = pr
     live = _live_catalog(matches)
-    pn_path = OUT / "pron.json"
+    # El orden de esta lista no puede cambiar: los ficheros de las temporadas ya subidas la citan por posición. Va en el
+    # repositorio porque `reports/` se pierde con el contenedor (29/12/2026: rehecha en otro orden, habría descolocado once temporadas)
+    pn_path = PRON
     pn = json.loads(pn_path.read_text(encoding="utf-8")) if pn_path.exists() else []
     pn_idx = {k: i for i, k in enumerate(pn)}
     live_ids = set(live.match_id) if not live.empty else set()
@@ -164,7 +167,7 @@ def build(seasons: list[str] | None = None, verbose: bool = True) -> dict:
         (OUT / f"{season}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         if verbose:
             print(f"  archivo {season}: {len(out)} partidos", flush=True)
-    pn_path.write_text(json.dumps(pn, ensure_ascii=False), encoding="utf-8")
+    pn_path.write_text(json.dumps(pn, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     index = {"sel": sel, "pn": pn, "m": [[r.match_id, f"{r.date:%Y-%m-%d}", r.season, _num(r.matchday), r.home, r.away,
                                   _num(r.fthg), _num(r.ftag), 1 if r.match_id in live_ids else 0]
                                  for r in played.sort_values("date", ascending=False).itertuples()]}

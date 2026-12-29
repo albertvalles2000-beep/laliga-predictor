@@ -1,6 +1,8 @@
 """Orquestación: entrenar, predecir, mezclar modelos y aprender de los aciertos/fallos."""
 from __future__ import annotations
 
+import json
+
 import numpy as np
 import pandas as pd
 
@@ -426,6 +428,54 @@ def settled_history() -> pd.DataFrame:
     return pd.concat([bt, live], ignore_index=True)
 
 
+def _calibracion() -> tuple:
+    """Calibradores y acierto histórico por mercado (con todo lo ya liquidado), guardados en la caché local."""
+    from . import cache
+    nset = db.query("SELECT COUNT(*) n, MAX(created_at) m FROM catalog WHERE result IS NOT NULL").iloc[0]
+    kc = cache.key("cal-v1", int(nset.n), nset.m)
+    cr = cache.get("calibracion", kc)
+    if cr is None:
+        hist = settled_history()
+        cr = (learning.fit_calibrators(hist) if not hist.empty else {}, learning.reliability(hist) if not hist.empty else None)
+        cache.put("calibracion", kc, cr)
+    return cr
+
+
+def con_lo_guardado(res: dict, matches: pd.DataFrame, lo: float = 2.0, hi: float = 4.0) -> dict | None:
+    """Pone en `res` (una pasada sin guardar) los números de la última predicción en vivo: probabilidades, marcadores y
+    apuestas son los que se emitieron, no los de ahora. Sirve en un contenedor nuevo, donde se ha perdido la instantánea del
+    panel (`last_report.pkl` no va al repositorio): el 29/12/2026 el refresco emitió por eso una predicción que nadie había
+    pedido. None si no se puede (la última predicción ya se jugó o faltan partidos en `res`). Los mercados de jugador no se
+    guardan en el repositorio y salen de la pasada nueva."""
+    last = db.query("SELECT run_id FROM runs WHERE kind='live' ORDER BY created_at DESC LIMIT 1")
+    if last.empty or not res or res.get("empty"):
+        return None
+    rid = last.run_id.iloc[0]
+    cat = db.query("SELECT match_id, market, outcome, prob_raw, prob FROM catalog WHERE kind='live' AND run_id=?", (rid,))
+    cat = cat[~cat.match_id.isin(set(matches[matches.played].match_id))].reset_index(drop=True)
+    ids = set(cat.match_id)
+    if not ids or not ids <= set(res["target"].match_id):
+        return None
+    rows = db.query("SELECT match_id, market, outcome, value, model FROM predictions WHERE kind='live' AND run_id=?", (rid,))
+    c, safe, combo_list, vals, sgp = make_picks(cat, matches, _calibracion()[1], lo, hi, mkt_w=res["mkt_w"], ladder=True)
+    rec = picks.recomendada(c)
+    # las apuestas tienen que ser las que se emitieron: si alguna sale distinta, se avisa
+    g = db.query("SELECT ptype, match_id, legs FROM picks WHERE kind='live' AND run_id=? AND match_id IS NOT NULL", (rid,))
+    leg = lambda js: sorted((l["market"], l["outcome"]) for l in json.loads(js))      # noqa: E731
+    nue = picks.to_rows(safe, combo_list, vals, sgp, rec)
+    clave = lambda d: sorted((r.ptype, r.match_id, leg(r.legs)) for r in d.itertuples() if r.match_id in ids)      # noqa: E731
+    dif = [x for x in clave(g) if x not in clave(nue)]
+    if dif:
+        print(f"[aviso] {len(dif)} apuestas no salen como se emitieron: {dif[:4]}")
+    sel = lambda d: {k: v for k, v in (d or {}).items() if k in ids}      # noqa: E731
+    pl = res["players"]
+    return {**res, "rows": rows[rows.match_id.isin(ids)].reset_index(drop=True),
+            "target": res["target"][res["target"].match_id.isin(ids)], "catalog": c, "safe": safe, "rec": rec,
+            "combos": combo_list, "values": vals, "sgp": sgp, "ladder": LADDER["last"], "bajas": sel(res["bajas"]),
+            "auto": sel(res["auto"]), "lineups": sel(res["lineups"]), "run_id": rid, "apuestas_distintas": len(dif),
+            "players": pl[pl.match_id.isin(ids)].reset_index(drop=True) if len(pl) else pl}
+
+
 def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, store: bool = True,
                      lo: float = 2.0, hi: float = 4.0, hours_ahead: float | None = None,
                      match_filter: str | None = None, lineup_hours: float = 3.0):
@@ -473,16 +523,7 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
     ref = min(target.date.min(), today)
     rows, ml, dc = train_and_predict(feats, matches, target, ref, weights, allow_recent=True)
     from . import cache
-    nset = db.query("SELECT COUNT(*) n, MAX(created_at) m FROM catalog WHERE result IS NOT NULL").iloc[0]
-    kc = cache.key("cal-v1", int(nset.n), nset.m)
-    cr = cache.get("calibracion", kc)
-    if cr is None:
-        hist = settled_history()
-        cal = learning.fit_calibrators(hist) if not hist.empty else {}
-        rel = learning.reliability(hist) if not hist.empty else None
-        cache.put("calibracion", kc, (cal, rel))
-    else:
-        cal, rel = cr
+    cal, rel = _calibracion()
     fh, fa = half_fractions(matches, ref)
     bh = db.load_predictions()
     bh = bh[(bh.model == "blend") & bh.market.isin(["1X2", "OU25"])].sort_values("created_at") \
