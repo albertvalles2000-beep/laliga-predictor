@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-29T23:55:10.640363+01:00",
+ "hecho": "2026-12-30T10:30:27.853455+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -44,12 +44,12 @@
   {
    "nivel": "aviso",
    "donde": "Primera",
-   "texto": "Bajas al día: 3 casos por mirar a mano (3 bajas vencen antes de su partido): Málaga · Dani Lorenzo: la baja vence el 2/1 y juega el 3/1; comprobar si sigue fuera; Atlético de Madrid · Alexander Sørloth: la baja vence el 1/1 y juega el 2/1; comprobar si sigue fuera; Rayo Vallecano · Florian Lejeune: la baja vence el 1/1 y juega el 2/1; comprobar si sigue fuera."
+   "texto": "Bajas al día: 6 casos por mirar a mano (6 bajas vencen antes de su partido): Racing · Andrés Martín: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Sevilla · Miguel Sierra: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Real Madrid · Rodrygo: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Real Madrid · Dean Huijsen: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Athletic Club · Yeray Álvarez: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Rayo Vallecano · Florian Lejeune: la baja vence el 1/1 y juega el 2/1; comprobar si sigue fuera."
   },
   {
    "nivel": "aviso",
    "donde": "Segunda",
-   "texto": "Bajas al día: 2 casos por mirar a mano (2 bajas vencen antes de su partido): Las Palmas · Enrique Clemente: la baja vence el 2/1 y juega el 3/1; comprobar si sigue fuera; Sporting Gijón · Manu Rodríguez: la baja vence el 2/1 y juega el 3/1; comprobar si sigue fuera."
+   "texto": "Bajas al día: 3 casos por mirar a mano (3 bajas vencen antes de su partido): Sporting Gijón · Àlex Corredera: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Las Palmas · Enrique Clemente: la baja vence el 2/1 y juega el 3/1; comprobar si sigue fuera; Sporting Gijón · Manu Rodríguez: la baja vence el 2/1 y juega el 3/1; comprobar si sigue fuera."
   },
   {
    "nivel": "ok",
