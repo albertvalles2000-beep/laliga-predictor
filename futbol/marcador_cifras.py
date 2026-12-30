@@ -177,7 +177,7 @@ html body .detail .fh .mq-l a.pl::after { content: none; }      /* la zona de to
 .mq-l i { display: inline-block; width: 8px; height: 11px; margin: 0 5px; vertical-align: -1px; background: #f5c400; box-shadow: 0 0 0 .5px rgba(0,0,0,.5); }
 .mq-l i.R { background: #d7261e; }
 .mq-l i.D { margin-right: 8px; box-shadow: 3px 2px 0 #d7261e; }
-.mq-l li.mq-mas { display: none; }
+.mq-l li.mq-x { display: none; } .mq-l li.mq-mas { color: #c9d6e2; }
 .fh .mq-tit { position: absolute; left: 50%; font: 700 12px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--navy, #12263a); background: #fff; padding: 2px 9px; white-space: nowrap; pointer-events: none; }
 .fh .mq-n { position: absolute; left: 50%; width: 0; font-family: var(--titular); font-weight: 400; line-height: 1; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.6); pointer-events: none; font-variant-numeric: tabular-nums; }
 .mq-n b { position: absolute; top: 0; right: var(--g); font-weight: 400; white-space: nowrap; transform-origin: 100% 50%; }
@@ -237,11 +237,11 @@ JS = r"""<script>
       const [nom, val, pid, ico] = x, li = el("li"), quien = pid ? el("a", "pl", nom) : document.createTextNode(nom), v = el("b", "", String(val));
       if (pid) quien.href = "#j/" + pid;
       if (tarjetas) { const c = el("i", ico); c.title = ico === "A" ? "Amarilla" : ico === "D" ? "Segunda amarilla y roja" : "Roja";
-        if (visita) li.append(v, c, quien); else li.append(quien, c, v); if (i >= 4) li.className = "mq-x"; }
+        if (visita) li.append(v, c, quien); else li.append(quien, c, v); if (i >= 3 && filas.length > 4) li.className = "mq-x"; }      /* cuatro líneas como mucho: con más, el alto reservado dejaba un hueco (30/12/2026) */
       else if (visita && pid) li.append(v, " ", quien); else li.append(quien, " ", v);
       ul.append(li);
     });
-    const mas = filas.length - 4;
+    const mas = filas.length > 4 ? filas.length - 3 : 0;
     if (tarjetas && mas > 0) ul.append(el("li", "mq-mas", "y " + (mas === 1 ? "una" : mas) + " más"));
     return ul;
   }

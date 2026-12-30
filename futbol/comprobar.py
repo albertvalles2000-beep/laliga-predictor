@@ -324,10 +324,11 @@ def bajas_al_dia(out: list) -> None:
             if fin >= prox:
                 continue
             key = (t, BJ.norm(b["jugador"]))
-            if visto(key, max(cambio.get(key, pd.Timestamp.min), pd.Timestamp(b.get("desde") or hoy))):
+            # lo mirado días antes no vale para la víspera: a cuatro días del partido se vuelve a preguntar (30/12/2026)
+            if visto(key, max(cambio.get(key, pd.Timestamp.min), pd.Timestamp(b.get("desde") or hoy), prox - pd.Timedelta(days=4))):
                 continue
             motivo = BJ.norm(b.get("motivo"))
-            if any(x in motivo for x in _LARGA) or (prox - fin).days <= 3:
+            if any(x in motivo for x in _LARGA) or (prox - fin).days <= 7:   # siete y no tres: muchas vencen «a final de mes» y su equipo juega el 3 o el 4 (30/12/2026)
                 vencen.append(f"{t} · {b['jugador']}: la baja vence el {fc(fin)} y juega el {fc(prox)}; comprobar si sigue fuera")
         # (c) de baja y han jugado después de apuntarla (nombre completo, nunca el apellido solo)
         for b in activas:

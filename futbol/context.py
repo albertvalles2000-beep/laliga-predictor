@@ -420,6 +420,50 @@ def weather_at(coord: tuple[float, float], kickoffs: pd.Series) -> pd.DataFrame:
     return res
 
 
+WX_COLS = ["match_id", "wx_temp", "wx_rain", "wx_wind"]
+
+
+def _clima_guardado() -> pd.DataFrame:
+    """El clima ya pedido: la caché y, si el entorno es nuevo, la copia del repositorio (rehacerla entera agota el cupo
+    diario de Open-Meteo). La caché manda si las dos tienen el partido."""
+    partes = [pd.read_csv(p) for p in (config.DATA_DIR / "clima.csv", CACHE / "wx_matches.csv") if p.exists()]
+    if not partes:
+        return pd.DataFrame(columns=WX_COLS)
+    d = pd.concat(partes, ignore_index=True).reindex(columns=WX_COLS).dropna(subset=["wx_temp"])
+    return d.drop_duplicates("match_id", keep="last")
+
+
+def clima_partidos(m: pd.DataFrame) -> pd.DataFrame:
+    """Clima de cada partido desde 2014-15 (`m` lleva `ko`, la hora de inicio). Pide lo que falta y guarda lo ya jugado."""
+    coords = team_coords()
+    old = _clima_guardado()
+    today = pd.Timestamp.today().normalize()
+    # se reutiliza lo histórico; lo reciente/futuro (previsión) se vuelve a pedir
+    fijo = set(m[m.date < today - pd.Timedelta(days=7)].match_id)
+    keep = old[old.match_id.isin(fijo)]
+    need = m[(m.season.str[:4].astype(int) >= 2014) & ~m.match_id.isin(keep.match_id)]
+    new = []
+    # primero lo próximo (previsión) y luego el histórico que falte, temporada a temporada
+    need = need.assign(_fut=need.date >= today - pd.Timedelta(days=7)).sort_values(["_fut", "date"], ascending=[False, False])
+    for team, g in need.groupby("home", sort=False):
+        c = coords.get(team)
+        if c is None or WX_STATE["blocked"]:
+            continue
+        wres = weather_at(c, g.ko)
+        if not wres.empty:
+            new.append(pd.DataFrame({"match_id": g.match_id.to_numpy(), "wx_temp": wres.wx_temp.to_numpy(),
+                                     "wx_rain": wres.wx_rain.to_numpy(), "wx_wind": wres.wx_wind.to_numpy()}))
+    allwx = pd.concat([keep] + new, ignore_index=True) if new else keep
+    if allwx.empty:
+        return pd.DataFrame(columns=WX_COLS).astype({c: float for c in WX_COLS[1:]})
+    CACHE.mkdir(parents=True, exist_ok=True)
+    allwx.to_csv(CACHE / "wx_matches.csv", index=False)
+    copia = allwx[allwx.match_id.isin(fijo)].dropna(subset=["wx_temp"]).sort_values("match_id")
+    if len(copia) >= len(keep):
+        copia.round(1).to_csv(config.DATA_DIR / "clima.csv", index=False)
+    return allwx
+
+
 # ----------------------------------------------------------------------------
 # Variables de contexto por partido
 # ----------------------------------------------------------------------------
@@ -496,28 +540,8 @@ def build(matches: pd.DataFrame, current_start: int, verbose: bool = True) -> pd
 
     # 3) clima a la hora del partido en la ciudad del local (desde 2014-15; caché por partido)
     try:
-        coords = team_coords()
-        cache_path = CACHE / "wx_matches.csv"
-        old = pd.read_csv(cache_path) if cache_path.exists() else pd.DataFrame(columns=["match_id"])
-        today = pd.Timestamp.today().normalize()
-        # se reutiliza lo histórico; lo reciente/futuro (previsión) se vuelve a pedir
-        keep = old[old.match_id.isin(m[m.date < today - pd.Timedelta(days=7)].match_id)]
-        need = m[(m.season.str[:4].astype(int) >= 2014) & ~m.match_id.isin(keep.match_id)]
-        new = []
-        # primero lo próximo (previsión) y luego el histórico que falte, temporada a temporada
-        need = need.assign(_fut=need.date >= today - pd.Timedelta(days=7)).sort_values(["_fut", "date"], ascending=[False, False])
-        for team, g in need.groupby("home", sort=False):
-            c = coords.get(team)
-            if c is None or WX_STATE["blocked"]:
-                continue
-            wres = weather_at(c, g.ko)
-            if not wres.empty:
-                new.append(pd.DataFrame({"match_id": g.match_id.to_numpy(), "wx_temp": wres.wx_temp.to_numpy(),
-                                         "wx_rain": wres.wx_rain.to_numpy(), "wx_wind": wres.wx_wind.to_numpy()}))
-        allwx = pd.concat([keep] + new, ignore_index=True) if new else keep
-        CACHE.mkdir(parents=True, exist_ok=True)
-        allwx.to_csv(cache_path, index=False)
-        out = out.merge(allwx, on="match_id", how="left")
+        wx = clima_partidos(m)
+        out = out.merge(wx, on="match_id", how="left")
         if verbose:
             print(f"[contexto] clima en {out.wx_temp.notna().sum()} partidos"
                   + (" (cupo diario de Open-Meteo agotado: se completará en próximas ejecuciones)" if WX_STATE["blocked"] else ""))

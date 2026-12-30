@@ -21,43 +21,38 @@
   },
   {
     "equipo": "Barcelona",
-    "jugador": "Lamine Yamal",
-    "pos": "DEL",
-    "importancia": "clave",
-    "desde": "2026-12-07",
-    "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261203/1004258811/pierde-lamine-barca-lesion.html",
-    "motivo": "Lesión en el bíceps femoral del muslo derecho; fuera hasta 2027",
-    "hasta": "2026-12-31"
-  },
-  {
-    "equipo": "Barcelona",
     "jugador": "Andreas Christensen",
     "pos": "DEF",
     "importancia": "rotacion",
-    "desde": "2026-12-07",
-    "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html",
-    "motivo": "Lesión muscular; no se le espera hasta 2027",
-    "hasta": "2026-12-31"
+    "desde": "2026-12-30",
+    "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261229/1004267885/ausencias-novedades-barca-sesion-puerta-abierta.html",
+    "fuentes": [
+      "https://www.mundodeportivo.com/futbol/fc-barcelona/20261229/1004267885/ausencias-novedades-barca-sesion-puerta-abierta.html",
+      "https://www.elnacional.cat/es/deportes/barca-vuelve-entrenamientos-dos-regresos-clave-fiesta-culers_1746168_102.html",
+      "https://www.futbolfantasy.com/laliga/noticias/158607-lamine-y-joan-garcia-vuelven-al-grupo-del-barca-sin-de-jong-ni-christensen"
+    ],
+    "motivo": "Lesión muscular; se le espera en enero",
+    "hasta": "2027-01-02"
   },
   {
     "equipo": "Racing",
     "jugador": "Pablo Ramon",
     "pos": "DEF",
     "importancia": "titular",
-    "desde": "2026-12-07",
-    "fuente": "https://www.marca.com/futbol/racing-santander/2026/12/09/pablo-ramon-baja-racing-hastra-2027.html",
-    "motivo": "Rotura de fibras en los isquiotibiales del muslo derecho; fuera hasta 2027",
-    "hasta": "2026-12-31"
+    "desde": "2026-12-30",
+    "fuente": "https://www.realracingclub.es/noticias/el-racing-vuelve-al-trabajo-tras-sus-vacaciones-navidenas",
+    "motivo": "Rotura de fibras en los isquiotibiales del muslo derecho; trabaja con el readaptador",
+    "hasta": "2027-01-03"
   },
   {
     "equipo": "Racing",
     "jugador": "Pablo García",
     "pos": "DEL",
     "importancia": "rotacion",
-    "desde": "2026-12-07",
-    "fuente": "https://www.marca.com/futbol/racing-santander/2026/12/03/pablo-garcia-volvera-jugar-2027.html",
-    "motivo": "Rotura de fibras en los isquiotibiales del muslo izquierdo; fuera hasta 2027",
-    "hasta": "2026-12-31"
+    "desde": "2026-12-30",
+    "fuente": "https://www.realracingclub.es/noticias/el-racing-vuelve-al-trabajo-tras-sus-vacaciones-navidenas",
+    "motivo": "Rotura de fibras en los isquiotibiales del muslo izquierdo; trabaja con el readaptador",
+    "hasta": "2027-01-03"
   },
   {
     "equipo": "Racing",
@@ -74,10 +69,10 @@
     "jugador": "Maguette Gueye",
     "pos": "MED",
     "importancia": "rotacion",
-    "desde": "2026-12-07",
-    "fuente": "https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/",
-    "motivo": "Rotura de fibras en los isquiotibiales; fuera hasta 2027",
-    "hasta": "2026-12-31"
+    "desde": "2026-12-30",
+    "fuente": "https://www.realracingclub.es/noticias/el-racing-vuelve-al-trabajo-tras-sus-vacaciones-navidenas",
+    "motivo": "Rotura de fibras en los isquiotibiales; trabaja con el readaptador",
+    "hasta": "2027-01-03"
   },
   {
     "equipo": "Real Betis",
@@ -132,16 +127,6 @@
     "hasta": "2027-06-30"
   },
   {
-    "equipo": "Deportivo",
-    "jugador": "Bright Ede",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-10",
-    "fuente": "https://as.com/futbol/primera/sin-refuerzos-desde-la-enfermeria-en-el-depor-f202612-n/",
-    "motivo": "Recaída de su lesión en el bíceps femoral; descartado para lo que queda de diciembre",
-    "hasta": "2026-12-31"
-  },
-  {
     "equipo": "Valencia",
     "jugador": "Aliou Dieng",
     "pos": "MED",
@@ -156,10 +141,10 @@
     "jugador": "Carlos Dotor",
     "pos": "MED",
     "importancia": "titular",
-    "desde": "2026-12-10",
-    "fuente": "https://www.marca.com/futbol/malaga/2026/12/06/dotor-baja-despues-navidad.html",
-    "motivo": "Lesión en el bíceps femoral de la pierna derecha; vuelve en 2027",
-    "hasta": "2026-12-31"
+    "desde": "2026-12-30",
+    "fuente": "https://www.malagacf.com/noticias/primera-de-dos-dobles-sesiones-en-el-anexo",
+    "motivo": "Lesión en el bíceps femoral de la pierna derecha; sigue al margen",
+    "hasta": "2027-01-03"
   },
   {
     "equipo": "Sevilla",
@@ -176,20 +161,25 @@
     "jugador": "Álex Baena",
     "pos": "MED",
     "importancia": "titular",
-    "desde": "2026-12-13",
-    "fuente": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261211/1004261897/confirma-lesion-baena-no-jugara-2027.html",
-    "motivo": "Lesión muscular; no jugará hasta 2027",
-    "hasta": "2026-12-31"
+    "desde": "2026-12-30",
+    "fuente": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261229/1004267900/atletico-pendiente-cinco-jugadores-cinco-dias-volver-laliga.html",
+    "fuentes": [
+      "https://www.mundodeportivo.com/futbol/atletico-madrid/20261229/1004267900/atletico-pendiente-cinco-jugadores-cinco-dias-volver-laliga.html",
+      "https://www.estoesatleti.es/noticias/musso-vuelve-grupo-julian-alvarez-cuti-romero-vallecas/20261229115528044435.html",
+      "https://www.futbolfantasy.com/laliga/noticias/158604-musso-regresa-al-grupo-del-atletico-que-sigue-con-cinco-al-margen"
+    ],
+    "motivo": "Lesión muscular; sigue al margen del grupo",
+    "hasta": "2027-01-02"
   },
   {
     "equipo": "Celta de Vigo",
     "jugador": "Sebastián Cáceres",
     "pos": "DEF",
     "importancia": "titular",
-    "desde": "2026-12-14",
-    "fuente": "https://www.marca.com/futbol/celta/2026/12/12/sebastian-caceres-estara-tres-semanas-baja.html",
+    "desde": "2026-12-30",
+    "fuente": "https://rccelta.es/equipos/primer-equipo/parte-medico",
     "motivo": "Rotura fibrilar en el bíceps femoral derecho",
-    "hasta": "2026-12-31"
+    "hasta": "2027-01-03"
   },
   {
     "equipo": "Barcelona",
@@ -276,10 +266,10 @@
     "jugador": "Álvaro Núñez",
     "pos": "DEF",
     "importancia": "titular",
-    "desde": "2026-12-14",
-    "fuente": "https://www.marca.com/futbol/celta/2026/12/09/iago-aspas-perdera-derbi-gallego-3-enero.html",
-    "motivo": "Operado de apendicitis; un mes de baja",
-    "hasta": "2026-12-31"
+    "desde": "2026-12-30",
+    "fuente": "https://rccelta.es/equipos/primer-equipo/parte-medico",
+    "motivo": "Operado de apendicitis; entrena en parte con el grupo",
+    "hasta": "2027-01-03"
   },
   {
     "equipo": "Real Madrid",
@@ -471,16 +461,10 @@
     "jugador": "Dani Lorenzo",
     "pos": "MED",
     "importancia": "titular",
-    "desde": "2026-12-22",
-    "fuente": "https://www.comuniate.com/noticias/39720/dani-lorenzo-parte-medico-oficial-y-tiempo-estimado-de-baja",
-    "fuentes": [
-      "https://www.comuniate.com/noticias/39720/dani-lorenzo-parte-medico-oficial-y-tiempo-estimado-de-baja",
-      "https://futbolfantasy.com/laliga/noticias/158000-el-malaga-ultima-la-visita-al-rayo-con-siete-al-margen-y-adri-lopez-con-el-grupo",
-      "https://magazine.comunio.es/parte-medico-los-lesionados-de-la-jornada-16-3/",
-      "https://www.futbolfantasy.com/laliga/lesionados"
-    ],
-    "motivo": "Lesión muscular en el sóleo de la pierna izquierda; de tres a cuatro semanas desde el 14 de diciembre",
-    "hasta": "2027-01-02"
+    "desde": "2026-12-30",
+    "fuente": "https://www.malagacf.com/noticias/primera-de-dos-dobles-sesiones-en-el-anexo",
+    "motivo": "Lesión muscular en el sóleo de la pierna izquierda; sigue al margen",
+    "hasta": "2027-01-04"
   },
   {
     "equipo": "Málaga",
@@ -688,15 +672,15 @@
     "jugador": "Alexander Sørloth",
     "pos": "DEL",
     "importancia": "rotacion",
-    "desde": "2026-12-22",
-    "fuente": "https://www.futbolfantasy.com/laliga/noticias/158216-el-atletico-inicia-las-vacaciones-pendiente-de-julian-lvarez-sorloth-lookman-baena-y-hjulmand",
+    "desde": "2026-12-30",
+    "fuente": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261229/1004267900/atletico-pendiente-cinco-jugadores-cinco-dias-volver-laliga.html",
     "fuentes": [
-      "https://www.futbolfantasy.com/laliga/noticias/158216-el-atletico-inicia-las-vacaciones-pendiente-de-julian-lvarez-sorloth-lookman-baena-y-hjulmand",
-      "https://www.sportaragon.com/futbol-aragon/lesion-sorloth-que-tiene-cuanto-tiempo-estara-baja-que-partidos-pierde/20261127131639163751.html",
-      "https://www.comuniate.com/noticias/39366/sorloth-vuelve-a-frenarse-lesion-muscular-cuando-regresa"
+      "https://www.mundodeportivo.com/futbol/atletico-madrid/20261229/1004267900/atletico-pendiente-cinco-jugadores-cinco-dias-volver-laliga.html",
+      "https://www.estoesatleti.es/noticias/musso-vuelve-grupo-julian-alvarez-cuti-romero-vallecas/20261229115528044435.html",
+      "https://www.futbolfantasy.com/laliga/noticias/158604-musso-regresa-al-grupo-del-atletico-que-sigue-con-cinco-al-margen"
     ],
-    "motivo": "Lesión muscular en la pierna derecha; aún no ha vuelto con el grupo",
-    "hasta": "2027-01-01"
+    "motivo": "Aún no ha vuelto con el grupo",
+    "hasta": "2027-01-02"
   },
   {
     "equipo": "Getafe",
@@ -764,14 +748,10 @@
     "jugador": "Carl Starfelt",
     "pos": "DEF",
     "importancia": "titular",
-    "desde": "2026-12-22",
-    "fuente": "https://www.infobae.com/espana/agencias/2026/12/21/starfelt-sufre-una-lesion-en-los-isquiotibiales-derechos/",
-    "fuentes": [
-      "https://www.infobae.com/espana/agencias/2026/12/21/starfelt-sufre-una-lesion-en-los-isquiotibiales-derechos/",
-      "https://comuniate.com/noticias/39854/el-celta-confirma-la-lesion-de-starfelt",
-      "https://www.jornadaperfecta.com/blog/starfelt-lesion-celta/"
-    ],
-    "motivo": "Lesión muscular en los isquiotibiales de la pierna derecha, pendiente de pruebas"
+    "desde": "2026-12-30",
+    "fuente": "https://rccelta.es/equipos/primer-equipo/parte-medico",
+    "motivo": "Lesión en el semimembranoso del muslo derecho, con el tendón afectado",
+    "hasta": "2027-01-10"
   },
   {
     "equipo": "Rayo Vallecano",
@@ -886,5 +866,25 @@
     "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf?cb=22e14655",
     "motivo": "Sancionado por acumulación de amarillas",
     "hasta": "2027-01-04"
+  },
+  {
+    "equipo": "Málaga",
+    "jugador": "Ramón Enríquez",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-30",
+    "fuente": "https://www.malagacf.com/noticias/primera-de-dos-dobles-sesiones-en-el-anexo",
+    "motivo": "Operado de la rodilla derecha (artroscopia); vuelve en las próximas semanas",
+    "hasta": "2027-01-10"
+  },
+  {
+    "equipo": "Celta de Vigo",
+    "jugador": "Borja Iglesias",
+    "pos": "DEL",
+    "importancia": "titular",
+    "desde": "2026-12-30",
+    "fuente": "https://rccelta.es/equipos/primer-equipo/parte-medico",
+    "motivo": "Lesión en el sóleo izquierdo",
+    "hasta": "2027-01-03"
   }
 ]

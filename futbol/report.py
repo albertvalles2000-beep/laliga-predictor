@@ -1146,7 +1146,7 @@ footer, footer p, footer .note { max-width: none !important; }
 .fmini .cr, .fmini .crx { width: 24px !important; height: 24px !important; --s: 24px; filter: none; }
 .fmini b { font: 700 13.5px var(--display); text-transform: uppercase; letter-spacing: .02em; color: var(--navy); }
 .fmini em { font: 700 13px var(--display); font-style: normal; color: var(--navy); background: var(--surface-2, #f1f4f8); padding: 3px 7px; }
-@media (max-width: 640px) { .fmini { padding: 0 10px 0 8px; gap: 6px; } .fmini b { display: none; } }
+@media (max-width: 960px) { .fmini { padding: 0 10px 0 8px; gap: 6px; } .fmini b { display: none; } }
 @media (prefers-reduced-motion: reduce) { .fnav.stuck .fmini { animation: none; } }
 .fnav button { font: 700 13.5px var(--display); text-transform: uppercase; letter-spacing: .03em; color: var(--muted); background: none; border: 0;
   padding: 12px 16px; cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -2px; }
@@ -9468,7 +9468,11 @@ window.LabFtTop = (d, force) => {
       const fh = d.querySelector(":scope > .fh"); out.push([nav, !!fh && fh.getBoundingClientRect().bottom < abh + 4]); }
     return out;
   };
-  const pinta = l => l.forEach(([nav, on]) => { if (nav.classList.contains("stuck") !== on) nav.classList.toggle("stuck", on); });
+  // al fijarse entran los escudos y las pestañas se corren: la elegida tiene que seguir viéndose entera (30/12/2026)
+  const aLaVista = nav => { const b = nav.querySelector('button[aria-selected="true"]'); if (!b || nav.scrollWidth <= nav.clientWidth) return;
+    const n = nav.getBoundingClientRect(), r = b.getBoundingClientRect();
+    if (r.right > n.right - 8) nav.scrollLeft += r.right - n.right + 24; else if (r.left < n.left) nav.scrollLeft += r.left - n.left - 24; };
+  const pinta = l => l.forEach(([nav, on]) => { if (nav.classList.contains("stuck") !== on) { nav.classList.toggle("stuck", on); aLaVista(nav); } });
   const check = () => pinta(lee());
   (window.__labSc = window.__labSc || []).push({lee, pinta});
   addEventListener("hashchange", () => setTimeout(check, 50));

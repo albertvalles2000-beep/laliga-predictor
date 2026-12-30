@@ -202,4 +202,37 @@ html body .detail :is(.h2x-b, .h2x-bar, .h2x-l) { max-width: none !important; }
   .detail[id^="f-"] .ax:has(> .ax-rec) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } .detail[id^="f-"] .ax:has(> .ax-rec) > * { grid-column: 1 / -1; } .detail[id^="f-"] .ax > .axc:has(+ .ax-rec), .detail[id^="f-"] .ax > .ax-rec { grid-column: auto !important; }
   .detail[id^="f-"] .ax > .axc:has(+ .ax-rec) .kp-row { grid-template-columns: 1fr 1fr !important; } }
 @media (max-width: 760px) { html body .mban .mc > :last-child { max-width: 112px; margin-inline: auto; white-space: normal; text-align: center; } html body .fh-n b { white-space: normal; font-size: clamp(20px, 6.4vw, 26px) !important; } }
+/* ---- tableta (30/12/2026): «Cómo llegan» sin cajas estrujadas ni rivales cortados, los dos equipos a la misma altura y
+   las cinco barras de la ficha de equipo en una fila ---- */
+@media (min-width: 761px) {
+  html body .ax-hero .kp-row:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  html body .ax-hero .kp-row:has(> :nth-child(5):last-child) > * { grid-column: auto !important; }
+}
+@media (min-width: 761px) and (max-width: 1060px) {
+  html body .estado .es-t { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); }
+  html body .estado .es-e { flex-wrap: wrap; justify-content: center; align-content: center; text-align: center; }
+  html body .es-l li { grid-template-columns: 20px 14px 60px minmax(0, 1fr) 36px 34px !important; column-gap: 6px !important; }
+  html body .es-l .ek-c { font-size: 12px; hyphens: none; }
+  html body .ld-grid:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; }
+  html body .ax .es-grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  html body .fh-row { align-items: start !important; } html body .fh-t { align-items: flex-start !important; }
+}
+html body .ph-mid::before { text-shadow: none !important; }
+/* sombras que quedaban, y el subrayado de los nombres en ámbar como en el resto de textos */
+html body :is(.fh-in, .fh-in *) { text-shadow: none !important; }
+html body .ax .cx-c { box-shadow: inset 4px 0 0 var(--accent, #f0b23e) !important; } html body .ax .lx-chip { box-shadow: inset 3px 0 0 #f0b23e !important; }
+html body .cj-win { box-shadow: inset 4px 0 0 #f0b23e !important; } html body :is(.ax-fallar, .cj-pin, .pq-tg.l) { box-shadow: none !important; }
+html body a.eq-lk.af-k { text-decoration-color: #f0b23e !important; text-decoration-thickness: 2px !important; text-underline-offset: 3px; }
+@media (max-width: 400px) { html body .mc .mc-t b { white-space: normal !important; line-height: 1.05 !important; font-size: 19px !important; }
+  html body li a > .tn > span { white-space: normal !important; line-height: 1.1; } }   /* «Real Sociedad» entero en el móvil */
+/* cabecera del partido: la fecha no pisa los nombres largos, y el árbitro solo, a la izquierda como el resto */
+html body .fh-bot.solo .fh-cx { justify-self: start !important; }
+@media (min-width: 761px) and (max-width: 1060px) {
+  html body .fh-c small { max-width: 172px; white-space: normal; text-align: center; line-height: 1.3; }
+  html body .fh-t > .cr, html body .fh-t > .crx { --s: 66px !important; width: 66px !important; height: 66px !important; }
+  html body .fh-t { gap: 14px !important; }
+}
+@media (max-width: 400px) { html body .fh-c small { max-width: 100px !important; } html body .fh-n b { font-size: 22px !important; } }
+@media (min-width: 761px) { html body .arb-c:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; } }
+@media (max-width: 400px) { html body .arb-c { grid-template-columns: 1fr 1fr !important; } }
 """.replace("CHICOS", CHICOS).replace("GRANDES", GRANDES)
