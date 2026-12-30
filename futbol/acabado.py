@@ -235,4 +235,6 @@ html body .fh-bot.solo .fh-cx { justify-self: start !important; }
 @media (max-width: 400px) { html body .fh-c small { max-width: 100px !important; } html body .fh-n b { font-size: 22px !important; } }
 @media (min-width: 761px) { html body .arb-c:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; } }
 @media (max-width: 400px) { html body .arb-c { grid-template-columns: 1fr 1fr !important; } }
+html body .tx-muro-list .nm { justify-items: start !important; } html body .tx-muro-list .nm small { justify-self: start !important; text-align: left; }   /* el club, debajo del nombre y no centrado */
+@media (min-width: 761px) and (max-width: 1060px) { html body .rcd-g:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr !important; } }
 """.replace("CHICOS", CHICOS).replace("GRANDES", GRANDES)
