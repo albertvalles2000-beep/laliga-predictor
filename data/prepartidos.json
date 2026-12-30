@@ -1,1 +1,34 @@
-{}
+{
+ "2027-01-02T13:00:00Z": {
+  "tarea": "trig_016SNmR6NBeicxCPCeBHnYrG",
+  "lanza": "2027-01-02T12:10:00Z",
+  "partidos": [
+   "2026-27_RayoVallecano_AtléticodeMadrid",
+   "2026-27_Eibar_RealSociedadB"
+  ]
+ },
+ "2027-01-02T15:15:00Z": {
+  "tarea": "trig_01WAPvDoBrdqoJ2Nrr6rGNX8",
+  "lanza": "2027-01-02T14:25:00Z",
+  "partidos": [
+   "2026-27_Levante_Valencia",
+   "2026-27_Girona_Sabadell"
+  ]
+ },
+ "2027-01-02T17:30:00Z": {
+  "tarea": "trig_01NHxo8daH8cAwTm4tmFNnk6",
+  "lanza": "2027-01-02T16:40:00Z",
+  "partidos": [
+   "2026-27_RealSociedad_Osasuna",
+   "2026-27_Valladolid_Burgos"
+  ]
+ },
+ "2027-01-02T20:00:00Z": {
+  "tarea": "trig_016qEtKvHJBFXKbBwBurfJyW",
+  "lanza": "2027-01-02T19:10:00Z",
+  "partidos": [
+   "2026-27_Espanyol_Barcelona",
+   "2026-27_Granada_Almería"
+  ]
+ }
+}
