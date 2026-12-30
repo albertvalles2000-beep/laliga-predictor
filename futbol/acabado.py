@@ -237,4 +237,12 @@ html body .fh-bot.solo .fh-cx { justify-self: start !important; }
 @media (max-width: 400px) { html body .arb-c { grid-template-columns: 1fr 1fr !important; } }
 html body .tx-muro-list .nm { justify-items: start !important; } html body .tx-muro-list .nm small { justify-self: start !important; text-align: left; }   /* el club, debajo del nombre y no centrado */
 @media (min-width: 761px) and (max-width: 1060px) { html body .rcd-g:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr !important; } }
+/* la fila de Jornada en tableta: la de ordenador, en una línea (las áreas del móvil la dejaban amontonada a la izquierda) */
+@media (min-width: 761px) and (max-width: 960px) {
+  html body .fxs > .fx { grid-template-areas: "tm h m a" !important; row-gap: 0 !important; }
+  html body .fxs > .fx .tm { grid-area: tm !important; } html body .fxs > .fx .mid { width: auto; }
+  html body .fxs > .fx .tq { flex-direction: row !important; align-items: center; } html body .fxs > .fx .tq.h { justify-content: flex-end; } html body .fxs > .fx .tq.a { justify-content: flex-start; }
+  html body .fxs > .fx .tq.h .nm { text-align: right; justify-items: end; align-items: flex-end; } html body .fxs > .fx .tq.a .nm { text-align: left; justify-items: start; align-items: flex-start; }
+}
+@media (min-width: 761px) and (max-width: 1060px) { html body .fxs > .fx .nm b { font-size: 18px; white-space: normal; line-height: 1.05; } }
 """.replace("CHICOS", CHICOS).replace("GRANDES", GRANDES)

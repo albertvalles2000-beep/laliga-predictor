@@ -61,6 +61,10 @@ con `python3 -I .claude/skills/publicar-paneles/envolver.py <copia/panel.html>` 
 ni en `interno/segunda`, que ya llevan doctype). Se manda como `index.html`, con `base_version` de `get_artifact` y, si `read` no es `owner`,
 el mismo valor en `shared_live`. Lo que no se nombra se conserva: las fotos y los json solo se mandan si cambian.
 
+**Antes de subir, las fotos** (30/12/2026; la Portada pedía seis fotos que nunca se habían subido): `python3 -I .claude/skills/publicar-paneles/fotos_subidas.py <carpeta de copias>`
+dice qué fotos o escudos pide cada página y no están en su artifact. Los que falten van en la misma subida (`reports/fotos/…`, `reports/tacto/…`;
+los de Interno `segunda/…`, de `reports/segunda/…`) y después se apuntan con `--apuntar <página>`; `subidos.json` va en el commit.
+
 **Primera y Segunda, siempre con `--aparte`** (Segunda desde el 26/12/2026, Primera desde el 28/12): `python3 -I .claude/skills/publicar-paneles/envolver.py --aparte <copia de segunda/panel.html> --aparte <copia de primera/panel.html>` deja al lado de cada uno
 `index.html` y `fichas.json`, y se suben **los dos juntos**. Con todo en un fichero claude.ai no podía revisar la página y los invitados de fuera de la
 organización veían un error; además, Primera tarda en el móvil unos 4,5 segundos en vez de 7. Si `publish_files` avisa de que un `index.html` «can't be
