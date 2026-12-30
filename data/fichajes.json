@@ -96,5 +96,105 @@
     "pid": "3108501",
     "puesto": "delantero",
     "hasta": "final de temporada"
+  },
+  {
+    "jugador": "Thiago Pitarch",
+    "pos": "MED",
+    "de": "Real Madrid",
+    "a": "Racing",
+    "tipo": "cesion",
+    "opcion_compra": "no",
+    "fecha": "2026-12-29",
+    "fuentes": [
+      "https://www.mundodeportivo.com/futbol/real-madrid/20261229/1004267827/oficial-real-madrid-cede-thiago-pitarch.html",
+      "https://as.com/futbol/el-racing-exhibe-musculo-economico-para-la-llegada-de-thiago-pitarch-f202612-n/",
+      "https://www.marca.com/futbol/racing-santander/2026/12/30/thiago-pitarch-mi-salida-mejor-dos-partes.html"
+    ],
+    "pid": "409019",
+    "puesto": "centrocampista",
+    "hasta": "final de temporada"
+  },
+  {
+    "jugador": "Eder García",
+    "pos": "MED",
+    "de": "Córdoba",
+    "a": "Athletic Club",
+    "tipo": "fin_cesion",
+    "opcion_compra": "desconocido",
+    "fecha": "2026-12-28",
+    "fuentes": [
+      "https://www.marca.com/futbol/cordoba/2026/12/28/athletic-repesca-eder-garcia.html",
+      "https://www.elcorreo.com/athletic/athletic-rescatara-eder-garcia-cedido-cordoba-paliar-20261228131013-nt.html",
+      "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261229/1004267733/eder-garcia-vuelve-athletic-navidad.html"
+    ],
+    "pid": "415364",
+    "puesto": "centrocampista"
+  },
+  {
+    "jugador": "Ilias Akhomach",
+    "pos": "DEL",
+    "de": "Villarreal",
+    "a": "Valencia",
+    "tipo": "cesion",
+    "opcion_compra": "desconocido",
+    "fecha": "2026-12-29",
+    "fuentes": [
+      "https://www.mundodeportivo.com/futbol/fichajes/oficial/20261229/1004268065/oficial-ilias-akhomach-llega-valencia-cedido-compra-obligatoria.html",
+      "https://www.marca.com/futbol/valencia/2026/12/29/valencia-cierra-cesion-ilias-akhomach.html",
+      "https://www.lasprovincias.es/valenciacf/valencia-oficial-fichaje-ilias-akhomach-20261229210129-nt.html"
+    ],
+    "pid": "331047",
+    "puesto": "extremo",
+    "hasta": "final de temporada, con compra obligatoria"
+  },
+  {
+    "jugador": "Ryunosuke Sato",
+    "pos": "MED",
+    "de": "Valencia",
+    "a": "Eldense",
+    "tipo": "cesion",
+    "opcion_compra": "desconocido",
+    "fecha": "2026-12-30",
+    "fuentes": [
+      "https://www.mundodeportivo.com/futbol/valencia/20261230/1004268355/oficial-sato-jugara-cedido-eldense-final-temporada.html",
+      "https://as.com/futbol/segunda/oficial-sato-ya-es-el-del-eldense-f202612-n/",
+      "https://www.lasprovincias.es/valenciacf/valencia-oficial-salida-sato-eldense-20261230130947-nt.html"
+    ],
+    "pid": "360096",
+    "puesto": "centrocampista",
+    "hasta": "final de temporada"
+  },
+  {
+    "jugador": "Ilyes Hamache",
+    "pos": "DEL",
+    "de": "Cambuur",
+    "a": "Villarreal",
+    "tipo": "traspaso",
+    "opcion_compra": "desconocido",
+    "fecha": "2026-12-28",
+    "fuentes": [
+      "https://www.mundodeportivo.com/futbol/villarreal/20261228/1004267649/ilyes-hamache-villarreal.html",
+      "https://as.com/futbol/primera/oficial-hamache-firma-por-el-villarreal-hasta-2032-f202612-n/",
+      "https://www.marca.com/futbol/villarreal/2026/12/28/villarreal-refuerza-banda-izquierda-ilyes-hamache.html"
+    ],
+    "puesto": "extremo",
+    "hasta": "junio de 2032"
+  },
+  {
+    "jugador": "Adam Arvelo",
+    "pos": "DEL",
+    "de": "Las Palmas",
+    "a": "Juventud Torremolinos",
+    "tipo": "cesion",
+    "opcion_compra": "desconocido",
+    "fecha": "2026-12-29",
+    "fuentes": [
+      "https://www.mundodeportivo.com/futbol/ud-las-palmas/20261229/1004267921/ud-palmas-cede-extremo-tinerfeno-adam-arvelo-juventud-torremolinos.html",
+      "https://www.marca.com/futbol/las-palmas/2026/12/29/adam-arvelo-deja-ud-busca-minutos-torremolinos.html",
+      "https://www.canarias7.es/deportes/ud-las-palmas/espera-fichajes-abre-mercado-invernal-primera-operacion-20261229105808-nt.html"
+    ],
+    "pid": "409288",
+    "puesto": "extremo",
+    "hasta": "final de temporada"
   }
 ]
