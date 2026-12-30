@@ -7,9 +7,21 @@
 "date": "2027-01-09",
 "time": "17:30"
 },
+"2026-27|Andorra|Tenerife": {
+"date": "2027-01-17",
+"time": "17:30"
+},
+"2026-27|Burgos|Sporting Gijón": {
+"date": "2027-01-17",
+"time": "13:00"
+},
 "2026-27|Castellón|Cádiz": {
 "date": "2027-01-10",
 "time": "20:00"
+},
+"2026-27|Castellón|Leganés": {
+"date": "2027-01-17",
+"time": "17:30"
 },
 "2026-27|Celta B|Granada": {
 "date": "2027-01-09",
@@ -23,13 +35,29 @@
 "date": "2027-01-03",
 "time": "15:15"
 },
+"2026-27|Cádiz|Mallorca": {
+"date": "2027-01-15",
+"time": "19:30"
+},
 "2026-27|Córdoba|Andorra": {
 "date": "2027-01-03",
 "time": "13:00"
 },
+"2026-27|Córdoba|Sabadell": {
+"date": "2027-01-16",
+"time": "15:15"
+},
+"2026-27|Eibar|Celta B": {
+"date": "2027-01-18",
+"time": "19:30"
+},
 "2026-27|Eibar|Real Sociedad B": {
 "date": "2027-01-02",
 "time": "13:00"
+},
+"2026-27|Eldense|Albacete": {
+"date": "2027-01-16",
+"time": "20:00"
 },
 "2026-27|Eldense|Ceuta": {
 "date": "2027-01-04",
@@ -42,6 +70,14 @@
 "2026-27|Granada|Almería": {
 "date": "2027-01-02",
 "time": "20:00"
+},
+"2026-27|Granada|Real Sociedad B": {
+"date": "2027-01-17",
+"time": "15:15"
+},
+"2026-27|Las Palmas|Girona": {
+"date": "2027-01-16",
+"time": "17:30"
 },
 "2026-27|Las Palmas|Tenerife": {
 "date": "2027-01-03",
@@ -61,6 +97,10 @@
 },
 "2026-27|Mallorca|Sporting Gijón": {
 "date": "2027-01-03",
+"time": "20:00"
+},
+"2026-27|Real Oviedo|Almería": {
+"date": "2027-01-17",
 "time": "20:00"
 },
 "2026-27|Real Oviedo|Castellón": {
@@ -86,5 +126,9 @@
 "2026-27|Valladolid|Burgos": {
 "date": "2027-01-02",
 "time": "17:30"
+},
+"2026-27|Valladolid|Ceuta": {
+"date": "2027-01-16",
+"time": "13:00"
 }
 }
