@@ -41,6 +41,7 @@ _HECHO_SM = re.compile(r"(?i)\banuncia (?:el fichaje|la incorporaci[oó]n|la ces
 _RUMOR = re.compile(
     r"(?i)\bcerca\b|\bnegoci\w+|\bquiere[n]?\b|\binteresa\w*\b|\bpodr[íi]a\b|\bpuede\b|\bopci[oó]n(?!(?:es)? de compra)\b|\bsuena[n]?\b"
     r"|\bbusca\w*\b|\bse abre a\b|\bacuerdo con\b.*\bpara\b|\bpretend\w+|\bobjetivo\b|\bsondea\b|\bofrece\w*\b|\brumor\w*\b"
+    r"|\btrabaja(?:n)? (?:en |por )?(?:la|el|su|para)\b|\btramita\w*\b|\btr[aá]mites\b"
     r"|\bcandidato\b|\bvigila\b|\bultima\w*\b|\bplantea\b|\bsigue la pista\b|\bpendiente\b|\blista\b|¿|\bfichajes pendientes\b")
 _NO = re.compile(
     r"(?i)\bentrenador\w*|\bt[eé]cnico\b|\bbanquillo\b|\bm[ií]ster\b|\brenueva\w*|\brenovaci[oó]n\b|\bampl[ií]a su contrato\b"

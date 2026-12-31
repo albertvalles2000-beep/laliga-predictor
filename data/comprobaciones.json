@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-30T22:00:44.936259+01:00",
+ "hecho": "2026-12-31T10:36:13.563982+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -14,12 +14,12 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Probabilidades coherentes en 10 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 20 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Probabilidades coherentes en 11 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 22 partidos (última predicción)."
   },
   {
    "nivel": "ok",
@@ -44,7 +44,7 @@
   {
    "nivel": "aviso",
    "donde": "Primera",
-   "texto": "Bajas al día: 6 casos por mirar a mano (6 bajas vencen antes de su partido): Racing · Andrés Martín: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Sevilla · Miguel Sierra: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Real Madrid · Rodrygo: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Real Madrid · Dean Huijsen: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Athletic Club · Yeray Álvarez: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Rayo Vallecano · Florian Lejeune: la baja vence el 1/1 y juega el 2/1; comprobar si sigue fuera."
+   "texto": "Bajas al día: 7 casos por mirar a mano (1 se retiró lesionado sin baja, 6 bajas vencen antes de su partido): Real Betis · Héctor Bellerín: se retiró lesionado en el 61' ante el Athletic (21/12); Racing · Andrés Martín: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Sevilla · Miguel Sierra: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Real Madrid · Rodrygo: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Real Madrid · Dean Huijsen: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Athletic Club · Yeray Álvarez: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Rayo Vallecano · Florian Lejeune: la baja vence el 1/1 y juega el 2/1; comprobar si sigue fuera."
   },
   {
    "nivel": "aviso",
@@ -52,14 +52,14 @@
    "texto": "Bajas al día: 3 casos por mirar a mano (3 bajas vencen antes de su partido): Sporting Gijón · Àlex Corredera: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Las Palmas · Enrique Clemente: la baja vence el 2/1 y juega el 3/1; comprobar si sigue fuera; Sporting Gijón · Manu Rodríguez: la baja vence el 2/1 y juega el 3/1; comprobar si sigue fuera."
   },
   {
-   "nivel": "ok",
+   "nivel": "aviso",
    "donde": "Mercado",
-   "texto": "Fichajes al día: nada por apuntar."
+   "texto": "Fichajes: 1 por apuntar (Canós). Mira `python -m futbol detector-fichajes`."
   },
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Tarjetas contrastadas con las actas de la RFEF hasta la jornada 17: 21 ajustes aplicados y 7 casos por mirar a mano."
+   "texto": "Tarjetas contrastadas con las actas de la RFEF hasta la jornada 17: 20 ajustes aplicados y 7 casos por mirar a mano."
   },
   {
    "nivel": "ok",
@@ -77,54 +77,19 @@
    "texto": "Sin confirmar por la prensa reciente (1): Celta B."
   },
   {
-   "nivel": "aviso",
+   "nivel": "ok",
    "donde": "Prepartidos",
-   "texto": "Falta programar el prepartido automático del turno de las 02/01 14:00 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Prepartidos",
-   "texto": "Falta programar el prepartido automático del turno de las 02/01 16:15 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Prepartidos",
-   "texto": "Falta programar el prepartido automático del turno de las 02/01 18:30 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Prepartidos",
-   "texto": "Falta programar el prepartido automático del turno de las 02/01 21:00 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Resultados",
-   "texto": "Falta programar el resultado automático del turno de las 02/01 14:00 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Resultados",
-   "texto": "Falta programar el resultado automático del turno de las 02/01 16:15 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Resultados",
-   "texto": "Falta programar el resultado automático del turno de las 02/01 18:30 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Resultados",
-   "texto": "Falta programar el resultado automático del turno de las 02/01 21:00 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
+   "texto": "4 turnos programados en las próximas 72 horas."
   },
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las apuestas de los 10 partidos por jugar no se contradicen."
+   "texto": "Las apuestas de los 20 partidos por jugar no se contradicen."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Las apuestas de los 11 partidos por jugar no se contradicen."
+   "texto": "Las apuestas de los 22 partidos por jugar no se contradicen."
   },
   {
    "nivel": "ok",
@@ -159,12 +124,12 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Sincronía: 1319 datos iguales en todos los sitios donde salen."
+   "texto": "Sincronía: 1420 datos iguales en todos los sitios donde salen."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Sincronía: 1515 datos iguales en todos los sitios donde salen."
+   "texto": "Sincronía: 1626 datos iguales en todos los sitios donde salen."
   },
   {
    "nivel": "ok",
