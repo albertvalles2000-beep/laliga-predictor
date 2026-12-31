@@ -36,16 +36,6 @@
   },
   {
     "equipo": "Racing",
-    "jugador": "Pablo Ramon",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-30",
-    "fuente": "https://www.realracingclub.es/noticias/el-racing-vuelve-al-trabajo-tras-sus-vacaciones-navidenas",
-    "motivo": "Rotura de fibras en los isquiotibiales del muslo derecho; trabaja con el readaptador",
-    "hasta": "2027-01-03"
-  },
-  {
-    "equipo": "Racing",
     "jugador": "Pablo García",
     "pos": "DEL",
     "importancia": "rotacion",
@@ -62,16 +52,6 @@
     "desde": "2026-12-07",
     "fuente": "https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/",
     "motivo": "Rotura de fibras en los isquiotibiales; fuera hasta 2027",
-    "hasta": "2026-12-31"
-  },
-  {
-    "equipo": "Racing",
-    "jugador": "Maguette Gueye",
-    "pos": "MED",
-    "importancia": "rotacion",
-    "desde": "2026-12-30",
-    "fuente": "https://www.realracingclub.es/noticias/el-racing-vuelve-al-trabajo-tras-sus-vacaciones-navidenas",
-    "motivo": "Rotura de fibras en los isquiotibiales; trabaja con el readaptador",
     "hasta": "2027-01-03"
   },
   {
@@ -172,16 +152,6 @@
     "hasta": "2027-01-02"
   },
   {
-    "equipo": "Celta de Vigo",
-    "jugador": "Sebastián Cáceres",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-30",
-    "fuente": "https://rccelta.es/equipos/primer-equipo/parte-medico",
-    "motivo": "Rotura fibrilar en el bíceps femoral derecho",
-    "hasta": "2027-01-03"
-  },
-  {
     "equipo": "Barcelona",
     "jugador": "Frenkie de Jong",
     "pos": "MED",
@@ -260,16 +230,6 @@
     "fuente": "https://www.mundodeportivo.com/futbol/celta-vigo/20261209/1004261149/comunicado-celta-vigo-iago-aspas.html",
     "motivo": "Rotura fibrilar en el bíceps femoral derecho; un mes de baja",
     "hasta": "2027-01-04"
-  },
-  {
-    "equipo": "Celta de Vigo",
-    "jugador": "Álvaro Núñez",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-30",
-    "fuente": "https://rccelta.es/equipos/primer-equipo/parte-medico",
-    "motivo": "Operado de apendicitis; entrena en parte con el grupo",
-    "hasta": "2027-01-03"
   },
   {
     "equipo": "Real Madrid",
@@ -886,5 +846,49 @@
     "fuente": "https://rccelta.es/equipos/primer-equipo/parte-medico",
     "motivo": "Lesión en el sóleo izquierdo",
     "hasta": "2027-01-03"
+  },
+  {
+    "equipo": "Athletic Club",
+    "jugador": "Álex Berenguer",
+    "pos": "DEL",
+    "importancia": "titular",
+    "desde": "2026-12-31",
+    "fuente": "https://www.elcorreo.com/athletic/nuevo-contratiempo-athletic-alex-berenguer-sufre-lesion-20261231112544-nt.html",
+    "fuentes": [
+      "https://www.elcorreo.com/athletic/nuevo-contratiempo-athletic-alex-berenguer-sufre-lesion-20261231112544-nt.html",
+      "https://www.marca.com/futbol/athletic/2026/12/31/berenguer-agrava-problemas-ataque-lesionado-soleo.html",
+      "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261231/1004268608/contratiempo-terzic-berenguer-cae-lesionado.html"
+    ],
+    "motivo": "Lesión moderada en el sóleo de la pierna izquierda"
+  },
+  {
+    "equipo": "Real Madrid",
+    "jugador": "Thibaut Courtois",
+    "pos": "POR",
+    "importancia": "titular",
+    "desde": "2026-12-31",
+    "fuente": "https://as.com/futbol/primera/alarma-con-courtois-f202612-n/",
+    "fuentes": [
+      "https://as.com/futbol/primera/alarma-con-courtois-f202612-n/",
+      "https://www.mundodeportivo.com/futbol/real-madrid/20261231/1004268684/confirma-lesion-courtois-estara-baja.html",
+      "https://www.marca.com/futbol/real-madrid/2026/12/31/mazazo-endrick.html"
+    ],
+    "motivo": "Esguince en el tobillo derecho; de tres a cuatro semanas de baja",
+    "hasta": "2027-01-21"
+  },
+  {
+    "equipo": "Real Madrid",
+    "jugador": "Endrick",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-31",
+    "fuente": "https://as.com/futbol/primera/otro-palo-para-endrick-lesionado-de-tres-a-cinco-meses-f202612-n/",
+    "fuentes": [
+      "https://as.com/futbol/primera/otro-palo-para-endrick-lesionado-de-tres-a-cinco-meses-f202612-n/",
+      "https://www.marca.com/futbol/real-madrid/2026/12/31/mazazo-endrick.html",
+      "https://www.mundodeportivo.com/futbol/real-madrid/20261231/1004268755/endrick-ko-decir-adios-temporada.html"
+    ],
+    "motivo": "Fractura en un metatarsiano del pie izquierdo; pasará por el quirófano",
+    "hasta": "2027-03-31"
   }
 ]

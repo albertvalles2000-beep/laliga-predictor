@@ -196,5 +196,21 @@
     "pid": "409288",
     "puesto": "extremo",
     "hasta": "final de temporada"
+  },
+  {
+    "jugador": "Sergi Canós",
+    "pos": "DEL",
+    "de": "Valencia",
+    "a": "Sin equipo",
+    "tipo": "rescision",
+    "opcion_compra": "desconocido",
+    "fecha": "2026-12-31",
+    "fuentes": [
+      "https://as.com/futbol/canos-hace-sitio-a-dovbyk-f202612-n/",
+      "https://www.lasprovincias.es/valenciacf/sergi-canos-dice-adios-valencia-20261231170521-nt.html",
+      "https://www.marca.com/futbol/valencia/2026/12/31/valencia-rescinde-contrato-canos-hueco-delantero.html"
+    ],
+    "pid": "226140",
+    "puesto": "extremo"
   }
 ]

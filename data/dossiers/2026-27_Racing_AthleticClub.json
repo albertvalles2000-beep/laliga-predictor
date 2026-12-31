@@ -522,18 +522,18 @@
     "goalAssists": 0.033
    },
    {
-    "jugador": "Álex Berenguer",
-    "pos": "AM-R",
-    "grupo": "DEL",
-    "banda": "R",
-    "minutos_ponderados": 4303,
-    "foulsCommitted": 1.384,
-    "foulsSuffered": 1.342,
-    "yellowCards": 0.154,
-    "totalShots": 2.06,
-    "shotsOnTarget": 0.732,
-    "totalGoals": 0.251,
-    "goalAssists": 0.23
+    "jugador": "Aitor Paredes",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 4125,
+    "foulsCommitted": 1.095,
+    "foulsSuffered": 0.383,
+    "yellowCards": 0.222,
+    "totalShots": 0.508,
+    "shotsOnTarget": 0.179,
+    "totalGoals": 0.106,
+    "goalAssists": 0.005
    }
   ],
   "formacion_habitual": {
@@ -743,20 +743,6 @@
      "shotsOnTarget": 0.719,
      "totalGoals": 0.239,
      "goalAssists": 0.043
-    },
-    {
-     "jugador": "Álex Berenguer",
-     "pos": "AM-R",
-     "grupo": "DEL",
-     "banda": "R",
-     "minutos_ponderados": 4303,
-     "foulsCommitted": 1.384,
-     "foulsSuffered": 1.342,
-     "yellowCards": 0.154,
-     "totalShots": 2.06,
-     "shotsOnTarget": 0.732,
-     "totalGoals": 0.251,
-     "goalAssists": 0.23
     }
    ],
    "defensores": [
@@ -789,8 +775,8 @@
      "goalAssists": 0.164
     }
    ],
-   "intensidad_faltas": 6.236,
-   "riesgo_tarjeta": 0.709
+   "intensidad_faltas": 3.052,
+   "riesgo_tarjeta": 0.347
   }
  ],
  "jugadores_clave": {
@@ -1095,32 +1081,32 @@
      }
     },
     {
-     "jugador": "Álex Berenguer",
+     "jugador": "Robert Navarro",
      "pos": "AM-R",
      "grupo": "DEL",
      "banda": "R",
-     "minutos_ponderados": 4303,
-     "foulsCommitted": 1.384,
-     "foulsSuffered": 1.342,
-     "yellowCards": 0.154,
-     "totalShots": 2.06,
-     "shotsOnTarget": 0.732,
-     "totalGoals": 0.251,
-     "goalAssists": 0.23,
+     "minutos_ponderados": 2820,
+     "foulsCommitted": 1.061,
+     "foulsSuffered": 1.287,
+     "yellowCards": 0.134,
+     "totalShots": 1.733,
+     "shotsOnTarget": 0.719,
+     "totalGoals": 0.239,
+     "goalAssists": 0.043,
      "real": {
-      "totalShots": 32,
-      "totalGoals": 6,
-      "foulsSuffered": 16,
-      "foulsCommitted": 22,
-      "yellowCards": 1,
-      "minutes": 1158
+      "totalShots": 20,
+      "totalGoals": 3,
+      "foulsSuffered": 12,
+      "foulsCommitted": 9,
+      "yellowCards": 2,
+      "minutes": 873
      },
      "real90": {
-      "totalShots": 2.487,
-      "totalGoals": 0.466,
-      "foulsSuffered": 1.244,
-      "foulsCommitted": 1.71,
-      "yellowCards": 0.078
+      "totalShots": 2.062,
+      "totalGoals": 0.309,
+      "foulsSuffered": 1.237,
+      "foulsCommitted": 0.928,
+      "yellowCards": 0.206
      }
     }
    ],
@@ -1215,6 +1201,35 @@
      }
     },
     {
+     "jugador": "Aitor Paredes",
+     "pos": "CD-R",
+     "grupo": "DEF",
+     "banda": "C",
+     "minutos_ponderados": 4125,
+     "foulsCommitted": 1.095,
+     "foulsSuffered": 0.383,
+     "yellowCards": 0.222,
+     "totalShots": 0.508,
+     "shotsOnTarget": 0.179,
+     "totalGoals": 0.106,
+     "goalAssists": 0.005,
+     "real": {
+      "totalShots": 3,
+      "totalGoals": 2,
+      "foulsSuffered": 3,
+      "foulsCommitted": 9,
+      "yellowCards": 2,
+      "minutes": 821
+     },
+     "real90": {
+      "totalShots": 0.329,
+      "totalGoals": 0.219,
+      "foulsSuffered": 0.329,
+      "foulsCommitted": 0.987,
+      "yellowCards": 0.219
+     }
+    },
+    {
      "jugador": "Aymeric Laporte",
      "pos": "CD-L",
      "grupo": "DEF",
@@ -1241,35 +1256,6 @@
       "foulsSuffered": 0.472,
       "foulsCommitted": 0.607,
       "yellowCards": 0.135
-     }
-    },
-    {
-     "jugador": "Hugo Rincón",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 1926,
-     "foulsCommitted": 1.49,
-     "foulsSuffered": 2.243,
-     "yellowCards": 0.219,
-     "totalShots": 0.485,
-     "shotsOnTarget": 0.118,
-     "totalGoals": 0.072,
-     "goalAssists": 0.036,
-     "real": {
-      "totalShots": 6,
-      "totalGoals": 1,
-      "foulsSuffered": 21,
-      "foulsCommitted": 13,
-      "yellowCards": 2,
-      "minutes": 839
-     },
-     "real90": {
-      "totalShots": 0.644,
-      "totalGoals": 0.107,
-      "foulsSuffered": 2.253,
-      "foulsCommitted": 1.395,
-      "yellowCards": 0.215
      }
     }
    ]
@@ -1344,6 +1330,21 @@
    },
    {
     "fecha": "2026-12-31",
+    "titular": "José Alberto: \"Thiago tiene mucho nivel y lo va a demostrar en el Racing”",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-31",
+    "titular": "Mercado de fichajes de invierno de 2027 en la Liga EA Sports",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-31",
+    "titular": "Los elogios del entrenador del Racing al Athletic: \"Mete miedo\"",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-31",
     "titular": "Toca centrarse en el Racing",
     "señales": []
    },
@@ -1351,24 +1352,23 @@
     "fecha": "2026-12-30",
     "titular": "Los jugadores del Racing reparten regalos a los niños",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-30",
-    "titular": "Thiago Pitarch: «Vengo a darlo todo por el Racing»",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-30",
-    "titular": "Thiago Pitarch: \"Mi salida era lo mejor para las dos partes\"",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-30",
-    "titular": "Athletic y Racing entrenan ya con sus últimos refuerzos",
-    "señales": []
    }
   ],
   "Athletic Club": [
+   {
+    "fecha": "2026-12-31",
+    "titular": "Nuevo contratiempo en el Athletic: Alex Berenguer sufre una lesión moderada en el sóleo de su pierna izquierda",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-12-31",
+    "titular": "Berenguer agrava los problemas en ataque, lesionado del sóleo",
+    "señales": [
+     "lesión"
+    ]
+   },
    {
     "fecha": "2026-12-26",
     "titular": "Jauregizar, la oportunidad de resurgir entre lesionados",
@@ -1378,27 +1378,17 @@
    },
    {
     "fecha": "2026-12-31",
-    "titular": "Los jugadores del Athletic realizan la tradicional visita navideña a los hospitales",
+    "titular": "Mercado de fichajes de invierno de 2027 en la Liga EA Sports",
     "señales": []
    },
    {
     "fecha": "2026-12-31",
-    "titular": "El Athletic comunica la baja de la delantera Patri Zugasti",
+    "titular": "Los elogios del entrenador del Racing al Athletic: \"Mete miedo\"",
     "señales": []
    },
    {
     "fecha": "2026-12-31",
-    "titular": "Muniain hace un repaso de los entrenadores que tuvo en el Athletic",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-30",
-    "titular": "Los tocados del Athletic siguen al margen del grupo",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-30",
-    "titular": "Eder García regresa al Athletic: \"Me llamaron y me dijeron que contaban conmigo\"",
+    "titular": "Terzic cierra el año pendiente de su defensa",
     "señales": []
    }
   ]
@@ -1421,16 +1411,6 @@
    "Racing": [
     {
      "equipo": "Racing",
-     "jugador": "Pablo Ramon",
-     "pos": "DEF",
-     "importancia": "titular",
-     "desde": "2026-12-30",
-     "fuente": "https://www.realracingclub.es/noticias/el-racing-vuelve-al-trabajo-tras-sus-vacaciones-navidenas",
-     "motivo": "Rotura de fibras en los isquiotibiales del muslo derecho; trabaja con el readaptador",
-     "hasta": "2027-01-03"
-    },
-    {
-     "equipo": "Racing",
      "jugador": "Pablo García",
      "pos": "DEL",
      "importancia": "rotacion",
@@ -1441,12 +1421,12 @@
     },
     {
      "equipo": "Racing",
-     "jugador": "Maguette Gueye",
-     "pos": "MED",
+     "jugador": "Andrés Martín",
+     "pos": "DEL",
      "importancia": "rotacion",
-     "desde": "2026-12-30",
-     "fuente": "https://www.realracingclub.es/noticias/el-racing-vuelve-al-trabajo-tras-sus-vacaciones-navidenas",
-     "motivo": "Rotura de fibras en los isquiotibiales; trabaja con el readaptador",
+     "desde": "2026-12-07",
+     "fuente": "https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/",
+     "motivo": "Rotura de fibras en los isquiotibiales; fuera hasta 2027",
      "hasta": "2027-01-03"
     },
     {
@@ -1564,6 +1544,20 @@
      "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf?cb=22e14655",
      "motivo": "Sancionado un partido por la roja directa ante el Betis",
      "hasta": "2027-01-03"
+    },
+    {
+     "equipo": "Athletic Club",
+     "jugador": "Álex Berenguer",
+     "pos": "DEL",
+     "importancia": "titular",
+     "desde": "2026-12-31",
+     "fuente": "https://www.elcorreo.com/athletic/nuevo-contratiempo-athletic-alex-berenguer-sufre-lesion-20261231112544-nt.html",
+     "fuentes": [
+      "https://www.elcorreo.com/athletic/nuevo-contratiempo-athletic-alex-berenguer-sufre-lesion-20261231112544-nt.html",
+      "https://www.marca.com/futbol/athletic/2026/12/31/berenguer-agrava-problemas-ataque-lesionado-soleo.html",
+      "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261231/1004268608/contratiempo-terzic-berenguer-cae-lesionado.html"
+     ],
+     "motivo": "Lesión moderada en el sóleo de la pierna izquierda"
     }
    ]
   },
@@ -1583,6 +1577,24 @@
     }
    ],
    "Athletic Club": [
+    {
+     "fecha": "2026-12-31T10:39",
+     "medio": "El Correo",
+     "titular": "Nuevo contratiempo en el Athletic: Alex Berenguer sufre una lesión moderada en el sóleo de su pierna izquierda",
+     "enlace": "https://www.elcorreo.com/athletic/nuevo-contratiempo-athletic-alex-berenguer-sufre-lesion-20261231112544-nt.html"
+    },
+    {
+     "fecha": "2026-12-31T10:35",
+     "medio": "Mundo Deportivo",
+     "titular": "Otro contratiempo para Terzic: Berenguer cae lesionado",
+     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261231/1004268608/contratiempo-terzic-berenguer-cae-lesionado.html"
+    },
+    {
+     "fecha": "2026-12-31T10:32",
+     "medio": "Marca",
+     "titular": "Berenguer agrava los problemas en ataque, lesionado del sóleo",
+     "enlace": "https://www.marca.com/futbol/athletic/2026/12/31/berenguer-agrava-problemas-ataque-lesionado-soleo.html"
+    },
     {
      "fecha": "2026-12-31T08:29",
      "medio": "El Correo",
@@ -1612,12 +1624,6 @@
      "medio": "Mundo Deportivo",
      "titular": "Eder García está de regreso en el Athletic: \"Es algo único\"",
      "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261230/1004268341/eder-garcia-regreso-athletic-unico.html"
-    },
-    {
-     "fecha": "2026-12-30T05:55",
-     "medio": "Mundo Deportivo",
-     "titular": "A puerta abierta como principio",
-     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261230/1004268199/puerta-abierta-principio.html"
     }
    ]
   }

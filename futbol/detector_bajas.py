@@ -23,12 +23,14 @@ _BAJA = re.compile(
     r"(?i)\bbaja\b|\bse pierde\b|\bno estar[áa]\b|\bno jugar[áa]\b|\bno llega\b|\bfuera (?:hasta|para|ante|contra|de la (?:lista|convocatoria))\b"
     r"|\blesi[oó]n\b|\blesionad[oa]\b|\brotura\b|\bse rompe\b|\boperad[oa]\b|\bpasar[áa] por el quir[oó]fano\b|\bintervenid[oa]\b"
     r"|\bdescartad[oa]\b|\bdescarta\b|\bsancionad[oa]\b|\bsanci[oó]n\b|\bsuspendid[oa]\b|\bno viaja\b|\bno entra en la (?:lista|convocatoria)\b"
+    r"|\bse lesiona\b|\bse rompi[oó]\b|\bK\.?O\.?\b|\b(?:semanas?|mes|meses) sin (?=(?-i:[A-ZÁÉÍÓÚÑ]))"   # «Casi un mes sin Courtois» (31/12/2026)
     r"|\bse queda fuera\b|\bcausa baja\b|\bsemanas de baja\b|\bmeses de baja\b|\bfractura\b|\bligamento\b|\bmenisco\b")
 # lo que dice lo contrario o deja la baja en el aire
 _NO = re.compile(
     r"(?i)\bduda\b|\bdudas\b|\bpodr[íi]a\b|\bpuede\b|\ben el aire\b|\bvuelve\b|\bregresa\b|\brecupera\b|\brecuperad[oa]\b"
     r"|\balta\b|\bya entrena\b|\bentrena con el grupo\b|\bllega a tiempo\b|\bse salva\b|\bno es grave\b|\bdescarta(?:n|do)? (?:la )?lesi[oó]n\b"
     r"|\bevita\b|\bsusto\b|\bpendiente\b|\b¿|\bse expone\b|\bno descarta\b|\bdescarta\w* (?:una |la )?lesi[oó]n\b"
+    r"|\bdescarta\w* (?:la |el |su |una )?(?:marcha|salida|venta|fichaje|traspaso|cesi[oó]n)\b"
     r"|\btoma el testigo\b|\bsustitut[oa]\b|\breemplaz")
 
 
@@ -114,7 +116,8 @@ def detecta(dias: float = 4, matches: pd.DataFrame | None = None, ahora: pd.Time
                        + " ".join(f"--fuente {u}" for u in enl) + ' --motivo "<lo que diga la fuente>"')
                 out.append({"partido": f"{r.home} - {r.away}", "match_id": r.match_id, "equipo": t, "jugador": j,
                             "enlaces": enl, "medios": len(vistos), "vale": vale, "explicacion": por,
-                            "titulares": [f"{x.source}: {x.title}" for x in xs[:4]], "comando": cmd})
+                            "titulares": [f"{x.source}: {x.title}" for x in xs[:4]], "comando": cmd,
+                            "ultima": str(max(x.date for x in xs))[:10]})
     return sorted(out, key=lambda c: (not c["vale"], -c["medios"], c["partido"]))
 
 

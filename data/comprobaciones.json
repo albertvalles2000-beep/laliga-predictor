@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-31T10:36:13.563982+01:00",
+ "hecho": "2026-12-31T22:06:06.483074+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -77,9 +77,44 @@
    "texto": "Sin confirmar por la prensa reciente (1): Celta B."
   },
   {
-   "nivel": "ok",
+   "nivel": "aviso",
    "donde": "Prepartidos",
-   "texto": "4 turnos programados en las próximas 72 horas."
+   "texto": "Falta programar el prepartido automático del turno de las 03/01 14:00 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Prepartidos",
+   "texto": "Falta programar el prepartido automático del turno de las 03/01 16:15 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Prepartidos",
+   "texto": "Falta programar el prepartido automático del turno de las 03/01 18:30 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Prepartidos",
+   "texto": "Falta programar el prepartido automático del turno de las 03/01 21:00 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Resultados",
+   "texto": "Falta programar el resultado automático del turno de las 03/01 14:00 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Resultados",
+   "texto": "Falta programar el resultado automático del turno de las 03/01 16:15 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Resultados",
+   "texto": "Falta programar el resultado automático del turno de las 03/01 18:30 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Resultados",
+   "texto": "Falta programar el resultado automático del turno de las 03/01 21:00 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
   },
   {
    "nivel": "ok",

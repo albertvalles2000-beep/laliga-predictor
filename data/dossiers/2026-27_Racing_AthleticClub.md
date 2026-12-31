@@ -59,20 +59,22 @@
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Racing': '4-2-3-1', 'Athletic Club': '4-2-3-1'}
 - Racing: Julen Agirrezabala (G), Sergio Canales (AM), Yassir Zabiri (F), Jorge Salinas (RB), Iker Luque (AM-R), Pedro Felipe (CD-R), Iván Martín (RM), Jeanuël Belocian (LB), Matteo Prati (RM), André Almeida (LM), Facundo González (CD-L)
-- Athletic Club: Unai Simón (G), Yuri Berchiche (LB), Aymeric Laporte (CD-L), Nico Williams (AM-L), Oihan Sancet (AM), Hugo Rincón (RB), Robert Navarro (AM-R), Dani Vivian (CD-R), Jesús Areso (RB), Peio Canales (AM), Álex Berenguer (AM-R)
+- Athletic Club: Unai Simón (G), Yuri Berchiche (LB), Aymeric Laporte (CD-L), Nico Williams (AM-L), Oihan Sancet (AM), Hugo Rincón (RB), Robert Navarro (AM-R), Dani Vivian (CD-R), Jesús Areso (RB), Peio Canales (AM), Aitor Paredes (CD-R)
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Racing: Pablo Ramon (https://www.realracingclub.es/noticias/el-racing-vuelve-al-trabajo-tras-sus-vacaciones-navidenas), Pablo García (https://www.realracingclub.es/noticias/el-racing-vuelve-al-trabajo-tras-sus-vacaciones-navidenas), Maguette Gueye (https://www.realracingclub.es/noticias/el-racing-vuelve-al-trabajo-tras-sus-vacaciones-navidenas), Alvaro Mantilla (https://www.futbolfantasy.com/laliga/noticias/153992-parte-medico-oficial-mantilla-se-rompe-el-cruzado-y-tendra-que-pasar-por-quirofano), Iñigo Vicente (https://www.futbolfantasy.com/laliga/noticias/158014-nigo-vicente-se-pierde-el-partido-contra-el-athletic-por-acumulacion-de-tarjetas)
+- Bajas registradas de Racing: Pablo García (https://www.realracingclub.es/noticias/el-racing-vuelve-al-trabajo-tras-sus-vacaciones-navidenas), Andrés Martín (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/), Alvaro Mantilla (https://www.futbolfantasy.com/laliga/noticias/153992-parte-medico-oficial-mantilla-se-rompe-el-cruzado-y-tendra-que-pasar-por-quirofano), Iñigo Vicente (https://www.futbolfantasy.com/laliga/noticias/158014-nigo-vicente-se-pierde-el-partido-contra-el-athletic-por-acumulacion-de-tarjetas)
   · prensa 2026-12-30T13:30 AS: Thiago Pitarch: “Salir cedido era lo mejor para el Real Madrid y para mí” — https://as.com/futbol/thiago-pitarch-salir-cedido-era-lo-mejor-para-el-real-madrid-y-para-mi-f202612-n/
   · prensa 2026-12-30T12:25 Mundo Deportivo: El Racing comenzará 2027 pendiente de recuperar a sus lesionados — https://www.mundodeportivo.com/futbol/racing-santander/20261230/1004268330/racing-comenzara-2027-pendiente-recuperar-lesionados.html
-- Bajas registradas de Athletic Club: Gorka Guruzeta (https://bilbaohiria.com/deportes/lesiones-athletic-delanteros-guruzeta-maroan-lozano-hierro), Unai Egiluz (https://www.futbolfantasy.com/laliga/noticias/157637-egiluz-trabaja-a-pleno-rendimiento-en-la-recta-final-de-su-recuperacion), Beñat Prados (https://www.futbolfantasy.com/laliga/noticias/158308-parte-medico-oficial-de-prados-gerenabarrena-y-ruiz-de-galarreta), Iñigo Ruiz de Galarreta (https://www.futbolfantasy.com/laliga/noticias/158308-parte-medico-oficial-de-prados-gerenabarrena-y-ruiz-de-galarreta), Beñat Gerenabarrena (https://www.futbolfantasy.com/laliga/noticias/158308-parte-medico-oficial-de-prados-gerenabarrena-y-ruiz-de-galarreta), Iñaki Williams (https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf?cb=22e14655)
+- Bajas registradas de Athletic Club: Gorka Guruzeta (https://bilbaohiria.com/deportes/lesiones-athletic-delanteros-guruzeta-maroan-lozano-hierro), Unai Egiluz (https://www.futbolfantasy.com/laliga/noticias/157637-egiluz-trabaja-a-pleno-rendimiento-en-la-recta-final-de-su-recuperacion), Beñat Prados (https://www.futbolfantasy.com/laliga/noticias/158308-parte-medico-oficial-de-prados-gerenabarrena-y-ruiz-de-galarreta), Iñigo Ruiz de Galarreta (https://www.futbolfantasy.com/laliga/noticias/158308-parte-medico-oficial-de-prados-gerenabarrena-y-ruiz-de-galarreta), Beñat Gerenabarrena (https://www.futbolfantasy.com/laliga/noticias/158308-parte-medico-oficial-de-prados-gerenabarrena-y-ruiz-de-galarreta), Iñaki Williams (https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf?cb=22e14655), Álex Berenguer (https://www.elcorreo.com/athletic/nuevo-contratiempo-athletic-alex-berenguer-sufre-lesion-20261231112544-nt.html)
+  · prensa 2026-12-31T10:39 El Correo: Nuevo contratiempo en el Athletic: Alex Berenguer sufre una lesión moderada en el sóleo de su pierna izquierda — https://www.elcorreo.com/athletic/nuevo-contratiempo-athletic-alex-berenguer-sufre-lesion-20261231112544-nt.html
+  · prensa 2026-12-31T10:35 Mundo Deportivo: Otro contratiempo para Terzic: Berenguer cae lesionado — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261231/1004268608/contratiempo-terzic-berenguer-cae-lesionado.html
+  · prensa 2026-12-31T10:32 Marca: Berenguer agrava los problemas en ataque, lesionado del sóleo — https://www.marca.com/futbol/athletic/2026/12/31/berenguer-agrava-problemas-ataque-lesionado-soleo.html
   · prensa 2026-12-31T08:29 El Correo: Los jugadores del Athletic realizan la tradicional visita navideña a los hospitales — https://www.elcorreo.com/athletic/jugadores-athletic-realizan-tradicional-visita-navidena-hospitales-20261231091620-nt.html
   · prensa 2026-12-31T08:00 Mundo Deportivo: El Athletic comunica la baja de la delantera Patri Zugasti — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261231/1004268519/athletic-comunica-baja-delantera-patri-zugasti.html
   · prensa 2026-12-31T06:30 Mundo Deportivo: Eder García se define como futbolista — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261231/1004268459/eder-garcia-define-futbolista.html
   · prensa 2026-12-30T15:20 Marca: Baño de masas para despedir el 2026: 20.000 rojiblancos en San Mamés — https://www.marca.com/futbol/athletic/2026/12/30/bano-masas-despedir-2026-20-000-rojiblancos-san-mames.html
   · prensa 2026-12-30T13:07 Mundo Deportivo: Eder García está de regreso en el Athletic: "Es algo único" — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261230/1004268341/eder-garcia-regreso-athletic-unico.html
-  · prensa 2026-12-30T05:55 Mundo Deportivo: A puerta abierta como principio — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261230/1004268199/puerta-abierta-principio.html
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Racing · sancionados: Iñigo Vicente (ciclo de amarillas (5.ª), titular 100% de los últimos 10) · apercibidos: Yassir Zabiri (4 am.)
@@ -82,12 +84,12 @@
 - Atacan Athletic Club por banda L: Nico Williams 1.5 rec  VS  Jorge Salinas 1.1 com / 0.30 am, Iván Martín 1.0 com / 0.12 am, Matteo Prati 1.1 com / 0.08 am (riesgo tarjeta 0.777)
 - Atacan Racing por banda L: André Almeida 1.7 rec  VS  Hugo Rincón 1.5 com / 0.22 am, Jesús Areso 1.0 com / 0.23 am (riesgo tarjeta 0.77)
 - Atacan Racing por banda R: Iker Luque 1.3 rec, Iván Martín 1.1 rec, Matteo Prati 1.0 rec  VS  Yuri Berchiche 0.9 com / 0.22 am (riesgo tarjeta 0.721)
-- Atacan Athletic Club por banda R: Robert Navarro 1.3 rec, Álex Berenguer 1.3 rec  VS  Jeanuël Belocian 1.2 com / 0.19 am, André Almeida 1.2 com / 0.08 am (riesgo tarjeta 0.709)
+- Atacan Athletic Club por banda R: Robert Navarro 1.3 rec  VS  Jeanuël Belocian 1.2 com / 0.19 am, André Almeida 1.2 com / 0.08 am (riesgo tarjeta 0.347)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido) en la Liga de esta temporada: al escribirlas, «por 90 minutos». El modelo usa las suyas, acercadas a la media del puesto; esas no se escriben.*
 - Racing · amenaza: Yassir Zabiri (3.6 tiros/90, 0.94 goles/90; 13 goles y 50 tiros en 1249 minutos), Iker Luque (2.2 tiros/90, 0.13 goles/90; 1 goles y 17 tiros en 698 minutos), Sergio Canales (2.6 tiros/90, 0.21 goles/90; 3 goles y 36 tiros en 1259 minutos) · provocan faltas: André Almeida (1.8 faltas recibidas/90), Sergio Canales (1.8 faltas recibidas/90) · tarjetas: Facundo González (0.71 amarillas/90), Pedro Felipe (0.41 amarillas/90), Jorge Salinas (0.33 amarillas/90)
-- Athletic Club · amenaza: Nico Williams (3.2 tiros/90, 0.33 goles/90; 4 goles y 39 tiros en 1096 minutos), Oihan Sancet (3.1 tiros/90, 0.27 goles/90; 3 goles y 34 tiros en 1003 minutos), Álex Berenguer (2.5 tiros/90, 0.47 goles/90; 6 goles y 32 tiros en 1158 minutos) · provocan faltas: Hugo Rincón (2.3 faltas recibidas/90), Nico Williams (1.6 faltas recibidas/90) · tarjetas: Jesús Areso (0.32 amarillas/90), Aymeric Laporte (0.14 amarillas/90), Hugo Rincón (0.21 amarillas/90)
+- Athletic Club · amenaza: Nico Williams (3.2 tiros/90, 0.33 goles/90; 4 goles y 39 tiros en 1096 minutos), Oihan Sancet (3.1 tiros/90, 0.27 goles/90; 3 goles y 34 tiros en 1003 minutos), Robert Navarro (2.1 tiros/90, 0.31 goles/90; 3 goles y 20 tiros en 873 minutos) · provocan faltas: Hugo Rincón (2.3 faltas recibidas/90), Nico Williams (1.6 faltas recibidas/90) · tarjetas: Jesús Areso (0.32 amarillas/90), Aitor Paredes (0.22 amarillas/90), Aymeric Laporte (0.14 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
@@ -115,15 +117,15 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 
 ## Noticias de la semana
 - Racing 2026-12-30 ['lesión'] El Racing comenzará 2027 pendiente de recuperar a sus lesionados
+- Racing 2026-12-31 [] José Alberto: "Thiago tiene mucho nivel y lo va a demostrar en el Racing”
+- Racing 2026-12-31 [] Mercado de fichajes de invierno de 2027 en la Liga EA Sports
+- Racing 2026-12-31 [] Los elogios del entrenador del Racing al Athletic: "Mete miedo"
 - Racing 2026-12-31 [] Toca centrarse en el Racing
-- Racing 2026-12-30 [] Los jugadores del Racing reparten regalos a los niños
-- Racing 2026-12-30 [] Thiago Pitarch: «Vengo a darlo todo por el Racing»
-- Racing 2026-12-30 [] Thiago Pitarch: "Mi salida era lo mejor para las dos partes"
+- Athletic Club 2026-12-31 ['lesión'] Nuevo contratiempo en el Athletic: Alex Berenguer sufre una lesión moderada en el sóleo de su pierna izquierda
+- Athletic Club 2026-12-31 ['lesión'] Berenguer agrava los problemas en ataque, lesionado del sóleo
 - Athletic Club 2026-12-26 ['lesión'] Jauregizar, la oportunidad de resurgir entre lesionados
-- Athletic Club 2026-12-31 [] Los jugadores del Athletic realizan la tradicional visita navideña a los hospitales
-- Athletic Club 2026-12-31 [] El Athletic comunica la baja de la delantera Patri Zugasti
-- Athletic Club 2026-12-31 [] Muniain hace un repaso de los entrenadores que tuvo en el Athletic
-- Athletic Club 2026-12-30 [] Los tocados del Athletic siguen al margen del grupo
+- Athletic Club 2026-12-31 [] Mercado de fichajes de invierno de 2027 en la Liga EA Sports
+- Athletic Club 2026-12-31 [] Los elogios del entrenador del Racing al Athletic: "Mete miedo"
 
 ## Lecciones del cuaderno
 - 2026-11-29 · Valencia - Osasuna: Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada; la posesión varía unos ±6 puntos entre partidos y un local suele superar su media en casa (Valencia 54,7 % con umbral 52 %).

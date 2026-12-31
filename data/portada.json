@@ -199,6 +199,76 @@
     0.06268058838322663
    ],
    "otra": 19
+  },
+  {
+   "home": "Alavés",
+   "away": "Real Sociedad",
+   "mid": "2026-27_Alavés_RealSociedad",
+   "sid": "p-2026-27-alaves-realsociedad",
+   "ko": "2027-01-10 14:00:00+01:00",
+   "score": null,
+   "p": [
+    0.42170612494069576,
+    0.2780125655966149,
+    0.30028130946268944
+   ],
+   "otra": 19
+  },
+  {
+   "home": "Espanyol",
+   "away": "Real Betis",
+   "mid": "2026-27_Espanyol_RealBetis",
+   "sid": "p-2026-27-espanyol-realbetis",
+   "ko": "2027-01-10 16:15:00+01:00",
+   "score": null,
+   "p": [
+    0.26153123542783874,
+    0.25349520300883344,
+    0.4849735615633276
+   ],
+   "otra": 19
+  },
+  {
+   "home": "Valencia",
+   "away": "Málaga",
+   "mid": "2026-27_Valencia_Málaga",
+   "sid": "p-2026-27-valencia-malaga",
+   "ko": "2027-01-10 16:15:00+01:00",
+   "score": null,
+   "p": [
+    0.6562529074361755,
+    0.2028653332473223,
+    0.1408817593165022
+   ],
+   "otra": 19
+  },
+  {
+   "home": "Athletic Club",
+   "away": "Villarreal",
+   "mid": "2026-27_AthleticClub_Villarreal",
+   "sid": "p-2026-27-athleticclub-villarreal",
+   "ko": "2027-01-10 18:30:00+01:00",
+   "score": null,
+   "p": [
+    0.36459943929145483,
+    0.23132041737558934,
+    0.4040801433329558
+   ],
+   "otra": 19
+  },
+  {
+   "home": "Osasuna",
+   "away": "Barcelona",
+   "mid": "2026-27_Osasuna_Barcelona",
+   "sid": "p-2026-27-osasuna-barcelona",
+   "ko": "2027-01-10 21:00:00+01:00",
+   "score": null,
+   "p": [
+    0.12137966814983768,
+    0.14633870555772233,
+    0.7322816262924401
+   ],
+   "otra": 19
   }
  ],
  "prev": [
@@ -1919,7 +1989,7 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-31T10:25:31.731563+01:00",
+ "updated": "2026-12-31T21:54:23.629475+01:00",
  "datos": [
   {
    "t": "Barcelona",

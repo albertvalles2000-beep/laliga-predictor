@@ -30,5 +30,39 @@
    "2026-27_Espanyol_Barcelona",
    "2026-27_Granada_Almería"
   ]
+ },
+ "2027-01-03T13:00:00Z": {
+  "tarea": "trig_01VoSZUwvHKpUWjPmpGrHNdM",
+  "lanza": "2027-01-03T14:55:00Z",
+  "partidos": [
+   "2026-27_Villarreal_Sevilla",
+   "2026-27_Córdoba_Andorra"
+  ]
+ },
+ "2027-01-03T15:15:00Z": {
+  "tarea": "trig_01WofzgGcKrE3iRooo7yeqxc",
+  "lanza": "2027-01-03T17:10:00Z",
+  "partidos": [
+   "2026-27_RealMadrid_Getafe",
+   "2026-27_Cádiz_Albacete"
+  ]
+ },
+ "2027-01-03T17:30:00Z": {
+  "tarea": "trig_016BUmMF8DvfGfqGe4eqUYA1",
+  "lanza": "2027-01-03T19:25:00Z",
+  "partidos": [
+   "2026-27_Málaga_Elche",
+   "2026-27_Racing_AthleticClub",
+   "2026-27_LasPalmas_Tenerife",
+   "2026-27_RealOviedo_Castellón"
+  ]
+ },
+ "2027-01-03T20:00:00Z": {
+  "tarea": "trig_01FQD59zodPoBC72CwxjX1dz",
+  "lanza": "2027-01-03T21:55:00Z",
+  "partidos": [
+   "2026-27_CeltadeVigo_Deportivo",
+   "2026-27_Mallorca_SportingGijón"
+  ]
  }
 }

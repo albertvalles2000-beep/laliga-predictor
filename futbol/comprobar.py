@@ -354,6 +354,31 @@ def bajas_al_dia(out: list) -> None:
             out.append(("ok", lg, "Bajas al día: nada que mirar."))
 
 
+def bajas_en_prensa(out: list) -> None:
+    """Bajas que la prensa ya da y no están apuntadas, de los partidos de los próximos seis días (31/12/2026: Courtois,
+    Berenguer y Nacho Vidal cayeron el mismo día y el refresco no decía nada). Cada liga va en su proceso: el detector lee la base de LIGA."""
+    import os
+    import subprocess
+    import sys
+    hace2 = str((pd.Timestamp.now() - pd.Timedelta(days=2)).date())
+    for lg, liga in (("Primera", "1"), ("Segunda", "2")):
+        try:
+            r = subprocess.run([sys.executable, "-c", "import json; from futbol import detector_bajas as D; print(json.dumps(D.detecta(6), default=str))"],
+                               cwd=ROOT, env={**os.environ, "LIGA": liga}, capture_output=True, text=True, timeout=180, check=True)
+            casos = json.loads(r.stdout.strip().splitlines()[-1])
+        except (subprocess.SubprocessError, ValueError, IndexError) as e:
+            out.append(("aviso", lg, f"Bajas en la prensa sin mirar: el detector ha fallado ({type(e).__name__})."))
+            continue
+        pasan = [f"{x['equipo']} · {x['jugador']}" for x in casos if x["vale"]]
+        resto = [f"{x['equipo']} · {x['jugador']} ({x['medios']} {'medio' if x['medios'] == 1 else 'medios'})" for x in casos
+                 if not x["vale"] and x.get("ultima", "") >= hace2]
+        if pasan or resto:
+            partes = ([f"por apuntar: {'; '.join(pasan[:12])}"] if pasan else []) + ([f"por contrastar: {'; '.join(resto[:12])}"] if resto else [])
+            out.append(("aviso", lg, f"Bajas en la prensa {'. '.join(partes)}. Mira `python -m futbol{' --liga 2' if liga == '2' else ''} detector-bajas`."))
+        else:
+            out.append(("ok", lg, "Bajas en la prensa: ninguna sin apuntar."))
+
+
 def fichajes_al_dia(out: list) -> None:
     """Fichajes que la prensa ya da en tres medios (o un club en su web) y no están apuntados (22/12/2026)."""
     from . import detector_fichajes
@@ -539,7 +564,7 @@ def sincronia(out: list) -> None:
 
 def run(verbose: bool = True) -> list:
     out: list = []
-    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, bajas_repetidas, bajas_al_dia, fichajes_al_dia, tarjetas, entrenadores_lista, convocatorias, prepartidos_programados, apuestas_coherentes, combinadas_sin_handicap, nombres_partidos, cronicas_al_dia, sincronia):
+    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, bajas_repetidas, bajas_al_dia, bajas_en_prensa, fichajes_al_dia, tarjetas, entrenadores_lista, convocatorias, prepartidos_programados, apuestas_coherentes, combinadas_sin_handicap, nombres_partidos, cronicas_al_dia, sincronia):
         try:
             f(out)
         except Exception as ex:

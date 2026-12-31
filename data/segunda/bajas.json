@@ -540,5 +540,19 @@
     "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J19.pdf?cb=0bf38da5",
     "motivo": "Sancionado por acumulación de amarillas",
     "hasta": "2027-01-03"
+  },
+  {
+    "equipo": "Real Oviedo",
+    "jugador": "Nacho Vidal",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-31",
+    "fuente": "https://as.com/futbol/segunda/nacho-vidal-lesionado-en-el-oviedo-f202612-n/",
+    "fuentes": [
+      "https://as.com/futbol/segunda/nacho-vidal-lesionado-en-el-oviedo-f202612-n/",
+      "https://www.elcomercio.es/real-oviedo/lateral-real-oviedo-nacho-vidal-cierra-ano-20261231125319-nt.html",
+      "https://www.marca.com/futbol/oviedo/2026/12/31/baja-nacho-vidal-altera-planes-raul.html"
+    ],
+    "motivo": "Lesión muscular en el aductor derecho"
   }
 ]
