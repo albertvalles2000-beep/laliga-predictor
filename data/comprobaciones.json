@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-31T22:33:58.633479+01:00",
+ "hecho": "2026-12-31T23:10:44.713578+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -132,19 +132,9 @@
    "texto": "Las cifras de las 8 crónicas con registro son las de ahora."
   },
   {
-   "nivel": "error",
+   "nivel": "ok",
    "donde": "Primera",
-   "texto": "Sincronía: Celta de Vigo-Deportivo (Celta de Vigo) · bajas: «alvaro nunez, borja iglesias, carl starfelt, iago aspas, sebastian caceres» en Primera: bloque Bajas de la ficha, Primera: historias (bajas), Interno: bloque Bajas de la ficha, Interno: historias (bajas); «borja iglesias, carl starfelt, iago aspas» en Primera: ficha de equipo, Interno: ficha de equipo."
-  },
-  {
-   "nivel": "error",
-   "donde": "Primera",
-   "texto": "Sincronía: Racing-Athletic Club (Athletic Club) · bajas: «alex berenguer, benat gerenabarrena, benat prados, gorka guruzeta, inaki williams, inigo ruiz de galarreta, unai egiluz» en Primera: bloque Bajas de la ficha, Interno: bloque Bajas de la ficha, Primera: ficha de equipo, Interno: ficha de equipo; «benat gerenabarrena, benat prados, gorka guruzeta, inaki williams, inigo ruiz de galarreta, unai egiluz» en Primera: historias (bajas), Interno: historias (bajas)."
-  },
-  {
-   "nivel": "error",
-   "donde": "Primera",
-   "texto": "Sincronía: Racing-Athletic Club (Racing) · bajas: «alvaro mantilla, andres martin, inigo vicente, maguette gueye, pablo garcia, pablo ramon» en Primera: bloque Bajas de la ficha, Primera: historias (bajas), Interno: bloque Bajas de la ficha, Interno: historias (bajas); «alvaro mantilla, andres martin, inigo vicente, pablo garcia» en Primera: ficha de equipo, Interno: ficha de equipo."
+   "texto": "Sincronía: 1420 datos iguales en todos los sitios donde salen."
   },
   {
    "nivel": "ok",

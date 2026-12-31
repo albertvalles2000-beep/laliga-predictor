@@ -564,7 +564,7 @@ def lee_ficha(o: Obs, s, sid, pag):
         for caja in cajas:
             filas = _q(caja, "li" if cls else "div", fila_c)
             hay[_equipo_de(caja)] = [_t(f.find(".//b")) for f in filas if f.find(".//b") is not None]
-            if not cls and re.search(r"\bY \d+ más\b", _t(caja)):   # las historias enseñan seis y «Y 1 más»: no es la lista entera
+            if not cls and re.search(r"Y \d+ más\b", _t(caja)):   # las historias enseñan seis y «Y 1 más»: no es la lista entera
                 hay[_equipo_de(caja)] = None
         if cls or cajas:
             for eq in eqs:
