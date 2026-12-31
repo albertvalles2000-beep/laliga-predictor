@@ -2,9 +2,9 @@
 Árbitro: pendiente · DERBI
 
 ## Modelo y mercado
-- 1X2 final: 28% / 20% / 52% · solo modelo (sin cuotas): 24% / 18% / 58%
-- +2,5: 60% · ambos marcan: 61%
-- Córners esperados [4.67003588952765, 7.261765173889954] · tarjetas [2.6372023181284354, 2.372594141029292] · faltas totales 23.47938089389871 · tiros [13.17544265660408, 15.868583656827]
+- 1X2 final: 26% / 20% / 54% · solo modelo (sin cuotas): 24% / 19% / 58%
+- +2,5: 61% · ambos marcan: 61%
+- Córners esperados [4.672547672719034, 7.296933951523282] · tarjetas [2.7676584916290423, 2.538276677309298] · faltas totales 24.909679462545984 · tiros [13.166394333828132, 15.81313426783612]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -42,19 +42,19 @@
 - **Según el marcador** (tiros por 90 / concedidos por 90): ganando 10,2/14,8, empatando 16,4/8,8, perdiendo 17,3/8,6
 - **Goles frente a xG** en sus 19 partidos con narración: marcados −3,0, encajados +2,6 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Dónde se decide (cruces)
-- [Balón parado] El Athletic debería forzar más córners de lo normal. Se le esperan unos 7 córners, y la media de los equipos que juegan fuera es 4,3. Saca 6 por partido y el Racing concede 8. (fuerza 0,74)
+- [Balón parado] El Athletic debería forzar más córners de lo normal. Se le esperan unos 7 córners, y la media de los equipos que juegan fuera es 4,3. Saca 6 por partido y el Racing concede 8. (fuerza 0,75)
 - [Ataque organizado] El Athletic debería rematar de cabeza más de lo normal. Se le esperan 2,6 remates de cabeza, y la media de los equipos que juegan fuera es 1,8. Remata de cabeza 3 veces por partido y el Racing concede 3,5. (fuerza 0,67)
 - [Balón parado] El Athletic debería tirar más a balón parado de lo normal. Se le esperan 2,2 tiros a balón parado, y la media de los equipos que juegan fuera es 1,5. Tira 3,1 veces por partido a balón parado y el Racing concede 3. (fuerza 0,63)
 - [Defensa organizada] El Athletic presiona arriba: el 78 % de sus faltas las hace en campo rival. El Racing acierta el 82 % de sus pases. (fuerza 0,58)
 ### Guion
-- Arranque: posesión esperada de Racing ~46 %; tiros esperados Racing 13,2 · Athletic Club 16,3.
-- Marca primero el Racing (39 %): Ni así está hecho: el Athletic empata o remonta casi la mitad de las veces (54 %). Por delante, el Racing suele echarse atrás y genera un 21 % menos de peligro. El Athletic aprieta cuando pierde y genera un 19 % más de peligro.
-- Marca primero el Athletic (57 %): Tendría mucho ganado (el Athletic gana 7 de cada 10 veces), pero el Racing empata o remonta en el 29 % de los casos.
-- Sin goles (4 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 58 % de los casos.
+- Arranque: posesión esperada de Racing ~45 %; tiros esperados Racing 13,2 · Athletic Club 16,2.
+- Marca primero el Racing (37 %): Ni con el gol a favor sería favorito: el Athletic empata o remonta en el 57 % de los casos. Por delante, el Racing suele echarse atrás y genera un 21 % menos de peligro. El Athletic aprieta cuando pierde y genera un 19 % más de peligro.
+- Marca primero el Athletic (59 %): Tendría mucho ganado (el Athletic gana 7 de cada 10 veces), pero el Racing empata o remonta en el 28 % de los casos.
+- Sin goles (4 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 59 % de los casos.
 - Qué vigilar: Córners del Athletic: tres o más al descanso; Remates de cabeza del Athletic: uno o más al descanso; Tiros a balón parado del Athletic: uno o más al descanso.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Racing: tiros_cabeza_local: media 1,8 · ≥1: 80 % · ≥2: 52 % · ≥3: 29 % | tiros_balon_parado_local: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 24 % | tiros_contraataque_local: media 0,8 · ≥1: 53 % · ≥2: 18 % · ≥3: 4 % | corners_local: media 4,7 · ≥2: 91 % · ≥4: 64 % · ≥6: 34 % | tiros_local: media 13,2 · ≥11: 68 % · ≥13: 52 % · ≥15: 36 % | xg_local: 1,35
-- Athletic Club: tiros_cabeza_visitante: media 2,6 · ≥1: 88 % · ≥2: 67 % · ≥3: 45 % | tiros_balon_parado_visitante: media 2,2 · ≥1: 87 % · ≥2: 63 % · ≥3: 38 % | tiros_contraataque_visitante: media 0,5 · ≥1: 40 % · ≥2: 9 % · ≥3: 2 % | corners_visitante: media 6,9 · ≥4: 85 % · ≥6: 63 % · ≥8: 39 % | tiros_visitante: media 16,3 · ≥14: 66 % · ≥16: 52 % · ≥18: 38 % | xg_visitante: 2,04
+- Athletic Club: tiros_cabeza_visitante: media 2,6 · ≥1: 88 % · ≥2: 67 % · ≥3: 45 % | tiros_balon_parado_visitante: media 2,2 · ≥1: 87 % · ≥2: 63 % · ≥3: 38 % | tiros_contraataque_visitante: media 0,5 · ≥1: 40 % · ≥2: 9 % · ≥3: 2 % | corners_visitante: media 7,0 · ≥4: 85 % · ≥6: 63 % · ≥8: 39 % | tiros_visitante: media 16,2 · ≥14: 65 % · ≥16: 51 % · ≥18: 38 % | xg_visitante: 2,04
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Racing': '4-2-3-1', 'Athletic Club': '4-2-3-1'}
@@ -63,8 +63,16 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Racing: Pablo Ramon (https://www.marca.com/futbol/racing-santander/2026/12/09/pablo-ramon-baja-racing-hastra-2027.html), Pablo García (https://www.marca.com/futbol/racing-santander/2026/12/03/pablo-garcia-volvera-jugar-2027.html), Andrés Martín (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/), Maguette Gueye (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/), Alvaro Mantilla (https://www.futbolfantasy.com/laliga/noticias/153992-parte-medico-oficial-mantilla-se-rompe-el-cruzado-y-tendra-que-pasar-por-quirofano), Iñigo Vicente (https://www.futbolfantasy.com/laliga/noticias/158014-nigo-vicente-se-pierde-el-partido-contra-el-athletic-por-acumulacion-de-tarjetas)
-- Bajas registradas de Athletic Club: Gorka Guruzeta (https://bilbaohiria.com/deportes/lesiones-athletic-delanteros-guruzeta-maroan-lozano-hierro), Yeray Álvarez (https://www.elcorreo.com/athletic/yeray-dice-adios-2026-lesion-muscular-20261215122628-nt.html), Unai Egiluz (https://www.futbolfantasy.com/laliga/noticias/157637-egiluz-trabaja-a-pleno-rendimiento-en-la-recta-final-de-su-recuperacion), Beñat Prados (https://www.futbolfantasy.com/laliga/noticias/158308-parte-medico-oficial-de-prados-gerenabarrena-y-ruiz-de-galarreta), Iñigo Ruiz de Galarreta (https://www.futbolfantasy.com/laliga/noticias/158308-parte-medico-oficial-de-prados-gerenabarrena-y-ruiz-de-galarreta), Beñat Gerenabarrena (https://www.futbolfantasy.com/laliga/noticias/158308-parte-medico-oficial-de-prados-gerenabarrena-y-ruiz-de-galarreta), Iñaki Williams (https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf?cb=22e14655)
+- Bajas registradas de Racing: Pablo Ramon (https://www.realracingclub.es/noticias/el-racing-vuelve-al-trabajo-tras-sus-vacaciones-navidenas), Pablo García (https://www.realracingclub.es/noticias/el-racing-vuelve-al-trabajo-tras-sus-vacaciones-navidenas), Maguette Gueye (https://www.realracingclub.es/noticias/el-racing-vuelve-al-trabajo-tras-sus-vacaciones-navidenas), Alvaro Mantilla (https://www.futbolfantasy.com/laliga/noticias/153992-parte-medico-oficial-mantilla-se-rompe-el-cruzado-y-tendra-que-pasar-por-quirofano), Iñigo Vicente (https://www.futbolfantasy.com/laliga/noticias/158014-nigo-vicente-se-pierde-el-partido-contra-el-athletic-por-acumulacion-de-tarjetas)
+  · prensa 2026-12-30T13:30 AS: Thiago Pitarch: “Salir cedido era lo mejor para el Real Madrid y para mí” — https://as.com/futbol/thiago-pitarch-salir-cedido-era-lo-mejor-para-el-real-madrid-y-para-mi-f202612-n/
+  · prensa 2026-12-30T12:25 Mundo Deportivo: El Racing comenzará 2027 pendiente de recuperar a sus lesionados — https://www.mundodeportivo.com/futbol/racing-santander/20261230/1004268330/racing-comenzara-2027-pendiente-recuperar-lesionados.html
+- Bajas registradas de Athletic Club: Gorka Guruzeta (https://bilbaohiria.com/deportes/lesiones-athletic-delanteros-guruzeta-maroan-lozano-hierro), Unai Egiluz (https://www.futbolfantasy.com/laliga/noticias/157637-egiluz-trabaja-a-pleno-rendimiento-en-la-recta-final-de-su-recuperacion), Beñat Prados (https://www.futbolfantasy.com/laliga/noticias/158308-parte-medico-oficial-de-prados-gerenabarrena-y-ruiz-de-galarreta), Iñigo Ruiz de Galarreta (https://www.futbolfantasy.com/laliga/noticias/158308-parte-medico-oficial-de-prados-gerenabarrena-y-ruiz-de-galarreta), Beñat Gerenabarrena (https://www.futbolfantasy.com/laliga/noticias/158308-parte-medico-oficial-de-prados-gerenabarrena-y-ruiz-de-galarreta), Iñaki Williams (https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf?cb=22e14655)
+  · prensa 2026-12-31T08:29 El Correo: Los jugadores del Athletic realizan la tradicional visita navideña a los hospitales — https://www.elcorreo.com/athletic/jugadores-athletic-realizan-tradicional-visita-navidena-hospitales-20261231091620-nt.html
+  · prensa 2026-12-31T08:00 Mundo Deportivo: El Athletic comunica la baja de la delantera Patri Zugasti — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261231/1004268519/athletic-comunica-baja-delantera-patri-zugasti.html
+  · prensa 2026-12-31T06:30 Mundo Deportivo: Eder García se define como futbolista — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261231/1004268459/eder-garcia-define-futbolista.html
+  · prensa 2026-12-30T15:20 Marca: Baño de masas para despedir el 2026: 20.000 rojiblancos en San Mamés — https://www.marca.com/futbol/athletic/2026/12/30/bano-masas-despedir-2026-20-000-rojiblancos-san-mames.html
+  · prensa 2026-12-30T13:07 Mundo Deportivo: Eder García está de regreso en el Athletic: "Es algo único" — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261230/1004268341/eder-garcia-regreso-athletic-unico.html
+  · prensa 2026-12-30T05:55 Mundo Deportivo: A puerta abierta como principio — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261230/1004268199/puerta-abierta-principio.html
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Racing · sancionados: Iñigo Vicente (ciclo de amarillas (5.ª), titular 100% de los últimos 10) · apercibidos: Yassir Zabiri (4 am.)
@@ -77,45 +85,45 @@
 - Atacan Athletic Club por banda R: Robert Navarro 1.3 rec, Álex Berenguer 1.3 rec  VS  Jeanuël Belocian 1.2 com / 0.19 am, André Almeida 1.2 com / 0.08 am (riesgo tarjeta 0.709)
 
 ## Jugadores clave
-*Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Racing · amenaza: Yassir Zabiri (3.3 tiros/90, 0.74 goles/90), Iker Luque (2.4 tiros/90, 0.27 goles/90), Sergio Canales (1.7 tiros/90, 0.17 goles/90) · provocan faltas: André Almeida (1.7 faltas recibidas/90), Sergio Canales (1.3 faltas recibidas/90) · tarjetas: Facundo González (0.45 amarillas/90), Pedro Felipe (0.34 amarillas/90), Jorge Salinas (0.30 amarillas/90)
-- Athletic Club · amenaza: Nico Williams (2.5 tiros/90, 0.27 goles/90), Oihan Sancet (2.3 tiros/90, 0.32 goles/90), Álex Berenguer (2.1 tiros/90, 0.25 goles/90) · provocan faltas: Hugo Rincón (2.2 faltas recibidas/90), Nico Williams (1.5 faltas recibidas/90) · tarjetas: Jesús Areso (0.23 amarillas/90), Aymeric Laporte (0.22 amarillas/90), Hugo Rincón (0.22 amarillas/90)
+*Todas las cifras son por 90 minutos jugados (no por partido) en la Liga de esta temporada: al escribirlas, «por 90 minutos». El modelo usa las suyas, acercadas a la media del puesto; esas no se escriben.*
+- Racing · amenaza: Yassir Zabiri (3.6 tiros/90, 0.94 goles/90; 13 goles y 50 tiros en 1249 minutos), Iker Luque (2.2 tiros/90, 0.13 goles/90; 1 goles y 17 tiros en 698 minutos), Sergio Canales (2.6 tiros/90, 0.21 goles/90; 3 goles y 36 tiros en 1259 minutos) · provocan faltas: André Almeida (1.8 faltas recibidas/90), Sergio Canales (1.8 faltas recibidas/90) · tarjetas: Facundo González (0.71 amarillas/90), Pedro Felipe (0.41 amarillas/90), Jorge Salinas (0.33 amarillas/90)
+- Athletic Club · amenaza: Nico Williams (3.2 tiros/90, 0.33 goles/90; 4 goles y 39 tiros en 1096 minutos), Oihan Sancet (3.1 tiros/90, 0.27 goles/90; 3 goles y 34 tiros en 1003 minutos), Álex Berenguer (2.5 tiros/90, 0.47 goles/90; 6 goles y 32 tiros en 1158 minutos) · provocan faltas: Hugo Rincón (2.3 faltas recibidas/90), Nico Williams (1.6 faltas recibidas/90) · tarjetas: Jesús Areso (0.32 amarillas/90), Aymeric Laporte (0.14 amarillas/90), Hugo Rincón (0.21 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 1.8 · ≥1: 83% · ≥2: 54% · ≥3: 27% · ≥4: 11% · ≥5: 4% · ≥6: 1%
-- goles_total: media 3.0 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 36% · ≥5: 19% · ≥6: 9%
-- goles_1a_parte: media 1.3 · ≥1: 74% · ≥2: 39% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 13.2 · ≥9: 87% · ≥11: 72% · ≥13: 54% · ≥15: 35% · ≥17: 21% · ≥19: 11%
-- tiros_visitante: media 15.9 · ≥11: 86% · ≥13: 73% · ≥15: 58% · ≥17: 42% · ≥19: 28% · ≥21: 18%
+- goles_local: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 1.9 · ≥1: 84% · ≥2: 55% · ≥3: 29% · ≥4: 12% · ≥5: 4% · ≥6: 1%
+- goles_total: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 37% · ≥5: 20% · ≥6: 9%
+- goles_1a_parte: media 1.4 · ≥1: 74% · ≥2: 39% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 13.2 · ≥9: 87% · ≥11: 72% · ≥13: 53% · ≥15: 35% · ≥17: 21% · ≥19: 11%
+- tiros_visitante: media 15.8 · ≥11: 85% · ≥13: 73% · ≥15: 57% · ≥17: 42% · ≥19: 28% · ≥21: 18%
 - tiros_puerta_local: media 4.6 · ≥2: 94% · ≥3: 83% · ≥4: 67% · ≥5: 49% · ≥6: 32% · ≥7: 19%
 - tiros_puerta_visitante: media 5.6 · ≥3: 91% · ≥4: 80% · ≥5: 65% · ≥6: 49% · ≥7: 34% · ≥8: 22%
 - corners_local: media 4.7 · ≥2: 92% · ≥3: 81% · ≥4: 65% · ≥5: 48% · ≥6: 33% · ≥7: 21%
-- corners_visitante: media 7.3 · ≥5: 79% · ≥6: 68% · ≥7: 55% · ≥8: 43% · ≥9: 32% · ≥10: 23%
-- corners_total: media 11.9 · ≥9: 79% · ≥10: 71% · ≥11: 61% · ≥12: 51% · ≥13: 42% · ≥14: 33%
-- tarjetas_local: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%
-- tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 42% · ≥4: 22% · ≥5: 9% · ≥6: 3%
-- tarjetas_total: media 5.0 · ≥3: 88% · ≥4: 74% · ≥5: 56% · ≥6: 39% · ≥7: 24% · ≥8: 13%
-- faltas_total: media 23.5 · ≥19: 83% · ≥21: 70% · ≥23: 56% · ≥25: 41% · ≥27: 27% · ≥29: 17%
-- posesion_local: media 44.2 · ≥34: 90% · ≥39: 75% · ≥44: 53% · ≥49: 30% · ≥54: 13% · ≥59: 4%
+- corners_visitante: media 7.3 · ≥5: 79% · ≥6: 68% · ≥7: 56% · ≥8: 44% · ≥9: 33% · ≥10: 23%
+- corners_total: media 12.0 · ≥9: 80% · ≥10: 71% · ≥11: 61% · ≥12: 52% · ≥13: 42% · ≥14: 33%
+- tarjetas_local: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 15% · ≥6: 6%
+- tarjetas_visitante: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 11% · ≥6: 4%
+- tarjetas_total: media 5.3 · ≥3: 90% · ≥4: 78% · ≥5: 61% · ≥6: 44% · ≥7: 28% · ≥8: 17%
+- faltas_total: media 24.9 · ≥20: 84% · ≥22: 72% · ≥24: 58% · ≥26: 44% · ≥28: 31% · ≥30: 20%
+- posesion_local: media 44.1 · ≥34: 90% · ≥39: 75% · ≥44: 53% · ≥49: 30% · ≥54: 13% · ≥59: 4%
 - ambos_marcan: 61%
-- resultado: 1 28% · X 20% · 2 52%
+- resultado: 1 26% · X 20% · 2 54%
 
 ## Cara a cara
 - 2010-03-29 Athletic Club 4-3 Racing | 2011-01-15 Athletic Club 2-1 Racing | 2011-05-21 Racing 1-2 Athletic Club | 2011-12-11 Athletic Club 1-1 Racing | 2012-04-22 Racing 0-1 Athletic Club | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
-- Racing 2026-12-28 [] El Racing quiere a Thiago Pitarch, pero el Madrid aún no ha dado luz verde a su salida
-- Racing 2026-12-27 [] El madridista Thiago Pitarch, cerca del Racing
-- Racing 2026-12-27 [] La emotiva despedida con la que Arana dice adiós al Racing: «Me llevo el mejor momento de mi vida»
-- Racing 2026-12-27 [] Arana pone fin a su etapa en el Racing y ficha por el Oviedo
-- Racing 2026-12-27 [] Thiago Pitarch, cerca de irse cedido al Racing
+- Racing 2026-12-30 ['lesión'] El Racing comenzará 2027 pendiente de recuperar a sus lesionados
+- Racing 2026-12-31 [] Toca centrarse en el Racing
+- Racing 2026-12-30 [] Los jugadores del Racing reparten regalos a los niños
+- Racing 2026-12-30 [] Thiago Pitarch: «Vengo a darlo todo por el Racing»
+- Racing 2026-12-30 [] Thiago Pitarch: "Mi salida era lo mejor para las dos partes"
 - Athletic Club 2026-12-26 ['lesión'] Jauregizar, la oportunidad de resurgir entre lesionados
-- Athletic Club 2026-12-23 ['crisis'] La 'crisis de los cruzados' golpea a LaLiga
-- Athletic Club 2026-12-23 ['sanción'] Iñaki Williams se pierde el primer partido del Athletic de 2027 por sanción
-- Athletic Club 2026-12-22 ['lesión'] Gerenabarrena libra la rotura, pero estará de 3 a 5 semanas de baja
-- Athletic Club 2026-12-22 ['lesión'] Prados se rompe el cruzado de la rodilla derecha 15 meses después de sufrir la misma lesión en la izquierda
+- Athletic Club 2026-12-31 [] Los jugadores del Athletic realizan la tradicional visita navideña a los hospitales
+- Athletic Club 2026-12-31 [] El Athletic comunica la baja de la delantera Patri Zugasti
+- Athletic Club 2026-12-31 [] Muniain hace un repaso de los entrenadores que tuvo en el Athletic
+- Athletic Club 2026-12-30 [] Los tocados del Athletic siguen al margen del grupo
 
 ## Lecciones del cuaderno
 - 2026-11-29 · Valencia - Osasuna: Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada; la posesión varía unos ±6 puntos entre partidos y un local suele superar su media en casa (Valencia 54,7 % con umbral 52 %).
