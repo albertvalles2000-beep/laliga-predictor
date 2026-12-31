@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-28T09:59+01:00",
+ "hecho": "2026-12-31T09:45+01:00",
  "ajustes": [
   {
    "equipo": "Sevilla",
@@ -214,16 +214,6 @@
    "jornada": 16,
    "motivo": "El acta de la jornada 16 recoge una amonestación que ESPN no apunta",
    "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf"
-  },
-  {
-   "equipo": "Espanyol",
-   "jugador": "Marcos Fernández",
-   "fecha": "2026-12-19",
-   "ajuste": 1,
-   "auto": true,
-   "jornada": 17,
-   "motivo": "El acta de la jornada 17 recoge una amonestación que ESPN no apunta",
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf"
   }
  ],
  "dudas": [
