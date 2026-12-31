@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.5521009619352516,
-   0.2153416049835311,
-   0.23255743308121743
+   0.5560800107298286,
+   0.2145507060044336,
+   0.22936928326573763
   ],
-  "mas_2_5": 0.6451787740236212,
-  "ambos_marcan": 0.6448135517901431,
+  "mas_2_5": 0.6451983130328062,
+  "ambos_marcan": 0.6434491514796802,
   "corners_esperados": [
-   6.504898919773105,
-   3.707189589307885
+   6.5555546019781525,
+   3.7000167550603935
   ],
   "tarjetas_esperadas": [
-   2.4824066216923253,
-   3.3897627459357764
+   2.552260551968315,
+   3.3169470054261416
   ],
-  "faltas_esperadas_total": 28.61299619281493,
+  "faltas_esperadas_total": 28.726776997172728,
   "tiros_esperados": [
-   16.300329571223344,
-   11.22888518907033
+   15.69369718363977,
+   11.196405132508383
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.5528638628391631,
-   0.22359153825009356,
-   0.2235445989107434
+   0.5566663562830279,
+   0.22328931124575857,
+   0.22004433247121355
   ]
  },
  "mercado": {
@@ -178,7 +178,7 @@
   },
   "Andorra": {
    "propio": {
-    "possessionPct": 51.879,
+    "possessionPct": 51.864,
     "totalPasses": 416.959,
     "pass_acc": 0.833,
     "totalCrosses": 0.001,
@@ -192,9 +192,9 @@
     "offsides": 2.445
    },
    "concede": {
-    "possessionPct": 48.121,
-    "totalPasses": 392.944,
-    "pass_acc": 0.783,
+    "possessionPct": 48.136,
+    "totalPasses": 393.239,
+    "pass_acc": 0.784,
     "totalCrosses": 0.001,
     "long_share": 0.027,
     "totalTackles": 14.678,
@@ -202,24 +202,24 @@
     "interceptions": 0.0,
     "foulsCommitted": 11.54,
     "wonCorners": 5.208,
-    "totalShots": 11.434,
+    "totalShots": 11.729,
     "offsides": 1.479
    }
   }
  },
  "estilo_media_liga": {
   "possessionPct": 49.012,
-  "totalPasses": 301.117,
+  "totalPasses": 301.165,
   "pass_acc": 0.799,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.498,
-  "totalClearance": 15.963,
+  "totalTackles": 11.51,
+  "totalClearance": 15.967,
   "interceptions": null,
   "foulsCommitted": 13.649,
   "wonCorners": 4.713,
-  "totalShots": 12.381,
-  "offsides": 1.424
+  "totalShots": 12.384,
+  "offsides": 1.429
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -270,20 +270,6 @@
     "shotsOnTarget": 0.89,
     "totalGoals": 0.262,
     "goalAssists": 0.241
-   },
-   {
-    "jugador": "Eder García",
-    "pos": "RM",
-    "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 1194,
-    "foulsCommitted": 1.378,
-    "foulsSuffered": 1.354,
-    "yellowCards": 0.26,
-    "totalShots": 1.629,
-    "shotsOnTarget": 0.64,
-    "totalGoals": 0.269,
-    "goalAssists": 0.17
    },
    {
     "jugador": "Adnane Ghailan",
@@ -382,6 +368,20 @@
     "shotsOnTarget": 0.044,
     "totalGoals": 0.033,
     "goalAssists": 0.023
+   },
+   {
+    "jugador": "Juan Gutiérrez",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 4181,
+    "foulsCommitted": 1.375,
+    "foulsSuffered": 0.509,
+    "yellowCards": 0.326,
+    "totalShots": 0.484,
+    "shotsOnTarget": 0.112,
+    "totalGoals": 0.003,
+    "goalAssists": 0.049
    }
   ],
   "Andorra": [
@@ -697,20 +697,6 @@
    "banda_ataque": "R",
    "atacantes": [
     {
-     "jugador": "Eder García",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 1194,
-     "foulsCommitted": 1.378,
-     "foulsSuffered": 1.354,
-     "yellowCards": 0.26,
-     "totalShots": 1.629,
-     "shotsOnTarget": 0.64,
-     "totalGoals": 0.269,
-     "goalAssists": 0.17
-    },
-    {
      "jugador": "Cristian Carracedo",
      "pos": "RF",
      "grupo": "DEL",
@@ -741,46 +727,8 @@
      "goalAssists": 0.098
     }
    ],
-   "intensidad_faltas": 2.582,
-   "riesgo_tarjeta": 0.418
-  },
-  {
-   "atacan": "away",
-   "banda_ataque": "L",
-   "atacantes": [
-    {
-     "jugador": "Moró Sidibe",
-     "pos": "AM-L",
-     "grupo": "DEL",
-     "banda": "L",
-     "minutos_ponderados": 1184,
-     "foulsCommitted": 1.851,
-     "foulsSuffered": 0.791,
-     "yellowCards": 0.253,
-     "totalShots": 2.017,
-     "shotsOnTarget": 0.706,
-     "totalGoals": 0.227,
-     "goalAssists": 0.227
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Eder García",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 1194,
-     "foulsCommitted": 1.378,
-     "foulsSuffered": 1.354,
-     "yellowCards": 0.26,
-     "totalShots": 1.629,
-     "shotsOnTarget": 0.64,
-     "totalGoals": 0.269,
-     "goalAssists": 0.17
-    }
-   ],
-   "intensidad_faltas": 1.091,
-   "riesgo_tarjeta": 0.206
+   "intensidad_faltas": 1.31,
+   "riesgo_tarjeta": 0.212
   }
  ],
  "jugadores_clave": {
@@ -798,7 +746,22 @@
      "totalShots": 3.086,
      "shotsOnTarget": 1.237,
      "totalGoals": 0.539,
-     "goalAssists": 0.223
+     "goalAssists": 0.223,
+     "real": {
+      "totalShots": 52,
+      "totalGoals": 10,
+      "foulsSuffered": 23,
+      "foulsCommitted": 26,
+      "yellowCards": 4,
+      "minutes": 1348
+     },
+     "real90": {
+      "totalShots": 3.472,
+      "totalGoals": 0.668,
+      "foulsSuffered": 1.536,
+      "foulsCommitted": 1.736,
+      "yellowCards": 0.267
+     }
     },
     {
      "jugador": "Diego Bri",
@@ -812,7 +775,22 @@
      "totalShots": 2.173,
      "shotsOnTarget": 0.89,
      "totalGoals": 0.262,
-     "goalAssists": 0.241
+     "goalAssists": 0.241,
+     "real": {
+      "totalShots": 36,
+      "totalGoals": 4,
+      "foulsSuffered": 27,
+      "foulsCommitted": 32,
+      "yellowCards": 4,
+      "minutes": 1235
+     },
+     "real90": {
+      "totalShots": 2.623,
+      "totalGoals": 0.291,
+      "foulsSuffered": 1.968,
+      "foulsCommitted": 2.332,
+      "yellowCards": 0.291
+     }
     },
     {
      "jugador": "Adnane Ghailan",
@@ -826,7 +804,22 @@
      "totalShots": 1.874,
      "shotsOnTarget": 0.473,
      "totalGoals": 0.194,
-     "goalAssists": 0.189
+     "goalAssists": 0.189,
+     "real": {
+      "totalShots": 29,
+      "totalGoals": 3,
+      "foulsSuffered": 8,
+      "foulsCommitted": 31,
+      "yellowCards": 3,
+      "minutes": 1217
+     },
+     "real90": {
+      "totalShots": 2.145,
+      "totalGoals": 0.222,
+      "foulsSuffered": 0.592,
+      "foulsCommitted": 2.293,
+      "yellowCards": 0.222
+     }
     }
    ],
    "provocan_faltas": [
@@ -842,7 +835,22 @@
      "totalShots": 2.173,
      "shotsOnTarget": 0.89,
      "totalGoals": 0.262,
-     "goalAssists": 0.241
+     "goalAssists": 0.241,
+     "real": {
+      "totalShots": 36,
+      "totalGoals": 4,
+      "foulsSuffered": 27,
+      "foulsCommitted": 32,
+      "yellowCards": 4,
+      "minutes": 1235
+     },
+     "real90": {
+      "totalShots": 2.623,
+      "totalGoals": 0.291,
+      "foulsSuffered": 1.968,
+      "foulsCommitted": 2.332,
+      "yellowCards": 0.291
+     }
     },
     {
      "jugador": "Isma Ruiz",
@@ -856,10 +864,54 @@
      "totalShots": 1.017,
      "shotsOnTarget": 0.318,
      "totalGoals": 0.078,
-     "goalAssists": 0.054
+     "goalAssists": 0.054,
+     "real": {
+      "totalShots": 17,
+      "totalGoals": 2,
+      "foulsSuffered": 26,
+      "foulsCommitted": 21,
+      "yellowCards": 2,
+      "minutes": 1615
+     },
+     "real90": {
+      "totalShots": 0.947,
+      "totalGoals": 0.111,
+      "foulsSuffered": 1.449,
+      "foulsCommitted": 1.17,
+      "yellowCards": 0.111
+     }
     }
    ],
    "candidatos_tarjeta": [
+    {
+     "jugador": "Juan Gutiérrez",
+     "pos": "CD-R",
+     "grupo": "DEF",
+     "banda": "C",
+     "minutos_ponderados": 4181,
+     "foulsCommitted": 1.375,
+     "foulsSuffered": 0.509,
+     "yellowCards": 0.326,
+     "totalShots": 0.484,
+     "shotsOnTarget": 0.112,
+     "totalGoals": 0.003,
+     "goalAssists": 0.049,
+     "real": {
+      "totalShots": 7,
+      "totalGoals": 0,
+      "foulsSuffered": 7,
+      "foulsCommitted": 18,
+      "yellowCards": 4,
+      "minutes": 1000
+     },
+     "real90": {
+      "totalShots": 0.63,
+      "totalGoals": 0.0,
+      "foulsSuffered": 0.63,
+      "foulsCommitted": 1.62,
+      "yellowCards": 0.36
+     }
+    },
     {
      "jugador": "Cristian Carracedo",
      "pos": "RF",
@@ -872,7 +924,22 @@
      "totalShots": 1.496,
      "shotsOnTarget": 0.637,
      "totalGoals": 0.13,
-     "goalAssists": 0.366
+     "goalAssists": 0.366,
+     "real": {
+      "totalShots": 22,
+      "totalGoals": 2,
+      "foulsSuffered": 24,
+      "foulsCommitted": 15,
+      "yellowCards": 5,
+      "minutes": 1313
+     },
+     "real90": {
+      "totalShots": 1.508,
+      "totalGoals": 0.137,
+      "foulsSuffered": 1.645,
+      "foulsCommitted": 1.028,
+      "yellowCards": 0.343
+     }
     },
     {
      "jugador": "Percan",
@@ -886,21 +953,22 @@
      "totalShots": 3.086,
      "shotsOnTarget": 1.237,
      "totalGoals": 0.539,
-     "goalAssists": 0.223
-    },
-    {
-     "jugador": "Dani Tasende",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 4002,
-     "foulsCommitted": 1.1,
-     "foulsSuffered": 1.473,
-     "yellowCards": 0.296,
-     "totalShots": 1.013,
-     "shotsOnTarget": 0.323,
-     "totalGoals": 0.033,
-     "goalAssists": 0.152
+     "goalAssists": 0.223,
+     "real": {
+      "totalShots": 52,
+      "totalGoals": 10,
+      "foulsSuffered": 23,
+      "foulsCommitted": 26,
+      "yellowCards": 4,
+      "minutes": 1348
+     },
+     "real90": {
+      "totalShots": 3.472,
+      "totalGoals": 0.668,
+      "foulsSuffered": 1.536,
+      "foulsCommitted": 1.736,
+      "yellowCards": 0.267
+     }
     }
    ]
   },
@@ -918,7 +986,22 @@
      "totalShots": 2.27,
      "shotsOnTarget": 0.859,
      "totalGoals": 0.409,
-     "goalAssists": 0.099
+     "goalAssists": 0.099,
+     "real": {
+      "totalShots": 30,
+      "totalGoals": 6,
+      "foulsSuffered": 8,
+      "foulsCommitted": 16,
+      "yellowCards": 0,
+      "minutes": 966
+     },
+     "real90": {
+      "totalShots": 2.795,
+      "totalGoals": 0.559,
+      "foulsSuffered": 0.745,
+      "foulsCommitted": 1.491,
+      "yellowCards": 0.0
+     }
     },
     {
      "jugador": "Lautaro De León",
@@ -932,7 +1015,22 @@
      "totalShots": 2.186,
      "shotsOnTarget": 0.925,
      "totalGoals": 0.314,
-     "goalAssists": 0.074
+     "goalAssists": 0.074,
+     "real": {
+      "totalShots": 24,
+      "totalGoals": 4,
+      "foulsSuffered": 22,
+      "foulsCommitted": 20,
+      "yellowCards": 2,
+      "minutes": 928
+     },
+     "real90": {
+      "totalShots": 2.328,
+      "totalGoals": 0.388,
+      "foulsSuffered": 2.134,
+      "foulsCommitted": 1.94,
+      "yellowCards": 0.194
+     }
     },
     {
      "jugador": "Moró Sidibe",
@@ -946,7 +1044,22 @@
      "totalShots": 2.017,
      "shotsOnTarget": 0.706,
      "totalGoals": 0.227,
-     "goalAssists": 0.227
+     "goalAssists": 0.227,
+     "real": {
+      "totalShots": 29,
+      "totalGoals": 3,
+      "foulsSuffered": 7,
+      "foulsCommitted": 30,
+      "yellowCards": 4,
+      "minutes": 1321
+     },
+     "real90": {
+      "totalShots": 1.976,
+      "totalGoals": 0.204,
+      "foulsSuffered": 0.477,
+      "foulsCommitted": 2.044,
+      "yellowCards": 0.273
+     }
     }
    ],
    "provocan_faltas": [
@@ -962,7 +1075,22 @@
      "totalShots": 2.186,
      "shotsOnTarget": 0.925,
      "totalGoals": 0.314,
-     "goalAssists": 0.074
+     "goalAssists": 0.074,
+     "real": {
+      "totalShots": 24,
+      "totalGoals": 4,
+      "foulsSuffered": 22,
+      "foulsCommitted": 20,
+      "yellowCards": 2,
+      "minutes": 928
+     },
+     "real90": {
+      "totalShots": 2.328,
+      "totalGoals": 0.388,
+      "foulsSuffered": 2.134,
+      "foulsCommitted": 1.94,
+      "yellowCards": 0.194
+     }
     },
     {
      "jugador": "Efe Akman",
@@ -976,7 +1104,22 @@
      "totalShots": 0.926,
      "shotsOnTarget": 0.35,
      "totalGoals": 0.047,
-     "goalAssists": 0.067
+     "goalAssists": 0.067,
+     "real": {
+      "totalShots": 15,
+      "totalGoals": 0,
+      "foulsSuffered": 19,
+      "foulsCommitted": 30,
+      "yellowCards": 7,
+      "minutes": 1152
+     },
+     "real90": {
+      "totalShots": 1.172,
+      "totalGoals": 0.0,
+      "foulsSuffered": 1.484,
+      "foulsCommitted": 2.344,
+      "yellowCards": 0.547
+     }
     }
    ],
    "candidatos_tarjeta": [
@@ -992,7 +1135,22 @@
      "totalShots": 0.926,
      "shotsOnTarget": 0.35,
      "totalGoals": 0.047,
-     "goalAssists": 0.067
+     "goalAssists": 0.067,
+     "real": {
+      "totalShots": 15,
+      "totalGoals": 0,
+      "foulsSuffered": 19,
+      "foulsCommitted": 30,
+      "yellowCards": 7,
+      "minutes": 1152
+     },
+     "real90": {
+      "totalShots": 1.172,
+      "totalGoals": 0.0,
+      "foulsSuffered": 1.484,
+      "foulsCommitted": 2.344,
+      "yellowCards": 0.547
+     }
     },
     {
      "jugador": "Marc Domenech",
@@ -1006,7 +1164,22 @@
      "totalShots": 1.106,
      "shotsOnTarget": 0.281,
      "totalGoals": 0.086,
-     "goalAssists": 0.071
+     "goalAssists": 0.071,
+     "real": {
+      "totalShots": 14,
+      "totalGoals": 1,
+      "foulsSuffered": 21,
+      "foulsCommitted": 29,
+      "yellowCards": 9,
+      "minutes": 1361
+     },
+     "real90": {
+      "totalShots": 0.926,
+      "totalGoals": 0.066,
+      "foulsSuffered": 1.389,
+      "foulsCommitted": 1.918,
+      "yellowCards": 0.595
+     }
     },
     {
      "jugador": "Gael Alonso",
@@ -1020,30 +1193,45 @@
      "totalShots": 0.538,
      "shotsOnTarget": 0.117,
      "totalGoals": 0.037,
-     "goalAssists": 0.006
+     "goalAssists": 0.006,
+     "real": {
+      "totalShots": 3,
+      "totalGoals": 0,
+      "foulsSuffered": 8,
+      "foulsCommitted": 5,
+      "yellowCards": 1,
+      "minutes": 444
+     },
+     "real90": {
+      "totalShots": 0.608,
+      "totalGoals": 0.0,
+      "foulsSuffered": 1.622,
+      "foulsCommitted": 1.014,
+      "yellowCards": 0.203
+     }
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 2.0 · ≥1: 87% · ≥2: 60% · ≥3: 33% · ≥4: 14% · ≥5: 5% · ≥6: 2%",
+  "- goles_local: media 2.0 · ≥1: 87% · ≥2: 60% · ≥3: 33% · ≥4: 15% · ≥5: 5% · ≥6: 2%",
   "- goles_visitante: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
   "- goles_total: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 41% · ≥5: 23% · ≥6: 11%",
   "- goles_1a_parte: media 1.4 · ≥1: 75% · ≥2: 41% · ≥3: 17% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 16.3 · ≥12: 84% · ≥14: 71% · ≥16: 54% · ≥18: 38% · ≥20: 24% · ≥22: 14%",
-  "- tiros_visitante: media 11.2 · ≥9: 75% · ≥10: 65% · ≥11: 55% · ≥12: 44% · ≥13: 35% · ≥14: 26%",
-  "- tiros_puerta_local: media 5.7 · ≥3: 92% · ≥4: 82% · ≥5: 68% · ≥6: 51% · ≥7: 35% · ≥8: 22%",
-  "- tiros_puerta_visitante: media 4.0 · ≥2: 91% · ≥3: 76% · ≥4: 57% · ≥5: 37% · ≥6: 22% · ≥7: 11%",
-  "- corners_local: media 6.5 · ≥4: 86% · ≥5: 75% · ≥6: 61% · ≥7: 47% · ≥8: 33% · ≥9: 23%",
-  "- corners_visitante: media 3.7 · ≥1: 97% · ≥2: 87% · ≥3: 69% · ≥4: 50% · ≥5: 32% · ≥6: 18%",
-  "- corners_total: media 10.2 · ≥8: 77% · ≥9: 67% · ≥10: 55% · ≥11: 44% · ≥12: 34% · ≥13: 24%",
-  "- tarjetas_local: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%",
-  "- tarjetas_visitante: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 66% · ≥4: 44% · ≥5: 25% · ≥6: 13%",
+  "- tiros_local: media 15.7 · ≥11: 87% · ≥13: 74% · ≥15: 58% · ≥17: 41% · ≥19: 26% · ≥21: 15%",
+  "- tiros_visitante: media 11.2 · ≥9: 74% · ≥10: 65% · ≥11: 54% · ≥12: 44% · ≥13: 34% · ≥14: 26%",
+  "- tiros_puerta_local: media 5.7 · ≥3: 92% · ≥4: 82% · ≥5: 67% · ≥6: 50% · ≥7: 34% · ≥8: 21%",
+  "- tiros_puerta_visitante: media 4.0 · ≥2: 91% · ≥3: 77% · ≥4: 57% · ≥5: 38% · ≥6: 22% · ≥7: 12%",
+  "- corners_local: media 6.6 · ≥4: 87% · ≥5: 75% · ≥6: 62% · ≥7: 47% · ≥8: 34% · ≥9: 23%",
+  "- corners_visitante: media 3.7 · ≥1: 97% · ≥2: 86% · ≥3: 69% · ≥4: 50% · ≥5: 32% · ≥6: 18%",
+  "- corners_total: media 10.3 · ≥8: 78% · ≥9: 67% · ≥10: 56% · ≥11: 45% · ≥12: 34% · ≥13: 25%",
+  "- tarjetas_local: media 2.6 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 12% · ≥6: 5%",
+  "- tarjetas_visitante: media 3.3 · ≥1: 96% · ≥2: 84% · ≥3: 64% · ≥4: 42% · ≥5: 24% · ≥6: 12%",
   "- tarjetas_total: media 5.9 · ≥3: 93% · ≥4: 84% · ≥5: 70% · ≥6: 53% · ≥7: 37% · ≥8: 24%",
-  "- faltas_total: media 28.6 · ≥24: 83% · ≥26: 71% · ≥28: 57% · ≥30: 42% · ≥32: 29% · ≥34: 18%",
-  "- posesion_local: media 55.6 · ≥45: 93% · ≥50: 79% · ≥55: 56% · ≥60: 30% · ≥65: 12% · ≥70: 3%",
+  "- faltas_total: media 28.7 · ≥24: 84% · ≥26: 72% · ≥28: 58% · ≥30: 43% · ≥32: 29% · ≥34: 18%",
+  "- posesion_local: media 56.2 · ≥46: 92% · ≥51: 77% · ≥56: 53% · ≥61: 28% · ≥66: 11% · ≥71: 3%",
   "- ambos_marcan: 64%",
-  "- resultado: 1 55% · X 22% · 2 23%"
+  "- resultado: 1 56% · X 21% · 2 23%"
  ],
  "sanciones": {
   "Córdoba": {
@@ -1058,11 +1246,6 @@
    "apercibidos": [
     {
      "jugador": "Diego Bri",
-     "amarillas": 4,
-     "titularidades": 1.0
-    },
-    {
-     "jugador": "Eder García",
      "amarillas": 4,
      "titularidades": 1.0
     },
@@ -1090,7 +1273,7 @@
    "apercibidos": [
     {
      "jugador": "Marc Domenech",
-     "amarillas": 9,
+     "amarillas": 4,
      "titularidades": 1.0
     },
     {
@@ -1107,13 +1290,25 @@
   "(solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)"
  ],
  "noticias": {
-  "Córdoba": [],
-  "Andorra": []
+  "Córdoba": [
+   {
+    "fecha": "2026-12-28",
+    "titular": "El Athletic quiere recuperar a Eder García del Córdoba por la vía de urgencia",
+    "señales": []
+   }
+  ],
+  "Andorra": [
+   {
+    "fecha": "2026-12-28",
+    "titular": "El Castellón abre la puerta de salida: Tincho, cerca del Andorra",
+    "señales": []
+   }
+  ]
  },
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Córdoba\n- **Ataque organizado**: posesión 56 % (alto); precisión de pase 81 % (medio); tiros por partido 15,9 (muy alto)\n- **Defensa organizada**: tiros que concede 12,3 (medio)\n- **Balón parado**: córners a favor 6,4 (muy alto)\n### Andorra\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 83 % (medio); tiros por partido 15,0 (alto)\n- **Defensa organizada**: tiros que concede 11,3 (bajo)\n- **Balón parado**: córners a favor 5,1 (alto)\n- _Sin narración jugada a jugada en los últimos partidos de Córdoba ni de Andorra (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Córdoba ~54 %; tiros esperados Córdoba 15,7 · Andorra 11,9.\n- Marca primero el Córdoba (62 %): Tendría mucho ganado (el Córdoba gana 7 de cada 10 veces), pero el Andorra empata o remonta en el 26 % de los casos. Por delante, el Córdoba suele echarse atrás y genera un 21 % menos de peligro. El Andorra aprieta cuando pierde y genera un 13 % más de peligro.\n- Marca primero el Andorra (35 %): Ni con el gol a favor sería favorito: el Córdoba empata o remonta en el 61 % de los casos. Por delante, el Andorra suele echarse atrás y genera un 27 % menos de peligro. El Córdoba aprieta cuando pierde y genera un 21 % más de peligro.\n- Sin goles (3 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 60 % de los casos.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Córdoba: corners_local: media 6,4 · ≥4: 81 % · ≥6: 57 % · ≥8: 33 % | tiros_local: media 15,7 · ≥13: 69 % · ≥15: 55 % · ≥17: 41 %\n- Andorra: corners_visitante: media 3,7 · ≥1: 96 % · ≥2: 84 % · ≥3: 67 % | tiros_visitante: media 11,9 · ≥9: 76 % · ≥11: 59 % · ≥13: 41 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Córdoba\n- **Ataque organizado**: posesión 56 % (alto); precisión de pase 81 % (medio); tiros por partido 15,9 (muy alto)\n- **Defensa organizada**: tiros que concede 12,3 (medio)\n- **Balón parado**: córners a favor 6,4 (muy alto)\n### Andorra\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 83 % (medio); tiros por partido 15,0 (alto)\n- **Defensa organizada**: tiros que concede 11,3 (bajo)\n- **Balón parado**: córners a favor 5,1 (alto)\n- _Sin narración jugada a jugada en los últimos partidos de Córdoba ni de Andorra (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Córdoba ~54 %; tiros esperados Córdoba 15,5 · Andorra 11,9.\n- Marca primero el Córdoba (62 %): Tendría mucho ganado (el Córdoba gana 7 de cada 10 veces), pero el Andorra empata o remonta en el 26 % de los casos. Por delante, el Córdoba suele echarse atrás y genera un 21 % menos de peligro. El Andorra aprieta cuando pierde y genera un 13 % más de peligro.\n- Marca primero el Andorra (35 %): Ni con el gol a favor sería favorito: el Córdoba empata o remonta en el 61 % de los casos. Por delante, el Andorra suele echarse atrás y genera un 27 % menos de peligro. El Córdoba aprieta cuando pierde y genera un 21 % más de peligro.\n- Sin goles (3 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 60 % de los casos.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Córdoba: corners_local: media 6,4 · ≥4: 82 % · ≥6: 57 % · ≥8: 33 % | tiros_local: media 15,5 · ≥13: 68 % · ≥15: 53 % · ≥17: 39 %\n- Andorra: corners_visitante: media 3,7 · ≥1: 96 % · ≥2: 84 % · ≥3: 67 % | tiros_visitante: media 11,9 · ≥9: 76 % · ≥11: 59 % · ≥13: 41 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {

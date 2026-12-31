@@ -1,0 +1,297 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Córdoba es favorito en El Arcángel",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 56/21/23"
+    },
+    {
+      "texto": "Los dos equipos que más rematan de Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db, Liga 2026-27: Córdoba 15,9 y Andorra 15,4 tiros por partido, 1.º y 2.º de 22"
+    },
+    {
+      "texto": "Los dos quieren la pelota; el Andorra pierde mucha fuerza fuera de su campo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura apoyada en 55 % y 57 % de posesión y en 20,4 tiros en casa frente a 9,9 fuera"
+    },
+    {
+      "texto": "El Córdoba tiene que rehacer el centro del campo tras perder a Eder García",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "AS 28/12: el Athletic repesca a Eder García; futbol.db, Liga 2026-27: titular en sus 18 partidos"
+    },
+    {
+      "texto": "Los locales marcan casi siempre y también encajan con facilidad",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db, Liga 2026-27: marca en 8 de 9 partidos en casa; 33 goles encajados en 19 jornadas, 13 en 9 en casa"
+    },
+    {
+      "texto": "Se dejó dos puntos en Zubieta: ganaba 1-2 y jugaba con uno más hasta que el Sanse empató en el 82'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 2-2 el 19/12, goles 7', 22', 39' y 82'; ESPN: roja a Aitor Fraga (Sanse) en el 60'"
+    },
+    {
+      "texto": "Seis días antes había caído 1-4 en casa ante el Castellón",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 13/12, 1-4"
+    },
+    {
+      "texto": "Tiene 30 puntos y el playoff cerca",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 8.º con 30; el 6.º, Granada, 32"
+    },
+    {
+      "texto": "El Athletic ha recuperado a Eder García, que estaba cedido",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Comunicado del Córdoba en AS 28/12, «La despedida antes de tiempo»"
+    },
+    {
+      "texto": "Eder García había sido titular en sus 18 partidos de Liga",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "futbol.db, Liga 2026-27: 18 partidos, 18 de titular"
+    },
+    {
+      "texto": "Se va el segundo goleador del equipo, con cinco tantos y tres asistencias",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "AS 28/12 y futbol.db, Liga 2026-27: Percan 10, Eder García 5, Bri 4"
+    },
+    {
+      "texto": "Diarra, titular en las siete primeras jornadas hasta que se lesionó",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "futbol.db, Liga 2026-27: titular de la 1 a la 7 y no vuelve hasta el 7/12; AS 06/12 lo cita entre los lesionados que recupera"
+    },
+    {
+      "texto": "Diarra es el principal candidato a jugar junto a Isma Ruiz",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "AS 29/12, «La hora de Diarra»"
+    },
+    {
+      "texto": "Budesca, otro fijo, no está por acumulación de amarillas",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF jornada 19: 1 partido; futbol.db, Liga 2026-27: 15 titularidades"
+    },
+    {
+      "texto": "Las opciones para su sitio son Albarrán y Egoitz Muñoz",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Cordópolis 28-29/12 (cordopolis.eldiario.es/…_1_13762345.html) y Cordópolis _3_13764316.html: Ania elige entre los dos"
+    },
+    {
+      "texto": "Siguen fuera por lesión Jacobo Martí, Fomeyem y Adilson Mendes",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Cordópolis 28-29/12 (cordopolis.eldiario.es/…_1_13762345.html); Jornada Perfecta, lesionados de Segunda; bajas registradas"
+    },
+    {
+      "texto": "Juan Gutiérrez y Álex Martín trabajaban el martes al margen y son duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 29/12 (martes), «Diego Tristán Júnior sube»; Cordópolis 28-29/12 (cordopolis.eldiario.es/…_1_13762345.html): pendientes de su evolución"
+    },
+    {
+      "texto": "El Andorra ha ganado sus cuatro últimos partidos de Liga, ante Oviedo, Mallorca, Eldense y Cádiz",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 5, 9, 14 y 20/12"
+    },
+    {
+      "texto": "El Andorra ha subido a 23 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 16.º con 23"
+    },
+    {
+      "texto": "Entre medias cayó en la Copa ante el Tenerife, en los penaltis",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 17/12, 1-1 y 1-3 en los penaltis"
+    },
+    {
+      "texto": "No tiene a Solozabal, que cumple ciclo de amarillas",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF jornada 19: 1 partido"
+    },
+    {
+      "texto": "Ni a Owono, con una sanción larga",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Libertad Digital 13/11: 12 partidos; baja registrada hasta el 23/01"
+    },
+    {
+      "texto": "Tampoco a Le Normand, con una lesión grave de rodilla",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Web del FC Andorra, previa de la jornada 19 (larga duración); Jornada Perfecta: ligamento cruzado"
+    },
+    {
+      "texto": "La temporada pasada el Andorra ganó los dos partidos al Córdoba; aquí, 1-4 en marzo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 3-1 el 14/09/2025 y 1-4 el 02/03/2026"
+    },
+    {
+      "texto": "En su campo remata 20 veces por partido y fuera se queda en diez",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db, Liga 2026-27: 20,4 en casa y 9,9 fuera"
+    },
+    {
+      "texto": "Ha perdido cinco de sus nueve salidas",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "futbol.db, Liga 2026-27: 2 victorias, 2 empates y 5 derrotas fuera"
+    },
+    {
+      "texto": "En Elda ganó 1-2 con solo seis tiros y tras aguantar 26 del rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db, Liga 2026-27: 14/12, tiros 26-6"
+    },
+    {
+      "texto": "El Andorra ronda el 57 % de posesión esta temporada y el Córdoba se queda cerca",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db, Liga 2026-27: 57,4 % y 55,5 %. El dossier da 52 % y 56 % en su bloque de estilo, con otra forma de contar"
+    },
+    {
+      "texto": "El Córdoba debería tener la pelota algo más",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el modelo le da el 56 %"
+    },
+    {
+      "texto": "Eder García había rematado 27 veces en Liga y Diarra, nueve",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db, Liga 2026-27: 27 y 9"
+    },
+    {
+      "texto": "Nadie saca más córners en casa en Segunda que el Córdoba, siete por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db, Liga 2026-27: 7,2 en casa, 1.º de 22"
+    },
+    {
+      "texto": "Se esperan seis o siete córners del Córdoba",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: media 6,6"
+    },
+    {
+      "texto": "Percan, con diez goles en Liga, es quien más remata de los suyos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 10 goles y 52 tiros"
+    },
+    {
+      "texto": "El primer gol suele llegar pronto y lo más probable es que lo marque el Córdoba",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: antes del 30' en el 60 %; primero el Córdoba, 62 %"
+    },
+    {
+      "texto": "El Andorra solo ha ganado uno de los nueve partidos de Liga en los que encajó primero",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db, Liga 2026-27: nueve partidos encajando primero; solo ganó en Elda"
+    },
+    {
+      "texto": "Con ventaja los locales bajan el ritmo y el Andorra puede crecer",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Córdoba genera un 21 % menos por delante y el Andorra un 13 % más por detrás"
+    },
+    {
+      "texto": "El Andorra puede crecer con Hugo López y Lautaro De León",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; son sus dos mayores amenazas en el dossier"
+    },
+    {
+      "texto": "Si se adelanta el Andorra, el Córdoba tendría empuje para remontar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier, guion: empata o remonta en el 61 %"
+    },
+    {
+      "texto": "Señales en directo: siete u ocho remates y cuatro córners del Córdoba al descanso, o más de cinco tiros del Andorra",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Córdoba no sabe guardar una ventaja",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura apoyada en la afirmación siguiente"
+    },
+    {
+      "texto": "Ha abierto el marcador en 13 partidos de Liga y ha perdido cinco de ellos, también el del Castellón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db, Liga 2026-27: 13 partidos marcando primero; derrotas ante Burgos, Granada, Valladolid, Eldense y Castellón"
+    },
+    {
+      "texto": "Si el Andorra junta pases en el medio, el Córdoba tendrá que defender más de lo que le gusta",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Diarra solo ha jugado ratos cortos desde que volvió de su lesión, el 7 de diciembre",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "futbol.db, Liga 2026-27: 16, 15 y 4 minutos el 7, 13 y 19/12"
+    },
+    {
+      "texto": "El equipo de Ania es de los que más faltas hacen y más amarillas ven en Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db, Liga 2026-27: 17,0 faltas por partido, el 1.º de 22; 64 amarillas en 19 jornadas, el máximo junto al Leganés (60 en la suma por jugador, 2.º). Entrenador: Iván Ania, hechos de referencia"
+    },
+    {
+      "texto": "Un partido largo sin balón le puede costar caro",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tesis 1: el Andorra también quiere la posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db, Liga 2026-27: 57,4 %, 2.º de Segunda"
+    },
+    {
+      "texto": "Tesis 4: el Córdoba, de los que más córners sacan de Segunda (6,3 por partido)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db, Liga 2026-27: 6,26, el más alto junto al Ceuta"
+    },
+    {
+      "texto": "Tesis 5: ha marcado en ocho de sus nueve partidos de Liga en casa",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db, Liga 2026-27: solo se quedó sin marcar ante el Almería (0-2)"
+    }
+  ],
+  "resumen": "41 afirmaciones comprobadas, todas ok, y 7 opiniones: las cuatro frases marcadas en la primera vuelta están corregidas o quitadas y no queda nada que corregir.",
+  "match_id": "2026-27_Córdoba_Andorra",
+  "clase": "previa",
+  "huella": "650467d82bbf697eec75cdd99b6549d630beefc27b718f12ab0e4d9ecc304e42",
+  "hecha": "2026-12-31T08:56:03.409610+00:00"
+}

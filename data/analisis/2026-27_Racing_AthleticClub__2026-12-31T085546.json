@@ -1,0 +1,57 @@
+{
+  "previa": "## La lectura en tres frases\nEl Athletic tendrá algo más de balón y cargará el área con centros, córners y faltas laterales. Es lo que peor defiende el Racing, el equipo que más remates concede de Primera. Sin Iñigo Vicente, el peligro local pasa por Zabiri y por salir rápido al robar, ante un Athletic que deja correr y llega con el centro del campo recompuesto a toda prisa. Se esperan goles, y el primero debería llegar pronto.\n\n## La actualidad\nEl Racing no ganó ningún partido de Liga en diciembre: perdió con el Dépor, empató en el campo del Betis y se fue al parón con un 4-0 en contra en Sevilla. Suma 21 puntos y está en mitad de la tabla. José Alberto no tiene a Iñigo Vicente, sancionado por la quinta amarilla, que había sido titular en los diez últimos partidos de Liga. Tampoco está Mantilla, fuera toda la temporada con el cruzado roto. Pablo Ramon, Pablo García, Gueye y Andrés Martín, todos con lesiones musculares, seguían el miércoles sin entrenarse con el grupo. La novedad es Thiago Pitarch, un centrocampista de 19 años cedido por el Madrid, que ya se entrena con sus compañeros. Zabiri está a una amarilla de la suspensión.\n\nEl Athletic lleva cinco partidos de Liga sin perder y tiene 27 puntos, en la pelea por Europa. Cerró el año con un 2-1 al Betis que le costó caro. Iñaki Williams vio la roja directa y no juega por sanción, después de haber estado en todas las jornadas. Prados, Galarreta y Gerenabarrena acabaron lesionados y no están. Para tapar ese hueco ha vuelto Eder García, que estaba cedido en el Córdoba y allí había marcado cinco goles, y que se une a Peio Canales, Jauregizar y Rego. El mercado abre la víspera del partido, así que los estrenos de Eder García y de Pitarch dependen también de los papeles. Guruzeta es baja para toda la temporada. Laporte es duda por una rodilla y Yeray se recupera de una lesión en el sóleo. Maroan, Sancet, Robert Navarro y Berenguer se disputan el puesto de delantero centro.\n\n## Dónde se decide\nLos córners y las faltas laterales son la gran ventaja visitante. El Athletic saca seis córners por partido y el Racing concede ocho, más que nadie. Además, los vizcaínos rematan 3,1 veces a balón parado, y los cántabros permiten tres. El Sevilla abrió el 4-0 a la salida de un córner.\n\nEl juego aéreo apunta en la misma dirección. El Athletic centra más de 22 veces por partido y remata tres de cabeza. El Racing recibe 3,5 cabezazos, otra cifra muy alta.\n\nEl Racing tiene las contras. Es de los que más tiros sacan al contraataque, y el Athletic es de los que más conceden. Con medio equipo volcado y un centro del campo con pocos minutos juntos, ahí puede aparecer Zabiri, que lleva 13 goles en 17 jornadas.\n\n## Cómo puede ir\nEl Athletic es favorito, sin mucho margen. Si marca primero, gana siete de cada diez veces, y el Racing suele rematar menos cuando va perdiendo. Si se adelanta el Racing, suele echarse atrás y genera un 21 % menos de peligro. En esos casos el Athletic acaba empatando o remontando más de la mitad de las veces. El 0-0 es muy raro y el primer gol suele caer antes del minuto 30.\n\nEn directo, la pista está en los córners visitantes. Con tres o más al descanso y algún cabezazo, el partido estará donde lo quiere el Athletic.\n\n## Dónde puede fallar\nLas ausencias pueden pesarle al Athletic. Pierde a su delantero más utilizado y a los tres mediocentros que terminaron lesionados, y tres días después juega la Copa contra el Dépor. Eder García llega con ritmo, pero apenas ha tenido unos días para entrenarse con Terzic. Si el técnico reparte esfuerzos o el medio no aguanta, el Racing tendrá más balón y más metros para correr.\n\nEl campo también importa. Fuera de San Mamés el Athletic concede 14 remates por partido, frente a ocho en casa. Y el Racing ha marcado 15 goles en sus ocho partidos de Liga en El Sardinero, donde solo ha perdido con el Madrid y el Dépor.\n",
+  "tesis": [
+    {
+      "texto": "El Athletic rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.88,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Athletic rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.87,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Athletic tendrá al menos la mitad del balón, aunque le falten tres mediocentros.",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 50,
+      "confianza": 0.75,
+      "p_modelo": 0.7799
+    },
+    {
+      "texto": "El Athletic sacará al menos cuatro córners.",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.87,
+      "p_modelo": 0.887
+    },
+    {
+      "texto": "Zabiri tirará al menos dos veces.",
+      "stat": "jugador_tiros:Yassir Zabiri",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.82,
+      "p_modelo": 0.826
+    },
+    {
+      "texto": "Habrá al menos dos goles.",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.81,
+      "p_modelo": 0.8117
+    }
+  ],
+  "revision": "75c1a3b8886eef5e0f577aab2741b5741ea53776e01a10790644d7183311b7ad",
+  "match_id": "2026-27_Racing_AthleticClub",
+  "created_at": "2026-12-31T08:55:46.416191+00:00",
+  "sha256": "2ede426da87d16650bee5d47284a59577ee636ee8fb005ecce938849a05e2647"
+}

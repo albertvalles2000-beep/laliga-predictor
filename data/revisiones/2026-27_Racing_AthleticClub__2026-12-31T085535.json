@@ -1,0 +1,291 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Racing es el equipo que más remates concede de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de partidos 2026-27 (futbol.db): 18,2 por partido, 1.º de 20 (Málaga 16,4)"
+    },
+    {
+      "texto": "El Athletic tendrá algo más de balón y cargará el área; se esperan goles y el primero pronto",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura y previsión"
+    },
+    {
+      "texto": "Centro del campo del Athletic recompuesto a toda prisa",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; se apoya en las tres lesiones del 21/12 y el regreso de Eder García"
+    },
+    {
+      "texto": "El Racing no ganó ningún partido de Liga en diciembre: perdió con el Dépor, empató en el campo del Betis y perdió 4-0 en Sevilla",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 1-2, 12/12 1-1, 19/12 0-4"
+    },
+    {
+      "texto": "El Racing suma 21 puntos y está en mitad de la tabla",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 12.º, 21 pts en 17"
+    },
+    {
+      "texto": "Iñigo Vicente, sancionado por la quinta amarilla",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF de la jornada 17 (paquete): un partido por acumulación; 5 amarillas en la base"
+    },
+    {
+      "texto": "Iñigo Vicente había sido titular en los diez últimos partidos de Liga",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base de partidos 2026-27 (futbol.db): titular en las jornadas 7 a 17"
+    },
+    {
+      "texto": "Mantilla, fuera toda la temporada con el cruzado roto",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 02/11 «dice adiós a la temporada»; El Diario Montañés 28/12: se perderá el resto de la temporada"
+    },
+    {
+      "texto": "Pablo Ramon, Pablo García, Gueye y Andrés Martín, todos con lesiones musculares, seguían el miércoles sin entrenarse con el grupo",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 30/12: Andrés Martín y Gueye, al margen por roturas de fibras en los isquiotibiales; Pablo García y Pablo Ramón no saltaron al césped. Bajas registradas: rotura de fibras en los isquiotibiales los cuatro"
+    },
+    {
+      "texto": "Thiago Pitarch, centrocampista de 19 años cedido por el Madrid, ya se entrena con sus compañeros",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "El Diario Montañés 30/12; Marca 29/12; Mundo Deportivo 30/12"
+    },
+    {
+      "texto": "Zabiri está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: apercibido con 4; 4 amarillas en la base"
+    },
+    {
+      "texto": "El Athletic lleva cinco partidos de Liga sin perder",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 G, 06/12 E, 09/12 G, 13/12 E, 21/12 G (antes, 20/11 P)"
+    },
+    {
+      "texto": "Tiene 27 puntos, en la pelea por Europa",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 6.º, 27 pts en 17"
+    },
+    {
+      "texto": "Cerró el año con un 2-1 al Betis",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 21/12 2-1"
+    },
+    {
+      "texto": "Iñaki Williams vio la roja directa y no juega por sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF de la jornada 17 (paquete): un partido; Marca 23/12"
+    },
+    {
+      "texto": "Iñaki Williams había estado en todas las jornadas",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base de partidos 2026-27 (futbol.db): 17 partidos de 17, 16 de titular; Marca 23/12"
+    },
+    {
+      "texto": "Prados, Galarreta y Gerenabarrena acabaron lesionados ante el Betis y no están",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Parte del club del 22/12: cruzado (Prados), lesión muscular moderada (Galarreta), esguince del lateral interno (Gerenabarrena). Marca 22/12: Galarreta y Gerenabarrena no llegan al Racing; El Goldigital 24/12: Galarreta, baja segura; todos los plazos de Gerenabarrena pasan del 3/1. En contra, Mundo Deportivo 30/12 los da «en duda»; ese día no se entrenaron con el grupo. Conviene mirarlo en la rueda de prensa del sábado"
+    },
+    {
+      "texto": "Eder García vuelve de su cesión en el Córdoba, donde marcó cinco goles",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Marca 28/12; Mundo Deportivo 30/12"
+    },
+    {
+      "texto": "Se une a Peio Canales, Jauregizar y Rego",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Marca 28/12: los tres mediocentros sanos"
+    },
+    {
+      "texto": "El mercado abre la víspera del partido y los estrenos de Eder García y Pitarch dependen también de los papeles",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 27/12: el mercado abre el 2 de enero; AS 29/12, «Inscripciones a contrarreloj»; el partido es el 3"
+    },
+    {
+      "texto": "Guruzeta es baja para toda la temporada",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 23/12; baja registrada por rotura del cruzado"
+    },
+    {
+      "texto": "Laporte es duda por una rodilla",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 30/12: en duda para el Racing, condropatía en la rodilla derecha; Marca 24/12: «pendiente de evolución»; Mundo Deportivo 27/12: pendientes de Laporte"
+    },
+    {
+      "texto": "Yeray se recupera de una lesión en el sóleo",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 30/12: se recupera desde hace dos semanas de una lesión moderada en el sóleo de la pierna izquierda"
+    },
+    {
+      "texto": "Maroan, Sancet, Robert Navarro y Berenguer se disputan el puesto de delantero centro",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Marca 23/12: Maroan, Sancet y Navarro; El Goldigital: Berenguer y Maroan"
+    },
+    {
+      "texto": "El Athletic saca seis córners por partido y el Racing concede ocho, más que nadie",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruces: 6 y 8; base: 6,2 y 8,1, el Racing 1.º de 20"
+    },
+    {
+      "texto": "El Athletic remata 3,1 veces a balón parado y el Racing permite tres",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, balón parado: 3,1 y 3,0"
+    },
+    {
+      "texto": "El Sevilla abrió el 4-0 a la salida de un córner",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: gol de Ure en el 14', «following a corner»"
+    },
+    {
+      "texto": "El Athletic centra más de 22 veces por partido y remata tres de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura: 22,5 centros; 3 remates de cabeza en los cruces"
+    },
+    {
+      "texto": "El Racing recibe 3,5 cabezazos, otra cifra muy alta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, 3,5 (muy alto); 1.º de 20 en la base"
+    },
+    {
+      "texto": "El Racing es de los que más tiros sacan al contraataque",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, 0,8 (alto); 6.º de 20 en la base"
+    },
+    {
+      "texto": "El Athletic es de los que más tiros al contraataque concede",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, 0,8 (muy alto); entre los cinco primeros en la base"
+    },
+    {
+      "texto": "Zabiri lleva 13 goles en 17 jornadas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave; base: 13 goles, 17 partidos"
+    },
+    {
+      "texto": "El Athletic es favorito, sin mucho margen",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, 26 / 20 / 54"
+    },
+    {
+      "texto": "Si marca primero el Athletic, gana siete de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "El Racing suele rematar menos cuando va perdiendo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, según el marcador: 11,5 por 90' perdiendo, 14,0 empatando"
+    },
+    {
+      "texto": "Si se adelanta, el Racing suele echarse atrás y genera un 21 % menos de peligro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "En esos casos el Athletic empata o remonta más de la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 57 %"
+    },
+    {
+      "texto": "El 0-0 es muy raro y el primer gol suele caer antes del minuto 30",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 4 % y 59 %"
+    },
+    {
+      "texto": "La pista está en los córners visitantes: tres o más al descanso y algún cabezazo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; coincide con «Qué vigilar» del dossier"
+    },
+    {
+      "texto": "El Athletic pierde a su delantero más utilizado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de partidos 2026-27 (futbol.db): Iñaki 1.237 minutos; Berenguer 1.158, Nico 1.096"
+    },
+    {
+      "texto": "Pierde a los tres mediocentros que terminaron lesionados",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mismas fuentes que la frase de La actualidad"
+    },
+    {
+      "texto": "Tres días después juega la Copa contra el Dépor",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/01 Athletic - Deportivo, Copa"
+    },
+    {
+      "texto": "Eder García llega con ritmo, pero apenas ha tenido unos días para entrenarse con Terzic",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Marca 28/12: 18 partidos, todos de titular; primer entrenamiento el 29/12"
+    },
+    {
+      "texto": "Fuera de San Mamés el Athletic concede 14 remates por partido, frente a ocho en casa",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de partidos 2026-27 (futbol.db): 14,0 fuera y 8,2 en casa"
+    },
+    {
+      "texto": "El Racing ha marcado 15 goles en sus ocho partidos de Liga en El Sardinero",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de partidos 2026-27 (futbol.db): 15 goles en 8 partidos"
+    },
+    {
+      "texto": "En El Sardinero solo ha perdido con el Madrid y el Dépor",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de partidos 2026-27 (futbol.db): 0-3 y 1-2; el resto, cuatro victorias y dos empates"
+    },
+    {
+      "texto": "Tesis de posesión: al Athletic le faltan tres mediocentros",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Prados, Galarreta y Gerenabarrena; mismas fuentes que arriba"
+    }
+  ],
+  "resumen": "Tercera vuelta: 44 afirmaciones comprobadas (3 más son opinión), 44 ok, 0 falsas y 0 sin fuente. La frase nueva de Laporte y Yeray queda confirmada; no hay nada que corregir.",
+  "match_id": "2026-27_Racing_AthleticClub",
+  "clase": "previa",
+  "huella": "75c1a3b8886eef5e0f577aab2741b5741ea53776e01a10790644d7183311b7ad",
+  "hecha": "2026-12-31T08:55:35.701325+00:00"
+}
