@@ -8009,7 +8009,10 @@ def match_views(res) -> tuple[str, str]:
             xi = {"home": lu["home"], "away": lu["away"]}; src = "Once confirmado"
         elif an is not None:
             from . import fichajes as _fc      # la predicción guardada puede ser anterior a la salida
-            ex = {t: set(LAST.get("out_players", {}).get(t) or ()) | _fc.se_fue(t) for t in (r.home, r.away)}
+            from . import bajas as _bjr            # y a las bajas de hoy: las nuevas fuera, las retiradas dentro (31/12/2026, Courtois)
+            _ret = _bjr.retiradas()
+            ex = {t: {j for j in (LAST.get("out_players", {}).get(t) or ()) if (t, _bjr.norm(j)) not in _ret}
+                  | {b["jugador"] for b in bj if b.get("equipo") == t} | _fc.se_fue(t) for t in (r.home, r.away)}
             xi = {sd: [(i, an.pos.get(i)) for i in an.once_probable(t, ex.get(t))] for sd, t in (("home", r.home), ("away", r.away))}
             src = "Once probable"
         else:
@@ -8025,7 +8028,7 @@ def match_views(res) -> tuple[str, str]:
         au = au[au.match_id == r.match_id] if au is not None and not au.empty else None
         bj_html = (f"<p class='note'>Alineaciones: {e(lu_status)}.</p>" if lu_status else "") + bajas_cols(bj, r.home, r.away, apercibidos(MATCHES_REF.get("m"), r.match_id, r.home, r.away), titulo=False)
         picks_html = "".join(safe_card(x, r.home, r.away, r.match_id) for x in sp.itertuples())
-        ph, ph_full = players_html(res.get("players"), r.match_id, r.home, r.away, partes=True) or ("", "")
+        ph, ph_full = players_html(res.get("players"), r.match_id, r.home, r.away, partes=True, bajas=bj) or ("", "")
         rws = res.get("rows")
         ps_ = pron_summary(cm, rws[rws.match_id == r.match_id] if rws is not None else None)
         _E = {}
@@ -10567,7 +10570,7 @@ def duels_html(an, xi: dict, home: str, away: str) -> str:
     return "<div class='dl-grid'>" + "".join(items) + "</div><p class='note'>Media de faltas por partido de cada jugador hasta este encuentro.</p>"
 
 
-def players_html(pt: pd.DataFrame, match_id: str, home: str, away: str, partes: bool = False):
+def players_html(pt: pd.DataFrame, match_id: str, home: str, away: str, partes: bool = False, bajas: list | None = None):
     """Mercados de jugador: un selector por mercado y una lista con barras (probabilidad y cuota mínima). Con `partes`
     (20/12/2026, orden nuevo de la ficha): (la etiqueta y los tres primeros de la primera lista, el selector entero)."""
     from . import crests
@@ -10577,6 +10580,11 @@ def players_html(pt: pd.DataFrame, match_id: str, home: str, away: str, partes: 
     g = pt[pt.match_id == match_id]
     from . import fichajes as _fc      # «Marcará» y los demás: sin quien ya no está (22/12/2026)
     g = g[[_fc.sigue_en(home if s_ == "home" else away, n_) for s_, n_ in zip(g.side, g.jugador)]]
+    if bajas:                          # ni quien es baja desde que se calculó (31/12/2026)
+        from . import nombres as _nm
+        no = {t: {b["jugador"] for b in bajas if b.get("equipo") == t} for t in (home, away)}
+        no = {t: v | _nm.unificados(t, v) for t, v in no.items()}
+        g = g[[n_ not in no[home if s_ == "home" else away] for s_, n_ in zip(g.side, g.jugador)]]
     if g.empty:
         return ""
     tabs, panes, tres = [], [], ("", "")
