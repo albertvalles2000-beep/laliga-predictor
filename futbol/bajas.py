@@ -68,6 +68,16 @@ def hist_load() -> list[dict]:
         return []
 
 
+def retiradas() -> dict:
+    """{(equipo, jugador normalizado): cuándo} de las bajas cuyo último apunte en el historial es el «fin» y ya no están
+    en el registro: las que se han quitado a mano o han caducado (31/12/2026)."""
+    vivas = {(canonical(b["equipo"]), norm(b["jugador"])) for b in load()}
+    ult: dict = {}
+    for h in hist_load():
+        ult[(canonical(h["equipo"]), norm(h["jugador"]))] = h
+    return {k: h.get("t", "") for k, h in ult.items() if h["evento"] == "fin" and k not in vivas}
+
+
 def sembrar_hist() -> int:
     """Siembra el historial con las bajas vigentes como «alta» (con su `desde`). Idempotente: no repite una baja que ya
     tiene su alta (mismo equipo, jugador y `desde`). Devuelve cuántas líneas ha escrito."""

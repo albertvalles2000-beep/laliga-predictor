@@ -5278,6 +5278,10 @@ def bajas_con_registro(bj: list, home: str, away: str, fecha) -> list:
         f = f.tz_localize(None) if f.tzinfo else f
         if f.normalize() < pd.Timestamp.now().normalize():
             return bj
+        # y al revés: quien estaba de baja al predecir y ya se ha quitado del registro (alta médica, pasa a duda) no se enseña
+        # (31/12/2026: Gueye y Álvaro Núñez seguían en la ficha); solo las que venían del registro, no las del once oficial
+        fuera = _bj.retiradas()
+        bj = [b for b in bj if not (b.get("desde") and fuera.get((_bj.canonical(b.get("equipo")), _bj.norm(b.get("jugador"))), "")[:10] >= str(b["desde"])[:10])]
         ya = {(b.get("equipo"), b.get("jugador")) for b in bj}
         extra = [dict(b) for t in (home, away) for b in _bj.active_for(t, f)
                  if (b.get("equipo"), b.get("jugador")) not in ya]

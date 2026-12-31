@@ -1209,6 +1209,7 @@ def historias_html(r, hour: str = "", x: dict | None = None) -> str:
                 if b.get("equipo") == t and b.get("jugador") not in vistos:
                     vistos.add(b.get("jugador"))
                     L.append(b)
+            L.sort(key=lambda b: {"clave": 0, "titular": 1}.get(b.get("importancia"), 2))   # si no caben todas, primero las que más pesan
             rows = ""
             for i, b in enumerate(L[:6]):
                 txt = R.baja_texto(b)
