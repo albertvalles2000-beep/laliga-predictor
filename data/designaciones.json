@@ -160,5 +160,41 @@
   "hora": "21:00",
   "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_17_sabado.pdf?cb=0fd46cad",
   "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-19-de-diciembre-en"
+ },
+ "2026-27_RayoVallecano_AtléticodeMadrid": {
+  "arbitro": "Muñiz Muñoz",
+  "rfef": "Carlos Muñiz",
+  "var": "José Antonio López",
+  "fecha": "2027-01-02",
+  "hora": "14:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_18_sabado_0.pdf?cb=1f485fb4",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-2-de-enero-en-primera"
+ },
+ "2026-27_Levante_Valencia": {
+  "arbitro": "Quintero González",
+  "rfef": "Alejandro Quintero",
+  "var": "Carlos Del Cerro",
+  "fecha": "2027-01-02",
+  "hora": "16:15",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_18_sabado_0.pdf?cb=1f485fb4",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-2-de-enero-en-primera"
+ },
+ "2026-27_RealSociedad_Osasuna": {
+  "arbitro": "Díaz de Mera",
+  "rfef": "Isidro Díaz De Mera",
+  "var": "Raúl Martín González",
+  "fecha": "2027-01-02",
+  "hora": "18:30",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_18_sabado_0.pdf?cb=1f485fb4",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-2-de-enero-en-primera"
+ },
+ "2026-27_Espanyol_Barcelona": {
+  "arbitro": "Alberola Rojas",
+  "rfef": "Javier Alberola",
+  "var": "Javier Iglesias",
+  "fecha": "2027-01-02",
+  "hora": "21:00",
+  "fuente": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_18_sabado_0.pdf?cb=1f485fb4",
+  "noticia": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-sabado-2-de-enero-en-primera"
  }
 }

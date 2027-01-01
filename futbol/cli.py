@@ -554,6 +554,9 @@ def cmd_refrescar(args):
              ("Narración jugada a jugada y motor de lectura (Primera)", py + ["jugadas", "--desde", "2026-27"]),
              ("Narración jugada a jugada y motor de lectura (Segunda)", py + ["--liga", "2", "jugadas", "--desde", "2026-27"]),
              ("Biografías de jugadores nuevos (ESPN)", py + ["biografias"]),
+             # 1/1/2027: los árbitros salen la víspera; antes no aparecían en la web hasta el prepartido
+             ("Árbitros de Primera (designaciones oficiales)", py + ["designaciones"]),
+             ("Árbitros de Segunda (designaciones oficiales)", py + ["--liga", "2", "designaciones"]),
              # 14/12/2026: sin caras hasta tener la web en un servidor propio (Commons frena la dirección compartida y el
              # usuario prefirió dejarlo); `python -m futbol caras` sigue funcionando a mano
              ("Panel de Primera", py + ["report", "--rapido"]),
