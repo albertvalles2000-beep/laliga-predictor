@@ -323,6 +323,14 @@
    "canales": [],
    "frases": [],
    "error": "el medio responde 403 (no se insiste ni se falsea el navegador)"
+  },
+  "https://www.diariodesevilla.es/sevillafc/horario-ver-villarreal-cf-sevilla-jornada-17-laliga-sports_0_2008857096.html": {
+   "src": "Diario de Sevilla",
+   "fecha": "2027-01-01T18:29",
+   "titulo": "Horario y dónde ver el Villarreal CF-Sevilla FC de la jornada 17 de LaLiga EA Sports",
+   "canales": [],
+   "frases": [],
+   "error": null
   }
  },
  "partidos": {

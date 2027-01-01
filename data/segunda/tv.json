@@ -224,6 +224,19 @@
    "canales": [],
    "frases": [],
    "error": "el medio responde 403 (no se insiste ni se falsea el navegador)"
+  },
+  "https://as.com/futbol/eibar-real-sociedad-b-tv-horario-y-como-ver-laliga-hypermotion-online-f202701-n/": {
+   "src": "AS",
+   "fecha": "2027-01-01T17:22",
+   "titulo": "Eibar - Real Sociedad B: TV, horario y cómo ver LaLiga Hypermotion online",
+   "canales": [
+    "DAZN",
+    "LaLiga TV Hypermotion"
+   ],
+   "frases": [
+    "El Eibar - Real Sociedad B de la jornada 20 de LaLiga Hypermotion se podrá disfrutar en directo en televisión a través de DAZN y LaLiga TV Hypermotion  ."
+   ],
+   "error": null
   }
  },
  "partidos": {

@@ -64,5 +64,20 @@
    "2026-27_CeltadeVigo_Deportivo",
    "2026-27_Mallorca_SportingGijón"
   ]
+ },
+ "2027-01-04T18:00:00Z": {
+  "tarea": "trig_01QXH299zrmxW2wWF3mqdKeK",
+  "lanza": "2027-01-04T19:55:00Z",
+  "partidos": [
+   "2026-27_Leganés_CeltaB"
+  ]
+ },
+ "2027-01-04T20:00:00Z": {
+  "tarea": "trig_018NKsv9LvYgF3k5pimWSaxR",
+  "lanza": "2027-01-04T21:55:00Z",
+  "partidos": [
+   "2026-27_RealBetis_Alavés",
+   "2026-27_Eldense_Ceuta"
+  ]
  }
 }

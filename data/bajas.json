@@ -840,5 +840,50 @@
     ],
     "motivo": "Fractura en un metatarsiano del pie izquierdo; pasará por el quirófano",
     "hasta": "2027-03-31"
+  },
+  {
+    "equipo": "Real Sociedad",
+    "jugador": "Carlos Soler",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2027-01-01",
+    "fuente": "https://www.diariovasco.com/real-sociedad/soler-ochieng-convocatoria-ante-osasuna-entran-sarr-20270101181800-nt.html",
+    "fuentes": [
+      "https://www.diariovasco.com/real-sociedad/soler-ochieng-convocatoria-ante-osasuna-entran-sarr-20270101181800-nt.html",
+      "https://www.mundodeportivo.com/futbol/real-sociedad/20270101/1004268933/soler-cae-convocatoria-real.html",
+      "https://www.marca.com/futbol/real-sociedad/2027/01/01/real-recibira-osasuna-gorrotxategi-sarr-soler-ochieng.html"
+    ],
+    "motivo": "Molestias en los isquiotibiales; fuera de la convocatoria",
+    "hasta": "2027-01-02"
+  },
+  {
+    "equipo": "Real Sociedad",
+    "jugador": "Job Ochieng",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2027-01-01",
+    "fuente": "https://www.diariovasco.com/real-sociedad/soler-ochieng-convocatoria-ante-osasuna-entran-sarr-20270101181800-nt.html",
+    "fuentes": [
+      "https://www.diariovasco.com/real-sociedad/soler-ochieng-convocatoria-ante-osasuna-entran-sarr-20270101181800-nt.html",
+      "https://www.mundodeportivo.com/futbol/real-sociedad/20270101/1004268933/soler-cae-convocatoria-real.html",
+      "https://www.marca.com/futbol/real-sociedad/2027/01/01/real-recibira-osasuna-gorrotxategi-sarr-soler-ochieng.html"
+    ],
+    "motivo": "Esguince de tobillo; se le espera la próxima semana",
+    "hasta": "2027-01-02"
+  },
+  {
+    "equipo": "Real Madrid",
+    "jugador": "Dean Huijsen",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2027-01-01",
+    "fuente": "https://www.marca.com/futbol/real-madrid/2027/01/01/trent-sigue-entrenarse-mou-le-disparan-bajas.html",
+    "fuentes": [
+      "https://www.marca.com/futbol/real-madrid/2027/01/01/trent-sigue-entrenarse-mou-le-disparan-bajas.html",
+      "https://as.com/futbol/primera/sin-trent-ante-el-getafe-f202701-n/",
+      "https://www.mundodeportivo.com/futbol/real-madrid/20261231/1004268599/madrid-celebra-tradicional-entrenamiento-navideno-ausencias.html"
+    ],
+    "motivo": "Esguince del ligamento lateral externo de la rodilla derecha; no llega al Getafe",
+    "hasta": "2027-01-03"
   }
 ]

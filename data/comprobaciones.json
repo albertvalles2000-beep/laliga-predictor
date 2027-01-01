@@ -1,5 +1,5 @@
 {
- "hecho": "2027-01-01T18:02:52.534925+01:00",
+ "hecho": "2027-01-01T21:57:33.845878+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -87,9 +87,24 @@
    "texto": "Sin confirmar por la prensa reciente (1): Celta B."
   },
   {
-   "nivel": "ok",
+   "nivel": "aviso",
    "donde": "Prepartidos",
-   "texto": "8 turnos programados en las próximas 72 horas."
+   "texto": "Falta programar el prepartido automático del turno de las 04/01 19:00 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Prepartidos",
+   "texto": "Falta programar el prepartido automático del turno de las 04/01 21:00 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Resultados",
+   "texto": "Falta programar el resultado automático del turno de las 04/01 19:00 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Resultados",
+   "texto": "Falta programar el resultado automático del turno de las 04/01 21:00 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
   },
   {
    "nivel": "ok",

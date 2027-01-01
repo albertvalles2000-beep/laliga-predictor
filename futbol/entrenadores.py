@@ -22,7 +22,8 @@ FIX = config.ROOT / "data" / "entrenadores_correcciones.json"
 # equipos cuyo nombre corto no basta para encontrar el club (etiqueta exacta del club en Wikidata)
 ETIQUETA = {"Deportivo": "Real Club Deportivo de A Coruña", "Atlético de Madrid": "Atlético de Madrid", "Real Madrid": "Real Madrid Club de Fútbol",
             "Ceuta": "Club Atlético de Ceuta", "Granada": "Granada Club de Fútbol", "Sevilla": "Sevilla Fútbol Club",
-            "Valencia": "Valencia Club de Fútbol", "Málaga": "Málaga Club de Fútbol", "Leganés": "Club Deportivo Leganés"}
+            "Valencia": "Valencia Club de Fútbol", "Málaga": "Málaga Club de Fútbol", "Barcelona": "Fútbol Club Barcelona",
+            "Leganés": "Club Deportivo Leganés"}
 STOP = {"club", "futbol", "real", "deportivo", "sociedad", "union", "atletico", "sad", "balompie", "fc", "cf", "ud", "sd", "cd", "rcd"}
 
 
@@ -67,14 +68,15 @@ def actualizar(verbose: bool = True) -> dict:
         antes = json.loads(OUT.read_text(encoding="utf-8"))
     except Exception:
         antes = {}
-    out = {}
+    out, puntos = {}, {}
     for t in _equipos():
         filial = t.endswith(" B")
         base = t[:-2] if filial else t
         tt = _toks(base) - STOP or _toks(base)
         best, score = None, 0.0
         fijo = next((q_ for q_, c in clubs.items() if ETIQUETA.get(t) and c["label"] == ETIQUETA[t]), None)
-        for qid, c in ({fijo: clubs[fijo]} if fijo else clubs).items():
+        # con etiqueta exacta no se busca otro parecido (1/1/2027: sin el Barça en la respuesta, salía el «Espanyol de Barcelona»)
+        for qid, c in ({fijo: clubs[fijo]} if fijo else {} if ETIQUETA.get(t) else clubs).items():
             names = [c["label"]] + list(c["alts"])
             is_b = '"' in c["label"] or bool(re.search(r"\sB$", c["label"])) or any(x in c["label"] for x in ("Mestalla", "Promesas", "Atlètic", "Castilla"))
             if is_b != filial:
@@ -91,13 +93,23 @@ def actualizar(verbose: bool = True) -> dict:
             co = sorted(clubs[best]["coaches"].items(), key=lambda kv: kv[1] or "", reverse=True)
             name, start = co[0]
             # varias declaraciones abiertas: solo se fía si la más reciente tiene fecha y es posterior a las demás
-            if len(co) > 1 and (not start or start == (co[1][1] or "")):
+            dudoso = len(co) > 1 and (not start or start == (co[1][1] or "") or (any(not d for _, d in co[1:]) and start < "2025-07-01"))
+            if dudoso:
+                if t in antes:   # no se pierde lo que ya había (1/1/2027, Oviedo)
+                    out[t] = antes[t]
                 continue
-            if len(co) > 1 and any(not d for _, d in co[1:]) and start < "2025-07-01":
-                continue
+            puntos[t] = score
             out[t] = {"entrenador": name, "desde": start or None, "qid": best, "club": clubs[best]["label"]}
         elif t in antes:   # Wikidata ya no trae a su club (23/12/2026, Leganés: salía el del filial): se queda lo de antes, que la prensa contrasta
             out[t] = antes[t]
+    # un club es de un solo equipo: si dos se quedan con el mismo, vale el que más se parece y el otro vuelve a lo de antes
+    for t in sorted(puntos, key=puntos.get):
+        if any(o != t and out[o]["qid"] == out[t]["qid"] and puntos[o] > puntos[t] for o in puntos if o in out):
+            previo = antes.get(t)
+            if previo and previo.get("qid") != out[t]["qid"]:
+                out[t] = previo
+            else:
+                out.pop(t)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     if verbose:
         print(f"Entrenadores: {len(out)} de {len(_equipos())} equipos")
