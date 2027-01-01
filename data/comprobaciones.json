@@ -1,5 +1,5 @@
 {
- "hecho": "2027-01-01T13:55:50.042217+01:00",
+ "hecho": "2027-01-01T14:02:17.119061+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -64,7 +64,7 @@
   {
    "nivel": "aviso",
    "donde": "Mercado",
-   "texto": "Fichajes: 2 por apuntar (Adrián Marín; Gabriel). Mira `python -m futbol detector-fichajes`."
+   "texto": "Fichajes: 1 por apuntar (Gabriel). Mira `python -m futbol detector-fichajes`."
   },
   {
    "nivel": "ok",
