@@ -1,5 +1,5 @@
 {
- "hecho": "2027-01-01T17:56:10.273223+01:00",
+ "hecho": "2027-01-01T18:02:52.534925+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -29,7 +29,7 @@
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Las 48 bajas registradas tienen su fuente."
+   "texto": "Las 47 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
@@ -39,7 +39,7 @@
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Ninguna baja repetida (48)."
+   "texto": "Ninguna baja repetida (47)."
   },
   {
    "nivel": "aviso",
