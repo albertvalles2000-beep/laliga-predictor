@@ -1,5 +1,5 @@
 {
- "hecho": "2027-01-01T10:05:54.918496+01:00",
+ "hecho": "2027-01-01T13:55:50.042217+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -24,12 +24,12 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las 67 bajas registradas tienen su fuente."
+   "texto": "Las 63 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Las 49 bajas registradas tienen su fuente."
+   "texto": "Las 48 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
@@ -44,17 +44,17 @@
   {
    "nivel": "aviso",
    "donde": "Primera",
-   "texto": "Bajas al día: 5 casos por mirar a mano (5 bajas vencen antes de su partido): Sevilla · Miguel Sierra: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Real Madrid · Rodrygo: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Real Madrid · Dean Huijsen: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Athletic Club · Yeray Álvarez: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Rayo Vallecano · Florian Lejeune: la baja vence el 1/1 y juega el 2/1; comprobar si sigue fuera."
+   "texto": "Bajas al día: 1 caso por mirar a mano (1 baja vence antes de su partido): Rayo Vallecano · Florian Lejeune: la baja vence el 1/1 y juega el 2/1; comprobar si sigue fuera."
   },
   {
    "nivel": "aviso",
    "donde": "Segunda",
-   "texto": "Bajas al día: 3 casos por mirar a mano (3 bajas vencen antes de su partido): Sporting Gijón · Àlex Corredera: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Las Palmas · Enrique Clemente: la baja vence el 2/1 y juega el 3/1; comprobar si sigue fuera; Sporting Gijón · Manu Rodríguez: la baja vence el 2/1 y juega el 3/1; comprobar si sigue fuera."
+   "texto": "Bajas al día: 2 casos por mirar a mano (2 bajas vencen antes de su partido): Las Palmas · Enrique Clemente: la baja vence el 2/1 y juega el 3/1; comprobar si sigue fuera; Sporting Gijón · Manu Rodríguez: la baja vence el 2/1 y juega el 3/1; comprobar si sigue fuera."
   },
   {
    "nivel": "aviso",
    "donde": "Primera",
-   "texto": "Bajas en la prensa por contrastar: Deportivo · Zakaria Eddahchouri (2 medios). Mira `python -m futbol detector-bajas`."
+   "texto": "Bajas en la prensa por contrastar: Deportivo · Zakaria Eddahchouri (2 medios); Barcelona · Eric García (1 medio). Mira `python -m futbol detector-bajas`."
   },
   {
    "nivel": "ok",
@@ -62,9 +62,9 @@
    "texto": "Bajas en la prensa: ninguna sin apuntar."
   },
   {
-   "nivel": "ok",
+   "nivel": "aviso",
    "donde": "Mercado",
-   "texto": "Fichajes al día: nada por apuntar."
+   "texto": "Fichajes: 2 por apuntar (Adrián Marín; Gabriel). Mira `python -m futbol detector-fichajes`."
   },
   {
    "nivel": "ok",

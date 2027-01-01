@@ -212,5 +212,22 @@
     ],
     "pid": "226140",
     "puesto": "extremo"
+  },
+  {
+    "jugador": "Adrián Marín",
+    "pos": "DEF",
+    "de": "Orlando City",
+    "a": "Girona",
+    "tipo": "libre",
+    "opcion_compra": "desconocido",
+    "fecha": "2027-01-01",
+    "fuentes": [
+      "https://www.mundodeportivo.com/futbol/girona-fc/20270101/1004267591/adrian-marin-primer-refuerzo-invernal-girona.html",
+      "https://www.marca.com/futbol/girona/2027/01/01/girona-oficial-llegada-adrian-marin.html",
+      "https://as.com/futbol/segunda/oficial-adrian-marin-ficha-por-el-girona-f202701-n/"
+    ],
+    "pid": "210228",
+    "puesto": "lateral izquierdo",
+    "hasta": "final de temporada, con opción a un año más"
   }
 ]

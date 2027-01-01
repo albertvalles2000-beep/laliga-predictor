@@ -127,16 +127,6 @@
     "hasta": "2027-01-03"
   },
   {
-    "equipo": "Sevilla",
-    "jugador": "Miguel Sierra",
-    "pos": "MED",
-    "importancia": "rotacion",
-    "desde": "2026-12-10",
-    "fuente": "https://www.marca.com/futbol/sevilla/2026/12/09/sevilla-prepara-visita-elche-agoume-fofana-guridi.html",
-    "motivo": "Vuelve de una lesión de dos meses; ya se entrena con el grupo, pero no se espera que juegue hasta enero",
-    "hasta": "2026-12-31"
-  },
-  {
     "equipo": "Atlético de Madrid",
     "jugador": "Álex Baena",
     "pos": "MED",
@@ -242,16 +232,6 @@
     "hasta": "2027-01-31"
   },
   {
-    "equipo": "Real Madrid",
-    "jugador": "Rodrygo",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-14",
-    "fuente": "https://www.mundodeportivo.com/futbol/real-madrid/20261211/1004261801/rodrygo-cerca-volver.html",
-    "motivo": "Recuperación de la rotura del cruzado y el menisco; no tendrá minutos hasta enero",
-    "hasta": "2026-12-31"
-  },
-  {
     "equipo": "Real Betis",
     "jugador": "Antony",
     "pos": "DEL",
@@ -308,36 +288,6 @@
     ],
     "motivo": "Rotura del ligamento cruzado anterior; fuera el resto de la temporada",
     "hasta": "2027-06-30"
-  },
-  {
-    "equipo": "Real Madrid",
-    "jugador": "Dean Huijsen",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-17",
-    "fuente": "https://www.mundodeportivo.com/futbol/real-madrid/20261216/1004263888/huijsen-lesionado-adios-enero.html",
-    "fuentes": [
-      "https://www.mundodeportivo.com/futbol/real-madrid/20261216/1004263888/huijsen-lesionado-adios-enero.html",
-      "https://as.com/futbol/primera/huijsen-lesion-en-la-rodilla-f202612-n/",
-      "https://www.marca.com/futbol/real-madrid/2026/12/16/huijsen-lesionado-rodilla.html"
-    ],
-    "motivo": "Esguince del ligamento lateral externo de la rodilla derecha; vuelta prevista en enero",
-    "hasta": "2026-12-31"
-  },
-  {
-    "equipo": "Athletic Club",
-    "jugador": "Yeray Álvarez",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-17",
-    "fuente": "https://www.elcorreo.com/athletic/yeray-dice-adios-2026-lesion-muscular-20261215122628-nt.html",
-    "fuentes": [
-      "https://www.elcorreo.com/athletic/yeray-dice-adios-2026-lesion-muscular-20261215122628-nt.html",
-      "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261215/1004263333/yeray-dice-adios-queda-2026.html",
-      "https://www.comuniate.com/noticias/39740/saltan-las-alarmas-en-el-athletic-yeray-alvarez-vuelve-a-caer-lesionado"
-    ],
-    "motivo": "Lesión en el sóleo de la pierna izquierda; fuera lo que queda de 2026",
-    "hasta": "2026-12-31"
   },
   {
     "equipo": "Alavés",
