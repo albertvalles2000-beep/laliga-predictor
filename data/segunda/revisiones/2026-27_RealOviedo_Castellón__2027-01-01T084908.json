@@ -1,0 +1,285 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El líder visita el Tartiere",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Castellón 1.º con 46 puntos en 19"
+    },
+    {
+      "texto": "El Castellón querrá la pelota y el Oviedo pasará ratos largos corriendo detrás",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura, apoyada en la posesión esperada del 44 % para el Oviedo"
+    },
+    {
+      "texto": "El Castellón apenas concede remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda (matches, 19 jornadas): 9,2 por partido, el que menos de los 22"
+    },
+    {
+      "texto": "El Oviedo en su campo tira mucho",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda (matches, 19 jornadas): 16,9 remates por partido en casa"
+    },
+    {
+      "texto": "Castellón como ligero favorito y sitio para el empate",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier: 31 % / 27 % / 42 %"
+    },
+    {
+      "texto": "El Oviedo ha ganado uno de sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 0-3, 2-2, 0-1, 2-1, 0-0"
+    },
+    {
+      "texto": "Raúl dejó dicho en Tenerife que a los suyos les faltan maldad y paciencia con el balón",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "El Comercio 20/12: «nos ha faltado maldad en muchos momentos»; «no hemos tenido paciencia para hacer alguna posesión más larga»"
+    },
+    {
+      "texto": "0-0 en Tenerife, su primera portería a cero en Liga desde el derbi de finales de septiembre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de Segunda (matches, 19 jornadas): 27/09 2-0 al Sporting y encajó en los once siguientes; AS 21/12: «no encajó once jornadas después»"
+    },
+    {
+      "texto": "Recupera a Carlos Domínguez, que ya cumplió su sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J18: 1 partido por expulsión directa; no jugó en Tenerife; AS 22/12: disponible ante el Castellón"
+    },
+    {
+      "texto": "Recupera a David Jiménez, que ya cumplió su sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Marca y El Comercio 31/12: cumplió en Tenerife y está disponible"
+    },
+    {
+      "texto": "Carlos Domínguez, central, es el máximo goleador del equipo con cinco tantos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda (matches, 19 jornadas): 5 goles; el siguiente es Alberto Reina, con 3; en la Copa marcaron Isfan y Goti (2)"
+    },
+    {
+      "texto": "Chris Ramos sigue de baja, con el cruzado roto",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada; AS 22/12: rotura del ligamento cruzado anterior el 27/09, prácticamente descartado para el resto de la temporada"
+    },
+    {
+      "texto": "Dani Calvo sigue de baja, con una lesión grave de rodilla",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Parte del club (registrada); AS 22/12: operado, entre cuatro y cinco meses"
+    },
+    {
+      "texto": "Nacho Vidal, baja por una lesión muscular en el aductor",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Parte del club recogido por AS, Marca y El Comercio 31/12; descartado para el domingo"
+    },
+    {
+      "texto": "Aisar, baja por una lesión de tobillo",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 31/12: lesión en el tobillo derecho desde principios de diciembre; AS 31/12: «también lesionado»"
+    },
+    {
+      "texto": "David Jiménez es el único lateral derecho disponible",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 31/12: único especialista disponible de la plantilla"
+    },
+    {
+      "texto": "Pedrola es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 22/12: molestias musculares que le impidieron jugar los últimos partidos, con la vuelta esperada tras el parón; El Comercio 22/12: «ahora lesionado». Sin parte posterior ni lista: hay que volver a mirarlo con la convocatoria"
+    },
+    {
+      "texto": "Samu Rodríguez está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Actas RFEF J3, J7, J15 y J19: cuatro amonestaciones, y la J19 no lo suspende. LaLiga y ESPN le cuentan cinco (suman la de Elda), pero manda el acta"
+    },
+    {
+      "texto": "Se han ido Morales y Mingo",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "28/12: Morales rescinde y Mingo sale cedido al Racing de Ferrol (AS, Marca, El Comercio)"
+    },
+    {
+      "texto": "Ha llegado Arana, que se entrena con el equipo desde el lunes y se ve listo para debutar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Marca 30/12: trabaja con el equipo desde el lunes; «Yo vengo con opciones», «físicamente me encuentro bien»"
+    },
+    {
+      "texto": "El Castellón no pierde en Liga desde el 11 de octubre, en Andorra, su única derrota del curso",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de Segunda (matches, 19 jornadas): 0-1 en Andorra el 11/10; 14G 4E 1P; ganó sus dos partidos de Copa"
+    },
+    {
+      "texto": "Ha ganado los cuatro últimos",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Almería, Eibar, Córdoba y Granada en Liga"
+    },
+    {
+      "texto": "En sus diez últimos partidos de Liga ha encajado dos goles",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de Segunda (matches, 19 jornadas): del 17/10 al 20/12, solo los de Burgos y Córdoba"
+    },
+    {
+      "texto": "Vuelve Iñigo Córdoba, que cumplió sanción ante el Granada",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF (J13 aplazados) y registro de bajas; no jugó ante el Granada; hoy el Castellón no tiene sancionados"
+    },
+    {
+      "texto": "Saipi, el portero suplente, es baja por una lesión de rodilla",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Parte del club (registrado); AS 20 y 22/12; Pablo Hernández 31/12: Torner pasa a ser segundo portero"
+    },
+    {
+      "texto": "El Castellón tiene cerca del 60 % de posesión en la temporada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda (matches, 19 jornadas): 59,9 %"
+    },
+    {
+      "texto": "El Oviedo, acostumbrado a pasar de la mitad",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda (matches, 19 jornadas): 51,4 % de media; dossier, 53 %"
+    },
+    {
+      "texto": "El Oviedo se quedará en torno al 44 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada ~44 %"
+    },
+    {
+      "texto": "En el Tartiere remata unas 17 veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda (matches, 19 jornadas): 16,9"
+    },
+    {
+      "texto": "Su rival concede nueve, la cifra más baja de Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda (matches, 19 jornadas): 9,2; el siguiente es el Sabadell, con 9,8"
+    },
+    {
+      "texto": "Se esperan unos 12 remates del Oviedo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 12,4 (modelo: 12,9)"
+    },
+    {
+      "texto": "El Oviedo concede algo más de 14 remates por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda (matches, 19 jornadas): 269 remates en 19 partidos, 14,2 de media"
+    },
+    {
+      "texto": "Israel Suero, con nueve goles en Liga, y Camara, con seis",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: 9 y 6"
+    },
+    {
+      "texto": "Ante el Granada ganó con un solo tiro a puerta, el penalti de Suero",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Base de Segunda (matches, 19 jornadas): 1-0 con 1 tiro a puerta; narración: penalti de Suero en el 60'"
+    },
+    {
+      "texto": "El Oviedo ha concedido casi seis córners por partido en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda (matches, 19 jornadas): 5,8"
+    },
+    {
+      "texto": "Si marca el Castellón, bajará el ritmo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el guion dice que por delante suele echarse atrás y genera un 29 % menos de peligro"
+    },
+    {
+      "texto": "Un líder que casi nunca se va sin puntos",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: una derrota en 19 jornadas"
+    },
+    {
+      "texto": "Lo más probable es que se quede en tres goles o menos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 4 o más goles, 24 %"
+    },
+    {
+      "texto": "Con ratos largos de posesión del Oviedo el partido se igualará; a base de despejes terminará encerrado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Castellón cerró diciembre con todo a favor",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: ganó sus seis partidos de diciembre, Copa incluida"
+    },
+    {
+      "texto": "Dos semanas sin jugar",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: último partido el 20/12; este es el 03/01"
+    },
+    {
+      "texto": "Matthys tapó mucho ante el Granada, que puso siete tiros entre los palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda (matches, 19 jornadas): 7 tiros a puerta del Granada y 7 paradas de Matthys"
+    },
+    {
+      "texto": "El Oviedo pone más de cinco tiros a puerta por partido en casa",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda (matches, 19 jornadas): 5,4"
+    },
+    {
+      "texto": "Tesis 2: «un Oviedo que concede más de 14 tiros por partido»",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda (matches, 19 jornadas): 269 remates en 19 partidos, 14,2 de media"
+    },
+    {
+      "texto": "Tesis 3: el Castellón ha dejado a ocho rivales por debajo de 8 remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda (matches, 19 jornadas): Real Sociedad B 4, Albacete 6, Las Palmas 5, Valladolid 7, Eldense 4, Mallorca 6, Almería 3 y Eibar 7"
+    },
+    {
+      "texto": "Tesis 4: el Oviedo concede córners con facilidad",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de Segunda (matches, 19 jornadas): 5,8 por partido, entre los que más de Segunda"
+    }
+  ],
+  "resumen": "Segunda vuelta: 43 afirmaciones comprobadas, todas bien; las dos frases de los remates que concede el Oviedo ya están corregidas (14,2 por partido). Nada que corregir.",
+  "match_id": "2026-27_RealOviedo_Castellón",
+  "clase": "previa",
+  "huella": "d2f1491296410b87f745ab9c762bd4ddd82173b417e35f31241a6a8456e65c60",
+  "hecha": "2027-01-01T08:49:08.375247+00:00"
+}

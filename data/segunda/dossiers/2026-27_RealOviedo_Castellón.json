@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.3180532986427993,
-   0.2705762424378405,
-   0.4113704589193602
+   0.314373320477363,
+   0.26743062780640464,
+   0.41819605171623236
   ],
-  "mas_2_5": 0.46122682625064787,
-  "ambos_marcan": 0.5314073436943498,
+  "mas_2_5": 0.4726330131501473,
+  "ambos_marcan": 0.5396548517508254,
   "corners_esperados": [
-   5.061798388627953,
-   5.0106414838448625
+   5.032564830262148,
+   5.010636839227007
   ],
   "tarjetas_esperadas": [
-   3.558798444462953,
-   3.0582255264482394
+   3.4062514607970376,
+   3.0594506735863183
   ],
-  "faltas_esperadas_total": 28.863834897062215,
+  "faltas_esperadas_total": 28.876145031724626,
   "tiros_esperados": [
-   12.38368258135151,
-   13.326195105295303
+   12.933818717070968,
+   13.358998026163388
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.3163647298206387,
-   0.2971605230680905,
-   0.38647474711127083
+   0.31706762446436687,
+   0.29718699518771186,
+   0.38574538034792133
   ]
  },
  "mercado": {
@@ -195,7 +195,7 @@
     "possessionPct": 41.453,
     "totalPasses": 359.86,
     "totalCrosses": 0.0,
-    "totalTackles": 16.647,
+    "totalTackles": 16.827,
     "totalClearance": 28.229,
     "interceptions": 0.0,
     "foulsCommitted": 13.899,
@@ -209,17 +209,17 @@
  },
  "estilo_media_liga": {
   "possessionPct": 49.012,
-  "totalPasses": 301.117,
+  "totalPasses": 301.165,
   "pass_acc": 0.799,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.498,
-  "totalClearance": 15.963,
+  "totalTackles": 11.51,
+  "totalClearance": 15.967,
   "interceptions": null,
   "foulsCommitted": 13.649,
   "wonCorners": 4.713,
-  "totalShots": 12.381,
-  "offsides": 1.424
+  "totalShots": 12.384,
+  "offsides": 1.429
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -342,20 +342,6 @@
     "goalAssists": 0.065
    },
    {
-    "jugador": "Nacho Vidal",
-    "pos": "RB",
-    "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 1710,
-    "foulsCommitted": 1.192,
-    "foulsSuffered": 1.198,
-    "yellowCards": 0.283,
-    "totalShots": 0.982,
-    "shotsOnTarget": 0.247,
-    "totalGoals": 0.138,
-    "goalAssists": 0.009
-   },
-   {
     "jugador": "Diego Menéndez",
     "pos": "AM-L",
     "grupo": "DEL",
@@ -382,6 +368,20 @@
     "shotsOnTarget": 0.817,
     "totalGoals": 0.389,
     "goalAssists": 0.06
+   },
+   {
+    "jugador": "Alexandru Mihai Isfan",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 679,
+    "foulsCommitted": 1.198,
+    "foulsSuffered": 1.248,
+    "yellowCards": 0.292,
+    "totalShots": 2.311,
+    "shotsOnTarget": 1.049,
+    "totalGoals": 0.258,
+    "goalAssists": 0.116
    }
   ],
   "Castellón": [
@@ -666,7 +666,51 @@
      "totalShots": 2.019,
      "shotsOnTarget": 0.817,
      "totalGoals": 0.389,
-     "goalAssists": 0.06
+     "goalAssists": 0.06,
+     "real": {
+      "totalShots": 3,
+      "totalGoals": 1,
+      "foulsSuffered": 2,
+      "foulsCommitted": 3,
+      "yellowCards": 0,
+      "minutes": 183
+     },
+     "real90": {
+      "totalShots": 1.475,
+      "totalGoals": 0.492,
+      "foulsSuffered": 0.984,
+      "foulsCommitted": 1.475,
+      "yellowCards": 0.0
+     }
+    },
+    {
+     "jugador": "Alexandru Mihai Isfan",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 679,
+     "foulsCommitted": 1.198,
+     "foulsSuffered": 1.248,
+     "yellowCards": 0.292,
+     "totalShots": 2.311,
+     "shotsOnTarget": 1.049,
+     "totalGoals": 0.258,
+     "goalAssists": 0.116,
+     "real": {
+      "totalShots": 20,
+      "totalGoals": 2,
+      "foulsSuffered": 8,
+      "foulsCommitted": 9,
+      "yellowCards": 3,
+      "minutes": 739
+     },
+     "real90": {
+      "totalShots": 2.436,
+      "totalGoals": 0.244,
+      "foulsSuffered": 0.974,
+      "foulsCommitted": 1.096,
+      "yellowCards": 0.365
+     }
     },
     {
      "jugador": "Ilyas Chaira",
@@ -680,21 +724,22 @@
      "totalShots": 2.397,
      "shotsOnTarget": 0.818,
      "totalGoals": 0.229,
-     "goalAssists": 0.118
-    },
-    {
-     "jugador": "Diego Menéndez",
-     "pos": "AM-L",
-     "grupo": "DEL",
-     "banda": "L",
-     "minutos_ponderados": 151,
-     "foulsCommitted": 1.785,
-     "foulsSuffered": 1.378,
-     "yellowCards": 0.298,
-     "totalShots": 2.37,
-     "shotsOnTarget": 0.739,
-     "totalGoals": 0.199,
-     "goalAssists": 0.089
+     "goalAssists": 0.118,
+     "real": {
+      "totalShots": 17,
+      "totalGoals": 2,
+      "foulsSuffered": 14,
+      "foulsCommitted": 13,
+      "yellowCards": 1,
+      "minutes": 607
+     },
+     "real90": {
+      "totalShots": 2.521,
+      "totalGoals": 0.297,
+      "foulsSuffered": 2.076,
+      "foulsCommitted": 1.928,
+      "yellowCards": 0.148
+     }
     }
    ],
    "provocan_faltas": [
@@ -710,7 +755,22 @@
      "totalShots": 0.538,
      "shotsOnTarget": 0.179,
      "totalGoals": 0.058,
-     "goalAssists": 0.066
+     "goalAssists": 0.066,
+     "real": {
+      "totalShots": 8,
+      "totalGoals": 1,
+      "foulsSuffered": 28,
+      "foulsCommitted": 20,
+      "yellowCards": 5,
+      "minutes": 1316
+     },
+     "real90": {
+      "totalShots": 0.547,
+      "totalGoals": 0.068,
+      "foulsSuffered": 1.915,
+      "foulsCommitted": 1.368,
+      "yellowCards": 0.342
+     }
     },
     {
      "jugador": "Ilyas Chaira",
@@ -724,7 +784,22 @@
      "totalShots": 2.397,
      "shotsOnTarget": 0.818,
      "totalGoals": 0.229,
-     "goalAssists": 0.118
+     "goalAssists": 0.118,
+     "real": {
+      "totalShots": 17,
+      "totalGoals": 2,
+      "foulsSuffered": 14,
+      "foulsCommitted": 13,
+      "yellowCards": 1,
+      "minutes": 607
+     },
+     "real90": {
+      "totalShots": 2.521,
+      "totalGoals": 0.297,
+      "foulsSuffered": 2.076,
+      "foulsCommitted": 1.928,
+      "yellowCards": 0.148
+     }
     }
    ],
    "candidatos_tarjeta": [
@@ -740,7 +815,22 @@
      "totalShots": 1.004,
      "shotsOnTarget": 0.204,
      "totalGoals": 0.039,
-     "goalAssists": 0.065
+     "goalAssists": 0.065,
+     "real": {
+      "totalShots": 8,
+      "totalGoals": 0,
+      "foulsSuffered": 11,
+      "foulsCommitted": 17,
+      "yellowCards": 1,
+      "minutes": 591
+     },
+     "real90": {
+      "totalShots": 1.218,
+      "totalGoals": 0.0,
+      "foulsSuffered": 1.675,
+      "foulsCommitted": 2.589,
+      "yellowCards": 0.152
+     }
     },
     {
      "jugador": "Samu Rodríguez",
@@ -754,7 +844,22 @@
      "totalShots": 0.538,
      "shotsOnTarget": 0.179,
      "totalGoals": 0.058,
-     "goalAssists": 0.066
+     "goalAssists": 0.066,
+     "real": {
+      "totalShots": 8,
+      "totalGoals": 1,
+      "foulsSuffered": 28,
+      "foulsCommitted": 20,
+      "yellowCards": 5,
+      "minutes": 1316
+     },
+     "real90": {
+      "totalShots": 0.547,
+      "totalGoals": 0.068,
+      "foulsSuffered": 1.915,
+      "foulsCommitted": 1.368,
+      "yellowCards": 0.342
+     }
     },
     {
      "jugador": "Diego Menéndez",
@@ -786,7 +891,22 @@
      "totalShots": 2.344,
      "shotsOnTarget": 0.999,
      "totalGoals": 0.536,
-     "goalAssists": 0.246
+     "goalAssists": 0.246,
+     "real": {
+      "totalShots": 31,
+      "totalGoals": 9,
+      "foulsSuffered": 17,
+      "foulsCommitted": 5,
+      "yellowCards": 1,
+      "minutes": 1009
+     },
+     "real90": {
+      "totalShots": 2.765,
+      "totalGoals": 0.803,
+      "foulsSuffered": 1.516,
+      "foulsCommitted": 0.446,
+      "yellowCards": 0.089
+     }
     },
     {
      "jugador": "Ousmane Camara",
@@ -800,7 +920,22 @@
      "totalShots": 2.646,
      "shotsOnTarget": 1.108,
      "totalGoals": 0.405,
-     "goalAssists": 0.091
+     "goalAssists": 0.091,
+     "real": {
+      "totalShots": 37,
+      "totalGoals": 6,
+      "foulsSuffered": 9,
+      "foulsCommitted": 24,
+      "yellowCards": 2,
+      "minutes": 1202
+     },
+     "real90": {
+      "totalShots": 2.77,
+      "totalGoals": 0.449,
+      "foulsSuffered": 0.674,
+      "foulsCommitted": 1.797,
+      "yellowCards": 0.15
+     }
     },
     {
      "jugador": "Adam Jakobsen",
@@ -814,7 +949,22 @@
      "totalShots": 2.233,
      "shotsOnTarget": 0.855,
      "totalGoals": 0.281,
-     "goalAssists": 0.112
+     "goalAssists": 0.112,
+     "real": {
+      "totalShots": 27,
+      "totalGoals": 5,
+      "foulsSuffered": 17,
+      "foulsCommitted": 10,
+      "yellowCards": 3,
+      "minutes": 1073
+     },
+     "real90": {
+      "totalShots": 2.265,
+      "totalGoals": 0.419,
+      "foulsSuffered": 1.426,
+      "foulsCommitted": 0.839,
+      "yellowCards": 0.252
+     }
     }
    ],
    "provocan_faltas": [
@@ -830,7 +980,22 @@
      "totalShots": 1.643,
      "shotsOnTarget": 0.426,
      "totalGoals": 0.068,
-     "goalAssists": 0.149
+     "goalAssists": 0.149,
+     "real": {
+      "totalShots": 12,
+      "totalGoals": 1,
+      "foulsSuffered": 24,
+      "foulsCommitted": 33,
+      "yellowCards": 3,
+      "minutes": 1230
+     },
+     "real90": {
+      "totalShots": 0.878,
+      "totalGoals": 0.073,
+      "foulsSuffered": 1.756,
+      "foulsCommitted": 2.415,
+      "yellowCards": 0.22
+     }
     },
     {
      "jugador": "Alberto",
@@ -844,7 +1009,22 @@
      "totalShots": 0.496,
      "shotsOnTarget": 0.13,
      "totalGoals": 0.027,
-     "goalAssists": 0.035
+     "goalAssists": 0.035,
+     "real": {
+      "totalShots": 6,
+      "totalGoals": 0,
+      "foulsSuffered": 31,
+      "foulsCommitted": 10,
+      "yellowCards": 5,
+      "minutes": 1469
+     },
+     "real90": {
+      "totalShots": 0.368,
+      "totalGoals": 0.0,
+      "foulsSuffered": 1.899,
+      "foulsCommitted": 0.613,
+      "yellowCards": 0.306
+     }
     }
    ],
    "candidatos_tarjeta": [
@@ -860,7 +1040,22 @@
      "totalShots": 1.847,
      "shotsOnTarget": 0.604,
      "totalGoals": 0.104,
-     "goalAssists": 0.307
+     "goalAssists": 0.307,
+     "real": {
+      "totalShots": 20,
+      "totalGoals": 1,
+      "foulsSuffered": 13,
+      "foulsCommitted": 18,
+      "yellowCards": 4,
+      "minutes": 817
+     },
+     "real90": {
+      "totalShots": 2.203,
+      "totalGoals": 0.11,
+      "foulsSuffered": 1.432,
+      "foulsCommitted": 1.983,
+      "yellowCards": 0.441
+     }
     },
     {
      "jugador": "Alberto",
@@ -874,7 +1069,22 @@
      "totalShots": 0.496,
      "shotsOnTarget": 0.13,
      "totalGoals": 0.027,
-     "goalAssists": 0.035
+     "goalAssists": 0.035,
+     "real": {
+      "totalShots": 6,
+      "totalGoals": 0,
+      "foulsSuffered": 31,
+      "foulsCommitted": 10,
+      "yellowCards": 5,
+      "minutes": 1469
+     },
+     "real90": {
+      "totalShots": 0.368,
+      "totalGoals": 0.0,
+      "foulsSuffered": 1.899,
+      "foulsCommitted": 0.613,
+      "yellowCards": 0.306
+     }
     },
     {
      "jugador": "Diego Hernández Barriuso",
@@ -888,30 +1098,45 @@
      "totalShots": 0.987,
      "shotsOnTarget": 0.194,
      "totalGoals": 0.094,
-     "goalAssists": 0.076
+     "goalAssists": 0.076,
+     "real": {
+      "totalShots": 14,
+      "totalGoals": 1,
+      "foulsSuffered": 16,
+      "foulsCommitted": 22,
+      "yellowCards": 2,
+      "minutes": 1555
+     },
+     "real90": {
+      "totalShots": 0.81,
+      "totalGoals": 0.058,
+      "foulsSuffered": 0.926,
+      "foulsCommitted": 1.273,
+      "yellowCards": 0.116
+     }
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.1 · ≥1: 68% · ≥2: 31% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_visitante: media 1.3 · ≥1: 74% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 10% · ≥6: 4%",
-  "- goles_1a_parte: media 1.1 · ≥1: 65% · ≥2: 29% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- tiros_local: media 12.4 · ≥8: 90% · ≥10: 75% · ≥12: 56% · ≥14: 37% · ≥16: 21% · ≥18: 11%",
-  "- tiros_visitante: media 13.3 · ≥9: 87% · ≥11: 73% · ≥13: 55% · ≥15: 37% · ≥17: 22% · ≥19: 12%",
-  "- tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 70% · ≥5: 52% · ≥6: 35% · ≥7: 21%",
-  "- tiros_puerta_visitante: media 3.8 · ≥1: 98% · ≥2: 90% · ≥3: 74% · ≥4: 53% · ≥5: 34% · ≥6: 19%",
-  "- corners_local: media 5.1 · ≥3: 86% · ≥4: 72% · ≥5: 56% · ≥6: 39% · ≥7: 26% · ≥8: 16%",
+  "- goles_local: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 1.4 · ≥1: 74% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 46% · ≥4: 24% · ≥5: 11% · ≥6: 4%",
+  "- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 29% · ≥3: 10% · ≥4: 2% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 12.9 · ≥8: 92% · ≥10: 79% · ≥12: 61% · ≥14: 42% · ≥16: 25% · ≥18: 14%",
+  "- tiros_visitante: media 13.4 · ≥9: 87% · ≥11: 73% · ≥13: 55% · ≥15: 37% · ≥17: 23% · ≥19: 12%",
+  "- tiros_puerta_local: media 4.9 · ≥2: 96% · ≥3: 86% · ≥4: 72% · ≥5: 54% · ≥6: 36% · ≥7: 22%",
+  "- tiros_puerta_visitante: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 35% · ≥6: 20%",
+  "- corners_local: media 5.0 · ≥3: 86% · ≥4: 72% · ≥5: 55% · ≥6: 39% · ≥7: 25% · ≥8: 15%",
   "- corners_visitante: media 5.0 · ≥3: 85% · ≥4: 71% · ≥5: 54% · ≥6: 39% · ≥7: 25% · ≥8: 15%",
-  "- corners_total: media 10.1 · ≥8: 76% · ≥9: 65% · ≥10: 54% · ≥11: 42% · ≥12: 32% · ≥13: 23%",
-  "- tarjetas_local: media 3.6 · ≥1: 97% · ≥2: 87% · ≥3: 69% · ≥4: 48% · ≥5: 29% · ≥6: 15%",
+  "- corners_total: media 10.0 · ≥8: 76% · ≥9: 65% · ≥10: 54% · ≥11: 42% · ≥12: 32% · ≥13: 23%",
+  "- tarjetas_local: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 66% · ≥4: 44% · ≥5: 26% · ≥6: 13%",
   "- tarjetas_visitante: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 37% · ≥5: 19% · ≥6: 9%",
-  "- tarjetas_total: media 6.6 · ≥4: 90% · ≥5: 79% · ≥6: 65% · ≥7: 49% · ≥8: 34% · ≥9: 22%",
+  "- tarjetas_total: media 6.5 · ≥4: 89% · ≥5: 77% · ≥6: 63% · ≥7: 47% · ≥8: 32% · ≥9: 20%",
   "- faltas_total: media 28.9 · ≥24: 84% · ≥26: 73% · ≥28: 59% · ≥30: 44% · ≥32: 30% · ≥34: 19%",
-  "- posesion_local: media 43.7 · ≥33: 93% · ≥38: 79% · ≥43: 56% · ≥48: 31% · ≥53: 12% · ≥58: 4%",
-  "- ambos_marcan: 53%",
-  "- resultado: 1 32% · X 27% · 2 41%"
+  "- posesion_local: media 43.6 · ≥33: 93% · ≥38: 79% · ≥43: 56% · ≥48: 31% · ≥53: 12% · ≥58: 3%",
+  "- ambos_marcan: 54%",
+  "- resultado: 1 31% · X 27% · 2 42%"
  ],
  "sanciones": {
   "Real Oviedo": {
@@ -958,37 +1183,56 @@
  "noticias": {
   "Real Oviedo": [
    {
-    "fecha": "2026-12-27",
-    "titular": "El Oviedo le sube la cláusula de rescisión a Enzo Pérez",
+    "fecha": "2026-12-31",
+    "titular": "Nacho Vidal, lesionado en el Oviedo",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-12-31",
+    "titular": "El lateral del Real Oviedo Nacho Vidal cierra el año lesionado",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-12-31",
+    "titular": "La baja de Nacho Vidal altera los planes de Raúl",
     "señales": []
    },
    {
-    "fecha": "2026-12-27",
-    "titular": "El Real Oviedo eleva la cláusula de Enzo Pérez hasta 50 millones",
+    "fecha": "2026-12-30",
+    "titular": "El Real Oviedo mantiene abierto el mercado: «Nos debe servir para complementar o para mejorar la plantilla»",
     "señales": []
    },
    {
-    "fecha": "2026-12-27",
-    "titular": "Juan Carlos Arana, nuevo jugador del Oviedo",
+    "fecha": "2026-12-30",
+    "titular": "David Fernández blinda a Raúl en el Real Oviedo: \"Hay proyecto, hay identidad, hay magnitud\"",
     "señales": []
    },
    {
-    "fecha": "2026-12-27",
-    "titular": "El Real Oviedo hace oficial el fichaje en propiedad de Arana",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-27",
-    "titular": "Juan Carlos Arana, primer fichaje invernal del Real Oviedo",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-27",
-    "titular": "Raúl ya tiene a su nueve: el Oviedo ficha a Arana hasta 2029",
+    "fecha": "2026-12-30",
+    "titular": "Arana se pone a disposición de Raúl: \"Ahora sé que entreno para ser útil\"",
     "señales": []
    }
   ],
   "Castellón": [
+   {
+    "fecha": "2026-12-31",
+    "titular": "Castalia se abre el 6 de enero para empujar al Castellón hacia cuartos",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-28",
+    "titular": "Valverde se encarece y el Castellón mira a Ouhdadi del Alcorcón",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-28",
+    "titular": "El Castellón abre la puerta de salida: Tincho, cerca del Andorra",
+    "señales": []
+   },
    {
     "fecha": "2026-12-28",
     "titular": "Víctor Valverde, en el radar del Castellón",
@@ -1003,28 +1247,13 @@
     "fecha": "2026-12-26",
     "titular": "El método Voulgaris multiplica por cinco el valor del Castellón",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-25",
-    "titular": "Romain Matthys, el portero desconocido que se hizo imprescindible en el Castellón",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-24",
-    "titular": "El Castellón, ante la amenaza de perder a su joya",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-24",
-    "titular": "El mes de los horrores que acabó en disfrute: el diciembre perfecto del Castellón",
-    "señales": []
    }
   ]
  },
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Real Oviedo\n- **Ataque organizado**: posesión 52 % (alto); precisión de pase 81 % (medio); tiros por partido 13,7 (alto)\n- **Defensa organizada**: tiros que concede 14,6 (alto)\n- **Balón parado**: córners a favor 5,1 (alto)\n### Castellón\n- **Ataque organizado**: posesión 59 % (muy alto); precisión de pase 85 % (alto); tiros por partido 13,5 (medio)\n- **Defensa organizada**: tiros que concede 9,1 (muy bajo)\n- **Balón parado**: córners a favor 5,0 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Real Oviedo ni de Castellón (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Real Oviedo ~44 %; tiros esperados Real Oviedo 12,2 · Castellón 13,1.\n- Marca primero el Oviedo (42 %): Tendría mucho ganado (el Oviedo gana 6 de cada 10 veces), pero el Castellón empata o remonta en el 44 % de los casos. El Castellón aprieta cuando pierde y genera un 18 % más de peligro.\n- Marca primero el Castellón (51 %): Tendría mucho ganado (el Castellón gana 6 de cada 10 veces), pero el Oviedo empata o remonta en el 35 % de los casos. Por delante, el Castellón suele echarse atrás y genera un 29 % menos de peligro. El Oviedo aprieta cuando pierde y genera un 21 % más de peligro.\n- Sin goles (7 %): El primer gol puede tardar. En un 27 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Real Oviedo: corners_local: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_local: media 12,2 · ≥10: 70 % · ≥12: 52 % · ≥14: 36 %\n- Castellón: corners_visitante: media 5,0 · ≥3: 82 % · ≥5: 53 % · ≥7: 27 % | tiros_visitante: media 13,1 · ≥11: 67 % · ≥13: 51 % · ≥15: 35 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Real Oviedo\n- **Ataque organizado**: posesión 52 % (alto); precisión de pase 81 % (medio); tiros por partido 13,7 (alto)\n- **Defensa organizada**: tiros que concede 14,6 (alto)\n- **Balón parado**: córners a favor 5,1 (alto)\n### Castellón\n- **Ataque organizado**: posesión 59 % (muy alto); precisión de pase 85 % (alto); tiros por partido 13,5 (medio)\n- **Defensa organizada**: tiros que concede 9,1 (muy bajo)\n- **Balón parado**: córners a favor 5,0 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Real Oviedo ni de Castellón (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Real Oviedo ~44 %; tiros esperados Real Oviedo 12,4 · Castellón 13,1.\n- Marca primero el Oviedo (41 %): Tendría mucho ganado (el Oviedo gana 6 de cada 10 veces), pero el Castellón empata o remonta en el 44 % de los casos. El Castellón aprieta cuando pierde y genera un 18 % más de peligro.\n- Marca primero el Castellón (52 %): Tendría mucho ganado (el Castellón gana 7 de cada 10 veces), pero el Oviedo empata o remonta en el 35 % de los casos. Por delante, el Castellón suele echarse atrás y genera un 29 % menos de peligro. El Oviedo aprieta cuando pierde y genera un 21 % más de peligro.\n- Sin goles (7 %): El primer gol puede tardar. En un 27 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Real Oviedo: corners_local: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_local: media 12,4 · ≥10: 71 % · ≥12: 54 % · ≥14: 38 %\n- Castellón: corners_visitante: media 5,0 · ≥3: 82 % · ≥5: 53 % · ≥7: 27 % | tiros_visitante: media 13,1 · ≥11: 68 % · ≥13: 51 % · ≥15: 36 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1050,7 +1279,35 @@
       "https://www.realoviedo.es/noticias/alcance-de-la-lesion-de-dani-calvo",
       "https://www.infobae.com/espana/agencias/2026/12/19/el-tenerife-recibe-al-oviedo-que-busca-su-segundo-triunfo-seguido-con-raul/"
      ],
-     "motivo": "Lesión del complejo posteromedial de la rodilla izquierda; operado"
+     "motivo": "Lesión del complejo posteromedial de la rodilla izquierda; tiene que operarse"
+    },
+    {
+     "equipo": "Real Oviedo",
+     "jugador": "Nacho Vidal",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-31",
+     "fuente": "https://as.com/futbol/segunda/nacho-vidal-lesionado-en-el-oviedo-f202612-n/",
+     "fuentes": [
+      "https://as.com/futbol/segunda/nacho-vidal-lesionado-en-el-oviedo-f202612-n/",
+      "https://www.elcomercio.es/real-oviedo/lateral-real-oviedo-nacho-vidal-cierra-ano-20261231125319-nt.html",
+      "https://www.marca.com/futbol/oviedo/2026/12/31/baja-nacho-vidal-altera-planes-raul.html"
+     ],
+     "motivo": "Lesión muscular en el aductor derecho"
+    },
+    {
+     "equipo": "Real Oviedo",
+     "jugador": "Aisar",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2027-01-01",
+     "fuente": "https://www.marca.com/futbol/oviedo/2026/12/31/baja-nacho-vidal-altera-planes-raul.html",
+     "fuentes": [
+      "https://www.marca.com/futbol/oviedo/2026/12/31/baja-nacho-vidal-altera-planes-raul.html",
+      "https://www.elcomercio.es/real-oviedo/lateral-real-oviedo-nacho-vidal-cierra-ano-20261231125319-nt.html",
+      "https://as.com/futbol/segunda/nacho-vidal-lesionado-en-el-oviedo-f202612-n/"
+     ],
+     "motivo": "Lesión en el tobillo derecho"
     }
    ],
    "Castellón": [
@@ -1071,7 +1328,32 @@
    ]
   },
   "prensa": {
-   "Real Oviedo": [],
+   "Real Oviedo": [
+    {
+     "fecha": "2026-12-31T15:15",
+     "medio": "AS",
+     "titular": "Nacho Vidal, lesionado en el Oviedo",
+     "enlace": "https://as.com/futbol/segunda/nacho-vidal-lesionado-en-el-oviedo-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-31T11:53",
+     "medio": "El Comercio",
+     "titular": "El lateral del Real Oviedo Nacho Vidal cierra el año lesionado",
+     "enlace": "https://www.elcomercio.es/real-oviedo/lateral-real-oviedo-nacho-vidal-cierra-ano-20261231125319-nt.html"
+    },
+    {
+     "fecha": "2026-12-31T11:50",
+     "medio": "Marca",
+     "titular": "La baja de Nacho Vidal altera los planes de Raúl",
+     "enlace": "https://www.marca.com/futbol/oviedo/2026/12/31/baja-nacho-vidal-altera-planes-raul.html"
+    },
+    {
+     "fecha": "2026-12-30T14:08",
+     "medio": "Marca",
+     "titular": "David Fernández blinda a Raúl en el Real Oviedo: \"Hay proyecto, hay identidad, hay magnitud\"",
+     "enlace": "https://www.marca.com/futbol/oviedo/2026/12/30/david-fernandez-blinda-raul-real-oviedo-hay-proyecto-hay-identidad-hay-magnitud.html"
+    }
+   ],
    "Castellón": []
   }
  }

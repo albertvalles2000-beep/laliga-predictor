@@ -4,7 +4,7 @@
 ## Modelo y mercado
 - 1X2 final: 46% / 28% / 26% · solo modelo (sin cuotas): 46% / 33% / 21%
 - +2,5: 41% · ambos marcan: 48%
-- Córners esperados [5.181023358479596, 4.920699459396711] · tarjetas [2.322810599845315, 2.684986637004245] · faltas totales 27.874785300551498 · tiros [13.40811804119905, 12.991367570243739]
+- Córners esperados [5.243527610713473, 4.920695817936024] · tarjetas [2.326804865423305, 2.662007032986501] · faltas totales 27.922295128960286 · tiros [13.484916409504013, 13.00933411270016]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -22,7 +22,7 @@
 
 ## Estilo (media liga entre paréntesis)
 - Girona: posesión 49 % (49 %) · pases 413 · precisión 84 % · centros sin dato · juego directo sin dato · entradas 13,2 · despejes 21,8 · faltas 12,2 · concede: tiros 14,3, córners 4,7, centros sin dato
-- Sabadell: posesión 49 % (49 %) · pases 384 · precisión 76 % · centros sin dato · juego directo sin dato · entradas 16,3 · despejes 26,5 · faltas 17,0 · concede: tiros 9,8, córners 3,6, centros sin dato
+- Sabadell: posesión 49 % (49 %) · pases 384 · precisión 76 % · centros sin dato · juego directo sin dato · entradas 16,5 · despejes 26,5 · faltas 17,0 · concede: tiros 9,8, córners 3,6, centros sin dato
 - _ESPN no da esta temporada: centros, intercepciones, juego directo (balón largo). No escribas tesis sobre eso._
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
@@ -38,26 +38,29 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Girona ~54 %; tiros esperados Girona 12,6 · Sabadell 12,9.
-- Marca primero el Girona (54 %): Tendría mucho ganado (el Girona gana 7 de cada 10 veces), pero el Sabadell empata o remonta en el 28 % de los casos. El Sabadell aprieta cuando pierde y genera un 18 % más de peligro.
+- Arranque: posesión esperada de Girona ~54 %; tiros esperados Girona 12,7 · Sabadell 12,9.
+- Marca primero el Girona (55 %): Tendría mucho ganado (el Girona gana 7 de cada 10 veces), pero el Sabadell empata o remonta en el 28 % de los casos. El Sabadell aprieta cuando pierde y genera un 18 % más de peligro.
 - Marca primero el Sabadell (36 %): Ni así está hecho: el Girona empata o remonta casi la mitad de las veces (48 %). Por delante, el Sabadell suele echarse atrás y genera un 29 % menos de peligro. El Girona aprieta cuando pierde y genera un 21 % más de peligro.
 - Sin goles (9 %): El primer gol puede tardar. En un 28 % de los casos no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Girona: corners_local: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_local: media 12,6 · ≥10: 72 % · ≥12: 56 % · ≥14: 39 %
+- Girona: corners_local: media 5,0 · ≥2: 92 % · ≥4: 67 % · ≥6: 38 % | tiros_local: media 12,7 · ≥10: 73 % · ≥12: 56 % · ≥14: 40 %
 - Sabadell: corners_visitante: media 4,8 · ≥2: 92 % · ≥4: 66 % · ≥6: 36 % | tiros_visitante: media 12,9 · ≥10: 74 % · ≥12: 58 % · ≥14: 41 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Girona': '4-4-2', 'Sabadell': '3-5-2'}
-- Girona: Juan Carlos (G), Mateu Morey (RB), David López (CD-R), Vladyslav Vanat (CF-R), Álex Moreno (LB), Izan González (CF-L), Alejandro Francés (CD-L), Carles Pérez (LM), Yáser Asprilla (RM), Lancinet Kourouma (CM-L), Oleksandr Pishchur (CF-R)
+- Girona: Vladyslav Krapyvtsov (G), Mateu Morey (RB), David López (CD-R), Vladyslav Vanat (CF-R), Álex Moreno (LB), Izan González (CF-L), Alejandro Francés (CD-L), Carles Pérez (LM), Yáser Asprilla (RM), Lancinet Kourouma (CM-L), Oleksandr Pishchur (CF-R)
 - Sabadell: Diego Fuoli (G), Ton Ripoll (RM), Joel Priego (CF-R), Óscar Sanz (CD-R), Edgar González (CD), Pere Pons (AM), Miquel Codina (LM), Quadri Liameed (CM-R), Ángel Baena (CF-L), Yanis Rahmani (CF-R), Alain Ribeiro (CF-L)
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Girona: Donny van de Beek (https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html), Mauro Furtado (https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html), Paulo Gazzaniga (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J19.pdf?cb=0bf38da5), Fran Beltrán (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J19.pdf?cb=0bf38da5)
+- Bajas registradas de Girona: Donny van de Beek (https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html), Mauro Furtado (https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html), Paulo Gazzaniga (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J19.pdf?cb=0bf38da5), Fran Beltrán (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J19.pdf?cb=0bf38da5), Jastin García (https://www.mundodeportivo.com/futbol/girona-fc/20261231/1004267528/quique-alvarez.html)
+  · prensa 2026-12-31T11:49 Mundo Deportivo: Quique Álvarez: “Me han trasladado que están a muerte conmigo” — https://www.mundodeportivo.com/futbol/girona-fc/20261231/1004267528/quique-alvarez.html
 - Bajas registradas de Sabadell: Nicholas Gioacchini (https://www.infobae.com/espana/agencias/2026/12/04/el-sabadell-y-el-eibar-quieren-pasar-pagina-de-la-mala-imagen-copera/)
+  · prensa 2026-12-29T11:06 Mundo Deportivo: El regreso de Pere Pons a Montilivi — https://www.mundodeportivo.com/futbol/sabadell/20261229/1004267851/regreso-pere-pons-montilivi.html
+  · prensa 2026-12-29T09:11 Mundo Deportivo: Bonaldo apunta a volver en Montilivi — https://www.mundodeportivo.com/futbol/sabadell/20261229/1004267797/bonaldo-apunta-volver-montilivi.html
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Girona · sancionados: Fran Beltrán (roja (al menos 1 partido), titular 100% de los últimos 10), Paulo Gazzaniga (roja (al menos 1 partido), titular 100% de los últimos 10) · apercibidos: Mateu Morey (4 am.)
-- Sabadell · sancionados: ninguno · apercibidos: Óscar Sanz (9 am.)
+- Sabadell · sancionados: ninguno · apercibidos: Óscar Sanz (4 am.)
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
 - Atacan Sabadell por banda L: Miquel Codina 1.0 rec  VS  Mateu Morey 1.4 com / 0.37 am, Yáser Asprilla 1.2 com / 0.23 am (riesgo tarjeta 0.613)
@@ -66,27 +69,27 @@
 - Atacan Girona por banda L: Carles Pérez 1.6 rec  VS  Ton Ripoll 1.2 com / 0.15 am (riesgo tarjeta 0.239)
 
 ## Jugadores clave
-*Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Girona · amenaza: Vladyslav Vanat (2.2 tiros/90, 0.49 goles/90), Yáser Asprilla (2.3 tiros/90, 0.40 goles/90), Oleksandr Pishchur (2.6 tiros/90, 0.23 goles/90) · provocan faltas: Izan González (2.4 faltas recibidas/90), Lancinet Kourouma (2.1 faltas recibidas/90) · tarjetas: Lancinet Kourouma (0.48 amarillas/90), Oleksandr Pishchur (0.37 amarillas/90), Mateu Morey (0.37 amarillas/90)
-- Sabadell · amenaza: Alain Ribeiro (2.9 tiros/90, 0.36 goles/90), Yanis Rahmani (2.2 tiros/90, 0.12 goles/90), Joel Priego (2.1 tiros/90, 0.07 goles/90) · provocan faltas: Yanis Rahmani (2.7 faltas recibidas/90), Ángel Baena (1.7 faltas recibidas/90) · tarjetas: Óscar Sanz (0.48 amarillas/90), Edgar González (0.31 amarillas/90), Quadri Liameed (0.23 amarillas/90)
+*Todas las cifras son por 90 minutos jugados (no por partido) en la Liga de esta temporada: al escribirlas, «por 90 minutos». El modelo usa las suyas, acercadas a la media del puesto; esas no se escriben.*
+- Girona · amenaza: Vladyslav Vanat (2.2 tiros/90, 0.61 goles/90; 7 goles y 25 tiros en 1038 minutos), Yáser Asprilla (2.9 tiros/90, 0.60 goles/90; 6 goles y 29 tiros en 900 minutos), Oleksandr Pishchur (3.0 tiros/90, 0.19 goles/90; 1 goles y 16 tiros en 482 minutos) · provocan faltas: Izan González (2.5 faltas recibidas/90), Lancinet Kourouma (2.1 faltas recibidas/90) · tarjetas: Lancinet Kourouma (0.48 amarillas/90), Oleksandr Pishchur (0.56 amarillas/90), Mateu Morey (0.45 amarillas/90)
+- Sabadell · amenaza: Alain Ribeiro (3.7 tiros/90, 0.46 goles/90; 2 goles y 16 tiros en 393 minutos), Yanis Rahmani (3.2 tiros/90, 0.00 goles/90; 0 goles y 22 tiros en 619 minutos), Joel Priego (2.1 tiros/90, 0.00 goles/90; 0 goles y 36 tiros en 1571 minutos) · provocan faltas: Yanis Rahmani (1.9 faltas recibidas/90), Ángel Baena (1.7 faltas recibidas/90) · tarjetas: Óscar Sanz (0.56 amarillas/90), Edgar González (0.53 amarillas/90), Quadri Liameed (0.22 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.3 · ≥1: 74% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 0.9 · ≥1: 61% · ≥2: 24% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- goles_local: media 1.3 · ≥1: 74% · ≥2: 39% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 0.9 · ≥1: 60% · ≥2: 24% · ≥3: 7% · ≥4: 1% · ≥5: 0% · ≥6: 0%
 - goles_total: media 2.3 · ≥1: 90% · ≥2: 66% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%
 - goles_1a_parte: media 1.0 · ≥1: 62% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- tiros_local: media 13.4 · ≥9: 88% · ≥11: 74% · ≥13: 56% · ≥15: 37% · ≥17: 22% · ≥19: 12%
-- tiros_visitante: media 13.0 · ≥8: 91% · ≥10: 79% · ≥12: 61% · ≥14: 43% · ≥16: 26% · ≥18: 15%
+- tiros_local: media 13.5 · ≥9: 89% · ≥11: 75% · ≥13: 57% · ≥15: 38% · ≥17: 23% · ≥19: 12%
+- tiros_visitante: media 13.0 · ≥9: 86% · ≥11: 70% · ≥13: 52% · ≥15: 34% · ≥17: 20% · ≥19: 11%
 - tiros_puerta_local: media 5.0 · ≥2: 96% · ≥3: 87% · ≥4: 73% · ≥5: 55% · ≥6: 38% · ≥7: 23%
 - tiros_puerta_visitante: media 3.7 · ≥1: 98% · ≥2: 89% · ≥3: 72% · ≥4: 51% · ≥5: 32% · ≥6: 17%
-- corners_local: media 5.2 · ≥3: 87% · ≥4: 74% · ≥5: 57% · ≥6: 41% · ≥7: 27% · ≥8: 17%
+- corners_local: media 5.2 · ≥3: 87% · ≥4: 74% · ≥5: 58% · ≥6: 42% · ≥7: 28% · ≥8: 18%
 - corners_visitante: media 4.9 · ≥2: 94% · ≥3: 84% · ≥4: 70% · ≥5: 53% · ≥6: 37% · ≥7: 24%
-- corners_total: media 10.1 · ≥8: 76% · ≥9: 66% · ≥10: 54% · ≥11: 43% · ≥12: 32% · ≥13: 23%
-- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 41% · ≥4: 21% · ≥5: 9% · ≥6: 3%
-- tarjetas_visitante: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 50% · ≥4: 28% · ≥5: 13% · ≥6: 6%
-- tarjetas_total: media 5.0 · ≥3: 88% · ≥4: 74% · ≥5: 56% · ≥6: 39% · ≥7: 24% · ≥8: 13%
-- faltas_total: media 27.9 · ≥23: 85% · ≥25: 73% · ≥27: 59% · ≥29: 44% · ≥31: 30% · ≥33: 19%
+- corners_total: media 10.2 · ≥8: 77% · ≥9: 66% · ≥10: 55% · ≥11: 44% · ≥12: 33% · ≥13: 24%
+- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 68% · ≥3: 41% · ≥4: 21% · ≥5: 9% · ≥6: 3%
+- tarjetas_visitante: media 2.7 · ≥1: 93% · ≥2: 74% · ≥3: 50% · ≥4: 28% · ≥5: 13% · ≥6: 5%
+- tarjetas_total: media 5.0 · ≥2: 96% · ≥3: 87% · ≥4: 73% · ≥5: 56% · ≥6: 38% · ≥7: 24%
+- faltas_total: media 27.9 · ≥23: 85% · ≥25: 74% · ≥27: 59% · ≥29: 44% · ≥31: 30% · ≥33: 19%
 - posesion_local: media 55.6 · ≥45: 93% · ≥50: 79% · ≥55: 56% · ≥60: 30% · ≥65: 12% · ≥70: 3%
 - ambos_marcan: 48%
 - resultado: 1 46% · X 28% · 2 26%
@@ -95,15 +98,15 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
-- Girona 2026-12-27 [] El City firma a Holmes, pero se quedará en el Girona
-- Girona 2026-12-27 [] Colocan a un ex del Girona en la órbita del Espanyol
-- Girona 2026-12-27 [] Solo Bonini rompe la regla en Segunda
-- Girona 2026-12-26 [] El Girona y el Almería se interesan por Iker Losada
-- Girona 2026-12-26 [] Los sorprendentes números del Girona durante el 2026
+- Girona 2026-12-31 [] Quique Álvarez: "No soy idiota y sé cómo está la situación"
+- Girona 2026-12-31 [] El Girona abre las puertas de su entrenamiento
+- Girona 2026-12-31 [] Ferran Costa: “En 2024 el Sabadell estaba en Segunda RFEF y el Girona, en Champions jugando ante el PSG”
+- Girona 2026-12-31 [] El Girona despide el año junto a su gente
+- Girona 2026-12-31 [] Las cuentas del Girona para poder ascender
+- Sabadell 2026-12-31 [] Ferran Costa: “En 2024 el Sabadell estaba en Segunda RFEF y el Girona, en Champions jugando ante el PSG”
+- Sabadell 2026-12-30 [] Regalo de Reyes del Sabadell: entrenamiento a puertas abiertas el 5 de enero
+- Sabadell 2026-12-28 [] El Sabadell vuelve al trabajo
 - Sabadell 2026-12-27 [] El Sabadell lidera la carrera de los recién ascendidos
-- Sabadell 2026-12-23 [] El Sabadell afronta un mercado de invierno con varias carpetas abiertas
-- Sabadell 2026-12-22 [] Los tres intocables del Sabadell
-- Sabadell 2026-12-21 [] El Sabadell pone la primera piedra hacia la permanencia
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.

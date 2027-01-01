@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl líder visita el Tartiere y querrá la pelota desde el primer minuto, así que el Oviedo pasará ratos largos corriendo detrás de ella. El Castellón apenas concede remates, y el Oviedo, que en su campo tira mucho, necesitará aprovechar los pocos que le deje. Partido abierto, con el Castellón como ligero favorito y sitio para el empate.\n\n## La actualidad\n\nEl Oviedo ha ganado uno de sus cinco últimos partidos de Liga. Raúl dejó dicho en Tenerife que a los suyos les faltan maldad y paciencia con el balón, aunque se llevó un 0-0, su primera portería a cero en Liga desde el derbi de finales de septiembre.\n\nRecupera a Carlos Domínguez y a David Jiménez, que ya cumplieron su sanción. La vuelta del primero pesa mucho, porque el central es el máximo goleador del equipo con cinco tantos. Siguen de baja Chris Ramos, con el cruzado roto, y Dani Calvo, con una lesión grave de rodilla. Tampoco estarán Nacho Vidal, con una lesión muscular en el aductor, ni Aisar, lesionado en un tobillo, así que David Jiménez es el único lateral derecho disponible. Pedrola es duda y Samu Rodríguez está a una amarilla de la suspensión.\n\nEl ataque ha cambiado en el parón. Se han ido Morales y Mingo, y ha llegado Arana, que se entrena con el equipo desde el lunes y se ve listo para debutar.\n\nEl Castellón llega lanzado. No pierde en Liga desde el 11 de octubre, en Andorra, su única derrota del curso, y ha ganado los cuatro últimos. En sus diez últimos partidos de Liga ha encajado dos goles. Vuelve Iñigo Córdoba, que cumplió sanción ante el Granada. Saipi, el portero suplente, es baja por una lesión de rodilla.\n\n## Dónde se decide\n\n**El balón.** El Castellón tiene cerca del 60 % de posesión en la temporada. El Oviedo, acostumbrado a pasar de la mitad, se quedará en torno al 44 % y tendrá que vivir de lo que robe.\n\n**Los remates del Oviedo.** En el Tartiere remata unas 17 veces por partido. Su rival concede nueve, la cifra más baja de Segunda. Por el medio, se esperan unos 12.\n\n**La defensa del Oviedo.** Concede algo más de 14 remates por partido. Enfrente estarán Israel Suero, con nueve goles en Liga, y Camara, con seis. Al Castellón le basta con poco. Ante el Granada ganó con un solo tiro a puerta, el penalti de Suero.\n\n**Los córners.** El Oviedo ha concedido casi seis por partido en Liga, y ante un rival que vivirá en su campo tendrá que defender unos cuantos.\n\n## Cómo puede ir\n\nSi marca el Castellón, bajará el ritmo y dormirá el partido con la pelota, su mejor manera de defender. Si se adelanta el Oviedo, el Tartiere empujará, pero le quedará aguantar a un líder que casi nunca se va sin puntos. No tiene pinta de goleada para nadie, y lo más probable es que se quede en tres goles o menos.\n\nEn directo hay que mirar cuánto le dura el balón al Oviedo. Con ratos largos de posesión en la primera parte, el partido se igualará mucho. A base de despejes, terminará encerrado.\n\n## Dónde puede fallar\n\nEl parón. El Castellón cerró diciembre con todo a favor y dos semanas sin jugar pueden cortarle el ritmo.\n\nMatthys tapó mucho ante el Granada, que puso siete tiros entre los palos. El Oviedo pone más de cinco por partido en casa. Con esa cantidad de avisos, el Castellón no saldrá siempre ileso.\n\nLa vuelta de Carlos Domínguez. No es habitual tener a un central con cinco goles, y en un partido cerrado puede bastar con uno.\n",
+  "tesis": [
+    {
+      "texto": "El Castellón llevará la pelota y el Oviedo no pasará del 52 % de posesión.",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 52,
+      "confianza": 0.88,
+      "p_modelo": 0.8783
+    },
+    {
+      "texto": "El Castellón rematará al menos 9 veces ante un Oviedo que concede más de 14 tiros por partido.",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 9,
+      "confianza": 0.87,
+      "p_modelo": 0.8727
+    },
+    {
+      "texto": "El Oviedo llegará a 8 remates en su campo. Un poco menos de confianza porque el Castellón ha dejado a ocho rivales por debajo de esa cifra.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 8,
+      "confianza": 0.86,
+      "p_modelo": 0.9168
+    },
+    {
+      "texto": "El Castellón sacará al menos 3 córners ante un Oviedo que los concede con facilidad.",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.85,
+      "p_modelo": 0.8504
+    },
+    {
+      "texto": "Habrá al menos 8 córners entre los dos.",
+      "stat": "corners_total",
+      "op": ">=",
+      "valor": 8,
+      "confianza": 0.76,
+      "p_modelo": 0.7591
+    },
+    {
+      "texto": "El partido no pasará de tres goles.",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 3,
+      "confianza": 0.76,
+      "p_modelo": 0.7554
+    },
+    {
+      "texto": "El partido acabará con al menos 4 tarjetas.",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.9,
+      "p_modelo": 0.8858
+    }
+  ],
+  "revision": "d2f1491296410b87f745ab9c762bd4ddd82173b417e35f31241a6a8456e65c60",
+  "match_id": "2026-27_RealOviedo_Castellón",
+  "created_at": "2027-01-01T08:49:15.925935+00:00",
+  "sha256": "73de295770625151c11f5bfbea197c52f42d3826913616e70289a05863964478"
+}

@@ -1,0 +1,264 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Girona es ligero favorito, el empate tiene mucho sitio y se esperan pocos goles",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; cuadra con el dossier: 46/28/26 y +2,5 al 41 %"
+    },
+    {
+      "texto": "El Girona tendrá algo más la pelota",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Previsión; dossier: posesión esperada 54-56 %"
+    },
+    {
+      "texto": "El Sabadell deja rematar muy poco y saca muchos córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 9,8 tiros (muy bajo) y 6,0 córners a favor (muy alto)"
+    },
+    {
+      "texto": "El Girona llega sin Gazzaniga ni Fran Beltrán, sancionados",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF jornada 19; Mundo Deportivo 31/12"
+    },
+    {
+      "texto": "El Sabadell lleva cinco partidos de Liga seguidos sin perder",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 1-1 Granada, 0-0 Leganés, 0-0 Eibar, 2-2 Cádiz, 2-1 Las Palmas"
+    },
+    {
+      "texto": "En Burgos ganaba 0-1 y jugaba con uno más, pero acabó con nueve y perdió 3-1",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia; Base de datos 2026-27 (matches/team_box/player_stats): una roja al Burgos y dos al Girona; EFE/Infobae 31/12"
+    },
+    {
+      "texto": "Tres días antes lo había eliminado el Alavés de la Copa",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 16/12 0-3 ante el Alavés; Burgos, 19/12"
+    },
+    {
+      "texto": "Quique Álvarez dijo el jueves que sabe cómo está su situación, aunque el club le ha trasladado su apoyo",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, Marca y EFE/Infobae, 31/12 (jueves)"
+    },
+    {
+      "texto": "Tiene 31 puntos, al borde del playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 7.º con 31; el 6.º tiene 32"
+    },
+    {
+      "texto": "Solo ha ganado uno de sus cuatro últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 2-3 Eldense, 2-0 Valladolid, 0-0 Granada, 1-3 Burgos"
+    },
+    {
+      "texto": "Gazzaniga cumple el primero de sus dos partidos de sanción y Fran Beltrán, el suyo",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF jornada 19: 2 partidos y 1 partido"
+    },
+    {
+      "texto": "Krapyvtsov ya sustituyó a Gazzaniga en Tenerife y en Burgos",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base de datos 2026-27 (matches/team_box/player_stats): 45 min en Tenerife (J9) y 26 en Burgos (J19), suplente en los dos"
+    },
+    {
+      "texto": "Krapyvtsov y Sergi Puig se disputan la portería; el jueves el entrenador aún no había elegido",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Web del Girona y Mundo Deportivo, 31/12: «No he tomado la decisión»"
+    },
+    {
+      "texto": "Siguen fuera Van de Beek y Furtado, lesionados",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 31/12 (Van de Beek); Marca 09/12 (Furtado, baja para lo que resta de curso)"
+    },
+    {
+      "texto": "Jastin García lo tiene muy difícil para llegar",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "https://www.mundodeportivo.com/futbol/girona-fc/20261231/1004267528/quique-alvarez.html : el técnico confirmó las ausencias de Jastin y Van de Beek; Dorsal16: «continuarán de baja»; FútbolFantasy: baja para la jornada 20",
+      "correccion": "Es baja confirmada por su entrenador: «Siguen fuera Van de Beek, Furtado y Jastin García, lesionados»"
+    },
+    {
+      "texto": "Stuani es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "FútbolFantasy (lista de lesionados, 01/01): contusión en el tobillo, duda para la jornada 20. Sin parte del club ni mención del entrenador el 31/12: mirar la convocatoria"
+    },
+    {
+      "texto": "El Sabadell ganó 2-1 a Las Palmas con dos goles en los últimos diez minutos",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 80' Urri y 85' Óbolo"
+    },
+    {
+      "texto": "Su primera victoria en Liga desde el 10 de octubre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos 2026-27 (matches/team_box/player_stats): 1-2 en Ceuta el 10/10 y ninguna más hasta el 19/12"
+    },
+    {
+      "texto": "Suma 25 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 13.º, 25 puntos"
+    },
+    {
+      "texto": "No tiene a Gioacchini, con una lesión grave de rodilla",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada (Infobae 04/12); Mundo Deportivo 29/12 y Diari de Sabadell"
+    },
+    {
+      "texto": "Genar se perdió ese partido por una indisposición y ya está bien",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "https://www.mundodeportivo.com/futbol/sabadell/20261229/1004267797/bonaldo-apunta-volver-montilivi.html ; iSabadell 31/12 y Diari de Sabadell: estará disponible"
+    },
+    {
+      "texto": "Bonaldo apunta a volver después de mes y medio",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "https://www.mundodeportivo.com/futbol/sabadell/20261229/1004267797/bonaldo-apunta-volver-montilivi.html ; iSabadell 31/12 y Diari de Sabadell: recuperado"
+    },
+    {
+      "texto": "Nuamah es duda",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "https://www.diaridesabadell.com/esports/girona-fc-centre-esports-sabadell-derbi-previa-segona-divisio.html : toda la plantilla disponible salvo el lesionado Patrick Nuamah y Gioacchini; Mundo Deportivo 29/12: «todavía no está disponible»; FútbolFantasy: baja para la jornada 20",
+      "correccion": "Nuamah es baja por lesión (isquiotibiales), no duda"
+    },
+    {
+      "texto": "Owusu es duda",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "https://www.diaridesabadell.com/esports/girona-fc-centre-esports-sabadell-derbi-previa-segona-divisio.html : Owusu y Bonaldo podrán ser de la partida, recuperados de sus problemas físicos. FútbolFantasy lo mantiene como duda, pero con una noticia del 19/12",
+      "correccion": "Owusu está recuperado y apunta a estar disponible (un solo medio: confirmar con la convocatoria) o quitar la mención"
+    },
+    {
+      "texto": "Ferran Costa, su entrenador, está sancionado y no podrá sentarse en el banquillo",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF jornada 19: 1 partido de suspensión (roja ante Las Palmas, Liga); Diari de Sabadell: no podrá sentarse en el banquillo por sanción"
+    },
+    {
+      "texto": "Concede 9,8 remates por partido, la segunda cifra más baja de Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos 2026-27 (matches/team_box/player_stats): 9,84; solo mejora el Castellón (9,16)"
+    },
+    {
+      "texto": "El Girona tira casi 16 en Montilivi",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos 2026-27 (matches/team_box/player_stats): 158 tiros en 10 partidos, 15,8"
+    },
+    {
+      "texto": "En Montilivi ha marcado 20 de sus 31 goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos 2026-27 (matches/team_box/player_stats): 20 en casa y 11 fuera"
+    },
+    {
+      "texto": "Se esperan unos 13 remates del Girona",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: media 13,5 (12,7 en la lectura)"
+    },
+    {
+      "texto": "El Sabadell remata 13 veces en sus salidas, apenas pone dos entre los palos y lleva seis goles en diez partidos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos 2026-27 (matches/team_box/player_stats): fuera 12,9 tiros, 2,3 a puerta, 6 goles en 10 partidos"
+    },
+    {
+      "texto": "Joel Priego es quien más remata",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos 2026-27 (matches/team_box/player_stats): 36 tiros en total y 18 fuera, el que más en ambos casos"
+    },
+    {
+      "texto": "El Sabadell fuerza casi seis córners por partido, más que casi nadie",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos 2026-27 (matches/team_box/player_stats): 5,7-5,8; solo Córdoba y Ceuta sacan claramente más"
+    },
+    {
+      "texto": "Con otro portero enfrente",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Gazzaniga, titular en las 19 jornadas, está sancionado"
+    },
+    {
+      "texto": "Cómo puede ir: el primer gol puede tardar, efecto de cada gol, espacios para Vanat y Asprilla, qué mirar en directo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; cuadra con el guion del dossier"
+    },
+    {
+      "texto": "El Sabadell marca poco",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 17 goles en 19 partidos"
+    },
+    {
+      "texto": "Ya ha empatado cinco de sus diez salidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos 2026-27 (matches/team_box/player_stats): Sporting, Castellón, Celta B, Leganés y Cádiz"
+    },
+    {
+      "texto": "Beltrán había sido titular en las diez últimas jornadas",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base de datos 2026-27 (matches/team_box/player_stats): titular de la jornada 10 a la 19"
+    },
+    {
+      "texto": "En Montilivi se quedó por debajo de la mitad de la posesión en cinco de diez partidos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos 2026-27 (matches/team_box/player_stats): Las Palmas 43,5, Castellón 39,1, Andorra 33,2, Almería 45,4 y Eibar 48,2"
+    },
+    {
+      "texto": "Un equipo que se ha quedado varias veces con uno menos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos 2026-27 (matches/team_box/player_stats): rojas ante Castellón, Real Sociedad B, Eldense y Burgos (dos)"
+    },
+    {
+      "texto": "El Sabadell viene de levantar un 2-0 en Cádiz y un 0-1 ante Las Palmas",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 2-2 en Cádiz tras ir 2-0 y 2-1 a Las Palmas tras el 0-1"
+    },
+    {
+      "texto": "Tesis 1: falta Fran Beltrán",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF jornada 19"
+    },
+    {
+      "texto": "Tesis 2: al menos diez remates, cerca de lo que suele tirar fuera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos 2026-27 (matches/team_box/player_stats): 12,9 fuera; diez o más en 8 de 10 salidas"
+    }
+  ],
+  "resumen": "39 hechos comprobados: 36 ok, 3 falsos y 0 sin fuente. Hay que corregir el párrafo de bajas: Jastin García es baja confirmada, Nuamah es baja y Owusu está recuperado.",
+  "match_id": "2026-27_Girona_Sabadell",
+  "clase": "previa",
+  "huella": "d94e053e2e05f431ff782b085214d9de80a73b7dc9cb03d257df80154fcf3ec6",
+  "hecha": "2027-01-01T08:48:00.119974+00:00"
+}

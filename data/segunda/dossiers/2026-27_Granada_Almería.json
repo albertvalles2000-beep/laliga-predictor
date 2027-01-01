@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.42286445579720705,
-   0.2600117533152141,
-   0.31712379088757897
+   0.43769961602186974,
+   0.25911905805733465,
+   0.3031813259207957
   ],
-  "mas_2_5": 0.5040756284019057,
-  "ambos_marcan": 0.5638580658709476,
+  "mas_2_5": 0.5025496442971106,
+  "ambos_marcan": 0.5605374467131063,
   "corners_esperados": [
-   5.469813293994867,
-   3.7694425624641505
+   5.515990366344312,
+   3.769445003642581
   ],
   "tarjetas_esperadas": [
-   2.9386332104172865,
-   3.0094598512665196
+   2.9322818370887824,
+   3.067122708821429
   ],
-  "faltas_esperadas_total": 28.624335043623933,
+  "faltas_esperadas_total": 28.22107331450839,
   "tiros_esperados": [
-   15.115227240205334,
-   11.065435675543522
+   15.147778203033116,
+   11.02877803800214
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.4146451046561914,
-   0.27722436687471635,
-   0.3081305284690923
+   0.4127252126577339,
+   0.27998793947326683,
+   0.3072868478689993
   ]
  },
  "mercado": {
@@ -153,7 +153,7 @@
     "pass_acc": 0.795,
     "totalCrosses": 0.0,
     "long_share": 0.022,
-    "totalTackles": 15.629,
+    "totalTackles": 15.809,
     "totalClearance": 26.292,
     "interceptions": 0.0,
     "foulsCommitted": 15.268,
@@ -193,7 +193,7 @@
    },
    "concede": {
     "possessionPct": 44.734,
-    "totalPasses": 409.028,
+    "totalPasses": 409.208,
     "pass_acc": 0.807,
     "totalCrosses": 0.0,
     "long_share": 0.032,
@@ -209,17 +209,17 @@
  },
  "estilo_media_liga": {
   "possessionPct": 49.012,
-  "totalPasses": 301.117,
+  "totalPasses": 301.165,
   "pass_acc": 0.799,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.498,
-  "totalClearance": 15.963,
+  "totalTackles": 11.51,
+  "totalClearance": 15.967,
   "interceptions": null,
   "foulsCommitted": 13.649,
   "wonCorners": 4.713,
-  "totalShots": 12.381,
-  "offsides": 1.424
+  "totalShots": 12.384,
+  "offsides": 1.429
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -470,20 +470,6 @@
     "goalAssists": 0.14
    },
    {
-    "jugador": "Daijiro Chirino",
-    "pos": "RB",
-    "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 3001,
-    "foulsCommitted": 1.154,
-    "foulsSuffered": 1.018,
-    "yellowCards": 0.291,
-    "totalShots": 0.588,
-    "shotsOnTarget": 0.251,
-    "totalGoals": 0.099,
-    "goalAssists": 0.059
-   },
-   {
     "jugador": "Jon Morcillo",
     "pos": "AM-L",
     "grupo": "DEL",
@@ -538,6 +524,20 @@
     "shotsOnTarget": 0.73,
     "totalGoals": 0.25,
     "goalAssists": 0.284
+   },
+   {
+    "jugador": "Marcos Luna Marcos Ruiz",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 2780,
+    "foulsCommitted": 1.57,
+    "foulsSuffered": 0.957,
+    "yellowCards": 0.346,
+    "totalShots": 0.347,
+    "shotsOnTarget": 0.134,
+    "totalGoals": 0.025,
+    "goalAssists": 0.115
    }
   ],
   "formacion_habitual": {
@@ -661,22 +661,22 @@
      "goalAssists": 0.037
     },
     {
-     "jugador": "Daijiro Chirino",
+     "jugador": "Marcos Luna Marcos Ruiz",
      "pos": "RB",
      "grupo": "DEF",
      "banda": "R",
-     "minutos_ponderados": 3001,
-     "foulsCommitted": 1.154,
-     "foulsSuffered": 1.018,
-     "yellowCards": 0.291,
-     "totalShots": 0.588,
-     "shotsOnTarget": 0.251,
-     "totalGoals": 0.099,
-     "goalAssists": 0.059
+     "minutos_ponderados": 2780,
+     "foulsCommitted": 1.57,
+     "foulsSuffered": 0.957,
+     "yellowCards": 0.346,
+     "totalShots": 0.347,
+     "shotsOnTarget": 0.134,
+     "totalGoals": 0.025,
+     "goalAssists": 0.115
     }
    ],
-   "intensidad_faltas": 7.68,
-   "riesgo_tarjeta": 1.394
+   "intensidad_faltas": 8.919,
+   "riesgo_tarjeta": 1.558
   },
   {
    "atacan": "away",
@@ -826,7 +826,22 @@
      "totalShots": 2.866,
      "shotsOnTarget": 1.023,
      "totalGoals": 0.328,
-     "goalAssists": 0.086
+     "goalAssists": 0.086,
+     "real": {
+      "totalShots": 40,
+      "totalGoals": 6,
+      "foulsSuffered": 25,
+      "foulsCommitted": 23,
+      "yellowCards": 4,
+      "minutes": 981
+     },
+     "real90": {
+      "totalShots": 3.67,
+      "totalGoals": 0.55,
+      "foulsSuffered": 2.294,
+      "foulsCommitted": 2.11,
+      "yellowCards": 0.367
+     }
     },
     {
      "jugador": "José Arnaiz",
@@ -840,7 +855,22 @@
      "totalShots": 2.3,
      "shotsOnTarget": 0.91,
      "totalGoals": 0.278,
-     "goalAssists": 0.08
+     "goalAssists": 0.08,
+     "real": {
+      "totalShots": 31,
+      "totalGoals": 3,
+      "foulsSuffered": 19,
+      "foulsCommitted": 6,
+      "yellowCards": 0,
+      "minutes": 1144
+     },
+     "real90": {
+      "totalShots": 2.439,
+      "totalGoals": 0.236,
+      "foulsSuffered": 1.495,
+      "foulsCommitted": 0.472,
+      "yellowCards": 0.0
+     }
     },
     {
      "jugador": "Mario Jiménez Gambin",
@@ -854,7 +884,22 @@
      "totalShots": 2.068,
      "shotsOnTarget": 0.748,
      "totalGoals": 0.187,
-     "goalAssists": 0.051
+     "goalAssists": 0.051,
+     "real": {
+      "totalShots": 14,
+      "totalGoals": 1,
+      "foulsSuffered": 9,
+      "foulsCommitted": 18,
+      "yellowCards": 2,
+      "minutes": 614
+     },
+     "real90": {
+      "totalShots": 2.052,
+      "totalGoals": 0.147,
+      "foulsSuffered": 1.319,
+      "foulsCommitted": 2.638,
+      "yellowCards": 0.293
+     }
     }
    ],
    "provocan_faltas": [
@@ -870,7 +915,22 @@
      "totalShots": 2.866,
      "shotsOnTarget": 1.023,
      "totalGoals": 0.328,
-     "goalAssists": 0.086
+     "goalAssists": 0.086,
+     "real": {
+      "totalShots": 40,
+      "totalGoals": 6,
+      "foulsSuffered": 25,
+      "foulsCommitted": 23,
+      "yellowCards": 4,
+      "minutes": 981
+     },
+     "real90": {
+      "totalShots": 3.67,
+      "totalGoals": 0.55,
+      "foulsSuffered": 2.294,
+      "foulsCommitted": 2.11,
+      "yellowCards": 0.367
+     }
     },
     {
      "jugador": "José Arnaiz",
@@ -884,7 +944,22 @@
      "totalShots": 2.3,
      "shotsOnTarget": 0.91,
      "totalGoals": 0.278,
-     "goalAssists": 0.08
+     "goalAssists": 0.08,
+     "real": {
+      "totalShots": 31,
+      "totalGoals": 3,
+      "foulsSuffered": 19,
+      "foulsCommitted": 6,
+      "yellowCards": 0,
+      "minutes": 1144
+     },
+     "real90": {
+      "totalShots": 2.439,
+      "totalGoals": 0.236,
+      "foulsSuffered": 1.495,
+      "foulsCommitted": 0.472,
+      "yellowCards": 0.0
+     }
     }
    ],
    "candidatos_tarjeta": [
@@ -900,7 +975,22 @@
      "totalShots": 1.297,
      "shotsOnTarget": 0.491,
      "totalGoals": 0.066,
-     "goalAssists": 0.058
+     "goalAssists": 0.058,
+     "real": {
+      "totalShots": 4,
+      "totalGoals": 0,
+      "foulsSuffered": 3,
+      "foulsCommitted": 4,
+      "yellowCards": 2,
+      "minutes": 271
+     },
+     "real90": {
+      "totalShots": 1.328,
+      "totalGoals": 0.0,
+      "foulsSuffered": 0.996,
+      "foulsCommitted": 1.328,
+      "yellowCards": 0.664
+     }
     },
     {
      "jugador": "Rubén Alcaraz",
@@ -914,7 +1004,22 @@
      "totalShots": 1.22,
      "shotsOnTarget": 0.288,
      "totalGoals": 0.112,
-     "goalAssists": 0.064
+     "goalAssists": 0.064,
+     "real": {
+      "totalShots": 21,
+      "totalGoals": 1,
+      "foulsSuffered": 18,
+      "foulsCommitted": 31,
+      "yellowCards": 5,
+      "minutes": 1478
+     },
+     "real90": {
+      "totalShots": 1.279,
+      "totalGoals": 0.061,
+      "foulsSuffered": 1.096,
+      "foulsCommitted": 1.888,
+      "yellowCards": 0.304
+     }
     },
     {
      "jugador": "Mario Jiménez Gambin",
@@ -928,7 +1033,22 @@
      "totalShots": 2.068,
      "shotsOnTarget": 0.748,
      "totalGoals": 0.187,
-     "goalAssists": 0.051
+     "goalAssists": 0.051,
+     "real": {
+      "totalShots": 14,
+      "totalGoals": 1,
+      "foulsSuffered": 9,
+      "foulsCommitted": 18,
+      "yellowCards": 2,
+      "minutes": 614
+     },
+     "real90": {
+      "totalShots": 2.052,
+      "totalGoals": 0.147,
+      "foulsSuffered": 1.319,
+      "foulsCommitted": 2.638,
+      "yellowCards": 0.293
+     }
     }
    ]
   },
@@ -946,7 +1066,22 @@
      "totalShots": 2.635,
      "shotsOnTarget": 1.051,
      "totalGoals": 0.478,
-     "goalAssists": 0.194
+     "goalAssists": 0.194,
+     "real": {
+      "totalShots": 34,
+      "totalGoals": 6,
+      "foulsSuffered": 39,
+      "foulsCommitted": 13,
+      "yellowCards": 0,
+      "minutes": 1270
+     },
+     "real90": {
+      "totalShots": 2.409,
+      "totalGoals": 0.425,
+      "foulsSuffered": 2.764,
+      "foulsCommitted": 0.921,
+      "yellowCards": 0.0
+     }
     },
     {
      "jugador": "Miguel de la Fuente",
@@ -960,7 +1095,22 @@
      "totalShots": 2.606,
      "shotsOnTarget": 1.1,
      "totalGoals": 0.385,
-     "goalAssists": 0.103
+     "goalAssists": 0.103,
+     "real": {
+      "totalShots": 46,
+      "totalGoals": 9,
+      "foulsSuffered": 48,
+      "foulsCommitted": 26,
+      "yellowCards": 1,
+      "minutes": 1496
+     },
+     "real90": {
+      "totalShots": 2.767,
+      "totalGoals": 0.541,
+      "foulsSuffered": 2.888,
+      "foulsCommitted": 1.564,
+      "yellowCards": 0.06
+     }
     },
     {
      "jugador": "Jon Morcillo",
@@ -974,7 +1124,22 @@
      "totalShots": 2.778,
      "shotsOnTarget": 1.004,
      "totalGoals": 0.295,
-     "goalAssists": 0.174
+     "goalAssists": 0.174,
+     "real": {
+      "totalShots": 8,
+      "totalGoals": 1,
+      "foulsSuffered": 3,
+      "foulsCommitted": 2,
+      "yellowCards": 0,
+      "minutes": 283
+     },
+     "real90": {
+      "totalShots": 2.544,
+      "totalGoals": 0.318,
+      "foulsSuffered": 0.954,
+      "foulsCommitted": 0.636,
+      "yellowCards": 0.0
+     }
     }
    ],
    "provocan_faltas": [
@@ -990,7 +1155,22 @@
      "totalShots": 2.606,
      "shotsOnTarget": 1.1,
      "totalGoals": 0.385,
-     "goalAssists": 0.103
+     "goalAssists": 0.103,
+     "real": {
+      "totalShots": 46,
+      "totalGoals": 9,
+      "foulsSuffered": 48,
+      "foulsCommitted": 26,
+      "yellowCards": 1,
+      "minutes": 1496
+     },
+     "real90": {
+      "totalShots": 2.767,
+      "totalGoals": 0.541,
+      "foulsSuffered": 2.888,
+      "foulsCommitted": 1.564,
+      "yellowCards": 0.06
+     }
     },
     {
      "jugador": "Sergio Arribas",
@@ -1004,10 +1184,54 @@
      "totalShots": 2.635,
      "shotsOnTarget": 1.051,
      "totalGoals": 0.478,
-     "goalAssists": 0.194
+     "goalAssists": 0.194,
+     "real": {
+      "totalShots": 34,
+      "totalGoals": 6,
+      "foulsSuffered": 39,
+      "foulsCommitted": 13,
+      "yellowCards": 0,
+      "minutes": 1270
+     },
+     "real90": {
+      "totalShots": 2.409,
+      "totalGoals": 0.425,
+      "foulsSuffered": 2.764,
+      "foulsCommitted": 0.921,
+      "yellowCards": 0.0
+     }
     }
    ],
    "candidatos_tarjeta": [
+    {
+     "jugador": "Marcos Luna Marcos Ruiz",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 2780,
+     "foulsCommitted": 1.57,
+     "foulsSuffered": 0.957,
+     "yellowCards": 0.346,
+     "totalShots": 0.347,
+     "shotsOnTarget": 0.134,
+     "totalGoals": 0.025,
+     "goalAssists": 0.115,
+     "real": {
+      "totalShots": 5,
+      "totalGoals": 0,
+      "foulsSuffered": 13,
+      "foulsCommitted": 20,
+      "yellowCards": 6,
+      "minutes": 1063
+     },
+     "real90": {
+      "totalShots": 0.423,
+      "totalGoals": 0.0,
+      "foulsSuffered": 1.101,
+      "foulsCommitted": 1.693,
+      "yellowCards": 0.508
+     }
+    },
     {
      "jugador": "Álex Muñoz",
      "pos": "LB",
@@ -1020,7 +1244,22 @@
      "totalShots": 0.67,
      "shotsOnTarget": 0.183,
      "totalGoals": 0.069,
-     "goalAssists": 0.112
+     "goalAssists": 0.112,
+     "real": {
+      "totalShots": 5,
+      "totalGoals": 0,
+      "foulsSuffered": 8,
+      "foulsCommitted": 17,
+      "yellowCards": 3,
+      "minutes": 927
+     },
+     "real90": {
+      "totalShots": 0.485,
+      "totalGoals": 0.0,
+      "foulsSuffered": 0.777,
+      "foulsCommitted": 1.65,
+      "yellowCards": 0.291
+     }
     },
     {
      "jugador": "Javi Muñoz",
@@ -1034,44 +1273,45 @@
      "totalShots": 1.144,
      "shotsOnTarget": 0.265,
      "totalGoals": 0.062,
-     "goalAssists": 0.14
-    },
-    {
-     "jugador": "Daijiro Chirino",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 3001,
-     "foulsCommitted": 1.154,
-     "foulsSuffered": 1.018,
-     "yellowCards": 0.291,
-     "totalShots": 0.588,
-     "shotsOnTarget": 0.251,
-     "totalGoals": 0.099,
-     "goalAssists": 0.059
+     "goalAssists": 0.14,
+     "real": {
+      "totalShots": 10,
+      "totalGoals": 2,
+      "foulsSuffered": 8,
+      "foulsCommitted": 19,
+      "yellowCards": 4,
+      "minutes": 1234
+     },
+     "real90": {
+      "totalShots": 0.729,
+      "totalGoals": 0.146,
+      "foulsSuffered": 0.583,
+      "foulsCommitted": 1.386,
+      "yellowCards": 0.292
+     }
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 17% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
-  "- goles_visitante: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_local: media 1.5 · ≥1: 77% · ≥2: 43% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
+  "- goles_visitante: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
   "- goles_total: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%",
   "- goles_1a_parte: media 1.1 · ≥1: 68% · ≥2: 31% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
   "- tiros_local: media 15.1 · ≥11: 85% · ≥13: 70% · ≥15: 53% · ≥17: 36% · ≥19: 22% · ≥21: 12%",
-  "- tiros_visitante: media 11.1 · ≥9: 73% · ≥10: 63% · ≥11: 53% · ≥12: 43% · ≥13: 33% · ≥14: 25%",
-  "- tiros_puerta_local: media 5.0 · ≥3: 88% · ≥4: 74% · ≥5: 56% · ≥6: 39% · ≥7: 24% · ≥8: 13%",
+  "- tiros_visitante: media 11.0 · ≥9: 73% · ≥10: 63% · ≥11: 53% · ≥12: 42% · ≥13: 33% · ≥14: 25%",
+  "- tiros_puerta_local: media 5.1 · ≥3: 88% · ≥4: 75% · ≥5: 58% · ≥6: 40% · ≥7: 25% · ≥8: 14%",
   "- tiros_puerta_visitante: media 3.7 · ≥1: 98% · ≥2: 89% · ≥3: 72% · ≥4: 51% · ≥5: 32% · ≥6: 18%",
-  "- corners_local: media 5.5 · ≥3: 89% · ≥4: 77% · ≥5: 62% · ≥6: 46% · ≥7: 32% · ≥8: 20%",
+  "- corners_local: media 5.5 · ≥3: 89% · ≥4: 77% · ≥5: 62% · ≥6: 47% · ≥7: 32% · ≥8: 21%",
   "- corners_visitante: media 3.8 · ≥1: 97% · ≥2: 87% · ≥3: 70% · ≥4: 51% · ≥5: 33% · ≥6: 19%",
-  "- corners_total: media 9.2 · ≥7: 79% · ≥8: 68% · ≥9: 56% · ≥10: 44% · ≥11: 33% · ≥12: 23%",
+  "- corners_total: media 9.3 · ≥7: 79% · ≥8: 69% · ≥9: 57% · ≥10: 45% · ≥11: 34% · ≥12: 24%",
   "- tarjetas_local: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 34% · ≥5: 17% · ≥6: 8%",
-  "- tarjetas_visitante: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 35% · ≥5: 19% · ≥6: 8%",
-  "- tarjetas_total: media 5.9 · ≥3: 94% · ≥4: 84% · ≥5: 71% · ≥6: 55% · ≥7: 39% · ≥8: 25%",
-  "- faltas_total: media 28.6 · ≥24: 83% · ≥26: 71% · ≥28: 57% · ≥30: 42% · ≥32: 29% · ≥34: 18%",
+  "- tarjetas_visitante: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 37% · ≥5: 20% · ≥6: 9%",
+  "- tarjetas_total: media 6.0 · ≥3: 94% · ≥4: 85% · ≥5: 71% · ≥6: 55% · ≥7: 39% · ≥8: 26%",
+  "- faltas_total: media 28.2 · ≥24: 81% · ≥26: 69% · ≥28: 54% · ≥30: 39% · ≥32: 26% · ≥34: 16%",
   "- posesion_local: media 47.7 · ≥37: 93% · ≥42: 79% · ≥47: 56% · ≥52: 31% · ≥57: 12% · ≥62: 3%",
   "- ambos_marcan: 56%",
-  "- resultado: 1 42% · X 26% · 2 32%"
+  "- resultado: 1 44% · X 26% · 2 30%"
  ],
  "sanciones": {
   "Granada": {
@@ -1116,67 +1356,69 @@
  "noticias": {
   "Granada": [
    {
-    "fecha": "2026-12-21",
-    "titular": "Jorge Pascual se une a los otros dos apercibidos del Granada CF contra el Almería",
+    "fecha": "2026-12-28",
+    "titular": "El 'G19' lamenta «el malestar» entre la afición e insiste en recuperar los recibimientos al Granada CF",
     "señales": [
-     "sanción"
+     "crisis"
     ]
    },
    {
-    "fecha": "2026-12-27",
-    "titular": "«Siento orgullo por los chaveas con oportunidades en el Granada CF de Pacheta»",
+    "fecha": "2026-12-28",
+    "titular": "La incógnita de los lesionados en el Granada CF antes del regreso de LaLiga",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-12-31",
+    "titular": "Las notas del Granada CF: la delantera necesita mayores garantías",
     "señales": []
    },
    {
-    "fecha": "2026-12-27",
-    "titular": "Tensa 'tranquilidad' en el Granada antes de la apertura del mercado invernal",
+    "fecha": "2026-12-31",
+    "titular": "Las notas del Granada CF: un refuerzo inesperado brilla entre el aprobado general del centro del campo",
     "señales": []
    },
    {
-    "fecha": "2026-12-27",
-    "titular": "El Granada CF ultima su vuelta al trabajo para iniciar la preparación del derbi ante el Almería",
+    "fecha": "2026-12-31",
+    "titular": "Las notas del Granada CF: la defensa no se libra de algún suspenso",
     "señales": []
    },
    {
-    "fecha": "2026-12-27",
-    "titular": "El Granada cerrará la primera vuelta después del Día de Reyes en la casa de Iago Aspas",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-27",
-    "titular": "Volver al Granada CF",
+    "fecha": "2026-12-31",
+    "titular": "El Granada CF abrirá las puertas de Los Cármenes el 5 de enero para un entrenamiento con su afición",
     "señales": []
    }
   ],
   "Almería": [
    {
-    "fecha": "2026-12-27",
-    "titular": "Almería cierra el año a la carrera en una multitudinaria XXIX San Silvestre",
+    "fecha": "2026-12-31",
+    "titular": "El abecedario de la UD Almería en 2026",
     "señales": []
    },
    {
-    "fecha": "2026-12-27",
-    "titular": "El Almería estrenará 2027 en casa recibiendo a Las Palmas",
+    "fecha": "2026-12-31",
+    "titular": "Un 'colchón' en el cierre del año con destino a Primera",
     "señales": []
    },
    {
-    "fecha": "2026-12-27",
-    "titular": "El Almería buscará saldar cuentas en Los Cármenes en el derbi ante el Granada",
+    "fecha": "2026-12-30",
+    "titular": "El Almería reduce su presupuesto a 25 millones tras no lograr el ascenso a Primera División",
     "señales": []
    },
    {
-    "fecha": "2026-12-27",
-    "titular": "Solo Bonini rompe la regla en Segunda",
+    "fecha": "2026-12-30",
+    "titular": "El Almería aprieta el cinturón: reduce su presupuesto hasta los 25 millones",
     "señales": []
    },
    {
-    "fecha": "2026-12-26",
-    "titular": "El Girona y el Almería se interesan por Iker Losada",
+    "fecha": "2026-12-30",
+    "titular": "Sergio Arribas cambia de equipo",
     "señales": []
    },
    {
-    "fecha": "2026-12-26",
-    "titular": "Almería se calza las zapatillas para despedir 2026 con cuatro San Silvestres",
+    "fecha": "2026-12-30",
+    "titular": "El Almería aprueba un presupuesto de 25 millones y contiene los números rojos",
     "señales": []
    }
   ]
@@ -1184,7 +1426,7 @@
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Granada\n- **Ataque organizado**: posesión 48 % (bajo); precisión de pase 80 % (bajo); tiros por partido 13,6 (alto)\n- **Defensa organizada**: tiros que concede 12,9 (medio)\n- **Balón parado**: córners a favor 3,5 (muy bajo)\n### Almería\n- **Ataque organizado**: posesión 54 % (alto); precisión de pase 85 % (alto); tiros por partido 12,4 (medio)\n- **Defensa organizada**: tiros que concede 13,7 (alto)\n- **Balón parado**: córners a favor 3,8 (muy bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Granada ni de Almería (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Granada ~47 %; tiros esperados Granada 15,4 · Almería 11,1.\n- Marca primero el Granada (55 %): Tendría mucho ganado (el Granada gana 7 de cada 10 veces), pero el Almería empata o remonta en el 34 % de los casos. Por delante, el Granada suele echarse atrás y genera un 33 % menos de peligro. El Almería aprieta cuando pierde y genera un 15 % más de peligro.\n- Marca primero el Almería (39 %): Tendría mucho ganado (el Almería gana 6 de cada 10 veces), pero el Granada empata o remonta en el 44 % de los casos.\n- Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Granada: corners_local: media 5,3 · ≥3: 85 % · ≥5: 57 % · ≥7: 31 % | tiros_local: media 15,4 · ≥13: 67 % · ≥15: 53 % · ≥17: 39 %\n- Almería: corners_visitante: media 3,9 · ≥1: 96 % · ≥2: 86 % · ≥3: 69 % | tiros_visitante: media 11,1 · ≥9: 71 % · ≥11: 52 % · ≥13: 35 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Granada\n- **Ataque organizado**: posesión 48 % (bajo); precisión de pase 80 % (bajo); tiros por partido 13,6 (alto)\n- **Defensa organizada**: tiros que concede 12,9 (medio)\n- **Balón parado**: córners a favor 3,5 (muy bajo)\n### Almería\n- **Ataque organizado**: posesión 54 % (alto); precisión de pase 85 % (alto); tiros por partido 12,4 (medio)\n- **Defensa organizada**: tiros que concede 13,7 (alto)\n- **Balón parado**: córners a favor 3,8 (muy bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Granada ni de Almería (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Granada ~47 %; tiros esperados Granada 15,4 · Almería 11,1.\n- Marca primero el Granada (56 %): Tendría mucho ganado (el Granada gana 7 de cada 10 veces), pero el Almería empata o remonta en el 32 % de los casos. Por delante, el Granada suele echarse atrás y genera un 33 % menos de peligro. El Almería aprieta cuando pierde y genera un 15 % más de peligro.\n- Marca primero el Almería (38 %): Ni así está hecho: el Granada empata o remonta casi la mitad de las veces (45 %).\n- Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Granada: corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_local: media 15,4 · ≥13: 67 % · ≥15: 53 % · ≥17: 39 %\n- Almería: corners_visitante: media 3,9 · ≥1: 96 % · ≥2: 86 % · ≥3: 69 % | tiros_visitante: media 11,1 · ≥9: 70 % · ≥11: 52 % · ≥13: 35 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1194,20 +1436,6 @@
      "jugador": "Ángelo García",
      "pos": "MED",
      "importancia": "rotacion",
-     "desde": "2026-12-22",
-     "fuente": "https://www.infobae.com/espana/agencias/2026/12/19/el-castellon-quiere-cerrar-2026-mas-lider-y-el-granada-recortar-distancia-con-el-ascenso/",
-     "fuentes": [
-      "https://www.infobae.com/espana/agencias/2026/12/19/el-castellon-quiere-cerrar-2026-mas-lider-y-el-granada-recortar-distancia-con-el-ascenso/",
-      "https://www.vavel.com/es/futbol/2026/12/19/segunda-division/1284518-el-cd-castellon-quiere-seguir-haciendo-historia.html",
-      "https://www.jornadaperfecta.com/segunda/lesionados"
-     ],
-     "motivo": "Lesionado"
-    },
-    {
-     "equipo": "Granada",
-     "jugador": "Diego Pampín",
-     "pos": "DEF",
-     "importancia": "titular",
      "desde": "2026-12-22",
      "fuente": "https://www.infobae.com/espana/agencias/2026/12/19/el-castellon-quiere-cerrar-2026-mas-lider-y-el-granada-recortar-distancia-con-el-ascenso/",
      "fuentes": [
@@ -1233,12 +1461,114 @@
      ],
      "motivo": "Rotura muscular en los isquiotibiales",
      "hasta": "2027-01-10"
+    },
+    {
+     "equipo": "Almería",
+     "jugador": "Daijiro Chirino",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2027-01-01",
+     "fuente": "https://as.com/futbol/segunda/el-almeria-regresa-al-cesped-con-dos-ausencias-en-la-enfermeria-f202612-n/",
+     "fuentes": [
+      "https://as.com/futbol/segunda/el-almeria-regresa-al-cesped-con-dos-ausencias-en-la-enfermeria-f202612-n/",
+      "https://www.ideal.es/granadacf/entrenador-almeria-fija-partido-copa-granada-mantendremos-20261231105909-nt.html",
+      "https://www.diariodealmeria.es/ud-almeria/almeria-regresa-trabajo-paron-navideno_0_2008833310.html"
+     ],
+     "motivo": "Problema muscular tras el golpe ante el Valladolid"
+    },
+    {
+     "equipo": "Almería",
+     "jugador": "Rodrigo Ely",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2027-01-01",
+     "fuente": "https://www.marca.com/futbol/almeria/2026/12/28/mejor-regalo-navidad-rodrigo-ely.html",
+     "fuentes": [
+      "https://www.marca.com/futbol/almeria/2026/12/28/mejor-regalo-navidad-rodrigo-ely.html",
+      "https://www.ideal.es/granadacf/entrenador-almeria-fija-partido-copa-granada-mantendremos-20261231105909-nt.html",
+      "https://as.com/futbol/segunda/el-almeria-regresa-al-cesped-con-dos-ausencias-en-la-enfermeria-f202612-n/"
+     ],
+     "motivo": "Artritis inflamatoria severa; ya trabaja en solitario sobre el césped, sin fecha de vuelta"
     }
    ]
   },
   "prensa": {
-   "Granada": [],
-   "Almería": []
+   "Granada": [
+    {
+     "fecha": "2026-12-31T19:48",
+     "medio": "Ideal",
+     "titular": "Las notas del Granada CF: la delantera necesita mayores garantías",
+     "enlace": "https://www.ideal.es/granadacf/notas-granada-delantera-necesita-mayores-garantias-20261231204836-nt.html"
+    },
+    {
+     "fecha": "2026-12-31T10:22",
+     "medio": "Granada Hoy",
+     "titular": "Pacheta dice que la clave ante el Almería será “ser muy incisivos” y el “ritmo” del partido",
+     "enlace": "https://www.granadahoy.com/granadacf/pacheta-dice-clave-almeria-sera_0_2008851488.html"
+    },
+    {
+     "fecha": "2026-12-29T15:54",
+     "medio": "Marca",
+     "titular": "Buenas noticias para Pacheta",
+     "enlace": "https://www.marca.com/futbol/granada/2026/12/29/buenas-noticias-pacheta.html"
+    },
+    {
+     "fecha": "2026-12-29T13:17",
+     "medio": "Granada Hoy",
+     "titular": "Pacheta recupera efectivos, aunque no tantos como quisiera, para jugar ante el Almería",
+     "enlace": "https://www.granadahoy.com/granadacf/pacheta-recupera-efectivos-no-quisiera_0_2008839824.html"
+    },
+    {
+     "fecha": "2026-12-29T11:06",
+     "medio": "Ideal",
+     "titular": "El Granada CF se ejercita con las ausencias de Rodelas y Angelo para el derbi con el Almería",
+     "enlace": "https://www.ideal.es/granadacf/granada-ejercita-ausencias-rodelas-angelo-derbi-almeria-20261229120637-nt.html"
+    }
+   ],
+   "Almería": [
+    {
+     "fecha": "2027-01-01T07:00",
+     "medio": "Diario de Almería",
+     "titular": "Pacheta ve al Almería como \"un equipo con muy buenos futbolistas\"",
+     "enlace": "https://www.diariodealmeria.es/ud-almeria/pacheta-ve-almeria-equipo-buenos_0_2008853419.html"
+    },
+    {
+     "fecha": "2026-12-31T09:45",
+     "medio": "AS",
+     "titular": "García Pimienta descarta la marcha de Arribas: “Sería una sorpresa”",
+     "enlace": "https://as.com/futbol/segunda/garcia-pimienta-descarta-la-marcha-de-arribas-seria-una-sorpresa-que-saliese-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-30T19:26",
+     "medio": "AS",
+     "titular": "El Almería reduce su presupuesto a 25 millones tras no lograr el ascenso a Primera División",
+     "enlace": "https://as.com/futbol/el-almeria-reduce-su-presupuesto-a-25-millones-tras-no-lograr-el-ascenso-a-primera-division-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-30T19:23",
+     "medio": "Marca",
+     "titular": "El Almería aprieta el cinturón: reduce su presupuesto hasta los 25 millones",
+     "enlace": "https://www.marca.com/futbol/almeria/2026/12/30/almeria-aprieta-cinturon-reduce-presupuesto-25-millones.html"
+    },
+    {
+     "fecha": "2026-12-30T14:21",
+     "medio": "Diario de Almería",
+     "titular": "El Almería regresa del parón con la misión de defender su plaza de ascenso directo",
+     "enlace": "https://www.diariodealmeria.es/ud-almeria/almeria-regresa-paron-defender-ascenso-directo_0_2008846606.html"
+    },
+    {
+     "fecha": "2026-12-30T14:09",
+     "medio": "Diario de Almería",
+     "titular": "El Almería aprueba un presupuesto de 25 millones y contiene los números rojos",
+     "enlace": "https://www.diariodealmeria.es/ud-almeria/almeria-aprueba-presupuesto-numeros-rojos_0_2008846553.html"
+    },
+    {
+     "fecha": "2026-12-29T15:54",
+     "medio": "Marca",
+     "titular": "Buenas noticias para Pacheta",
+     "enlace": "https://www.marca.com/futbol/granada/2026/12/29/buenas-noticias-pacheta.html"
+    }
+   ]
   }
  }
 }

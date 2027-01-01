@@ -3,8 +3,8 @@
 
 ## Modelo y mercado
 - 1X2 final: 62% / 21% / 17% · solo modelo (sin cuotas): 57% / 27% / 16%
-- +2,5: 60% · ambos marcan: 57%
-- Córners esperados [5.323647350126159, 4.003025353867491] · tarjetas [1.8728279890191377, 3.507980845761729] · faltas totales 26.673457529689113 · tiros [15.060191637525818, 11.82740501404416]
+- +2,5: 59% · ambos marcan: 57%
+- Córners esperados [5.311050941663666, 4.0030257473010105] · tarjetas [1.9021246942077368, 3.376988543221707] · faltas totales 26.882540193679098 · tiros [15.03389385833215, 11.827403039465375]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -38,7 +38,7 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Eibar ~56 %; tiros esperados Eibar 15,1 · Real Sociedad B 12,4.
+- Arranque: posesión esperada de Eibar ~57 %; tiros esperados Eibar 15,1 · Real Sociedad B 12,4.
 - Marca primero el Eibar (69 %): Lo normal es que lo cierre: el Eibar gana 8 de cada 10 veces que se adelanta. El Sanse aprieta cuando pierde y genera un 27 % más de peligro.
 - Marca primero el Sanse (27 %): Ni con el gol a favor sería favorito: el Eibar empata o remonta en el 67 % de los casos. El Eibar aprieta cuando pierde y genera un 25 % más de peligro.
 - Sin goles (4 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 57 % de los casos.
@@ -66,28 +66,28 @@
 - Atacan Real Sociedad B por banda R: Lander Astiazarán 1.0 rec  VS  Ander Madariaga 1.2 com / 0.12 am (riesgo tarjeta 0.116)
 
 ## Jugadores clave
-*Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Eibar · amenaza: Jon Bautista (3.1 tiros/90, 0.31 goles/90), Javier Martón (2.5 tiros/90, 0.44 goles/90), Iván Gil (2.5 tiros/90, 0.21 goles/90) · provocan faltas: Javier Martón (2.3 faltas recibidas/90), Jon Magunacelaya (1.8 faltas recibidas/90) · tarjetas: Unai Elgezabel (0.27 amarillas/90), Iván Gil (0.22 amarillas/90), Jon Bautista (0.22 amarillas/90)
-- Real Sociedad B · amenaza: Javier Soroeta (2.5 tiros/90, 0.37 goles/90), Gorka Carrera (2.1 tiros/90, 0.36 goles/90), Lander Astiazarán (2.3 tiros/90, 0.17 goles/90) · provocan faltas: Javier Soroeta (1.9 faltas recibidas/90), Alex Marchal (1.7 faltas recibidas/90) · tarjetas: Jon Balda (0.34 amarillas/90), Javier Soroeta (0.34 amarillas/90), Iñaki Rupérez (0.32 amarillas/90)
+*Todas las cifras son por 90 minutos jugados (no por partido) en la Liga de esta temporada: al escribirlas, «por 90 minutos». El modelo usa las suyas, acercadas a la media del puesto; esas no se escriben.*
+- Eibar · amenaza: Jon Bautista (3.4 tiros/90, 0.10 goles/90; 1 goles y 35 tiros en 930 minutos), Javier Martón (3.2 tiros/90, 0.34 goles/90; 3 goles y 28 tiros en 790 minutos), Iván Gil (3.1 tiros/90, 0.37 goles/90; 4 goles y 33 tiros en 962 minutos) · provocan faltas: Javier Martón (1.8 faltas recibidas/90), Jon Magunacelaya (2.1 faltas recibidas/90) · tarjetas: Unai Elgezabel (0.24 amarillas/90), Iván Gil (0.19 amarillas/90), Jon Bautista (0.39 amarillas/90)
+- Real Sociedad B · amenaza: Javier Soroeta (2.8 tiros/90, 0.46 goles/90; 3 goles y 18 tiros en 585 minutos), Gorka Carrera (1.7 tiros/90, 0.25 goles/90; 3 goles y 20 tiros en 1084 minutos), Lander Astiazarán (3.2 tiros/90, 0.15 goles/90; 2 goles y 44 tiros en 1221 minutos) · provocan faltas: Javier Soroeta (2.2 faltas recibidas/90), Alex Marchal (2.4 faltas recibidas/90) · tarjetas: Jon Balda (0.35 amarillas/90), Javier Soroeta (0.46 amarillas/90), Iñaki Rupérez (0.38 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 2.0 · ≥1: 87% · ≥2: 61% · ≥3: 34% · ≥4: 15% · ≥5: 6% · ≥6: 2%
+- goles_local: media 2.0 · ≥1: 87% · ≥2: 60% · ≥3: 33% · ≥4: 15% · ≥5: 6% · ≥6: 2%
 - goles_visitante: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_total: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 36% · ≥5: 19% · ≥6: 9%
-- goles_1a_parte: media 1.3 · ≥1: 73% · ≥2: 38% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 15.1 · ≥11: 84% · ≥13: 70% · ≥15: 52% · ≥17: 35% · ≥19: 22% · ≥21: 12%
+- goles_total: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 35% · ≥5: 19% · ≥6: 8%
+- goles_1a_parte: media 1.3 · ≥1: 73% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 15.0 · ≥11: 84% · ≥13: 70% · ≥15: 52% · ≥17: 35% · ≥19: 21% · ≥21: 12%
 - tiros_visitante: media 11.8 · ≥9: 79% · ≥10: 70% · ≥11: 60% · ≥12: 50% · ≥13: 41% · ≥14: 32%
-- tiros_puerta_local: media 5.4 · ≥3: 91% · ≥4: 79% · ≥5: 63% · ≥6: 46% · ≥7: 30% · ≥8: 18%
-- tiros_puerta_visitante: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 39% · ≥6: 23% · ≥7: 12%
-- corners_local: media 5.3 · ≥3: 88% · ≥4: 75% · ≥5: 60% · ≥6: 44% · ≥7: 29% · ≥8: 19%
+- tiros_puerta_local: media 5.4 · ≥3: 91% · ≥4: 79% · ≥5: 63% · ≥6: 46% · ≥7: 31% · ≥8: 18%
+- tiros_puerta_visitante: media 4.1 · ≥2: 91% · ≥3: 78% · ≥4: 58% · ≥5: 39% · ≥6: 23% · ≥7: 12%
+- corners_local: media 5.3 · ≥3: 88% · ≥4: 75% · ≥5: 59% · ≥6: 43% · ≥7: 29% · ≥8: 18%
 - corners_visitante: media 4.0 · ≥2: 89% · ≥3: 74% · ≥4: 55% · ≥5: 37% · ≥6: 23% · ≥7: 13%
 - corners_total: media 9.3 · ≥7: 80% · ≥8: 69% · ≥9: 57% · ≥10: 45% · ≥11: 34% · ≥12: 24%
-- tarjetas_local: media 1.9 · ≥1: 85% · ≥2: 56% · ≥3: 29% · ≥4: 12% · ≥5: 4% · ≥6: 1%
-- tarjetas_visitante: media 3.5 · ≥1: 97% · ≥2: 86% · ≥3: 68% · ≥4: 47% · ≥5: 28% · ≥6: 14%
-- tarjetas_total: media 5.4 · ≥3: 90% · ≥4: 78% · ≥5: 62% · ≥6: 45% · ≥7: 30% · ≥8: 18%
-- faltas_total: media 26.7 · ≥22: 84% · ≥24: 72% · ≥26: 58% · ≥28: 42% · ≥30: 28% · ≥32: 17%
-- posesion_local: media 57.8 · ≥47: 93% · ≥52: 79% · ≥57: 57% · ≥62: 31% · ≥67: 13% · ≥72: 4%
+- tarjetas_local: media 1.9 · ≥1: 85% · ≥2: 57% · ≥3: 30% · ≥4: 13% · ≥5: 4% · ≥6: 1%
+- tarjetas_visitante: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 66% · ≥4: 44% · ≥5: 25% · ≥6: 13%
+- tarjetas_total: media 5.3 · ≥3: 90% · ≥4: 77% · ≥5: 61% · ≥6: 43% · ≥7: 28% · ≥8: 16%
+- faltas_total: media 26.9 · ≥22: 85% · ≥24: 74% · ≥26: 59% · ≥28: 44% · ≥30: 30% · ≥32: 18%
+- posesion_local: media 58.2 · ≥48: 92% · ≥53: 77% · ≥58: 54% · ≥63: 29% · ≥68: 11% · ≥73: 3%
 - ambos_marcan: 57%
 - resultado: 1 62% · X 21% · 2 17%
 
@@ -95,10 +95,8 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - 2021-09-11 Real Sociedad B 2-3 Eibar | 2021-12-31 Eibar 3-2 Real Sociedad B | 2025-09-21 Eibar 2-1 Real Sociedad B | 2026-04-02 Real Sociedad B 0-1 Eibar | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
-- Eibar 2026-12-24 [] Un 2026 de ascenso en el Eibar
+- Eibar 2026-12-29 [] Adu Ares cerca del top 5 de ventas del Eibar
 - Real Sociedad B 2026-12-27 [] Dani Diaz, la mejor noticia del Sanse en lo que va de temporada
-- Real Sociedad B 2026-12-25 [] El Sanse acaba un 2026 marcado por la histórica salvación
-- Real Sociedad B 2026-12-22 [] El Sanse despide el año en descenso pero con vida
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.

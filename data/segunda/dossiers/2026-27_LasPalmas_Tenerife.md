@@ -2,9 +2,9 @@
 Árbitro: pendiente · DERBI
 
 ## Modelo y mercado
-- 1X2 final: 53% / 25% / 22% · solo modelo (sin cuotas): 52% / 25% / 24%
-- +2,5: 48% · ambos marcan: 52%
-- Córners esperados [5.155953470060458, 4.379343273295566] · tarjetas [2.7424952494177846, 3.292798023589511] · faltas totales 25.96572286346295 · tiros [13.784642629879515, 10.031447988589605]
+- 1X2 final: 52% / 25% / 23% · solo modelo (sin cuotas): 52% / 25% / 23%
+- +2,5: 49% · ambos marcan: 53%
+- Córners esperados [5.205811518625146, 4.379342047987234] · tarjetas [2.7432177713361807, 3.3168646135506616] · faltas totales 26.114574241595136 · tiros [13.790299408843916, 10.031448177304908]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -22,7 +22,7 @@
 
 ## Estilo (media liga entre paréntesis)
 - Las Palmas: posesión 49 % (49 %) · pases 424 · precisión 82 % · centros sin dato · juego directo sin dato · entradas 13,9 · despejes 17,7 · faltas 10,2 · concede: tiros 14,4, córners 4,6, centros sin dato
-- Tenerife: posesión 44 % (49 %) · pases 347 · precisión 80 % · centros sin dato · juego directo sin dato · entradas 14,2 · despejes 22,7 · faltas 13,4 · concede: tiros 12,5, córners 3,6, centros sin dato
+- Tenerife: posesión 44 % (49 %) · pases 348 · precisión 80 % · centros sin dato · juego directo sin dato · entradas 14,2 · despejes 22,7 · faltas 13,4 · concede: tiros 12,5, córners 3,6, centros sin dato
 - _ESPN no da esta temporada: centros, intercepciones, juego directo (balón largo). No escribas tesis sobre eso._
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
@@ -39,11 +39,11 @@
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Las Palmas ~57 %; tiros esperados Las Palmas 13,2 · Tenerife 10,5.
-- Marca primero Las Palmas (61 %): Lo normal es que lo cierre: Las Palmas gana 8 de cada 10 veces que se adelanta. Por delante, Las Palmas suele echarse atrás y genera un 20 % menos de peligro. El Tenerife aprieta cuando pierde y genera un 22 % más de peligro.
-- Marca primero el Tenerife (32 %): Ni con el gol a favor sería favorito: Las Palmas empata o remonta en el 56 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 25 % menos de peligro. Las Palmas aprieta cuando pierde y genera un 22 % más de peligro.
+- Marca primero Las Palmas (61 %): Tendría mucho ganado (Las Palmas gana 7 de cada 10 veces), pero el Tenerife empata o remonta en el 26 % de los casos. Por delante, Las Palmas suele echarse atrás y genera un 20 % menos de peligro. El Tenerife aprieta cuando pierde y genera un 22 % más de peligro.
+- Marca primero el Tenerife (33 %): Ni con el gol a favor sería favorito: Las Palmas empata o remonta en el 56 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 25 % menos de peligro. Las Palmas aprieta cuando pierde y genera un 22 % más de peligro.
 - Sin goles (7 %): El primer gol puede tardar. En un 26 % de los casos no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Las Palmas: corners_local: media 5,0 · ≥2: 92 % · ≥4: 67 % · ≥6: 38 % | tiros_local: media 13,2 · ≥11: 68 % · ≥13: 52 % · ≥15: 36 %
+- Las Palmas: corners_local: media 5,0 · ≥2: 92 % · ≥4: 68 % · ≥6: 38 % | tiros_local: media 13,2 · ≥11: 68 % · ≥13: 52 % · ≥15: 36 %
 - Tenerife: corners_visitante: media 4,4 · ≥2: 89 % · ≥4: 60 % · ≥6: 29 % | tiros_visitante: media 10,5 · ≥8: 75 % · ≥10: 56 % · ≥12: 37 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Las Palmas': '4-4-2', 'Tenerife': '4-4-2'}
@@ -52,12 +52,14 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Las Palmas: Jeremía Recoba (https://www.mundodeportivo.com/futbol/ud-las-palmas/20261205/1004259424/seis-partidos-sancion-jugador-palmas-recoba.html), Enrique Clemente (https://www.udlaspalmas.net/2026/12/09/la-union-deportiva-ya-pone-el-foco-en-el-celta-fortuna/)
-- Bajas registradas de Tenerife: Marc Mateu (https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/), Gerard Valentín (https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/), Víctor Moreno (https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/), Grant-Leon Ranos (https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/), José León (https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/)
+- Bajas registradas de Las Palmas: Jeremía Recoba (https://www.mundodeportivo.com/futbol/ud-las-palmas/20261205/1004259424/seis-partidos-sancion-jugador-palmas-recoba.html)
+  · prensa 2026-12-30T15:07 Canarias7: La UD, con todo ante el Tenerife: Miyashiro y Caro llegan a tiempo y también vuelve Jesé — https://www.canarias7.es/deportes/ud-las-palmas/ante-tenerife-miyashiro-caro-llegan-tiempo-vuelve-20261230133312-nt.html
+- Bajas registradas de Tenerife: José León (https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/)
+  · prensa 2026-12-30T22:46 AS: La Copa es un dilema — https://as.com/futbol/primera/la-copa-es-un-dilema-f202612-n/
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Las Palmas · sancionados: ninguno · apercibidos: Iván Jaime (4 am.), Giovanni Bonfanti (4 am.)
-- Tenerife · sancionados: ninguno · apercibidos: Enric Gallego (4 am.), Jorge Moreno (4 am.), Jesús Álvarez (4 am.)
+- Tenerife · sancionados: ninguno · apercibidos: Jorge Moreno (4 am.), Jesús Álvarez (4 am.)
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
 - Atacan Tenerife por banda L: Nacho Gil 3.2 rec, Anes Krdzalic 1.5 rec  VS  Iván Jaime 1.1 com / 0.26 am, Marvin 1.2 com / 0.36 am (riesgo tarjeta 2.94)
@@ -66,40 +68,41 @@
 - Atacan Tenerife por banda R: Juanjo 1.0 rec  VS  Valentín Pezzolesi 1.5 com / 0.28 am, Ale García 1.0 com / 0.17 am (riesgo tarjeta 0.452)
 
 ## Jugadores clave
-*Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Las Palmas · amenaza: Manu Fuster (2.0 tiros/90, 0.24 goles/90), Ale García (1.6 tiros/90, 0.25 goles/90), Iván Jaime (1.8 tiros/90, 0.12 goles/90) · provocan faltas: Iván Jaime (2.8 faltas recibidas/90), Manu Fuster (2.4 faltas recibidas/90) · tarjetas: Marvin (0.36 amarillas/90), Álex Suárez (0.29 amarillas/90), Valentín Pezzolesi (0.28 amarillas/90)
-- Tenerife · amenaza: Enric Gallego (2.6 tiros/90, 0.38 goles/90), Anes Krdzalic (1.5 tiros/90, 0.14 goles/90), Nacho Gil (1.4 tiros/90, 0.15 goles/90) · provocan faltas: Nacho Gil (3.2 faltas recibidas/90), Anes Krdzalic (1.5 faltas recibidas/90) · tarjetas: Anes Krdzalic (0.39 amarillas/90), Enric Gallego (0.34 amarillas/90), David Rodríguez Ramos (0.34 amarillas/90)
+*Todas las cifras son por 90 minutos jugados (no por partido) en la Liga de esta temporada: al escribirlas, «por 90 minutos». El modelo usa las suyas, acercadas a la media del puesto; esas no se escriben.*
+- Las Palmas · amenaza: Manu Fuster (1.8 tiros/90, 0.28 goles/90; 4 goles y 25 tiros en 1276 minutos), Ale García (2.2 tiros/90, 0.43 goles/90; 1 goles y 5 tiros en 208 minutos), Iván Jaime (2.0 tiros/90, 0.14 goles/90; 2 goles y 30 tiros en 1332 minutos) · provocan faltas: Iván Jaime (3.2 faltas recibidas/90), Manu Fuster (2.3 faltas recibidas/90) · tarjetas: Marvin (0.33 amarillas/90), Álex Suárez (0.39 amarillas/90), Valentín Pezzolesi (0.29 amarillas/90)
+- Tenerife · amenaza: Enric Gallego (3.3 tiros/90, 0.64 goles/90; 9 goles y 46 tiros en 1267 minutos), Anes Krdzalic (1.6 tiros/90, 0.16 goles/90; 1 goles y 10 tiros en 557 minutos), Nacho Gil (1.5 tiros/90, 0.13 goles/90; 2 goles y 23 tiros en 1364 minutos) · provocan faltas: Nacho Gil (3.7 faltas recibidas/90), Anes Krdzalic (1.6 faltas recibidas/90) · tarjetas: Anes Krdzalic (0.48 amarillas/90), Enric Gallego (0.35 amarillas/90), David Rodríguez Ramos (0.28 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.6 · ≥1: 80% · ≥2: 48% · ≥3: 22% · ≥4: 8% · ≥5: 2% · ≥6: 1%
-- goles_visitante: media 0.9 · ≥1: 61% · ≥2: 24% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 11% · ≥6: 4%
-- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 47% · ≥4: 26% · ≥5: 12% · ≥6: 5%
+- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - tiros_local: media 13.8 · ≥9: 90% · ≥11: 77% · ≥13: 59% · ≥15: 41% · ≥17: 25% · ≥19: 14%
 - tiros_visitante: media 10.0 · ≥8: 74% · ≥9: 64% · ≥10: 53% · ≥11: 42% · ≥12: 32% · ≥13: 24%
 - tiros_puerta_local: media 5.0 · ≥3: 88% · ≥4: 74% · ≥5: 56% · ≥6: 39% · ≥7: 24% · ≥8: 13%
 - tiros_puerta_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 41% · ≥5: 23% · ≥6: 11%
-- corners_local: media 5.2 · ≥3: 87% · ≥4: 73% · ≥5: 57% · ≥6: 41% · ≥7: 27% · ≥8: 17%
+- corners_local: media 5.2 · ≥3: 87% · ≥4: 74% · ≥5: 58% · ≥6: 42% · ≥7: 28% · ≥8: 17%
 - corners_visitante: media 4.4 · ≥2: 92% · ≥3: 79% · ≥4: 62% · ≥5: 44% · ≥6: 28% · ≥7: 17%
-- corners_total: media 9.5 · ≥7: 81% · ≥8: 71% · ≥9: 60% · ≥10: 48% · ≥11: 36% · ≥12: 26%
+- corners_total: media 9.6 · ≥7: 82% · ≥8: 72% · ≥9: 60% · ≥10: 48% · ≥11: 37% · ≥12: 27%
 - tarjetas_local: media 2.7 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 14% · ≥6: 6%
 - tarjetas_visitante: media 3.3 · ≥1: 96% · ≥2: 84% · ≥3: 64% · ≥4: 42% · ≥5: 24% · ≥6: 12%
-- tarjetas_total: media 6.0 · ≥4: 85% · ≥5: 72% · ≥6: 56% · ≥7: 40% · ≥8: 26% · ≥9: 16%
-- faltas_total: media 26.0 · ≥21: 86% · ≥23: 75% · ≥25: 60% · ≥27: 45% · ≥29: 30% · ≥31: 18%
-- posesion_local: media 56.4 · ≥46: 92% · ≥51: 78% · ≥56: 55% · ≥61: 29% · ≥66: 11% · ≥71: 3%
-- ambos_marcan: 52%
-- resultado: 1 53% · X 25% · 2 22%
+- tarjetas_total: media 6.1 · ≥4: 85% · ≥5: 72% · ≥6: 56% · ≥7: 40% · ≥8: 26% · ≥9: 16%
+- faltas_total: media 26.1 · ≥22: 82% · ≥24: 69% · ≥26: 53% · ≥28: 38% · ≥30: 25% · ≥32: 15%
+- posesion_local: media 56.5 · ≥46: 93% · ≥51: 78% · ≥56: 55% · ≥61: 30% · ≥66: 12% · ≥71: 3%
+- ambos_marcan: 53%
+- resultado: 1 52% · X 25% · 2 23%
 
 ## Cara a cara
 - 2021-10-16 Las Palmas 2-1 Tenerife | 2022-01-02 Tenerife 0-1 Las Palmas | 2022-11-26 Las Palmas 3-1 Tenerife | 2023-03-18 Tenerife 4-1 Las Palmas | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
-- Las Palmas 2026-12-27 [] Barcelona, Real Madrid, Atlético, Espanyol y PSG, clasificados; del derbi sevillano sólo puede pasar uno
-- Las Palmas 2026-12-27 [] El Real Madrid apabulla en la primera jornada de LaLiga FC Futures
-- Las Palmas 2026-12-27 [] Ramírez: "Pido perdón y me disculpo con la afición"
-- Las Palmas 2026-12-27 [] El Oviedo se lleva a Arana pese a que si jugase en Segunda «casi seguro sería en la UD Las Palmas»
-- Las Palmas 2026-12-27 [] El Oviedo ficha a Arana pese a que si jugase en Segunda «casi seguro sería en la UD Las Palmas»
+- Las Palmas 2026-12-31 [] Kirian: "Un derbi es como una batalla de todas las islas"
+- Las Palmas 2026-12-31 [] Kirian Rodríguez, con ganas del derbi, reafirma su compromiso con la UD Las Palmas: «Estaré aquí hasta que quiera el club»
+- Las Palmas 2026-12-30 [] Ramírez, presidente de Las Palmas: “Arana jugará 6 meses en el Oviedo y se irá a Pachuca”
+- Las Palmas 2026-12-29 [] Ramírez confirma que Las Palmas acudirá al mercado de invierno: "Claro que haremos algo"
+- Las Palmas 2026-12-29 [] La UD Las Palmas cede al extremo tinerfeño Adam Arvelo al Juventud de Torremolinos
+- Tenerife 2026-12-29 [] Sandro: “Nos importa muy poco que venga más gente del Tenerife que nunca”
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.

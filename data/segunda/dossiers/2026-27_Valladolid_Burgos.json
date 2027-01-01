@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.4414734032584184,
-   0.24819898024625184,
-   0.31032761649532975
+   0.4412928959488166,
+   0.24809035057021456,
+   0.31061675348096884
   ],
-  "mas_2_5": 0.5530566819099603,
-  "ambos_marcan": 0.59942606379997,
+  "mas_2_5": 0.5536704344047585,
+  "ambos_marcan": 0.5999282965195758,
   "corners_esperados": [
-   5.685620304062459,
-   4.478951434414276
+   5.738960533663592,
+   4.487680185029329
   ],
   "tarjetas_esperadas": [
-   2.6282242177974613,
-   2.8730688755919345
+   2.5900938353173406,
+   2.8139004216933943
   ],
-  "faltas_esperadas_total": 26.65388601142017,
+  "faltas_esperadas_total": 26.661937294769878,
   "tiros_esperados": [
-   15.30772776732439,
-   12.795035002619649
+   15.311830562187085,
+   12.795024394081901
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.4193089920041162,
-   0.24808848847433454,
-   0.33260251952154923
+   0.41903302539143633,
+   0.2481600223368689,
+   0.33280695227169477
   ]
  },
  "mercado": {
@@ -148,12 +148,12 @@
  "estilo": {
   "Valladolid": {
    "propio": {
-    "possessionPct": 46.525,
-    "totalPasses": 395.392,
+    "possessionPct": 46.481,
+    "totalPasses": 395.72,
     "pass_acc": 0.816,
     "totalCrosses": 0.001,
     "long_share": 0.023,
-    "totalTackles": 17.972,
+    "totalTackles": 18.12,
     "totalClearance": 24.238,
     "interceptions": 0.0,
     "foulsCommitted": 15.928,
@@ -162,9 +162,9 @@
     "offsides": 1.35
    },
    "concede": {
-    "possessionPct": 53.475,
-    "totalPasses": 459.479,
-    "pass_acc": 0.842,
+    "possessionPct": 53.519,
+    "totalPasses": 460.512,
+    "pass_acc": 0.843,
     "totalCrosses": 0.001,
     "long_share": 0.029,
     "totalTackles": 14.599,
@@ -209,17 +209,17 @@
  },
  "estilo_media_liga": {
   "possessionPct": 49.012,
-  "totalPasses": 301.117,
+  "totalPasses": 301.165,
   "pass_acc": 0.799,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.498,
-  "totalClearance": 15.963,
+  "totalTackles": 11.51,
+  "totalClearance": 15.967,
   "interceptions": null,
   "foulsCommitted": 13.649,
   "wonCorners": 4.713,
-  "totalShots": 12.381,
-  "offsides": 1.424
+  "totalShots": 12.384,
+  "offsides": 1.429
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -756,7 +756,22 @@
      "totalShots": 2.917,
      "shotsOnTarget": 1.25,
      "totalGoals": 0.279,
-     "goalAssists": 0.13
+     "goalAssists": 0.13,
+     "real": {
+      "totalShots": 24,
+      "totalGoals": 2,
+      "foulsSuffered": 9,
+      "foulsCommitted": 3,
+      "yellowCards": 1,
+      "minutes": 612
+     },
+     "real90": {
+      "totalShots": 3.529,
+      "totalGoals": 0.294,
+      "foulsSuffered": 1.324,
+      "foulsCommitted": 0.441,
+      "yellowCards": 0.147
+     }
     },
     {
      "jugador": "Adrián Arnun",
@@ -770,7 +785,22 @@
      "totalShots": 1.901,
      "shotsOnTarget": 1.051,
      "totalGoals": 0.604,
-     "goalAssists": 0.081
+     "goalAssists": 0.081,
+     "real": {
+      "totalShots": 24,
+      "totalGoals": 10,
+      "foulsSuffered": 24,
+      "foulsCommitted": 18,
+      "yellowCards": 0,
+      "minutes": 1107
+     },
+     "real90": {
+      "totalShots": 1.951,
+      "totalGoals": 0.813,
+      "foulsSuffered": 1.951,
+      "foulsCommitted": 1.463,
+      "yellowCards": 0.0
+     }
     },
     {
      "jugador": "Juan Latasa",
@@ -784,7 +814,22 @@
      "totalShots": 2.619,
      "shotsOnTarget": 0.91,
      "totalGoals": 0.276,
-     "goalAssists": 0.072
+     "goalAssists": 0.072,
+     "real": {
+      "totalShots": 19,
+      "totalGoals": 3,
+      "foulsSuffered": 13,
+      "foulsCommitted": 23,
+      "yellowCards": 3,
+      "minutes": 744
+     },
+     "real90": {
+      "totalShots": 2.298,
+      "totalGoals": 0.363,
+      "foulsSuffered": 1.573,
+      "foulsCommitted": 2.782,
+      "yellowCards": 0.363
+     }
     }
    ],
    "provocan_faltas": [
@@ -800,7 +845,22 @@
      "totalShots": 2.492,
      "shotsOnTarget": 0.761,
      "totalGoals": 0.198,
-     "goalAssists": 0.406
+     "goalAssists": 0.406,
+     "real": {
+      "totalShots": 39,
+      "totalGoals": 3,
+      "foulsSuffered": 33,
+      "foulsCommitted": 20,
+      "yellowCards": 2,
+      "minutes": 1170
+     },
+     "real90": {
+      "totalShots": 3.0,
+      "totalGoals": 0.231,
+      "foulsSuffered": 2.538,
+      "foulsCommitted": 1.538,
+      "yellowCards": 0.154
+     }
     },
     {
      "jugador": "Daniel Pérez",
@@ -814,7 +874,22 @@
      "totalShots": 0.642,
      "shotsOnTarget": 0.193,
      "totalGoals": 0.053,
-     "goalAssists": 0.047
+     "goalAssists": 0.047,
+     "real": {
+      "totalShots": 0,
+      "totalGoals": 0,
+      "foulsSuffered": 14,
+      "foulsCommitted": 5,
+      "yellowCards": 3,
+      "minutes": 453
+     },
+     "real90": {
+      "totalShots": 0.0,
+      "totalGoals": 0.0,
+      "foulsSuffered": 2.781,
+      "foulsCommitted": 0.993,
+      "yellowCards": 0.596
+     }
     }
    ],
    "candidatos_tarjeta": [
@@ -830,7 +905,22 @@
      "totalShots": 0.642,
      "shotsOnTarget": 0.193,
      "totalGoals": 0.053,
-     "goalAssists": 0.047
+     "goalAssists": 0.047,
+     "real": {
+      "totalShots": 0,
+      "totalGoals": 0,
+      "foulsSuffered": 14,
+      "foulsCommitted": 5,
+      "yellowCards": 3,
+      "minutes": 453
+     },
+     "real90": {
+      "totalShots": 0.0,
+      "totalGoals": 0.0,
+      "foulsSuffered": 2.781,
+      "foulsCommitted": 0.993,
+      "yellowCards": 0.596
+     }
     },
     {
      "jugador": "Thiago Ojeda",
@@ -844,7 +934,22 @@
      "totalShots": 0.971,
      "shotsOnTarget": 0.202,
      "totalGoals": 0.044,
-     "goalAssists": 0.054
+     "goalAssists": 0.054,
+     "real": {
+      "totalShots": 10,
+      "totalGoals": 0,
+      "foulsSuffered": 8,
+      "foulsCommitted": 12,
+      "yellowCards": 5,
+      "minutes": 879
+     },
+     "real90": {
+      "totalShots": 1.024,
+      "totalGoals": 0.0,
+      "foulsSuffered": 0.819,
+      "foulsCommitted": 1.229,
+      "yellowCards": 0.512
+     }
     },
     {
      "jugador": "Juan Latasa",
@@ -858,7 +963,22 @@
      "totalShots": 2.619,
      "shotsOnTarget": 0.91,
      "totalGoals": 0.276,
-     "goalAssists": 0.072
+     "goalAssists": 0.072,
+     "real": {
+      "totalShots": 19,
+      "totalGoals": 3,
+      "foulsSuffered": 13,
+      "foulsCommitted": 23,
+      "yellowCards": 3,
+      "minutes": 744
+     },
+     "real90": {
+      "totalShots": 2.298,
+      "totalGoals": 0.363,
+      "foulsSuffered": 1.573,
+      "foulsCommitted": 2.782,
+      "yellowCards": 0.363
+     }
     }
    ]
   },
@@ -876,7 +996,22 @@
      "totalShots": 2.905,
      "shotsOnTarget": 1.205,
      "totalGoals": 0.465,
-     "goalAssists": 0.105
+     "goalAssists": 0.105,
+     "real": {
+      "totalShots": 41,
+      "totalGoals": 5,
+      "foulsSuffered": 15,
+      "foulsCommitted": 9,
+      "yellowCards": 1,
+      "minutes": 1126
+     },
+     "real90": {
+      "totalShots": 3.277,
+      "totalGoals": 0.4,
+      "foulsSuffered": 1.199,
+      "foulsCommitted": 0.719,
+      "yellowCards": 0.08
+     }
     },
     {
      "jugador": "Jon Karrikaburu",
@@ -890,7 +1025,22 @@
      "totalShots": 2.794,
      "shotsOnTarget": 1.102,
      "totalGoals": 0.378,
-     "goalAssists": 0.131
+     "goalAssists": 0.131,
+     "real": {
+      "totalShots": 21,
+      "totalGoals": 4,
+      "foulsSuffered": 21,
+      "foulsCommitted": 17,
+      "yellowCards": 2,
+      "minutes": 608
+     },
+     "real90": {
+      "totalShots": 3.109,
+      "totalGoals": 0.592,
+      "foulsSuffered": 3.109,
+      "foulsCommitted": 2.516,
+      "yellowCards": 0.296
+     }
     },
     {
      "jugador": "Javi Llabrés",
@@ -904,7 +1054,22 @@
      "totalShots": 2.075,
      "shotsOnTarget": 0.646,
      "totalGoals": 0.166,
-     "goalAssists": 0.169
+     "goalAssists": 0.169,
+     "real": {
+      "totalShots": 33,
+      "totalGoals": 2,
+      "foulsSuffered": 11,
+      "foulsCommitted": 13,
+      "yellowCards": 1,
+      "minutes": 1431
+     },
+     "real90": {
+      "totalShots": 2.075,
+      "totalGoals": 0.126,
+      "foulsSuffered": 0.692,
+      "foulsCommitted": 0.818,
+      "yellowCards": 0.063
+     }
     }
    ],
    "provocan_faltas": [
@@ -920,7 +1085,22 @@
      "totalShots": 2.794,
      "shotsOnTarget": 1.102,
      "totalGoals": 0.378,
-     "goalAssists": 0.131
+     "goalAssists": 0.131,
+     "real": {
+      "totalShots": 21,
+      "totalGoals": 4,
+      "foulsSuffered": 21,
+      "foulsCommitted": 17,
+      "yellowCards": 2,
+      "minutes": 608
+     },
+     "real90": {
+      "totalShots": 3.109,
+      "totalGoals": 0.592,
+      "foulsSuffered": 3.109,
+      "foulsCommitted": 2.516,
+      "yellowCards": 0.296
+     }
     },
     {
      "jugador": "Curro",
@@ -934,7 +1114,22 @@
      "totalShots": 1.514,
      "shotsOnTarget": 0.648,
      "totalGoals": 0.253,
-     "goalAssists": 0.115
+     "goalAssists": 0.115,
+     "real": {
+      "totalShots": 19,
+      "totalGoals": 5,
+      "foulsSuffered": 12,
+      "foulsCommitted": 27,
+      "yellowCards": 3,
+      "minutes": 1357
+     },
+     "real90": {
+      "totalShots": 1.26,
+      "totalGoals": 0.332,
+      "foulsSuffered": 0.796,
+      "foulsCommitted": 1.791,
+      "yellowCards": 0.199
+     }
     }
    ],
    "candidatos_tarjeta": [
@@ -950,7 +1145,22 @@
      "totalShots": 0.54,
      "shotsOnTarget": 0.107,
      "totalGoals": 0.021,
-     "goalAssists": 0.021
+     "goalAssists": 0.021,
+     "real": {
+      "totalShots": 5,
+      "totalGoals": 0,
+      "foulsSuffered": 17,
+      "foulsCommitted": 10,
+      "yellowCards": 3,
+      "minutes": 839
+     },
+     "real90": {
+      "totalShots": 0.536,
+      "totalGoals": 0.0,
+      "foulsSuffered": 1.824,
+      "foulsCommitted": 1.073,
+      "yellowCards": 0.322
+     }
     },
     {
      "jugador": "Oier Luengo",
@@ -964,7 +1174,22 @@
      "totalShots": 0.651,
      "shotsOnTarget": 0.189,
      "totalGoals": 0.077,
-     "goalAssists": 0.024
+     "goalAssists": 0.024,
+     "real": {
+      "totalShots": 10,
+      "totalGoals": 2,
+      "foulsSuffered": 8,
+      "foulsCommitted": 17,
+      "yellowCards": 5,
+      "minutes": 1080
+     },
+     "real90": {
+      "totalShots": 0.833,
+      "totalGoals": 0.167,
+      "foulsSuffered": 0.667,
+      "foulsCommitted": 1.417,
+      "yellowCards": 0.417
+     }
     },
     {
      "jugador": "Saúl del Cerro",
@@ -978,7 +1203,22 @@
      "totalShots": 0.41,
      "shotsOnTarget": 0.061,
      "totalGoals": 0.016,
-     "goalAssists": 0.02
+     "goalAssists": 0.02,
+     "real": {
+      "totalShots": 2,
+      "totalGoals": 0,
+      "foulsSuffered": 3,
+      "foulsCommitted": 5,
+      "yellowCards": 2,
+      "minutes": 376
+     },
+     "real90": {
+      "totalShots": 0.479,
+      "totalGoals": 0.0,
+      "foulsSuffered": 0.718,
+      "foulsCommitted": 1.197,
+      "yellowCards": 0.479
+     }
     }
    ]
   }
@@ -988,18 +1228,18 @@
   "- goles_visitante: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
   "- goles_total: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%",
   "- goles_1a_parte: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 15.3 · ≥11: 86% · ≥13: 72% · ≥15: 54% · ≥17: 37% · ≥19: 23% · ≥21: 13%",
+  "- tiros_local: media 15.3 · ≥11: 86% · ≥13: 72% · ≥15: 55% · ≥17: 38% · ≥19: 23% · ≥21: 13%",
   "- tiros_visitante: media 12.8 · ≥8: 90% · ≥10: 77% · ≥12: 59% · ≥14: 41% · ≥16: 25% · ≥18: 14%",
   "- tiros_puerta_local: media 5.4 · ≥3: 91% · ≥4: 79% · ≥5: 63% · ≥6: 46% · ≥7: 30% · ≥8: 18%",
-  "- tiros_puerta_visitante: media 4.4 · ≥2: 93% · ≥3: 82% · ≥4: 64% · ≥5: 45% · ≥6: 28% · ≥7: 16%",
-  "- corners_local: media 5.7 · ≥3: 90% · ≥4: 79% · ≥5: 65% · ≥6: 49% · ≥7: 35% · ≥8: 23%",
+  "- tiros_puerta_visitante: media 4.3 · ≥2: 93% · ≥3: 80% · ≥4: 62% · ≥5: 43% · ≥6: 26% · ≥7: 15%",
+  "- corners_local: media 5.7 · ≥3: 91% · ≥4: 80% · ≥5: 66% · ≥6: 50% · ≥7: 36% · ≥8: 24%",
   "- corners_visitante: media 4.5 · ≥2: 92% · ≥3: 80% · ≥4: 63% · ≥5: 46% · ≥6: 30% · ≥7: 18%",
-  "- corners_total: media 10.2 · ≥8: 77% · ≥9: 66% · ≥10: 55% · ≥11: 44% · ≥12: 33% · ≥13: 24%",
-  "- tarjetas_local: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%",
-  "- tarjetas_visitante: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 32% · ≥5: 16% · ≥6: 7%",
-  "- tarjetas_total: media 5.5 · ≥3: 91% · ≥4: 80% · ≥5: 64% · ≥6: 47% · ≥7: 31% · ≥8: 19%",
+  "- corners_total: media 10.2 · ≥8: 77% · ≥9: 67% · ≥10: 56% · ≥11: 44% · ≥12: 34% · ≥13: 25%",
+  "- tarjetas_local: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
+  "- tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%",
+  "- tarjetas_total: media 5.4 · ≥3: 91% · ≥4: 79% · ≥5: 63% · ≥6: 45% · ≥7: 30% · ≥8: 18%",
   "- faltas_total: media 26.7 · ≥22: 84% · ≥24: 72% · ≥26: 58% · ≥28: 42% · ≥30: 28% · ≥32: 17%",
-  "- posesion_local: media 51.2 · ≥41: 92% · ≥46: 77% · ≥51: 54% · ≥56: 29% · ≥61: 11% · ≥66: 3%",
+  "- posesion_local: media 51.4 · ≥41: 92% · ≥46: 78% · ≥51: 55% · ≥56: 29% · ≥61: 12% · ≥66: 3%",
   "- ambos_marcan: 60%",
   "- resultado: 1 44% · X 25% · 2 31%"
  ],
@@ -1034,16 +1274,16 @@
   "Burgos": {
    "sancionados": [
     {
-     "jugador": "Pablo Galdames",
-     "motivo": "ciclo de amarillas (5.ª)",
-     "titularidades": 0.8,
-     "pos": "SUB"
-    },
-    {
      "jugador": "Álex Lizancos",
      "motivo": "roja (al menos 1 partido)",
      "titularidades": 1.0,
      "pos": "RB"
+    },
+    {
+     "jugador": "Pablo Galdames",
+     "motivo": "ciclo de amarillas (5.ª)",
+     "titularidades": 0.8,
+     "pos": "SUB"
     },
     {
      "jugador": "Unai Vencedor",
@@ -1077,42 +1317,58 @@
  "noticias": {
   "Valladolid": [
    {
+    "fecha": "2026-12-31",
+    "titular": "El Real Valladolid tiene la mejor despedida de 2026",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-30",
+    "titular": "Valladolid cierra la Copa de España de voley con dos títulos y dos medallas de plata para los equipos locales",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-29",
+    "titular": "El Real Valladolid espera la ‘operación salida’ para poder fichar en invierno",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-28",
+    "titular": "El UEMC lleva la ilusión a los hospitales de Valladolid para cerrar 2026",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-28",
+    "titular": "Real Valladolid-Burgos CF, derbi de alto riesgo para abrir 2027",
+    "señales": []
+   },
+   {
     "fecha": "2026-12-27",
     "titular": "La Pucela Sansil convierte las calles de la ciudad en un desfile de disfraces",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-27",
-    "titular": "Solo Bonini rompe la regla en Segunda",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-26",
-    "titular": "La Pucela SanSil reunirá este domingo a más de 7.400 corredores",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-26",
-    "titular": "El Real Madrid no apostó por él y el Pucela encuentra por fin a su 'killer'",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-23",
-    "titular": "Sergio de Larrea e Isa Rivero, mejores deportistas de Valladolid en 2026",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-23",
-    "titular": "El circuito Premier Pádel instala la prueba de Valladolid entre el 28 de junio y 4 de julio",
-    "señales": []
    }
   ],
-  "Burgos": []
+  "Burgos": [
+   {
+    "fecha": "2026-12-30",
+    "titular": "El Burgos ficha al argentino Ezequiel Vidal y lo cede al Recreativo",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-28",
+    "titular": "El Burgos regresa con ilusión ante el derbi regional",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-28",
+    "titular": "Real Valladolid-Burgos CF, derbi de alto riesgo para abrir 2027",
+    "señales": []
+   }
+  ]
  },
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Valladolid\n- **Ataque organizado**: posesión 48 % (bajo); precisión de pase 82 % (medio); tiros por partido 12,7 (medio)\n- **Defensa organizada**: tiros que concede 14,8 (alto)\n- **Balón parado**: córners a favor 5,3 (alto)\n### Burgos\n- **Ataque organizado**: posesión 47 % (bajo); precisión de pase 79 % (bajo); tiros por partido 13,8 (alto)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 4,7 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Valladolid ni de Burgos (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Valladolid ~52 %; tiros esperados Valladolid 14,7 · Burgos 13,1.\n- Marca primero el Valladolid (53 %): Tendría mucho ganado (el Valladolid gana 7 de cada 10 veces), pero el Burgos empata o remonta en el 34 % de los casos. Por delante, el Valladolid suele echarse atrás y genera un 22 % menos de peligro.\n- Marca primero el Burgos (42 %): Ni así está hecho: el Valladolid empata o remonta casi la mitad de las veces (49 %). Por delante, el Burgos suele echarse atrás y genera un 32 % menos de peligro. El Valladolid aprieta cuando pierde y genera un 14 % más de peligro.\n- Sin goles (5 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 56 % de los casos.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Valladolid: corners_local: media 5,6 · ≥3: 86 % · ≥5: 61 % · ≥7: 34 % | tiros_local: media 14,7 · ≥12: 70 % · ≥14: 55 % · ≥16: 41 %\n- Burgos: corners_visitante: media 4,4 · ≥2: 90 % · ≥4: 60 % · ≥6: 30 % | tiros_visitante: media 13,1 · ≥11: 67 % · ≥13: 51 % · ≥15: 35 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Valladolid\n- **Ataque organizado**: posesión 48 % (bajo); precisión de pase 82 % (medio); tiros por partido 12,7 (medio)\n- **Defensa organizada**: tiros que concede 14,8 (alto)\n- **Balón parado**: córners a favor 5,3 (alto)\n### Burgos\n- **Ataque organizado**: posesión 47 % (bajo); precisión de pase 79 % (bajo); tiros por partido 13,8 (alto)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 4,7 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Valladolid ni de Burgos (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Valladolid ~52 %; tiros esperados Valladolid 14,7 · Burgos 13,1.\n- Marca primero el Valladolid (53 %): Tendría mucho ganado (el Valladolid gana 7 de cada 10 veces), pero el Burgos empata o remonta en el 34 % de los casos. Por delante, el Valladolid suele echarse atrás y genera un 22 % menos de peligro.\n- Marca primero el Burgos (42 %): Ni así está hecho: el Valladolid empata o remonta casi la mitad de las veces (49 %). Por delante, el Burgos suele echarse atrás y genera un 32 % menos de peligro. El Valladolid aprieta cuando pierde y genera un 14 % más de peligro.\n- Sin goles (5 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 56 % de los casos.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Valladolid: corners_local: media 5,7 · ≥3: 87 % · ≥5: 61 % · ≥7: 35 % | tiros_local: media 14,7 · ≥12: 70 % · ≥14: 55 % · ≥16: 41 %\n- Burgos: corners_visitante: media 4,4 · ≥2: 90 % · ≥4: 60 % · ≥6: 30 % | tiros_visitante: media 13,1 · ≥11: 67 % · ≥13: 51 % · ≥15: 35 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1176,8 +1432,22 @@
    ]
   },
   "prensa": {
-   "Valladolid": [],
-   "Burgos": []
+   "Valladolid": [
+    {
+     "fecha": "2026-12-30T17:15",
+     "medio": "AS",
+     "titular": "David González: “Tenemos ganas de hacer fuera de casa lo que logramos en El Plantío”",
+     "enlace": "https://as.com/futbol/segunda/david-gonzalez-tenemos-ganas-de-hacer-fuera-de-casa-lo-que-logramos-en-el-plantio-f202612-n/"
+    }
+   ],
+   "Burgos": [
+    {
+     "fecha": "2026-12-30T17:15",
+     "medio": "AS",
+     "titular": "David González: “Tenemos ganas de hacer fuera de casa lo que logramos en El Plantío”",
+     "enlace": "https://as.com/futbol/segunda/david-gonzalez-tenemos-ganas-de-hacer-fuera-de-casa-lo-que-logramos-en-el-plantio-f202612-n/"
+    }
+   ]
   }
  }
 }

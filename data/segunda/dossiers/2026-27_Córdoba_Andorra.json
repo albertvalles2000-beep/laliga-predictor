@@ -1406,7 +1406,14 @@
    ]
   },
   "prensa": {
-   "Córdoba": [],
+   "Córdoba": [
+    {
+     "fecha": "2026-12-31T15:41",
+     "medio": "AS",
+     "titular": "Dani Herrera, el primer movimiento del mercado",
+     "enlace": "https://as.com/futbol/segunda/dani-herrera-el-primer-movimiento-del-mercado-f202612-n/"
+    }
+   ],
    "Andorra": []
   }
  }

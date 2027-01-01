@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl derbi sale abierto, con el Granada un poco por delante por jugar en Los Cármenes. El Almería tendrá más la pelota, pero fuera de casa le rematan mucho, y el Granada llegará más veces. Al Granada le falta el gol, porque lleva cuatro partidos de Liga sin marcar. Quien se adelante tendrá medio partido hecho.\n\n## La actualidad\n\nEl Granada llegó al parón fundido, tras siete partidos en tres semanas y casi sin laterales. No gana en Liga desde el 3-1 al Ceuta del 29 de noviembre. En Castellón perdió 1-0, pero puso siete tiros entre los palos y se quedó sin premio por las paradas de Matthys. Tiene 32 puntos y pelea por el playoff. Ahora recupera efectivos. Gumbau ha cumplido sanción y Pampín está disponible casi un mes después de lesionarse. Pau Casadesús, otro de los laterales que faltaban, ya se entrena con normalidad. Jorge Pascual, que se torció el tobillo ante el Athletic en la Copa y jugó tocado en Castellón, también apunta a estar. No llega Ángelo García, lesionado, y Rodelas se entrenaba esta semana al margen del grupo.\n\nEl Almería es segundo, con 39 puntos, aunque cerró diciembre en caída. Suma tres partidos de Liga sin ganar y en el último perdió 1-3 ante el Valladolid, su primera derrota de Liga en casa. No tiene a Quim Junyent ni a Chirino, con problemas musculares, ni a Rodrigo Ely, que se recupera de una artritis y no juega desde septiembre. Mikel Vesga es duda por un esguince de tobillo. Miguel de la Fuente y Embarba, que arrastraban molestias, están en perfectas condiciones, según García Pimienta.\n\nLos dos ya se han visto este curso. El 2 de diciembre, el Granada ganó 0-2 en Almería en la Copa con dos goles de Arnaiz. Desde esa noche, ni el Granada ha vuelto a marcar ni el Almería ha vuelto a ganar.\n\n## Dónde se decide\n\n**Los remates del Granada.** El Almería concede 17,3 tiros por partido cuando sale, más de seis por encima de los que concede en su campo. El Granada tira 15 en Los Cármenes, y por ahí se le espera también esta vez.\n\n**La pelota.** El Almería ronda el 54 % de posesión, y el Granada vive cómodo sin ella. Los locales pueden esperar, robar y salir rápido, como hicieron a ratos en Castellón.\n\n**El acierto.** El Almería remata nueve veces por partido fuera y aun así ha ganado cinco de nueve salidas. Le basta poco, sobre todo si la pelota pasa por Sergio Arribas, que marcó tres goles en este campo en abril.\n\n## Cómo puede ir\n\nEl primer gol puede tardar, y pesará mucho. El Almería no ha perdido ninguno de los 13 partidos de Liga en los que marcó antes, y el Granada, ninguno de sus nueve. Si se adelantan los locales, se meterán atrás y el Almería tendrá que llevar el peso.\n\nEn directo, lo que cuenta son los tiros a puerta del Granada. Tres antes del descanso serían buena señal para los de Pacheta. Si remata mucho y no obliga a Andrés Fernández, el partido se irá acercando a lo que quiere el Almería.\n\n## Dónde puede fallar\n\nEl gol del Granada. Ante el Girona y el Tenerife tiró 36 veces en casa y no marcó. Si Pascual no llega bien de su tobillo, el problema crece.\n\nEl ritmo del derbi. Con muchas faltas y tarjetas, el juego se cortaría y las llegadas serían menos. El Almería, además, ya sabe ganar aquí. En abril lo hizo por 2-4.\n",
+  "tesis": [
+    {
+      "texto": "El Granada no pasará del 56 % de posesión: la pelota será más del Almería.",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 56,
+      "confianza": 0.88,
+      "p_modelo": 0.8763
+    },
+    {
+      "texto": "El Granada rematará al menos 11 veces ante un Almería al que fuera le tiran 17.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.85,
+      "p_modelo": 0.8478
+    },
+    {
+      "texto": "El Almería llegará poco: 13 remates como máximo.",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 13,
+      "confianza": 0.75,
+      "p_modelo": 0.7528
+    },
+    {
+      "texto": "El Granada pondrá al menos tres tiros entre los palos.",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.88,
+      "p_modelo": 0.8827
+    },
+    {
+      "texto": "El Granada sacará al menos cuatro córners.",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.77,
+      "p_modelo": 0.7743
+    },
+    {
+      "texto": "El Almería se quedará en cinco córners como mucho.",
+      "stat": "corners_visitante",
+      "op": "<=",
+      "valor": 5,
+      "confianza": 0.81,
+      "p_modelo": 0.8072
+    },
+    {
+      "texto": "El derbi acabará con al menos cuatro tarjetas.",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.84,
+      "p_modelo": 0.8487
+    }
+  ],
+  "revision": "edda325d5a5d58e4cf998cea3cc5f1dcd6e3c1b4735f2b21ba6ff55fc3a7c7a4",
+  "match_id": "2026-27_Granada_Almería",
+  "created_at": "2027-01-01T08:48:44.791978+00:00",
+  "sha256": "d534643af1f2bd1c347fd6e9a2eecb6c9f21dca6ae10dfac3aabaf5513f4ed00"
+}

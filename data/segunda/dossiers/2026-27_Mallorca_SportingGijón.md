@@ -2,9 +2,9 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 52% / 26% / 21% · solo modelo (sin cuotas): 53% / 29% / 18%
+- 1X2 final: 52% / 26% / 22% · solo modelo (sin cuotas): 53% / 29% / 18%
 - +2,5: 43% · ambos marcan: 48%
-- Córners esperados [4.952313167578257, 4.248893575351439] · tarjetas [2.342339717281723, 2.7916001494428553] · faltas totales 26.38147220052285 · tiros [13.721776343178178, 10.721147483229663]
+- Córners esperados [4.892355159999722, 4.248893710325511] · tarjetas [2.3458346995097608, 2.7206669756399924] · faltas totales 26.68632890051631 · tiros [13.743537483970936, 10.721148870474778]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -43,17 +43,17 @@
 - Marca primero el Sporting (31 %): Ni así está hecho: el Mallorca empata o remonta casi la mitad de las veces (54 %). Por delante, el Sporting suele echarse atrás y genera un 23 % menos de peligro. El Mallorca aprieta cuando pierde y genera un 21 % más de peligro.
 - Sin goles (8 %): El primer gol puede tardar. En un 27 % de los casos no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Mallorca: corners_local: media 5,1 · ≥3: 83 % · ≥5: 54 % · ≥7: 28 % | tiros_local: media 13,7 · ≥11: 72 % · ≥13: 56 % · ≥15: 40 %
+- Mallorca: corners_local: media 5,1 · ≥3: 83 % · ≥5: 54 % · ≥7: 27 % | tiros_local: media 13,7 · ≥11: 72 % · ≥13: 56 % · ≥15: 40 %
 - Sporting Gijón: corners_visitante: media 4,1 · ≥2: 88 % · ≥4: 56 % · ≥6: 26 % | tiros_visitante: media 10,7 · ≥8: 76 % · ≥10: 58 % · ≥12: 39 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Mallorca': '4-4-2', 'Sporting Gijón': '4-4-2'}
 - Mallorca: Arnau Tenas (G), Álex Sala (RM), Martin Valjent (CD-L), Josep Cerdà (AM-L), Pablo Torre (AM), Sergi Darder (LM), Alberto Moreno (LB), Zito Luvumbo (AM-R), Adam Buksa (F), Antonio Sánchez (RB), David López (CD-R)
-- Sporting Gijón: Rubén Yáñez (G), Andrés Cuenca (LB), Gaspar Campos (AM-R), Jorge (CD-R), Guillermo Rosas (RB), Ignacio Martín (LM), Juan Otero (F), Enol Prendes (RM), Pablo Vázquez (CD-L), César Gelabert (AM), Pablo García (AM-L)
+- Sporting Gijón: Rubén Yáñez (G), Andrés Cuenca (LB), Gaspar Campos (AM-R), Jorge (CD-R), Guillermo Rosas (RB), Nacho Martínez (LM), Juan Otero (F), Enol Prendes (RM), Pablo Vázquez (CD-L), César Gelabert (AM), Pablo García (AM-L)
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Mallorca: Aboubaka Soumahoro (https://www.marca.com/futbol/mallorca/2026/12/11/cuatro-partidos-sancion-soumahoro-agresion-bomba-falta-respeto-companeros-escudo.html), Manu Morlanes (https://www.rcdmallorca.es/noticias/parte-medico-manu-morlanes-y-antoniu-roca), Antoniu Roca (https://www.rcdmallorca.es/noticias/parte-medico-manu-morlanes-y-antoniu-roca)
-- Bajas registradas de Sporting Gijón: Àlex Corredera (https://www.marca.com/futbol/sporting/2026/12/09/nicolas-larcamon-activa-primeros-refuerzos.html), Konrad de la Fuente (https://www.realsporting.com/noticias/parte-medico-konrad-de-la-fuente), Manu Rodríguez (https://killerasturias.com/noticias/otra-mas-en-el-sporting-manu-rodriguez-pasa-por-quirofano)
+- Bajas registradas de Sporting Gijón: Konrad de la Fuente (https://www.realsporting.com/noticias/parte-medico-konrad-de-la-fuente)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Mallorca · sancionados: ninguno · apercibidos: Pablo Torre (4 am.), Adrián Liso (4 am.), Antonio Sánchez (4 am.)
@@ -61,14 +61,14 @@
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
 - Atacan Mallorca por banda L: Josep Cerdà 2.3 rec, Sergi Darder 1.0 rec  VS  Guillermo Rosas 0.8 com / 0.21 am, Enol Prendes 1.3 com / 0.28 am (riesgo tarjeta 1.593)
-- Atacan Mallorca por banda R: Álex Sala 1.4 rec, Zito Luvumbo 1.7 rec  VS  Andrés Cuenca 1.6 com / 0.21 am, Ignacio Martín 1.4 com / 0.27 am (riesgo tarjeta 1.46)
+- Atacan Mallorca por banda R: Álex Sala 1.4 rec, Zito Luvumbo 1.7 rec  VS  Andrés Cuenca 1.6 com / 0.21 am, Nacho Martínez 1.4 com / 0.27 am (riesgo tarjeta 1.46)
 - Atacan Sporting Gijón por banda R: Gaspar Campos 0.9 rec, Enol Prendes 2.3 rec  VS  Sergi Darder 1.0 com / 0.19 am, Alberto Moreno 1.5 com / 0.17 am (riesgo tarjeta 1.144)
-- Atacan Sporting Gijón por banda L: Ignacio Martín 0.8 rec, Pablo García 0.6 rec  VS  Álex Sala 1.6 com / 0.26 am, Antonio Sánchez 1.8 com / 0.42 am (riesgo tarjeta 0.933)
+- Atacan Sporting Gijón por banda L: Nacho Martínez 0.8 rec, Pablo García 0.6 rec  VS  Álex Sala 1.6 com / 0.26 am, Antonio Sánchez 1.8 com / 0.42 am (riesgo tarjeta 0.933)
 
 ## Jugadores clave
-*Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Mallorca · amenaza: Adam Buksa (2.0 tiros/90, 0.34 goles/90), Josep Cerdà (1.9 tiros/90, 0.39 goles/90), Álex Sala (2.5 tiros/90, 0.14 goles/90) · provocan faltas: Josep Cerdà (2.3 faltas recibidas/90), Pablo Torre (1.8 faltas recibidas/90) · tarjetas: Antonio Sánchez (0.42 amarillas/90), Adam Buksa (0.31 amarillas/90), Pablo Torre (0.28 amarillas/90)
-- Sporting Gijón · amenaza: Juan Otero (2.8 tiros/90, 0.34 goles/90), Gaspar Campos (2.1 tiros/90, 0.21 goles/90), César Gelabert (1.4 tiros/90, 0.17 goles/90) · provocan faltas: Enol Prendes (2.3 faltas recibidas/90), Juan Otero (2.0 faltas recibidas/90) · tarjetas: Pablo García (0.31 amarillas/90), Jorge (0.29 amarillas/90), Enol Prendes (0.28 amarillas/90)
+*Todas las cifras son por 90 minutos jugados (no por partido) en la Liga de esta temporada: al escribirlas, «por 90 minutos». El modelo usa las suyas, acercadas a la media del puesto; esas no se escriben.*
+- Mallorca · amenaza: Adam Buksa (1.8 tiros/90, 0.45 goles/90; 2 goles y 8 tiros en 400 minutos), Josep Cerdà (1.3 tiros/90, 0.13 goles/90; 1 goles y 10 tiros en 699 minutos), Álex Sala (2.6 tiros/90, 0.11 goles/90; 2 goles y 46 tiros en 1587 minutos) · provocan faltas: Josep Cerdà (2.7 faltas recibidas/90), Pablo Torre (1.9 faltas recibidas/90) · tarjetas: Antonio Sánchez (0.56 amarillas/90), Adam Buksa (0.45 amarillas/90), Pablo Torre (0.29 amarillas/90)
+- Sporting Gijón · amenaza: Juan Otero (2.6 tiros/90, 0.08 goles/90; 1 goles y 35 tiros en 1192 minutos), Gaspar Campos (1.9 tiros/90, 0.09 goles/90; 1 goles y 21 tiros en 983 minutos), César Gelabert (1.5 tiros/90, 0.10 goles/90; 1 goles y 15 tiros en 876 minutos) · provocan faltas: Enol Prendes (3.0 faltas recibidas/90), Juan Otero (2.3 faltas recibidas/90) · tarjetas: Pablo García (0.20 amarillas/90), Jorge (0.35 amarillas/90), Enol Prendes (0.30 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
@@ -76,31 +76,33 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - goles_visitante: media 0.9 · ≥1: 57% · ≥2: 21% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%
 - goles_total: media 2.3 · ≥1: 90% · ≥2: 68% · ≥3: 42% · ≥4: 21% · ≥5: 9% · ≥6: 3%
 - goles_1a_parte: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- tiros_local: media 13.7 · ≥9: 90% · ≥11: 77% · ≥13: 59% · ≥15: 40% · ≥17: 25% · ≥19: 13%
+- tiros_local: media 13.7 · ≥9: 90% · ≥11: 77% · ≥13: 59% · ≥15: 41% · ≥17: 25% · ≥19: 14%
 - tiros_visitante: media 10.7 · ≥8: 80% · ≥9: 70% · ≥10: 60% · ≥11: 49% · ≥12: 39% · ≥13: 30%
 - tiros_puerta_local: media 5.3 · ≥3: 90% · ≥4: 77% · ≥5: 61% · ≥6: 43% · ≥7: 28% · ≥8: 17%
-- tiros_puerta_visitante: media 3.4 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 45% · ≥5: 26% · ≥6: 14%
-- corners_local: media 5.0 · ≥2: 95% · ≥3: 85% · ≥4: 71% · ≥5: 54% · ≥6: 38% · ≥7: 24%
+- tiros_puerta_visitante: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 65% · ≥4: 43% · ≥5: 25% · ≥6: 13%
+- corners_local: media 4.9 · ≥2: 94% · ≥3: 84% · ≥4: 70% · ≥5: 53% · ≥6: 37% · ≥7: 23%
 - corners_visitante: media 4.2 · ≥2: 91% · ≥3: 77% · ≥4: 59% · ≥5: 42% · ≥6: 26% · ≥7: 15%
-- corners_total: media 9.2 · ≥7: 79% · ≥8: 68% · ≥9: 56% · ≥10: 44% · ≥11: 33% · ≥12: 23%
+- corners_total: media 9.1 · ≥7: 78% · ≥8: 67% · ≥9: 55% · ≥10: 43% · ≥11: 32% · ≥12: 23%
 - tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 68% · ≥3: 42% · ≥4: 21% · ≥5: 9% · ≥6: 3%
-- tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 6%
-- tarjetas_total: media 5.1 · ≥3: 89% · ≥4: 75% · ≥5: 58% · ≥6: 41% · ≥7: 26% · ≥8: 15%
-- faltas_total: media 26.4 · ≥22: 83% · ≥24: 70% · ≥26: 56% · ≥28: 40% · ≥30: 27% · ≥32: 16%
+- tarjetas_visitante: media 2.7 · ≥1: 93% · ≥2: 76% · ≥3: 51% · ≥4: 29% · ≥5: 14% · ≥6: 6%
+- tarjetas_total: media 5.1 · ≥3: 88% · ≥4: 74% · ≥5: 57% · ≥6: 40% · ≥7: 25% · ≥8: 14%
+- faltas_total: media 26.7 · ≥22: 84% · ≥24: 72% · ≥26: 58% · ≥28: 43% · ≥30: 29% · ≥32: 17%
 - posesion_local: media 52.8 · ≥42: 93% · ≥47: 80% · ≥52: 57% · ≥57: 31% · ≥62: 13% · ≥67: 4%
 - ambos_marcan: 48%
-- resultado: 1 52% · X 26% · 2 21%
+- resultado: 1 52% · X 26% · 2 22%
 
 ## Cara a cara
 - (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
+- Mallorca 2026-12-30 [] El Mallorca paga la cláusula para llevarse a Omar de Santo Domingo
+- Mallorca 2026-12-30 [] Omar Ouhdadi, primer movimiento del Mallorca en invierno
 - Mallorca 2026-12-27 [] Solo Bonini rompe la regla en Segunda
-- Sporting Gijón 2026-12-28 [] David Barral, ex del Sporting: «Siempre voy a recordar mi gol al Barça en El Molinón por lo que significó»
-- Sporting Gijón 2026-12-27 [] El Sporting ya supera las 15.000 entradas para la visita del Barça
-- Sporting Gijón 2026-12-27 [] Iñaki Eraña, exjugador del Sporting: «Larcamón me ganó cuando puso a los chicos de Mareo»
-- Sporting Gijón 2026-12-27 [] ¿Y si el Sporting jugara otra final de Copa como en el 81?: «Fue muy descarado. No nos dejaron ganar»
-- Sporting Gijón 2026-12-27 [] Solo Bonini rompe la regla en Segunda
+- Sporting Gijón 2026-12-31 [] Alejo Sarco, única duda en el Sporting de Gijón para la visita a Mallorca
+- Sporting Gijón 2026-12-30 [] Gularte, jugador del Sporting de Gijón: «Tenemos la oportunidad de formar parte de la historia de este club»
+- Sporting Gijón 2026-12-30 [] Cientos de personas arropan al Sporting de Gijón antes de su duelo con el RCD Mallorca
+- Sporting Gijón 2026-12-30 [] El Sporting de Gijón afronta el reto de evitar que se le vuelvan a atragantar las uvas
+- Sporting Gijón 2026-12-29 [] El Sporting de Gijón asume que las entradas para el Barça no llegarán al público general
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.

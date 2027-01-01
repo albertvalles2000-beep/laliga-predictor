@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.6226290062646063,
-   0.20659431683522256,
-   0.1707766769001711
+   0.6223515260426395,
+   0.20697664027933219,
+   0.1706718336780281
   ],
-  "mas_2_5": 0.5952999205309126,
-  "ambos_marcan": 0.5717415914703373,
+  "mas_2_5": 0.5933658587466912,
+  "ambos_marcan": 0.5702226548131898,
   "corners_esperados": [
-   5.323647350126159,
-   4.003025353867491
+   5.311050941663666,
+   4.0030257473010105
   ],
   "tarjetas_esperadas": [
-   1.8728279890191377,
-   3.507980845761729
+   1.9021246942077368,
+   3.376988543221707
   ],
-  "faltas_esperadas_total": 26.673457529689113,
+  "faltas_esperadas_total": 26.882540193679098,
   "tiros_esperados": [
-   15.060191637525818,
-   11.82740501404416
+   15.03389385833215,
+   11.827403039465375
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.5675350986061949,
-   0.2725647066590756,
-   0.1599001947347295
+   0.5669235867165617,
+   0.2739112841259437,
+   0.1591651291574946
   ]
  },
  "mercado": {
@@ -209,17 +209,17 @@
  },
  "estilo_media_liga": {
   "possessionPct": 49.012,
-  "totalPasses": 301.117,
+  "totalPasses": 301.165,
   "pass_acc": 0.799,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.498,
-  "totalClearance": 15.963,
+  "totalTackles": 11.51,
+  "totalClearance": 15.967,
   "interceptions": null,
   "foulsCommitted": 13.649,
   "wonCorners": 4.713,
-  "totalShots": 12.381,
-  "offsides": 1.424
+  "totalShots": 12.384,
+  "offsides": 1.429
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -784,7 +784,22 @@
      "totalShots": 3.062,
      "shotsOnTarget": 1.044,
      "totalGoals": 0.308,
-     "goalAssists": 0.087
+     "goalAssists": 0.087,
+     "real": {
+      "totalShots": 35,
+      "totalGoals": 1,
+      "foulsSuffered": 9,
+      "foulsCommitted": 21,
+      "yellowCards": 4,
+      "minutes": 930
+     },
+     "real90": {
+      "totalShots": 3.387,
+      "totalGoals": 0.097,
+      "foulsSuffered": 0.871,
+      "foulsCommitted": 2.032,
+      "yellowCards": 0.387
+     }
     },
     {
      "jugador": "Javier Martón",
@@ -798,7 +813,22 @@
      "totalShots": 2.462,
      "shotsOnTarget": 1.273,
      "totalGoals": 0.441,
-     "goalAssists": 0.108
+     "goalAssists": 0.108,
+     "real": {
+      "totalShots": 28,
+      "totalGoals": 3,
+      "foulsSuffered": 16,
+      "foulsCommitted": 9,
+      "yellowCards": 2,
+      "minutes": 790
+     },
+     "real90": {
+      "totalShots": 3.19,
+      "totalGoals": 0.342,
+      "foulsSuffered": 1.823,
+      "foulsCommitted": 1.025,
+      "yellowCards": 0.228
+     }
     },
     {
      "jugador": "Iván Gil",
@@ -812,7 +842,22 @@
      "totalShots": 2.489,
      "shotsOnTarget": 0.715,
      "totalGoals": 0.211,
-     "goalAssists": 0.09
+     "goalAssists": 0.09,
+     "real": {
+      "totalShots": 33,
+      "totalGoals": 4,
+      "foulsSuffered": 16,
+      "foulsCommitted": 13,
+      "yellowCards": 2,
+      "minutes": 962
+     },
+     "real90": {
+      "totalShots": 3.087,
+      "totalGoals": 0.374,
+      "foulsSuffered": 1.497,
+      "foulsCommitted": 1.216,
+      "yellowCards": 0.187
+     }
     }
    ],
    "provocan_faltas": [
@@ -828,7 +873,22 @@
      "totalShots": 2.462,
      "shotsOnTarget": 1.273,
      "totalGoals": 0.441,
-     "goalAssists": 0.108
+     "goalAssists": 0.108,
+     "real": {
+      "totalShots": 28,
+      "totalGoals": 3,
+      "foulsSuffered": 16,
+      "foulsCommitted": 9,
+      "yellowCards": 2,
+      "minutes": 790
+     },
+     "real90": {
+      "totalShots": 3.19,
+      "totalGoals": 0.342,
+      "foulsSuffered": 1.823,
+      "foulsCommitted": 1.025,
+      "yellowCards": 0.228
+     }
     },
     {
      "jugador": "Jon Magunacelaya",
@@ -842,7 +902,22 @@
      "totalShots": 1.526,
      "shotsOnTarget": 0.646,
      "totalGoals": 0.237,
-     "goalAssists": 0.129
+     "goalAssists": 0.129,
+     "real": {
+      "totalShots": 13,
+      "totalGoals": 4,
+      "foulsSuffered": 24,
+      "foulsCommitted": 23,
+      "yellowCards": 0,
+      "minutes": 1046
+     },
+     "real90": {
+      "totalShots": 1.119,
+      "totalGoals": 0.344,
+      "foulsSuffered": 2.065,
+      "foulsCommitted": 1.979,
+      "yellowCards": 0.0
+     }
     }
    ],
    "candidatos_tarjeta": [
@@ -858,7 +933,22 @@
      "totalShots": 0.383,
      "shotsOnTarget": 0.081,
      "totalGoals": 0.013,
-     "goalAssists": 0.006
+     "goalAssists": 0.006,
+     "real": {
+      "totalShots": 1,
+      "totalGoals": 0,
+      "foulsSuffered": 5,
+      "foulsCommitted": 11,
+      "yellowCards": 3,
+      "minutes": 1125
+     },
+     "real90": {
+      "totalShots": 0.08,
+      "totalGoals": 0.0,
+      "foulsSuffered": 0.4,
+      "foulsCommitted": 0.88,
+      "yellowCards": 0.24
+     }
     },
     {
      "jugador": "Iván Gil",
@@ -872,7 +962,22 @@
      "totalShots": 2.489,
      "shotsOnTarget": 0.715,
      "totalGoals": 0.211,
-     "goalAssists": 0.09
+     "goalAssists": 0.09,
+     "real": {
+      "totalShots": 33,
+      "totalGoals": 4,
+      "foulsSuffered": 16,
+      "foulsCommitted": 13,
+      "yellowCards": 2,
+      "minutes": 962
+     },
+     "real90": {
+      "totalShots": 3.087,
+      "totalGoals": 0.374,
+      "foulsSuffered": 1.497,
+      "foulsCommitted": 1.216,
+      "yellowCards": 0.187
+     }
     },
     {
      "jugador": "Jon Bautista",
@@ -886,7 +991,22 @@
      "totalShots": 3.062,
      "shotsOnTarget": 1.044,
      "totalGoals": 0.308,
-     "goalAssists": 0.087
+     "goalAssists": 0.087,
+     "real": {
+      "totalShots": 35,
+      "totalGoals": 1,
+      "foulsSuffered": 9,
+      "foulsCommitted": 21,
+      "yellowCards": 4,
+      "minutes": 930
+     },
+     "real90": {
+      "totalShots": 3.387,
+      "totalGoals": 0.097,
+      "foulsSuffered": 0.871,
+      "foulsCommitted": 2.032,
+      "yellowCards": 0.387
+     }
     }
    ]
   },
@@ -904,7 +1024,22 @@
      "totalShots": 2.505,
      "shotsOnTarget": 0.952,
      "totalGoals": 0.373,
-     "goalAssists": 0.23
+     "goalAssists": 0.23,
+     "real": {
+      "totalShots": 18,
+      "totalGoals": 3,
+      "foulsSuffered": 14,
+      "foulsCommitted": 23,
+      "yellowCards": 3,
+      "minutes": 585
+     },
+     "real90": {
+      "totalShots": 2.769,
+      "totalGoals": 0.462,
+      "foulsSuffered": 2.154,
+      "foulsCommitted": 3.538,
+      "yellowCards": 0.462
+     }
     },
     {
      "jugador": "Gorka Carrera",
@@ -918,7 +1053,22 @@
      "totalShots": 2.124,
      "shotsOnTarget": 0.941,
      "totalGoals": 0.362,
-     "goalAssists": 0.062
+     "goalAssists": 0.062,
+     "real": {
+      "totalShots": 20,
+      "totalGoals": 3,
+      "foulsSuffered": 27,
+      "foulsCommitted": 24,
+      "yellowCards": 2,
+      "minutes": 1084
+     },
+     "real90": {
+      "totalShots": 1.661,
+      "totalGoals": 0.249,
+      "foulsSuffered": 2.242,
+      "foulsCommitted": 1.993,
+      "yellowCards": 0.166
+     }
     },
     {
      "jugador": "Lander Astiazarán",
@@ -932,7 +1082,22 @@
      "totalShots": 2.266,
      "shotsOnTarget": 0.616,
      "totalGoals": 0.167,
-     "goalAssists": 0.139
+     "goalAssists": 0.139,
+     "real": {
+      "totalShots": 44,
+      "totalGoals": 2,
+      "foulsSuffered": 10,
+      "foulsCommitted": 19,
+      "yellowCards": 3,
+      "minutes": 1221
+     },
+     "real90": {
+      "totalShots": 3.243,
+      "totalGoals": 0.147,
+      "foulsSuffered": 0.737,
+      "foulsCommitted": 1.4,
+      "yellowCards": 0.221
+     }
     }
    ],
    "provocan_faltas": [
@@ -948,7 +1113,22 @@
      "totalShots": 2.505,
      "shotsOnTarget": 0.952,
      "totalGoals": 0.373,
-     "goalAssists": 0.23
+     "goalAssists": 0.23,
+     "real": {
+      "totalShots": 18,
+      "totalGoals": 3,
+      "foulsSuffered": 14,
+      "foulsCommitted": 23,
+      "yellowCards": 3,
+      "minutes": 585
+     },
+     "real90": {
+      "totalShots": 2.769,
+      "totalGoals": 0.462,
+      "foulsSuffered": 2.154,
+      "foulsCommitted": 3.538,
+      "yellowCards": 0.462
+     }
     },
     {
      "jugador": "Alex Marchal",
@@ -962,7 +1142,22 @@
      "totalShots": 1.197,
      "shotsOnTarget": 0.524,
      "totalGoals": 0.102,
-     "goalAssists": 0.138
+     "goalAssists": 0.138,
+     "real": {
+      "totalShots": 5,
+      "totalGoals": 1,
+      "foulsSuffered": 17,
+      "foulsCommitted": 6,
+      "yellowCards": 1,
+      "minutes": 625
+     },
+     "real90": {
+      "totalShots": 0.72,
+      "totalGoals": 0.144,
+      "foulsSuffered": 2.448,
+      "foulsCommitted": 0.864,
+      "yellowCards": 0.144
+     }
     }
    ],
    "candidatos_tarjeta": [
@@ -978,7 +1173,22 @@
      "totalShots": 1.263,
      "shotsOnTarget": 0.38,
      "totalGoals": 0.061,
-     "goalAssists": 0.066
+     "goalAssists": 0.066,
+     "real": {
+      "totalShots": 18,
+      "totalGoals": 1,
+      "foulsSuffered": 19,
+      "foulsCommitted": 25,
+      "yellowCards": 5,
+      "minutes": 1301
+     },
+     "real90": {
+      "totalShots": 1.245,
+      "totalGoals": 0.069,
+      "foulsSuffered": 1.314,
+      "foulsCommitted": 1.729,
+      "yellowCards": 0.346
+     }
     },
     {
      "jugador": "Javier Soroeta",
@@ -992,7 +1202,22 @@
      "totalShots": 2.505,
      "shotsOnTarget": 0.952,
      "totalGoals": 0.373,
-     "goalAssists": 0.23
+     "goalAssists": 0.23,
+     "real": {
+      "totalShots": 18,
+      "totalGoals": 3,
+      "foulsSuffered": 14,
+      "foulsCommitted": 23,
+      "yellowCards": 3,
+      "minutes": 585
+     },
+     "real90": {
+      "totalShots": 2.769,
+      "totalGoals": 0.462,
+      "foulsSuffered": 2.154,
+      "foulsCommitted": 3.538,
+      "yellowCards": 0.462
+     }
     },
     {
      "jugador": "Iñaki Rupérez",
@@ -1006,28 +1231,43 @@
      "totalShots": 1.07,
      "shotsOnTarget": 0.169,
      "totalGoals": 0.071,
-     "goalAssists": 0.074
+     "goalAssists": 0.074,
+     "real": {
+      "totalShots": 14,
+      "totalGoals": 1,
+      "foulsSuffered": 10,
+      "foulsCommitted": 17,
+      "yellowCards": 4,
+      "minutes": 940
+     },
+     "real90": {
+      "totalShots": 1.34,
+      "totalGoals": 0.096,
+      "foulsSuffered": 0.957,
+      "foulsCommitted": 1.628,
+      "yellowCards": 0.383
+     }
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 2.0 · ≥1: 87% · ≥2: 61% · ≥3: 34% · ≥4: 15% · ≥5: 6% · ≥6: 2%",
+  "- goles_local: media 2.0 · ≥1: 87% · ≥2: 60% · ≥3: 33% · ≥4: 15% · ≥5: 6% · ≥6: 2%",
   "- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 36% · ≥5: 19% · ≥6: 9%",
-  "- goles_1a_parte: media 1.3 · ≥1: 73% · ≥2: 38% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 15.1 · ≥11: 84% · ≥13: 70% · ≥15: 52% · ≥17: 35% · ≥19: 22% · ≥21: 12%",
+  "- goles_total: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 35% · ≥5: 19% · ≥6: 8%",
+  "- goles_1a_parte: media 1.3 · ≥1: 73% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 15.0 · ≥11: 84% · ≥13: 70% · ≥15: 52% · ≥17: 35% · ≥19: 21% · ≥21: 12%",
   "- tiros_visitante: media 11.8 · ≥9: 79% · ≥10: 70% · ≥11: 60% · ≥12: 50% · ≥13: 41% · ≥14: 32%",
-  "- tiros_puerta_local: media 5.4 · ≥3: 91% · ≥4: 79% · ≥5: 63% · ≥6: 46% · ≥7: 30% · ≥8: 18%",
-  "- tiros_puerta_visitante: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 39% · ≥6: 23% · ≥7: 12%",
-  "- corners_local: media 5.3 · ≥3: 88% · ≥4: 75% · ≥5: 60% · ≥6: 44% · ≥7: 29% · ≥8: 19%",
+  "- tiros_puerta_local: media 5.4 · ≥3: 91% · ≥4: 79% · ≥5: 63% · ≥6: 46% · ≥7: 31% · ≥8: 18%",
+  "- tiros_puerta_visitante: media 4.1 · ≥2: 91% · ≥3: 78% · ≥4: 58% · ≥5: 39% · ≥6: 23% · ≥7: 12%",
+  "- corners_local: media 5.3 · ≥3: 88% · ≥4: 75% · ≥5: 59% · ≥6: 43% · ≥7: 29% · ≥8: 18%",
   "- corners_visitante: media 4.0 · ≥2: 89% · ≥3: 74% · ≥4: 55% · ≥5: 37% · ≥6: 23% · ≥7: 13%",
   "- corners_total: media 9.3 · ≥7: 80% · ≥8: 69% · ≥9: 57% · ≥10: 45% · ≥11: 34% · ≥12: 24%",
-  "- tarjetas_local: media 1.9 · ≥1: 85% · ≥2: 56% · ≥3: 29% · ≥4: 12% · ≥5: 4% · ≥6: 1%",
-  "- tarjetas_visitante: media 3.5 · ≥1: 97% · ≥2: 86% · ≥3: 68% · ≥4: 47% · ≥5: 28% · ≥6: 14%",
-  "- tarjetas_total: media 5.4 · ≥3: 90% · ≥4: 78% · ≥5: 62% · ≥6: 45% · ≥7: 30% · ≥8: 18%",
-  "- faltas_total: media 26.7 · ≥22: 84% · ≥24: 72% · ≥26: 58% · ≥28: 42% · ≥30: 28% · ≥32: 17%",
-  "- posesion_local: media 57.8 · ≥47: 93% · ≥52: 79% · ≥57: 57% · ≥62: 31% · ≥67: 13% · ≥72: 4%",
+  "- tarjetas_local: media 1.9 · ≥1: 85% · ≥2: 57% · ≥3: 30% · ≥4: 13% · ≥5: 4% · ≥6: 1%",
+  "- tarjetas_visitante: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 66% · ≥4: 44% · ≥5: 25% · ≥6: 13%",
+  "- tarjetas_total: media 5.3 · ≥3: 90% · ≥4: 77% · ≥5: 61% · ≥6: 43% · ≥7: 28% · ≥8: 16%",
+  "- faltas_total: media 26.9 · ≥22: 85% · ≥24: 74% · ≥26: 59% · ≥28: 44% · ≥30: 30% · ≥32: 18%",
+  "- posesion_local: media 58.2 · ≥48: 92% · ≥53: 77% · ≥58: 54% · ≥63: 29% · ≥68: 11% · ≥73: 3%",
   "- ambos_marcan: 57%",
   "- resultado: 1 62% · X 21% · 2 17%"
  ],
@@ -1096,8 +1336,8 @@
  "noticias": {
   "Eibar": [
    {
-    "fecha": "2026-12-24",
-    "titular": "Un 2026 de ascenso en el Eibar",
+    "fecha": "2026-12-29",
+    "titular": "Adu Ares cerca del top 5 de ventas del Eibar",
     "señales": []
    }
   ],
@@ -1106,23 +1346,13 @@
     "fecha": "2026-12-27",
     "titular": "Dani Diaz, la mejor noticia del Sanse en lo que va de temporada",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-25",
-    "titular": "El Sanse acaba un 2026 marcado por la histórica salvación",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-22",
-    "titular": "El Sanse despide el año en descenso pero con vida",
-    "señales": []
    }
   ]
  },
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Eibar\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 82 % (medio); tiros por partido 13,0 (medio)\n- **Defensa organizada**: tiros que concede 15,1 (muy alto)\n- **Balón parado**: córners a favor 3,9 (bajo)\n### Real Sociedad B\n- **Ataque organizado**: posesión 45 % (bajo); precisión de pase 77 % (muy bajo); tiros por partido 13,0 (medio)\n- **Defensa organizada**: tiros que concede 13,7 (alto)\n- **Balón parado**: córners a favor 4,6 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Eibar ni de Real Sociedad B (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Eibar ~56 %; tiros esperados Eibar 15,1 · Real Sociedad B 12,4.\n- Marca primero el Eibar (69 %): Lo normal es que lo cierre: el Eibar gana 8 de cada 10 veces que se adelanta. El Sanse aprieta cuando pierde y genera un 27 % más de peligro.\n- Marca primero el Sanse (27 %): Ni con el gol a favor sería favorito: el Eibar empata o remonta en el 67 % de los casos. El Eibar aprieta cuando pierde y genera un 25 % más de peligro.\n- Sin goles (4 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 57 % de los casos.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Eibar: corners_local: media 5,2 · ≥3: 83 % · ≥5: 55 % · ≥7: 29 % | tiros_local: media 15,1 · ≥13: 66 % · ≥15: 51 % · ≥17: 37 %\n- Real Sociedad B: corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 57 % · ≥6: 27 % | tiros_visitante: media 12,4 · ≥10: 71 % · ≥12: 54 % · ≥14: 38 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Eibar\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 82 % (medio); tiros por partido 13,0 (medio)\n- **Defensa organizada**: tiros que concede 15,1 (muy alto)\n- **Balón parado**: córners a favor 3,9 (bajo)\n### Real Sociedad B\n- **Ataque organizado**: posesión 45 % (bajo); precisión de pase 77 % (muy bajo); tiros por partido 13,0 (medio)\n- **Defensa organizada**: tiros que concede 13,7 (alto)\n- **Balón parado**: córners a favor 4,6 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Eibar ni de Real Sociedad B (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Eibar ~57 %; tiros esperados Eibar 15,1 · Real Sociedad B 12,4.\n- Marca primero el Eibar (69 %): Lo normal es que lo cierre: el Eibar gana 8 de cada 10 veces que se adelanta. El Sanse aprieta cuando pierde y genera un 27 % más de peligro.\n- Marca primero el Sanse (27 %): Ni con el gol a favor sería favorito: el Eibar empata o remonta en el 67 % de los casos. El Eibar aprieta cuando pierde y genera un 25 % más de peligro.\n- Sin goles (4 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 57 % de los casos.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Eibar: corners_local: media 5,2 · ≥3: 83 % · ≥5: 55 % · ≥7: 29 % | tiros_local: media 15,1 · ≥13: 66 % · ≥15: 51 % · ≥17: 37 %\n- Real Sociedad B: corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 57 % · ≥6: 27 % | tiros_visitante: media 12,4 · ≥10: 71 % · ≥12: 54 % · ≥14: 38 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {

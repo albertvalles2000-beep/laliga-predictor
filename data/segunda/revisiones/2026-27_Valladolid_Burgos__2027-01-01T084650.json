@@ -1,0 +1,296 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Valladolid parte con una ligera ventaja en Zorrilla",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Dossier: 1X2 44/25/31",
+      "correccion": ""
+    },
+    {
+      "texto": "El Burgos pierde a tres titulares por sanción, dos de ellos en el centro del campo",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J19 (Segunda_Division_J19.pdf): Lizancos, Vencedor y Galdames, 1 partido cada uno; AS 31/12 (Sergio Francisco) confirma las tres ausencias",
+      "correccion": ""
+    },
+    {
+      "texto": "La pelota estará repartida y habrá llegadas en las dos áreas, con algo más de remate local",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión local 51,4; tiros 15,3 y 12,8",
+      "correccion": ""
+    },
+    {
+      "texto": "Los partidos del Valladolid en casa traen goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (matches, team_box, pbp_goals, player_stats), jornadas 1 a 19: 20 a favor y 13 en contra en 9 partidos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Burgos es de los que mejor responde cuando le marcan primero",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (matches, team_box, pbp_goals, player_stats), jornadas 1 a 19: 1,58 puntos por partido tras recibir el primer gol, 2.º de la liga",
+      "correccion": ""
+    },
+    {
+      "texto": "Un 1-0 no dejará tranquilo a nadie",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valladolid acabó el año en su mejor momento",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Marca 26/12: «se encuentra en su mejor momento de la temporada»",
+      "correccion": ""
+    },
+    {
+      "texto": "Ganó 1-3 en Almería con tres goles de Adrián Arnun en diez minutos, del 7' al 17'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, goles del 19/12; Marca 26/12",
+      "correccion": ""
+    },
+    {
+      "texto": "Antes había tumbado 2-1 al Tenerife con otros dos de Arnun",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, goles del 13/12",
+      "correccion": ""
+    },
+    {
+      "texto": "Arnun lleva diez goles en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier (10 goles en 1107 minutos); Marca 26/12",
+      "correccion": ""
+    },
+    {
+      "texto": "Todos desde que Escribá decidió jugar con dos puntas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Marca 26/12: cambio en la sexta jornada; Base de datos de Segunda (matches, team_box, pbp_goals, player_stats), jornadas 1 a 19: su primer gol es de la jornada 7",
+      "correccion": ""
+    },
+    {
+      "texto": "El equipo tiene 28 puntos y ya mira hacia arriba",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 9.º, 28 puntos; Marca 26/12",
+      "correccion": ""
+    },
+    {
+      "texto": "No está Iván Alejo, sancionado por acumulación de amarillas",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J19 (Segunda_Division_J19.pdf); web del Real Valladolid (10.ª amarilla)",
+      "correccion": ""
+    },
+    {
+      "texto": "Guille Bueno se rompió el cruzado en enero de 2026",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "El Día de Valladolid, 11/2026: lesión del 3 de enero de 2026 ante el Racing",
+      "correccion": ""
+    },
+    {
+      "texto": "Guille Bueno ya juega partidillos en los entrenamientos, pero todavía le falta para volver",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 31/12 (partidillo a campo completo con el Promesas); previa J20 del Real Valladolid: aún no entra en la convocatoria, necesita alguna semana más",
+      "correccion": ""
+    },
+    {
+      "texto": "Ito no se entrenó el jueves por una gripe",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Web del Real Valladolid («La mejor bienvenida al nuevo año»), AS 31/12 y Tribuna de Valladolid",
+      "correccion": ""
+    },
+    {
+      "texto": "Ponceau y Clerc han cumplido su partido de sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J18: 1 partido cada uno; Base de datos de Segunda (matches, team_box, pbp_goals, player_stats), jornadas 1 a 19: ninguno jugó en Almería (J19)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Burgos, en puestos de playoff con 33 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 3.º, 33 puntos",
+      "correccion": ""
+    },
+    {
+      "texto": "Se fue al parón tras remontar 3-1 al Girona",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, goles del 19/12: 0-1 al 35', 3-1 final",
+      "correccion": ""
+    },
+    {
+      "texto": "Aquel partido le deja sin Lizancos, expulsado, y sin Vencedor ni Galdames, que cumplen ciclo de amarillas",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J19 (Segunda_Division_J19.pdf); AS 28/12",
+      "correccion": ""
+    },
+    {
+      "texto": "Vuelve David González, después de dos meses y medio lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 30/12 y Burgos Conecta 30/12: vuelve a la convocatoria; último partido, el 18/10 (J10). La lista oficial no ha salido o no se ha encontrado",
+      "correccion": ""
+    },
+    {
+      "texto": "Vencedor había sido titular en las diez últimas jornadas y Galdames, en ocho",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (matches, team_box, pbp_goals, player_stats), jornadas 1 a 19: Vencedor titular de la 10 a la 19; Galdames en 10, 11, 12, 13, 14, 17, 18 y 19",
+      "correccion": ""
+    },
+    {
+      "texto": "Sergio Francisco es el entrenador del Burgos y Escribá, el del Valladolid",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, Entrenadores; AS 30 y 31/12",
+      "correccion": ""
+    },
+    {
+      "texto": "A Sergio Francisco le toca rehacer la zona que da salida; Víctor Fernández y Juric tienen una oportunidad de mandar",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; los dos salen en el once probable del dossier",
+      "correccion": ""
+    },
+    {
+      "texto": "Ha sumado 26 de sus 33 puntos en El Plantío",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: casa 26, fuera 7; AS 28/12",
+      "correccion": ""
+    },
+    {
+      "texto": "Fuera ha ganado dos de ocho",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (matches, team_box, pbp_goals, player_stats), jornadas 1 a 19: ganó en Las Palmas y en Andorra, 8 salidas",
+      "correccion": ""
+    },
+    {
+      "texto": "Le rematan 16 veces por partido fuera, frente a 11 o 12 en su campo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (matches, team_box, pbp_goals, player_stats), jornadas 1 a 19: 16,0 fuera y 11,4 en casa",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valladolid ha marcado 20 goles en casa y ha encajado 13",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (matches, team_box, pbp_goals, player_stats), jornadas 1 a 19",
+      "correccion": ""
+    },
+    {
+      "texto": "Se esperan unos 15 remates locales y 13 visitantes",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 15,3 y 12,8",
+      "correccion": ""
+    },
+    {
+      "texto": "Tai Abed y Latasa junto a Arnun, y Álex Fores y Karrikaburu enfrente",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier, once probable y jugadores clave (amenaza). Sin once oficial",
+      "correccion": ""
+    },
+    {
+      "texto": "El primer gol suele llegar pronto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: antes del 30' en el 56 %",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valladolid da un paso atrás con ventaja",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: genera un 22 % menos de peligro por delante",
+      "correccion": ""
+    },
+    {
+      "texto": "El Burgos ha empezado perdiendo doce partidos de Liga y ha ganado seis",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (matches, team_box, pbp_goals, player_stats), jornadas 1 a 19: jornadas 1, 2, 5, 6, 9, 12, 13, 14, 16, 17, 18 y 19; ganó 1, 5, 6, 13, 17 y 19",
+      "correccion": ""
+    },
+    {
+      "texto": "Las tres últimas veces que le pasó en casa las levantó todas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (matches, team_box, pbp_goals, player_stats), jornadas 1 a 19: Celta B 2-1, Cádiz 4-3 y Girona 3-1",
+      "correccion": ""
+    },
+    {
+      "texto": "Si marca antes el Burgos, el Valladolid aprieta y no se da por vencido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 14 % más de peligro cuando pierde; empata o remonta el 49 %",
+      "correccion": ""
+    },
+    {
+      "texto": "Lo primero que hay que mirar es quién manda en el medio; sin balón del Burgos, los remates caerán del lado local",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura",
+      "correccion": ""
+    },
+    {
+      "texto": "En Almería, el Valladolid marcó tres goles con sus tres únicos tiros a puerta y le remataron 29 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (matches, team_box, pbp_goals, player_stats), jornadas 1 a 19: 3 tiros a puerta del Valladolid y 29 remates del Almería",
+      "correccion": ""
+    },
+    {
+      "texto": "Su defensa solo ha dejado la portería a cero en dos partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (matches, team_box, pbp_goals, player_stats), jornadas 1 a 19: 1-0 al Andorra y 5-0 al Albacete",
+      "correccion": ""
+    },
+    {
+      "texto": "Si el centro del campo nuevo aguanta, el partido puede ser cerrado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura",
+      "correccion": ""
+    },
+    {
+      "texto": "El Burgos ganó 0-1 en Zorrilla en marzo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 28/03/2026 Valladolid 0-1 Burgos",
+      "correccion": ""
+    },
+    {
+      "texto": "Tesis 1: al Burgos fuera de casa le tiran 16",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (matches, team_box, pbp_goals, player_stats), jornadas 1 a 19: 16,0 por partido en 8 salidas",
+      "correccion": ""
+    }
+  ],
+  "resumen": "41 afirmaciones: 36 confirmadas y 5 de opinión; ninguna falsa ni sin fuente. La frase de Ito queda en el hecho confirmado (no se entrenó el jueves por una gripe). No hay nada que corregir.",
+  "match_id": "2026-27_Valladolid_Burgos",
+  "clase": "previa",
+  "huella": "fc6bbda1007aa6066fd397b7bc8471a86d24a1594fecd474fb1ea4d02f59987d",
+  "hecha": "2027-01-01T08:46:50.296284+00:00"
+}

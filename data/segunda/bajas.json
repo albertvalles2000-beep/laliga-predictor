@@ -229,20 +229,6 @@
     "motivo": "Lesionado"
   },
   {
-    "equipo": "Granada",
-    "jugador": "Diego Pampín",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-22",
-    "fuente": "https://www.infobae.com/espana/agencias/2026/12/19/el-castellon-quiere-cerrar-2026-mas-lider-y-el-granada-recortar-distancia-con-el-ascenso/",
-    "fuentes": [
-      "https://www.infobae.com/espana/agencias/2026/12/19/el-castellon-quiere-cerrar-2026-mas-lider-y-el-granada-recortar-distancia-con-el-ascenso/",
-      "https://www.vavel.com/es/futbol/2026/12/19/segunda-division/1284518-el-cd-castellon-quiere-seguir-haciendo-historia.html",
-      "https://www.jornadaperfecta.com/segunda/lesionados"
-    ],
-    "motivo": "Lesionado"
-  },
-  {
     "equipo": "Córdoba",
     "jugador": "Jacobo Martí",
     "pos": "MED",
@@ -554,5 +540,61 @@
       "https://www.marca.com/futbol/oviedo/2026/12/31/baja-nacho-vidal-altera-planes-raul.html"
     ],
     "motivo": "Lesión muscular en el aductor derecho"
+  },
+  {
+    "equipo": "Almería",
+    "jugador": "Daijiro Chirino",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2027-01-01",
+    "fuente": "https://as.com/futbol/segunda/el-almeria-regresa-al-cesped-con-dos-ausencias-en-la-enfermeria-f202612-n/",
+    "fuentes": [
+      "https://as.com/futbol/segunda/el-almeria-regresa-al-cesped-con-dos-ausencias-en-la-enfermeria-f202612-n/",
+      "https://www.ideal.es/granadacf/entrenador-almeria-fija-partido-copa-granada-mantendremos-20261231105909-nt.html",
+      "https://www.diariodealmeria.es/ud-almeria/almeria-regresa-trabajo-paron-navideno_0_2008833310.html"
+    ],
+    "motivo": "Problema muscular tras el golpe ante el Valladolid"
+  },
+  {
+    "equipo": "Almería",
+    "jugador": "Rodrigo Ely",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2027-01-01",
+    "fuente": "https://www.marca.com/futbol/almeria/2026/12/28/mejor-regalo-navidad-rodrigo-ely.html",
+    "fuentes": [
+      "https://www.marca.com/futbol/almeria/2026/12/28/mejor-regalo-navidad-rodrigo-ely.html",
+      "https://www.ideal.es/granadacf/entrenador-almeria-fija-partido-copa-granada-mantendremos-20261231105909-nt.html",
+      "https://as.com/futbol/segunda/el-almeria-regresa-al-cesped-con-dos-ausencias-en-la-enfermeria-f202612-n/"
+    ],
+    "motivo": "Artritis inflamatoria severa; ya trabaja en solitario sobre el césped, sin fecha de vuelta"
+  },
+  {
+    "equipo": "Real Oviedo",
+    "jugador": "Aisar",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2027-01-01",
+    "fuente": "https://www.marca.com/futbol/oviedo/2026/12/31/baja-nacho-vidal-altera-planes-raul.html",
+    "fuentes": [
+      "https://www.marca.com/futbol/oviedo/2026/12/31/baja-nacho-vidal-altera-planes-raul.html",
+      "https://www.elcomercio.es/real-oviedo/lateral-real-oviedo-nacho-vidal-cierra-ano-20261231125319-nt.html",
+      "https://as.com/futbol/segunda/nacho-vidal-lesionado-en-el-oviedo-f202612-n/"
+    ],
+    "motivo": "Lesión en el tobillo derecho"
+  },
+  {
+    "equipo": "Girona",
+    "jugador": "Jastin García",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2027-01-01",
+    "fuente": "https://www.mundodeportivo.com/futbol/girona-fc/20261231/1004267528/quique-alvarez.html",
+    "fuentes": [
+      "https://www.mundodeportivo.com/futbol/girona-fc/20261231/1004267528/quique-alvarez.html",
+      "https://www.dorsal16.com/quique-alvarez-respaldo-girona-fc-derbi-sabadell/",
+      "https://www.futbolfantasy.com/laliga2/lesionados"
+    ],
+    "motivo": "Lesión en el cuádriceps"
   }
 ]

@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.5047941493606692,
-   0.2328305699439179,
-   0.26237528069541266
+   0.5098713062174276,
+   0.23176553523718976,
+   0.2583631585453826
   ],
-  "mas_2_5": 0.5927850188818798,
-  "ambos_marcan": 0.617291049639968,
+  "mas_2_5": 0.5942421436196851,
+  "ambos_marcan": 0.6170616836878735,
   "corners_esperados": [
-   5.3773014454326145,
-   4.585084130271848
+   5.266624586465918,
+   4.585082373218932
   ],
   "tarjetas_esperadas": [
-   3.067957498243872,
-   2.929269686186408
+   3.1100441007864714,
+   2.8357115421108223
   ],
-  "faltas_esperadas_total": 28.74091475285282,
+  "faltas_esperadas_total": 28.43185210916897,
   "tiros_esperados": [
-   14.066763097208874,
-   12.006519719173076
+   14.045971471573326,
+   12.011408150208462
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.4551092558354082,
-   0.2710296695053727,
-   0.2738610746592191
+   0.45972617165268126,
+   0.27131315083038043,
+   0.26896067751693836
   ]
  },
  "mercado": {
@@ -178,25 +178,25 @@
   },
   "Celta B": {
    "propio": {
-    "possessionPct": 48.911,
-    "totalPasses": 429.736,
+    "possessionPct": 48.929,
+    "totalPasses": 430.096,
     "pass_acc": 0.841,
     "totalTackles": 15.936,
     "totalClearance": 24.685,
     "foulsCommitted": 13.356,
     "wonCorners": 4.306,
-    "totalShots": 12.345,
-    "offsides": 2.668,
+    "totalShots": 12.165,
+    "offsides": 2.848,
     "totalCrosses": 0.0,
     "long_share": 0.0,
     "interceptions": 0.0
    },
    "concede": {
-    "possessionPct": 51.089,
-    "totalPasses": 444.351,
-    "pass_acc": 0.828,
+    "possessionPct": 51.071,
+    "totalPasses": 444.171,
+    "pass_acc": 0.827,
     "totalTackles": 17.269,
-    "totalClearance": 14.249,
+    "totalClearance": 14.429,
     "foulsCommitted": 13.746,
     "wonCorners": 5.956,
     "totalShots": 14.79,
@@ -209,17 +209,17 @@
  },
  "estilo_media_liga": {
   "possessionPct": 49.012,
-  "totalPasses": 301.117,
+  "totalPasses": 301.165,
   "pass_acc": 0.799,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.498,
-  "totalClearance": 15.963,
+  "totalTackles": 11.51,
+  "totalClearance": 15.967,
   "interceptions": null,
   "foulsCommitted": 13.649,
   "wonCorners": 4.713,
-  "totalShots": 12.381,
-  "offsides": 1.424
+  "totalShots": 12.384,
+  "offsides": 1.429
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -770,7 +770,22 @@
      "totalShots": 2.408,
      "shotsOnTarget": 0.994,
      "totalGoals": 0.388,
-     "goalAssists": 0.101
+     "goalAssists": 0.101,
+     "real": {
+      "totalShots": 22,
+      "totalGoals": 4,
+      "foulsSuffered": 21,
+      "foulsCommitted": 16,
+      "yellowCards": 3,
+      "minutes": 773
+     },
+     "real90": {
+      "totalShots": 2.561,
+      "totalGoals": 0.466,
+      "foulsSuffered": 2.445,
+      "foulsCommitted": 1.863,
+      "yellowCards": 0.349
+     }
     },
     {
      "jugador": "Álex Sancris",
@@ -784,7 +799,22 @@
      "totalShots": 1.856,
      "shotsOnTarget": 0.772,
      "totalGoals": 0.201,
-     "goalAssists": 0.351
+     "goalAssists": 0.351,
+     "real": {
+      "totalShots": 23,
+      "totalGoals": 2,
+      "foulsSuffered": 15,
+      "foulsCommitted": 18,
+      "yellowCards": 4,
+      "minutes": 1095
+     },
+     "real90": {
+      "totalShots": 1.89,
+      "totalGoals": 0.164,
+      "foulsSuffered": 1.233,
+      "foulsCommitted": 1.479,
+      "yellowCards": 0.329
+     }
     },
     {
      "jugador": "Naim García",
@@ -798,7 +828,22 @@
      "totalShots": 1.982,
      "shotsOnTarget": 0.5,
      "totalGoals": 0.146,
-     "goalAssists": 0.098
+     "goalAssists": 0.098,
+     "real": {
+      "totalShots": 25,
+      "totalGoals": 3,
+      "foulsSuffered": 11,
+      "foulsCommitted": 15,
+      "yellowCards": 2,
+      "minutes": 1006
+     },
+     "real90": {
+      "totalShots": 2.237,
+      "totalGoals": 0.268,
+      "foulsSuffered": 0.984,
+      "foulsCommitted": 1.342,
+      "yellowCards": 0.179
+     }
     }
    ],
    "provocan_faltas": [
@@ -814,7 +859,22 @@
      "totalShots": 1.114,
      "shotsOnTarget": 0.362,
      "totalGoals": 0.062,
-     "goalAssists": 0.161
+     "goalAssists": 0.161,
+     "real": {
+      "totalShots": 8,
+      "totalGoals": 1,
+      "foulsSuffered": 30,
+      "foulsCommitted": 30,
+      "yellowCards": 3,
+      "minutes": 931
+     },
+     "real90": {
+      "totalShots": 0.773,
+      "totalGoals": 0.097,
+      "foulsSuffered": 2.9,
+      "foulsCommitted": 2.9,
+      "yellowCards": 0.29
+     }
     },
     {
      "jugador": "Ismaël Gharbi",
@@ -828,7 +888,22 @@
      "totalShots": 1.798,
      "shotsOnTarget": 0.542,
      "totalGoals": 0.131,
-     "goalAssists": 0.135
+     "goalAssists": 0.135,
+     "real": {
+      "totalShots": 27,
+      "totalGoals": 2,
+      "foulsSuffered": 27,
+      "foulsCommitted": 12,
+      "yellowCards": 2,
+      "minutes": 1184
+     },
+     "real90": {
+      "totalShots": 2.052,
+      "totalGoals": 0.152,
+      "foulsSuffered": 2.052,
+      "foulsCommitted": 0.912,
+      "yellowCards": 0.152
+     }
     }
    ],
    "candidatos_tarjeta": [
@@ -844,7 +919,22 @@
      "totalShots": 0.593,
      "shotsOnTarget": 0.096,
      "totalGoals": 0.018,
-     "goalAssists": 0.005
+     "goalAssists": 0.005,
+     "real": {
+      "totalShots": 6,
+      "totalGoals": 0,
+      "foulsSuffered": 3,
+      "foulsCommitted": 9,
+      "yellowCards": 6,
+      "minutes": 650
+     },
+     "real90": {
+      "totalShots": 0.831,
+      "totalGoals": 0.0,
+      "foulsSuffered": 0.415,
+      "foulsCommitted": 1.246,
+      "yellowCards": 0.831
+     }
     },
     {
      "jugador": "Marvel",
@@ -858,7 +948,22 @@
      "totalShots": 0.405,
      "shotsOnTarget": 0.066,
      "totalGoals": 0.004,
-     "goalAssists": 0.02
+     "goalAssists": 0.02,
+     "real": {
+      "totalShots": 4,
+      "totalGoals": 0,
+      "foulsSuffered": 16,
+      "foulsCommitted": 15,
+      "yellowCards": 5,
+      "minutes": 1245
+     },
+     "real90": {
+      "totalShots": 0.289,
+      "totalGoals": 0.0,
+      "foulsSuffered": 1.157,
+      "foulsCommitted": 1.084,
+      "yellowCards": 0.361
+     }
     },
     {
      "jugador": "Álex Sancris",
@@ -872,7 +977,22 @@
      "totalShots": 1.856,
      "shotsOnTarget": 0.772,
      "totalGoals": 0.201,
-     "goalAssists": 0.351
+     "goalAssists": 0.351,
+     "real": {
+      "totalShots": 23,
+      "totalGoals": 2,
+      "foulsSuffered": 15,
+      "foulsCommitted": 18,
+      "yellowCards": 4,
+      "minutes": 1095
+     },
+     "real90": {
+      "totalShots": 1.89,
+      "totalGoals": 0.164,
+      "foulsSuffered": 1.233,
+      "foulsCommitted": 1.479,
+      "yellowCards": 0.329
+     }
     }
    ]
   },
@@ -890,7 +1010,22 @@
      "totalShots": 2.509,
      "shotsOnTarget": 0.977,
      "totalGoals": 0.516,
-     "goalAssists": 0.074
+     "goalAssists": 0.074,
+     "real": {
+      "totalShots": 43,
+      "totalGoals": 10,
+      "foulsSuffered": 26,
+      "foulsCommitted": 21,
+      "yellowCards": 4,
+      "minutes": 1472
+     },
+     "real90": {
+      "totalShots": 2.629,
+      "totalGoals": 0.611,
+      "foulsSuffered": 1.59,
+      "foulsCommitted": 1.284,
+      "yellowCards": 0.245
+     }
     },
     {
      "jugador": "Óscar Marcos",
@@ -904,7 +1039,22 @@
      "totalShots": 2.185,
      "shotsOnTarget": 1.24,
      "totalGoals": 0.222,
-     "goalAssists": 0.084
+     "goalAssists": 0.084,
+     "real": {
+      "totalShots": 31,
+      "totalGoals": 3,
+      "foulsSuffered": 30,
+      "foulsCommitted": 7,
+      "yellowCards": 5,
+      "minutes": 1271
+     },
+     "real90": {
+      "totalShots": 2.195,
+      "totalGoals": 0.212,
+      "foulsSuffered": 2.124,
+      "foulsCommitted": 0.496,
+      "yellowCards": 0.354
+     }
     },
     {
      "jugador": "Hugo Cuenca",
@@ -918,7 +1068,22 @@
      "totalShots": 2.489,
      "shotsOnTarget": 0.854,
      "totalGoals": 0.118,
-     "goalAssists": 0.13
+     "goalAssists": 0.13,
+     "real": {
+      "totalShots": 18,
+      "totalGoals": 0,
+      "foulsSuffered": 12,
+      "foulsCommitted": 9,
+      "yellowCards": 3,
+      "minutes": 601
+     },
+     "real90": {
+      "totalShots": 2.696,
+      "totalGoals": 0.0,
+      "foulsSuffered": 1.797,
+      "foulsCommitted": 1.348,
+      "yellowCards": 0.449
+     }
     }
    ],
    "provocan_faltas": [
@@ -934,7 +1099,22 @@
      "totalShots": 2.185,
      "shotsOnTarget": 1.24,
      "totalGoals": 0.222,
-     "goalAssists": 0.084
+     "goalAssists": 0.084,
+     "real": {
+      "totalShots": 31,
+      "totalGoals": 3,
+      "foulsSuffered": 30,
+      "foulsCommitted": 7,
+      "yellowCards": 5,
+      "minutes": 1271
+     },
+     "real90": {
+      "totalShots": 2.195,
+      "totalGoals": 0.212,
+      "foulsSuffered": 2.124,
+      "foulsCommitted": 0.496,
+      "yellowCards": 0.354
+     }
     },
     {
      "jugador": "Frank Germain Jonathan Miller",
@@ -948,7 +1128,22 @@
      "totalShots": 0.628,
      "shotsOnTarget": 0.167,
      "totalGoals": 0.032,
-     "goalAssists": 0.12
+     "goalAssists": 0.12,
+     "real": {
+      "totalShots": 5,
+      "totalGoals": 0,
+      "foulsSuffered": 29,
+      "foulsCommitted": 10,
+      "yellowCards": 2,
+      "minutes": 1204
+     },
+     "real90": {
+      "totalShots": 0.374,
+      "totalGoals": 0.0,
+      "foulsSuffered": 2.168,
+      "foulsCommitted": 0.748,
+      "yellowCards": 0.15
+     }
     }
    ],
    "candidatos_tarjeta": [
@@ -964,7 +1159,22 @@
      "totalShots": 0.748,
      "shotsOnTarget": 0.234,
      "totalGoals": 0.071,
-     "goalAssists": 0.024
+     "goalAssists": 0.024,
+     "real": {
+      "totalShots": 9,
+      "totalGoals": 1,
+      "foulsSuffered": 28,
+      "foulsCommitted": 28,
+      "yellowCards": 8,
+      "minutes": 1425
+     },
+     "real90": {
+      "totalShots": 0.568,
+      "totalGoals": 0.063,
+      "foulsSuffered": 1.768,
+      "foulsCommitted": 1.768,
+      "yellowCards": 0.505
+     }
     },
     {
      "jugador": "Joel Lopez Salguero",
@@ -978,7 +1188,22 @@
      "totalShots": 0.35,
      "shotsOnTarget": 0.085,
      "totalGoals": 0.01,
-     "goalAssists": 0.119
+     "goalAssists": 0.119,
+     "real": {
+      "totalShots": 4,
+      "totalGoals": 0,
+      "foulsSuffered": 13,
+      "foulsCommitted": 24,
+      "yellowCards": 6,
+      "minutes": 1286
+     },
+     "real90": {
+      "totalShots": 0.28,
+      "totalGoals": 0.0,
+      "foulsSuffered": 0.91,
+      "foulsCommitted": 1.68,
+      "yellowCards": 0.42
+     }
     },
     {
      "jugador": "Hugo Cuenca",
@@ -992,30 +1217,45 @@
      "totalShots": 2.489,
      "shotsOnTarget": 0.854,
      "totalGoals": 0.118,
-     "goalAssists": 0.13
+     "goalAssists": 0.13,
+     "real": {
+      "totalShots": 18,
+      "totalGoals": 0,
+      "foulsSuffered": 12,
+      "foulsCommitted": 9,
+      "yellowCards": 3,
+      "minutes": 601
+     },
+     "real90": {
+      "totalShots": 2.696,
+      "totalGoals": 0.0,
+      "foulsSuffered": 1.797,
+      "foulsCommitted": 1.348,
+      "yellowCards": 0.449
+     }
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.8 · ≥1: 83% · ≥2: 53% · ≥3: 26% · ≥4: 11% · ≥5: 3% · ≥6: 1%",
-  "- goles_visitante: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- goles_local: media 1.8 · ≥1: 83% · ≥2: 54% · ≥3: 27% · ≥4: 11% · ≥5: 4% · ≥6: 1%",
+  "- goles_visitante: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
   "- goles_total: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 35% · ≥5: 19% · ≥6: 8%",
   "- goles_1a_parte: media 1.3 · ≥1: 73% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 14.1 · ≥10: 86% · ≥12: 71% · ≥14: 53% · ≥16: 35% · ≥18: 21% · ≥20: 11%",
+  "- tiros_local: media 14.0 · ≥10: 86% · ≥12: 71% · ≥14: 52% · ≥16: 35% · ≥18: 21% · ≥20: 11%",
   "- tiros_visitante: media 12.0 · ≥8: 87% · ≥10: 72% · ≥12: 52% · ≥14: 33% · ≥16: 19% · ≥18: 10%",
-  "- tiros_puerta_local: media 4.4 · ≥2: 94% · ≥3: 82% · ≥4: 65% · ≥5: 45% · ≥6: 28% · ≥7: 16%",
+  "- tiros_puerta_local: media 4.4 · ≥2: 94% · ≥3: 82% · ≥4: 65% · ≥5: 46% · ≥6: 29% · ≥7: 16%",
   "- tiros_puerta_visitante: media 4.0 · ≥1: 98% · ≥2: 91% · ≥3: 76% · ≥4: 56% · ≥5: 37% · ≥6: 21%",
-  "- corners_local: media 5.4 · ≥3: 88% · ≥4: 76% · ≥5: 60% · ≥6: 44% · ≥7: 30% · ≥8: 19%",
+  "- corners_local: media 5.3 · ≥3: 87% · ≥4: 75% · ≥5: 59% · ≥6: 43% · ≥7: 29% · ≥8: 18%",
   "- corners_visitante: media 4.6 · ≥2: 93% · ≥3: 81% · ≥4: 65% · ≥5: 47% · ≥6: 32% · ≥7: 20%",
-  "- corners_total: media 10.0 · ≥7: 84% · ≥8: 75% · ≥9: 64% · ≥10: 53% · ≥11: 41% · ≥12: 31%",
-  "- tarjetas_local: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 37% · ≥5: 20% · ≥6: 9%",
-  "- tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 34% · ≥5: 17% · ≥6: 8%",
-  "- tarjetas_total: media 6.0 · ≥3: 94% · ≥4: 85% · ≥5: 71% · ≥6: 55% · ≥7: 39% · ≥8: 26%",
-  "- faltas_total: media 28.7 · ≥24: 84% · ≥26: 72% · ≥28: 58% · ≥30: 43% · ≥32: 30% · ≥34: 19%",
-  "- posesion_local: media 53.0 · ≥42: 93% · ≥47: 80% · ≥52: 58% · ≥57: 32% · ≥62: 13% · ≥67: 4%",
+  "- corners_total: media 9.9 · ≥7: 84% · ≥8: 74% · ≥9: 63% · ≥10: 51% · ≥11: 40% · ≥12: 30%",
+  "- tarjetas_local: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 60% · ≥4: 38% · ≥5: 20% · ≥6: 10%",
+  "- tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%",
+  "- tarjetas_total: media 5.9 · ≥3: 94% · ≥4: 84% · ≥5: 71% · ≥6: 55% · ≥7: 38% · ≥8: 25%",
+  "- faltas_total: media 28.4 · ≥24: 82% · ≥26: 70% · ≥28: 56% · ≥30: 41% · ≥32: 28% · ≥34: 17%",
+  "- posesion_local: media 52.8 · ≥42: 93% · ≥47: 80% · ≥52: 57% · ≥57: 31% · ≥62: 13% · ≥67: 4%",
   "- ambos_marcan: 62%",
-  "- resultado: 1 50% · X 23% · 2 26%"
+  "- resultado: 1 51% · X 23% · 2 26%"
  ],
  "sanciones": {
   "Leganés": {
@@ -1050,11 +1290,19 @@
  "noticias": {
   "Leganés": [
    {
-    "fecha": "2026-12-21",
-    "titular": "Precios populares y Reyes Magos contra la crisis del Leganés",
-    "señales": [
-     "crisis"
-    ]
+    "fecha": "2026-12-29",
+    "titular": "Pellegrino y la verdad de su dimisión del Leganés: “Había que cambiar jugadores o al míster”",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-29",
+    "titular": "El Leganés también falla en las cesiones",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-28",
+    "titular": "Gøthler abre los movimientos invernales del Leganés",
+    "señales": []
    },
    {
     "fecha": "2026-12-27",
@@ -1065,29 +1313,20 @@
     "fecha": "2026-12-26",
     "titular": "El Leganés sólo tiene dos fichas para los cuatro-cinco fichajes que necesita",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-24",
-    "titular": "Junta Extraordinaria del Leganés para volver a los auditores de la era Moreno-Pavón",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-23",
-    "titular": "Cosín mira al futuro de un Lega que necesita reaccionar",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-22",
-    "titular": "El Leganés ha sido el cuarto peor equipo de Segunda en 2026 con histórico récord negativo de los pepineros",
-    "señales": []
    }
   ],
-  "Celta B": []
+  "Celta B": [
+   {
+    "fecha": "2026-12-29",
+    "titular": "Javi Villar, a un paso del Fortuna",
+    "señales": []
+   }
+  ]
  },
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Leganés\n- **Ataque organizado**: posesión 53 % (alto); precisión de pase 83 % (medio); tiros por partido 11,5 (bajo)\n- **Defensa organizada**: tiros que concede 15,3 (muy alto)\n- **Balón parado**: córners a favor 4,2 (bajo)\n### Celta B\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 83 % (medio); tiros por partido 12,1 (medio)\n- **Defensa organizada**: tiros que concede 14,8 (alto)\n- **Balón parado**: córners a favor 4,1 (bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Leganés ni de Celta B (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Leganés ~54 %; tiros esperados Leganés 14,5 · Celta B 12,2.\n- Marca primero el Leganés (60 %): Tendría mucho ganado (el Leganés gana 7 de cada 10 veces), pero el Celta B empata o remonta en el 30 % de los casos. Por delante, el Leganés suele echarse atrás y genera un 29 % menos de peligro. El Celta B aprieta cuando pierde y genera un 18 % más de peligro.\n- Marca primero el Celta B (36 %): Ni con el gol a favor sería favorito: el Leganés empata o remonta en el 55 % de los casos. Por delante, el Celta B suele echarse atrás y genera un 29 % menos de peligro.\n- Sin goles (4 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 58 % de los casos.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Leganés: corners_local: media 5,4 · ≥3: 85 % · ≥5: 59 % · ≥7: 32 % | tiros_local: media 14,5 · ≥12: 69 % · ≥14: 54 % · ≥16: 39 %\n- Celta B: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 12,2 · ≥10: 70 % · ≥12: 53 % · ≥14: 36 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Leganés\n- **Ataque organizado**: posesión 53 % (alto); precisión de pase 83 % (medio); tiros por partido 11,5 (bajo)\n- **Defensa organizada**: tiros que concede 15,3 (muy alto)\n- **Balón parado**: córners a favor 4,2 (bajo)\n### Celta B\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 83 % (medio); tiros por partido 12,1 (medio)\n- **Defensa organizada**: tiros que concede 14,8 (alto)\n- **Balón parado**: córners a favor 4,1 (bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Leganés ni de Celta B (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Leganés ~54 %; tiros esperados Leganés 14,4 · Celta B 12,2.\n- Marca primero el Leganés (61 %): Tendría mucho ganado (el Leganés gana 7 de cada 10 veces), pero el Celta B empata o remonta en el 29 % de los casos. Por delante, el Leganés suele echarse atrás y genera un 29 % menos de peligro. El Celta B aprieta cuando pierde y genera un 18 % más de peligro.\n- Marca primero el Celta B (36 %): Ni con el gol a favor sería favorito: el Leganés empata o remonta en el 56 % de los casos. Por delante, el Celta B suele echarse atrás y genera un 29 % menos de peligro.\n- Sin goles (4 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 58 % de los casos.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Leganés: corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_local: media 14,4 · ≥12: 69 % · ≥14: 53 % · ≥16: 39 %\n- Celta B: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 12,2 · ≥10: 70 % · ≥12: 53 % · ≥14: 36 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {

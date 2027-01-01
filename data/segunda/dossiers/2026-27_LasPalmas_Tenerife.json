@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.530074090893189,
-   0.2501075226788595,
-   0.21981838642795154
+   0.5240383369203087,
+   0.24941485181889672,
+   0.22654681126079443
   ],
-  "mas_2_5": 0.47926334420290817,
-  "ambos_marcan": 0.5165916449606591,
+  "mas_2_5": 0.4886782495697374,
+  "ambos_marcan": 0.5267489756961183,
   "corners_esperados": [
-   5.155953470060458,
-   4.379343273295566
+   5.205811518625146,
+   4.379342047987234
   ],
   "tarjetas_esperadas": [
-   2.7424952494177846,
-   3.292798023589511
+   2.7432177713361807,
+   3.3168646135506616
   ],
-  "faltas_esperadas_total": 25.96572286346295,
+  "faltas_esperadas_total": 26.114574241595136,
   "tiros_esperados": [
-   13.784642629879515,
-   10.031447988589605
+   13.790299408843916,
+   10.031448177304908
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.517595048702009,
-   0.24683876161298018,
-   0.23556618968501083
+   0.5182547747509699,
+   0.24717755317930723,
+   0.2345676720697229
   ]
  },
  "mercado": {
@@ -148,7 +148,7 @@
  "estilo": {
   "Las Palmas": {
    "propio": {
-    "possessionPct": 48.739,
+    "possessionPct": 48.721,
     "totalPasses": 423.515,
     "pass_acc": 0.821,
     "totalCrosses": 0.0,
@@ -162,12 +162,12 @@
     "offsides": 1.623
    },
    "concede": {
-    "possessionPct": 51.261,
-    "totalPasses": 443.536,
+    "possessionPct": 51.279,
+    "totalPasses": 443.716,
     "pass_acc": 0.832,
     "totalCrosses": 0.001,
     "long_share": 0.032,
-    "totalTackles": 16.894,
+    "totalTackles": 17.074,
     "totalClearance": 15.155,
     "interceptions": 0.001,
     "foulsCommitted": 19.228,
@@ -178,9 +178,9 @@
   },
   "Tenerife": {
    "propio": {
-    "possessionPct": 43.881,
-    "totalPasses": 346.867,
-    "pass_acc": 0.796,
+    "possessionPct": 43.926,
+    "totalPasses": 347.901,
+    "pass_acc": 0.797,
     "totalCrosses": 0.001,
     "long_share": 0.031,
     "totalTackles": 14.241,
@@ -192,12 +192,12 @@
     "offsides": 2.55
    },
    "concede": {
-    "possessionPct": 56.119,
-    "totalPasses": 459.153,
-    "pass_acc": 0.842,
+    "possessionPct": 56.074,
+    "totalPasses": 459.301,
+    "pass_acc": 0.841,
     "totalCrosses": 0.001,
     "long_share": 0.03,
-    "totalTackles": 14.615,
+    "totalTackles": 14.762,
     "totalClearance": 22.232,
     "interceptions": 0.0,
     "foulsCommitted": 14.569,
@@ -209,17 +209,17 @@
  },
  "estilo_media_liga": {
   "possessionPct": 49.012,
-  "totalPasses": 301.117,
+  "totalPasses": 301.165,
   "pass_acc": 0.799,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.498,
-  "totalClearance": 15.963,
+  "totalTackles": 11.51,
+  "totalClearance": 15.967,
   "interceptions": null,
   "foulsCommitted": 13.649,
   "wonCorners": 4.713,
-  "totalShots": 12.381,
-  "offsides": 1.424
+  "totalShots": 12.384,
+  "offsides": 1.429
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -779,7 +779,7 @@
      "goalAssists": 0.07
     }
    ],
-   "intensidad_faltas": 2.506,
+   "intensidad_faltas": 2.507,
    "riesgo_tarjeta": 0.452
   }
  ],
@@ -798,7 +798,22 @@
      "totalShots": 2.002,
      "shotsOnTarget": 0.797,
      "totalGoals": 0.239,
-     "goalAssists": 0.222
+     "goalAssists": 0.222,
+     "real": {
+      "totalShots": 25,
+      "totalGoals": 4,
+      "foulsSuffered": 33,
+      "foulsCommitted": 12,
+      "yellowCards": 3,
+      "minutes": 1276
+     },
+     "real90": {
+      "totalShots": 1.763,
+      "totalGoals": 0.282,
+      "foulsSuffered": 2.328,
+      "foulsCommitted": 0.846,
+      "yellowCards": 0.212
+     }
     },
     {
      "jugador": "Ale García",
@@ -812,7 +827,22 @@
      "totalShots": 1.638,
      "shotsOnTarget": 0.535,
      "totalGoals": 0.248,
-     "goalAssists": 0.07
+     "goalAssists": 0.07,
+     "real": {
+      "totalShots": 5,
+      "totalGoals": 1,
+      "foulsSuffered": 7,
+      "foulsCommitted": 3,
+      "yellowCards": 0,
+      "minutes": 208
+     },
+     "real90": {
+      "totalShots": 2.163,
+      "totalGoals": 0.433,
+      "foulsSuffered": 3.029,
+      "foulsCommitted": 1.298,
+      "yellowCards": 0.0
+     }
     },
     {
      "jugador": "Iván Jaime",
@@ -826,7 +856,22 @@
      "totalShots": 1.784,
      "shotsOnTarget": 0.53,
      "totalGoals": 0.119,
-     "goalAssists": 0.325
+     "goalAssists": 0.325,
+     "real": {
+      "totalShots": 30,
+      "totalGoals": 2,
+      "foulsSuffered": 48,
+      "foulsCommitted": 15,
+      "yellowCards": 4,
+      "minutes": 1332
+     },
+     "real90": {
+      "totalShots": 2.027,
+      "totalGoals": 0.135,
+      "foulsSuffered": 3.243,
+      "foulsCommitted": 1.014,
+      "yellowCards": 0.27
+     }
     }
    ],
    "provocan_faltas": [
@@ -842,7 +887,22 @@
      "totalShots": 1.784,
      "shotsOnTarget": 0.53,
      "totalGoals": 0.119,
-     "goalAssists": 0.325
+     "goalAssists": 0.325,
+     "real": {
+      "totalShots": 30,
+      "totalGoals": 2,
+      "foulsSuffered": 48,
+      "foulsCommitted": 15,
+      "yellowCards": 4,
+      "minutes": 1332
+     },
+     "real90": {
+      "totalShots": 2.027,
+      "totalGoals": 0.135,
+      "foulsSuffered": 3.243,
+      "foulsCommitted": 1.014,
+      "yellowCards": 0.27
+     }
     },
     {
      "jugador": "Manu Fuster",
@@ -856,7 +916,22 @@
      "totalShots": 2.002,
      "shotsOnTarget": 0.797,
      "totalGoals": 0.239,
-     "goalAssists": 0.222
+     "goalAssists": 0.222,
+     "real": {
+      "totalShots": 25,
+      "totalGoals": 4,
+      "foulsSuffered": 33,
+      "foulsCommitted": 12,
+      "yellowCards": 3,
+      "minutes": 1276
+     },
+     "real90": {
+      "totalShots": 1.763,
+      "totalGoals": 0.282,
+      "foulsSuffered": 2.328,
+      "foulsCommitted": 0.846,
+      "yellowCards": 0.212
+     }
     }
    ],
    "candidatos_tarjeta": [
@@ -872,7 +947,22 @@
      "totalShots": 0.454,
      "shotsOnTarget": 0.085,
      "totalGoals": 0.049,
-     "goalAssists": 0.067
+     "goalAssists": 0.067,
+     "real": {
+      "totalShots": 1,
+      "totalGoals": 0,
+      "foulsSuffered": 5,
+      "foulsCommitted": 5,
+      "yellowCards": 1,
+      "minutes": 272
+     },
+     "real90": {
+      "totalShots": 0.331,
+      "totalGoals": 0.0,
+      "foulsSuffered": 1.654,
+      "foulsCommitted": 1.654,
+      "yellowCards": 0.331
+     }
     },
     {
      "jugador": "Álex Suárez",
@@ -886,7 +976,22 @@
      "totalShots": 0.343,
      "shotsOnTarget": 0.097,
      "totalGoals": 0.035,
-     "goalAssists": 0.005
+     "goalAssists": 0.005,
+     "real": {
+      "totalShots": 5,
+      "totalGoals": 1,
+      "foulsSuffered": 14,
+      "foulsCommitted": 15,
+      "yellowCards": 6,
+      "minutes": 1391
+     },
+     "real90": {
+      "totalShots": 0.324,
+      "totalGoals": 0.065,
+      "foulsSuffered": 0.906,
+      "foulsCommitted": 0.971,
+      "yellowCards": 0.388
+     }
     },
     {
      "jugador": "Valentín Pezzolesi",
@@ -900,7 +1005,22 @@
      "totalShots": 0.793,
      "shotsOnTarget": 0.252,
      "totalGoals": 0.14,
-     "goalAssists": 0.103
+     "goalAssists": 0.103,
+     "real": {
+      "totalShots": 14,
+      "totalGoals": 3,
+      "foulsSuffered": 40,
+      "foulsCommitted": 26,
+      "yellowCards": 5,
+      "minutes": 1525
+     },
+     "real90": {
+      "totalShots": 0.826,
+      "totalGoals": 0.177,
+      "foulsSuffered": 2.361,
+      "foulsCommitted": 1.534,
+      "yellowCards": 0.295
+     }
     }
    ]
   },
@@ -918,7 +1038,22 @@
      "totalShots": 2.579,
      "shotsOnTarget": 0.826,
      "totalGoals": 0.381,
-     "goalAssists": 0.07
+     "goalAssists": 0.07,
+     "real": {
+      "totalShots": 46,
+      "totalGoals": 9,
+      "foulsSuffered": 18,
+      "foulsCommitted": 48,
+      "yellowCards": 5,
+      "minutes": 1267
+     },
+     "real90": {
+      "totalShots": 3.268,
+      "totalGoals": 0.639,
+      "foulsSuffered": 1.279,
+      "foulsCommitted": 3.41,
+      "yellowCards": 0.355
+     }
     },
     {
      "jugador": "Anes Krdzalic",
@@ -932,7 +1067,22 @@
      "totalShots": 1.479,
      "shotsOnTarget": 0.36,
      "totalGoals": 0.139,
-     "goalAssists": 0.118
+     "goalAssists": 0.118,
+     "real": {
+      "totalShots": 10,
+      "totalGoals": 1,
+      "foulsSuffered": 10,
+      "foulsCommitted": 7,
+      "yellowCards": 3,
+      "minutes": 557
+     },
+     "real90": {
+      "totalShots": 1.616,
+      "totalGoals": 0.162,
+      "foulsSuffered": 1.616,
+      "foulsCommitted": 1.131,
+      "yellowCards": 0.485
+     }
     },
     {
      "jugador": "Nacho Gil",
@@ -946,7 +1096,22 @@
      "totalShots": 1.384,
      "shotsOnTarget": 0.437,
      "totalGoals": 0.146,
-     "goalAssists": 0.187
+     "goalAssists": 0.187,
+     "real": {
+      "totalShots": 23,
+      "totalGoals": 2,
+      "foulsSuffered": 56,
+      "foulsCommitted": 25,
+      "yellowCards": 3,
+      "minutes": 1364
+     },
+     "real90": {
+      "totalShots": 1.518,
+      "totalGoals": 0.132,
+      "foulsSuffered": 3.695,
+      "foulsCommitted": 1.65,
+      "yellowCards": 0.198
+     }
     }
    ],
    "provocan_faltas": [
@@ -962,7 +1127,22 @@
      "totalShots": 1.384,
      "shotsOnTarget": 0.437,
      "totalGoals": 0.146,
-     "goalAssists": 0.187
+     "goalAssists": 0.187,
+     "real": {
+      "totalShots": 23,
+      "totalGoals": 2,
+      "foulsSuffered": 56,
+      "foulsCommitted": 25,
+      "yellowCards": 3,
+      "minutes": 1364
+     },
+     "real90": {
+      "totalShots": 1.518,
+      "totalGoals": 0.132,
+      "foulsSuffered": 3.695,
+      "foulsCommitted": 1.65,
+      "yellowCards": 0.198
+     }
     },
     {
      "jugador": "Anes Krdzalic",
@@ -976,7 +1156,22 @@
      "totalShots": 1.479,
      "shotsOnTarget": 0.36,
      "totalGoals": 0.139,
-     "goalAssists": 0.118
+     "goalAssists": 0.118,
+     "real": {
+      "totalShots": 10,
+      "totalGoals": 1,
+      "foulsSuffered": 10,
+      "foulsCommitted": 7,
+      "yellowCards": 3,
+      "minutes": 557
+     },
+     "real90": {
+      "totalShots": 1.616,
+      "totalGoals": 0.162,
+      "foulsSuffered": 1.616,
+      "foulsCommitted": 1.131,
+      "yellowCards": 0.485
+     }
     }
    ],
    "candidatos_tarjeta": [
@@ -992,7 +1187,22 @@
      "totalShots": 1.479,
      "shotsOnTarget": 0.36,
      "totalGoals": 0.139,
-     "goalAssists": 0.118
+     "goalAssists": 0.118,
+     "real": {
+      "totalShots": 10,
+      "totalGoals": 1,
+      "foulsSuffered": 10,
+      "foulsCommitted": 7,
+      "yellowCards": 3,
+      "minutes": 557
+     },
+     "real90": {
+      "totalShots": 1.616,
+      "totalGoals": 0.162,
+      "foulsSuffered": 1.616,
+      "foulsCommitted": 1.131,
+      "yellowCards": 0.485
+     }
     },
     {
      "jugador": "Enric Gallego",
@@ -1006,7 +1216,22 @@
      "totalShots": 2.579,
      "shotsOnTarget": 0.826,
      "totalGoals": 0.381,
-     "goalAssists": 0.07
+     "goalAssists": 0.07,
+     "real": {
+      "totalShots": 46,
+      "totalGoals": 9,
+      "foulsSuffered": 18,
+      "foulsCommitted": 48,
+      "yellowCards": 5,
+      "minutes": 1267
+     },
+     "real90": {
+      "totalShots": 3.268,
+      "totalGoals": 0.639,
+      "foulsSuffered": 1.279,
+      "foulsCommitted": 3.41,
+      "yellowCards": 0.355
+     }
     },
     {
      "jugador": "David Rodríguez Ramos",
@@ -1020,30 +1245,45 @@
      "totalShots": 0.498,
      "shotsOnTarget": 0.075,
      "totalGoals": 0.018,
-     "goalAssists": 0.006
+     "goalAssists": 0.006,
+     "real": {
+      "totalShots": 8,
+      "totalGoals": 0,
+      "foulsSuffered": 18,
+      "foulsCommitted": 15,
+      "yellowCards": 5,
+      "minutes": 1606
+     },
+     "real90": {
+      "totalShots": 0.448,
+      "totalGoals": 0.0,
+      "foulsSuffered": 1.009,
+      "foulsCommitted": 0.841,
+      "yellowCards": 0.28
+     }
     }
    ]
   }
  },
  "prob_modelo": [
   "- goles_local: media 1.6 · ≥1: 80% · ≥2: 48% · ≥3: 22% · ≥4: 8% · ≥5: 2% · ≥6: 1%",
-  "- goles_visitante: media 0.9 · ≥1: 61% · ≥2: 24% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 11% · ≥6: 4%",
-  "- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 47% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
+  "- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
   "- tiros_local: media 13.8 · ≥9: 90% · ≥11: 77% · ≥13: 59% · ≥15: 41% · ≥17: 25% · ≥19: 14%",
   "- tiros_visitante: media 10.0 · ≥8: 74% · ≥9: 64% · ≥10: 53% · ≥11: 42% · ≥12: 32% · ≥13: 24%",
   "- tiros_puerta_local: media 5.0 · ≥3: 88% · ≥4: 74% · ≥5: 56% · ≥6: 39% · ≥7: 24% · ≥8: 13%",
   "- tiros_puerta_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 41% · ≥5: 23% · ≥6: 11%",
-  "- corners_local: media 5.2 · ≥3: 87% · ≥4: 73% · ≥5: 57% · ≥6: 41% · ≥7: 27% · ≥8: 17%",
+  "- corners_local: media 5.2 · ≥3: 87% · ≥4: 74% · ≥5: 58% · ≥6: 42% · ≥7: 28% · ≥8: 17%",
   "- corners_visitante: media 4.4 · ≥2: 92% · ≥3: 79% · ≥4: 62% · ≥5: 44% · ≥6: 28% · ≥7: 17%",
-  "- corners_total: media 9.5 · ≥7: 81% · ≥8: 71% · ≥9: 60% · ≥10: 48% · ≥11: 36% · ≥12: 26%",
+  "- corners_total: media 9.6 · ≥7: 82% · ≥8: 72% · ≥9: 60% · ≥10: 48% · ≥11: 37% · ≥12: 27%",
   "- tarjetas_local: media 2.7 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 14% · ≥6: 6%",
   "- tarjetas_visitante: media 3.3 · ≥1: 96% · ≥2: 84% · ≥3: 64% · ≥4: 42% · ≥5: 24% · ≥6: 12%",
-  "- tarjetas_total: media 6.0 · ≥4: 85% · ≥5: 72% · ≥6: 56% · ≥7: 40% · ≥8: 26% · ≥9: 16%",
-  "- faltas_total: media 26.0 · ≥21: 86% · ≥23: 75% · ≥25: 60% · ≥27: 45% · ≥29: 30% · ≥31: 18%",
-  "- posesion_local: media 56.4 · ≥46: 92% · ≥51: 78% · ≥56: 55% · ≥61: 29% · ≥66: 11% · ≥71: 3%",
-  "- ambos_marcan: 52%",
-  "- resultado: 1 53% · X 25% · 2 22%"
+  "- tarjetas_total: media 6.1 · ≥4: 85% · ≥5: 72% · ≥6: 56% · ≥7: 40% · ≥8: 26% · ≥9: 16%",
+  "- faltas_total: media 26.1 · ≥22: 82% · ≥24: 69% · ≥26: 53% · ≥28: 38% · ≥30: 25% · ≥32: 15%",
+  "- posesion_local: media 56.5 · ≥46: 93% · ≥51: 78% · ≥56: 55% · ≥61: 30% · ≥66: 12% · ≥71: 3%",
+  "- ambos_marcan: 53%",
+  "- resultado: 1 52% · X 25% · 2 23%"
  ],
  "sanciones": {
   "Las Palmas": {
@@ -1064,11 +1304,6 @@
   "Tenerife": {
    "sancionados": [],
    "apercibidos": [
-    {
-     "jugador": "Enric Gallego",
-     "amarillas": 4,
-     "titularidades": 1.0
-    },
     {
      "jugador": "Jorge Moreno",
      "amarillas": 4,
@@ -1092,42 +1327,48 @@
  "noticias": {
   "Las Palmas": [
    {
-    "fecha": "2026-12-27",
-    "titular": "Barcelona, Real Madrid, Atlético, Espanyol y PSG, clasificados; del derbi sevillano sólo puede pasar uno",
+    "fecha": "2026-12-31",
+    "titular": "Kirian: \"Un derbi es como una batalla de todas las islas\"",
     "señales": []
    },
    {
-    "fecha": "2026-12-27",
-    "titular": "El Real Madrid apabulla en la primera jornada de LaLiga FC Futures",
+    "fecha": "2026-12-31",
+    "titular": "Kirian Rodríguez, con ganas del derbi, reafirma su compromiso con la UD Las Palmas: «Estaré aquí hasta que quiera el club»",
     "señales": []
    },
    {
-    "fecha": "2026-12-27",
-    "titular": "Ramírez: \"Pido perdón y me disculpo con la afición\"",
+    "fecha": "2026-12-30",
+    "titular": "Ramírez, presidente de Las Palmas: “Arana jugará 6 meses en el Oviedo y se irá a Pachuca”",
     "señales": []
    },
    {
-    "fecha": "2026-12-27",
-    "titular": "El Oviedo se lleva a Arana pese a que si jugase en Segunda «casi seguro sería en la UD Las Palmas»",
+    "fecha": "2026-12-29",
+    "titular": "Ramírez confirma que Las Palmas acudirá al mercado de invierno: \"Claro que haremos algo\"",
     "señales": []
    },
    {
-    "fecha": "2026-12-27",
-    "titular": "El Oviedo ficha a Arana pese a que si jugase en Segunda «casi seguro sería en la UD Las Palmas»",
+    "fecha": "2026-12-29",
+    "titular": "La UD Las Palmas cede al extremo tinerfeño Adam Arvelo al Juventud de Torremolinos",
     "señales": []
    },
    {
-    "fecha": "2026-12-27",
-    "titular": "Solo Bonini rompe la regla en Segunda",
+    "fecha": "2026-12-29",
+    "titular": "Adam Arvelo deja la UD y busca minutos en el Torremolinos",
     "señales": []
    }
   ],
-  "Tenerife": []
+  "Tenerife": [
+   {
+    "fecha": "2026-12-29",
+    "titular": "Sandro: “Nos importa muy poco que venga más gente del Tenerife que nunca”",
+    "señales": []
+   }
+  ]
  },
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Las Palmas\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 83 % (medio); tiros por partido 11,2 (bajo)\n- **Defensa organizada**: tiros que concede 14,1 (alto)\n- **Balón parado**: córners a favor 4,3 (medio)\n### Tenerife\n- **Ataque organizado**: posesión 43 % (muy bajo); precisión de pase 78 % (bajo); tiros por partido 10,6 (muy bajo)\n- **Defensa organizada**: tiros que concede 12,3 (medio)\n- **Balón parado**: córners a favor 5,2 (alto)\n- _Sin narración jugada a jugada en los últimos partidos de Las Palmas ni de Tenerife (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Las Palmas ~57 %; tiros esperados Las Palmas 13,2 · Tenerife 10,5.\n- Marca primero Las Palmas (61 %): Lo normal es que lo cierre: Las Palmas gana 8 de cada 10 veces que se adelanta. Por delante, Las Palmas suele echarse atrás y genera un 20 % menos de peligro. El Tenerife aprieta cuando pierde y genera un 22 % más de peligro.\n- Marca primero el Tenerife (32 %): Ni con el gol a favor sería favorito: Las Palmas empata o remonta en el 56 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 25 % menos de peligro. Las Palmas aprieta cuando pierde y genera un 22 % más de peligro.\n- Sin goles (7 %): El primer gol puede tardar. En un 26 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Las Palmas: corners_local: media 5,0 · ≥2: 92 % · ≥4: 67 % · ≥6: 38 % | tiros_local: media 13,2 · ≥11: 68 % · ≥13: 52 % · ≥15: 36 %\n- Tenerife: corners_visitante: media 4,4 · ≥2: 89 % · ≥4: 60 % · ≥6: 29 % | tiros_visitante: media 10,5 · ≥8: 75 % · ≥10: 56 % · ≥12: 37 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Las Palmas\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 83 % (medio); tiros por partido 11,2 (bajo)\n- **Defensa organizada**: tiros que concede 14,1 (alto)\n- **Balón parado**: córners a favor 4,3 (medio)\n### Tenerife\n- **Ataque organizado**: posesión 43 % (muy bajo); precisión de pase 78 % (bajo); tiros por partido 10,6 (muy bajo)\n- **Defensa organizada**: tiros que concede 12,3 (medio)\n- **Balón parado**: córners a favor 5,2 (alto)\n- _Sin narración jugada a jugada en los últimos partidos de Las Palmas ni de Tenerife (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Las Palmas ~57 %; tiros esperados Las Palmas 13,2 · Tenerife 10,5.\n- Marca primero Las Palmas (61 %): Tendría mucho ganado (Las Palmas gana 7 de cada 10 veces), pero el Tenerife empata o remonta en el 26 % de los casos. Por delante, Las Palmas suele echarse atrás y genera un 20 % menos de peligro. El Tenerife aprieta cuando pierde y genera un 22 % más de peligro.\n- Marca primero el Tenerife (33 %): Ni con el gol a favor sería favorito: Las Palmas empata o remonta en el 56 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 25 % menos de peligro. Las Palmas aprieta cuando pierde y genera un 22 % más de peligro.\n- Sin goles (7 %): El primer gol puede tardar. En un 26 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Las Palmas: corners_local: media 5,0 · ≥2: 92 % · ≥4: 68 % · ≥6: 38 % | tiros_local: media 13,2 · ≥11: 68 % · ≥13: 52 % · ≥15: 36 %\n- Tenerife: corners_visitante: media 4,4 · ≥2: 89 % · ≥4: 60 % · ≥6: 29 % | tiros_visitante: media 10,5 · ≥8: 75 % · ≥10: 56 % · ≥12: 37 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1141,79 +1382,9 @@
      "fuente": "https://www.mundodeportivo.com/futbol/ud-las-palmas/20261205/1004259424/seis-partidos-sancion-jugador-palmas-recoba.html",
      "motivo": "Sancionado seis partidos por insultar al asistente en la Copa; vuelve el 24 de enero",
      "hasta": "2027-01-23"
-    },
-    {
-     "equipo": "Las Palmas",
-     "jugador": "Enrique Clemente",
-     "pos": "DEF",
-     "importancia": "rotacion",
-     "desde": "2026-12-22",
-     "fuente": "https://www.udlaspalmas.net/2026/12/09/la-union-deportiva-ya-pone-el-foco-en-el-celta-fortuna/",
-     "fuentes": [
-      "https://www.udlaspalmas.net/2026/12/09/la-union-deportiva-ya-pone-el-foco-en-el-celta-fortuna/",
-      "https://www.canarias7.es/deportes/ud-las-palmas/sanchez-frena-euforia-ambicion-hablamos-ascenso-ganar-20261205102406-nt.html",
-      "https://www.eldiario.es/canariasahora/Deportes/futbol/sandro-ramirez-rafa-cruz-24-convocados-sabadell-palmas_1_13747956.html"
-     ],
-     "motivo": "Meniscopatía de la rodilla izquierda; tratamiento conservador",
-     "hasta": "2027-01-02"
     }
    ],
    "Tenerife": [
-    {
-     "equipo": "Tenerife",
-     "jugador": "Marc Mateu",
-     "pos": "MED",
-     "importancia": "rotacion",
-     "desde": "2026-12-10",
-     "fuente": "https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/",
-     "motivo": "Lesionado; entre tres y cuatro semanas de baja desde el 8 de diciembre",
-     "hasta": "2026-12-28"
-    },
-    {
-     "equipo": "Tenerife",
-     "jugador": "Gerard Valentín",
-     "pos": "MED",
-     "importancia": "rotacion",
-     "desde": "2026-12-22",
-     "fuente": "https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/",
-     "fuentes": [
-      "https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/",
-      "https://www.infobae.com/espana/agencias/2026/12/19/el-tenerife-recibe-al-oviedo-que-busca-su-segundo-triunfo-seguido-con-raul/",
-      "https://deporpress.com/a-despedir-el-ano-con-buen-sabor-de-boca-en-el-heliodoro/",
-      "https://www.jornadaperfecta.com/segunda/lesionados"
-     ],
-     "motivo": "Lesionado"
-    },
-    {
-     "equipo": "Tenerife",
-     "jugador": "Víctor Moreno",
-     "pos": "DEL",
-     "importancia": "rotacion",
-     "desde": "2026-12-22",
-     "fuente": "https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/",
-     "fuentes": [
-      "https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/",
-      "https://www.infobae.com/espana/agencias/2026/12/19/el-tenerife-recibe-al-oviedo-que-busca-su-segundo-triunfo-seguido-con-raul/",
-      "https://deporpress.com/a-despedir-el-ano-con-buen-sabor-de-boca-en-el-heliodoro/",
-      "https://www.jornadaperfecta.com/segunda/lesionados"
-     ],
-     "motivo": "Lesionado"
-    },
-    {
-     "equipo": "Tenerife",
-     "jugador": "Grant-Leon Ranos",
-     "pos": "MED",
-     "importancia": "rotacion",
-     "desde": "2026-12-22",
-     "fuente": "https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/",
-     "fuentes": [
-      "https://www.infobae.com/espana/agencias/2026/12/16/el-andorra-y-el-tenerife-disputan-el-partido-que-nadie-queria-jugar-en-la-copa-del-rey/",
-      "https://www.infobae.com/espana/agencias/2026/12/19/el-tenerife-recibe-al-oviedo-que-busca-su-segundo-triunfo-seguido-con-raul/",
-      "https://deporpress.com/a-despedir-el-ano-con-buen-sabor-de-boca-en-el-heliodoro/",
-      "https://www.jornadaperfecta.com/segunda/lesionados"
-     ],
-     "motivo": "Lesionado"
-    },
     {
      "equipo": "Tenerife",
      "jugador": "José León",
@@ -1227,13 +1398,28 @@
       "https://www.infobae.com/espana/agencias/2026/12/19/el-tenerife-recibe-al-oviedo-que-busca-su-segundo-triunfo-seguido-con-raul/",
       "https://deporpress.com/a-despedir-el-ano-con-buen-sabor-de-boca-en-el-heliodoro/"
      ],
-     "motivo": "Lesión muscular, para más de cuatro semanas"
+     "motivo": "Lesión muscular, para más de cuatro semanas",
+     "hasta": "2027-01-04"
     }
    ]
   },
   "prensa": {
-   "Las Palmas": [],
-   "Tenerife": []
+   "Las Palmas": [
+    {
+     "fecha": "2026-12-30T15:07",
+     "medio": "Canarias7",
+     "titular": "La UD, con todo ante el Tenerife: Miyashiro y Caro llegan a tiempo y también vuelve Jesé",
+     "enlace": "https://www.canarias7.es/deportes/ud-las-palmas/ante-tenerife-miyashiro-caro-llegan-tiempo-vuelve-20261230133312-nt.html"
+    }
+   ],
+   "Tenerife": [
+    {
+     "fecha": "2026-12-30T22:46",
+     "medio": "AS",
+     "titular": "La Copa es un dilema",
+     "enlace": "https://as.com/futbol/primera/la-copa-es-un-dilema-f202612-n/"
+    }
+   ]
   }
  }
 }

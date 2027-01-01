@@ -2,9 +2,9 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 50% / 23% / 26% · solo modelo (sin cuotas): 46% / 27% / 27%
+- 1X2 final: 51% / 23% / 26% · solo modelo (sin cuotas): 46% / 27% / 27%
 - +2,5: 59% · ambos marcan: 62%
-- Córners esperados [5.3773014454326145, 4.585084130271848] · tarjetas [3.067957498243872, 2.929269686186408] · faltas totales 28.74091475285282 · tiros [14.066763097208874, 12.006519719173076]
+- Córners esperados [5.266624586465918, 4.585082373218932] · tarjetas [3.1100441007864714, 2.8357115421108223] · faltas totales 28.43185210916897 · tiros [14.045971471573326, 12.011408150208462]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -38,12 +38,12 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Leganés ~54 %; tiros esperados Leganés 14,5 · Celta B 12,2.
-- Marca primero el Leganés (60 %): Tendría mucho ganado (el Leganés gana 7 de cada 10 veces), pero el Celta B empata o remonta en el 30 % de los casos. Por delante, el Leganés suele echarse atrás y genera un 29 % menos de peligro. El Celta B aprieta cuando pierde y genera un 18 % más de peligro.
-- Marca primero el Celta B (36 %): Ni con el gol a favor sería favorito: el Leganés empata o remonta en el 55 % de los casos. Por delante, el Celta B suele echarse atrás y genera un 29 % menos de peligro.
+- Arranque: posesión esperada de Leganés ~54 %; tiros esperados Leganés 14,4 · Celta B 12,2.
+- Marca primero el Leganés (61 %): Tendría mucho ganado (el Leganés gana 7 de cada 10 veces), pero el Celta B empata o remonta en el 29 % de los casos. Por delante, el Leganés suele echarse atrás y genera un 29 % menos de peligro. El Celta B aprieta cuando pierde y genera un 18 % más de peligro.
+- Marca primero el Celta B (36 %): Ni con el gol a favor sería favorito: el Leganés empata o remonta en el 56 % de los casos. Por delante, el Celta B suele echarse atrás y genera un 29 % menos de peligro.
 - Sin goles (4 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 58 % de los casos.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Leganés: corners_local: media 5,4 · ≥3: 85 % · ≥5: 59 % · ≥7: 32 % | tiros_local: media 14,5 · ≥12: 69 % · ≥14: 54 % · ≥16: 39 %
+- Leganés: corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_local: media 14,4 · ≥12: 69 % · ≥14: 53 % · ≥16: 39 %
 - Celta B: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 12,2 · ≥10: 70 % · ≥12: 53 % · ≥14: 36 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Leganés': '4-4-2', 'Celta B': '3-4-3'}
@@ -66,40 +66,41 @@
 - Atacan Leganés por banda L: Naim García 1.1 rec, Amadou Diawara 0.6 rec  VS  Frank Germain Jonathan Miller 1.0 com / 0.18 am (riesgo tarjeta 0.305)
 
 ## Jugadores clave
-*Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Leganés · amenaza: Álex Millán (2.4 tiros/90, 0.39 goles/90), Álex Sancris (1.9 tiros/90, 0.20 goles/90), Naim García (2.0 tiros/90, 0.15 goles/90) · provocan faltas: Dani Rodríguez (2.0 faltas recibidas/90), Ismaël Gharbi (1.9 faltas recibidas/90) · tarjetas: Ruben Pulido Peñas (0.39 amarillas/90), Marvel (0.35 amarillas/90), Álex Sancris (0.29 amarillas/90)
-- Celta B · amenaza: Alvaro Marin (2.5 tiros/90, 0.52 goles/90), Óscar Marcos (2.2 tiros/90, 0.22 goles/90), Hugo Cuenca (2.5 tiros/90, 0.12 goles/90) · provocan faltas: Óscar Marcos (2.0 faltas recibidas/90), Frank Germain Jonathan Miller (2.0 faltas recibidas/90) · tarjetas: Adrià Capdevila (0.44 amarillas/90), Joel Lopez Salguero (0.36 amarillas/90), Hugo Cuenca (0.34 amarillas/90)
+*Todas las cifras son por 90 minutos jugados (no por partido) en la Liga de esta temporada: al escribirlas, «por 90 minutos». El modelo usa las suyas, acercadas a la media del puesto; esas no se escriben.*
+- Leganés · amenaza: Álex Millán (2.6 tiros/90, 0.47 goles/90; 4 goles y 22 tiros en 773 minutos), Álex Sancris (1.9 tiros/90, 0.16 goles/90; 2 goles y 23 tiros en 1095 minutos), Naim García (2.2 tiros/90, 0.27 goles/90; 3 goles y 25 tiros en 1006 minutos) · provocan faltas: Dani Rodríguez (2.9 faltas recibidas/90), Ismaël Gharbi (2.1 faltas recibidas/90) · tarjetas: Ruben Pulido Peñas (0.83 amarillas/90), Marvel (0.36 amarillas/90), Álex Sancris (0.33 amarillas/90)
+- Celta B · amenaza: Alvaro Marin (2.6 tiros/90, 0.61 goles/90; 10 goles y 43 tiros en 1472 minutos), Óscar Marcos (2.2 tiros/90, 0.21 goles/90; 3 goles y 31 tiros en 1271 minutos), Hugo Cuenca (2.7 tiros/90, 0.00 goles/90; 0 goles y 18 tiros en 601 minutos) · provocan faltas: Óscar Marcos (2.1 faltas recibidas/90), Frank Germain Jonathan Miller (2.2 faltas recibidas/90) · tarjetas: Adrià Capdevila (0.51 amarillas/90), Joel Lopez Salguero (0.42 amarillas/90), Hugo Cuenca (0.45 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.8 · ≥1: 83% · ≥2: 53% · ≥3: 26% · ≥4: 11% · ≥5: 3% · ≥6: 1%
-- goles_visitante: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_local: media 1.8 · ≥1: 83% · ≥2: 54% · ≥3: 27% · ≥4: 11% · ≥5: 4% · ≥6: 1%
+- goles_visitante: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 4% · ≥5: 1% · ≥6: 0%
 - goles_total: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 35% · ≥5: 19% · ≥6: 8%
 - goles_1a_parte: media 1.3 · ≥1: 73% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 14.1 · ≥10: 86% · ≥12: 71% · ≥14: 53% · ≥16: 35% · ≥18: 21% · ≥20: 11%
+- tiros_local: media 14.0 · ≥10: 86% · ≥12: 71% · ≥14: 52% · ≥16: 35% · ≥18: 21% · ≥20: 11%
 - tiros_visitante: media 12.0 · ≥8: 87% · ≥10: 72% · ≥12: 52% · ≥14: 33% · ≥16: 19% · ≥18: 10%
-- tiros_puerta_local: media 4.4 · ≥2: 94% · ≥3: 82% · ≥4: 65% · ≥5: 45% · ≥6: 28% · ≥7: 16%
+- tiros_puerta_local: media 4.4 · ≥2: 94% · ≥3: 82% · ≥4: 65% · ≥5: 46% · ≥6: 29% · ≥7: 16%
 - tiros_puerta_visitante: media 4.0 · ≥1: 98% · ≥2: 91% · ≥3: 76% · ≥4: 56% · ≥5: 37% · ≥6: 21%
-- corners_local: media 5.4 · ≥3: 88% · ≥4: 76% · ≥5: 60% · ≥6: 44% · ≥7: 30% · ≥8: 19%
+- corners_local: media 5.3 · ≥3: 87% · ≥4: 75% · ≥5: 59% · ≥6: 43% · ≥7: 29% · ≥8: 18%
 - corners_visitante: media 4.6 · ≥2: 93% · ≥3: 81% · ≥4: 65% · ≥5: 47% · ≥6: 32% · ≥7: 20%
-- corners_total: media 10.0 · ≥7: 84% · ≥8: 75% · ≥9: 64% · ≥10: 53% · ≥11: 41% · ≥12: 31%
-- tarjetas_local: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 37% · ≥5: 20% · ≥6: 9%
-- tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 34% · ≥5: 17% · ≥6: 8%
-- tarjetas_total: media 6.0 · ≥3: 94% · ≥4: 85% · ≥5: 71% · ≥6: 55% · ≥7: 39% · ≥8: 26%
-- faltas_total: media 28.7 · ≥24: 84% · ≥26: 72% · ≥28: 58% · ≥30: 43% · ≥32: 30% · ≥34: 19%
-- posesion_local: media 53.0 · ≥42: 93% · ≥47: 80% · ≥52: 58% · ≥57: 32% · ≥62: 13% · ≥67: 4%
+- corners_total: media 9.9 · ≥7: 84% · ≥8: 74% · ≥9: 63% · ≥10: 51% · ≥11: 40% · ≥12: 30%
+- tarjetas_local: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 60% · ≥4: 38% · ≥5: 20% · ≥6: 10%
+- tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%
+- tarjetas_total: media 5.9 · ≥3: 94% · ≥4: 84% · ≥5: 71% · ≥6: 55% · ≥7: 38% · ≥8: 25%
+- faltas_total: media 28.4 · ≥24: 82% · ≥26: 70% · ≥28: 56% · ≥30: 41% · ≥32: 28% · ≥34: 17%
+- posesion_local: media 52.8 · ≥42: 93% · ≥47: 80% · ≥52: 57% · ≥57: 31% · ≥62: 13% · ≥67: 4%
 - ambos_marcan: 62%
-- resultado: 1 50% · X 23% · 2 26%
+- resultado: 1 51% · X 23% · 2 26%
 
 ## Cara a cara
 - (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
-- Leganés 2026-12-21 ['crisis'] Precios populares y Reyes Magos contra la crisis del Leganés
+- Leganés 2026-12-29 [] Pellegrino y la verdad de su dimisión del Leganés: “Había que cambiar jugadores o al míster”
+- Leganés 2026-12-29 [] El Leganés también falla en las cesiones
+- Leganés 2026-12-28 [] Gøthler abre los movimientos invernales del Leganés
 - Leganés 2026-12-27 [] Solo Bonini rompe la regla en Segunda
 - Leganés 2026-12-26 [] El Leganés sólo tiene dos fichas para los cuatro-cinco fichajes que necesita
-- Leganés 2026-12-24 [] Junta Extraordinaria del Leganés para volver a los auditores de la era Moreno-Pavón
-- Leganés 2026-12-23 [] Cosín mira al futuro de un Lega que necesita reaccionar
+- Celta B 2026-12-29 [] Javi Villar, a un paso del Fortuna
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.
