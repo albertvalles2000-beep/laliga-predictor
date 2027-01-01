@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-31T23:10:44.713578+01:00",
+ "hecho": "2027-01-01T10:05:54.918496+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -29,22 +29,22 @@
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Las 46 bajas registradas tienen su fuente."
+   "texto": "Las 49 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Ninguna baja repetida (67)."
+   "texto": "Ninguna baja repetida (63)."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Ninguna baja repetida (46)."
+   "texto": "Ninguna baja repetida (48)."
   },
   {
    "nivel": "aviso",
    "donde": "Primera",
-   "texto": "Bajas al día: 6 casos por mirar a mano (1 se retiró lesionado sin baja, 5 bajas vencen antes de su partido): Real Betis · Héctor Bellerín: se retiró lesionado en el 61' ante el Athletic (21/12); Sevilla · Miguel Sierra: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Real Madrid · Rodrygo: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Real Madrid · Dean Huijsen: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Athletic Club · Yeray Álvarez: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Rayo Vallecano · Florian Lejeune: la baja vence el 1/1 y juega el 2/1; comprobar si sigue fuera."
+   "texto": "Bajas al día: 5 casos por mirar a mano (5 bajas vencen antes de su partido): Sevilla · Miguel Sierra: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Real Madrid · Rodrygo: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Real Madrid · Dean Huijsen: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Athletic Club · Yeray Álvarez: la baja vence el 31/12 y juega el 3/1; comprobar si sigue fuera; Rayo Vallecano · Florian Lejeune: la baja vence el 1/1 y juega el 2/1; comprobar si sigue fuera."
   },
   {
    "nivel": "aviso",
