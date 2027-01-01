@@ -299,6 +299,30 @@
    "canales": [],
    "frases": [],
    "error": null
+  },
+  "https://as.com/futbol/primera/espanyol-barcelona-tv-horario-y-como-ver-laliga-ea-sports-online-f202701-n/": {
+   "src": "AS",
+   "fecha": "2027-01-01T16:00",
+   "titulo": "Espanyol - Barcelona: TV, horario y cómo ver LaLiga EA Sports online",
+   "canales": [],
+   "frases": [],
+   "error": "el medio responde 403 (no se insiste ni se falsea el navegador)"
+  },
+  "https://as.com/futbol/primera/levante-valencia-tv-horario-y-como-ver-laliga-ea-sports-online-f202701-n/": {
+   "src": "AS",
+   "fecha": "2027-01-01T16:00",
+   "titulo": "Levante - Valencia: TV, horario y cómo ver LaLiga EA Sports online",
+   "canales": [],
+   "frases": [],
+   "error": "el medio responde 403 (no se insiste ni se falsea el navegador)"
+  },
+  "https://as.com/futbol/primera/real-sociedad-osasuna-tv-horario-y-como-ver-laliga-ea-sports-online-f202701-n/": {
+   "src": "AS",
+   "fecha": "2027-01-01T16:00",
+   "titulo": "Real Sociedad - Osasuna: TV, horario y cómo ver LaLiga EA Sports online",
+   "canales": [],
+   "frases": [],
+   "error": "el medio responde 403 (no se insiste ni se falsea el navegador)"
   }
  },
  "partidos": {
